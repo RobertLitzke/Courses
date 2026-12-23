@@ -3,12 +3,9 @@
 // clocks, a union, and an observed-remove set); and two people editing one
 // word, applied naively, by operational transformation, and as a CRDT.
 
-import { svg } from 'didactics/dom';
-import { sequenceView, type Lane, type Mark, type Message } from 'sysdiagram/sequence';
-import { SEQUENCE } from './diagram';
-import { COL, figure, frame, named, pick, player, slider } from './kit';
-
-const W = 420;
+import type { Lane, Mark, Message } from 'sysdiagram/sequence';
+import { COL, figure, named, pick } from './kit';
+import { seqFigure } from './sequence-art';
 
 // ---------------------------------------------------------------- clocks
 
@@ -120,10 +117,10 @@ export function cartRun(rule: Rule): SeqRun {
   const vc = rule === 'Keep both';
   const ts = rule === 'Last writer wins';
   const or = rule === 'Add and remove sets';
-  const tag = (s: string, clock: string, stamp: string, tags: string) => (or ? tags : `${s}${vc ? ` ${clock}` : ts && stamp ? ` ${stamp}` : ''}`);
+  const tag = (s: string, clock: string, stamp: string, tags: string) => (or ? tags : `${s}${vc ? `\n${clock}` : ts && stamp ? `\n${stamp}` : ''}`);
   const m = (from: string, to: string, send: number, arrive: number, label: string | undefined, color: string, lost = false): Message => ({ from, to, send, arrive, label, color, lost });
   const res = mergeCart(rule);
-  const after = res.cart ? list(res.cart) : res.siblings.map(list).join(' and ');
+  const after = list(res.cart ?? []);
   const good = res.cart !== null && !res.lost.length && !res.back.length;
   const messages: Message[] = [
     m('phone', 'X', 70, 100, 'add kettle', COL.write),
@@ -132,17 +129,17 @@ export function cartRun(rule: Rule): SeqRun {
     m('X', 'Y', 280, 310, undefined, COL.write),
     m('Y', 'X', 280, 310, undefined, COL.write),
     m('phone', 'X', 370, 400, 'get cart', COL.request),
-    m('X', 'phone', 400, 430, after, good ? COL.answer : COL.error),
+    m('X', 'phone', 400, 430, res.cart ? after : 'both versions', good ? COL.answer : COL.error),
   ];
   const marks: Mark[] = [
-    { lane: 'X', at: 10, text: tag('{book}', '[X1]', '', 'book·X1'), color: COL.ink },
-    { lane: 'Y', at: 10, text: tag('{book}', '[X1]', '', 'book·X1'), color: COL.ink },
+    { lane: 'X', at: 10, text: vc ? '{book} [X1]' : tag('{book}', '[X1]', '', 'book·X1'), color: COL.ink },
+    { lane: 'Y', at: 10, text: vc ? '{book} [X1]' : tag('{book}', '[X1]', '', 'book·X1'), color: COL.ink },
     { lane: 'X', at: 40, text: 'partition', color: COL.error },
     { lane: 'X', at: 100, text: tag('{book, kettle}', '[X2]', 'at .100', '+kettle·X2'), color: COL.write },
-    { lane: 'Y', at: 130, text: tag('{ }', '[X1 Y1]', 'at .130', '−book·X1'), color: COL.write },
+    { lane: 'Y', at: 130, drop: 6, text: tag('{ }', '[X1 Y1]', 'at .130', '−book·X1'), color: COL.write },
     { lane: 'X', at: 260, text: 'healed', color: COL.answer },
     { lane: 'Y', at: 330, text: res.cart ? list(res.cart) : 'two versions', color: good ? COL.answer : res.cart ? COL.error : COL.clock },
-    { lane: 'phone', at: 430, text: good ? 'right' : res.cart ? (res.lost.length ? 'kettle lost' : 'book is back') : 'merge them', color: good ? COL.answer : res.cart ? COL.error : COL.clock },
+    { lane: 'phone', at: 430, text: good ? 'right' : res.cart ? (res.lost.length ? 'kettle lost' : 'book is back') : 'merge them', drop: 12, color: good ? COL.answer : res.cart ? COL.error : COL.clock },
   ];
   const ending: Record<Rule, string> = {
     'Last writer wins': 'Y’s version has the later timestamp, so it replaces X’s whole cart. The kettle the customer added is gone, and nobody is told.',
@@ -253,9 +250,9 @@ export function editRun(mode: Mode): SeqRun & { alice: string; bob: string } {
   const marks: Mark[] = [
     { lane: 'alice', at: 10, text: start, color: COL.ink },
     { lane: 'bob', at: 10, text: start, color: COL.ink },
-    { lane: 'alice', at: 60, text: aMine, color: COL.write },
+    { lane: 'alice', at: 60, drop: -5, text: aMine, color: COL.write },
     { lane: 'bob', at: 110, text: bMine, color: COL.write },
-    { lane: 'alice', at: 260, text: aNote ? `as ${aNote}: ${alice}` : alice, color: same ? COL.answer : COL.error },
+    { lane: 'alice', at: 260, drop: 11, text: aNote ? `as ${aNote}: ${alice}` : alice, color: same ? COL.answer : COL.error },
     { lane: 'bob', at: 210, text: bNote ? `as ${bNote}: ${bob}` : bob, color: same ? COL.answer : COL.error },
   ];
   const how: Record<Mode, string> = {
@@ -275,36 +272,20 @@ export function editRun(mode: Mode): SeqRun & { alice: string; bob: string } {
 
 // ---------------------------------------------------------------- figures
 
-function seqFigure(goal: string, h: number, names: readonly string[], build: (i: number) => SeqRun, seconds: number, isDone: (i: number) => boolean, label: string) {
+function choice(goal: string, h: number, names: readonly string[], build: (i: number) => SeqRun, seconds: number, isDone: (i: number) => boolean, label: string) {
   return figure([goal], (ctx, t) => {
-    const f = frame(W, h, 3);
-    const g = svg('g');
-    f.svg.append(g);
     let at = 0;
-    let run = build(at);
-    let now = 0;
-    let view = sequenceView(g, { x: 0, y: 0, w: W, h, lanes: run.lanes, tMax: run.tMax, colors: SEQUENCE });
-    const show = () => {
-      view.draw(run.messages, run.marks, now);
-      const step = [...run.story].reverse().find((s) => s.at <= now);
-      f.readout.textContent = step ? step.text : run.story[0].text;
-      if (t.goal === goal && isDone(at) && now >= run.tMax - 10) t.done();
-    };
-    const time = slider('Time', 0, build(0).tMax, 2, 0, (v) => `${Math.round(v)} ms`, (v) => { now = v; show(); }, 'clock');
-    const choose = named(pick(names, 0, (i) => {
-      at = i;
-      run = build(i);
-      g.replaceChildren();
-      view = sequenceView(g, { x: 0, y: 0, w: W, h, lanes: run.lanes, tMax: run.tMax, colors: SEQUENCE });
-      show();
-    }), label);
-    f.controls.append(choose.node, player(time, ctx, { seconds }).node, time.node);
-    show();
-    return f.node;
+    const s = seqFigure(ctx, {
+      h, seconds, lines: 5,
+      script: () => build(at),
+      onTime: (now, run) => { if (t.goal === goal && isDone(at) && now >= run.tMax - 10) t.done(); },
+    });
+    s.f.controls.prepend(named(pick(names, 0, (i) => { at = i; s.redo(); }), label).node);
+    return s.f.node;
   });
 }
 
 export const FIGS = {
-  'conflicts-cart': seqFigure('kept', 380, RULES, (i) => cartRun(RULES[i]), 14, (i) => RULES[i] === 'Add and remove sets', 'Merge by:'),
-  'conflicts-edit': seqFigure('converge', 300, MODES, (i) => editRun(MODES[i]), 10, (i) => MODES[i] !== 'Apply as sent', 'Edits:'),
+  'conflicts-cart': choice('kept', 392, RULES, (i) => cartRun(RULES[i]), 11, (i) => RULES[i] === 'Add and remove sets', 'Merge by:'),
+  'conflicts-edit': choice('converge', 300, MODES, (i) => editRun(MODES[i]), 7, (i) => MODES[i] !== 'Apply as sent', 'Edits:'),
 };

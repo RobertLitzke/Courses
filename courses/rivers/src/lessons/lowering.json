@@ -613,8 +613,8 @@
         {
           "type": "interactive_diagram",
           "id": "lowering-outlet",
-          "caption": "A model of the lake and its two outlets, south (left) to north and west (right), heights above low tide in the Sound. The first slider runs the days after the cut opens; the second sets the level the locks hold Lake Union at. The inflow is a late summer's, and the cut's flow is set so the lake falls over about two months, as it did.",
-          "task": "Guess what happens to the Black River, then run the days until it stops",
+          "caption": "A model of the lake and its two outlets, south (left) to north and west (right), heights above low tide in the Sound. Each moving line is 5 m³/s, about 180 ft³/s, and the chart follows the flow out by each outlet. The first slider runs the days after the cut opens; the second sets the level the locks hold Lake Union at. The inflow is a late summer's, and the cut's flow is set so the lake falls over about two months, as it did.",
+          "task": "Run the days until the Black River stops",
           "goal": "dry",
           "aspect_ratio": 1.7
         },

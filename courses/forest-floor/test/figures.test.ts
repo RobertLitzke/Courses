@@ -60,7 +60,6 @@ describe('the figures', () => {
     expect(coreTemp(40)).toBeLessThan(40);
     expect(coreTemp(16, [14])).toBeGreaterThan(coreTemp(16));
     const f = FIGURES.heap(context(), 'turn');
-    guess(f.node, 'In the cooler outer layer');
     setSlider(f.node, 0, 14);
     click(f.node, 'Turn the heap');
     setSlider(f.node, 0, 45);
@@ -77,7 +76,7 @@ describe('the figures', () => {
     expect(payback(0, false)!).toBeLessThan(payback(0, true)!);
     expect(THRESHOLD).toBeCloseTo(28.6, 0);
     const f = FIGURES.borrow(context(), 'depth');
-    guess(f.node, 'In the top centimetre or two of soil');
+    guess(f.node, 'In the top centimeter or two of soil');
     click(f.node, 'Dug in');
     setSlider(f.node, 0, 18);
     await expect(f.done).resolves.toBeUndefined();

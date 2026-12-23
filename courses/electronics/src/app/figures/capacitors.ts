@@ -1,157 +1,80 @@
-// Lesson 6, things that take time: a capacitor charging through a resistor,
+// Lesson 6, things that take time: a capacitor
 // passing a wiggle and stopping the steady part, rolling off the highs as a
 // tone control, holding up a supply rail, a coil kicking back when its
-// current is cut, and a coupling capacitor that has shorted.
+// current is cut, and a coupling capacitor that has shorted. The lesson's first
+// figure, a capacitor filling through a resistor, is in rc-charge.ts.
 
 import { el, svg } from 'didactics/dom';
-import { line, polyline, small, type P } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import type { Part } from 'circuit-kit/parts';
-import { simulate, type Sim } from 'circuit-kit/sim';
+import { simulate } from 'circuit-kit/sim';
 import { solve } from 'circuit-kit/solve';
 import { wire } from '../circuit/build';
-import { schematic } from '../circuit/schematic';
+import { schematic, type Schematic } from '../circuit/schematic';
 import { si, volts } from '../circuit/units';
 import { hunt } from './bench';
+import { chipRow } from './chips';
 import { guess, stars } from './guess';
-import { animate, COL, figure, frame, slider } from './kit';
-import { capture, scope } from './scope';
+import { axes } from '../../../../../models/diagram-art/src/axes';
+import { animate, COL, figure, slider, type FigureContext } from './kit';
+import { deep, INK, LOOK, pad } from './look';
+import { capture, height, scope } from './scope';
 
 const farads = (f: number) => si(f, 'F');
-const seconds = (s: number) => si(s, 's');
 const hertz = (f: number) => si(f, 'Hz');
 const IN = '#5b9bd5';
-
-/** A row of chips, one picked, which calls `pick` with the chosen value. */
-function chipRow<T>(values: readonly T[], show: (v: T) => string, at: () => T, pick: (v: T) => void): HTMLElement {
-  const row = el('div.chips');
-  const paint = () => row.replaceChildren(...values.map((v) => el('button.chip', { type: 'button', className: v === at() ? 'chip on' : 'chip', onclick: () => { pick(v); paint(); } }, show(v))));
-  paint();
-  return row;
-}
-
-// ---------------------------------------------------------------------------
-// RC charging: guess the shape, then set R and C for a time constant of a second.
-
-const WINDOW_RC = 5;
-const RS = [1000, 4700, 10000, 47000, 100000];
-const CS = [1e-6, 10e-6, 22e-6, 47e-6, 100e-6];
-
-export const rcChargeFigure = figure(['tau'], (ctx, t) => {
-  const f = frame(400, 300, 4);
-  const bat = { id: 'bat', kind: 'source' as const, a: 'v9', b: 'gnd', volts: 9 };
-  const sw = { id: 'sw', kind: 'switch' as const, a: 'v9', b: 's', closed: false };
-  const r = { id: 'r', kind: 'resistor' as const, a: 's', b: 'c', ohms: 10000 };
-  const c = { id: 'c', kind: 'capacitor' as const, a: 'c', b: 'cb', farads: 10e-6 };
-  const w2 = wire('w2', 'cb', 'gnd');
-  const parts: Part[] = [bat, sw, r, c, w2];
-  const sch = schematic(ctx, [
-    { part: bat, path: [[40, 70], [40, 120]], tag: '9 V', tagSide: 'left' },
-    { part: sw, path: [[40, 70], [40, 24], [110, 24]] },
-    { part: r, path: [[110, 24], [200, 24], [260, 24], [260, 50]], tag: 'R', tagSide: 'right' },
-    { part: c, path: [[260, 50], [260, 120]], tag: 'C', tagSide: 'left' },
-    { part: w2, path: [[260, 120], [260, 136], [40, 136], [40, 120]] },
-  ], { topVolts: 9, typicalAmps: 0.0005, grounds: [[40, 136]] });
-  const scr = scope({ x: 14, y: 165, w: 372, h: 120, vmin: 0, vmax: 10, window: WINDOW_RC });
-  f.svg.append(sch.node, scr.node, small(300, 90, 'scope on C', { soft: true }));
-  let sim: Sim = simulate(parts);
-  let trace: number[] = [];
-  let guessed = false;
-  const combos = new Set<string>();
-  const earned = el('div');
-
-  const restart = () => {
-    sw.closed = guessed;
-    sim = simulate(parts);
-    trace = [sim.now.v.c];
-  };
-  const paint = () => {
-    const tau = r.ohms * c.farads;
-    if (!guessed) {
-      scr.hide('Guess first');
-      f.readout.textContent = 'A 9 V battery, a switch, a resistor and an empty capacitor. Close the switch and current flows into the capacitor, charging it up. How does its voltage rise?';
-      return;
-    }
-    scr.hide(null);
-    const ok = Math.abs(tau - 1) < 0.1;
-    if (ok) combos.add(`${r.ohms}:${c.farads}`);
-    f.readout.textContent =
-      `R x C = ${si(r.ohms, 'Ω')} x ${farads(c.farads)} = ${seconds(tau)}. In one time constant the capacitor charges 63% of the way (to 5.7 V), and in five time constants it is over 99% full. ` +
-      (ok ? 'A time constant of a second.' : 'Choose R and C so that it is one second.');
-    if (ok) {
-      earned.replaceChildren(stars([
-        { text: 'A time constant within 10% of a second', got: true },
-        { text: 'With a capacitor of 22 µF or less: small capacitors are cheaper', got: [...combos].some((k) => Number(k.split(':')[1]) <= 22e-6) },
-        { text: 'Found two different ways to make it', got: combos.size >= 2 },
-      ]));
-      t.done();
-    }
-  };
-  const q = guess({
-    question: 'Its voltage rises...',
-    options: ['fast at first, then slower and slower', 'steadily, in a straight line', 'all at once, straight to 9 V'],
-    answer: 0,
-    replies: [
-      'Right. As the capacitor fills, less voltage remains across the resistor, so the charging current slows down.',
-      'It would rise in a straight line if the current stayed constant, but as the capacitor fills, less voltage is left across the resistor and the current drops.',
-      'An empty capacitor has to fill, and the resistor limits how fast.',
-    ],
-    onLock: () => {
-      guessed = true;
-      knobs.hidden = false;
-      restart();
-      paint();
-    },
-  });
-  const tail = el('p.fig-hint');
-  const rRow = chipRow(RS, (v) => si(v, 'Ω'), () => r.ohms, (v) => { r.ohms = v; restart(); paint(); });
-  const cRow = chipRow(CS, farads, () => c.farads, (v) => { c.farads = v; restart(); paint(); });
-  const again = el('button.btn.btn-small.btn-ghost', { type: 'button', onclick: () => { restart(); paint(); } }, 'Empty it and charge again');
-  const knobs = el('div', { hidden: true }, rRow, cRow, el('div.fig-buttons', {}, again));
-  f.controls.append(q.node, knobs, tail, earned);
-
-  // The scope runs in real time, drawing the capacitor's voltage as it charges.
-  animate(f.svg, ctx, (dt) => {
-    if (!guessed) return;
-    if (sim.t < WINDOW_RC) {
-      sim.step(dt, 4);
-      trace.push(sim.now.v.c);
-      scr.draw([{ volts: trace, colour: COL.voltage, span: Math.min(1, sim.t / WINDOW_RC) }]);
-      scr.beam(Math.min(1, sim.t / WINDOW_RC));
-      tail.textContent = `${seconds(Math.min(sim.t, WINDOW_RC))} since the switch closed: C is at ${volts(sim.now.v.c)}, and ${si(sim.now.i.r, 'A')} flows in.`;
-    }
-    sch.show(sim.now);
-  });
-  sch.show(sim.now);
-  paint();
-  return f.node;
-});
 
 // ---------------------------------------------------------------------------
 // A coupling capacitor: what gets past?
 
+/**
+ * Keep the circuit beside the scope going, from its settled state, `rate`
+ * times life's own pace, so its marks run as its current does.
+ */
+function keepRunning(node: Element, ctx: FigureContext, parts: readonly Part[], sch: () => Schematic, rate: () => number): { again: () => void } {
+  let sim = simulate(parts, { settled: true });
+  const again = () => {
+    sim = simulate(parts, { settled: true });
+    sch().show(sim.now);
+  };
+  animate(node, ctx, (dt) => {
+    const r = rate();
+    if (r && dt > 0) sch().show(sim.step(dt * r, 3));
+  });
+  return { again };
+}
+
 const WINDOW_AC = 0.01;
 
 export const couplingFigure = figure(['reveal'], (ctx, t) => {
-  const f = frame(400, 280, 4);
+  const f = LOOK.frame(400, 296, 5);
   const sig = { id: 'sig', kind: 'source' as const, a: 'in', b: 'lift', volts: 0, wave: { shape: 'sine' as const, amp: 1, hz: 200 } };
   const lift = { id: 'lift', kind: 'source' as const, a: 'lift', b: 'gnd', volts: 4.5 };
   const w1 = wire('w1', 'in', 'ca');
-  const c = { id: 'c', kind: 'capacitor' as const, a: 'ca', b: 'out', farads: 1e-6 };
-  const r = { id: 'r', kind: 'resistor' as const, a: 'out', b: 'gnd', ohms: 100000 };
-  const parts: Part[] = [sig, lift, w1, c, r];
+  const c = { id: 'c', kind: 'capacitor' as const, a: 'ca', b: 'cb', farads: 1e-6 };
+  const r = { id: 'r', kind: 'resistor' as const, a: 'out', b: 'rb', ohms: 100000 };
+  const w2 = wire('w2', 'cb', 'out');
+  const w3 = wire('w3', 'rb', 'gnd');
+  const parts: Part[] = [sig, lift, w1, c, w2, r, w3];
   const sch = schematic(ctx, [
     { part: sig, path: [[40, 30], [40, 70]], tag: 'Signal', tagSide: 'left' },
     { part: lift, path: [[40, 70], [40, 112]], tag: '4.5 V', tagSide: 'left' },
-    { part: w1, path: [[40, 30], [40, 14], [170, 14], [170, 30]] },
-    { part: c, path: [[170, 30], [170, 112], [260, 112], [260, 70]], tag: 'C', tagSide: 'right' },
-    { part: r, path: [[260, 70], [260, 30], [330, 30], [330, 112]], tag: '100 kΩ', tagSide: 'right' },
-  ], { topVolts: 9, typicalAmps: 0.00001, grounds: [[40, 112], [330, 112]] });
-  const scr = scope({ x: 14, y: 140, w: 372, h: 125, vmin: -3, vmax: 7, window: WINDOW_AC });
-  f.svg.append(sch.node, scr.node, small(150, 50, 'in', { fill: IN, bold: true }), small(270, 92, 'out', { fill: COL.current, bold: true }));
+    { part: w1, path: [[40, 30], [40, 14], [110, 14], [110, 40], [160, 40]] },
+    { part: c, path: [[160, 40], [224, 40]] },
+    { part: w2, path: [[224, 40], [310, 40]] },
+    { part: r, path: [[310, 40], [310, 116]], tag: '100 kΩ', tagSide: 'left' },
+  ], { topVolts: 9, typicalAmps: 0.000005, grounds: [[40, 112], [310, 116]] });
+  const scr = scope({ x: 4, y: 152, w: 388, h: 138, vmin: -3, vmax: 7, window: WINDOW_AC, rows: 10 });
+  const live = svg('g');
+  f.svg.append(sch.node, scr.node, live, LOOK.ink(136, 30, 'in', { anchor: 'middle', color: LOOK.deep(IN) }), LOOK.ink(280, 30, 'out', { anchor: 'middle', color: deep('voltage') }));
   let guessed = false;
   let fresh = false;
 
+  // Slowed down, so the marks can be seen running to and fro on both sides of the gap.
+  const running = keepRunning(f.svg, ctx, parts, () => sch, () => (guessed ? 1 / 200 : 0));
+
   const paint = () => {
+    redraw(live, LOOK.ink(192, 72, `C ${farads(c.farads)}`, { anchor: 'middle' }), ...(guessed ? [LOOK.ink(192, 88, 'holds back 4.5 V', { anchor: 'middle', color: deep('voltage') })] : []));
     if (!guessed) {
       scr.hide('Guess first');
       f.readout.textContent = 'A 1 V wiggle riding on a steady 4.5 V goes into a capacitor. A capacitor is two plates with a gap between them, so no current can flow through it.';
@@ -159,7 +82,7 @@ export const couplingFigure = figure(['reveal'], (ctx, t) => {
     }
     scr.hide(null);
     const [vin, vout] = capture(parts, [(s) => s.v.ca, (s) => s.v.out], { window: WINDOW_AC, n: 240, settled: true, settle: 0.02 });
-    scr.draw([{ volts: vout, colour: COL.current, label: 'out' }, { volts: vin, colour: IN, ghost: true }]);
+    scr.draw([{ volts: vout, colour: COL.voltage, label: 'out' }, { volts: vin, colour: IN, ghost: true, label: 'in' }]);
     const size = (Math.max(...vout) - Math.min(...vout)) / 2;
     const mid = (Math.max(...vout) + Math.min(...vout)) / 2;
     f.readout.textContent =
@@ -167,6 +90,7 @@ export const couplingFigure = figure(['reveal'], (ctx, t) => {
       `Out comes a wiggle ${volts(size)} each way around ${volts(Math.abs(mid) < 0.05 ? 0 : mid)}: the steady 4.5 V stays behind on the capacitor. ` +
       (c.farads < 1e-7 ? 'This capacitor is too small to pass much of a note this low; make it smaller still and almost nothing gets through.' : 'Try a smaller capacitor.');
     fresh = false;
+    running.again();
   };
   const q = guess({
     question: 'What comes out past the capacitor?',
@@ -179,6 +103,7 @@ export const couplingFigure = figure(['reveal'], (ctx, t) => {
     ],
     onLock: () => {
       guessed = fresh = true;
+      sch.cover({});
       sizes.style.display = '';
       paint();
       t.done();
@@ -187,6 +112,8 @@ export const couplingFigure = figure(['reveal'], (ctx, t) => {
   const sizes = chipRow([1e-6, 10e-9, 1e-9], farads, () => c.farads, (v) => { c.farads = v; paint(); });
   sizes.style.display = 'none';
   f.controls.append(q.node, sizes);
+  // The colors and the marks would answer the question.
+  sch.cover({ colour: true, dots: true });
   sch.show(solve(parts));
   paint();
   return f.node;
@@ -202,7 +129,7 @@ const F_HI = 20000;
 const freqAt = (k: number) => Number((F_LO * (F_HI / F_LO) ** (k / 100)).toPrecision(2));
 
 export const lowpassFigure = figure(['corner'], (ctx, t) => {
-  const f = frame(400, 300, 4);
+  const f = LOOK.frame(400, 306, 4);
   const sig = { id: 'sig', kind: 'source' as const, a: 'in', b: 'gnd', volts: 0, wave: { shape: 'sine' as const, amp: 1, hz: 200 } };
   const r = { id: 'r', kind: 'resistor' as const, a: 'ra', b: 'out', ohms: R_LP };
   const c = { id: 'c', kind: 'capacitor' as const, a: 'out', b: 'cb', farads: C_LP };
@@ -210,29 +137,27 @@ export const lowpassFigure = figure(['corner'], (ctx, t) => {
   const w1 = wire('w1', 'in', 'ra');
   const parts: Part[] = [sig, w1, r, c, w2];
   const sch = schematic(ctx, [
-    { part: sig, path: [[30, 60], [30, 110]], tag: 'Signal', tagSide: 'left' },
-    { part: w1, path: [[30, 60], [30, 24], [50, 24]] },
-    { part: r, path: [[50, 24], [150, 24], [150, 50]], tag: '10 kΩ', tagSide: 'right' },
-    { part: c, path: [[150, 50], [150, 110]], tag: '10 nF', tagSide: 'left' },
-    { part: w2, path: [[150, 110], [150, 126], [30, 126], [30, 110]] },
-  ], { topVolts: 1, typicalAmps: 0.0001, grounds: [[30, 126]] });
+    { part: sig, path: [[32, 66], [32, 112]], tag: 'Signal', tagSide: 'left' },
+    { part: w1, path: [[32, 66], [32, 28], [56, 28]] },
+    { part: r, path: [[56, 28], [164, 28], [164, 60]], tag: '10 kΩ', tagSide: 'right' },
+    { part: c, path: [[164, 60], [164, 116]], tag: '10 nF', tagSide: 'right' },
+    { part: w2, path: [[164, 116], [164, 134], [32, 134], [32, 112]] },
+  ], { topVolts: 1, typicalAmps: 0.0001, grounds: [[32, 134]] });
   // The response: how much comes out, against frequency on a log scale.
-  const X0 = 230;
-  const X1 = 388;
-  const Y0 = 120;
-  const Y1 = 20;
-  const px = (hz: number) => X0 + (Math.log(hz / F_LO) / Math.log(F_HI / F_LO)) * (X1 - X0);
-  const py = (g: number) => Y0 - g * (Y0 - Y1);
+  const chart = axes(LOOK, { x: 232, y: 28, w: 154, h: 92,
+    across: { from: F_LO, to: F_HI, marks: [100, 1000, 10000].map((hz) => [hz, hertz(hz)] as const), log: true },
+    up: { from: 0, to: 1, marks: [[0, '0%'], [0.5, '50%'], [1, '100%']], name: 'how much comes out' } });
+  const corner71 = svg('path', { d: `M${chart.X(F_LO)},${chart.Y(0.707)} H${chart.X(F_HI)}`, stroke: INK, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
   const dots = svg('g');
-  const ticks: SVGElement[] = [];
-  for (const hz of [100, 1000, 10000]) ticks.push(line(px(hz), Y0, px(hz), Y0 + 4, COL.ink, 1), small(px(hz), Y0 + 14, hertz(hz), { anchor: 'middle', soft: true }));
-  const scr = scope({ x: 14, y: 160, w: 372, h: 125, vmin: -1.2, vmax: 1.2, window: 0.015 });
-  f.svg.append(sch.node, line(X0, Y0, X1, Y0, COL.ink, 1.4), line(X0, Y0, X0, Y1, COL.ink, 1.4), ...ticks,
-    line(X0, py(0.707), X1, py(0.707), COL.grid, 1, { 'stroke-dasharray': '3 3' }), small(X0 - 4, py(0.707) + 3, '71%', { anchor: 'end', soft: true }),
-    small(X0 - 4, Y1 + 3, '100%', { anchor: 'end', soft: true }), small((X0 + X1) / 2, Y1 - 6, 'how much comes out', { anchor: 'middle', soft: true }),
-    dots, scr.node, small(36, 40, 'in', { fill: IN, bold: true }), small(158, 44, 'out', { fill: COL.current, bold: true }));
+  const scr = scope({ x: 4, y: 164, w: 388, h: 136, vmin: -1.2, vmax: 1.2, window: 0.015 });
+  // The scope always shows three waves, so its time scale moves with the slider and is not written on it.
+  f.svg.append(sch.node, ...chart.ground, corner71, dots, LOOK.ink(chart.X(F_LO) + 5, chart.Y(0.707) + 15, '71%', { edge: LOOK.paper[0] }), scr.node,
+    LOOK.ink(32, 16, 'in', { color: LOOK.deep(IN) }), LOOK.ink(168, 18, 'out', { color: deep('voltage') }));
   const seen = new Map<number, number>();
   let found = false;
+
+  // One wave a second on the drawing, whatever the frequency.
+  const running = keepRunning(f.svg, ctx, parts, () => sch, () => 1 / sig.wave.hz);
 
   const paint = () => {
     const hz = sig.wave.hz;
@@ -240,18 +165,19 @@ export const lowpassFigure = figure(['corner'], (ctx, t) => {
     const [vin, vout] = capture(parts, [(s) => s.v.in, (s) => s.v.out], { window, n: 240, settled: true, settle: 10 * R_LP * C_LP });
     const gain = (Math.max(...vout) - Math.min(...vout)) / 2;
     seen.set(hz, gain);
-    scr.draw([{ volts: vout, colour: COL.current, label: 'out' }, { volts: vin, colour: IN, ghost: true }]);
-    dots.replaceChildren(
-      ...[...seen].map(([h, g]) => svg('circle', { cx: px(h), cy: py(g), r: h === hz ? 4 : 2.6, fill: h === hz ? COL.current : COL.soft })),
-      ...(found ? [polyline(Array.from({ length: 60 }, (_, k): P => { const h = F_LO * (F_HI / F_LO) ** (k / 59); return [px(h), py(1 / Math.hypot(1, h * 2 * Math.PI * R_LP * C_LP))]; }), COL.good, 1.4, { 'stroke-dasharray': '4 3' })] : []),
-    );
+    scr.draw([{ volts: vout, colour: COL.voltage, label: 'out' }, { volts: vin, colour: IN, ghost: true, label: 'in' }]);
     const corner = Math.abs(gain - 0.707) < 0.035;
     if (corner) found = true;
+    redraw(dots,
+      ...(found ? [chart.curve(Array.from({ length: 60 }, (_, k) => { const h = F_LO * (F_HI / F_LO) ** (k / 59); return [h, 1 / Math.hypot(1, h * 2 * Math.PI * R_LP * C_LP)] as const; }), COL.voltage)] : []),
+      ...[...seen].filter(([h]) => h !== hz).map(([h, g]) => svg('circle', { cx: chart.X(h), cy: chart.Y(g), r: 3.4, fill: deep('voltage') })),
+      pad(chart.X(hz), chart.Y(gain), COL.voltage));
     f.readout.textContent =
       `At ${hertz(hz)}, ${Math.round(gain * 100)}% of the wiggle gets through. ` +
       (corner
         ? 'This is the corner: from here up, every doubling of the frequency halves what gets through.'
         : gain > 0.9 ? 'Low notes pass almost untouched. Turn it up.' : gain > 0.707 ? 'It is starting to fall.' : 'That is past the corner; sweep back to find where 71% of the signal gets through.');
+    running.again();
     if (found) t.done();
   };
   f.controls.append(slider('Frequency', 0, 100, 1, 25, (k) => hertz(freqAt(k)), (k) => { sig.wave.hz = freqAt(k); paint(); }).node);
@@ -268,42 +194,53 @@ const WINDOW_DC = 0.0003;
 const DECOUPLE = [0, 1e-6, 10e-6, 100e-6, 1000e-6];
 
 export const decouplingFigure = figure(['hold'], (ctx, t) => {
-  const f = frame(400, 290, 4);
+  const f = LOOK.frame(400, 312, 4);
   const bat = { id: 'bat', kind: 'source' as const, a: 'v9', b: 'gnd', volts: 9 };
   const lead = wire('lead', 'v9', 'rail', 10);
-  const motor = { id: 'motor', kind: 'resistor' as const, a: 'rail', b: 'd', ohms: 100 };
+  const near = wire('near', 'rail', 'mid');
+  const on = wire('on', 'mid', 'far');
+  const motor = { id: 'motor', kind: 'resistor' as const, a: 'far', b: 'd', ohms: 100 };
   const fet = { id: 'fet', kind: 'mosfet' as const, type: 'n' as const, d: 'd', g: 'g', s: 'gnd', vth: 2, k: 0.5 };
   const drive = { id: 'drive', kind: 'source' as const, a: 'g', b: 'gnd', volts: 2.5, wave: { shape: 'square' as const, amp: 2.5, hz: 10000 } };
   const chip = { id: 'chip', kind: 'resistor' as const, a: 'rail', b: 'gnd', ohms: 10000 };
-  const cap = { id: 'cap', kind: 'capacitor' as const, a: 'rail', b: 'cb', farads: 100e-6 };
+  const cap = { id: 'cap', kind: 'capacitor' as const, a: 'mid', b: 'cb', farads: 100e-6 };
   const cw = wire('cw', 'cb', 'gnd');
-  const parts: Part[] = [bat, lead, motor, fet, drive, chip, cap, cw];
+  const parts: Part[] = [bat, lead, near, on, motor, fet, drive, chip, cap, cw];
   /** The capacitor chosen, 0 for none; with none, the part stays in the circuit but too small to matter. */
   let picked = 0;
-  const sch = schematic(ctx, [
-    { part: bat, path: [[30, 70], [30, 120]], tag: '9 V', tagSide: 'left' },
-    { part: lead, path: [[30, 70], [30, 24], [130, 24]] },
-    { part: chip, path: [[130, 24], [130, 100]] },
-    { part: motor, path: [[130, 24], [330, 24], [330, 60]], tag: 'Load', tagSide: 'right' },
-    { part: fet, at: [320, 96], leads: { d: [[330, 70], [330, 60]], g: [[294, 96], [270, 96]], s: [[330, 122], [330, 128]] } },
-    { part: drive, path: [[270, 96], [270, 136]], tag: 'on, off', tagSide: 'right' },
-  ], { topVolts: 9, typicalAmps: 0.05, grounds: [[30, 120], [130, 100], [270, 136], [330, 128]] });
-  const capDraw = schematic(ctx, [{ part: cap, path: [[185, 24], [185, 110]], tag: 'C', tagSide: 'left' }], { topVolts: 9, typicalAmps: 0.05, grounds: [[185, 110]] });
-  const scr = scope({ x: 14, y: 160, w: 372, h: 115, vmin: 7, vmax: 9.4, window: WINDOW_DC });
-  f.svg.append(sch.node, capDraw.node, scr.node, small(80, 16, 'long leads, 10 Ω', { anchor: 'middle', soft: true }), small(140, 70, 'chip', { soft: true }));
+  const holder = svg('g');
+  let sch = schematic(ctx, [], { topVolts: 9, typicalAmps: 0.05 });
+  const build = () => {
+    sch = schematic(ctx, [
+      { part: bat, path: [[26, 76], [26, 126]], tag: '9 V', tagSide: 'left' },
+      { part: lead, path: [[26, 76], [26, 30], [124, 30]] },
+      { part: chip, path: [[124, 30], [124, 122]], tag: 'Chip', tagSide: 'left' },
+      { part: near, path: [[124, 30], [206, 30]] },
+      ...(picked ? [{ part: cap, path: [[206, 30], [206, 122]] as [number, number][], tag: 'C', tagSide: 'left' as const }] : []),
+      { part: on, path: [[206, 30], [336, 30]] },
+      { part: motor, path: [[336, 30], [336, 78]], tag: 'Load', tagSide: 'left' },
+      { part: fet, at: [326, 104], leads: { d: [[336, 78], [336, 78]], g: [[300, 104], [276, 104]], s: [[336, 130], [336, 134]] } },
+      { part: drive, path: [[276, 104], [276, 146]] },
+    ], { topVolts: 9, typicalAmps: 0.05, grounds: [[26, 126], [124, 122], [276, 146], [336, 134], ...(picked ? [[206, 122]] as [number, number][] : [])] });
+    holder.replaceChildren(sch.node);
+  };
+  const scr = scope({ x: 4, y: 176, w: 388, h: 130, vmin: 7.8, vmax: 9.4, window: WINDOW_DC });
+  f.svg.append(holder, scr.node, LOOK.soft(75, 16, 'long leads, 10 Ω', { anchor: 'middle' }), LOOK.soft(260, 130, 'on, off', { anchor: 'end' }));
   let done = false;
   let smallest = Infinity;
   const earned = el('div');
 
+  // Slowed down until the load switches about once a second.
+  const running = keepRunning(f.svg, ctx, parts, () => sch, () => 1 / 10000);
+
   const paint = () => {
     cap.farads = picked || 1e-12;
-    capDraw.node.style.display = picked ? '' : 'none';
+    build();
     const [rail] = capture(parts, [(s) => s.v.rail], { window: WINDOW_DC, n: 240, settled: true, settle: picked ? 0.005 : 0.0002 });
-    scr.draw([{ volts: rail, colour: COL.voltage, label: 'chip\'s supply' }]);
+    scr.draw([{ volts: rail, colour: COL.voltage, label: 'the chip\'s supply' }]);
     const dip = Math.max(...rail) - Math.min(...rail);
-    const s = solve(parts);
-    sch.show(s);
-    capDraw.show(s);
+    redraw(scr.over, ...height(scr.X(0.96), scr.Y(Math.max(...rail)), scr.Y(Math.min(...rail)), `dips ${volts(dip)}`, { side: 'left', at: scr.Y(Math.min(...rail)) + 21 }));
+    running.again();
     f.readout.textContent =
       `Every time the load switches on, its current pulls voltage down across the lead resistance, and the chip's supply dips by ${volts(dip)}. ` +
       (!picked ? 'Put a capacitor across the supply, right by the chip.' : dip <= 0.1 ? 'The capacitor supplies the quick bursts of current locally and refills from the battery between pulses, so the chip\'s voltage barely dips.' : 'That helps, but the voltage still dips more than 0.1 V. Try a larger capacitor.');
@@ -329,7 +266,7 @@ const WINDOW_KB = 0.01;
 const SAMPLES_KB = 250;
 
 export const kickbackFigure = figure(['spike'], (ctx, t) => {
-  const f = frame(400, 280, 4);
+  const f = LOOK.frame(400, 306, 6);
   const bat = { id: 'bat', kind: 'source' as const, a: 'v12', b: 'gnd', volts: 12 };
   const sw = { id: 'sw', kind: 'switch' as const, a: 'v12', b: 'k', closed: true };
   // The air between the switch's contacts as they part: not drawn, but it is the only way left for the coil's current.
@@ -338,13 +275,14 @@ export const kickbackFigure = figure(['spike'], (ctx, t) => {
   const w2 = wire('w2', 'kb', 'gnd');
   const parts: Part[] = [bat, sw, gap, coil, w2];
   const sch = schematic(ctx, [
-    { part: bat, path: [[40, 70], [40, 120]], tag: '12 V', tagSide: 'left' },
-    { part: sw, path: [[40, 70], [40, 24], [110, 24]] },
-    { part: coil, path: [[110, 24], [220, 24], [220, 120]], tag: 'Relay coil', tagSide: 'right' },
-    { part: w2, path: [[220, 120], [220, 136], [40, 136], [40, 120]] },
-  ], { topVolts: 12, typicalAmps: 0.2, grounds: [[40, 136]] });
-  const scr = scope({ x: 14, y: 160, w: 372, h: 105, vmin: 0, vmax: 1200, window: WINDOW_KB });
-  f.svg.append(sch.node, scr.node, small(52, 52, '<- scope across the switch', { soft: true }));
+    { part: bat, path: [[60, 84], [60, 134]], tag: '12 V', tagSide: 'left' },
+    { part: sw, path: [[60, 84], [60, 30], [250, 30], [250, 44]] },
+    { part: coil, path: [[250, 44], [250, 126]], tag: 'Relay coil', tagSide: 'left' },
+    { part: w2, path: [[250, 126], [250, 148], [60, 148], [60, 134]] },
+  ], { topVolts: 12, typicalAmps: 0.2, grounds: [[60, 148]] });
+  const scr = scope({ x: 4, y: 184, w: 388, h: 116, vmin: 0, vmax: 1200, window: WINDOW_KB });
+  const spark = svg('g');
+  f.svg.append(sch.node, spark, scr.node, LOOK.ink(84, 61, 'Switch'), LOOK.soft(388, 177, 'volts across the switch', { anchor: 'end' }));
 
   const run = () => {
     sw.closed = true;
@@ -362,9 +300,20 @@ export const kickbackFigure = figure(['spike'], (ctx, t) => {
       }
       across.push(peak);
     }
+    // What little the spark's own path would still pass is left out.
+    sch.cover({ dots: true });
     sch.show(sim.now);
-    scr.draw([{ volts: across, colour: COL.power }]);
+    scr.draw([{ volts: across, colour: COL.voltage }]);
     const top = Math.max(...across);
+    const [opens, settled] = [scr.X(0.2), scr.X(1) - 6];
+    redraw(scr.over,
+      LOOK.ink(opens + 12, scr.Y(top) + 26, 'as the switch opens'),
+      LOOK.ink(opens + 12, scr.Y(top) + 8, `${volts(Math.round(top / 10) * 10)} for an instant`, { color: deep('voltage') }),
+      LOOK.ink(settled, scr.Y(12) - 9, 'then the battery’s 12 V', { anchor: 'end' }));
+    // The arc across the contacts as they part.
+    redraw(spark,
+      svg('path', { d: 'M49,51 l5,3 -1,-7 6,4 3,-6 2,6 7,-3 -3,6 6,3 -6,3 2,6 -6,-3 -3,6 -3,-6 -6,3 1,-6 -6,-2 Z', fill: COL.current, stroke: deep('power'), 'stroke-width': 1.5, 'stroke-linejoin': 'round' }),
+      LOOK.ink(84, 78, 'arcs as it opens', { color: deep('power') }));
     f.readout.textContent = `${q.reply()} For a few microseconds the collapsing magnetic field drives ${volts(Math.round(top / 10) * 10)} across the opening contacts, enough to strike an arc across the gap. Once the field's energy is spent, the open switch simply sits at the battery's 12 V. Those arcs pit switch contacts, and the voltage spike will destroy a transistor switch; lesson 8 adds a diode to stop it.`;
   };
   const q = guess({

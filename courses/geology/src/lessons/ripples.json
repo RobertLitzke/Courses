@@ -109,7 +109,7 @@
         {
           "type": "interactive_diagram",
           "id": "lake-missoula",
-          "caption": "Glacial Lake Missoula filling behind the ice dam, then draining across eastern Washington. The flood routes and timing are approximate.",
+          "caption": "Glacial Lake Missoula filling behind the ice dam, then draining across eastern Washington. The chart below the map follows the lake's level. The flood routes and timing are approximate.",
           "task": "Play the filling of the lake and the flood that follows",
           "goal": "drained",
           "aspect_ratio": 1.6

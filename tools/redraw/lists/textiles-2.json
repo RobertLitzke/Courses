@@ -1,0 +1,273 @@
+{
+ "title": "Fabric & Form, part 2",
+ "intro": "",
+ "items": [
+  {
+   "course": "textiles",
+   "lesson": "fast",
+   "id": "tshirt",
+   "title": "Where the price of a T-shirt goes",
+   "purpose": "Work out that the sewers' share is so small that tripling it barely moves the price, whichever way the cost is passed on.",
+   "now": "Every part of the price has its own named bar, so the thin strips can be read, and what the raise adds is picked out in orange.",
+   "states": [
+    "set(0,3)",
+    "set(0,5); click('Same percentage')"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "shrink",
+   "id": "prickle",
+   "title": "Why some wool prickles",
+   "purpose": "Work out that the average has to sit far below 30 microns, because it is the thick tail of the spread that pricks.",
+   "now": "Under the curve, forty fiber ends from the fleece now stand on the skin, and you can see which bend and which press in.",
+   "states": [
+    "click('About 21 µm'); click('Lock it in'); set(0,19)",
+    "click('About 21 µm'); click('Lock it in'); set(0,38)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "wrinkle",
+   "id": "crease",
+   "title": "How far a crease springs back",
+   "purpose": "Put the cloths in order by how far they spring back, and see the order follow the fiber.",
+   "now": "The strip springs open, and each cloth you try leaves its angle behind, so all five can be compared at once.",
+   "states": [
+    "click('Durable-press cotton')",
+    "for (const n of ['Cotton','Durable-press cotton','Wool','Polyester']) click(n)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "warm",
+   "id": "loft",
+   "title": "A layer of still air",
+   "purpose": "Work out how thick a layer brings the heat lost down to the heat a body makes.",
+   "now": "The layer sits on a ruler and shades from warm to cold, and the heat lost and the heat made are bars on one scale.",
+   "states": [
+    "click('About 2 cm'); click('Lock it in'); set(0,20)",
+    "click('About 2 cm'); click('Lock it in'); set(0,60); set(1,-30)",
+    "click('About 2 cm'); click('Lock it in'); set(0,0); set(1,-30)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "thread-count",
+   "id": "threads",
+   "title": "What a thread count counts",
+   "purpose": "Work out that the biggest numbers come from the way of counting, while the cloth stays as it was.",
+   "now": "One yarn is drawn large beside the label, so you can see it being counted as one or as three.",
+   "states": [
+    "click('Count each of 3 plies'); set(0,0.12)",
+    "set(0,0.08)",
+    "set(0,0.3)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "thread-count",
+   "id": "pile",
+   "title": "Plain weave, towelling and velvet",
+   "purpose": "See that both pile cloths have an extra warp, left in loops in one and cut in the other.",
+   "now": "The three cloths are drawn in yarn one above the other, so the extra warp stands out.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "stretch",
+   "id": "stretch",
+   "title": "Stretching and springing back",
+   "purpose": "Work out that stretching and springing back are two different things.",
+   "now": "The strips are knitted or woven cloth now, and a chart keeps what each cloth has kept, so all four can be compared.",
+   "states": [
+    "set(0,60); click('Jersey with 5% elastane'); set(0,60); click('Worn elastane'); set(0,60)",
+    "click('Woven cotton'); set(0,40)",
+    "set(0,60); click('Jersey with 5% elastane')"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "rain",
+   "id": "rain",
+   "title": "Rain out, sweat out",
+   "marquee": true,
+   "purpose": "Work out that a jacket keeps you dry only while it lets sweat out as fast as you make it.",
+   "now": "The shell is cut open so you can see what each kind is made of. Rain falls, vapor rises, and the sweat that cannot get out hangs inside as beads you can count.",
+   "states": [
+    "click('Climbing a hill'); await wait(3500)",
+    "click('Rubberized cotton'); await wait(3500)",
+    "click('Windproof only'); await wait(900)",
+    "click('Coated nylon'); await wait(2500)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "recycled",
+   "id": "reshred",
+   "title": "How much shredded fiber a yarn can carry",
+   "purpose": "Work out how short fibers pull the average down, and how much of them a yarn can carry.",
+   "now": "The fibers now stand in order of length with the average drawn across them, and below is the yarn they would make.",
+   "states": [
+    "click('About a quarter'); click('Lock it in'); set(0,0.2)",
+    "click('About a quarter'); click('Lock it in'); set(0,0.8); set(1,3)",
+    "click('About a quarter'); click('Lock it in'); set(0,0)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "felt",
+   "id": "fulling",
+   "title": "Rubbing wool into felt",
+   "marquee": true,
+   "purpose": "Work out that rubbing alone does nothing, and that heat, water and soap let it shrink and thicken the wool.",
+   "now": "You can rub the wool by hand. The mat shrinks and thickens as you work, and a chart keeps every bath you have tried.",
+   "states": [
+    "click('Dry'); for (let i=0;i<4;i++) click('Rub ten times'); click('Cold water'); for (let i=0;i<5;i++) click('Rub ten times'); click('Hot soapy water'); for (let i=0;i<4;i++) click('Rub ten times'); await wait(900)",
+    "for (let i=0;i<10;i++) click('Rub ten times'); await wait(900)",
+    "click('Dry'); click('Rub ten times'); await wait(900)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "lace",
+   "id": "bobbins",
+   "title": "Two moves make lace",
+   "marquee": true,
+   "purpose": "Find that two moves, each only a swap of neighbors, are enough to weave one pair of threads through another.",
+   "now": "Real threads and bobbins hang on a lace pillow, each move is seen happening, and a small plan shows which thread goes over.",
+   "states": [
+    "click('Cross'); click('Twist'); click('Cross'); await wait(700)",
+    "for (const m of ['Twist','Cross','Twist','Twist','Cross','Twist','Cross']) click(m); await wait(700)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "bayeux",
+   "id": "stitched",
+   "title": "Woven pictures and stitched ones",
+   "purpose": "See that in tapestry the colored yarn is the cloth, and in embroidery it lies on top of one.",
+   "now": "All three are drawn in yarn, so you can see which threads make the cloth and which lie on it.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "stocking-frame",
+   "id": "beard",
+   "title": "The bearded needle",
+   "purpose": "Work out why the beard has to close: only then can the old loop slide off over the hook that holds the new one.",
+   "now": "One large needle from the side shows the hook at work, and three from the front show the whole row moving at once.",
+   "states": [
+    "click('Next step'); await wait(900)",
+    "for (let i=0;i<2;i++) click('Next step'); await wait(900)",
+    "for (let i=0;i<3;i++) click('Next step'); await wait(900)",
+    "for (let i=0;i<4;i++) click('Next step'); await wait(900)",
+    "for (let i=0;i<5;i++) click('Next step'); await wait(900)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "kente",
+   "id": "strips",
+   "title": "Strips into a checkerboard",
+   "purpose": "Work out that the pattern belongs to the sewing, because every strip is the same and only its place changes.",
+   "now": "The patterned blocks and striped stretches are now easy to tell apart, so the checkerboard stands out when it forms.",
+   "states": [
+    "set(0,1)",
+    "set(0,0.5)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "aizome",
+   "id": "kimono",
+   "title": "One bolt, one kimono",
+   "purpose": "Match each piece to its place, and see that the pieces use the bolt up.",
+   "now": "The bolt is drawn to scale now, in two runs, and the pieces of the kimono have their true proportions.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "carpets",
+   "id": "knots",
+   "title": "Knots as pixels",
+   "purpose": "Work out that a smoother curve is paid for in knots, and so in days.",
+   "now": "Each knot is a tuft of pile, and a bar of working days grows with the detail.",
+   "states": [
+    "set(0,64)",
+    "set(0,100)",
+    "set(0,4)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "cut",
+   "id": "layout",
+   "title": "How much cloth a garment uses",
+   "purpose": "Work out that a closer fit, or a cut across the threads, is paid for in cloth.",
+   "now": "All four lie on one scale, and the share each one uses stays on show to compare.",
+   "states": [
+    "click('Tunic with gores')",
+    "click('Tunic with gores'); click('Fitted gown'); click('Bias-cut dress')",
+    "click('Fitted gown')"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "denim",
+   "id": "fade",
+   "title": "Why denim fades",
+   "marquee": true,
+   "purpose": "Work out that the white is there from the start, inside the yarn, and shows once wear goes deeper than the dye.",
+   "now": "You rub real-looking denim until its white core shows, and one yarn cut across shows how deep the wear has got.",
+   "states": [
+    "set(0,45)",
+    "set(0,70)",
+    "set(0,100)",
+    "set(0,100); click('Dyed right through')"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "wax-print",
+   "id": "waxprint",
+   "title": "Four steps of a wax print",
+   "purpose": "Work out why the pale parts stay pale, and where the fine blue veins in them come from.",
+   "now": "The four steps are larger, and the cracks run through the wax only, as they do in the cloth.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "corsets",
+   "id": "corset",
+   "title": "The parts of a corset",
+   "purpose": "See which part does which job: panels shape, bones spread the pull, the busk opens and the lacing draws it in.",
+   "now": "The corset has a true waisted shape in cotton, with its bones, steel busk and lacing each drawn as what they are.",
+   "states": []
+  },
+  {
+   "course": "textiles",
+   "lesson": "utility",
+   "id": "coupons",
+   "title": "A year of clothing coupons",
+   "purpose": "Work out how few new clothes a year's coupons came to.",
+   "now": "Each purchase crosses off its coupons in its own color, so a suit can be compared with a blouse.",
+   "states": [
+    "click(\"Man's suit · 26\"); click('Dress · 11'); click('Pair of shoes · 5'); click('Pair of stockings · 2')",
+    "for (const n of [\"Man's suit · 26\",\"Man's suit · 26\",'Dress · 11','Pair of shoes · 5',\"Woman's coat · 14\"]) click(n)"
+   ]
+  },
+  {
+   "course": "textiles",
+   "lesson": "styles",
+   "id": "trickle",
+   "title": "How fast fashion turns",
+   "purpose": "Work out why cheap clothes speed fashion up: copying reaches the half where the elite moves on sooner.",
+   "now": "A curve of copying now runs under the two rows of cloth, so you can see what sets off each new style.",
+   "states": [
+    "set(0,2)",
+    "set(0,0.25)"
+   ]
+  }
+ ]
+}

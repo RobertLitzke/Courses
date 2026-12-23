@@ -3,7 +3,7 @@
 // it is built on, and then three boards that don't work, to be found with a
 // meter and a budget of probes.
 
-import { el } from 'didactics/dom';
+import { el, svg } from 'didactics/dom';
 import type { Part } from 'circuit-kit/parts';
 import { solve } from 'circuit-kit/solve';
 import { OPEN, wire } from '../circuit/build';
@@ -11,9 +11,12 @@ import { boardView } from '../circuit/board';
 import { schematic, type Placement } from '../circuit/schematic';
 import { commonEmitter } from './amplifiers';
 import { hunt } from './bench';
-import { figure, frame, type FigureContext, type Task } from './kit';
+import { COL, figure, type FigureContext, type Task } from './kit';
+import { INK, LOOK } from './look';
 
-const SIZE: [number, number] = [400, 240];
+const SIZE: [number, number] = [400, 212];
+/** With room under the board for the meter. */
+const HUNT_SIZE: [number, number] = [400, 260];
 
 /** The stage: lesson 9's amplifier, and a red LED with its 1 kΩ resistor to show the power is on. */
 function stage() {
@@ -43,7 +46,7 @@ function stage() {
 // One circuit, two drawings: find the same point on each.
 
 export const twoViewsFigure = figure(['match'], (ctx, t) => {
-  const f = frame(SIZE[0], SIZE[1], 3);
+  const f = LOOK.frame(SIZE[0], SIZE[1], 4);
   const st = stage();
   let view: 'schematic' | 'board' = 'schematic';
   let found = false;
@@ -60,12 +63,18 @@ export const twoViewsFigure = figure(['match'], (ctx, t) => {
   const s = solve(st.parts);
   sch.show(s);
   brd.show(s);
-  f.svg.append(sch.node, brd.node);
+  // The junction, ringed on both drawings once it has been found on the board.
+  const [jx, jy] = st.places.flatMap((p) => ('path' in p && p.part.id === 'r2' ? [p.path[0]] : []))[0];
+  const ring = svg('g', { display: 'none', fill: 'none', 'pointer-events': 'none' },
+    svg('circle', { cx: jx, cy: jy, r: 13, stroke: INK, 'stroke-width': 5.5 }),
+    svg('circle', { cx: jx, cy: jy, r: 13, stroke: COL.current, 'stroke-width': 3 }));
+  f.svg.append(sch.node, brd.node, ring);
   const row = el('div.chips');
   const paint = (tapped?: string) => {
     sch.node.style.display = view === 'schematic' ? '' : 'none';
     brd.node.style.display = view === 'board' ? '' : 'none';
     row.replaceChildren(...(['schematic', 'board'] as const).map((v) => el('button.chip', { type: 'button', className: v === view ? 'chip on' : 'chip', onclick: () => { view = v; paint(); } }, v === 'schematic' ? 'Schematic' : 'Board')));
+    if (found) ring.removeAttribute('display');
     f.readout.textContent = found
       ? 'That\'s the base: the pad where R1, R2 and the transistor\'s middle leg all meet. Every wire on the schematic is a copper trace on the board, and every junction is where traces meet at a pad.'
       : view === 'schematic'
@@ -89,8 +98,8 @@ function boardHunt(ctx: FigureContext, t: Task, parts: Part[], places: Placement
     parts,
     places,
     schematic: { topVolts: 9, typicalAmps: 0.001, grounds },
-    size: SIZE,
-    face: [168, 186],
+    size: HUNT_SIZE,
+    face: [168, 200],
     board: true,
     ...o,
   });

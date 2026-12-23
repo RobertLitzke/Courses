@@ -123,7 +123,7 @@
         {
           "type": "interactive_diagram",
           "id": "datasets-bench",
-          "caption": "Twelve daily versions of the map, built three ways. Bars count wrong records in each published version; dots mark a region rebuilt and diffed that day, red when the diff found a difference.",
+          "caption": "Twelve daily versions of the map, built three ways. Bars count wrong records in each published version; an outlined region was rebuilt and compared that day, in red when the two differed.",
           "task": "Find the bug in the incremental job without reissuing anyone's IDs",
           "goal": "caught"
         },

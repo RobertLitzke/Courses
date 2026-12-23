@@ -5,9 +5,10 @@
 // the current label is derived.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small, still } from 'didactics/draw';
-import { COL, figure, frame, named, pick, slider, tint } from './kit';
-import { drawBoard, type BoardBox, type BoardWire } from './limiter';
+import { line } from 'didactics/draw';
+import { board, key, panel, type Spot, type Way } from './board-art';
+import { COL, figure, named, pick, slider, type ColorKey } from './kit';
+import { card, deep, LOOK, TONE } from './look';
 
 // ---------------------------------------------------------------------------
 // The labelling line.
@@ -85,58 +86,53 @@ const count = (n: number) => Math.round(n).toLocaleString('en-US');
 
 export const FIGS = {
   'labels-bench': figure(['trusted'], (_ctx, t) => {
-    const W = 600;
-    const H = 250;
-    const f = frame(W, H, 3);
+    const f = LOOK.frame(400, 280, 5);
     const g = svg('g');
-    const bars = svg('g');
-    f.svg.append(g, bars);
-    f.readout.style.whiteSpace = 'pre-line';
+    f.svg.append(g);
     const o: LabelChoices = { overlap: 1, skipAbove: 1, ambiguity: 0.3, audit: false };
     let moved = false;
+    /** The error axis, 0 to 12%. */
+    const [x0, x1] = [110, 384];
+    const X = (v: number) => x0 + (Math.min(v, 0.12) / 0.12) * (x1 - x0);
     const paint = () => {
       const r = outcome(o);
       const sk = skipped(o.skipAbove);
-      const boxes: BoardBox[] = [
-        { id: 'items', x: 62, y: 60, label: 'New items', sub: '1,000', shape: 'pill', color: 'request', w: 100 },
-        { id: 'model', x: 200, y: 60, label: 'Model pre-labels', sub: 'with a confidence', color: 'model', w: 120 },
-        { id: 'people', x: 360, y: 30, label: `${o.overlap} labeller${o.overlap > 1 ? 's' : ''} each`, sub: o.overlap === 2 ? 'expert settles disputes' : o.overlap === 3 ? 'majority wins' : 'one answer', color: 'busy', stack: o.overlap > 1, w: 130 },
-        { id: 'labels', x: 530, y: 60, label: 'Labels', sub: 'to training and evaluation', shape: 'store', color: 'data', w: 120, h: 40 },
-        { id: 'audit', x: 360, y: 104, label: 'Random audit', sub: '2% re-labelled by experts', color: 'answer', faded: !o.audit, w: 130 },
+      const spots: Spot[] = [
+        { id: 'items', kind: 'client', x: 40, y: 82, name: 'New items', sub: '1,000' },
+        { id: 'model', kind: 'server', x: 142, y: 82, made: 'model', name: 'Model\'s labels', sub: 'and confidence', windows: [1] },
+        { id: 'people', kind: 'server', x: 262, y: 54, name: `${o.overlap} labeller${o.overlap > 1 ? 's' : ''} each`, sub: o.overlap === 2 ? 'expert settles disputes' : o.overlap === 3 ? 'majority wins' : 'one answer', words: 'above', windows: Array.from({ length: o.overlap }, () => 1) },
+        { id: 'labels', kind: 'store', x: 356, y: 82, w: 50, h: 34, made: 'data', name: 'Labels', sub: ['to training,', 'evaluation'] },
+        { id: 'audit', kind: 'server', x: 230, y: 160, made: 'answer', name: 'Random audit', sub: '2% re-labelled by experts', words: 'left', windows: [o.audit ? 1 : 0], faded: !o.audit },
       ];
-      const wires: BoardWire[] = [
-        { from: 'items', to: 'model', weight: 0.3, color: 'request' },
-        { from: 'model', to: 'people', text: `${Math.round((1 - sk.share) * 100)}%`, weight: 0.3 * (1 - sk.share) + 0.02, color: 'busy' },
-        { from: 'people', to: 'labels', weight: 0.25, color: 'write' },
-        { from: 'model', to: 'labels', text: sk.share ? `${Math.round(sk.share * 100)}% skip people` : '', weight: 0.3 * sk.share, color: 'model', faded: !sk.share, lift: -40 },
-        { from: 'labels', to: 'audit', weight: 0.08, color: 'answer', faded: !o.audit, dashed: true },
+      const ways: Way[] = [
+        { from: 'items', to: 'model', weight: 0.6, color: 'request' },
+        { from: 'model', to: 'people', via: [[196, 76], [196, 52]], text: `${Math.round((1 - sk.share) * 100)}%`, at: [188, 48, 'end'], weight: 0.6 * (1 - sk.share), color: 'busy' },
+        { from: 'people', to: 'labels', via: [[310, 52], [310, 74]], weight: 0.6 * (1 - sk.share), color: 'busy' },
+        ...(sk.share ? [{ from: 'model', to: 'labels', via: [[196, 90], [196, 118], [310, 118], [310, 92]], text: `${Math.round(sk.share * 100)}% skip people`, at: [253, 108], weight: 0.6 * sk.share, color: 'model' } as Way] : []),
+        { from: 'labels', to: 'audit', via: [[391, 82], [391, 160]], weight: 0.06, color: 'answer', faded: !o.audit, dashed: true },
       ];
-      drawBoard(g, boxes, wires);
-      // Two bars: the error the team measures, and the true error, split by where it comes from.
-      const parts: SVGElement[] = [];
-      const x0 = 150;
-      const scale = (W - x0 - 30) / 0.12;
-      const row = (y: number, name: string, segs: [number, string, string][]) => {
-        parts.push(label(14, y + 12, name, { size: 'note', bold: true }));
-        let x = x0;
+      const more: SVGElement[] = [panel(x0, 194, x1 - x0, 50)];
+      for (const v of [0, 0.03, 0.06, 0.09, 0.12]) more.push(line(X(v), 194, X(v), 244, TONE.ink, 0.8, { opacity: 0.18 }), LOOK.soft(X(v), 257, `${Math.round(v * 100)}%`, { anchor: v === 0.12 ? 'end' : 'middle' }));
+      const row = (y: number, name: string, segs: readonly (readonly [number, ColorKey])[]) => {
+        more.push(LOOK.ink(12, y + 13, name));
+        let at = 0;
         for (const [v, col] of segs) {
-          const w = Math.min(v, 0.12) * scale;
-          parts.push(svg('rect', { x, y, width: Math.max(0, w), height: 16, fill: tint(col, 0.6) }));
-          x += w;
+          if (v > 0) more.push(svg('rect', { x: X(at), y, width: Math.max(0, X(at + v) - X(at)), height: 18, fill: COL[col] }));
+          at += v;
         }
-        const total = segs.reduce((s, [v]) => s + v, 0);
-        parts.push(small(Math.min(x, W - 60) + 6, y + 12, pc(total), { bold: true }));
+        const inside = X(at) > 340;
+        more.push(LOOK.ink(X(at) + (inside ? -6 : 6), y + 13.5, pc(at), { anchor: inside ? 'end' : 'start', color: inside ? '#ffffff' : TONE.ink }));
       };
-      row(160, 'Measured error', [[r.measuredErr, o.audit ? COL.answer : COL.soft, '']]);
-      row(188, 'True error', [[r.fromLabelers, COL.busy, ''], [r.fromAmbiguity, COL.error, ''], [r.fromModel, COL.model, '']]);
-      const key: [string, string][] = [['labellers\' slips', COL.busy], ['same wrong reading', COL.error], ['model labels unseen', COL.model]];
-      key.forEach(([text, col], i) => parts.push(svg('rect', { x: x0 + i * 140, y: 218, width: 10, height: 10, fill: tint(col, 0.6) }), small(x0 + 14 + i * 140, 227, text)));
-      redraw(bars, ...parts);
+      // The error the team measures, and the true one, split by where it comes from.
+      row(199, 'Measured error', [[r.measuredErr, o.audit ? 'answer' : 'soft']]);
+      row(222, 'True error', [[r.fromLabelers, 'busy'], [r.fromAmbiguity, 'error'], [r.fromModel, 'model']]);
+      more.push(line(X(0.03), 188, X(0.03), 244, TONE.ink, 1.3, { 'stroke-dasharray': '5 4' }), ...key(12, 274, 'own slips', COL.busy), ...key(92, 274, 'same wrong reading', COL.error), ...key(242, 274, 'model labels, unseen', COL.model));
+      board(g, spots, ways, ...more);
       f.readout.textContent = [
         `${count(r.costPer1000)} labeller-minutes per 1,000 labels: about ${count(r.perDay)} labels a day from 300 labellers.`,
         o.audit ? `The audit measures ${pc(r.measuredErr)} wrong, which is the true figure.` : `Gold questions report ${pc(r.measuredErr)} wrong; the true figure is ${pc(r.trueErr)}.`,
         r.fromAmbiguity > r.fromLabelers ? 'Most errors are agreed on: labellers share one wrong reading of the guideline.' : r.fromModel > r.fromLabelers ? 'Most errors are the model\'s own labels, accepted without anyone looking.' : 'Most errors are individual slips, which overlap and adjudication can catch.',
-      ].join('\n');
+      ].join(' ');
       if (moved && o.audit && r.trueErr <= 0.03 && r.perDay >= 33_000) t.done();
     };
     const overlap = named(pick(['1', '2', '3'], 0, (i) => { o.overlap = (i + 1) as 1 | 2 | 3; moved = true; paint(); }), 'Labelers per item:');
@@ -149,32 +145,27 @@ export const FIGS = {
   }),
 
   'labels-record': () => {
-    const W = 600;
-    const H = 236;
-    const s = still(W, H);
-    const g = svg('g');
-    s.svg.append(g);
-    const parts: SVGElement[] = [];
-    parts.push(label(14, 20, 'Label events for one item (frame 88213, box 4), oldest first', { size: 'note', bold: true }));
-    const cols = [14, 92, 180, 254, 350, 500];
-    const head = ['When', 'Who', 'Guideline', 'Pre-label shown', 'Label', 'Kind'];
-    head.forEach((h, i) => parts.push(small(cols[i], 40, h, { bold: true, soft: true })));
-    const rows: [string, string, string, string, string, string, string][] = [
-      ['3 Mar 10:02', 'labeller 141', 'v12', 'cyclist 0.71', 'cyclist', 'label', COL.busy],
-      ['3 Mar 10:04', 'labeller 208', 'v12', 'cyclist 0.71', 'pedestrian', 'label', COL.busy],
-      ['3 Mar 15:30', 'expert 9', 'v12', 'none', 'pedestrian', 'adjudication', COL.answer],
-      ['20 Apr 09:12', 'policy', 'v13', 'none', 'pedestrian with bicycle', 'reclassified', COL.clock],
+    const s = LOOK.still(400, 334);
+    const parts: SVGElement[] = [LOOK.ink(12, 20, 'One item, frame 88213, box 4: its label events'), LOOK.soft(388, 38, 'oldest first', { anchor: 'end' })];
+    const rows: readonly (readonly [string, string, string, string, string, string, ColorKey])[] = [
+      ['3 Mar 10:02', 'labeller 141', 'guideline v12', 'was shown "cyclist 0.71"', 'cyclist', 'label', 'busy'],
+      ['3 Mar 10:04', 'labeller 208', 'guideline v12', 'was shown "cyclist 0.71"', 'pedestrian', 'label', 'busy'],
+      ['3 Mar 15:30', 'expert 9', 'guideline v12', 'was shown nothing', 'pedestrian', 'adjudication', 'answer'],
+      ['20 Apr 09:12', 'policy', 'guideline v13', 'was shown nothing', 'pedestrian with bicycle', 'reclassified', 'clock'],
     ];
-    rows.forEach((r, i) => {
-      const y = 50 + i * 26;
-      parts.push(svg('rect', { x: 8, y, width: W - 16, height: 22, rx: 3, fill: tint(r[6], 0.08) }));
-      r.slice(0, 6).forEach((c, j) => parts.push(small(cols[j], y + 15, c, { fill: j === 4 ? r[6] : COL.ink, bold: j === 4 })));
+    rows.forEach(([when, who, rule, shown, said, kind, col], i) => {
+      const y = 46 + i * 50;
+      parts.push(card(12, y, 376, 42, 'soft'), svg('rect', { x: 12, y, width: 5, height: 42, fill: COL[col] }),
+        LOOK.soft(26, y + 17, when), LOOK.ink(108, y + 17, who), LOOK.ink(380, y + 17, said, { as: 'title', anchor: 'end', color: deep(col) }),
+        LOOK.soft(26, y + 34, `${rule}, ${shown}`), LOOK.soft(380, y + 34, kind, { anchor: 'end' }));
     });
-    parts.push(svg('rect', { x: 8, y: 168, width: W - 16, height: 56, rx: 6, fill: tint(COL.data, 0.1), stroke: COL.data }));
-    parts.push(label(20, 188, 'The current label, derived from the events:', { size: 'note', bold: true, fill: COL.data }));
-    parts.push(small(20, 206, 'pedestrian with bicycle (guideline v13, from the expert\'s decision, reclassified by policy).'));
-    parts.push(small(20, 220, 'Nothing above is ever edited; a new guideline adds events and the view is computed again.', { soft: true }));
-    redraw(g, ...parts);
+    const y = 256;
+    parts.push(
+      svg('path', { d: `M200,${y - 14}V${y - 6}`, stroke: COL.data, 'stroke-width': 2.6 }), svg('path', { d: `M200,${y}l-7,-9h14Z`, fill: COL.data }),
+      card(12, y, 376, 70, 'data'),
+      LOOK.ink(24, y + 18, 'The current label, worked out from the events'), LOOK.ink(24, y + 37, 'pedestrian with bicycle', { as: 'title', color: deep('data') }), LOOK.soft(380, y + 37, 'guideline v13', { anchor: 'end' }),
+      LOOK.soft(24, y + 56, 'No event is ever edited; a new guideline adds events.'));
+    s.svg.append(...parts);
     return { node: s.node };
   },
 };

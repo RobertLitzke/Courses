@@ -2,8 +2,12 @@
 // year of bare fallow, across the rainfall of eastern Washington.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { wheat } from './crops';
+import { COL, figure, guessFirst, slider } from './kit';
+import { INK, LOOK } from './look';
+import { plot, soil } from './plate';
 
 const W = 400;
 
@@ -31,29 +35,37 @@ export const PLACES = [
   { name: 'Pullman', rain: 53 },
 ];
 
+/** What the reader should work out: a crop needs some water before it makes any grain, so where rain is scarce one crop on two years' water beats two crops on one year's each. */
 export const fallowFigure = figure(['both'], (_ctx, t) => {
-  const f = frame(W, 240, 3);
+  const f = LOOK.frame(W, 342, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let rain = 40;
   let sawDry = false;
   let sawWet = false;
+  const a = axes(LOOK, { x: 40, y: 38, w: 346, h: 138, across: { from: 15, to: 65, marks: [20, 30, 40, 50, 60], name: 'rain, cm a year' }, up: { from: 0, to: 12, marks: [0, 4, 8, 12] } });
   const paint = () => {
     const shown = open();
-    const a = axes({ x: 46, y: 30, w: 330, h: 160, xmin: 15, xmax: 65, ymin: 0, ymax: 12, xticks: [20, 30, 40, 50, 60], yticks: [0, 4, 8, 12], xlabel: 'rain, cm a year', ylabel: 'grain over two years, t/ha', ink: COL.ink, grid: COL.grid });
     const xs = Array.from({ length: 51 }, (_, i) => 15 + i);
     const now = twoYears(rain);
+    // A year's field: how tall the wheat is follows the grain it makes.
+    const plot2 = (x: number, year: string, t2: number | null) => [
+      ...soil(x, 296, 84, 10),
+      ...(t2 === null ? Array.from({ length: 7 }, (_, i) => svg('path', { d: `M${x + 6 + i * 12},301 q3,-5 6,0`, stroke: INK, 'stroke-width': 1, fill: 'none' })) : shown ? wheat(Array.from({ length: 6 }, (_, i) => ({ x: x + 8 + i * 13, y: 296, h: 12 + Math.min(6, t2) * 4.4, head: 0.45 + Math.min(6, t2) * 0.09, lean: 2 })), false) : []),
+      soft(x + 42, 320, year, { anchor: 'middle' }), ...(shown ? [ink(x + 42, 335, t2 === null ? 'bare' : `${t2.toFixed(1)} t/ha`, { anchor: 'middle' })] : []),
+    ];
     redraw(g,
-      ...a.parts,
-      a.path(xs.map((r) => [r, twoYears(r).annual] as const), COL.leaf, 2.2),
-      a.path(xs.map((r) => [r, twoYears(r).fallow] as const), COL.soil, 2.2, { 'stroke-dasharray': '6 3' }),
-      ...PLACES.map((p) => small(a.X(p.rain), 44, p.name, { anchor: 'middle', soft: true })),
-      ...PLACES.map((p) => svg('line', { x1: a.X(p.rain), y1: 48, x2: a.X(p.rain), y2: 190, stroke: COL.grid, 'stroke-width': 1 })),
-      shown ? svg('line', { x1: a.X(rain), y1: 30, x2: a.X(rain), y2: 190, stroke: COL.water, 'stroke-width': 1.5 }) : null,
-      shown ? svg('circle', { cx: a.X(rain), cy: a.Y(now.annual), r: 4, fill: COL.leaf }) : null,
-      shown ? svg('circle', { cx: a.X(rain), cy: a.Y(now.fallow), r: 4, fill: COL.soil }) : null,
-      ...legend(50, 236, [{ text: 'wheat every year', color: COL.leaf }, { text: 'fallow, then wheat', color: COL.soil }]),
-      label(376, 20, 'A model.', { anchor: 'end' }),
+      ink(12, 22, 'Grain over two years, t/ha'),
+      ...a.ground,
+      ...PLACES.flatMap((p) => [svg('path', { d: `M${a.X(p.rain)},38 V176`, stroke: INK, 'stroke-width': 1.2, 'stroke-dasharray': '2 3', opacity: 0.55 }), soft(a.X(p.rain) + 5, 52, p.name)]),
+      ...(shown ? [
+        ...plot(a, xs.map((r) => [r, twoYears(r).annual] as const), COL.leaf), ...plot(a, xs.map((r) => [r, twoYears(r).fallow] as const), COL.autumn),
+        svg('path', { d: `M${a.X(rain)},38 V176`, stroke: deep(COL.water), 'stroke-width': 2 }),
+        a.dot(rain, now.annual, COL.leaf, 5), a.dot(rain, now.fallow, COL.autumn, 5),
+      ] : [soft(213, 112, 'guess first', { anchor: 'middle' })]),
+      ink(12, 236, 'Wheat every year', { color: deep(COL.leaf) }), ink(208, 236, 'Fallow, then wheat', { color: deep(COL.autumn) }),
+      ...plot2(8, 'year 1', now.annual / 2), ...plot2(100, 'year 2', now.annual / 2), ...plot2(208, 'year 1', null), ...plot2(300, 'year 2', now.fallow),
     );
     if (!shown) return;
     if (rain < crossover - 2) sawDry = true;

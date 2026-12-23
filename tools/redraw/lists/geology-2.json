@@ -1,0 +1,367 @@
+{
+ "title": "Geology, part 2",
+ "intro": "Twenty-nine figures of the geology course, redrawn on its pale limestone ground, with a few painted scenes.",
+ "items": [
+  {
+   "course": "geology",
+   "lesson": "basalt",
+   "id": "furnace",
+   "title": "A melt cooling",
+   "purpose": "See that the same melt becomes glass, fine basalt or coarse gabbro, depending only on how long it takes to cool.",
+   "now": "The close-up shows the grains as they grow in the melt, and a scale of cooling times under it names the rock each one makes.",
+   "states": [
+    "click('Black glass'); click('Lock it in'); ",
+    "click('Black glass'); click('Lock it in'); set(0,7)",
+    "click('Black glass'); click('Lock it in'); set(0,12.5)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "basalt",
+   "id": "columns",
+   "title": "Cracks in a lava flow",
+   "marquee": true,
+   "purpose": "See that cracks which start as an irregular net settle into six-sided columns as they work down into the flow.",
+   "now": "Now a painted block of the flow with the cracks running down it, so the six-sided columns can be seen growing out of the net.",
+   "states": [
+    "set(0,4)",
+    "set(0,12)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "basalt",
+   "id": "bio",
+   "title": "James Hutton",
+   "purpose": "Meet the person: who he was and what he worked out.",
+   "now": "The portrait card stands on the course's pale limestone.",
+   "states": []
+  },
+  {
+   "course": "geology",
+   "lesson": "barrow",
+   "id": "burial",
+   "title": "A rock taken down",
+   "purpose": "Read a rock's depth and heat off the minerals in it: follow the dot through the fields as it is buried.",
+   "now": "The way the rock has come stays on the chart as a solid line, so its depth and heat can be read back.",
+   "states": [
+    "set(0,10)",
+    "set(0,20)",
+    "set(0,30); set(1,8)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "barrow",
+   "id": "squeeze",
+   "title": "Mud under pressure",
+   "purpose": "See that flakes turn to lie across the squeeze, and that heat grows them, so the rock splits along them.",
+   "now": "The squeeze is shown by arrows, and the flakes turn and grow across it until the rock splits along them.",
+   "states": [
+    "set(0,50)",
+    "set(0,100)",
+    "set(0,100); set(1,100)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "barrow",
+   "id": "roots",
+   "title": "The roots of a mountain belt",
+   "purpose": "Work out how a rock that formed 25 km down can lie at the surface: the top wears off and the root floats up.",
+   "now": "The belt is cut away to scale, with the buried rock followed from the root to the surface.",
+   "states": [
+    "set(0,200)",
+    "set(0,600)",
+    "set(0,1000)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "families",
+   "id": "conditions",
+   "title": "What heat and depth do to a rock",
+   "purpose": "Predict what a rock becomes at a given heat and depth, and see that granite and mudstone melt before basalt.",
+   "now": "Each band of the chart names what the rock does there, and the rock itself is drawn beside it.",
+   "states": [
+    "click('Granite'); click('Lock it in'); set(0,25); set(1,500)",
+    "click('Granite'); click('Lock it in'); set(0,25); set(1,750)",
+    "click('Granite'); click('Lock it in'); click('Basalt'); set(0,30); set(1,300)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "families",
+   "id": "igneous-grid",
+   "title": "Igneous rocks in a grid",
+   "purpose": "Name an igneous rock from two things: how fast it cooled and what the melt was made of.",
+   "now": "Every rock is drawn with grains that lock together, in a grid of how fast it cooled against what the melt was made of.",
+   "states": []
+  },
+  {
+   "course": "geology",
+   "lesson": "families",
+   "id": "bowen",
+   "title": "The order minerals appear",
+   "purpose": "See that the first crystals take the iron and magnesium away, so the melt left behind drifts toward granite.",
+   "now": "The minerals now hang on a true scale of temperature beside the chamber, so you see when each one starts and stops.",
+   "states": [
+    "set(0,1100)",
+    "set(0,900)",
+    "set(0,690)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "rivers",
+   "id": "race",
+   "title": "River against ridge",
+   "marquee": true,
+   "purpose": "Work out that a river keeps its course only if it cuts down as fast as the ridge rises, and that its lead only buys time.",
+   "now": "Repainted in the course's evening light, with the lead, the canyon and the gap each measured on the scene.",
+   "states": [
+    "set(0,0.6); set(1,0.3); set(2,200); set(3,0.5)",
+    "set(0,0.6); set(1,0.6); set(2,600); set(3,1)",
+    "set(0,1.2); set(1,0.3); set(2,200); set(3,1)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "rivers",
+   "id": "knick",
+   "title": "A step climbing a river",
+   "purpose": "See that a fall in base level steepens the river's mouth first, and that the steep step then travels upstream.",
+   "now": "The river's profile has a height and distance scale, and a measure shows how far the step has climbed.",
+   "states": [
+    "set(0,60)",
+    "set(0,60); set(1,30)",
+    "set(0,60); set(1,120)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "rivers",
+   "id": "saw",
+   "title": "A river and a rising ridge",
+   "purpose": "Watch when a river saws through a rising ridge and when it goes round.",
+   "now": "The same sand table in the land's own colors, with the river and the ridge named on it.",
+   "states": [
+    "set(0,80)",
+    "set(0,150); await wait(1500)",
+    "set(1,1); set(0,150); await wait(1500)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "pacemaker",
+   "id": "orbit",
+   "title": "Tilt, stretch and timing",
+   "purpose": "Work out which tilt, stretch and closest month together give a cold northern summer, the kind that lets snow last.",
+   "now": "The sunshine is a reading on one scale that marks where snow lasts and where ice sheets melt back.",
+   "states": [
+    "set(0,24.5); set(1,0.05)",
+    "set(0,22.1); set(1,0.05)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "pacemaker",
+   "id": "record",
+   "title": "A cycle laid over the record",
+   "purpose": "Find the cycle that fits the deep-sea record, and see that it changed from 41,000 to about 100,000 years.",
+   "now": "A second chart keeps the score of every length you try, so the best one shows up as a peak.",
+   "states": [
+    "set(0,100)",
+    "click('1.2 to 2 million years ago'); set(0,41)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "pacemaker",
+   "id": "cycles",
+   "title": "Orbit, sunshine and ice",
+   "purpose": "Compare three rhythms on one clock: the orbit, the summer sunshine it gives, and the ice.",
+   "now": "The orbit sits above two charts that share one clock, and playing uncovers the curves.",
+   "states": [
+    "set(0,300)",
+    "set(0,800)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "steno",
+   "id": "settle",
+   "title": "Layers settling",
+   "purpose": "See that sediment fills hollows first, so layers end up level whatever the floor was like.",
+   "now": "The layers are laid in washes that fill the hollows, with the floor's bumps left in view.",
+   "states": [
+    "click('They follow the bumps'); click('Lock it in'); set(0,3)",
+    "click('They follow the bumps'); click('Lock it in'); set(1,100); set(0,8)",
+    "click('They follow the bumps'); click('Lock it in'); set(1,0); set(0,8)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "steno",
+   "id": "tooth",
+   "title": "A tongue stone and a tooth",
+   "purpose": "See the likeness that convinced Steno: one shape, one size, the same saw edge, one of them in rock.",
+   "now": "The two teeth are drawn larger, side by side, with the parts they share named.",
+   "states": []
+  },
+  {
+   "course": "geology",
+   "lesson": "slides",
+   "id": "bluff",
+   "title": "A bluff through a wet winter",
+   "purpose": "Work out that a bluff fails when rain comes faster than the ground can drain, not from the total rain.",
+   "now": "The water held in the sand is drawn in the bluff itself, and a chart sets it against the level where the slope fails.",
+   "states": [
+    "click('The steady winter'); click('Lock it in'); set(1,100)",
+    "click('The steady winter'); click('Lock it in'); click('Same total, in two stormy fortnights'); set(1,26)",
+    "click('The steady winter'); click('Lock it in'); click('Same total, in two stormy fortnights'); set(1,60)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "fill",
+   "id": "liquefy",
+   "title": "Shaken fill",
+   "purpose": "See why loose wet fill flows when shaken and dense soil does not: water pressure climbs until it carries the weight.",
+   "now": "Both boxes sit side by side with a gauge of water pressure under each, so the fill can be seen losing its grip.",
+   "states": [
+    "click('Nothing different: sand is sand'); click('Lock it in'); set(0,0.25); set(1,8)",
+    "click('Nothing different: sand is sand'); click('Lock it in'); set(0,0.25); set(1,30)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "feeder-bluffs",
+   "id": "drift-cell",
+   "title": "A bluff that feeds a beach",
+   "purpose": "Work out that beach sand travels, so walling off its source starves the beach down the shore, not the one in front.",
+   "now": "Waves and sand now travel along the shore, and a dashed line keeps the beach as it would be without the bulkhead.",
+   "states": [
+    "click('Nothing: the bulkhead only changes that one property'); click('Lock it in'); set(2,30)",
+    "click('Nothing: the bulkhead only changes that one property'); click('Lock it in'); click('Built'); set(2,30)",
+    "click('Nothing: the bulkhead only changes that one property'); click('Lock it in'); click('Built'); set(0,-35); set(2,60)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "ripples",
+   "id": "ice-dam",
+   "title": "A lake behind an ice dam",
+   "marquee": true,
+   "purpose": "Work out that the dam gives way before the lake reaches its top, because ice floats: the lake need only be nine-tenths as deep.",
+   "now": "Now a painted scene without a guess: the lake climbs toward the line where the ice floats, then the dam breaks up and the water tears out.",
+   "states": [
+    "set(1,24)",
+    "set(1,46)",
+    "set(1,50)",
+    "set(1,50); await wait(700)",
+    "set(1,70); await wait(4500)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "ripples",
+   "id": "lake-missoula",
+   "title": "Lake Missoula fills and drains",
+   "purpose": "See how large the lake was, and that the flood crossed eastern Washington in days.",
+   "now": "A chart of the lake's level under the map shows decades of filling against two days of emptying.",
+   "states": [
+    "set(0,49.5)",
+    "set(0,60)",
+    "set(0,100)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "rhythmites",
+   "id": "flood-beds",
+   "title": "Forty beds, forty floods",
+   "purpose": "Work out that burrows and clean ash between beds need years of dry ground, so each bed is its own flood.",
+   "now": "A close-up beside the pile shows the sand, silt, burrows and ash that were too small to see before.",
+   "states": [
+    "click('Nothing: burrows can form underwater'); click('Lock it in'); set(0,40); set(1,12)",
+    "click('Nothing: burrows can form underwater'); click('Lock it in'); set(0,40); set(1,40)",
+    "click('Nothing: burrows can form underwater'); click('Lock it in'); set(0,0); set(1,40)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "osceola",
+   "id": "lahar",
+   "title": "A lahar down the White River",
+   "purpose": "See that how far a lahar gets depends on its volume, and that one the size of the Osceola reaches where people live now.",
+   "now": "A strip under the map lays the valley out straight, so the front can be read against each town. The question no longer vanishes when the map loads.",
+   "states": [
+    "click('No, it stopped in the mountains'); click('Lock it in'); set(1,60)",
+    "click('No, it stopped in the mountains'); click('Lock it in'); set(1,240)",
+    "click('No, it stopped in the mountains'); click('Lock it in'); set(0,990); set(1,240)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "highlands",
+   "id": "magma-ocean",
+   "title": "An ocean of melt",
+   "marquee": true,
+   "purpose": "See that whether a crystal sinks or floats depends on its density against the melt, so feldspar gathers as a white crust on top.",
+   "now": "Now a painted scene without a guess, with a scale of densities that shows why each crystal sinks or floats.",
+   "states": [
+    "set(0,40)",
+    "set(0,88)",
+    "set(0,100)",
+    "set(0,96); set(1,2.6)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "moon-origin",
+   "id": "moon-mix",
+   "title": "What the Moon is made of",
+   "purpose": "See the puzzle: a Moon made mostly of a Mars-like impactor would not match the samples, so either share or difference must be small.",
+   "now": "The Moon is a pie of its two sources, and a second scale six times wider shows the narrow band the samples allow.",
+   "states": [
+    "set(0,5)",
+    "set(0,70); set(1,0.02)"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "core",
+   "id": "rays",
+   "title": "A shadow cast by the core",
+   "purpose": "Work out from the shadow that the Earth has a slower core, and how big: size and speed each move where the shadow starts.",
+   "now": "The rays stand on a dark ground with the shadow marked along the surface and its angle named.",
+   "states": [
+    "set(0,3480)",
+    "set(0,3480); set(1,14)",
+    "set(0,3480); click('S waves')"
+   ]
+  },
+  {
+   "course": "geology",
+   "lesson": "core",
+   "id": "earth",
+   "title": "Layers to scale",
+   "purpose": "Compare the thickness of crust, mantle, outer and inner core.",
+   "now": "The layers are drawn glowing on a dark ground, each with the depth of its boundary.",
+   "states": []
+  },
+  {
+   "course": "geology",
+   "lesson": "lehmann",
+   "id": "inner-core",
+   "title": "Waves inside the shadow",
+   "purpose": "See that a small faster core inside the liquid one bends waves into the shadow, which is how Lehmann found it.",
+   "now": "Only the rays that enter the inner core are lit, so the ones that reach into the shadow stand out.",
+   "states": [
+    "set(0,1220)",
+    "set(0,400)"
+   ]
+  }
+ ]
+}

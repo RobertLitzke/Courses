@@ -3,5 +3,40 @@
     "description": true,
     "added": "2026-12-01",
     "what": "the course's catalog description (course.json summary), new"
+  },
+  {
+    "lesson": "bands",
+    "added": "2026-12-23",
+    "what": "the readout and guess text of the figure `ruler`",
+    "notes": [
+      "Redrawn: heights to the new barnacle line and to today's high tide are both shown after the guess.",
+      "American spelling: meter, centimeters."
+    ]
+  },
+  {
+    "lesson": "lifted",
+    "added": "2026-12-23",
+    "what": "the task and readout of the figure `lift`",
+    "notes": [
+      "The guess is gone: the figure is now played with. The task asks for a lift under a meter and one of 2 m or more.",
+      "Check the wording for the day after the lift."
+    ]
+  },
+  {
+    "lesson": "sunk",
+    "added": "2026-12-23",
+    "what": "the readout of the figure `marsh`",
+    "notes": [
+      "The run before the current one stays as a dotted curve.",
+      "American spelling: gray."
+    ]
+  },
+  {
+    "lesson": "next",
+    "added": "2026-12-23",
+    "what": "the readout of the figure `cycle`",
+    "notes": [
+      "It now says marsh \"was never lost\" when the drop leaves the surface high enough for marsh plants."
+    ]
   }
 ]

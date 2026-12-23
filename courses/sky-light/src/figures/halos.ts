@@ -4,10 +4,12 @@
 // paths; and a corona against a 22° halo round the Moon.
 
 import { svg } from 'didactics/dom';
-import { label, line, polyline, redraw, small, still } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import type { P } from 'didactics/draw';
-import { COL, figure, frame, slider, toggles } from './kit';
+import { glowLine, pathOf } from '../../../../models/diagram-art/src/lines';
+import { figure, slider, toggles } from './kit';
 import { chaAltitude, czaAltitude, iceIndex, prismMin, sundogAzimuth, waveColour } from './light';
+import { INK, LIGHT, LOOK, WARM, blend, clip, halo, sky } from './look';
 
 const rad = Math.PI / 180;
 const deg = 180 / Math.PI;
@@ -40,17 +42,23 @@ export function halosShown(h: number, tumbling: boolean, plates: boolean): strin
   return out;
 }
 
+// What the reader should work out: which halos show depends on two things,
+// whether the crystals tumble or lie flat, and how high the Sun is.
 export const crystalSkyFigure = figure(['no-arcs', 'no-sundogs'], (_ctx, t) => {
-  const f = frame(400, 400, 4);
+  const f = LOOK.frame(400, 392, 5);
   const g = svg('g');
-  f.svg.append(g);
   let h = 15;
   let wobble = 2;
   let tumbling = true;
   let plates = true;
   const cx = 200;
-  const cy = 200;
-  const Rp = 180;
+  const cy = 188;
+  const Rp = 178;
+  const dome = clip(svg('circle', { cx, cy, r: Rp }));
+  const paintSky = sky(400, 392, ['#4a62ac', '#5f7cc0', '#8f9fd2'], 0.1);
+  f.svg.append(dome.node, svg('g', { 'clip-path': dome.path }, paintSky, g),
+    svg('circle', { cx, cy, r: Rp, fill: 'none', stroke: INK.ink, 'stroke-width': 5 }),
+    LOOK.ink(cx, 386, 'horizon, toward the Sun', { anchor: 'middle' }));
   /** The fisheye: the zenith in the middle, the horizon round the edge, the Sun's direction straight down. */
   const proj = (v: V): P | null => {
     const alt = Math.asin(Math.max(-1, Math.min(1, v[2]))) * deg;
@@ -81,41 +89,68 @@ export const crystalSkyFigure = figure(['no-arcs', 'no-sundogs'], (_ctx, t) => {
     const has = (n: string) => shown.includes(n);
     const sun = proj(dir(h, 0))!;
     const parts: (SVGElement | null)[] = [];
-    if (has('46° halo')) for (const r of ring(prismMin(N, 90))) parts.push(polyline(r, '#ffffff', 2.5, { opacity: 0.35 }));
-    if (has('22° halo')) {
-      for (const r of ring(prismMin(NR))) parts.push(polyline(r, waveColour(640), 2.5, { opacity: 0.7 }));
-      for (const r of ring(prismMin(N) + 0.6)) parts.push(polyline(r, '#ffffff', 3, { opacity: 0.75 }));
+    const names: SVGElement[] = [];
+    const name = (x: number, y: number, text: string, o: { anchor?: 'start' | 'middle' | 'end'; color?: string } = {}) => names.push(LOOK.cream(x, y, text, { edge: '#35488a', ...o }));
+    const band = (pts: P[], color: string, width: number, on: number) => svg('path', { d: pathOf(pts), fill: 'none', stroke: color, 'stroke-width': width, opacity: on, 'stroke-linecap': 'round' });
+    // Inside the 22° ring the sky is a little darker, as it is in a real one.
+    if (has('22° halo')) for (const r of ring(prismMin(NR))) parts.push(svg('path', { d: pathOf(r), fill: '#3c549e', opacity: 0.35 }));
+    parts.push(halo(sun[0], sun[1], 34, LIGHT, 1.6));
+    if (has('46° halo')) {
+      for (const r of ring(prismMin(N, 90) + 0.6)) parts.push(band(r, '#ffffff', 5, 0.14), band(r, '#ffffff', 2, 0.42));
+      const y = sun[1] - (prismMin(N, 90) / 90) * Rp + 17;
+      if (h > 50) name(sun[0] - 84, sun[1] + 30, '46° halo');
+      else name(sun[0], y > cy - 12 && y < cy + 20 ? cy + 24 : y, '46° halo', { anchor: 'middle' });
     }
-    if (has('parhelic circle')) parts.push(polyline(level(h, -180, 180), '#ffffff', 1.5, { opacity: 0.5 }));
+    if (has('22° halo')) {
+      for (const r of ring(prismMin(N) + 1.6)) parts.push(band(r, '#ffffff', 8, 0.2));
+      for (const r of ring(prismMin(N) + 0.6)) parts.push(band(r, '#ffffff', 3, 0.85));
+      for (const r of ring(prismMin(NR) - 0.4)) parts.push(band(r, '#e8694a', 2.2, 0.9));
+      name(sun[0], sun[1] + (h > 50 ? 32 : -28), '22° halo', { anchor: 'middle' });
+    }
+    if (has('parhelic circle')) {
+      parts.push(band(level(h, -180, 180), '#ffffff', 1.6, 0.6));
+      const top = cy - ((90 - h) / 90) * Rp;
+      name(cx, h < 12 ? top + 17 : top - 7, 'parhelic circle', { anchor: 'middle' });
+    }
     if (has('sundogs')) {
       for (const sgn of [-1, 1]) {
         const az = sundogAzimuth(h, N);
-        const [pr, pw] = [proj(dir(h, sgn * sundogAzimuth(h, NR)))!, proj(dir(h, sgn * (az + 1.2)))!];
-        parts.push(svg('ellipse', { cx: pr[0], cy: pr[1], rx: 4, ry: 4 + wobble * 1.4, fill: waveColour(640), opacity: 0.85 }));
-        parts.push(svg('ellipse', { cx: pw[0], cy: pw[1], rx: 5, ry: 4 + wobble * 1.4, fill: '#ffffff', opacity: 0.85 }));
+        const [pr, pw] = [proj(dir(h, sgn * sundogAzimuth(h, NR)))!, proj(dir(h, sgn * (az + 1.6)))!];
+        const tall = 4.4 + wobble * 1.4;
+        parts.push(halo(pw[0], pw[1], 16, '#ffffff', 1.3));
+        parts.push(svg('ellipse', { cx: pw[0], cy: pw[1], rx: 5.4, ry: tall, fill: '#ffffff' }));
+        parts.push(svg('ellipse', { cx: pr[0], cy: pr[1], rx: 3.6, ry: tall, fill: '#ee7650' }));
+        name(pw[0] + sgn * 8, pw[1] - tall - 7, 'sundog', { anchor: 'middle' });
       }
     }
-    if (has('circumzenithal arc')) for (const [nm, n] of [[650, NR], [550, N], [450, NB]] as const) parts.push(polyline(level(czaAltitude(h, n), -45, 45), waveColour(nm), 3.2, { opacity: 0.9 }));
-    if (has('circumhorizontal arc')) for (const [nm, n] of [[650, NR], [550, N], [450, NB]] as const) parts.push(polyline(level(chaAltitude(h, n), -55, 55), waveColour(nm), 3.2, { opacity: 0.9 }));
+    const rainbow = (at: (h: number, n: number) => number, half: number) => ([[650, NR], [580, iceIndex(580)], [520, iceIndex(520)], [450, NB]] as const).map(([nm, n], i) => band(level(at(h, n) + (1.5 - i) * -0.5, -half, half), waveColour(nm), 3, 0.95));
+    if (has('circumzenithal arc')) {
+      parts.push(...rainbow(czaAltitude, 45));
+      const r = ((90 - czaAltitude(h, N)) / 90) * Rp;
+      name(cx + r * 0.7 + 9, cy + r * 0.7 - 2, 'circumzenithal arc');
+    }
+    if (has('circumhorizontal arc')) {
+      parts.push(...rainbow(chaAltitude, 55));
+      name(cx, cy + ((90 - chaAltitude(h, N)) / 90) * Rp + 19, 'circumhorizontal arc', { anchor: 'middle' });
+    }
     if (has('sun pillar') && wobble > 0.5) {
       const top = proj(dir(Math.min(89, h + wobble * 2), 0))!;
-      parts.push(line(sun[0], sun[1], top[0], top[1], '#ffe9c2', 5, { opacity: 0.6, 'stroke-linecap': 'round' }));
+      parts.push(glowLine(`M${sun.join(',')} L${top.join(',')}`, '#ffe9c2', 4, 0.9));
+      name(sun[0] + 12, sun[1] - 4, 'pillar');
     }
     redraw(
       g,
-      svg('circle', { cx, cy, r: Rp, fill: '#5b8fcf' }),
-      svg('circle', { cx, cy, r: Rp, fill: 'none', stroke: COL.land, 'stroke-width': 6 }),
       ...parts.filter((p): p is SVGElement => !!p),
-      svg('circle', { cx: sun[0], cy: sun[1], r: 6, fill: '#fffbe8' }),
-      svg('circle', { cx, cy, r: 2, fill: COL.paper }),
-      small(cx + 5, cy - 4, 'zenith', { fill: COL.paper }),
-      label(cx, 396, 'horizon, toward the Sun', { anchor: 'middle', size: 'small' }),
+      svg('circle', { cx: sun[0], cy: sun[1], r: 7, fill: '#fffbe8' }),
+      svg('path', { d: `M${cx - 5},${cy} h10 M${cx},${cy - 5} v10`, stroke: INK.cream, 'stroke-width': 1.3 }),
+      LOOK.cream(cx - 10, cy + 4, 'zenith', { as: 'note', edge: '#35488a', anchor: 'end' }),
+      ...names,
     );
     const missing: string[] = [];
-    if (plates && !has('circumzenithal arc')) missing.push(`No circumzenithal arc: light entering a plate's top meets the side face ${czaInside(h).toFixed(0)}° from straight on, past ice's ${CRITICAL.toFixed(0)}°, and is reflected back inside.`);
-    if (plates && !has('circumhorizontal arc') && h > 32) missing.push(`No circumhorizontal arc: light entering a side meets the bottom face ${chaInside(h).toFixed(0)}° from straight on, past ${CRITICAL.toFixed(0)}°.`);
-    if (plates && !has('sundogs')) missing.push('No sundogs: with the Sun this high, light cannot leave the far side face.');
-    f.readout.textContent = `Sun ${h}° up. ${shown.length ? `Showing: ${shown.join(', ')}.` : 'No crystals, no halos.'} ${missing.join(' ')}`;
+    if (plates && !has('circumzenithal arc')) missing.push(`No circumzenithal arc: light in at a plate's top meets its side ${czaInside(h).toFixed(0)}° from straight on. Past ${CRITICAL.toFixed(0)}° ice reflects it back inside.`);
+    if (plates && !has('circumhorizontal arc') && h > 32) missing.push(`No circumhorizontal arc: light in at a side meets the bottom ${chaInside(h).toFixed(0)}° from straight on.`);
+    if (plates && !has('sundogs')) missing.push('No sundogs: light cannot leave the far side.');
+    f.readout.textContent = shown.length ? `Sun ${h}° up. ${missing.length ? missing.join(' ') : `Showing: ${shown.filter((n) => n !== 'sun pillar' || wobble > 0.5).join(', ')}.`}` : `Sun ${h}° up. No crystals, no halos.`;
     if (t.goal === 'no-arcs' && plates && !has('circumzenithal arc') && !has('circumhorizontal arc')) t.done();
     if (t.goal === 'no-sundogs' && plates && !has('sundogs')) t.done();
   };
@@ -129,47 +164,91 @@ export const crystalSkyFigure = figure(['no-arcs', 'no-sundogs'], (_ctx, t) => {
   return f.node;
 });
 
-/** One flat plate seen from above and from the side, with its three light paths. */
+type Pair = readonly [number, number];
+/** A ray in the plane bent at a face with outward normal `n`, from index `a` to `b`. */
+function bend(d: Pair, n: Pair, a: number, b: number): Pair {
+  const c = -(d[0] * n[0] + d[1] * n[1]);
+  const k = Math.sqrt(1 - (a / b) ** 2 * (1 - c * c));
+  return [(a / b) * d[0] + ((a / b) * c - k) * n[0], (a / b) * d[1] + ((a / b) * c - k) * n[1]];
+}
+
+/** One flat plate seen from above and from the side, with its three light paths, each at its least bend and drawn with the true angles. */
 export function plateStill() {
-  const st = still(400, 250);
-  const hex = (x: number, y: number, r: number) => Array.from({ length: 6 }, (_, k) => [x + r * Math.cos((k * Math.PI) / 3), y + r * Math.sin((k * Math.PI) / 3)].join(',')).join(' ');
-  const ice = { fill: COL.ice, 'fill-opacity': 0.35, stroke: COL.water, 'stroke-width': 1.5 };
+  const [W, H] = [400, 334];
+  const st = LOOK.still(W, H);
+  const [tint, edge] = ['#7da9dc', '#33578f'];
+  const go = (p: Pair, d: Pair, k: number): Pair => [p[0] + d[0] * k, p[1] + d[1] * k];
+  const cast = (from: Pair, into: Pair, faceIn: Pair, faceOut: Pair, across: number, long: number) => {
+    const lines = ([[650, NR, '#d0453a'], [450, NB, '#3a63c8']] as const).map(([, n, color]) => {
+      const inside = bend(into, faceIn, 1, n);
+      const hit = go(from, inside, across / (inside[0] * faceOut[0] + inside[1] * faceOut[1]));
+      return { color, hit, end: go(hit, bend(inside, [-faceOut[0], -faceOut[1]], n, 1), long) };
+    });
+    const start = go(from, into, -long);
+    const red = lines[0];
+    return [
+      ...lines.map((l) => svg('path', { d: `M${from.join(',')} L${l.hit.join(',')} L${l.end.join(',')}`, fill: 'none', stroke: l.color, 'stroke-width': 2.4, 'stroke-linejoin': 'round' })),
+      svg('path', { d: `M${start.join(',')} L${from.join(',')}`, stroke: '#ffffff', 'stroke-width': 5 }), svg('path', { d: `M${start.join(',')} L${from.join(',')}`, stroke: LOOK.deep('#d9a521'), 'stroke-width': 2.4 }),
+      svg('path', { d: `M${red.hit.join(',')} L${go(red.hit, into, long * 0.8).join(',')}`, stroke: INK.ink, 'stroke-width': 1.3, 'stroke-dasharray': '4 4', opacity: 0.7 }),
+    ];
+  };
+  const rad60 = (k: number) => (k * Math.PI) / 3;
+  // From above: a hexagon with two faces 60° apart, turned so that the light crosses it level.
+  const [HX, HY, HR] = [96, 142, 58];
+  const corner = (k: number): Pair => [HX + HR * Math.cos(rad60(k)), HY + HR * Math.sin(rad60(k))];
+  const normal = (deg60: number): Pair => [Math.cos((deg60 * Math.PI) / 180), Math.sin((deg60 * Math.PI) / 180)];
+  const [nIn, nOut] = [normal(150), normal(30)];
+  const apothem = HR * Math.cos(Math.PI / 6);
+  const inAt: Pair = [HX + nIn[0] * apothem, HY + nIn[1] * apothem];
+  const half = (prismMin(N) / 2) * rad;
+  const across = (n: Pair, from: Pair) => apothem - ((from[0] - HX) * n[0] + (from[1] - HY) * n[1]);
+  const sixty = cast(inAt, [Math.cos(half), -Math.sin(half)], nIn, nOut, across(nOut, inAt), 48);
+  // From the side: a flat slab, light in at the top and out at a side, and in at a side and out at the bottom.
+  const slab = (x: number, y: number) => svg('rect', { x, y, width: 118, height: 34, fill: tint, 'fill-opacity': 0.45, stroke: edge, 'stroke-width': 1.6 });
+  const [SX, S1, S2] = [214, 74, 224];
+  const low = 22 * rad;
+  const high = 68 * rad;
   st.svg.append(
-    small(100, 18, 'From above: a 60° prism', { anchor: 'middle', bold: true }),
-    svg('polygon', { points: hex(100, 115, 70), ...ice }),
-    polyline([[10, 95], [62, 85], [138, 110], [190, 140]], waveColour(620), 2),
-    small(100, 210, 'side faces → sundogs', { anchor: 'middle' }),
-    small(300, 18, 'From the side: 90° prisms', { anchor: 'middle', bold: true }),
-    svg('rect', { x: 220, y: 95, width: 160, height: 34, ...ice }),
-    polyline([[240, 50], [262, 95], [380, 118], [398, 108]], waveColour(470), 2),
-    small(300, 80, 'top → side: circumzenithal arc', { anchor: 'middle' }),
-    polyline([[398, 150], [380, 112], [310, 129], [290, 175]], waveColour(560), 2),
-    small(300, 190, 'side → bottom: circumhorizontal arc', { anchor: 'middle' }),
-    small(300, 230, 'Each plate falls flat, so every plate turns the light the same way.', { anchor: 'middle', soft: true }),
+    LOOK.ink(12, 24, 'From above', { as: 'title' }), LOOK.soft(12, 40, 'side faces 60° apart'),
+    svg('polygon', { points: Array.from({ length: 6 }, (_, k) => corner(k).map((v) => v.toFixed(1)).join(',')).join(' '), fill: tint, 'fill-opacity': 0.45, stroke: edge, 'stroke-width': 1.6 }),
+    ...sixty,
+    LOOK.soft(12, 72, 'dashed: if it were not bent'),
+    LOOK.ink(12, 246, 'side to side: sundogs'), LOOK.soft(12, 262, 'bent sideways by 22° or more'),
+    svg('path', { d: `M198,16 V${H - 16}`, stroke: INK.ink, 'stroke-width': 0.8, opacity: 0.3 }),
+    LOOK.ink(SX, 24, 'From the side', { as: 'title' }), LOOK.soft(SX, 40, 'faces 90° apart'),
+    slab(SX, S1), ...cast([SX + 104, S1], [Math.cos(low), Math.sin(low)], [0, -1], [1, 0], 14, 58),
+    LOOK.ink(SX, 144, 'top to side:'), LOOK.ink(SX, 159, 'circumzenithal arc'), LOOK.soft(SX, 175, 'a low Sun, about 22° up'),
+    slab(SX, S2), ...cast([SX, S2 + 20], [Math.cos(high), Math.sin(high)], [-1, 0], [0, 1], 14, 38),
+    LOOK.ink(SX + 48, 288, 'side to bottom:'), LOOK.ink(SX + 48, 303, 'circumhorizontal arc'), LOOK.soft(SX + 48, 319, 'a high Sun, about 68°'),
+    LOOK.soft(12, 296, 'Every plate falls flat, so'), LOOK.soft(12, 311, 'all bend light the same way.'),
   );
   return { node: st.node };
 }
 
 /** A corona and a 22° halo round the Moon, at the same scale. */
 export function ringsStill() {
-  const st = still(400, 260);
-  const S = 4.6;
-  const moon = (x: number) => svg('circle', { cx: x, cy: 120, r: 0.26 * S * 2, fill: '#fffbe8' });
-  const corona = [[3.2, 470], [3.8, 560], [4.4, 650]].map(([a, nm]) => svg('circle', { cx: 100, cy: 120, r: a * S, fill: 'none', stroke: waveColour(nm), 'stroke-width': 2, opacity: 0.8 }));
+  const [W, H, Y, S] = [400, 304, 118, 4.6];
+  const st = LOOK.still(W, H, LOOK.dusk);
+  const moon = (x: number) => [halo(x, Y, 13, '#fff3d0', 2), svg('circle', { cx: x, cy: Y, r: 0.26 * S * 2, fill: '#fffbe8' })];
+  const corona = [[3.1, 470], [3.5, 520], [3.9, 580], [4.4, 650]].map(([a, nm]) => svg('circle', { cx: 78, cy: Y, r: a * S, fill: 'none', stroke: waveColour(nm), 'stroke-width': 2.2, opacity: 0.85 }));
+  const [CX, R] = [280, 22 * S];
+  const span = (x: number, r: number, text: string[], dx: number) => [
+    svg('path', { d: `M${x + 5},${Y} H${x + r} M${x + r},${Y - 5} v10`, stroke: LIGHT, 'stroke-width': 1.6 }), ...text.map((w, i) => LOOK.cream(x + dx, Y - 8 + i * 26, w, { color: LIGHT, anchor: 'middle' })),
+  ];
+  const milky = blend([0, 0, 0, H], [[0, '#8f9fd2', 0.14], [1, '#8f9fd2', 0.2]]);
   st.svg.append(
-    svg('rect', { x: 0, y: 0, width: 400, height: 260, fill: COL.night }),
-    svg('circle', { cx: 100, cy: 120, r: 3 * S, fill: '#e8ecf5', opacity: 0.35 }),
-    ...corona,
-    moon(100),
-    svg('circle', { cx: 290, cy: 120, r: 21.6 * S, fill: 'none', stroke: waveColour(650), 'stroke-width': 2, opacity: 0.7 }),
-    svg('circle', { cx: 290, cy: 120, r: 22.4 * S, fill: 'none', stroke: '#e8ecf5', 'stroke-width': 3, opacity: 0.6 }),
-    moon(290),
-    small(100, 236, 'corona: a few degrees, red outside', { anchor: 'middle', fill: '#e8ecf5' }),
-    small(100, 250, 'water droplets', { anchor: 'middle', fill: '#e8ecf5', bold: true }),
-    small(290, 236, '22° halo: a spread hand, red inside', { anchor: 'middle', fill: '#e8ecf5' }),
-    small(290, 250, 'ice crystals', { anchor: 'middle', fill: '#e8ecf5', bold: true }),
-    line(20, 20, 20 + 2 * S, 20, '#e8ecf5', 3),
-    small(20 + 2 * S + 6, 24, 'a thumb at arm\'s length, 2°', { fill: '#e8ecf5' }),
+    milky.node, svg('rect', { x: 0, y: 0, width: W, height: H, fill: milky.fill }),
+    svg('circle', { cx: 78, cy: Y, r: 3 * S, fill: '#e8ecf5', opacity: 0.45 }), ...corona, ...moon(78),
+    svg('circle', { cx: CX, cy: Y, r: R, fill: LOOK.dusk[0], opacity: 0.45 }),
+    svg('circle', { cx: CX, cy: Y, r: R + 6, fill: 'none', stroke: '#e8ecf5', 'stroke-width': 10, opacity: 0.14 }),
+    svg('circle', { cx: CX, cy: Y, r: 22.6 * S, fill: 'none', stroke: '#eef1ff', 'stroke-width': 3.6, opacity: 0.8 }),
+    svg('circle', { cx: CX, cy: Y, r: 21.7 * S, fill: 'none', stroke: WARM, 'stroke-width': 2.4, opacity: 0.95 }),
+    ...moon(CX), ...span(CX, R, ['22°', 'a spread hand'], R / 2 - 1),
+    LOOK.cream(78, Y - 32, 'about 4°', { anchor: 'middle', color: LIGHT }),
+    svg('path', { d: `M14,22 h${2 * S} M14,18 v8 M${14 + 2 * S},18 v8`, stroke: INK.cream, 'stroke-width': 1.6 }),
+    LOOK.pale(14 + 2 * S + 8, 26, '2°, a thumb'), LOOK.pale(14, 42, 'at arm\'s length'),
+    LOOK.cream(78, 254, 'corona', { as: 'title', anchor: 'middle' }), LOOK.cream(78, 272, 'water droplets', { anchor: 'middle' }), LOOK.pale(78, 289, 'red outside', { anchor: 'middle' }),
+    LOOK.cream(CX, 254, '22° halo', { as: 'title', anchor: 'middle' }), LOOK.cream(CX, 272, 'ice crystals', { anchor: 'middle' }), LOOK.pale(CX, 289, 'red inside', { anchor: 'middle' }),
   );
   return { node: st.node };
 }

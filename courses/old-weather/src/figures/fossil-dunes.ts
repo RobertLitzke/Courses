@@ -3,10 +3,11 @@
 // clue; and the roses of the western US swung as North America drifted north.
 
 import { svg } from 'didactics/dom';
-import { arrow, line, note, redraw, small, still } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng, type Rng } from 'didactics/rng';
 import { segmented } from 'didactics/ui';
-import { COL, dial, figure, frame, guessFirst, player, slider, tint } from './kit';
+import { COL, dial, figure, guessFirst, player, slider } from './kit';
+import { gust, LOOK, slab, wind } from './look';
 import { button } from './plot';
 
 const W = 400;
@@ -55,97 +56,128 @@ export function sampleDip(toward: number, curved: boolean, rng: Rng): number {
   return norm(toward + u * spread);
 }
 
-/** A rose diagram: petals from `cx, cy`, longest `r`, in the wind's colour. */
-function rose(cx: number, cy: number, r: number, dirs: readonly number[], color: string = COL.wind): SVGElement[] {
+/** A rose diagram: petals from `cx, cy`, longest `r`, in the wind's color. */
+function rose(cx: number, cy: number, r: number, dirs: readonly number[]): SVGElement[] {
   const counts = roseCounts(dirs);
   const top = Math.max(1, ...counts);
+  const faint = { stroke: LOOK.color.ink, 'stroke-width': 0.8, opacity: 0.25, fill: 'none' };
   const out: SVGElement[] = [
-    svg('circle', { cx, cy, r, fill: 'none', stroke: COL.grid }),
-    svg('circle', { cx, cy, r: r / 2, fill: 'none', stroke: COL.grid }),
-    line(cx, cy - r - 4, cx, cy + r + 4, COL.grid, 1),
-    line(cx - r - 4, cy, cx + r + 4, cy, COL.grid, 1),
-    small(cx, cy - r - 7, 'N', { anchor: 'middle', bold: true }),
+    svg('circle', { cx, cy, r, fill: '#ffffff', 'fill-opacity': 0.45 }),
+    ...[r, r / 2].map((k) => svg('circle', { cx, cy, r: k, ...faint })),
+    svg('path', { d: `M${cx},${cy - r}V${cy + r}M${cx - r},${cy}H${cx + r}`, ...faint }),
+    LOOK.ink(cx, cy - r - 5, 'N', { anchor: 'middle' }),
   ];
   const w = 360 / counts.length;
   counts.forEach((n, i) => {
     if (!n) return;
     const len = (r * n) / top;
-    const a0 = rad(i * w - w / 2);
-    const a1 = rad(i * w + w / 2);
-    const p = (a: number) => `${cx + Math.sin(a) * len},${cy - Math.cos(a) * len}`;
-    out.push(svg('path', { d: `M${cx},${cy} L${p(a0)} A${len},${len} 0 0 1 ${p(a1)} Z`, fill: tint(color, 0.55), stroke: color, 'stroke-width': 0.8 }));
+    const p = (a: number) => `${cx + Math.sin(rad(a)) * len},${cy - Math.cos(rad(a)) * len}`;
+    out.push(svg('path', { d: `M${cx},${cy} L${p(i * w - w / 2)} A${len},${len} 0 0 1 ${p(i * w + w / 2)} Z`, fill: '#e2a066', stroke: LOOK.deep(COL.wind), 'stroke-width': 1 }));
   });
   return out;
 }
 
-/** A wind arrow drawn across a map, blowing toward `toward`. */
-const windArrow = (cx: number, cy: number, toward: number, len: number) =>
-  arrow(cx - Math.sin(rad(toward)) * len / 2, cy + Math.cos(rad(toward)) * len / 2, cx + Math.sin(rad(toward)) * len / 2, cy - Math.cos(rad(toward)) * len / 2, COL.wind, 2.5);
-
 // ---- The rose: measure cross-beds, see the wind -------------------------------
 
+/** How far the crests bend, and where the four dunes of the plate lie downwind of its middle. */
+const CREST = { half: 78, gap: 46 };
+const bow = (s: number, k: number, curved: boolean) => (curved ? 13 * Math.cos((s / CREST.half) * 1.5) + 8.5 * Math.sin(s / 8.5 + k * 1.3) : 0);
+
+/** A spot on some dune's slip face that faces about the way a reading dips: s along the crest, k which dune. */
+function spotFor(dip: number, toward: number, curved: boolean, rng: Rng): { s: number; k: number } {
+  const want = ((dip - toward + 540) % 360) - 180;
+  let best = { s: 0, k: 0 };
+  let miss = 999;
+  for (let i = 0; i < 40; i++) {
+    const at = { s: (rng() * 2 - 1) * 62, k: Math.floor(rng() * 4) - 1.5 };
+    const lean = (-Math.atan(bow(at.s + 1, at.k, curved) - bow(at.s - 1, at.k, curved)) * 90) / Math.PI;
+    const off = Math.abs(lean - want);
+    if (off < miss - 6) { miss = off; best = at; }
+  }
+  return best;
+}
+
 export const roseFigure = figure(['measured'], (_ctx, t) => {
-  const f = frame(W, 230, 3);
+  const f = LOOK.frame(W, 244, 4);
+  const [cx, cy] = [104, 128];
+  const field = svg('g', { 'clip-path': 'url(#dune-field)' });
   const g = svg('g');
-  f.svg.append(g);
+  f.svg.append(svg('clipPath', { id: 'dune-field' }, svg('rect', { x: 10, y: 34, width: 188, height: 184, rx: 4 })), field, g);
   let from = 30; // the wind blows from the north-east to start
   let curved = true;
-  let dips: number[] = [];
+  let dips: { dip: number; s: number; k: number }[] = [];
   const rng = makeRng(7);
   const toward = () => norm(from + 180);
-  const paint = () => {
-    const parts: SVGElement[] = [];
-    // Left: dune crests seen from above, each slip face ticked on its downwind side.
-    const cx = 105;
-    const cy = 120;
-    parts.push(svg('rect', { x: 10, y: 20, width: 190, height: 200, fill: tint(COL.sand, 0.25), rx: 6 }));
-    parts.push(small(16, 34, 'Dune field from above', { bold: true }));
+  /** A place on the field: `s` along a crest, `d` downwind of the middle. */
+  const at = (s: number, d: number): [number, number] => {
     const a = rad(toward());
-    // Crests run across the wind: along (cos a, sin a) in screen terms.
-    const across: [number, number] = [Math.cos(a), Math.sin(a)];
-    const down: [number, number] = [Math.sin(a), -Math.cos(a)];
-    for (let k = -2; k <= 2; k++) {
-      const pts: [number, number][] = [];
-      for (let s = -70; s <= 70; s += 7) {
-        const bow = curved ? 14 * (1 - (s / 70) ** 2) + 6 * Math.sin(s / 9 + k) : 0;
-        pts.push([cx + across[0] * s + down[0] * (k * 34 + bow), cy + across[1] * s + down[1] * (k * 34 + bow)]);
+    return [cx + Math.cos(a) * s + Math.sin(a) * d, cy + Math.sin(a) * s - Math.cos(a) * d];
+  };
+  const dunes = () => {
+    const parts: SVGElement[] = [svg('rect', { x: 10, y: 34, width: 188, height: 184, fill: '#ecd29a' })];
+    for (let k = -3.5; k <= 3.5; k++) {
+      const run = Array.from({ length: 41 }, (_, i) => -150 + i * 7.5);
+      const crest = run.map((s) => at(s, k * CREST.gap + bow(s, k, curved)));
+      const foot = run.map((s) => at(s, k * CREST.gap + bow(s, k, curved) + 13));
+      parts.push(
+        svg('polygon', { points: [...crest, ...foot.reverse()].map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' '), fill: '#c08f42' }),
+        svg('polyline', { points: crest.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' '), fill: 'none', stroke: '#fff4d6', 'stroke-width': 1.8 }));
+    }
+    redraw(field, ...parts);
+  };
+  const paint = () => {
+    const parts: SVGElement[] = [
+      LOOK.ink(10, 24, 'Dune field from above'),
+      LOOK.soft(104, 235, 'dark bands: slip faces', { anchor: 'middle' }),
+      LOOK.ink(300, 24, 'Dip directions', { anchor: 'middle' }),
+      ...rose(300, 128, 74, dips.map((d) => d.dip)),
+      LOOK.soft(300, 235, `${dips.length} readings`, { anchor: 'middle' }),
+    ];
+    // Each reading stands on a slip face, the last ten strong.
+    dips.forEach((d, i) => {
+      const fresh = i >= dips.length - 10;
+      const [x, y] = at(d.s, d.k * CREST.gap + bow(d.s, d.k, curved) + 6);
+      if (x < 16 || x > 192 || y < 40 || y > 212) return;
+      const [ux, uy] = [Math.sin(rad(d.dip)), -Math.cos(rad(d.dip))];
+      parts.push(svg('path', { d: `M${x - ux * 7},${y - uy * 7}L${x + ux * 7},${y + uy * 7}m${-ux * 5 - uy * 3.4},${-uy * 5 + ux * 3.4}L${x + ux * 7},${y + uy * 7}l${-ux * 5 + uy * 3.4},${-uy * 5 - ux * 3.4}`, stroke: LOOK.color.ink, 'stroke-width': fresh ? 1.8 : 1.1, fill: 'none', opacity: fresh ? 1 : 0.4, 'stroke-linecap': 'round' }));
+    });
+    parts.push(gust(cx, cy, toward(), 84, LOOK.deep(COL.wind), { wide: 7, edge: '#fff4dc' }), svg('rect', { x: 10, y: 34, width: 102, height: 21, fill: LOOK.paper[0] }), LOOK.ink(15, 49, `wind from ${Math.round(from)}°`, { color: LOOK.deep(COL.wind) }));
+    if (dips.length) {
+      const [w, m] = [rad(toward()), rad(meanDirection(dips.map((d) => d.dip)).mean)];
+      parts.push(svg('path', { d: `M300,128L${300 + Math.sin(w) * 88},${128 - Math.cos(w) * 88}`, stroke: LOOK.deep(COL.wind), 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }));
+      if (dips.length >= 5) {
+        const [ux, uy] = [Math.sin(m), -Math.cos(m)];
+        parts.push(svg('path', { d: `M300,128L${300 + ux * 74},${128 + uy * 74}`, stroke: LOOK.color.ink, 'stroke-width': 2.4 }),
+          svg('polygon', { points: `${300 + ux * 84},${128 + uy * 84} ${300 + ux * 72 - uy * 5},${128 + uy * 72 + ux * 5} ${300 + ux * 72 + uy * 5},${128 + uy * 72 - ux * 5}`, fill: LOOK.color.ink }));
       }
-      parts.push(svg('polyline', { points: pts.map((p) => p.join(',')).join(' '), fill: 'none', stroke: '#b9862f', 'stroke-width': 2 }));
     }
-    parts.push(windArrow(cx, cy, toward(), 60));
-    parts.push(small(cx, 214, `wind from the ${compass(from)}`, { anchor: 'middle', fill: COL.wind, bold: true }));
-    // Right: the rose of the readings so far.
-    parts.push(note(300, 34, 'Dip directions measured', { anchor: 'middle', bold: true }));
-    parts.push(...rose(300, 130, 72, dips));
-    if (dips.length >= 5) {
-      const m = meanDirection(dips).mean;
-      parts.push(arrow(300, 130, 300 + Math.sin(rad(m)) * 84, 130 - Math.cos(rad(m)) * 84, COL.ink, 1.8));
-    }
-    parts.push(small(300, 222, `${dips.length} readings`, { anchor: 'middle', soft: true }));
     redraw(g, ...parts);
     if (!dips.length) {
-      f.readout.textContent = 'Each tap measures cross-beds at a few spots across the dune field: the compass direction each set of sloping layers dips toward.';
+      f.readout.textContent = 'Each tap measures ten cross-beds across the dune field: the compass direction each set of sloping layers dips toward.';
       return;
     }
-    const { mean, strength } = meanDirection(dips);
+    const { mean, strength } = meanDirection(dips.map((d) => d.dip));
     const off = Math.abs(((mean - toward() + 540) % 360) - 180);
     f.readout.textContent = dips.length < 20
       ? `The readings so far scatter ${curved ? 'widely, because curved crests face many ways' : 'a little'}. A handful is not enough to trust: keep measuring.`
-      : `From ${dips.length} readings the beds dip on average toward the ${compass(mean)} (${Math.round(mean)}°), within ${Math.round(off)}° of where the wind was going. ${strength > 0.85 ? 'They cluster tightly.' : 'Single readings stray far, but the average holds.'}`;
+      : `From ${dips.length} readings the beds dip on average toward the ${compass(mean)} (${Math.round(mean)}°), within ${Math.max(1, Math.round(off))}° of where the wind was going. ${strength > 0.95 ? 'Single readings hardly stray.' : 'Single readings stray far, but the average holds.'}`;
     if (dips.length >= 30 && t.goal === 'measured') t.done();
   };
   const measure = button('Measure 10 more', () => {
-    for (let i = 0; i < 10; i++) dips.push(sampleDip(toward(), curved, rng));
+    for (let i = 0; i < 10; i++) {
+      const dip = sampleDip(toward(), curved, rng);
+      dips.push({ dip, ...spotFor(dip, toward(), curved, rng) });
+    }
     paint();
   });
-  const clear = () => { dips = []; paint(); };
+  const clear = () => { dips = []; dunes(); paint(); };
   const ws = dial('Wind from', { value: from, step: 5, labels: 'compass', show: (v) => `${Math.round(v)}° (${compass(v)})`, onInput: (v) => { from = v; clear(); }, color: 'wind' });
   f.controls.append(
     segmented([{ value: 'curved', label: 'Curved crests' }, { value: 'straight', label: 'Straight crests' }] as const, 'curved', (v) => { curved = v === 'curved'; clear(); }),
     ws.node,
     measure,
   );
-  paint();
+  clear();
   return f.node;
 });
 
@@ -165,32 +197,26 @@ export function beltWind(lat: number): number | null {
 }
 
 export const beltsFigure = (): { node: HTMLElement } => {
-  const s = still(W, 230);
-  const top = 30;
-  const bottom = 210;
+  const s = LOOK.still(W, 290, LOOK.dusk);
+  const [top, bottom] = [44, 262];
   const Y = (lat: number) => bottom - (lat / 60) * (bottom - top);
+  const orange = '#ff9d66'; // Clouds' orange on its dusk
+  const band = (a: number, b: number, fill: string, alpha: number) => svg('rect', { x: 44, y: Y(b), width: 346, height: Y(a) - Y(b), fill, 'fill-opacity': alpha });
+  // Air going up or down, seen from the side, at the right-hand end of its band.
+  const lift = (x: number, y: number, way: 1 | -1, color: string) => svg('path', { d: wind([0, 1, 2, 3, 4].map((i) => [x + Math.sin(i) * 1.5, y + way * (i * 7 - 14)] as const), 6), fill: color });
   const parts: SVGElement[] = [
-    small(14, 18, 'Latitude', { soft: true }),
-    small(220, 18, 'Surface winds, with north up the page', { anchor: 'middle', soft: true }),
+    LOOK.pale(12, 20, 'Latitude'), LOOK.pale(390, 20, 'north is up; each stroke points where the wind goes', { anchor: 'end' }),
+    band(27, 33, '#ffd28a', 0.3), band(-1, 5, '#9cc0f2', 0.34),
+    ...[0, 30, 60].flatMap((lat) => [svg('line', { x1: 44, y1: Y(lat), x2: 390, y2: Y(lat), stroke: LOOK.color.cream, 'stroke-width': 0.8, opacity: 0.35 }), LOOK.cream(38, Y(lat) + 4, `${lat}°`, { anchor: 'end' })]),
+    ...[[84, 53], [150, 50], [84, 42], [150, 39]].map(([x, lat]) => gust(x, Y(lat), 70, 56, orange, { wide: 6 })),
+    ...[[84, 22], [150, 19], [84, 11.5], [150, 9]].map(([x, lat]) => gust(x, Y(lat), 225, 40, orange, { wide: 6 })),
+    LOOK.cream(196, Y(55), 'Westerlies', { as: 'title' }), LOOK.pale(196, Y(55) + 17, 'from the west and south-west'),
+    LOOK.cream(196, Y(17), 'Trade winds', { as: 'title' }), LOOK.pale(196, Y(17) + 17, 'from the north-east'),
+    LOOK.cream(54, Y(30) + 4, 'Deserts', { color: '#ffe2ae' }), LOOK.cream(110, Y(30) + 4, 'air sinks, dry and warm', { as: 'note' }), lift(374, Y(30), 1, '#ffd28a'),
+    LOOK.cream(54, Y(2) + 4, 'Rain belt', { color: '#cfe1ff' }), LOOK.cream(118, Y(2) + 4, 'moist air rises', { as: 'note' }), lift(374, Y(2), -1, '#b4d8ff'),
+    // Where the dunes stand now: the puzzle the lesson turns on.
+    svg('circle', { cx: 300, cy: Y(43), r: 4.5, fill: LOOK.color.cream, stroke: '#2c2458', 'stroke-width': 1.4 }), LOOK.cream(309, Y(43) + 4, 'Wyoming'), LOOK.pale(309, Y(43) + 18, 'today, 43° N'),
   ];
-  for (const lat of [0, 30, 60]) {
-    parts.push(line(40, Y(lat), 390, Y(lat), COL.grid, 1), small(34, Y(lat) + 3, `${lat}°`, { anchor: 'end' }));
-  }
-  parts.push(
-    svg('rect', { x: 40, y: Y(33), width: 350, height: Y(27) - Y(33), fill: tint(COL.sand, 0.45) }),
-    note(380, Y(30) + 4, 'deserts', { anchor: 'end', bold: true, fill: '#8a5a2b' }),
-    small(380, Y(30) + 15, 'air sinks, dry and warm', { anchor: 'end', soft: true }),
-    svg('rect', { x: 40, y: Y(4), width: 350, height: Y(-1) - Y(4), fill: tint(COL.water, 0.25) }),
-    note(380, Y(0) - 6, 'rain belt: air rises', { anchor: 'end', bold: true, fill: COL.water }),
-  );
-  // Trades: from the north-east, blowing toward the south-west (down and left on this strip).
-  for (const lat of [10, 20]) parts.push(arrow(160, Y(lat + 4), 100, Y(lat - 2), COL.wind, 2.4));
-  parts.push(note(170, Y(15), 'trade winds, from the north-east', { fill: COL.wind, bold: true }));
-  for (const lat of [42, 52]) parts.push(arrow(100, Y(lat - 3), 160, Y(lat + 1), COL.wind, 2.4));
-  parts.push(note(170, Y(47), 'westerlies, from the west and south-west', { fill: COL.wind, bold: true }));
-  parts.push(
-    small(220, 226, 'Each arrow points where the wind goes.', { anchor: 'middle', soft: true }),
-  );
   s.svg.append(...parts);
   return { node: s.node };
 };
@@ -203,25 +229,21 @@ export const dipAt = (lat: number) => (Math.atan(2 * Math.tan(rad(lat))) * 180) 
 export const latFromDip = (dip: number) => (Math.atan(Math.tan(rad(dip)) / 2) * 180) / Math.PI;
 
 export const dipFigure = (): { node: HTMLElement } => {
-  const s = still(W, 170);
-  const parts: SVGElement[] = [];
+  const s = LOOK.still(W, 196);
+  const red = LOOK.deep(COL.warm);
   [0, 20, 45, 90].forEach((lat, i) => {
-    const x = 55 + i * 97;
-    const y = 80;
-    const d = dipAt(lat);
-    const dx = Math.cos(rad(d)) * 34;
-    const dy = Math.sin(rad(d)) * 34;
-    parts.push(
-      line(x - 40, y, x + 40, y, COL.grid, 1),
-      svg('circle', { cx: x, cy: y, r: 3, fill: COL.ink }),
-      line(x - dx, y - dy, x, y, COL.soft, 3),
-      line(x, y, x + dx, y + dy, COL.warm, 3),
-      note(x, 140, lat === 0 ? 'Equator' : lat === 90 ? 'Pole' : `${lat}° N`, { anchor: 'middle', bold: true }),
-      small(x, 154, `dips ${Math.round(d)}°`, { anchor: 'middle', soft: true }),
+    const [x, y, d] = [54 + i * 97, 88, dipAt(lat)];
+    const [ux, uy] = [Math.cos(rad(d)), Math.sin(rad(d))];
+    const half = (way: 1 | -1, fill: string) => svg('polygon', { points: `${x + ux * 38 * way},${y + uy * 38 * way} ${x - uy * 4.5},${y + ux * 4.5} ${x + uy * 4.5},${y - ux * 4.5}`, fill });
+    s.svg.append(
+      svg('line', { x1: x - 40, y1: y, x2: x + 40, y2: y, stroke: LOOK.color.ink, 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0.5 }),
+      ...(d ? [svg('path', { d: `M${x + 24},${y}A24,24 0 0 1 ${x + 24 * ux},${y + 24 * uy}`, fill: 'none', stroke: red, 'stroke-width': 1.6 })] : []),
+      half(-1, '#a89887'), half(1, red), svg('circle', { cx: x, cy: y, r: 3.4, fill: LOOK.color.ink, stroke: '#fff', 'stroke-width': 1 }),
+      LOOK.ink(x, 152, lat === 0 ? 'Equator' : lat === 90 ? 'Pole' : `${lat}° N`, { anchor: 'middle', as: 'title' }),
+      LOOK.soft(x, 170, d ? `dips ${Math.round(d)}°` : 'hangs level', { anchor: 'middle' }),
     );
   });
-  parts.push(small(W / 2, 20, 'A free compass needle, seen from the side, pointing north (to the right)', { anchor: 'middle', soft: true }));
-  s.svg.append(...parts);
+  s.svg.append(LOOK.soft(14, 22, 'A free needle seen from the side. North is to the right,'), LOOK.soft(14, 37, 'and the dashed line is level.'));
   return { node: s.node };
 };
 
@@ -243,52 +265,49 @@ export const STOPS = [
 export const stopAt = (ma: number) => STOPS.reduce((a, b) => (Math.abs(b.ma - ma) < Math.abs(a.ma - ma) ? b : a));
 
 export const driftFigure = figure(['westerlies'], (ctx, t) => {
-  const f = frame(W, 240, 3);
+  const f = LOOK.frame(W, 272, 4);
   const g = svg('g');
-  f.svg.append(g);
   let ma = 310;
   let guessed = false;
-  const top = 30;
-  const bottom = 220;
-  const Y = (lat: number) => bottom - ((lat + 10) / 60) * (bottom - top);
+  const [top, bottom] = [14, 258];
+  const Y = (lat: number) => bottom - ((lat + 10) / 56) * (bottom - top);
+  const orange = LOOK.deep(COL.wind);
+  const band = (a: number, b: number, fill: string, alpha: number) => svg('rect', { x: 10, y: Y(b), width: 204, height: Y(a) - Y(b), fill, 'fill-opacity': alpha });
+  f.svg.append(
+    band(-10, 46, '#ffffff', 0.4), band(-4, 4, COL.water, 0.3), band(27, 33, COL.sand, 0.4),
+    LOOK.soft(204, Y(-7.4) + 4, 'dots: millions of years ago', { anchor: 'end' }), LOOK.soft(16, Y(0) + 4, 'equator'), LOOK.soft(16, Y(30) + 4, '30° N'),
+    LOOK.ink(16, Y(41), 'westerlies', { color: orange }), LOOK.ink(16, Y(20), 'trade winds', { color: orange }), g);
   const paint = () => {
     const s = stopAt(ma);
     // The plateau's latitude moves smoothly between the stops.
     const sorted = [...STOPS].sort((a, b) => b.ma - a.ma);
     let lat: number = sorted[0].lat;
     for (let i = 0; i < sorted.length - 1; i++) {
-      const a = sorted[i];
-      const b = sorted[i + 1];
+      const [a, b] = [sorted[i], sorted[i + 1]];
       if (ma <= a.ma && ma >= b.ma) lat = a.lat + ((a.ma - ma) / (a.ma - b.ma)) * (b.lat - a.lat);
     }
     if (ma < sorted[sorted.length - 1].ma) lat = sorted[sorted.length - 1].lat;
+    const y = Y(lat);
     const parts: SVGElement[] = [
-      svg('rect', { x: 20, y: Y(4), width: 200, height: Y(-4) - Y(4), fill: tint(COL.water, 0.22) }),
-      svg('rect', { x: 20, y: Y(33), width: 200, height: Y(27) - Y(33), fill: tint(COL.sand, 0.4) }),
-      small(24, Y(0) + 3, 'equator', { soft: true }),
-      small(24, Y(30) + 3, '30° N', { soft: true }),
-      small(24, Y(15) + 3, 'trade winds', { fill: COL.wind }),
-      small(24, Y(42) + 3, 'westerlies', { fill: COL.wind }),
-      // The Colorado Plateau, a block riding north.
-      svg('rect', { x: 110, y: Y(lat) - 9, width: 60, height: 18, rx: 4, fill: COL.sand, stroke: '#8a5a2b' }),
-      small(140, Y(lat) + 3, 'Plateau', { anchor: 'middle', bold: true }),
-      note(310, 34, `${Math.round(ma)} million years ago`, { anchor: 'middle', bold: true }),
-      small(310, 48, `${s.period}: ${s.rock}`, { anchor: 'middle', soft: true }),
+      // The way north, with the four dune sandstones along it.
+      svg('line', { x1: 150, y1: Y(5), x2: 150, y2: Y(34), stroke: LOOK.color.ink, 'stroke-width': 1.3, 'stroke-dasharray': '3 3' }),
+      ...STOPS.flatMap((p) => [svg('circle', { cx: 150, cy: Y(p.lat), r: 3.4, fill: p === s ? LOOK.color.ink : '#fff', stroke: LOOK.color.ink, 'stroke-width': 1.3 }), ...(Math.abs(Y(p.lat) - y) > 17 ? [LOOK.soft(158, Y(p.lat) + 4, `${p.ma}`)] : [])]),
+      slab(116, y - 11, 68, 22, COL.sand, 4), LOOK.ink(150, y + 5, 'Plateau', { anchor: 'middle' }),
+      LOOK.ink(308, 28, `${Math.round(ma)} million years ago`, { anchor: 'middle', as: 'title' }),
+      LOOK.soft(308, 46, s.period, { anchor: 'middle' }), LOOK.soft(308, 61, s.rock.replace(' sandstones', ''), { anchor: 'middle' }),
     ];
     if (guessed) {
-      parts.push(note(310, 200, `measured: wind from the ${compass(s.from)}`, { anchor: 'middle', fill: COL.wind, bold: true }));
-      const cx = 310;
-      const cy = 125;
       const tw = norm(s.from + 180);
       const rng = makeRng(s.ma);
-      parts.push(...rose(cx, cy, 52, Array.from({ length: 60 }, () => sampleDip(tw, true, rng))));
-      parts.push(windArrow(cx, cy, tw, 70));
-    } else {
-      parts.push(small(310, 125, 'Lock in a guess to see', { anchor: 'middle', soft: true }), small(310, 138, 'the measured winds', { anchor: 'middle', soft: true }));
-    }
+      parts.push(
+        gust(98, Y(39.5), 70, 44, orange, { wide: 5 }), gust(60, Y(12), 225, 40, orange, { wide: 5 }),
+        ...rose(308, 158, 62, Array.from({ length: 60 }, () => sampleDip(tw, true, rng))),
+        gust(308, 158, tw, 104, orange, { wide: 7, edge: '#fff8ea' }),
+        LOOK.ink(308, 246, 'The dunes say:', { anchor: 'middle' }), LOOK.ink(308, 262, `wind from the ${compass(s.from)}`, { anchor: 'middle', color: orange }));
+    } else parts.push(svg('circle', { cx: 308, cy: 158, r: 62, fill: '#fff', 'fill-opacity': 0.45, stroke: LOOK.color.ink, 'stroke-width': 0.8, 'stroke-dasharray': '3 4' }), LOOK.ink(308, 168, '?', { as: 'figure', anchor: 'middle', color: orange }), LOOK.soft(308, 246, 'the winds in its dunes', { anchor: 'middle' }));
     redraw(g, ...parts);
     if (!guessed) return;
-    f.readout.textContent = `${s.period}, about ${s.ma} million years ago: the plateau sat near ${s.lat}° N. Its dunes say the wind blew from the ${compass(s.from)}. ${s.lat < 27 ? 'That is the trade-wind belt, though the continent has since turned, so the trades no longer read exactly north-east on today\'s compass.' : 'North of 30° the westerlies take over, and the dunes turn with them.'}`;
+    f.readout.textContent = `${s.period}: the plateau sat near ${s.lat}° N, and its dunes record a wind from the ${compass(s.from)}. ${s.lat < 27 ? `${s.from > 180 ? 'Those are still the trade winds: the continent has turned since, so they no longer read north-east.' : 'That fits the trade winds, allowing for how the continent has turned since.'}` : 'North of 30° the westerlies take over, and the dunes turn with them.'}`;
     if (ma <= 160 && t.goal === 'westerlies') t.done();
   };
   const ts = slider('Time', { min: 150, max: 310, step: 1, value: ma, show: (v) => `${Math.round(v)} million years ago`, onInput: (v) => { ma = v; paint(); }, color: 'sand' });

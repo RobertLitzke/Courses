@@ -1,17 +1,25 @@
 // The Deep Earth branch: Schiehallion's plumb line and a two-layer Earth (D1),
-// a hidden quake found from three stations (D2), Mohorovičić's crossover (D3),
-// waves traced through the Earth with a core (D4) and an inner core (D5), and
-// how hot rock stops a drill (D6).
+// Mohorovičić's crossover (D3), and how hot rock stops a drill (D6). The quake
+// found from three stations (D2) is in epicentre.ts, and the waves traced
+// through a core (D4, D5) are in core.ts.
 
 import { svg } from 'didactics/dom';
-import { label, line, polyline, redraw, small, still, type P } from 'didactics/draw';
-import { segmented } from 'didactics/ui';
-import { arrivals, fan, R_EARTH, shadow, type EarthModel } from './rays';
+import { line, polyline, redraw, type P } from 'didactics/draw';
 import { oneOf } from 'didactics/rng';
-import { COL, figure, frame, guessFirst, slider, startRng } from './kit';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { blend } from '../../../../models/diagram-art/src/tone';
+import { COL, figure, guessFirst, slider, startRng } from './kit';
+import { bed, INK, LOOK } from './look';
+import { along, arrow, keyBox, tuck } from './pieces';
+import { R_EARTH } from './rays';
 
 const W = 400;
 const deg = (d: number) => (d * Math.PI) / 180;
+const RED = LOOK.deep(COL.heat);
+const BLUE = LOOK.deep(COL.pressure);
+const GREEN = LOOK.deep(COL.good);
+/** Your reading on a scale: a pointer standing on it. */
+const pointer = (x: number, y: number) => svg('path', { d: `M${x.toFixed(1)},${y} l-7,-12 h14Z`, fill: RED, stroke: '#fffaf0', 'stroke-width': 1.2 });
 
 // ---- D1: Schiehallion ---------------------------------------------------------------
 
@@ -23,39 +31,53 @@ const HUTTON = 4.5;
 /** The deflection (both sides) the mountain would give if the Earth's mean density were rho. */
 export const deflection = (rho: number) => (MEASURED_ARC * HUTTON) / rho;
 
+// What it is for: working out the Earth's density from how far a hill of known
+// density pulls a plumb line aside. The hill's arrow never changes; the Earth's
+// grows with its density, and the scale sets the lean beside Maskelyne's.
 export const plumbFigure = figure(['match'], (_ctx, t) => {
-  const f = frame(W, 200, 3);
+  const H = 296;
+  const f = LOOK.frame(W, H, 4);
+  f.svg.setAttribute('aria-label', 'The mountain Schiehallion with a plumb line on each side of it, both leaning toward the hill. An arrow down from each bob shows the pull of the Earth, a short one sideways the pull of the hill. Below, a scale compares the lean with the 11.6 seconds of arc that Maskelyne measured.');
   const g = svg('g');
   f.svg.append(g);
   let rho = HILL;
+  const FOOT = 206;
+  const hill = (x: number) => FOOT - 2 - 142 * Math.exp(-(((x - 200) / 46) ** 2)) - 10 * Math.exp(-(((x - 236) / 22) ** 2));
   const paint = () => {
     const arc = deflection(rho);
     // Drawn about 4,000 times larger than life, so the lean shows.
     const lean = deg((arc / 2 / 3600) * 4000);
-    const ground = 170;
-    const hill = 'M40,170 C120,165 150,60 200,55 C250,60 280,165 360,170 Z';
     const bob = (x: number, side: 1 | -1): SVGElement[] => {
-      const top = 70;
+      const top = 54;
       const len = 80;
       const bx = x + side * Math.sin(lean) * len;
       const by = top + Math.cos(lean) * len;
       return [
-        line(x, top, x, top + len + 6, COL.soft, 0.8, { 'stroke-dasharray': '3 3' }),
-        line(x, top, bx, by, COL.ink, 1.4),
-        svg('circle', { cx: bx, cy: by, r: 5, fill: COL.pressure }),
-        line(x - 10, top, x + 10, top, COL.ink, 2),
+        line(x, top, x, top + len + 8, INK, 1.2, { 'stroke-dasharray': '4 3' }),
+        line(x, top, bx, by, INK, 2),
+        arrow(bx, by, bx, by + 7.4 * rho + 6, BLUE, 3), arrow(bx, by, bx + side * 25, by, RED, 3),
+        svg('circle', { cx: bx, cy: by, r: 6.5, fill: INK, stroke: '#fffaf0', 'stroke-width': 1.4 }),
+        line(x - 13, top, x + 13, top, INK, 2.4),
       ];
     };
+    const X = (v: number) => 30 + (v / 26) * 340;
+    const axis = 272;
     redraw(g,
-      svg('rect', { width: W, height: 200, fill: COL.paper }),
-      svg('path', { d: hill, fill: '#b7aa94' }),
-      line(0, ground, W, ground, COL.soft, 1),
-      ...bob(70, 1),
-      ...bob(330, -1),
-      small(70, 62, 'south station', { anchor: 'middle', bold: true }),
-      small(330, 62, 'north station', { anchor: 'middle', bold: true }),
-      small(200, 120, `Schiehallion (${HILL} g/cm³)`, { anchor: 'middle', fill: COL.paper, bold: true }),
-      small(200, 190, `Each line leans ${(arc / 2).toFixed(1)}″ toward the hill; drawn 4,000 times larger`, { anchor: 'middle', soft: true }),
+      bed([[0, FOOT - 1], [W, FOOT - 1]], [[0, 222], [W, 222]], '#a89a83', 5, 0.7),
+      bed(along(hill, 60, 340, 4), [[60, FOOT], [340, FOOT]], '#b7a68a', 3),
+      LOOK.ink(200, 146, 'Schiehallion', { as: 'title', anchor: 'middle' }), LOOK.ink(200, 163, `${HILL} g/cm³`, { anchor: 'middle' }),
+      ...bob(64, 1), ...bob(336, -1),
+      LOOK.ink(12, 40, 'south station'), LOOK.ink(W - 12, 40, 'north station', { anchor: 'end' }),
+      LOOK.ink(12, 20, 'Lean drawn 4,000 times too large', { color: LOOK.color.soft }),
+      LOOK.ink(50, 164, 'Earth', { anchor: 'end', color: BLUE }), LOOK.ink(W - 50, 164, 'Earth', { color: BLUE }),
+      LOOK.ink(98, 124, 'hill', { color: RED }), LOOK.ink(W - 98, 124, 'hill', { anchor: 'end', color: RED }),
+      svg('rect', { y: 222, width: W, height: H - 222, fill: LOOK.paper[1] }), line(0, 222, W, 222, INK, 1.2),
+      line(X(0), axis, X(26), axis, INK, 1.3),
+      ...[0, 5, 10, 15, 20, 25].flatMap((v) => [line(X(v), axis, X(v), axis + 5, INK, 1.2), LOOK.soft(X(v), axis + 18, v === 25 ? '25″' : `${v}`, { anchor: 'middle' })]),
+      line(X(MEASURED_ARC), axis - 30, X(MEASURED_ARC), axis + 5, GREEN, 2.4),
+      LOOK.ink(X(MEASURED_ARC) - 7, axis - 24, `measured ${MEASURED_ARC}″`, { anchor: 'end', color: GREEN }),
+      pointer(X(Math.min(26, arc)), axis - 1),
+      LOOK.ink(X(arc) + (arc > 18 ? -11 : 11), axis - 5, `${arc.toFixed(1)}″ in this Earth`, { color: RED, anchor: arc > 18 ? 'end' : 'start' }),
     );
     const near = Math.abs(arc - MEASURED_ARC) < 0.5;
     f.readout.textContent = `With the whole Earth at ${rho.toFixed(1)} g/cm³, the mountain pulls the two plumb lines apart by ${arc.toFixed(1)} seconds of arc. Maskelyne measured ${MEASURED_ARC}. ${
@@ -79,8 +101,12 @@ export const mantleDensity = (x: number, rc: number) => (MEAN - rc * x ** 3) / (
 /** I / (M R²) for that two-layer Earth. */
 export const inertia = (x: number, rc: number) => (0.4 * (mantleDensity(x, rc) * (1 - x ** 5) + rc * x ** 5)) / MEAN;
 
+// What it is for: working out that two measured numbers together call for a
+// dense core. So there are two scales, each with the stretch that is allowed,
+// and a core is right only when both pointers are in theirs.
 export const layersFigure = figure(['core'], (_ctx, t) => {
-  const f = frame(W, 210, 4);
+  const f = LOOK.frame(W, 230, 4);
+  f.svg.setAttribute('aria-label', 'Left, the Earth cut through, with a core and a mantle whose shade darkens with density. Right, two scales: how dense the mantle has to be, with the stretch real mantle rock can have, and how the mass is spread, with the value measured from the wobble of the Earth’s axis.');
   const g = svg('g');
   f.svg.append(g);
   let x = 0.2;
@@ -89,30 +115,31 @@ export const layersFigure = figure(['core'], (_ctx, t) => {
     const rm = mantleDensity(x, rc);
     const i = inertia(x, rc);
     const ok = rm >= 3.3 && Math.abs(i - MOI) <= 0.016;
-    const cx = 105;
-    const cy = 105;
-    const R = 92;
-    const shade = (rho: number) => `hsl(25, ${Math.min(70, 20 + rho * 4)}%, ${Math.max(22, 78 - rho * 4.5)}%)`;
-    // The gauge: where the moment of inertia sits between a hollow shell (0.67) and all mass at the centre (0).
-    const gx = (v: number) => 230 + (v / 0.45) * 155;
+    const [cx, cy, R] = [102, 122, 90];
+    const shade = (rho: number) => blend('#f0d9ba', '#6e2a1c', Math.max(0, Math.min(1, (rho - 2) / 12)));
+    const scale = (y: number, title: string, from: number, to: number, marks: number[], ok: [number, number], okSays: string, v: number, says: string) => {
+      const X = (u: number) => 216 + ((Math.max(from, Math.min(to, u)) - from) / (to - from)) * 168;
+      const good = v >= ok[0] && v <= ok[1];
+      return [
+        LOOK.ink(212, y - 50, title),
+        svg('rect', { x: X(ok[0]), y: y - 13, width: Math.max(4, X(ok[1]) - X(ok[0])), height: 13, fill: COL.good, opacity: 0.4 }),
+        line(X(from), y, X(to), y, INK, 1.3),
+        ...marks.flatMap((m) => [line(X(m), y, X(m), y + 5, INK, 1.2), LOOK.soft(X(m), y + 18, `${m}`, { anchor: 'middle' })]),
+        LOOK.soft(212, y - 35, okSays, { color: GREEN }),
+        pointer(X(v), y - 1),
+        LOOK.ink(Math.max(224, Math.min(376, X(v))), y - 17, `${good ? '✓ ' : ''}${says}`, { anchor: 'middle', color: good ? GREEN : RED }),
+      ];
+    };
+    const [m, c] = [shade(rm), shade(rc)];
     redraw(g,
-      svg('rect', { width: W, height: 210, fill: COL.paper }),
-      svg('circle', { cx, cy, r: R, fill: rm > 0 ? shade(rm) : '#ddd' }),
-      svg('circle', { cx, cy, r: R * x, fill: shade(rc), stroke: COL.ink, 'stroke-width': 0.6 }),
-      small(cx, cy + 3, `core ${rc.toFixed(1)}`, { anchor: 'middle', bold: true, fill: COL.paper, halo: shade(rc) }),
-      small(cx, cy - R + 18, `mantle ${rm.toFixed(1)}`, { anchor: 'middle', bold: true, fill: COL.paper, halo: shade(Math.max(rm, 0)) }),
-      label(230, 26, 'Whole Earth', { size: 'note', bold: true }),
-      small(230, 42, `${MEAN} g/cm³ on average (Cavendish)`),
-      small(230, 56, rm < 2.7 ? 'Mantle lighter than surface rock' : rm < 3.3 ? 'Mantle too light for its rock' : 'Mantle density plausible', { fill: rm < 3.3 ? COL.bad : COL.good, bold: true }),
-      label(230, 92, 'How the mass is spread', { size: 'note', bold: true }),
-      line(gx(0), 120, gx(0.45), 120, COL.soft, 2),
-      ...[0, 0.1, 0.2, 0.3, 0.4].map((v) => small(gx(v), 134, v.toFixed(1), { anchor: 'middle', soft: true })),
-      svg('rect', { x: gx(MOI - 0.016), y: 113, width: gx(MOI + 0.016) - gx(MOI - 0.016), height: 14, fill: COL.good, opacity: 0.3 }),
-      small(gx(MOI), 108, 'measured', { anchor: 'middle', fill: COL.good, bold: true }),
-      svg('circle', { cx: gx(Math.max(0, Math.min(0.45, i))), cy: 120, r: 5, fill: COL.heat }),
-      small(gx(0.4), 150, 'even ball', { anchor: 'middle', soft: true }),
-      small(gx(0), 150, 'all at centre', { soft: true }),
-      small(230, 176, `This Earth: ${i.toFixed(3)}; real: ${MOI.toFixed(3)}`, { bold: true }),
+      LOOK.ink(12, 24, `Whole Earth: ${MEAN} g/cm³`, { as: 'title' }),
+      svg('circle', { cx, cy, r: R, fill: m, stroke: INK, 'stroke-width': 1.6 }),
+      svg('circle', { cx, cy, r: R * x, fill: c, stroke: INK, 'stroke-width': 1.2 }),
+      LOOK.ink(cx, x > 0.68 ? cy - R - 0 + 12 : cy - R + 22, `mantle ${rm.toFixed(1)}`, { anchor: 'middle', edge: x > 0.68 ? '#fff4e0' : m, color: rm > 7 ? '#ffffff' : INK }),
+      LOOK.ink(cx, cy + 4, `core ${rc.toFixed(1)}`, { anchor: 'middle', color: rc > 7 ? '#ffffff' : INK, edge: c }),
+      ...scale(86, 'mantle density, g/cm³', 0, 6, [0, 2, 4, 6], [3.3, 6], 'mantle rock: 3.3 or more', rm, rm.toFixed(1)),
+      ...scale(186, 'how the mass is spread', 0, 0.45, [0, 0.1, 0.2, 0.3, 0.4], [MOI - 0.016, MOI + 0.016], `measured: ${MOI.toFixed(3)}`, i, i.toFixed(3)),
+      LOOK.soft(212, 219, 'all in the middle'), LOOK.soft(388, 219, 'even ball', { anchor: 'end' }),
     );
     f.readout.textContent = ok
       ? `This fits both: a core ${Math.round(x * R_EARTH)} km in radius at ${rc.toFixed(1)} g/cm³, under a mantle of ${rm.toFixed(1)}. The real core is 3,480 km in radius and averages about 11.`
@@ -137,103 +164,6 @@ export const layersFigure = figure(['core'], (_ctx, t) => {
   return f.node;
 });
 
-// ---- D2: finding a quake ---------------------------------------------------------------
-
-/** S minus P, seconds, for each km of distance: P at 6 km/s and S at 3.5 km/s. */
-export const SP_PER_KM = 1 / 3.5 - 1 / 6;
-const STATIONS: { name: string; x: number; y: number }[] = [
-  { name: 'A', x: 40, y: 40 },
-  { name: 'B', x: 270, y: 60 },
-  { name: 'C', x: 130, y: 190 },
-];
-/** The hidden quake, km east and north of the map's corner. */
-const QUAKE: P = [190, 130];
-const dist = (a: P, b: { x: number; y: number }) => Math.hypot(a[0] - b.x, a[1] - b.y);
-
-export const epicentreFigure = figure(['found'], (_ctx, t) => {
-  const f = frame(W, 230, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  let trial: P = [150, 100];
-  let circles = false;
-  const MX = (km: number) => 12 + km * 0.72;
-  const MY = (km: number) => 218 - km * 0.72;
-  const paint = () => {
-    const parts: SVGElement[] = [
-      svg('rect', { width: W, height: 230, fill: COL.paper }),
-      svg('rect', { x: MX(0), y: MY(210), width: 300 * 0.72, height: 210 * 0.72, fill: '#efe6d6' }),
-      small(MX(0) + 2, MY(210) - 4, '300 km × 210 km', { soft: true }),
-    ];
-    for (const s of STATIONS) {
-      if (circles) parts.push(svg('circle', { cx: MX(s.x), cy: MY(s.y), r: dist(QUAKE, s) * 0.72, fill: 'none', stroke: COL.pressure, 'stroke-width': 1, 'stroke-dasharray': '4 3' }));
-      parts.push(svg('polygon', { points: `${MX(s.x)},${MY(s.y) - 7} ${MX(s.x) - 6},${MY(s.y) + 4} ${MX(s.x) + 6},${MY(s.y) + 4}`, fill: COL.pressure }), small(MX(s.x) + 8, MY(s.y) + 3, s.name, { bold: true, fill: COL.pressure }));
-    }
-    parts.push(svg('circle', { cx: MX(trial[0]), cy: MY(trial[1]), r: 6, fill: 'none', stroke: COL.heat, 'stroke-width': 2 }), line(MX(trial[0]) - 9, MY(trial[1]), MX(trial[0]) + 9, MY(trial[1]), COL.heat, 1), line(MX(trial[0]), MY(trial[1]) - 9, MX(trial[0]), MY(trial[1]) + 9, COL.heat, 1));
-    // The seismograms: P at the left edge of each strip, the recorded S, and where S would be from the trial spot.
-    const X0 = 246;
-    const X1 = 392;
-    const ts = (sec: number) => X0 + (sec / 40) * (X1 - X0);
-    STATIONS.forEach((s, k) => {
-      const y = 30 + k * 66;
-      const real = dist(QUAKE, s) * SP_PER_KM;
-      const mine = dist(trial, s) * SP_PER_KM;
-      const trace: P[] = [];
-      for (let x = X0; x <= X1; x += 1) {
-        const sec = ((x - X0) / (X1 - X0)) * 40;
-        const pAmp = sec >= 0 ? 5 * Math.exp(-sec / 6) : 0;
-        const sAmp = sec >= real ? 14 * Math.exp(-(sec - real) / 5) : 0;
-        trace.push([x, y + Math.sin(sec * 9) * pAmp + Math.sin(sec * 4.3) * sAmp]);
-      }
-      parts.push(
-        small(X0, y - 18, `Station ${s.name}`, { bold: true, fill: COL.pressure }),
-        polyline(trace, COL.ink, 1),
-        small(ts(0), y + 26, 'P', { anchor: 'middle', bold: true }),
-        small(ts(real), y + 26, 'S', { anchor: 'middle', bold: true }),
-        line(ts(Math.min(40, mine)), y - 16, ts(Math.min(40, mine)), y + 16, COL.heat, 1.5, { 'stroke-dasharray': '3 2' }),
-        small(X1, y - 18, `gap ${real.toFixed(1)} s`, { anchor: 'end', soft: true }),
-      );
-    });
-    parts.push(small(X0, 222, 'red dashes: S from your spot', { fill: COL.heat }));
-    redraw(g, ...parts);
-    const off = Math.hypot(trial[0] - QUAKE[0], trial[1] - QUAKE[1]);
-    const found = off < 10;
-    f.readout.textContent = found
-      ? `Found: all three gaps match. The quake was ${Math.round(dist(QUAKE, STATIONS[0]))} km from A, ${Math.round(dist(QUAKE, STATIONS[1]))} km from B and ${Math.round(dist(QUAKE, STATIONS[2]))} km from C, about 8 km for every second of gap.`
-      : `From your spot, S would arrive ${STATIONS.map((s) => `${(dist(trial, s) * SP_PER_KM).toFixed(1)} s`).join(', ')} after P at A, B and C. The records say ${STATIONS.map((s) => `${(dist(QUAKE, s) * SP_PER_KM).toFixed(1)} s`).join(', ')}. A gap too long means you are too far from that station.`;
-    if (found && t.goal === 'found') t.done();
-  };
-  const sx = slider('East', 0, 300, 2, trial[0], (v) => `${v} km`, (v) => { trial = [v, trial[1]]; paint(); }, 'heat');
-  const sy = slider('North', 0, 210, 2, trial[1], (v) => `${v} km`, (v) => { trial = [trial[0], v]; paint(); }, 'heat');
-  const sc = segmented([{ value: 'off', label: 'No circles' }, { value: 'on', label: 'Distance circles' }] as const, 'off', (v) => { circles = v === 'on'; paint(); });
-  f.controls.append(sx.node, sy.node, sc);
-  paint();
-  return f.node;
-});
-
-/** A P wave and an S wave passing along a row of particles. */
-export const wavesStill = () => {
-  const { node, svg: s } = still(W, 150);
-  const row = (y: number, kind: 'P' | 'S'): SVGElement[] => {
-    const out: SVGElement[] = [];
-    for (let k = 0; k < 34; k++) {
-      const x0 = 30 + k * 10;
-      const ph = (k / 34) * Math.PI * 4;
-      const dx = kind === 'P' ? 4 * Math.sin(ph) : 0;
-      const dy = kind === 'S' ? 9 * Math.sin(ph) : 0;
-      out.push(svg('circle', { cx: x0 + dx, cy: y + dy, r: 2.6, fill: kind === 'P' ? COL.pressure : COL.heat }));
-    }
-    out.push(
-      label(30, y - 22, kind === 'P' ? 'P wave: push and pull along the way it travels' : 'S wave: shaking across the way it travels', { size: 'note', bold: true, fill: kind === 'P' ? COL.pressure : COL.heat }),
-      svg('path', { d: `M${376},${y} l10,0`, stroke: COL.ink, 'stroke-width': 1.5 }),
-      svg('polygon', { points: `392,${y} 385,${y - 4} 385,${y + 4}`, fill: COL.ink }),
-    );
-    return out;
-  };
-  s.append(svg('rect', { width: W, height: 150, fill: COL.paper }), ...row(45, 'P'), ...row(115, 'S'));
-  s.setAttribute('aria-label', 'Two rows of particles. In the P wave they bunch up and spread out along the direction the wave travels. In the S wave they move up and down, across the direction of travel.');
-  return { node };
-};
-
 // ---- D3: Mohorovičić's crossover --------------------------------------------------------
 
 /** Mohorovičić's speeds, km/s: in the crust and below the boundary. */
@@ -253,41 +183,42 @@ const RECORDS = [60, 110, 160, 210, 260, 320, 390, 460, 540, 620].flatMap((x, k)
   return out;
 });
 
+// What it is for: working out how deep a boundary is from the distance at which
+// waves that take the fast road below it overtake the ones that go straight.
 export const mohoFigure = figure(['fit'], (_ctx, t) => {
-  const f = frame(W, 250, 3);
+  const H = 296;
+  const f = LOOK.frame(W, H, 4);
+  f.svg.setAttribute('aria-label', 'Top, a section through the crust and the mantle with two routes from a quake to a station 520 km away: straight through the crust, and down to the boundary, along it and back up. Below, arrival times against distance for both routes, with circles for the records. Where the two lines cross, the deep waves overtake.');
   const g = svg('g');
-  f.svg.append(g);
   let h = 25;
-  const X0 = 40;
-  const X1 = 390;
-  const xs = (km: number) => X0 + (km / 700) * (X1 - X0);
-  const zs = (km: number) => 18 + km * 0.7; // depth, exaggerated about 1.4 times
-  const T0 = 226;
-  const tt = (sec: number) => T0 - (sec / 130) * 116;
+  const chart = axes(LOOK, { x: 44, y: 142, w: 344, h: 116, across: { from: 0, to: 700, marks: [0, 200, 400, 600], name: 'km from the quake' }, up: { from: 0, to: 130, marks: [0, 50, 100], name: 'arrival time, seconds' } });
+  tuck(chart.ground, 388, 'km from the quake');
+  f.svg.append(...chart.ground, g);
+  const xs = chart.X;
+  const ORANGE = LOOK.deep(COL.young);
+  const zs = (km: number) => 42 + km * 0.7; // depth, exaggerated about 1.4 times
   const paint = () => {
     const xc = crossover(h);
     const station = 520;
     const down = h * Math.tan(IC);
+    const route = (pts: P[], color: string) => [polyline(pts, '#fffaf0', 5), polyline(pts, color, 2.4)];
     const parts: SVGElement[] = [
-      svg('rect', { width: W, height: 250, fill: COL.paper }),
-      svg('rect', { x: X0, y: zs(0), width: X1 - X0, height: zs(h) - zs(0), fill: '#e3c9a0' }),
-      svg('rect', { x: X0, y: zs(h), width: X1 - X0, height: zs(80) - zs(h), fill: '#a9b59a' }),
-      small(X1 - 4, zs(h) - 4, `crust, ${V1} km/s`, { anchor: 'end' }),
-      small(X1 - 4, Math.min(zs(80) - 4, zs(h) + 12), `mantle, ${V2} km/s`, { anchor: 'end' }),
-      polyline([[xs(0), zs(0)], [xs(station), zs(0)]], COL.young, 2),
-      polyline([[xs(0), zs(0)], [xs(down), zs(h)], [xs(station - down), zs(h)], [xs(station), zs(0)]], COL.pressure, 2),
-      svg('circle', { cx: xs(0), cy: zs(0), r: 4, fill: COL.heat }),
-      svg('polygon', { points: `${xs(station)},${zs(0) - 7} ${xs(station) - 5},${zs(0) + 2} ${xs(station) + 5},${zs(0) + 2}`, fill: COL.ink }),
-      // The travel-time plot.
-      line(X0, T0, X1, T0, COL.soft, 1), line(X0, T0, X0, T0 - 116, COL.soft, 1),
-      ...[0, 200, 400, 600].map((km) => small(xs(km), T0 + 10, `${km}`, { anchor: 'middle', soft: true })),
-      small(X1, T0 + 21, 'km from the quake', { anchor: 'end', soft: true }),
-      ...[0, 50, 100].map((sec) => small(X0 - 4, tt(sec) + 3, `${sec} s`, { anchor: 'end', soft: true })),
-      polyline([[xs(0), tt(0)], [xs(700), tt(direct(700))]], COL.young, 1.8),
-      polyline([[xs(2 * down), tt(head(2 * down, h))], [xs(700), tt(head(700, h))]], COL.pressure, 1.8),
-      ...RECORDS.map((r) => svg('circle', { cx: xs(r.x), cy: tt(r.t), r: 2.8, fill: 'none', stroke: COL.ink, 'stroke-width': 1.2 })),
+      bed([[0, zs(0)], [W, zs(0)]], [[0, zs(h)], [W, zs(h)]], COL.landCrust, 4),
+      bed([[0, zs(h)], [W, zs(h)]], [[0, 107], [W, 107]], COL.mantle, 7),
+      line(0, zs(h), W, zs(h), INK, 1.6), line(0, 107, W, 107, INK, 0.8),
+      ...keyBox(12, 18, `crust, ${V1} km/s`, COL.landCrust), ...keyBox(138, 18, `mantle, ${V2} km/s`, COL.mantle),
+      ...route([[xs(0), zs(0)], [xs(down), zs(h)], [xs(station - down), zs(h)], [xs(station), zs(0)]], BLUE),
+      ...route([[xs(0), zs(0)], [xs(station), zs(0)]], ORANGE),
+      svg('circle', { cx: xs(0), cy: zs(0), r: 6, fill: RED, stroke: '#fffaf0', 'stroke-width': 1.4 }), LOOK.ink(xs(0) - 6, zs(0) - 9, 'quake', { color: RED }),
+      svg('path', { d: `M${xs(station)},${zs(0) - 11}l-8,12h16Z`, fill: INK, stroke: '#fffaf0', 'stroke-width': 1.2 }), LOOK.ink(xs(station) + 12, zs(0) - 5, 'station'),
+      LOOK.ink(W - 12, zs(h) + (h > 58 ? -7 : 16), `${h} km down`, { anchor: 'end', edge: h > 58 ? COL.landCrust : COL.mantle }),
+      chart.curve([[0, 0], [700, direct(700)]], ORANGE), chart.curve([[2 * down, head(2 * down, h)], [700, head(700, h)]], BLUE),
+      ...RECORDS.map((r) => svg('circle', { cx: xs(r.x), cy: chart.Y(r.t), r: 4, fill: '#fffaf0', stroke: INK, 'stroke-width': 1.5 })),
+      LOOK.ink(xs(560), chart.Y(119), 'straight', { anchor: 'end', color: ORANGE }), LOOK.ink(xs(610), chart.Y(66), 'by the deep road', { anchor: 'middle', color: BLUE }),
     ];
-    if (xc < 700) parts.push(line(xs(xc), tt(0) , xs(xc), tt(direct(xc)), COL.heat, 1, { 'stroke-dasharray': '3 3' }), small(xs(xc) + 3, T0 - 4, `crossover ${Math.round(xc)} km`, { fill: COL.heat, bold: true }));
+    if (xc < 700) parts.push(
+      line(xs(xc), chart.Y(0), xs(xc), chart.Y(direct(xc)), RED, 2, { 'stroke-dasharray': '4 3' }), svg('circle', { cx: xs(xc), cy: chart.Y(direct(xc)), r: 7, fill: 'none', stroke: RED, 'stroke-width': 2.2 }),
+      LOOK.ink(xs(xc) + 7, chart.Y(5), `deep waves win from ${Math.round(xc)} km`, { color: RED }));
     redraw(g, ...parts);
     const fits = Math.abs(h - H_1909) <= 4;
     f.readout.textContent = `Crust ${h} km thick. Waves that dive to the boundary and run along it in the faster rock overtake the direct waves ${Math.round(xc)} km from the quake. ${fits ? `That matches the records (circles): Mohorovičić’s answer was ${H_1909} km.` : xc < crossover(H_1909) ? 'In the records the deep waves overtake later than that: the boundary must be deeper.' : 'In the records the deep waves overtake sooner: the boundary must be shallower.'}`;
@@ -309,119 +240,6 @@ export const mohoFigure = figure(['fit'], (_ctx, t) => {
   return f.node;
 });
 
-// ---- D4 and D5: waves through the Earth ------------------------------------------------------
-
-function rayFigure(goal: 'shadow' | 'lehmann') {
-  return figure([goal], (_ctx, t) => {
-    const f = frame(W, 250, 4);
-    const g = svg('g');
-    f.svg.append(g);
-    const inner = goal === 'lehmann';
-    const m: EarthModel = { core: inner ? 3480 : 0, coreSpeed: 8, inner: 0, innerSpeed: 11.1, wave: 'P' };
-    const cx = 130;
-    const cy = 125;
-    const R = 112;
-    const k = R / R_EARTH;
-    const at = (r: number, th: number): P => [cx + Math.sin(th) * r * k, cy - Math.cos(th) * r * k];
-    const paint = () => {
-      const rays = fan(m, 240, 20);
-      const { bins, fromInner } = arrivals(rays);
-      const sh = shadow(bins);
-      const innerIn = fromInner.slice(110, 141).reduce((a, b) => a + b, 0);
-      const parts: SVGElement[] = [
-        svg('rect', { width: W, height: 250, fill: COL.paper }),
-        svg('circle', { cx, cy, r: R, fill: '#efe2cc', stroke: COL.soft, 'stroke-width': 1 }),
-      ];
-      if (m.core > 0) parts.push(svg('circle', { cx, cy, r: m.core * k, fill: m.wave === 'S' ? '#e9c9a8' : '#e6c08f' }));
-      if (m.inner > 0) parts.push(svg('circle', { cx, cy, r: m.inner * k, fill: '#cf9a5c' }));
-      // Every sixth ray, coloured by where it went.
-      rays.forEach((ray, i) => {
-        if (i % 6 !== 3) return;
-        const color = ray.inner ? COL.rose : ray.core ? COL.heat : m.wave === 'S' ? COL.old : COL.pressure;
-        parts.push(polyline(ray.path.map(([r, th]) => at(r, th)), color, 0.9, { opacity: ray.lands === null ? 0.5 : 0.85 }));
-      });
-      // The surface from 0° to 180°: where waves arrive.
-      for (let d = 0; d < 180; d++) {
-        if (!bins[d]) continue;
-        const [x1, y1] = at(R_EARTH * 1.04, deg(d));
-        const [x2, y2] = at(R_EARTH * 1.04, deg(d + 1));
-        parts.push(line(x1, y1, x2, y2, fromInner[d] && inner ? COL.rose : COL.good, 3));
-      }
-      if (sh) {
-        const pts: P[] = [];
-        for (let d = sh[0]; d <= Math.min(180, sh[1]); d++) pts.push(at(R_EARTH * 1.04, deg(d)));
-        parts.push(polyline(pts, COL.bad, 3, { opacity: 0.35 }));
-        const mid = at(R_EARTH * 1.17, deg((sh[0] + Math.min(180, sh[1])) / 2));
-        parts.push(small(mid[0], mid[1], 'shadow', { bold: true, fill: COL.bad }));
-      }
-      for (const d of [0, 45, 90, 135, 180]) {
-        const [x, y] = at(R_EARTH * 1.12, deg(d));
-        parts.push(small(x, y + 3, `${d}°`, { anchor: d === 0 || d === 180 ? 'middle' : undefined, soft: true }));
-      }
-      parts.push(svg('circle', { cx, cy: cy - R, r: 4, fill: COL.ink }), small(cx - 8, cy - R - 4, 'quake', { anchor: 'end', bold: true }));
-      parts.push(
-        small(262, 30, 'green: waves arrive', { fill: COL.good, bold: true }),
-        small(262, 44, 'red: no direct wave', { fill: COL.bad, bold: true }),
-        small(262, 58, inner ? 'rose: through the inner core' : 'orange: through the core', { fill: inner ? COL.rose : COL.heat, bold: true }),
-      );
-      redraw(g, ...parts);
-      const where = sh ? `No direct ${m.wave} waves arrive from ${sh[0]}° to ${Math.min(180, sh[1])}° away.` : `${m.wave} waves arrive everywhere around the Earth.`;
-      if (!inner) {
-        const good = m.wave === 'P' && sh && sh[0] >= 98 && sh[0] <= 106 && m.coreSpeed < 13;
-        f.readout.textContent = m.core === 0
-          ? `No core: speed only rises with depth, so every ray curves gently back up and ${m.wave} waves arrive all around the Earth.`
-          : m.wave === 'S'
-            ? `S waves can’t travel through liquid. Every S wave that reaches the core stops there. ${where}`
-            : `${where} ${good ? 'That is the shadow Gutenberg mapped, from about 104° (here 100°) to 140°.' : m.coreSpeed >= 13.7 ? 'A core faster than the mantle above it bends waves outward instead.' : ''}`;
-        if (good && t.goal === 'shadow') t.done();
-      } else {
-        f.readout.textContent = m.inner === 0
-          ? `A liquid core alone leaves the shadow empty. ${where}`
-          : `${innerIn ? `${innerIn} of these rays speed up in the inner core and land inside the old shadow, between 110° and 140°, as Lehmann’s faint waves did.` : 'The inner core is too small to bend any waves into the shadow.'} ${where}`;
-        if (innerIn > 0 && m.inner >= 900 && t.goal === 'lehmann') t.done();
-      }
-    };
-    const sliders = inner
-      ? [slider('Inner core radius', 0, 2500, 20, 0, (v) => `${v.toLocaleString('en-US')} km`, (v) => { m.inner = v; paint(); }, 'rose')]
-      : [
-        slider('Core radius', 0, 5000, 20, 0, (v) => `${v.toLocaleString('en-US')} km`, (v) => { m.core = v; paint(); }, 'heat'),
-        slider('P speed in the core', 5, 16, 0.1, 8, (v) => `${v.toFixed(1)} km/s`, (v) => { m.coreSpeed = v; paint(); }, 'pressure'),
-      ];
-    f.controls.append(...sliders.map((s) => s.node));
-    if (!inner) f.controls.append(segmented([{ value: 'P', label: 'P waves' }, { value: 'S', label: 'S waves' }] as const, 'P', (v) => { m.wave = v; paint(); }));
-    paint();
-    return f.node;
-  });
-}
-
-export const raysFigure = rayFigure('shadow');
-export const innerFigure = rayFigure('lehmann');
-
-/** The layers, to scale, with depths and what they are made of. */
-export const earthStill = () => {
-  const { node, svg: s } = still(W, 220);
-  const cx = 20;
-  const cy = 110;
-  const k = 104 / R_EARTH;
-  const ring = (r: number, fill: string) => svg('path', { d: `M${cx},${cy - r * k} A${r * k},${r * k} 0 0 1 ${cx},${cy + r * k} Z`, fill });
-  const tag = (r: number, y: number, text: string, sub: string) => [
-    line(cx + r * k, cy, 236, y, COL.soft, 0.6),
-    label(240, y, text, { size: 'note', bold: true }),
-    small(240, y + 12, sub, { soft: true }),
-  ];
-  s.append(
-    svg('rect', { width: W, height: 220, fill: COL.paper }),
-    ring(6371, '#a9b59a'), ring(3480, '#e6c08f'), ring(1220, '#cf9a5c'),
-    svg('path', { d: `M${cx},${cy - 6371 * k} A${6371 * k},${6371 * k} 0 0 1 ${cx},${cy + 6371 * k}`, fill: 'none', stroke: '#8b6f4e', 'stroke-width': 2 }),
-    ...tag(6360, 26, 'Crust, 5–70 km', 'solid rock'),
-    ...tag(5000, 70, 'Mantle, to 2,890 km', 'solid, slowly creeping rock'),
-    ...tag(2400, 122, 'Outer core, to 5,150 km', 'liquid iron and nickel'),
-    ...tag(600, 174, 'Inner core, to the centre', 'solid iron and nickel, over 5,000 °C'),
-  );
-  s.setAttribute('aria-label', 'A half section of the Earth to scale: a thin crust, a mantle to 2,890 km, a liquid outer core to 5,150 km and a solid inner core at the centre, with their densities.');
-  return { node };
-};
-
 // ---- D6: how hot rock stops a drill ---------------------------------------------------------
 
 const HOLES = [
@@ -433,37 +251,44 @@ export const tempAt = (z: number, grad: number) => 10 + z * grad;
 /** How deep the drill can go before the rock is hotter than it can stand. */
 export const reach = (grad: number, limit: number) => (limit - 10) / grad;
 
+// What it is for: working out that a hole ends where the rock's warming line
+// meets the most heat the drill can stand. Hole and chart share one scale of depth.
 export const drillFigure = figure(['ktb'], (_ctx, t) => {
-  const f = frame(W, 230, 3);
+  const H = 262;
+  const f = LOOK.frame(W, H, 3);
+  f.svg.setAttribute('aria-label', 'Left, a drill hole going down through rock that gets redder as it warms. Right, on the same scale of depth, the temperature of the rock as a sloping line and the most the drill can stand as a dashed upright line. The hole stops where they cross.');
   const g = svg('g');
-  f.svg.append(g);
   let grad = 15;
   let limit = 200;
-  const X0 = 50;
-  const X1 = 300;
-  const Y0 = 22;
-  const Y1 = 210;
-  const tx = (c: number) => X0 + (c / 400) * (X1 - X0);
-  const zy = (z: number) => Y0 + (z / 16) * (Y1 - Y0);
+  let isOpen: () => boolean = () => false;
+  const chart = axes(LOOK, { x: 142, y: 44, w: 236, h: 178, across: { from: 0, to: 400, marks: [0, 100, 200, 300, [400, '400']], name: 'temperature of the rock, °C' }, up: { from: 16, to: 0, marks: [0, 4, 8, 12, 16], name: 'km down' } });
+  tuck(chart.ground, 100, 'km down', 'start');
+  f.svg.append(...chart.ground, g);
+  const [tx, zy] = [chart.X, chart.Y];
+  const PURPLE = LOOK.deep(COL.old);
   const paint = () => {
     const z = Math.min(16, reach(grad, limit));
+    const holes = isOpen() ? HOLES : HOLES.slice(0, 1);
+    const rock: SVGElement[] = [];
+    for (let k = 0; k < 16; k++) {
+      const heat = Math.min(1, tempAt(k + 0.5, grad) / 420);
+      rock.push(bed([[12, zy(k)], [104, zy(k)]], [[12, zy(k + 1)], [104, zy(k + 1)]], blend('#cbbfa8', '#c8412a', heat), k + 2, 0.45));
+    }
     redraw(g,
-      svg('rect', { width: W, height: 230, fill: COL.paper }),
-      svg('rect', { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0, fill: '#f0e4d0' }),
-      ...[0, 100, 200, 300, 400].map((c) => small(tx(c), Y0 - 6, `${c}°`, { anchor: 'middle', soft: true })),
-      ...[0, 4, 8, 12, 16].map((d) => small(X0 - 5, zy(d) + 3, `${d}`, { anchor: 'end', soft: true })),
-      small(X0 - 5, Y1 + 13, 'km down', { anchor: 'end', soft: true }),
-      small(X1, Y1 + 13, 'temperature, °C', { anchor: 'end', soft: true }),
-      // The limit, the rock's temperature, and where they cross.
-      line(tx(limit), Y0, tx(limit), Y1, COL.bad, 1.2, { 'stroke-dasharray': '4 3' }),
-      small(tx(limit) + 3, Y1 - 6, 'drill’s limit', { fill: COL.bad, bold: true }),
-      polyline([[tx(10), zy(0)], [tx(tempAt(16, grad)), zy(16)]].map(([x, y]) => [Math.min(x, X1 + 60), y] as P), COL.heat, 2.2),
-      line(tx(10), zy(0), tx(10), zy(z), COL.ink, 4, { opacity: 0.6 }),
-      small(tx(10) + 6, zy(z) + 4, `hole stops at ${z.toFixed(1)} km`, { bold: true }),
-      // Kola as predicted (100 °C at 12 km) and the real holes.
-      line(tx(10), zy(0), tx(100), zy(12), COL.soft, 1, { 'stroke-dasharray': '2 3' }),
-      small(tx(58) + 4, zy(6), 'Kola, as predicted', { soft: true }),
-      ...HOLES.flatMap((h) => [svg('circle', { cx: tx(h.temp), cy: zy(h.depth), r: 4, fill: COL.old }), small(tx(h.temp) + 6, zy(h.depth) + 3, h.name, { fill: COL.old, bold: true })]),
+      LOOK.ink(12, 24, 'The hole', { as: 'title' }), ...rock,
+      line(12, zy(0), 104, zy(0), INK, 1.6),
+      svg('path', { d: `M52,${zy(0)}V${zy(z)}M64,${zy(0)}V${zy(z)}`, stroke: '#fff4dc', 'stroke-width': 1.4 }), svg('rect', { x: 53, y: zy(0) - 8, width: 10, height: zy(z) - zy(0) + 8, fill: INK }),
+      svg('path', { d: `M50,${zy(z) - 5}h16l-8,11Z`, fill: '#fff4dc', stroke: INK, 'stroke-width': 1.6 }),
+      z < 16 ? line(66, zy(z), tx(limit), zy(z), INK, 1.2, { 'stroke-dasharray': '2 3' }) : null,
+      line(tx(limit), zy(0) - 2, tx(limit), zy(16), INK, 2, { 'stroke-dasharray': '6 4' }),
+      LOOK.ink(tx(limit), zy(0) - 8, `drill’s limit ${limit}°`, { anchor: 'middle' }),
+      line(tx(10), zy(0), tx(100), zy(12), LOOK.color.soft, 1.4, { 'stroke-dasharray': '2 4' }),
+      LOOK.soft(tx(10) - 2, zy(14.6), 'Kola, as predicted', { edge: '#f8f1e3' }),
+      chart.curve([[10, 0], tempAt(16, grad) <= 400 ? [tempAt(16, grad), 16] : [400, 390 / grad]], RED, 2.8),
+      LOOK.ink(tx(Math.min(330, tempAt(2.6, grad))) + 12, zy(2.6), 'the rock', { color: RED }),
+      ...holes.flatMap((o) => [chart.dot(o.temp, o.depth, COL.old, 6), LOOK.ink(tx(o.temp) + 11, zy(o.depth) + (o.depth > 10 ? 18 : 4), o.name, { color: PURPLE, edge: '#f8f1e3' })]),
+      z < 16 ? svg('circle', { cx: tx(limit), cy: zy(z), r: 9, fill: 'none', stroke: INK, 'stroke-width': 2.2 }) : null,
+      svg('rect', { x: 14, y: Math.min(zy(16) - 24, zy(z) + 10), width: 88, height: 20, rx: 4, fill: '#fff8ea', opacity: 0.92 }), LOOK.ink(58, Math.min(zy(16) - 10, zy(z) + 24), z < 16 ? `stops: ${z.toFixed(1)} km` : 'past 16 km', { anchor: 'middle' }),
     );
     const ktb = grad >= 25 && grad <= 31 && Math.abs(z - 9.1) <= 0.5;
     f.readout.textContent = `Rock warming ${grad} °C per km reaches ${limit} °C at ${z.toFixed(1)} km. ${ktb ? 'That is about where KTB in Germany stopped, at 9.1 km and 265 °C.' : grad <= 16 ? 'Cold old crust like Kola’s lets a hole go deep before the heat wins.' : 'In hotter crust the limit comes sooner.'}`;
@@ -475,7 +300,7 @@ export const drillFigure = figure(['ktb'], (_ctx, t) => {
   paint();
   // A flash card: the same drill as Kola's (its rock was 180 °C at the bottom), in rock of its own.
   const cardGrad = t.card ? oneOf(startRng(t), [8, 10, 11, 20, 24, 28, 35]) : 0;
-  if (t.card) guessFirst(t, f, {
+  if (t.card) isOpen = guessFirst(t, f, {
     ask: `Kola’s drill stopped at 12.3 km, where the rock was 180 °C, warming about 14 °C per kilometre. The same drill goes down through rock that warms ${cardGrad} °C per kilometre. Does it get deeper or shallower than Kola? Guess first.`,
     options: ['Deeper', 'Shallower', 'About the same'],
     answer: cardGrad < 14 ? 0 : 1,
@@ -488,7 +313,7 @@ export const drillFigure = figure(['ktb'], (_ctx, t) => {
       paint();
     },
   });
-  else guessFirst(t, f, {
+  else isOpen = guessFirst(t, f, {
     ask: 'Germany’s KTB hole went through rock that warms about 28 °C per kilometre, nearly twice Kola’s rate. Did it get deeper or shallower than Kola? Guess first.',
     options: ['Deeper', 'Shallower', 'About the same'],
     answer: 1, reveal: 'done',

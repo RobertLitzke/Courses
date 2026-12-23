@@ -25,7 +25,7 @@ describe('lesson pieces', () => {
     }
     const fog = pieces.find((p) => p.fileName === 'clouds-fog.json')!;
     expect(fog.label).toBe(`Lesson 1: ${LESSONS[0].title}`);
-    expect(fog.code).toContain('src/app/figures/fog.ts');
-    expect(pieces.find((p) => p.fileName === 'clouds-seeding.json')!.code).toContain('src/core/seeding.ts');
+    expect(fog.code).toContain('src/app/figures/fog-stills.ts');
+    expect(pieces.find((p) => p.fileName === 'clouds-coast.json')!.code).toContain('src/core/coast.ts');
   });
 });

@@ -2,7 +2,7 @@
 // shows the answer, a multimeter's face, and the stars a design task earns.
 //
 // A guess is asked before a figure uncovers what it would otherwise show at a
-// glance (the colours, the dots, the glow): the reader picks an answer, or
+// glance (the colours, the arrows, the glow): the reader picks an answer, or
 // says they are not sure, and locks it in; only then does the drawing show
 // what really happens. Being wrong is expected and said to be: each option
 // can carry its own reply, so a common wrong guess is met with why it is
@@ -91,7 +91,7 @@ export function meterFace(x: number, y: number, w = 96): MeterFace {
   const unit = LOOK.ink(x + w - 6, y + h - 14, '');
   const mode = LOOK.soft(x + 13, y + 22, '');
   const node = svg('g', { class: 'meter-face' },
-    svg('rect', { x, y, width: w + 14, height: h, rx: 7, fill: '#23483c', stroke: INK, 'stroke-width': 1.3 }),
+    svg('rect', { x, y, width: w + 14, height: h, rx: 7, fill: '#23483c', stroke: '#6f9c89', 'stroke-width': 1.3 }),
     svg('rect', { x: x + 6, y: y + 6, width: w + 2, height: h - 12, rx: 3, fill: '#e3ead2', stroke: INK, 'stroke-width': 0.8 }),
     value, unit, mode,
   ) as SVGGElement;
@@ -100,6 +100,10 @@ export function meterFace(x: number, y: number, w = 96): MeterFace {
     show(reading, u, m) {
       value.textContent = reading;
       unit.textContent = u;
+      // Two letters, mA, need more room than one.
+      const right = x + w - (u.length > 1 ? 20 : 9);
+      value.setAttribute('x', String(right));
+      unit.setAttribute('x', String(right + 3));
       // The mode is left out where it would only say the unit again.
       mode.textContent = m === u ? '' : m;
     },

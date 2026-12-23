@@ -3,8 +3,11 @@
 // trees, by distance from the bank.
 
 import { svg } from 'didactics/dom';
-import { redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, legend, slider, toggles } from './kit';
+import { redraw } from 'didactics/draw';
+import { chart, deep, key, path, rule } from './chart';
+import { COL, figure, slider, toggles } from './kit';
+import { LOOK } from './look';
+import { shape } from './shapes';
 
 const W = 400;
 export const FAR = 200;
@@ -23,27 +26,43 @@ export const fromSea = (o: Run, m: number) => oceanN(o, m) / (oceanN(o, m) + 1);
 /** Tree growth, times that of a tree by a stream with no salmon. */
 export const growth = (o: Run, m: number) => 1 + 6 * oceanN(o, m);
 
+/**
+ * What the reader should be able to work out: the sea feeds the trees only as
+ * far as something carries the fish. The trees stand at their true distances
+ * from the stream and are as tall as their growth, over the same line of
+ * meters as the chart; dashes mark a stream with no salmon.
+ */
 export const salmonTreesFigure = figure(['ocean'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 322, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   const o: Run = { run: 1, bears: true };
   const tried = new Set<string>();
+  const a = chart({ x: 44, y: 160, w: 304, h: 96, across: { from: 0, to: FAR, marks: [0, 50, 100, 150, 200], name: 'meters from the stream bank' }, up: { from: 0, to: 3, marks: [0, [1, '1×'], [2, '2×'], [3, '3×']] } });
   const paint = () => {
-    const a = axes({ x: 44, y: 20, w: 340, h: 150, xmin: 0, xmax: FAR, ymin: 0, ymax: 3, xticks: [0, 50, 100, 150, 200], yticks: [0, 1, 2, 3], xlabel: 'metres from the stream bank', ylabel: 'tree growth, × a stream with no salmon', ink: COL.ink, grid: COL.grid });
-    const pts = (fn: (m: number) => number) => Array.from({ length: 81 }, (_, i) => [i * 2.5, fn(i * 2.5)] as [number, number]);
-    const carcasses = Array.from({ length: Math.round(o.run * 24) }, (_, i) => {
-      const m = (o.bears ? 50 : 8) * -Math.log(1 - (i + 0.5) / 25);
-      return m < FAR ? svg('ellipse', { cx: a.X(m), cy: a.Y(0) - 6 - (i % 3) * 5, rx: 4, ry: 1.6, fill: COL.rose, opacity: 0.8 }) : null;
-    });
+    const pts = (fn: (m: number) => number) => Array.from({ length: 81 }, (_, i) => [i * 2.5, fn(i * 2.5)] as const);
+    const floor = 108;
+    const trees = Array.from({ length: 16 }, (_, i) => 6 + i * 12.6);
+    const carcasses = Array.from({ length: Math.round(o.run * 24) }, (_, i) => (o.bears ? 50 : 8) * -Math.log(1 - (i + 0.5) / 25)).filter((m) => m < FAR);
     redraw(g,
-      svg('rect', { x: 26, y: 20, width: 16, height: 150, fill: COL.water, opacity: 0.5 }),
-      small(34, 197, 'stream', { anchor: 'middle', soft: true }),
-      ...a.parts,
-      ...carcasses,
-      a.path(pts((m) => growth(o, m)), COL.plant, 2.4),
-      a.path(pts((m) => fromSea(o, m) * 10), COL.sea, 1.8, { 'stroke-dasharray': '5 3' }),
-      ...legend(44, 212, [{ text: 'tree growth', color: COL.plant }, { text: 'needle nitrogen from the sea, % ÷ 10', color: COL.sea, dash: true }, { text: 'carcass', color: COL.rose, dot: true }]),
+      ink(8, 18, 'Tree height: growth in a year'),
+      soft(392, 18, 'dashes: no salmon', { anchor: 'end' }),
+      ...trees.map((m) => shape('spruce', a.X(m), floor, 30 * growth(o, m), '#3c6b34', { tall: 1 })),
+      rule(44, floor - 30, 348, floor - 30, LOOK.color.ink, 1.2, '4 3'),
+      path(`M0,${floor + 8} H34 Q40,${floor + 4} 44,${floor} H400 V${floor + 26} H0 Z`, '#b59f78'),
+      path(`M0,${floor + 6} H36 Q32,${floor + 22} 18,${floor + 22} H0 Z`, COL.water),
+      ...Array.from({ length: Math.round(o.run * 3) }, (_, i) => shape('fish', 11 + (i % 2) * 11, floor + 11 + i * 4, 13, COL.rose)),
+      ...carcasses.map((m, i) => shape('fish', a.X(m) + 3, floor + 8 + (i % 3) * 6, 11, COL.rose, { turn: (i * 67) % 40 - 20 })),
+      ...(o.bears ? [shape('bear', 372, floor, 36, '#4d3a29')] : []),
+      soft(4, floor + 40, 'stream'),
+      ...a.ground,
+      ...a.ridge(pts((m) => growth(o, m)), COL.plant),
+      a.curve(pts((m) => fromSea(o, m) * 10), COL.sea, 2, '6 3'),
+      a.level(1, LOOK.color.ink),
+      ...[0, 10, 20, 30].map((v) => soft(354, a.Y(v / 10) + 4, `${v}%`, { color: deep(COL.sea) })),
+      ...key(8, 314, [{ text: 'tree growth', color: COL.plant }, { text: 'nitrogen from the sea', color: COL.sea, as: 'dash' }]),
+      shape('fish', 300, 310, 12, COL.rose), soft(311, 314, 'salmon'),
     );
     if (o.run > 0.8 && o.bears) tried.add('full');
     if (o.run < 0.1 || !o.bears) tried.add('none');

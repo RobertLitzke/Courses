@@ -2,10 +2,11 @@
 // and the same over Paxos groups; and TrueTime's commit wait.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import type { Lane, Mark, Message } from 'sysdiagram/sequence';
-import { msg, seqFigure, type Script } from './leases';
-import { COL, figure, frame, guessFirst, pick, slider, toggles, type Task } from './kit';
+import { msg, seqFigure, type Script } from './sequence-art';
+import { COL, figure, guessFirst, pick, slider, tint, toggles, type Task } from './kit';
+import { deep, LOOK, TONE } from './look';
 
 // ---------------------------------------------------------------------------
 // Two-phase commit between a coordinator and two participants (shards that
@@ -29,10 +30,10 @@ export function twoPcScript(o: TwoPcOptions): Script {
   const P = o.paxos;
   const lanes: Lane[] = [
     { id: 'client', label: 'Client' },
-    { id: 'C', label: P ? 'Coord. leader' : 'Coordinator', ...(o.crash ? { downFrom: 31, downTo: P ? 70 : 120 } : {}) },
-    ...(P ? [{ id: 'C2', label: 'Coord. group' }] : []),
-    { id: 'A', label: P ? 'Shard A group' : 'Shard A' },
-    { id: 'B', label: P ? 'Shard B group' : 'Shard B' },
+    { id: 'C', label: P ? 'Coordinator\nleader' : 'Coordinator', ...(o.crash ? { downFrom: 31, downTo: P ? 70 : 120 } : {}) },
+    ...(P ? [{ id: 'C2', label: 'Coordinator\nstandby' }] : []),
+    { id: 'A', label: P ? 'Shard A\nPaxos group' : 'Shard A' },
+    { id: 'B', label: P ? 'Shard B\nPaxos group' : 'Shard B' },
   ];
   const R = COL.request;
   const L = COL.leader;
@@ -41,7 +42,7 @@ export function twoPcScript(o: TwoPcOptions): Script {
     msg('C', 'A', 6, 10, 'prepare', L),
     msg('C', 'B', 9, 10, 'prepare', L),
     msg('A', 'C', 18, 10, 'yes', COL.answer),
-    msg('B', 'C', 21, 10, 'yes', COL.answer),
+    msg('B', 'C', 21, 10, 'yes', COL.answer, false, 0.8),
   ];
   const marks: Mark[] = [
     { lane: 'A', at: 16, text: 'lock, log', color: COL.write },
@@ -53,8 +54,8 @@ export function twoPcScript(o: TwoPcOptions): Script {
   ];
   if (!o.crash) marks.push({ lane: 'C', at: 31, text: P ? 'commit, in Paxos log' : 'logs commit', color: L });
   if (!o.crash) {
-    messages.push(msg('C', 'A', 32, 8, 'commit', L), msg('C', 'B', 32, 8, 'commit', L), msg('C', 'client', 42, 5, 'committed', COL.answer));
-    marks.push({ lane: 'A', at: 40, text: 'unlocks', color: COL.answer }, { lane: 'B', at: 40, text: 'unlocks', color: COL.answer });
+    messages.push(msg('C', 'A', 32, 8, '', L), msg('C', 'B', 32, 8, 'commit', L, false, 0.75), msg('C', 'client', 42, 5, 'committed', COL.answer));
+    marks.push({ lane: 'A', at: 40, text: 'unlocks', side: 'left', drop: 10, color: COL.answer }, { lane: 'B', at: 40, text: 'unlocks', color: COL.answer });
     story.push(
       { at: 31, text: 'Both voted yes, so the coordinator decides to commit and writes that decision down. This moment is the commit.' },
       { at: 32, text: 'Phase two: the coordinator tells each shard to commit. They apply the change and release their locks; the client hears it is done.' },
@@ -65,15 +66,15 @@ export function twoPcScript(o: TwoPcOptions): Script {
       msg('B', 'C', 64, 10, 'decision?', R, true),
       msg('A', 'B', 76, 6, 'did you hear?', R),
       msg('B', 'A', 82, 6, 'no', COL.soft),
-      msg('C', 'A', 122, 8, 'commit', L),
+      msg('C', 'A', 122, 8, '', L),
       msg('C', 'B', 122, 8, 'commit', L),
     );
     marks.push(
       { lane: 'C', at: 31, text: 'logs commit, dies', color: COL.error },
-      { lane: 'A', at: 50, text: 'blocked', color: COL.error },
+      { lane: 'A', at: 50, text: 'blocked', side: 'left', drop: 0, color: COL.error },
       { lane: 'B', at: 50, text: 'blocked', color: COL.error },
       { lane: 'C', at: 110, text: 'back, reads log', color: L },
-      { lane: 'A', at: 130, text: 'unlocks', color: COL.answer },
+      { lane: 'A', at: 130, text: 'unlocks', side: 'left', drop: 10, color: COL.answer },
       { lane: 'B', at: 130, text: 'unlocks', color: COL.answer },
     );
     story.push(
@@ -84,15 +85,15 @@ export function twoPcScript(o: TwoPcOptions): Script {
     );
   } else {
     messages.push(
-      msg('C2', 'A', 42, 10, 'commit', L),
+      msg('C2', 'A', 42, 10, '', L),
       msg('C2', 'B', 42, 10, 'commit', L),
       msg('C2', 'client', 54, 6, 'committed', COL.answer),
     );
     marks.push(
-      { lane: 'C', at: 31, text: 'logged, dies', color: COL.error },
+      { lane: 'C', at: 31, text: 'logged,\ndies', side: 'left', color: COL.error },
       { lane: 'C2', at: 31, text: 'has the log', color: L },
       { lane: 'C2', at: 40, text: 'new leader', color: L },
-      { lane: 'A', at: 52, text: 'unlocks', color: COL.answer },
+      { lane: 'A', at: 52, text: 'unlocks', side: 'left', drop: 10, color: COL.answer },
       { lane: 'B', at: 52, text: 'unlocks', color: COL.answer },
     );
     story.push(
@@ -149,63 +150,40 @@ export function trueTime(eps: number, rule: StampRule): TrueTimeRun {
 }
 
 function trueTimeFigure(t: Task) {
-  const W = 540;
-  const H = 260;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(400, 316, 4);
   const g = svg('g');
-  f.svg.append(g);
   let eps = 4;
   let rule: StampRule = 'clock';
   let open = () => false;
-  const x0 = 70;
-  const x1 = 520;
-  const tMax = 50;
-  const X = (v: number) => x0 + (v / tMax) * (x1 - x0);
+  const [x0, x1, floor] = [16, 380, 276];
+  const X = (v: number) => x0 + (v / 50) * (x1 - x0);
+  /** The two servers' lines, and the line their timestamps are put on. */
+  const [one, two, stamps] = [62, 142, 234];
+  f.svg.append(
+    ...[one, two, stamps].map((y) => line(x0, y, x1, y, tint(TONE.ink, 0.3), 1.3)),
+    LOOK.ink(388, 22, 'Server 1, clock fast', { anchor: 'end' }), LOOK.ink(388, 116, 'Server 2, clock slow', { anchor: 'end' }), LOOK.ink(12, 197, 'Timestamps'),
+    line(x0, floor, x1, floor, TONE.ink, 1.3), ...[0, 10, 20, 30, 40, 50].flatMap((v) => [line(X(v), floor, X(v), floor + 5, TONE.ink, 1.3), LOOK.soft(X(v), floor + 18, String(v), { anchor: 'middle' })]),
+    LOOK.soft(x1 + 8, floor + 34, 'true time, ms', { anchor: 'end' }), g);
+  const dot = (v: number, y: number, color: string) => svg('circle', { cx: X(v), cy: y, r: 5, fill: color, stroke: '#ffffff', 'stroke-width': 1.4 });
   const paint = () => {
     const r = trueTime(eps, rule);
     const parts: SVGElement[] = [];
-    // True time axis.
-    parts.push(line(x0, 232, x1, 232, COL.ink, 1.2));
-    for (let v = 0; v <= tMax; v += 10) parts.push(line(X(v), 232, X(v), 236, COL.ink, 1), small(X(v), 248, `${v} ms`, { anchor: 'middle', soft: true }));
-    parts.push(small(8, 236, 'true time', { bold: true }));
-    const laneY = [60, 150];
-    const names = ['Server 1 (clock fast)', 'Server 2 (clock slow)'];
-    laneY.forEach((y, i) => {
-      parts.push(small(8, y - 26, names[i], { bold: true }));
-      parts.push(line(x0, y, x1, y, COL.grid, 1));
-    });
-    // T1 on server 1.
-    const y1 = laneY[0];
-    const tt1 = rule === 'clock' ? null : [r.s1 - 2 * eps, r.s1];
-    if (tt1) {
-      parts.push(svg('rect', { x: X(tt1[0]), y: y1 - 7, width: X(tt1[1]) - X(tt1[0]), height: 14, rx: 3, fill: COL.clock, opacity: 0.22 }));
-      parts.push(small(X(tt1[0]), y1 - 22, 'TT.now() at commit', { fill: COL.clock }));
-    }
-    parts.push(svg('circle', { cx: X(T1_AT), cy: y1, r: 4, fill: COL.write }), small(X(T1_AT) - 4, y1 + 20, 'T1 commits', { anchor: 'end', fill: COL.write }));
-    if (r.wait > 0) {
-      parts.push(svg('rect', { x: X(T1_AT), y: y1 + 10, width: X(r.shown1) - X(T1_AT), height: 6, fill: COL.busy }));
-      parts.push(small((X(T1_AT) + X(r.shown1)) / 2, y1 + 30, `commit wait ${r.wait.toFixed(1)} ms`, { anchor: 'middle', fill: COL.busy }));
-    }
-    parts.push(svg('circle', { cx: X(r.shown1), cy: y1, r: 4, fill: COL.answer }), small(X(r.shown1) + 6, y1 - 6, 'shown', { fill: COL.answer }));
-    // The client hears of T1 and starts T2 on server 2.
-    parts.push(line(X(r.shown1), y1 + 4, X(r.start2), laneY[1] - 4, COL.request, 1.2, { 'stroke-dasharray': '3 3' }));
-    const y2 = laneY[1];
-    if (rule !== 'clock') {
-      const a = r.s2 - 2 * eps;
-      parts.push(svg('rect', { x: X(a), y: y2 - 7, width: X(r.s2) - X(a), height: 14, rx: 3, fill: COL.clock, opacity: 0.22 }));
-    }
-    parts.push(svg('circle', { cx: X(r.start2), cy: y2, r: 4, fill: COL.write }), small(X(r.start2) + 6, y2 - 12, 'T2 starts, after T1 is shown', { fill: COL.write }));
-    // Timestamps on one line.
-    const yS = 196;
-    parts.push(small(8, yS + 4, 'timestamps', { bold: true }), line(x0, yS, x1, yS, COL.grid, 1));
+    const span = (to: number, y: number) => svg('rect', { x: X(to - 2 * eps), y: y - 9, width: X(to) - X(to - 2 * eps), height: 18, fill: tint(COL.clock, 0.24), stroke: COL.clock, 'stroke-width': 1 });
+    if (rule !== 'clock') parts.push(span(r.s1, one), LOOK.soft(X(r.s1 - 2 * eps), one - 16, 'where the true time may be', { color: deep('clock') }), span(r.s2, two));
+    if (r.wait > 0) parts.push(line(X(T1_AT), one, X(r.shown1), one, COL.busy, 5), LOOK.ink(X(r.shown1) + 9, one + 23, `commit wait ${r.wait.toFixed(1)} ms`, { color: deep('busy'), edge: '#e5edf3' }));
+    // The client hears of T1 and starts T2 on the other server.
+    parts.push(svg('path', { d: `M${X(r.shown1)},${one}L${X(r.start2)},${two}`, stroke: COL.request, 'stroke-width': 1.6, 'stroke-dasharray': '5 3' }));
+    parts.push(dot(T1_AT, one, COL.write), LOOK.ink(X(T1_AT) - 4, one + 23, 'T1 commits', { anchor: 'end', color: deep('write') }),
+      ...(r.wait > 0 ? [dot(r.shown1, one, COL.answer), LOOK.ink(X(r.shown1) + 9, one + 5, 'shown', { color: deep('answer'), edge: '#e5edf3' })] : []));
+    const flip = X(r.start2) > 205;
+    parts.push(dot(r.start2, two, COL.write), LOOK.ink(X(r.start2) + (flip ? 4 : 0), two + 25, 'T2 starts, after T1 is shown', { anchor: flip ? 'end' : 'start', color: deep('write'), edge: '#e5edf3' }));
     const stamp = (v: number, name: string, up: boolean) => [
-      svg('path', { d: `M${X(v)},${yS - 6} l-5,-8 h10 z`, fill: COL.clock }),
-      small(X(v), up ? yS - 18 : yS + 14, `${name} = ${v.toFixed(1)}`, { anchor: 'middle', fill: COL.clock }),
+      svg('path', { d: up ? `M${X(v)},${stamps - 1}l-5,-9h10z` : `M${X(v)},${stamps + 1}l-5,9h10z`, fill: COL.clock }),
+      LOOK.ink(X(v), up ? stamps - 14 : stamps + 24, `${name} = ${v.toFixed(1)}`, { anchor: 'middle', color: deep('clock') }),
     ];
-    if (open()) {
-      parts.push(...stamp(r.s1, 's1', true), ...stamp(r.s2, 's2', false));
-      parts.push(label(x1, yS + 30, r.ordered ? 's1 < s2: the order is right' : 's2 < s1: T2 is stamped before T1', { anchor: 'end', size: 'small', bold: true, fill: r.ordered ? COL.answer : COL.error }));
-    }
+    if (open()) parts.push(...stamp(r.s1, 's1', true), ...stamp(r.s2, 's2', false),
+      LOOK.ink(388, 197, r.ordered ? 's1 < s2: the order is right' : 's2 < s1: T2 is stamped before T1', { anchor: 'end', color: deep(r.ordered ? 'answer' : 'error') }));
+    else parts.push(LOOK.soft(388, 197, 'Lock in a guess to see them.', { anchor: 'end' }));
     redraw(g, ...parts);
     if (!open()) return;
     const how = rule === 'clock' ? 'Each server stamps with its own clock' : rule === 'tt' ? 'T1 is stamped with TrueTime\'s latest, and shown at once' : `T1 is stamped with TrueTime's latest and held back until the stamp has surely passed: ${r.wait.toFixed(1)} ms, about 2ε`;
@@ -237,7 +215,7 @@ export const FIGS = {
   'spanner-2pc': figure(['unblocked'], (ctx, t) => {
     const o: TwoPcOptions = { crash: false, paxos: false };
     const s = seqFigure(ctx, {
-      w: 540, h: 300, lines: 4, seconds: 12,
+      h: 400, lines: 5, seconds: 10,
       script: () => twoPcScript(o),
       onTime: (now, sc) => {
         if (t.goal === 'unblocked' && o.crash && o.paxos && now >= sc.tMax - 5) t.done();
@@ -246,8 +224,6 @@ export const FIGS = {
     const opts = toggles(['Coordinator dies after the votes', 'Each is a Paxos group'], [false, false], (on) => {
       [o.crash, o.paxos] = on;
       s.redo();
-      // The drawing's length changes with the story; keep the slider's range in step.
-      s.time.input.max = String(s.script().tMax);
     });
     s.f.controls.prepend(opts.node);
     return s.f.node;

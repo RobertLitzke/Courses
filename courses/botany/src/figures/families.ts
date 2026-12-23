@@ -2,22 +2,13 @@
 // deadly look-alikes side by side (still).
 
 import { svg } from 'didactics/dom';
-import { label, line, small, still } from 'didactics/draw';
-import { COL, wrapped } from './kit';
+import { COL } from './kit';
 import { GLYPHS } from './family-art';
-import { LOOK } from './look';
-import { broken, lines } from './plate';
+import { cell, INK, LOOK } from './look';
+import { blade, broken, lines, petals, shape, stem } from './plate';
+import { many } from './tree';
 
 const W = 400;
-const GREEN = '#7fae5c';
-
-const petal = (x: number, y: number, a: number, rx: number, ry: number, fill: string, d = 0) => {
-  const px = x + Math.cos(a) * d;
-  const py = y + Math.sin(a) * d;
-  return svg('ellipse', { cx: px, cy: py, rx, ry, fill, stroke: COL.soft, 'stroke-width': 0.4, transform: `rotate(${(a * 180) / Math.PI} ${px} ${py})` });
-};
-const ring = (x: number, y: number, n: number, rx: number, ry: number, fill: string, d: number, turn = -Math.PI / 2) =>
-  Array.from({ length: n }, (_, k) => petal(x, y, turn + (k / n) * Math.PI * 2, rx, ry, fill, d));
 
 export const FAMILIES: { id: keyof typeof GLYPHS; name: string; sign: string }[] = [
   { id: 'rose', name: 'Rose', sign: '5 petals, many stamens; toothed leaves with small flaps at the base' },
@@ -48,57 +39,53 @@ export const familiesStill = () => {
 
 // ---- The deadly look-alikes (still) ------------------------------------------------------------------
 
-export const alikeStill = () => {
-  const s = still(W, 390);
-  const parts: SVGElement[] = [];
-  // Camas and death camas.
-  const star = (x: number, y: number, r: number, fill: string) => ring(x, y, 6, r, r * 0.36, fill, r * 0.9);
-  const camas = (x: number, flower: string, r: number, n: number) => {
-    const out: SVGElement[] = [];
-    for (const k of [-2, -1, 1, 2]) out.push(svg('path', { d: `M${x},170 q${k * 6},-30 ${k * 14},-70`, fill: 'none', stroke: GREEN, 'stroke-width': 4, 'stroke-linecap': 'round' }));
-    out.push(line(x, 170, x, 70, COL.leaf, 1.4));
-    for (let j = 0; j < n; j++) out.push(...star(x + (j % 2 ? 6 : -6), 66 + j * (r * 1.8), r, flower));
-    out.push(svg('ellipse', { cx: x, cy: 184, rx: 9, ry: 12, fill: '#efe2c4', stroke: COL.wood }));
-    return out;
-  };
-  parts.push(
-    label(10, 18, 'Camas and death camas', { bold: true }),
-    ...camas(70, '#5b6fc4', 9, 4),
-    small(70, 214, 'Common camas', { anchor: 'middle', bold: true }),
-    ...wrapped(10, 228, 'blue to violet stars, 2 to 4 cm across', 19, { soft: true, size: 'note' }, 11),
-    ...camas(180, '#f1ead0', 4, 9),
-    small(180, 214, 'Death camas', { anchor: 'middle', bold: true, fill: COL.bad }),
-    ...wrapped(130, 228, 'many small cream flowers in a dense spike', 19, { soft: true, size: 'note' }, 11),
-    ...wrapped(10, 284, 'Out of flower, leaves and bulbs look the same.', 40, { fill: COL.bad, size: 'note' }, 11),
-  );
-  // The carrot-family trio.
-  const trio: [string, string, string, boolean][] = [
-    ['Queen Anne’s lace', 'hairy stem, no spots; often one dark floret at the centre', '#7fae5c', false],
-    ['Poison hemlock', 'smooth stem with purple blotches; tall; musty smell', '#7fae5c', true],
-    ['Water hemlock', 'in wet ground; chambered base; most toxic of all', '#7fae5c', true],
+/** A camas: a tuft of narrow leaves from a bulb, and a stalk of six-pointed flowers. */
+function camas(x: number, ground: number, flowers: SVGElement[]): SVGElement[] {
+  return [
+    ...many([[-62, 74], [-76, 92], [-104, 92], [-118, 74]].map(([deg, len]) => blade(x, ground + 2, len, 7, deg, 0.4)), COL.leaf, 0.6, 1.1),
+    ...stem([[x, ground], [x + 1, ground - 60], [x, ground - 126]], 3.4, 2, COL.leaf, 0.75, 1.1),
+    ...flowers,
+    ...shape(cell(x, ground + 19, 22, 28, 4, 0.05, 0.03), '#e8d3a0', 0.9, 1.4), svg('path', { d: `M${x - 5},${ground + 32} l-4,10 M${x},${ground + 33} v11 M${x + 5},${ground + 32} l4,10`, stroke: INK, 'stroke-width': 1 }),
   ];
-  parts.push(label(252, 18, 'Carrot family', { bold: true }));
-  trio.forEach(([name, says, , bad], i) => {
-    const y = 50 + i * 112;
-    const x = 268;
-    for (let k = 0; k < 7; k++) {
-      const a = Math.PI + 0.35 + (k / 6) * (Math.PI - 0.7);
-      parts.push(line(x, y + 14, x + Math.cos(a) * 16, y + 14 + Math.sin(a) * 16, COL.leaf, 0.7), svg('circle', { cx: x + Math.cos(a) * 16, cy: y + 13 + Math.sin(a) * 16, r: 3, fill: '#f6f2e6', stroke: COL.soft, 'stroke-width': 0.3 }));
-    }
-    if (i === 0) parts.push(svg('circle', { cx: x, cy: y + 2, r: 2, fill: '#5a2a4a' }));
-    parts.push(line(x, y + 14, x, y + 70, COL.leaf, 2.4));
-    if (i === 1) for (const dy of [26, 40, 54]) parts.push(svg('ellipse', { cx: x, cy: y + dy, rx: 2, ry: 3, fill: '#7a3b6e' }));
-    if (i === 0) for (const dy of [24, 34, 44, 54, 64]) parts.push(line(x, y + dy, x - 3, y + dy - 2, COL.leaf, 0.6), line(x, y + dy + 4, x + 3, y + dy + 2, COL.leaf, 0.6));
-    if (i === 2) {
-      parts.push(svg('rect', { x: x - 7, y: y + 66, width: 14, height: 20, rx: 4, fill: '#efe2c4', stroke: COL.wood }));
-      for (const dy of [71, 76, 81]) parts.push(line(x - 7, y + dy, x + 7, y + dy, COL.wood, 0.6));
-    }
-    parts.push(
-      small(292, y + 6, name, { bold: true, fill: bad ? COL.bad : undefined }),
-      ...wrapped(292, y + 20, says, 17, { soft: true, size: 'note' }, 11),
-    );
-  });
-  parts.push(...wrapped(10, 336, 'Drawn simply. These drawings are for telling the plants apart on a page, not for deciding what to eat.', 44, { soft: true, size: 'note' }, 12));
-  s.svg.append(...parts);
+}
+
+/** A head of tiny white flowers on rays from one point, and its stem. */
+function umbel(x: number, y: number, ground: number, wide: number): SVGElement[] {
+  const n = 9;
+  const out: SVGElement[] = [...stem([[x, ground], [x, (y + ground) / 2], [x, y]], 9, 5, COL.leaf, 0.6, 1.3)];
+  for (let k = 0; k < n; k++) {
+    const a = Math.PI + 0.3 + (k / (n - 1)) * (Math.PI - 0.6);
+    const [ex, ey] = [x + Math.cos(a) * wide, y + Math.sin(a) * wide * 0.72];
+    out.push(svg('path', { d: `M${x},${y} L${ex.toFixed(1)},${ey.toFixed(1)}`, stroke: INK, 'stroke-width': 1.1 }), ...many([-6, 0, 6].map((d) => cell(ex + d, ey - 3 + Math.abs(d) * 0.3, 8, 7, k + d, 0, 0.1)), '#fbfaf0', 1, 1));
+  }
+  return out;
+}
+
+/** What the reader should work out: which sign parts each safe-looking plant from its deadly likeness, and that out of flower there may be none. */
+export const alikeStill = () => {
+  const s = LOOK.still(W, 556);
+  const { ink, soft, deep } = LOOK;
+  const bad = { color: deep(COL.bad) };
+  const at = (x: number, y: number, name: string, says: string, chars: number, poison: boolean) => [ink(x, y, name, poison ? bad : {}), ...(poison ? [soft(x, y + 15, 'deadly', bad)] : []), ...lines(x, y + (poison ? 30 : 15), broken(says, chars), soft)];
+  const [g1, g2] = [172, 418];
+  s.svg.append(
+    ink(12, 22, 'Camas and death camas'), svg('line', { x1: 12, x2: 388, y1: 242, y2: 242, stroke: INK, 'stroke-width': 0.8, opacity: 0.35 }),
+    svg('rect', { x: 8, y: g1, width: 384, height: 46, fill: COL.soil, opacity: 0.22 }), svg('line', { x1: 8, x2: 392, y1: g1, y2: g1, stroke: INK, 'stroke-width': 1.3 }),
+    ...camas(52, g1, [[-9, 54], [10, 72], [-8, 92], [8, 111], [0, 130]].flatMap(([dx, up], i) => petals(52 + dx, g1 - up, 6, 13 - i, 5, '#5b6fc4', { turn: i * 20, alpha: 0.7, w: 1 }).concat(svg('circle', { cx: 52 + dx, cy: g1 - up, r: 2.2, fill: '#f0c330', stroke: INK, 'stroke-width': 0.6 })))),
+    ...at(98, 62, 'Common camas', 'blue to violet stars, 2 to 4 cm across', 15, false),
+    ...camas(246, g1, Array.from({ length: 22 }, (_, i) => petals(246 + ((i * 7) % 5 - 2) * 4.6, g1 - 74 - i * 2.9, 6, 6, 3.2, '#f7eec2', { turn: i * 25, alpha: 0.95, w: 0.8 })).flat()),
+    ...at(292, 62, 'Death camas', 'many small cream flowers in a dense spike', 13, true),
+    soft(200, 235, 'Out of flower, leaves and bulbs look the same.', { anchor: 'middle', ...bad }),
+    ink(12, 264, 'The carrot family'),
+    svg('rect', { x: 8, y: g2, width: 384, height: 16, fill: COL.soil, opacity: 0.22 }), svg('rect', { x: 268, y: g2 - 5, width: 124, height: 21, fill: COL.water, opacity: 0.45 }), svg('line', { x1: 8, x2: 268, y1: g2, y2: g2, stroke: INK, 'stroke-width': 1.3 }),
+    // Hairs and one dark floret; purple blotches; a swollen base cut open to its chambers.
+    ...umbel(66, 318, g2, 40), svg('path', { d: Array.from({ length: 13 }, (_, i) => `M${61.5 - i * 0.02},${328 + i * 7} l-6,-3 M${70.5},${331 + i * 7} l6,-3`).join(' '), stroke: INK, 'stroke-width': 0.9 }), svg('circle', { cx: 66, cy: 287, r: 4.4, fill: '#5a1f4a', stroke: INK, 'stroke-width': 1 }),
+    ...umbel(200, 318, g2, 40), ...many([[198, 334, 5, 9], [202, 349, 4, 7], [198, 364, 5, 10], [203, 380, 5, 7], [198, 394, 6, 9], [202, 408, 4, 7]].map(([x, y, w, h], i) => cell(x, y, w, h, i, 0.1, 0.12)), '#7a2f6e', 0.95, 0.6),
+    ...umbel(332, 318, g2 - 22, 40), ...shape(cell(332, g2 - 8, 26, 44, 6, 0.35, 0.02), '#d9d3a0', 0.95, 1.5), ...[0, 1, 2, 3].map((i) => svg('rect', { x: 323, y: g2 - 25 + i * 9, width: 18, height: 6, rx: 3, fill: '#5e6b46', stroke: INK, 'stroke-width': 0.8 })),
+    ...at(12, 452, 'Queen Anne’s lace', 'hairy stem, no spots; often one dark floret at the center', 21, false),
+    ...at(150, 452, 'Poison hemlock', 'smooth stem, purple blotches; tall; musty smell', 18, true),
+    ...at(272, 452, 'Water hemlock', 'in wet ground; base in chambers; most toxic of all', 19, true),
+    ...lines(12, 534, ['Drawn simply, for telling the plants apart on a page.', 'Not for deciding what to eat.'], ink),
+  );
   return { node: s.node };
 };

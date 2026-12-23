@@ -1,17 +1,18 @@
 // The first live circuit, and the engine's proving ground: a battery, a
 // resistor, a lamp and a switch in one loop. The reader sets the battery's
 // voltage and the resistor's value and watches the colours (voltage) and the
-// dots (current) answer; tapping a wire probes its voltage, and tapping the
+// marks (current) answer; tapping a wire probes its voltage, and tapping the
 // switch opens the loop. Lesson 1 will build on it; for now it lives on the
 // reference page beside Ohm's law.
 
 import { solve } from 'circuit-kit/solve';
 import { schematic } from '../circuit/schematic';
 import { amps, ohms, volts, watts } from '../circuit/units';
-import { figure, frame, slider } from './kit';
+import { figure, slider } from './kit';
+import { LOOK } from './look';
 
 export const loopFigure = figure(['dim'], (ctx, t) => {
-  const f = frame(400, 240, 3);
+  const f = LOOK.frame(400, 240, 3);
   let probe: string | null = null;
 
   // The parts are changed in place as the sliders move; the schematic keeps hold of them.

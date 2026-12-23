@@ -236,7 +236,6 @@ describe('trunk lessons', () => {
     expect(sizeAt(0)).toBe(0);
     expect(sizeAt(0.00038)).toBeLessThan(0.002);
     const c = FIGURES.converge(context(), 'start');
-    guess(c.node, 'They shrink to nothing at one moment');
     setSlider(c.node, 0, 0);
     await expect(c.done).resolves.toBeUndefined();
   });

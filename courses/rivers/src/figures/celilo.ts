@@ -4,8 +4,12 @@
 // storage does to the year's hydrograph at The Dalles (live, guess first).
 
 import { svg } from 'didactics/dom';
-import { arrow, label, line, redraw, small, still, type P } from 'didactics/draw';
-import { COL, axes, big, figure, frame, guessFirst, legend, player, slider, tint, type FigureFactory } from './kit';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { fallsStill } from './celilo-falls';
+import { COL, big, figure, guessFirst, player, slider, type FigureFactory } from './kit';
+import { INK, LOOK, tints, type Pt } from './look';
+import { box, key, rule } from './pieces';
 
 const W = 400;
 
@@ -51,12 +55,12 @@ export const CELILO = { km: 324, above: 40, below: 33 };
 export const BORDER = 1199;
 
 /** The river's own low-water surface before the dams: through each dam site's tailwater, with the step at Celilo. */
-const NATURAL: readonly P[] = [
+const NATURAL: readonly Pt[] = [
   [0, 0],
-  ...DAMS.slice(0, 2).map((d): P => [d.km, d.tail]),
+  ...DAMS.slice(0, 2).map((d): Pt => [d.km, d.tail]),
   [CELILO.km - 1, CELILO.below],
   [CELILO.km + 1, CELILO.above],
-  ...DAMS.slice(2).map((d): P => [d.km, d.tail]),
+  ...DAMS.slice(2).map((d): Pt => [d.km, d.tail]),
   [BORDER, 393],
 ];
 
@@ -104,65 +108,52 @@ const EVENTS: Record<number, string> = {
   1968: 'John Day, the last step between the Gorge and the Snake.',
 };
 
+// What it is for: work out how little of the river still runs, by watching
+// each lake reach back to the foot of the next dam. The bar under the chart
+// adds the free stretches up, on the same scale of kilometers.
 export const stairFigure = figure(['end'], (ctx, t) => {
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 306, 4);
   const g = svg('g');
   f.svg.append(g);
-  const ax = axes({
-    x: 34, y: 22, w: 340, h: 176, xmin: 0, xmax: 1200, ymin: 0, ymax: 420,
-    xticks: [0, 200, 400, 600, 800, 1000, 1200], yticks: [0, 100, 200, 300, 400],
-    xfmt: (v) => (v === 0 ? 'sea' : `${v}`), xlabel: 'km from the mouth', ylabel: 'metres above sea level',
-    ink: COL.ink, grid: COL.grid,
-  });
+  const { ink, soft, deep } = LOOK;
+  const [blue, works, orange] = [COL.water, COL.works, COL.flow].map(deep);
+  const ax = axes(LOOK, { x: 40, y: 50, w: 338, h: 165, across: { from: 0, to: 1210, marks: [[0, 'sea'], 200, 400, 600, 800, [1000, '1,000'], [1199, 'border']] }, up: { from: 0, to: 420, marks: [0, 100, 200, 300, 400] } });
+  const nat: Pt[] = [];
+  for (let km = 0; km <= BORDER; km += 2) nat.push([km, natural(km)]);
+  const labels: Record<string, [number, number, 'start' | 'middle' | 'end']> = { Bonneville: [0, -40, 'middle'], 'The Dalles': [6, -62, 'end'], McNary: [0, -30, 'middle'], 'Grand Coulee': [-8, -4, 'end'] };
   let year = 1930;
   const paint = () => {
-    const pts: P[] = [];
+    const pts: Pt[] = [];
     for (let km = 0; km <= BORDER; km += 2) pts.push([km, surface(km, year)]);
-    const nat: P[] = [];
-    for (let km = 0; km <= BORDER; km += 2) nat.push([km, natural(km)]);
-    const lake = pts.map(([x, y]): P => [ax.X(x), ax.Y(y)]);
-    const bed = nat.map(([x, y]): P => [ax.X(x), ax.Y(y)]);
-    const fill = svg('polygon', { points: [...lake, ...bed.slice().reverse()].map((p) => p.join(',')).join(' '), fill: tint(COL.water, 0.35) });
     const built = damsBy(year);
-    const parts: SVGElement[] = [
-      ...ax.parts,
-      svg('rect', { x: ax.X(0), y: ax.Y(420), width: ax.X(BORDER) - ax.X(0), height: ax.Y(0) - ax.Y(420), fill: 'none' }),
-      fill,
-      ax.path(nat, COL.water, 1.2, { 'stroke-dasharray': '3 2' }),
-      ax.path(pts, COL.water, 2),
-    ];
-    // Celilo: a dot on the old river, open once it is drowned.
     const drowned = year >= 1957;
-    parts.push(
-      svg('circle', { cx: ax.X(CELILO.km), cy: ax.Y(CELILO.above), r: 3.2, fill: drowned ? COL.paper : COL.flow, stroke: COL.flow, 'stroke-width': 1.4 }),
-      line(ax.X(CELILO.km) + 2, ax.Y(CELILO.above) + 3, ax.X(CELILO.km) + 18, ax.Y(10) - 4, COL.soft, 0.7),
-      small(ax.X(CELILO.km) + 20, ax.Y(10), drowned ? 'Celilo Falls (under the lake)' : 'Celilo Falls', { fill: COL.flow, bold: true }),
-    );
-    // The dams: a bar from tailwater to pool.
-    let row = 0;
-    for (const d of built) {
-      const x = ax.X(d.km);
-      parts.push(svg('rect', { x: x - 2, y: ax.Y(d.pool) - 2, width: 4, height: ax.Y(d.tail) - ax.Y(d.pool) + 4, fill: COL.works }));
-    }
-    for (const d of DAMS.filter((x) => x.named)) {
-      if (!built.includes(d)) continue;
-      const x = ax.X(d.km);
-      const y = d.name === 'Grand Coulee' ? ax.Y(d.pool) - 6 : d.name === 'McNary' ? ax.Y(d.pool) - 26 : ax.Y(d.pool) - 14 - (row++ % 2) * 26;
-      parts.push(line(x, y + 2, x, ax.Y(d.pool) - 3, COL.works, 0.7), small(x, y, d.name, { anchor: d.name === 'Grand Coulee' ? 'end' : 'middle', fill: COL.works, bold: true }));
-    }
     const free = freeKm(year);
-    const hanford = year >= 1959;
-    if (hanford) {
-      const a = ax.X(565);
-      const b = ax.X(639);
-      parts.push(line(a, ax.Y(85), b, ax.Y(85), COL.flow, 1.2), small((a + b) / 2, ax.Y(85) + 11, 'Hanford Reach', { anchor: 'middle', fill: COL.flow }));
-    }
-    parts.push(
-      small(ax.X(BORDER) - 2, ax.Y(393) + 14, 'Canada', { anchor: 'end', soft: true }),
-      label(ax.X(0) + 8, 64, String(year), { bold: true }),
-      ...legend(42, 42, [{ text: 'the river before the dams', color: COL.water, dash: true }, { text: 'with the dams so far', color: COL.water }]),
+    // The free stretches between Bonneville and the border, as runs of km.
+    const runs: [number, number][] = [];
+    for (let km = DAMS[0].km; km < BORDER; km += 1) if (surface(km + 0.5, year) - natural(km + 0.5) < 0.5) { const last = runs[runs.length - 1]; if (last && last[1] === km) last[1] = km + 1; else runs.push([km, km + 1]); }
+    const long = runs.filter(([p, q]) => q - p > 3);
+    redraw(g,
+      ink(12, 20, 'Meters above the sea'), ink(388, 21, String(year), { as: 'title', anchor: 'end' }),
+      ...key(40, 38, 'before the dams', blue, { dash: true }), ...key(182, 38, 'with the dams so far', blue, { line: true }),
+      ...ax.ground,
+      tints(pts.map(([x, y]) => [ax.X(x), ax.Y(y)]), ax.Y(0), [100, 200, 300].map(ax.Y), COL.water),
+      ax.between(pts, nat, COL.water, 0.34),
+      ax.curve(nat, blue, 1.3, '4 3'),
+      ...built.map((d) => box(ax.X(d.km) - 2.6, ax.Y(d.pool) - 3, 5.2, ax.Y(d.tail) - ax.Y(d.pool) + 6, COL.works, { stroke: '#ffffff', 'stroke-width': 0.7 })),
+      ...built.filter((d) => d.named).flatMap((d) => { const [dx, dy, anchor] = labels[d.name]; const [x, y] = [ax.X(d.km), ax.Y(d.pool)]; return [...(d.name === 'Grand Coulee' ? [] : [rule(x, y + dy + 4, x, y - 4, works, 1)]), ink(x + dx, y + dy, d.name, { anchor, color: works, edge: LOOK.paper[0] })]; }),
+      // Celilo: a dot on the old river, open once it is drowned.
+      rule(ax.X(CELILO.km) + 3, ax.Y(CELILO.above) + 4, ax.X(CELILO.km) + 16, ax.Y(12) - 5, INK.ink, 1),
+      svg('circle', { cx: ax.X(CELILO.km), cy: ax.Y(CELILO.above), r: 5, fill: drowned ? '#ffffff' : COL.flow, stroke: drowned ? orange : '#ffffff', 'stroke-width': 1.8 }),
+      ink(ax.X(CELILO.km) + 19, ax.Y(9), drowned ? 'Celilo Falls, under the lake' : 'Celilo Falls', { color: orange, edge: '#e3eef0' }),
+      ...(year >= 1959 ? [rule(ax.X(560), ax.Y(76), ax.X(639), ax.Y(76), orange, 3), ink(ax.X(645), ax.Y(76) + 4, 'Hanford Reach', { color: orange, edge: '#e3eef0' })] : []),
+      ...(open() ? [
+        ink(12, 262, 'Still running free above the tide'), ink(ax.X(BORDER), 262, `${big(free)} km`, { anchor: 'end', color: blue }),
+        box(ax.X(DAMS[0].km), 270, ax.X(BORDER) - ax.X(DAMS[0].km), 14, COL.works, { opacity: 0.32 }),
+        ...long.map(([p, q]) => box(ax.X(p), 270, ax.X(q) - ax.X(p), 14, COL.water)),
+        soft(ax.X(DAMS[0].km) - 6, 281, 'tide below', { anchor: 'end' }), ...key(ax.X(DAMS[0].km) - 4, 300, 'free river', COL.water), ...key(ax.X(DAMS[0].km) + 92, 300, 'a reservoir', '#d3bfcf'),
+      ] : []),
+      ...(open() ? [] : [soft(ax.X(1210), 258, 'km from the mouth', { anchor: 'end' })]),
     );
-    redraw(g, ...parts);
     if (!open()) return;
     const news = Object.entries(EVENTS).filter(([y]) => Number(y) <= year).pop();
     const n = built.length;
@@ -184,60 +175,6 @@ export const stairFigure = figure(['end'], (ctx, t) => {
   paint();
   return f.node;
 });
-
-// ---- Celilo at low water, in flood, and under the lake (still) ------------------------------------------
-
-export const fallsStill = () => {
-  const s = still(W, 222);
-  const parts: SVGElement[] = [];
-  // Levels in drawing units (down is larger): the water above the ledge and below it.
-  const panels = [
-    { title: 'Low water, autumn', note: 'a drop of several metres', above: 110, below: 150 },
-    { title: 'June flood', note: 'backwater from the narrows', above: 86, below: 93 },
-    { title: 'Since 1957', note: 'under Lake Celilo', above: 58, below: 58 },
-  ];
-  const pw = 128;
-  panels.forEach((p, i) => {
-    const x0 = 4 + i * (pw + 4);
-    const X = (x: number) => x0 + x;
-    const ledge = 60;
-    parts.push(
-      svg('rect', { x: X(0), y: 36, width: pw, height: 170, fill: COL.paper }),
-      svg('rect', { x: X(0), y: p.below, width: p.above === p.below ? pw : ledge, height: 206 - p.below, fill: tint(COL.water, 0.5) }),
-      ...(p.above === p.below ? [] : [svg('rect', { x: X(ledge), y: p.above, width: pw - ledge, height: 206 - p.above, fill: tint(COL.water, 0.5) })]),
-      line(X(0), p.below, X(ledge - 6), p.below, COL.water, 1.6),
-      line(X(ledge), p.above, X(pw), p.above, COL.water, 1.6),
-    );
-    if (p.above !== p.below) parts.push(svg('path', { d: `M${X(ledge)},${p.above} Q${X(ledge - 4)},${p.above + 2} ${X(ledge - 7)},${p.below}`, fill: 'none', stroke: COL.water, 'stroke-width': 1.6 }));
-    // Basalt: a ledge with a plunge pool below it.
-    parts.push(svg('polygon', { points: [[X(0), 206], [X(0), 182], [X(ledge - 8), 184], [X(ledge - 2), 124], [X(ledge + 4), 120], [X(pw), 117], [X(pw), 206]].map((q) => q.join(',')).join(' '), fill: COL.rock }));
-    // The current over the ledge.
-    parts.push(arrow(X(pw - 6), p.above - 7, X(pw - 30), p.above - 7, COL.flow, 1.3), small(X(pw - 34), p.above - 4, 'flow', { anchor: 'end', fill: COL.flow }));
-    if (i === 0) {
-      // A fishing platform out over the water below the falls, and a dip net.
-      parts.push(
-        line(X(ledge + 6), 112, X(ledge - 26), 112, COL.land, 2.4),
-        line(X(ledge + 2), 112, X(ledge + 2), 121, COL.land, 1.4),
-        line(X(ledge - 22), 112, X(ledge - 34), 156, COL.ink, 0.9),
-        svg('ellipse', { cx: X(ledge - 35), cy: 160, rx: 5, ry: 3.5, fill: 'none', stroke: COL.ink, 'stroke-width': 0.8 }),
-        line(X(10), p.above, X(10), p.below, COL.flow, 1),
-        line(X(6), p.above, X(14), p.above, COL.flow, 1),
-        line(X(6), p.below, X(14), p.below, COL.flow, 1),
-        line(X(14), p.above, X(ledge - 28), p.above, COL.flow, 0.6, { 'stroke-dasharray': '2 2' }),
-        small(X(3), p.above - 6, 'the drop', { fill: COL.flow }),
-      );
-    }
-    if (i === 1) parts.push(small(X(26), p.below + 22, 'step', { anchor: 'middle', fill: COL.salt }), small(X(26), p.below + 33, 'nearly gone', { anchor: 'middle', fill: COL.salt }));
-    if (i === 2) parts.push(small(X(pw / 2), 92, 'the ledge is still here,', { anchor: 'middle', fill: COL.salt }), small(X(pw / 2), 103, 'under still water', { anchor: 'middle', fill: COL.salt }));
-    parts.push(
-      label(X(pw / 2), 14, p.title, { anchor: 'middle', bold: true }),
-      small(X(pw / 2), 27, p.note, { anchor: 'middle', soft: true }),
-    );
-  });
-  parts.push(small(W / 2, 218, 'Side views of the river at the falls, not to scale. The river runs right to left.', { anchor: 'middle', soft: true }));
-  s.svg.append(...parts);
-  return { node: s.node };
-};
 
 // ---- What storage does to the year (live) ----------------------------------------------------------------
 
@@ -302,38 +239,33 @@ export function regulate(q: readonly number[], storage: number): { flows: number
  */
 export const TODAY = 20;
 
+// What it is for: work out that water held back in June has to come out later,
+// so the winter river runs higher than it did.
 export const damsFigure = figure(['today'], (_ctx, t) => {
-  const f = frame(W, 214, 3);
+  const f = LOOK.frame(W, 250, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, deep } = LOOK;
+  const [blue, works] = [deep(COL.water), deep(COL.works)];
   const nat = naturalYear();
   const total = yearVolume(nat);
-  const ax = axes({
-    x: 44, y: 20, w: 346, h: 156, xmin: 0, xmax: DAYS, ymin: 0, ymax: 15000,
-    yticks: [0, 5000, 10000, 15000], yfmt: (v) => big(v), ylabel: 'flow at The Dalles, m³/s', ink: COL.ink, grid: COL.grid,
-  });
+  const ax = axes(LOOK, { x: 52, y: 54, w: 334, h: 168, across: { from: 0, to: DAYS, marks: MONTHS.map((m, i) => [(i + 0.5) * (DAYS / 12), m] as const) }, up: { from: 0, to: 15000, marks: [0, 5000, 10000, 15000] } });
   let storage = 0;
   const paint = () => {
     const r = regulate(nat, storage);
-    const at = (q: readonly number[]) => q.map((v, d): [number, number] => [d, v]);
-    const band = (from: number[], to: number[], color: string) => {
-      const top = from.map((v, d): P => [ax.X(d), ax.Y(v)]);
-      const bot = to.map((v, d): P => [ax.X(d), ax.Y(v)]).reverse();
-      return svg('polygon', { points: [...top, ...bot].map((p) => p.join(',')).join(' '), fill: color });
-    };
-    const months = MONTHS.map((m, i) => small(ax.X((i + 0.5) * (DAYS / 12)), ax.Y(0) + 13, m, { anchor: 'middle', soft: true }));
+    const at = (q: readonly number[]) => q.map((v, d): Pt => [d, v]);
     redraw(g,
-      ...ax.parts,
-      ...months,
-      band(nat, nat.map((v, d) => Math.min(v, r.flows[d])), tint(COL.water, 0.35)),
-      band(nat.map((v, d) => Math.max(v, r.flows[d])), nat, tint(COL.works, 0.3)),
-      ax.path(at(nat), COL.water, 1.6, { 'stroke-dasharray': '4 2' }),
-      ax.path(at(r.flows), COL.works, 2.4),
+      ink(12, 20, 'Flow at The Dalles, m³/s'),
+      ...key(48, 40, 'before the dams', blue, { dash: true }), ...key(192, 40, 'with the lakes', works, { line: true }),
+      ...ax.ground,
+      ax.between(at(nat), at(nat.map((v, d) => Math.min(v, r.flows[d]))), COL.water, 0.4),
+      ax.between(at(nat.map((v, d) => Math.max(v, r.flows[d]))), at(nat), COL.works, 0.42),
+      ax.curve(at(nat), blue, 2, '6 4'),
+      ax.curve(at(r.flows), works, 2.8),
       ...(storage > 0 ? [
-        small(ax.X(292), ax.Y(11500), 'held in the lakes', { fill: COL.water }),
-        small(ax.X(60), ax.Y(r.floor) - 6, 'let out in winter', { anchor: 'middle', fill: COL.works }),
+        ink(ax.X(196), ax.Y(13300), 'held back in the lakes', { anchor: 'end', color: blue }), rule(ax.X(200), ax.Y(13000), ax.X(247), ax.Y(Math.min(12700, (Math.max(...nat) + r.cap) / 2)), blue, 1.2),
+        ink(ax.X(66), ax.Y(r.floor) - 8, 'let out in winter', { anchor: 'middle', color: works }),
       ] : []),
-      ...legend(52, 34, [{ text: 'before the dams', color: COL.water, dash: true }, { text: 'with the lakes', color: COL.works }]),
     );
     if (!open()) return;
     const r100 = (v: number) => Math.round(v / 100) * 100;

@@ -52,7 +52,7 @@
         {
           "type": "interactive_diagram",
           "id": "lahar",
-          "caption": "Mount Rainier and the valleys to its north-west, with a lahar running down the White River. The spread of each lahar comes from LAHARZ, a US Geological Survey method built on measurements of past lahars: a lahar of a given volume fills a valley cross-section of a certain size, so it keeps running downstream until its volume is used up.",
+          "caption": "Mount Rainier and the valleys to its northwest, with a lahar running down the White River. The spread of each lahar comes from LAHARZ, a US Geological Survey method built on measurements of past lahars: a lahar of a given volume fills a valley cross-section of a certain size, so it keeps running downstream until its volume is used up. The strip below the map lays the valley out straight, with distances in kilometers from the summit.",
           "task": "Send a lahar the size of the Osceola, 3.8 km³ or more, down the valley until it buries Auburn",
           "goal": "reached",
           "aspect_ratio": 1

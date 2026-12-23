@@ -120,7 +120,7 @@
         {
           "type": "interactive_diagram",
           "id": "drill",
-          "caption": "Temperature against depth, for rock warming at the rate you set from a surface at 10 °C. The hole stops where the rock is hotter than the drill can stand. The real holes are marked; Kola's predicted temperature is the dotted line.",
+          "caption": "Temperature against depth, for rock warming at the rate you set from a surface at 10 °C. The hole stops where the rock is hotter than the drill can stand. The hole and the graph share one scale of depth. Kola is marked, and KTB once you have guessed; Kola's predicted temperature is the dotted line.",
           "task": "Set KTB’s warming, about 28 °C per km, and its limit of 265 °C",
           "goal": "ktb",
           "aspect_ratio": 1.74

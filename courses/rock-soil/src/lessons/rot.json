@@ -110,7 +110,7 @@
         {
           "type": "interactive_diagram",
           "id": "corestones",
-          "caption": "A block of jointed granite underground, rotting from its joints inward, and then stripped by erosion.",
+          "caption": "A block of jointed granite underground, rotting from its joints inward, and then stripped by erosion. Blue lines are the joints; the sand between the blocks is grus.",
           "task": "Play the rotting through, then strip away the grus",
           "goal": "tor",
           "aspect_ratio": 1.6

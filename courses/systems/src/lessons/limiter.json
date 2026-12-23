@@ -183,7 +183,7 @@
         {
           "type": "interactive_diagram",
           "id": "limiter-bench",
-          "caption": "Two tenants, a balancer, two gateways and an API with room for about 200 requests a second. Blue dots are requests, green answers, red failures; amber shows how busy a part is.",
+          "caption": "Two tenants, a balancer, two gateways and an API with room for about 200 requests a second. Blue marks are tenant A's requests and white ones tenant B's. Green marks are answers, red ones refused, and red ones with a cross failed; amber squares are waiting. Slow motion.",
           "task": "Turn tenant A up to 300 requests a second or more with a limiter on",
           "goal": "shield"
         },

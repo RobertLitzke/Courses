@@ -70,7 +70,7 @@
         {
           "type": "interactive_diagram",
           "id": "tickets-room",
-          "caption": "Clients, an optional waiting room, the seat service, and the seats database table. Without a waiting room, a client whose request times out after 3 seconds retries up to two times. Amber dots above a component represent queued requests.",
+          "caption": "Clients, an optional waiting room, the seat service, and the seats database table. Without a waiting room, a client whose request times out after 3 seconds retries up to two times. Each light is one request: amber ones are waiting, and red ones have timed out but still stand in line. The scene draws at most 1,260 of those waiting.",
           "task": "Handle an arrival rate of 400 or more users per second using a waiting room",
           "goal": "calm"
         },
@@ -102,7 +102,7 @@
         {
           "type": "interactive_diagram",
           "id": "tickets-race",
-          "caption": "Two buyers request seat 14C simultaneously through two application servers connected to a shared seats table. Blue dots represent read requests, green dots represent responses, orange dots represent writes, and red dots indicate a rejected write or a double sale.",
+          "caption": "Two buyers request seat 14C simultaneously through two application servers connected to a shared seats table. Blue is a request, purple what a read found, green a good answer, orange a write, and red a rejected write or a double sale.",
           "task": "Run the simulation using a concurrency control mechanism that prevents double-selling",
           "goal": "once"
         },

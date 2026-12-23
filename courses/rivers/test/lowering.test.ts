@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { LAKE, lakeLevel, outflows } from '../src/figures/lowering';
-import { context, guess, setSlider } from './helpers';
+import { context, setSlider } from './helpers';
 
 describe('S2 lowering', () => {
   it('before the cut, the lake spills its late-summer inflow over the Black River', () => {
@@ -27,7 +27,6 @@ describe('S2 lowering', () => {
   it('the outlet figure is done when the Black River has stopped', async () => {
     for (const units of ['metric', 'imperial'] as const) {
       const f = FIGURES['lowering-outlet'](context(units), 'dry');
-      guess(f.node, 'It stops running altogether');
       setSlider(f.node, 0, 60);
       await expect(f.done).resolves.toBeUndefined();
     }

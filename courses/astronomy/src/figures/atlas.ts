@@ -62,3 +62,14 @@ export function oneOf(names: readonly string[], first: number, onPick: (i: numbe
   });
   return row;
 }
+
+/** An angle as a filled slice, `r` out from its corner, between two directions in degrees clockwise from the top. */
+export function wedge(x: number, y: number, r: number, from: number, to: number, color: string, opacity = 0.4): SVGElement {
+  const at = (d: number) => `${(x + r * Math.sin((d * Math.PI) / 180)).toFixed(1)},${(y - r * Math.cos((d * Math.PI) / 180)).toFixed(1)}`;
+  const [a, b] = from < to ? [from, to] : [to, from];
+  return svg('path', { d: `M${x.toFixed(1)},${y.toFixed(1)}L${at(a)}A${r},${r} 0 ${b - a > 180 ? 1 : 0} 1 ${at(b)}Z`, fill: color, 'fill-opacity': opacity, stroke: color, 'stroke-width': 1 });
+}
+
+/** A short arrow head at (x, y), pointing `turn` degrees clockwise from right. */
+export const tip = (x: number, y: number, turn: number, color: string, size = 6): SVGElement =>
+  svg('path', { d: `M0,0l${-size * 1.5},${-size * 0.62}v${size * 1.24}Z`, transform: `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${turn.toFixed(1)})`, fill: color });

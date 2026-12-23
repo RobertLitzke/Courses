@@ -1,0 +1,354 @@
+{
+ "title": "Ecology, part 2",
+ "intro": "Lessons from the kelp forest to the prairie under the wheat, in Ecology's look: hills for populations, silhouettes that can be counted, and four painted scenes.",
+ "items": [
+  {
+   "course": "ecology",
+   "lesson": "gaps",
+   "id": "whittaker",
+   "title": "One slope, two views",
+   "purpose": "Work out that trees with their own peaks and overlapping ranges do not make communities with edges.",
+   "now": "Each tree is a hill with its name over its own peak, so you can check that no two share an edge.",
+   "states": [
+    "click('Clements’s communities')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "gaps",
+   "id": "gaps",
+   "title": "A forest grown gap by gap",
+   "purpose": "Work out that the width of a gap, and so its light, decides which tree fills it.",
+   "now": "The strip shows birch, maple and beech as trees, one to a plot, and the stretch a storm flattened stays marked while it fills.",
+   "states": [
+    "click('Birch, which needs full sun');click('Lock it in');set(0,80)",
+    "click('Birch, which needs full sun');click('Lock it in');set(0,250)",
+    "click('Birch, which needs full sun');click('Lock it in');click('All equally shade-tolerant');set(0,400)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "elwha",
+   "id": "elwha",
+   "title": "The Elwha after its dams",
+   "marquee": true,
+   "purpose": "Work out that the dams held back fish below and sediment above, and what each did once they went.",
+   "now": "The river is painted from the sea to the mountains, with the lakes, the trapped sediment and the salmon on it. A new chart keeps the sediment left and how far the fish have got.",
+   "states": [
+    "set(0,2012.5)",
+    "set(0,2014.8)",
+    "set(0,2020)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "half",
+   "id": "fragment",
+   "title": "A square cut from the forest",
+   "purpose": "Work out that a cut-off square goes on losing birds for decades, and that small squares are nearly all edge.",
+   "now": "The losses still to come are tinted on the chart. The level the square settles at is hidden until the guess is in, because it gave the answer.",
+   "states": [
+    "click('Gradually, over decades');click('Lock it in');set(0,30)",
+    "click('Gradually, over decades');click('Lock it in');click('10 ha');set(0,20)",
+    "click('Gradually, over decades');click('Lock it in');click('1 ha');set(0,60)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "half",
+   "id": "half",
+   "title": "Half the land",
+   "purpose": "Work out that half the land keeps most species, and that the last tenth of it matters most.",
+   "now": "A row of twenty birds counts the species kept, beside the curve.",
+   "states": [
+    "set(0,0.5)",
+    "set(0,0.1);click('Species spread evenly')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "finches",
+   "id": "drought",
+   "title": "The drought on Daphne Major",
+   "purpose": "Work out that the average beak changed because birds died, and stays changed only if chicks take after parents.",
+   "now": "The flock from before stays behind as a pale shape, the averages are kept in a row, and two finch heads show what 8 and 11 mm look like.",
+   "states": [
+    "click('No: finches with deep beaks survived');click('Lock it in');click('A drought year')",
+    "click('No: finches with deep beaks survived');click('Lock it in');click('A drought year');click('Survivors breed')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "finches",
+   "id": "herit",
+   "title": "Parents and chicks",
+   "purpose": "Work out that a chick gains only the share of its parents' lead that is inherited.",
+   "now": "One pair, 1 mm over the average, is followed across the chart to its chicks, so the slope has a meaning in millimeters.",
+   "states": [
+    "set(0,0.4)",
+    "set(0,0)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "no-trees",
+   "id": "transect",
+   "title": "Where the forest stops",
+   "marquee": true,
+   "purpose": "Work out that the edge of the forest is a line of rain, and that it moves when the rain does.",
+   "now": "Washington is painted from Seattle to Moses Lake, with rain as thick as the yearly total and the plants that grow under it. The chart under the scene keeps today's edge for comparison.",
+   "states": [
+    "set(0,1.5)",
+    "set(0,0.6)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "cod",
+   "id": "cod",
+   "title": "The cod that didn’t come back",
+   "purpose": "Work out that a fixed catch takes a growing share of a shrinking stock, and a fixed share does not.",
+   "now": "A second chart shows the share of the fish taken each year, which is the reason the stock collapses. Before the guess the run stops at the bad year; the old one showed the collapse.",
+   "states": [
+    "click('It collapses');click('Lock it in');",
+    "click('It collapses');click('Lock it in');click('Fixed share')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "salmon-trees",
+   "id": "salmon",
+   "title": "Salmon in the trees",
+   "purpose": "Work out that the sea feeds the trees only as far as something carries the fish.",
+   "now": "The forest is drawn above the chart, each tree at its distance from the stream and as tall as its growth.",
+   "states": [
+    "click('Bears carry carcasses inland')",
+    "set(0,0)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "lynx",
+   "id": "fishing",
+   "title": "Volterra’s fish",
+   "purpose": "Work out why nets that take both kinds alike leave more prey fish.",
+   "now": "The bars are now rows of fish you can count, and the share of sharks in the catch is a split bar.",
+   "states": [
+    "click('It rises');click('Lock it in');set(0,0.3)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "eggs",
+   "id": "magnify",
+   "title": "A poison up the food chain",
+   "purpose": "Work out that a poison the body keeps is multiplied at every step.",
+   "now": "The bird stands at the top and the water at the bottom, with a number on every bar. The steps the guess asks about are blank until it is made.",
+   "states": [
+    "click('About 30 ppm');click('Lock it in');",
+    "click('About 30 ppm');click('Lock it in');set(0,0.2)",
+    "click('About 30 ppm');click('Lock it in');set(0,1);set(1,20)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "farmers",
+   "id": "garden",
+   "title": "The ants’ garden",
+   "purpose": "Work out that the bacteria on the ants, not their weeding, keep the garden alive.",
+   "now": "The chamber is drawn beside the chart, filled with what is left on the last day.",
+   "states": [
+    "click('Bacteria on the ants')",
+    "set(1,5)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "kin",
+   "id": "kin",
+   "title": "Why help a sister?",
+   "purpose": "Work out that helping spreads when the extra young, counted for the chance they carry the gene, outnumber the young given up.",
+   "now": "The sum behind the curve is drawn as two rows of young, each filled as far as it counts.",
+   "states": [
+    "click('Cousin: r = 1/8')",
+    "click('Cousin: r = 1/8');set(0,10)",
+    "click('Sister (ants): r = 0.75');set(1,2.5)",
+    "set(0,12);set(1,3)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "green",
+   "id": "chain",
+   "title": "The chain that flips",
+   "marquee": true,
+   "purpose": "Work out that each level added at the top flips every level below it, so kelp thrives under an odd number of levels.",
+   "now": "The chain is a painted sea now. Kelp, urchins, otters and orcas come and go as you add levels, and a row of columns keeps the kelp at each length of chain. The guess is gone; you build the chain from the kelp up.",
+   "states": [
+    "click('+ urchins')",
+    "click('+ urchins');click('+ otters')",
+    "click('+ urchins');click('+ otters');click('+ orcas')",
+    "click('+ urchins');click('+ otters');set(0,0.02)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "green",
+   "id": "islands",
+   "title": "Two islands",
+   "purpose": "Work out that one animal, which eats no kelp, decides whether the sea floor is a forest or bare.",
+   "now": "The two islands are painted as one sea with one difference, in the same hand as the chain figure after it.",
+   "states": []
+  },
+  {
+   "course": "ecology",
+   "lesson": "cheatgrass",
+   "id": "cheat",
+   "title": "Cheatgrass and fire",
+   "purpose": "Work out the loop: grass carries fire, fire clears sagebrush, and the cleared ground goes to grass.",
+   "now": "A strip above the chart shows one patch of ground every four years, with the fires on it.",
+   "states": [
+    "click('Fires come far more often');click('Lock it in');click('Cheatgrass arrives in year 10')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "reindeer",
+   "id": "delay",
+   "title": "A brake that acts late",
+   "purpose": "Work out that a population keeps growing for as long as its brake lags, so a longer lag means a higher peak.",
+   "now": "A bracket measures the delay from the moment the population crosses its ceiling to its peak, and the overshoot is tinted.",
+   "states": [
+    "set(0,1.2)",
+    "set(0,2)",
+    "set(0,2.5)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "breathes",
+   "id": "keeling",
+   "title": "Keeling’s stations",
+   "purpose": "Work out that all stations rise together but the yearly wave is biggest over the northern forests.",
+   "now": "A small globe shows how far north each station stands, beside its record.",
+   "states": [
+    "click('Trend only')",
+    "click('Barrow');click('One year’s wave')",
+    "click('South Pole');click('One year’s wave')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "breathes",
+   "id": "flow",
+   "title": "The year as two flows",
+   "purpose": "Work out that the CO₂ is lowest when growth falls back below what is given off, not when growth is fastest.",
+   "now": "The gap between the two flows is tinted by which one is winning. The CO₂ line waits for the guess, because its low point was the answer.",
+   "states": [
+    "click('September or October');click('Lock it in');set(0,6)",
+    "click('September or October');click('Lock it in');set(0,8.8)",
+    "click('September or October');click('Lock it in');set(1,1.6);set(2,-1.5);set(0,3)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "lupine",
+   "id": "lupine",
+   "title": "Lupine on the pumice",
+   "marquee": true,
+   "purpose": "Work out that caterpillars at the edges hold the lupine back, and that the lupine they kill opens ground for other plants.",
+   "now": "The grid is now the plain itself below Mount St. Helens, every square painted as what grows there. The chart keeps the shares, with a dashed line for lupine that nothing eats.",
+   "states": [
+    "set(0,10)",
+    "set(0,30)",
+    "set(1,0);set(0,20)",
+    "set(1,0.8);set(0,30)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "kinds",
+   "id": "erwin",
+   "title": "Erwin’s chain of guesses",
+   "purpose": "Work out that a chain of guesses is as sure as its loosest link.",
+   "now": "After the guess, three lines show how far each number alone could move the total, so the widest one can be seen. The old figure left you to try the sliders and remember.",
+   "states": [
+    "click('Beetles found on one tree species only');click('Lock it in');",
+    "click('Beetles found on one tree species only');click('Lock it in');set(0,2)",
+    "click('Beetles found on one tree species only');click('Lock it in');set(0,25);set(1,20);set(2,40)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "kinds",
+   "id": "sampler",
+   "title": "A meadow, square by square",
+   "purpose": "Work out that common kinds turn up at once and rare ones slowly, so any count is short.",
+   "now": "The plants are bigger and the curve says how many kinds you have.",
+   "states": [
+    "click('Search five');click('Search five')",
+    "click('Rare kinds rarer');for(let i=0;i<8;i++)click('Search five')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "arrivals",
+   "id": "release",
+   "title": "Twenty releases",
+   "purpose": "Work out that chance ends most small releases, and that leaving enemies behind lets the rest run away.",
+   "now": "A row of twenty birds counts how the twenty releases ended.",
+   "states": [
+    "click('Its enemies came too')",
+    "set(0,3);click('Its enemies came too')"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "gause",
+   "id": "tube",
+   "title": "Two kinds in one tube",
+   "purpose": "Work out that two kinds with one way of life cannot both last, and that a little less overlap lets both stay.",
+   "now": "A drop beside the chart shows the cells of each kind on the chosen day.",
+   "states": [
+    "click('Only one kind');click('Lock it in');set(0,8)",
+    "click('Only one kind');click('Lock it in');set(0,40)",
+    "click('Only one kind');click('Lock it in');set(1,0.5);set(0,40)",
+    "click('Only one kind');click('Lock it in');click('Conditions swing');set(0,30)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "gause",
+   "id": "warblers",
+   "title": "Five warblers, one spruce",
+   "purpose": "Work out that birds of one size and diet share a tree by feeding in different parts of it.",
+   "now": "A real spruce now, each part tinted for the bird that feeds there most and joined to its name.",
+   "states": []
+  },
+  {
+   "course": "ecology",
+   "lesson": "stripes",
+   "id": "tide",
+   "title": "Stripes on the rocks",
+   "purpose": "Work out that each band on the rock is a share of the month spent dry.",
+   "now": "The rock shows what grows in each band, and every hour the marker stands out of the water is tinted on the tides.",
+   "states": [
+    "set(0,3.3)",
+    "set(0,0.5)",
+    "set(0,-0.6)"
+   ]
+  },
+  {
+   "course": "ecology",
+   "lesson": "palouse",
+   "id": "palouse",
+   "title": "The prairie under the wheat",
+   "purpose": "Work out that remnants go on losing kinds long after the plow, and that the big ones are slowest to pay.",
+   "now": "The kinds still to be lost are a thick bar under each remnant, so the debt can be seen shrinking.",
+   "states": [
+    "set(0,50)",
+    "set(0,150)"
+   ]
+  }
+ ]
+}

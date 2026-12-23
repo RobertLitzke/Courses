@@ -1,17 +1,17 @@
 // The Whidbey branch (W1-W5): the bluff at Ebey's Landing built layer by layer
 // as the ice comes and goes and the sea floods the pressed-down land; outwash
-// and till drying out over a rainless month; a drift cell fed by a bluff and
-// starved by a bulkhead; pieces riding a plate into a trench, some scraped
-// off and some welded on; and a trench wall broken by earthquakes.
+// and till drying out over a rainless month; pieces riding a plate into a trench,
+// some scraped off and some welded on; and a trench wall broken by earthquakes.
+// W3, the drift cell, is in driftcell.ts.
 
 import { svg } from 'didactics/dom';
-import { arrow, line, note, redraw, small } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { axes } from '../../../../models/diagram-art/src/axes';
 import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
 import { words } from '../../../../models/diagram-art/src/type';
 import { BASE, H as BLUFF_H, paintBluff } from './bluff-art';
-import { COL, figure, frame, guessFirst, pills, player, slider } from './kit';
+import { COL, figure, frame, guessFirst, player, slider } from './kit';
 import { bed, INK, LOOK } from './look';
 import { arrow as pointer, FILL, tuck } from './pieces';
 
@@ -220,165 +220,6 @@ export const soilWaterFigure = figure(['dried'], (ctx, t) => {
     after: () => paint(),
   });
   f.controls.append(player(ds, ctx, { seconds: 10 }).node, ds.node);
-  paint();
-  return f.node;
-});
-
-// ---- W3: a drift cell and a bulkhead ------------------------------------------------------------
-
-/** Beach width, px, at `x` along the shore, with waves from `angle` degrees (negative from the left), after `years` behind a bulkhead (or none). */
-export function beachWidth(x: number, angle: number, bulkhead: boolean, years: number): number {
-  const BL = 150;
-  const BR = 230;
-  const q = Math.sin((2 * Math.abs(angle) * Math.PI) / 180);
-  const dir = angle < 0 ? 1 : -1; // waves from the left push sand right
-  const dist = dir > 0 ? x - BR : BL - x; // distance downdrift of the bluff
-  if (x >= BL && x <= BR) return bulkhead ? 2 : 10;
-  if (dist < 0) return 5; // updrift: little supply
-  const fed = 6 + 18 * q * Math.exp(-dist / 400);
-  if (!bulkhead) return fed;
-  const front = years * 6 * q; // how far the starved stretch has moved down the shore
-  const gone = Math.max(0, Math.min(1, (front - dist) / 40));
-  return fed - (fed - 3) * gone;
-}
-
-export const driftCellFigure = figure(['starved'], (ctx, t) => {
-  const f = frame(W, 220, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  let angle = -30;
-  let bulk = 0;
-  let years = 0;
-  let isOpen: () => boolean = () => false;
-  const SHORE = 100;
-  const paint = () => {
-    const parts: (SVGElement | null)[] = [svg('rect', { width: W, height: 220, fill: '#a9c8dc' }), svg('rect', { width: W, height: SHORE, fill: '#c9d3a5' })];
-    const sand: string[] = [];
-    for (let x = 0; x <= W; x += 4) sand.push(`${x},${(SHORE + 1.6 * beachWidth(x, angle, bulk === 1, years)).toFixed(1)}`);
-    parts.push(svg('polygon', { points: `0,${SHORE} ${sand.join(' ')} ${W},${SHORE}`, fill: '#e8d39a' }));
-    parts.push(svg('rect', { x: 150, y: SHORE - 26, width: 80, height: 26, fill: '#b08a5a' }), small(190, SHORE - 30, 'feeder bluff', { anchor: 'middle', bold: true }));
-    if (bulk) parts.push(line(150, SHORE + 1, 230, SHORE + 1, '#555', 5), small(190, SHORE + 18, 'bulkhead', { anchor: 'middle', bold: true, fill: '#333' }));
-    // wave crests
-    const a = (angle * Math.PI) / 180;
-    for (let k = 0; k < 7; k++) {
-      const cx = 30 + k * 60;
-      const cy = 175;
-      parts.push(line(cx - 30 * Math.cos(a), cy + 30 * Math.sin(a), cx + 30 * Math.cos(a), cy - 30 * Math.sin(a), '#ffffff', 2));
-    }
-    parts.push(arrow(200, 212, 200 - 26 * Math.sin(a), 212 - 26 * Math.cos(a), '#2f6385', 2), small(214, 214, 'waves', { fill: '#2f6385' }));
-    if (Math.abs(angle) > 4) {
-      const dir = angle < 0 ? 1 : -1;
-      for (const x0 of [60, 300]) parts.push(arrow(x0 - dir * 20, SHORE + 50, x0 + dir * 20, SHORE + 50, '#8a6a2b', 1.6));
-      parts.push(small(dir > 0 ? 300 : 60, SHORE + 64, 'sand drifts along the shore', { anchor: 'middle', fill: '#6b5631' }));
-    }
-    parts.push(note(8, 16, bulk ? `${years} years after the bulkhead` : 'No bulkhead', { bold: true }));
-    redraw(g, ...parts);
-    if (!isOpen()) return;
-    const downX = angle < 0 ? 330 : 50;
-    const w = beachWidth(downX, angle, bulk === 1, years);
-    f.readout.textContent = Math.abs(angle) <= 4
-      ? 'Waves arriving straight on stir the sand up and down the beach but carry it nowhere. Turn the waves.'
-      : !bulk
-        ? `Waves come in at an angle, wash sand up the beach slantwise and drag it straight back, so every wave moves it a step along the shore. The bluff feeds the beach ${angle < 0 ? 'to its right' : 'to its left'}, which stays wide. Now armour the bluff.`
-        : w < 8
-          ? `${years} years on. The bulkhead stopped the bluff from feeding the beach, but the waves kept carrying the old sand away. The beach down the shore has been stripped to cobbles, even though nobody built anything there.`
-          : `${years} years on. Nothing new comes from the bluff, and the waves keep moving sand away. The starved stretch is creeping down the shore.`;
-    if (bulk && w < 8 && t.goal === 'starved') t.done();
-  };
-  const as = slider('Waves from', -45, 45, 1, angle, (v) => (v === 0 ? 'straight on' : `${Math.abs(v)}° ${v < 0 ? 'left' : 'right'}`), (v) => { angle = v; paint(); }, 'water');
-  const bs = pills('Bulkhead', { options: ['None', 'Built'], value: 0, onInput: (v) => { bulk = v; paint(); } });
-  const ys = slider('Years since', 0, 60, 1, 0, (v) => `${v}`, (v) => { years = v; paint(); }, 'old');
-  isOpen = guessFirst(t, f, {
-    ask: 'Someone builds a concrete bulkhead at the foot of this eroding bluff to protect a house on top. What happens to the beach a kilometre down the shore? Guess first.',
-    options: ['It narrows over the years, because the bluff no longer feeds it', 'Nothing: the bulkhead only changes that one property', 'It grows, because less mud washes onto it'],
-    answer: 0, reveal: 'done',
-    sliders: [as, bs, ys],
-    after: () => paint(),
-  });
-  f.controls.append(as.node, bs.node, player(ys, ctx, { seconds: 10 }).node, ys.node);
-  paint();
-  return f.node;
-});
-
-// ---- W4: what the trench keeps ---------------------------------------------------------------
-
-const RIDERS = ['Ordinary seafloor, with chert on top', 'A seamount', 'An island arc'];
-/** The same three, short enough for the pills. */
-const RIDER_PILLS = ['Seafloor and chert', 'Seamount', 'Island arc'];
-
-export const accreteFigure = figure(['accreted'], (ctx, t) => {
-  const f = frame(W, 240, 4);
-  const g = svg('g');
-  f.svg.append(g);
-  let kind = 0;
-  let p = 0;
-  let isOpen: () => boolean = () => false;
-  const SEA = 80;
-  const TOP = 130;
-  const TRENCH = 250;
-  const slabY = (x: number) => TOP + Math.max(0, x - TRENCH) * 0.75;
-  const paint = () => {
-    const x = 20 + p * 3.2;
-    const at = x >= TRENCH - (kind === 2 ? 40 : 0);
-    const parts: (SVGElement | null)[] = [
-      svg('rect', { width: W, height: 240, fill: '#f3efe6' }),
-      svg('rect', { x: 0, y: TOP, width: W, height: 240 - TOP, fill: COL.mantle }),
-      small(8, 226, 'mantle', { fill: '#8a4f36', bold: true }),
-      svg('rect', { x: 0, y: SEA, width: TRENCH + 10, height: TOP - SEA, fill: '#a9c8dc' }),
-      // the plate, flat then diving
-      svg('polygon', { points: `0,${TOP} ${TRENCH},${TOP} 400,${slabY(400)} 400,${slabY(400) + 22} ${TRENCH},${TOP + 22} 0,${TOP + 22}`, fill: '#4f4a5e' }),
-      small(8, TOP + 15, 'ocean plate', { fill: COL.paper, bold: true }),
-      arrow(40, TOP + 36, 90, TOP + 36, COL.ink, 1.5),
-      // the continent
-      svg('polygon', { points: `${TRENCH},${TOP} ${TRENCH + 30},${SEA - 6} 400,${SEA - 16} 400,${slabY(400) - 2} ${TRENCH + 4},${TOP + 2}`, fill: '#c9a98a' }),
-      small(390, SEA - 22, 'North America', { anchor: 'end', bold: true }),
-      ...(kind === 2 && p >= 90 ? [] : [small(TRENCH - 6, TOP + 36, 'trench', { anchor: 'end', fill: COL.soft })]),
-    ];
-    // the wedge of scraped-off slivers at the toe of the continent
-    const scraped = kind === 0 && x > TRENCH ? Math.min(1, (x - TRENCH) / 60) : 0;
-    const topped = kind === 1 && x > TRENCH ? Math.min(1, (x - TRENCH) / 40) : 0;
-    if (scraped > 0) parts.push(svg('polygon', { points: `${TRENCH - 6},${TOP} ${TRENCH + 18},${TOP - 8 * scraped - 4} ${TRENCH + 26},${TOP + 2}`, fill: '#b5473a', stroke: '#3b3a48', 'stroke-width': 0.8 }), small(TRENCH - 30, TOP - 14, 'scraped off', { fill: COL.bad, bold: true }));
-    if (kind === 0) {
-      const xx = Math.min(x, 400);
-      const y = slabY(xx);
-      if (x <= 400) parts.push(svg('rect', { x: xx - 20, y: y - 6, width: 40, height: 6, fill: '#b5473a', transform: x > TRENCH ? `rotate(37 ${xx} ${y})` : '' }));
-    } else if (kind === 1) {
-      const xx = Math.min(x, 420);
-      const y = slabY(xx);
-      const rot = x > TRENCH ? `rotate(37 ${xx} ${y})` : '';
-      parts.push(svg('polygon', { points: `${xx - 28},${y} ${xx},${y - 34 * (1 - topped * 0.55)} ${xx + 28},${y}`, fill: '#3b3a48', transform: rot }));
-      if (topped > 0) parts.push(svg('polygon', { points: `${TRENCH + 2},${TOP - 2} ${TRENCH + 14},${TOP - 16} ${TRENCH + 28},${TOP - 2}`, fill: '#3b3a48' }), small(TRENCH - 40, TOP - 24, 'top sheared off', { fill: COL.bad, bold: true }));
-    } else {
-      const xx = Math.min(x, TRENCH - 40);
-      parts.push(svg('polygon', { points: `${xx - 46},${TOP} ${xx - 10},${SEA - 22} ${xx + 10},${SEA - 18} ${xx + 40},${TOP} ${xx + 20},${TOP + 40} ${xx - 30},${TOP + 40}`, fill: '#a7739a' }));
-      parts.push(small(xx, TOP - 22, 'island arc', { anchor: 'middle', bold: true, fill: COL.paper }));
-      if (at && p >= 90) {
-        parts.push(svg('rect', { x: xx - 70, y: SEA, width: 20, height: TOP - SEA, fill: '#a9c8dc' }), small(xx - 60, TOP + 36, 'new trench', { anchor: 'middle', fill: COL.soft }), line(xx - 50, TOP, xx - 50, TOP + 22, COL.bad, 2, { 'stroke-dasharray': '3 2' }));
-      }
-    }
-    redraw(g, ...parts);
-    if (!isOpen()) return;
-    f.readout.textContent = !at
-      ? `${RIDERS[kind]}, riding the plate toward the trench at a few centimetres a year. Each step is millions of years.`
-      : kind === 0
-        ? 'Ordinary ocean crust is cold and heavy, and most of it dives under the continent. But the top layers, the chert and the pillow basalt, are scraped off at the trench and stacked against the continent’s edge, slice by slice.'
-        : kind === 1
-          ? 'The seamount is thicker and lighter. As it goes down, its top is sheared off and stuck onto the continent; the rest goes down with the plate.'
-          : p < 90
-            ? 'The island arc is thick and light, too buoyant to sink. It jams the trench and is pushed against the continent.'
-            : 'The arc is welded on: a new piece of North America. The plate breaks behind it, and a new trench starts on its far side. Pieces added this way are called terranes.';
-    if (kind === 2 && p >= 90 && t.goal === 'accreted') t.done();
-  };
-  const ks = pills('On the plate', { options: RIDER_PILLS, value: 0, onInput: (v) => { kind = v; paint(); }, color: 'rose' });
-  const ps = slider('Time', 0, 100, 1, 0, (v) => `${Math.round(v * 0.6)} million years`, (v) => { p = v; paint(); }, 'old');
-  isOpen = guessFirst(t, f, {
-    ask: 'Three things ride an ocean plate into a trench: ordinary seafloor topped with chert, a seamount, and a whole island arc. Which of them end up added to the continent? Guess first, then send each one in.',
-    options: ['All three, whole', 'Only the island arc', 'The arc whole, plus the seamount’s top and slivers of the seafloor', 'None: the trench swallows everything'],
-    answer: 2, reveal: 'done',
-    sliders: [ks, ps],
-    after: () => paint(),
-  });
-  f.controls.append(ks.node, player(ps, ctx, { seconds: 10 }).node, ps.node);
   paint();
   return f.node;
 });

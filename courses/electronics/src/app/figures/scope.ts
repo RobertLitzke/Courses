@@ -36,10 +36,18 @@ export interface ScopeOptions {
   vmax: number;
   /** Seconds across the screen. */
   window: number;
+  /** Squares from bottom to top, 8 if left out. */
+  rows?: number;
 }
 
 export interface Scope {
   node: SVGGElement;
+  /** Where a fraction of the way across, and a voltage, are drawn. */
+  X(fraction: number): number;
+  Y(volts: number): number;
+  /** What a figure marks on the screen, such as a limit or a height, under the traces and over them. Covered with them. */
+  under: SVGGElement;
+  over: SVGGElement;
   draw(traces: Trace[]): void;
   /** Change the screen's range, redrawing the grid; traces are redrawn on the next `draw`. */
   range(vmin: number, vmax: number): void;
@@ -50,7 +58,7 @@ export interface Scope {
 }
 
 const DIVS_X = 10;
-const DIVS_Y = 8;
+const ROWS = 8;
 const GRID = '#2f7a5a';
 /** Room inside the box for the volts at the left and the time scale underneath. */
 const GUTTER = 38;
@@ -59,27 +67,32 @@ const FOOT = 17;
 export function scope(o: ScopeOptions): Scope {
   const [x, y, w, h] = [o.x + GUTTER, o.y, o.w - GUTTER, o.h - FOOT];
   let { vmin, vmax } = o;
+  const rows = o.rows ?? ROWS;
   const grid = svg('g');
   const traces = svg('g');
+  const under = svg('g') as SVGGElement;
+  const over = svg('g') as SVGGElement;
   const dot = svg('circle', { r: 4.4, fill: '#fff6d8', stroke: INK, 'stroke-width': 1.6, display: 'none' });
   const cover = svg('g', { display: 'none' });
   const node = svg('g', { class: 'scope' },
     svg('rect', { x, y, width: w, height: h, fill: '#ffffff', opacity: 0.45 }),
-    grid, traces, dot, cover,
+    grid, under, traces, over, dot, cover,
   ) as SVGGElement;
   let first: number[] = [];
+  let drawn = '';
+  let lines: SVGElement[][] = [];
 
   const py = (v: number) => y + h - ((Math.min(vmax, Math.max(vmin, v)) - vmin) / (vmax - vmin)) * h;
 
   const drawGrid = () => {
-    const perDiv = (vmax - vmin) / DIVS_Y;
+    const perDiv = (vmax - vmin) / rows;
     const zero = vmin < 0 && vmax > 0;
     // The volts at the left: the top, the bottom, and zero where it has room between them.
     const names = [[vmax, y + 9], ...(zero && py(0) - y > 24 && y + h - py(0) > 18 ? [[0, py(0) + 4]] : []), [vmin, y + h + 1]];
     grid.replaceChildren(
       svg('g', { stroke: GRID, 'stroke-width': 0.8, 'stroke-opacity': 0.24, fill: 'none' },
         ...Array.from({ length: DIVS_X }, (_, k) => svg('path', { d: `M${x + (w * (k + 1)) / DIVS_X},${y} v${h}` })),
-        ...Array.from({ length: DIVS_Y }, (_, k) => svg('path', { d: `M${x},${y + (h * k) / DIVS_Y} h${w}` }))),
+        ...Array.from({ length: rows }, (_, k) => svg('path', { d: `M${x},${y + (h * k) / rows} h${w}` }))),
       // Zero volts, if it is on the screen, gets a firmer line.
       ...(zero ? [svg('path', { d: `M${x},${py(0)} h${w}`, stroke: INK, 'stroke-width': 1, 'stroke-opacity': 0.55 })] : []),
       svg('path', { d: `M${x},${y} V${y + h} H${x + w}`, fill: 'none', stroke: INK, 'stroke-width': 1.4 }),
@@ -91,14 +104,26 @@ export function scope(o: ScopeOptions): Scope {
 
   return {
     node,
+    X: (k) => x + w * k,
+    Y: py,
+    under,
+    over,
     draw(list) {
       first = list[0]?.volts ?? [];
+      const at = (tr: Trace): [number, number][] => tr.volts.map((v, k) => [x + (w * (tr.span ?? 1) * k) / Math.max(1, tr.volts.length - 1), py(v)]);
+      const pointsOf = (tr: Trace) => at(tr).map((p) => p.map((c) => c.toFixed(2)).join(',')).join(' ');
+      // The same traces as last time, a moment later: only their points move.
+      const now = list.map((tr) => [tr.colour, tr.ghost, tr.label, tr.onLine && tr.volts[tr.volts.length - 1], tr.volts.length > 0]).join('|');
+      if (now === drawn) {
+        list.forEach((tr, k) => lines[k].forEach((l) => l.setAttribute('points', pointsOf(tr))));
+        return;
+      }
+      drawn = now;
       const names: SVGElement[] = [];
       let along = x;
-      const drawn = list.map((tr) => {
+      const made = list.map((tr) => {
         const n = tr.volts.length;
         const across = w * (tr.span ?? 1);
-        const pts = tr.volts.map((v, k): [number, number] => [x + (across * k) / Math.max(1, n - 1), py(v)]);
         if (tr.label && n && tr.onLine) names.push(LOOK.ink(Math.max(x + 6, x + across - 5), Math.max(y + 12, Math.min(y + h - 5, py(tr.volts[n - 1]) - 7)), tr.label, { anchor: across > 100 ? 'end' : 'start', color: LOOK.deep(tr.colour), edge: LOOK.paper[0] }));
         if (tr.label && !tr.onLine) {
           names.push(
@@ -107,11 +132,12 @@ export function scope(o: ScopeOptions): Scope {
           along += 27 + tr.label.length * 6.9;
         }
         return tr.ghost
-          ? svg('polyline', { points: pts.map((p) => p.map((c) => c.toFixed(1)).join(',')).join(' '), fill: 'none', stroke: LOOK.deep(tr.colour), 'stroke-width': 1.5, 'stroke-dasharray': '5 3.5', 'stroke-linejoin': 'round' })
-          : trace(pts, tr.colour, 2.2);
+          ? svg('g', {}, svg('polyline', { points: pointsOf(tr), fill: 'none', stroke: LOOK.deep(tr.colour), 'stroke-width': 1.5, 'stroke-dasharray': '5 3.5', 'stroke-linejoin': 'round' }))
+          : trace(at(tr), tr.colour, 2.2);
       });
+      lines = made.map((g) => [...g.querySelectorAll('polyline')]);
       // The first trace is the one to read, so it lies on top, and the names over all of them.
-      traces.replaceChildren(...drawn.reverse(), ...names);
+      traces.replaceChildren(...made.reverse(), ...names);
     },
     range(lo, hi) {
       vmin = lo;
@@ -123,18 +149,18 @@ export function scope(o: ScopeOptions): Scope {
         dot.setAttribute('display', 'none');
         return;
       }
-      const k = Math.min(first.length - 1, Math.round(fraction * (first.length - 1)));
+      const k = Math.max(0, Math.min(first.length - 1, Math.round(fraction * (first.length - 1))));
       dot.removeAttribute('display');
-      dot.setAttribute('cx', (x + w * fraction).toFixed(1));
-      dot.setAttribute('cy', py(first[k]).toFixed(1));
+      dot.setAttribute('cx', (x + w * fraction).toFixed(2));
+      dot.setAttribute('cy', py(first[k]).toFixed(2));
     },
     hide(note) {
       if (note === null) {
         cover.setAttribute('display', 'none');
-        traces.removeAttribute('display');
+        for (const g of [under, traces, over]) g.removeAttribute('display');
         return;
       }
-      traces.setAttribute('display', 'none');
+      for (const g of [under, traces, over]) g.setAttribute('display', 'none');
       cover.removeAttribute('display');
       cover.replaceChildren(LOOK.ink(x + w / 2, y + h / 2 + (vmin < 0 && vmax > 0 ? -8 : 4), note, { anchor: 'middle', edge: LOOK.paper[0] }));
     },
@@ -164,4 +190,13 @@ export function capture(parts: readonly Part[], reads: ((s: Solution) => number)
     reads.forEach((r, j) => out[j].push(r(s)));
   }
   return out;
+}
+
+/** A height marked on a scope: a dimension line at `x` between two levels, with short ticks, and its words. */
+export function height(x: number, y0: number, y1: number, words: string, o: { side?: 'left' | 'right'; at?: number } = {}): SVGElement[] {
+  const m = o.side === 'left' ? -1 : 1;
+  return [
+    svg('path', { d: `M${x - 4},${y0.toFixed(1)} h8 M${x - 4},${y1.toFixed(1)} h8 M${x},${y0.toFixed(1)} V${y1.toFixed(1)}`, fill: 'none', stroke: INK, 'stroke-width': 1.5 }),
+    LOOK.ink(x + 8 * m, o.at ?? (y0 + y1) / 2 + 4, words, { anchor: m < 0 ? 'end' : 'start', edge: LOOK.paper[0] }),
+  ];
 }

@@ -3,10 +3,13 @@
 // Hawaiian-Emperor chain.
 
 import { el, svg } from 'didactics/dom';
-import { label, line, redraw, small, type P } from 'didactics/draw';
-import { cellSize, fromCell, hillshade, loadRelief, mapLabels, mapView, reliefFor, type Relief } from 'didactics/maps';
+import { line, redraw, type P } from 'didactics/draw';
+import { cellSize, fromCell, hillshade, loadRelief, mapView, reliefFor, type Relief } from 'didactics/maps';
 import { asset } from '../asset';
+import { axes } from '../../../../models/diagram-art/src/axes';
 import { COL, figure, frame, guessFirst, player, slider } from './kit';
+import { INK, LOOK } from './look';
+import { arrow, tuck } from './pieces';
 
 const W = 400;
 
@@ -62,76 +65,77 @@ function alongChain(km: number): P {
 /** The bend, million years ago. */
 const BEND = 47;
 
+// What it is for: working out how fast the plate moves from the ages and
+// distances of its volcanoes. The map shows it as places, the chart as a slope.
 export const plumeFigure = figure(['speed'], (_ctx, t) => {
-  const H = 340;
-  const f = frame(W, H, 3);
+  const H = 344;
+  const f = LOOK.frame(W, H, 5);
   const g = svg('g');
   f.svg.append(g);
   f.svg.setAttribute('aria-label', 'Top: the Hawaiian-Emperor chain seen from above, Kīlauea over the plume at the bottom right, the chain running west-northwest to Midway and then bending north to Detroit Seamount. Circles are dated volcanoes; red dots are where volcanoes of each age would be if the plate moved at the chosen speed, with a thin line joining each dated volcano to the red dot of its own age. Bottom: age against distance along the chain.');
   let cm = 3;
-  const MAP_H = 214;
+  const MAP_H = 212;
   // Plan view: Kīlauea at the bottom right; 1 px = 20 km.
   const MX = (x: number) => 372 + x / 20;
-  const MY = (y: number) => 200 - y / 20;
+  const MY = (y: number) => 192 - y / 20;
+  const RED = LOOK.deep(COL.heat);
   // Age against distance along the chain, in its own panel below.
   const MAX_KM = 6000;
   const MAX_AGE = 80;
-  const PX = (km: number) => 40 + (km / MAX_KM) * 344;
-  const PY = (age: number) => H - 26 - (age / MAX_AGE) * 82;
+  const chart = axes(LOOK, { x: 40, y: MAP_H + 26, w: 348, h: 70, across: { from: 0, to: MAX_KM, marks: [0, 2000, 4000, [6000, '6,000 km']] }, up: { from: 0, to: MAX_AGE, marks: [0, 40, 80], name: 'age, million years, against distance along the chain' } });
+  tuck(chart.ground, 392, '6,000 km');
+  f.svg.insertBefore(svg('g', {}, svg('rect', { width: W, height: MAP_H, fill: '#d5e3e4' }), line(0, MAP_H, W, MAP_H, INK, 1.2), ...chart.ground), g);
   const paint = () => {
     const parts: SVGElement[] = [
-      svg('rect', { width: W, height: MAP_H, fill: '#dfeaf0' }),
-      svg('rect', { y: MAP_H, width: W, height: H - MAP_H, fill: COL.paper }),
-      small(6, 14, 'Seen from above', { bold: true, soft: true }),
-      line(6, MAP_H - 10, 6 + 1000 / 20, MAP_H - 10, COL.ink, 1.2),
-      small(6, MAP_H - 14, '1,000 km', { soft: true }),
+      LOOK.ink(12, 24, 'Seen from above', { as: 'title' }),
+      line(12, MAP_H - 12, 12 + 1000 / 20, MAP_H - 12, INK, 1.6), line(12, MAP_H - 16, 12, MAP_H - 8, INK, 1.6), line(62, MAP_H - 16, 62, MAP_H - 8, INK, 1.6),
+      LOOK.soft(12, MAP_H - 21, '1,000 km', { color: INK }),
+      svg('circle', { cx: 18, cy: 44, r: 5, fill: '#fffaf0', stroke: INK, 'stroke-width': 1.8 }), LOOK.soft(29, 48, 'dated volcano', { color: INK }),
+      svg('circle', { cx: 18, cy: 62, r: 4.4, fill: COL.heat }), LOOK.soft(29, 66, 'at your speed', { color: RED }),
     ];
     // The plume, fixed.
-    parts.push(svg('circle', { cx: MX(0), cy: MY(0), r: 9, fill: COL.heat, opacity: 0.3 }));
+    parts.push(svg('circle', { cx: MX(0), cy: MY(0), r: 15, fill: COL.heat, opacity: 0.28 }));
     const kmPerMyr = cm * 10;
     const modelPt = (age: number) => alongChain(kmPerMyr * age);
+    const onMap = (x: number, y: number) => MX(x) > 2 && MY(y) > 2;
     // Each dated volcano joined to the model's volcano of the same age: the joins shrink to nothing when the speed is right.
     for (const v of CHAIN.slice(1)) {
       const [x, y] = kmXY(v.lon, v.lat);
       const [mx, my] = modelPt(v.age);
-      parts.push(line(MX(x), MY(y), MX(mx), MY(my), COL.heat, 0.9, { opacity: 0.55 }));
+      parts.push(line(MX(x), MY(y), MX(mx), Math.max(-20, MY(my)), COL.heat, 1.3, { opacity: 0.6 }));
     }
     // The model: a volcano every 2 million years, carried off by the plate.
     for (let a = 2; a <= 80; a += 2) {
       const [x, y] = modelPt(a);
-      if (MX(x) > -4 && MY(y) > -4) parts.push(svg('circle', { cx: MX(x), cy: MY(y), r: a % 10 === 0 ? 2.8 : 1.8, fill: COL.heat }));
+      if (onMap(x, y)) parts.push(svg('circle', { cx: MX(x).toFixed(1), cy: MY(y).toFixed(1), r: a % 10 === 0 ? 4 : 2, fill: COL.heat }));
     }
     // The real volcanoes.
     for (const v of CHAIN) {
       const [x, y] = kmXY(v.lon, v.lat);
-      parts.push(svg('circle', { cx: MX(x), cy: MY(y), r: 3.5, fill: 'none', stroke: COL.ink, 'stroke-width': 1.3 }));
+      parts.push(svg('circle', { cx: MX(x).toFixed(1), cy: MY(y).toFixed(1), r: 4.4, fill: '#fffaf0', 'fill-opacity': 0.55, stroke: INK, 'stroke-width': 1.8 }));
     }
-    const tag = (name: string, text: string, dx: number, dy: number, anchor?: 'end' | 'middle') => {
+    const tag = (name: string, text: string, dx: number, dy: number, anchor: 'start' | 'end' | 'middle' = 'start') => {
       const v = CHAIN.find((c) => c.name === name)!;
       const [x, y] = kmXY(v.lon, v.lat);
-      parts.push(small(MX(x) + dx, MY(y) + dy, text, { bold: true, anchor, halo: '#dfeaf0' }));
+      parts.push(LOOK.ink(MX(x) + dx, MY(y) + dy, text, { anchor, edge: '#d5e3e4' }));
     };
-    tag('Detroit', 'Detroit, 79 Myr', 7, 3);
-    tag('Kōko', 'Kōko, 48 Myr: the bend', 7, 3);
-    tag('Midway', 'Midway, 27.7 Myr', 0, 14, 'middle');
-    tag('Kīlauea', 'Kīlauea, over the plume', 0, 16, 'end');
+    tag('Detroit', 'Detroit, 79 million years', 11, 4);
+    tag('Kōko', 'Kōko, 48 million: the bend', 11, 4);
+    tag('Midway', 'Midway, 27.7', -8, 17, 'end');
+    tag('Kauaʻi', 'Kauaʻi, 5.1', 2, -10, 'middle');
+    tag('Kīlauea', 'Kīlauea, over the plume', -22, 13, 'end');
     // Age against distance.
-    parts.push(
-      line(PX(0), PY(0), PX(MAX_KM), PY(0), COL.ink, 0.8), line(PX(0), PY(0), PX(0), PY(MAX_AGE), COL.ink, 0.8),
-      small(PX(MAX_KM), PY(0) - 4, 'distance along the chain', { anchor: 'end', soft: true }),
-      small(PX(0) + 5, PY(MAX_AGE) + 4, 'age, million years', { soft: true }),
-    );
-    for (const km of [0, 2000, 4000]) parts.push(small(PX(km), PY(0) + 14, km ? `${km.toLocaleString('en-US')} km` : '0', { ...(km ? { anchor: 'middle' as const } : {}), soft: true }));
-    for (const age of [0, 40, 80]) parts.push(small(PX(0) - 4, PY(age) + 3, `${age}`, { anchor: 'end', soft: true }));
-    parts.push(line(PX(0), PY(BEND), PX(MAX_KM), PY(BEND), COL.soft, 0.6, { 'stroke-dasharray': '2 3' }), small(PX(MAX_KM), PY(BEND) - 3, 'the bend', { anchor: 'end', soft: true }));
-    for (const v of CHAIN) parts.push(svg('circle', { cx: PX(distance(v)), cy: PY(v.age), r: 2.8, fill: 'none', stroke: COL.ink, 'stroke-width': 1.2 }));
     const endKm = Math.min(MAX_KM, kmPerMyr * MAX_AGE);
-    parts.push(line(PX(0), PY(0), PX(endKm), PY(endKm / kmPerMyr), COL.heat, 1.8));
-    parts.push(label(PX(0) + 8, PY(MAX_AGE) + 22, `${cm.toFixed(1)} cm a year`, { size: 'note', bold: true, fill: COL.heat }));
+    parts.push(
+      line(chart.X(0), chart.Y(BEND), chart.X(MAX_KM), chart.Y(BEND), INK, 1, { 'stroke-dasharray': '3 3', opacity: 0.6 }), LOOK.soft(chart.X(0) + 6, chart.Y(BEND) - 4, 'the bend'),
+      chart.curve([[0, 0], [endKm, endKm / kmPerMyr]], RED),
+      ...CHAIN.map((v) => svg('circle', { cx: chart.X(distance(v)).toFixed(1), cy: chart.Y(v.age).toFixed(1), r: 4, fill: '#fffaf0', stroke: INK, 'stroke-width': 1.6 })),
+      LOOK.ink(chart.X(MAX_KM) - 4, chart.Y(5), `${cm.toFixed(1)} cm a year`, { as: 'title', anchor: 'end', color: RED }),
+    );
     redraw(g, ...parts);
     const kauai = distance(CHAIN[5]);
     const ok = cm >= 8 && cm <= 10.5;
-    f.readout.textContent = `At ${cm.toFixed(1)} cm a year, a volcano built over the plume is carried ${Math.round(cm * 10)} km in a million years; Kauaʻi, ${Math.round(kauai / 10) * 10} km away, would be ${(kauai / (cm * 10)).toFixed(1)} million years old (measured: 5.1). ${ok ? 'The red dots now sit on the dated volcanoes as far as Midway. Past the bend they overshoot: the Emperor seamounts are closer together than this speed predicts, because before 47 million years ago the plume itself was drifting south (see below).' : cm < 8 ? 'Too slow: each red dot falls short of the volcano of its age, so the model’s islands are too old for their distance.' : 'Too fast: each red dot runs past the volcano of its age, so the model’s islands are too young for their distance.'}`;
+    f.readout.textContent = `At ${cm.toFixed(1)} cm a year, a volcano built over the plume is carried ${Math.round(cm * 10)} km in a million years; Kauaʻi, ${Math.round(kauai / 10) * 10} km away, would be ${(kauai / (cm * 10)).toFixed(1)} million years old (measured: 5.1). ${ok ? 'The red dots now sit on the dated volcanoes as far as Midway. Past the bend they overshoot: the Emperor seamounts are closer together than this speed predicts, because before 47 million years ago the plume itself was drifting south.' : cm < 8 ? 'Too slow: each red dot falls short of the volcano of its age, so the model’s islands are too old for their distance.' : 'Too fast: each red dot runs past the volcano of its age, so the model’s islands are too young for their distance.'}`;
     if (ok && t.goal === 'speed') t.done();
   };
   const sp = slider('Plate speed', 1, 20, 0.1, cm, (v) => `${v.toFixed(1)} cm a year`, (v) => { cm = v; paint(); }, 'heat');
@@ -200,24 +204,23 @@ export const sunk = (age: number) => 1500 * (1 - Math.exp(-Math.max(0, age) / 1.
 /** How long a volcano takes to grow from the sea floor to its full height, million years. */
 const GROW = 0.6;
 
-/** An arrow showing the plate's travel, centred at (x, y), with its speed. */
+/** An arrow showing the plate's travel, centered at (x, y), with its speed. */
 function arrowAlong(x: number, y: number): SVGElement[] {
   const n = Math.hypot(...PLATE_VEL);
-  const ux = PLATE_VEL[0] / n;
-  const uy = -PLATE_VEL[1] / n;
-  const L = 34;
-  const [x0, y0, x1, y1] = [x - ux * L, y - uy * L, x + ux * L, y + uy * L];
-  const hx = (a: number) => x1 - 9 * (ux * Math.cos(a) - uy * Math.sin(a));
-  const hy = (a: number) => y1 - 9 * (uy * Math.cos(a) + ux * Math.sin(a));
+  const [ux, uy] = [(PLATE_VEL[0] / n) * 44, (-PLATE_VEL[1] / n) * 44];
+  const [head, tail] = [[x + ux, y + uy], [x - ux, y - uy]];
   return [
-    svg('path', { d: `M${x0},${y0} L${x1},${y1} M${hx(0.5)},${hy(0.5)} L${x1},${y1} L${hx(-0.5)},${hy(-0.5)}`, fill: 'none', stroke: COL.ink, 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
-    small(x, y + 40, `Pacific plate, ${PLATE_CM} cm a year`, { anchor: 'middle', bold: true }),
+    arrow(tail[0], tail[1], head[0], head[1], '#fffaf0', 8), arrow(tail[0], tail[1], head[0], head[1], INK, 4.4),
+    LOOK.ink(x - 52, y + 42, 'Pacific plate', { edge: '#e9f1f2' }), LOOK.ink(x - 52, y + 58, `${PLATE_CM} cm a year`, { edge: '#e9f1f2' }),
   ];
 }
 
+/** The islands named on the map, by one volcano each, and where the name goes from it. */
+const NAMED: readonly [string, number, number][] = [['Kauaʻi', 0, 30], ['Koʻolau', 0, 28], ['East Molokaʻi', 0, -16], ['Haleakalā', 22, -20], ['Mauna Loa', -8, -46]];
+
 export const driftMapFigure = figure(['played'], (ctx, t) => {
   const holder = el('div', {}, el('p.map-note', {}, 'Loading the map…'));
-  const f = frame({ drawing: holder, lines: 3 });
+  const f = frame({ drawing: holder, lines: 5 });
   const START = 5.5;
   let pos = 0;
   let base: Relief | null = null;
@@ -273,11 +276,19 @@ export const driftMapFigure = figure(['played'], (ctx, t) => {
     }
     view.paint({ shade: hillshade(live, undefined, 3), water: 0, relief: 0.8 });
     const [px, py] = view.xy(SHIELDS[SHIELDS.length - 1].lon, SHIELDS[SHIELDS.length - 1].lat);
+    // Each island named once it stands above the sea, where the plate has it by then.
+    const names = NAMED.filter(([name]) => SHIELDS.find((v) => v.name === name)!.age >= ma - 0.05).map(([name, dx, dy]) => {
+      const v = SHIELDS.find((k) => k.name === name)!;
+      const [x, y] = view!.xy(v.lon, v.lat);
+      const shift = [(-PLATE_VEL[0] * ma) / cell, (PLATE_VEL[1] * ma) / cell].map((c) => (c * view!.w) / w);
+      return [LOOK.ink(x + shift[0] + dx, y + dy + shift[1], v.name === 'Mauna Loa' ? 'Hawaiʻi' : v.name === 'Koʻolau' ? 'Oʻahu' : v.name === 'Haleakalā' ? 'Maui' : v.name === 'East Molokaʻi' ? 'Molokaʻi' : v.name, { anchor: 'middle', edge: '#e9f1f2' }), x + shift[0]] as const;
+    }).filter(([, x]) => x < view!.w - 10).map(([node]) => node);
     redraw(marks,
-      svg('circle', { cx: px, cy: py, r: 30, fill: COL.heat, opacity: 0.18 }),
-      svg('circle', { cx: px, cy: py, r: 8, fill: COL.heat, opacity: 0.4 }),
-      ...mapLabels(view, [{ lon: -155.0, lat: 19.0, text: 'plume', area: true, color: COL.heat }]),
-      ...arrowAlong(70, view.h - 56),
+      svg('circle', { cx: px, cy: py, r: 32, fill: COL.heat, opacity: 0.2 }),
+      svg('circle', { cx: px, cy: py, r: 32, fill: 'none', stroke: LOOK.deep(COL.heat), 'stroke-width': 2, 'stroke-dasharray': '5 4' }),
+      LOOK.ink(px, py + 48, 'plume below', { anchor: 'middle', color: LOOK.deep(COL.heat), edge: '#e9f1f2' }),
+      ...names,
+      ...arrowAlong(70, view.h - 82),
     );
   };
   const ts = slider('Time', 0, START * 100, 1, 0, (v) => (v >= START * 100 ? 'today' : `${(START - v / 100).toFixed(1)} million years ago`), (v) => { pos = v; paint(); }, 'heat');
@@ -311,132 +322,5 @@ export const driftMapFigure = figure(['played'], (ctx, t) => {
       paint();
     }).catch(() => holder.replaceChildren(el('p.map-note', {}, 'The map could not be loaded here.'))),
   );
-  return f.node;
-});
-
-// ---- Darwin's atoll: a reef racing a sinking island (lesson 12) -------------------------------
-
-/** How far the island has sunk `age` million years after it left the plume, metres: fast off the swell, then slowly as the plate cools. */
-export const islandSink = (age: number) => 1500 * (1 - Math.exp(-age / 4)) + 20 * age;
-/** Its summit before the waves reach it, metres above the sea: sinking and worn down by rain. */
-const summitAt = (age: number) => 1800 - 900 * (1 - Math.exp(-age / 3)) - islandSink(age);
-/** Latitude as the plate carries the island northwest, degrees north (Kīlauea today; Kure, at about 28°, after some 29 million years). */
-const latAt = (age: number) => 19.4 + 0.31 * age;
-/** How fast coral can grow at that latitude, as a fraction of its rate in the warm tropics. */
-export const warmth = (age: number) => Math.max(0, Math.min(1, (29 - latAt(age)) / 6));
-/** Coral lives only in the sunlit top of the sea: a reef top deeper than this is dead. */
-const SUNLIT = 60;
-const REEF_FROM = 0.3;
-
-export interface AtollState {
-  /** Summit of the volcanic rock, metres above sea level (negative: under water). */
-  rock: number;
-  /** Top of the reef, metres above sea level (0: at the surface), or null before it starts. */
-  reef: number | null;
-  alive: boolean;
-  stage: 'island' | 'fringing' | 'barrier' | 'atoll' | 'drowned' | 'guyot';
-}
-
-/** The island and its reef, `age` million years on, for coral that grows `mm` a year in warm water. */
-export function atollAt(age: number, mm: number): AtollState {
-  const dt = 0.02;
-  let reef: number | null = null;
-  let alive = true;
-  let planed: number | null = null;
-  for (let a = 0; a < age - 1e-9; a += dt) {
-    const b = Math.min(age, a + dt);
-    const sank = islandSink(b) - islandSink(a);
-    if (planed === null && summitAt(b) <= 0) planed = b;
-    if (reef === null) {
-      if (b >= REEF_FROM) reef = 0;
-      continue;
-    }
-    reef -= sank;
-    if (alive) {
-      reef = Math.min(0, reef + mm * 1000 * warmth(b) * (b - a));
-      if (reef < -SUNLIT) alive = false;
-    }
-  }
-  const rock = planed === null ? summitAt(age) : -(islandSink(age) - islandSink(planed));
-  let stage: AtollState['stage'];
-  if (reef === null) stage = 'island';
-  else if (!alive) stage = rock > 0 ? 'drowned' : 'guyot';
-  else if (rock > 0) stage = islandSink(age) - islandSink(REEF_FROM) < 400 ? 'fringing' : 'barrier';
-  else stage = 'atoll';
-  return { rock, reef, alive, stage };
-}
-
-export const atollFigure = figure(['atoll'], (ctx, t) => {
-  const H = 240;
-  const f = frame(W, H, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  let age = 0;
-  let mm = 0.1;
-  const SEA = 92;
-  const Z = (m: number) => SEA - m / 25; // 1 px = 25 m up and down
-  const CX = W / 2;
-  /** The cone's flank: half-width in px at height `m` (metres above sea, for the island as built). */
-  const half = (m: number) => Math.max(0, (1800 - m) / 25 / 0.55);
-  const reefX = half(islandSink(REEF_FROM)); // where the shore was when the reef took hold
-  const paint = () => {
-    const s = atollAt(age, mm);
-    const sink = islandSink(age);
-    const w = warmth(age);
-    const sea = `rgb(${Math.round(110 - 50 * (1 - w))},${Math.round(190 - 60 * (1 - w))},${Math.round(200 - 10 * (1 - w))})`;
-    const parts: SVGElement[] = [
-      svg('rect', { width: W, height: SEA, fill: '#f3e6d4' }),
-      svg('rect', { y: SEA, width: W, height: H - SEA, fill: sea }),
-    ];
-    // The volcano: the cone as built, sunk, with its top worn down.
-    const top = Z(s.rock);
-    const pts: P[] = [];
-    for (let x = -W / 2; x <= W / 2; x += 4) {
-      const cone = Z(1800 - Math.abs(x) * 0.55 * 25 - sink);
-      // Above the sea the worn summit is rounded; once the waves reach it, they plane it flat.
-      const k = 10; // px: how softly the worn top meets the flanks
-      pts.push([CX + x, s.rock > 0 ? k * Math.log(Math.exp(cone / k) + Math.exp(top / k)) : Math.max(cone, top)]);
-    }
-    parts.push(svg('polygon', { points: [...pts.map(([x, y]) => `${x},${y}`), `${W},${H}`, `0,${H}`].join(' '), fill: '#5a4a44' }));
-    // The reef: a wall of coral on the old shore, as tall as it has grown.
-    if (s.reef !== null) {
-      for (const side of [-1, 1]) {
-        const x = CX + side * reefX;
-        const foot = Z(-(sink - islandSink(REEF_FROM)));
-        const y = Math.min(Z(s.reef), foot - 2);
-        parts.push(svg('rect', { x: x - 6, y, width: 12, height: Math.max(2, foot - y + 4), rx: 2, fill: s.alive ? '#e7a7a0' : '#b8b0a6', stroke: s.alive ? '#c76a62' : '#8f877d', 'stroke-width': 1 }));
-      }
-    }
-    parts.push(
-      line(0, SEA, W, SEA, COL.water, 1.4),
-      small(6, SEA - 4, 'sea level', { fill: COL.water, bold: true }),
-      label(W - 8, 18, `${age.toFixed(1)} million years after leaving the plume`, { anchor: 'end', bold: true, size: 'note' }),
-      small(W - 8, 32, `${latAt(age).toFixed(0)}°N: ${w > 0.8 ? 'warm tropical water' : w > 0.3 ? 'cooler water' : w > 0 ? 'cold for coral' : 'too cold for coral'}`, { anchor: 'end', soft: true }),
-      label(CX, H - 10, { island: 'A new volcanic island', fringing: 'Fringing reef along the shore', barrier: 'Barrier reef, with a lagoon behind it', atoll: 'An atoll: a ring of reef, no rock above the sea', drowned: 'The reef has drowned', guyot: 'A drowned, flat-topped seamount: a guyot' }[s.stage], { anchor: 'middle', bold: true, halo: sea }),
-    );
-    redraw(g, ...parts);
-    const sinkRate = (islandSink(age + 0.05) - islandSink(age)) / 0.05 / 1000;
-    const growRate = mm * w;
-    f.readout.textContent = `Now the island sinks ${sinkRate.toFixed(2)} mm a year; coral here can build ${growRate.toFixed(2)} mm a year. ${
-      s.stage === 'island' ? 'Coral is just settling on the new shore.'
-        : !s.alive ? 'The sea floor sank faster than the coral could build, and the reef slipped into the dark and died. Waves had planed the summit flat, and it goes on sinking.'
-          : s.stage === 'atoll' ? 'The last of the volcano has sunk, but the reef kept pace and still breaks the surface around the lagoon.'
-            : 'The reef keeps its top at the surface while the rock behind it sinks.'}`;
-    if (s.stage === 'atoll' && t.goal === 'atoll') t.done();
-  };
-  const grow = slider('Coral growth in warm water', 0, 1, 0.05, mm, (v) => `${v.toFixed(2)} mm a year`, (v) => { mm = v; paint(); }, 'rose');
-  const time = slider('Time', 0, 40, 0.1, 0, (v) => `${v.toFixed(1)} million years`, (v) => { age = v; paint(); }, 'heat');
-  f.controls.append(grow.node, player(time, ctx, { seconds: 16 }).node, time.node);
-  paint();
-  guessFirst(t, f, {
-    ask: 'The island keeps sinking long after its peak goes under. If the reef can grow upward faster than the rock sinks, what is left at the surface? Guess first.',
-    options: ['Nothing: the reef sinks with the rock', 'A ring of reef around a lagoon', 'A coral hill where the peak was'],
-    answer: 1, reveal: 'done',
-    sliders: [grow, time],
-    after: (guess) => {
-      paint();
-      f.readout.textContent = `You guessed ${['nothing', 'a ring of reef around a lagoon', 'a coral hill'][guess]}. Set how fast coral grows, then play the island’s next 40 million years as the plate carries it into colder water.`;
-    },
-  });
   return f.node;
 });

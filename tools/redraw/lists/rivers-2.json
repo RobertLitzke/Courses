@@ -1,0 +1,415 @@
+{
+ "title": "Rivers and the Salish Sea, lessons 9 to 22",
+ "intro": "The figures from Seattle's year of low tides to the river gauge, in the settled look: a hydrographic chart tinted by hand.",
+ "items": [
+  {
+   "course": "rivers",
+   "lesson": "inequality",
+   "id": "inequality-year",
+   "title": "A year of lowest lows",
+   "marquee": false,
+   "purpose": "See that Seattle's lowest tides fall at midday from spring to late summer and at midnight in winter.",
+   "now": "The same year of dots with bigger marks and named hours, so the summer cluster can be read against the daylight behind it.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "olympia",
+   "id": "olympia-channel",
+   "title": "A channel that rings",
+   "marquee": false,
+   "purpose": "Find that the tide's range at the closed end peaks when the channel is a quarter of the tide's wavelength long.",
+   "now": "A chart under the channel, on the same kilometers, now draws the closed end's range as you try each length, so the peak is something you find. Both ranges are named in meters, and the tallest tides no longer run off the drawing.",
+   "states": [
+    "const L='It peaks at one length, then falls'; click(L); click('Lock it in'); click('Puget Sound')",
+    "const L='It peaks at one length, then falls'; click(L); click('Lock it in'); set(0,270)",
+    "const L='It peaks at one length, then falls'; click(L); click('Lock it in'); set(0,20); set(0,400); set(1,10); set(2,5)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "olympia",
+   "id": "olympia-rise",
+   "title": "The sea rising under the king tides",
+   "marquee": false,
+   "purpose": "Work out how soon an ordinary high tide reaches today's king tides, and how much that depends on the pace of the rise.",
+   "now": "The rise needed to lift an ordinary high to the king tides is now a line on the top chart, so you can see where each pace crosses it. Water above today's king tides is shaded red below.",
+   "states": [
+    "click('5 mm'); set(0,2110)",
+    "click('10 mm'); set(0,2150)",
+    "set(0,1900)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "narrows",
+   "id": "narrows-basins",
+   "title": "A bay that fills through a gap",
+   "marquee": false,
+   "purpose": "Work out that the current follows the difference in level across the pass, so it still floods at high water and goes slack an hour or more later.",
+   "now": "The gap between the two levels is now shaded on the chart, so you can see the current stop exactly where that gap closes. The pass is drawn with shores, and the two sides have different colors.",
+   "states": [
+    "click('Still running in, toward Skagit Bay'); click('Lock it in'); set(0,6.2)",
+    "click('Still running in, toward Skagit Bay'); click('Lock it in'); set(1,3.6); set(0,11)",
+    "click('Still running in, toward Skagit Bay'); click('Lock it in'); set(2,600); set(0,3)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "estuary",
+   "id": "estuary-slicks",
+   "title": "Internal waves and their slicks",
+   "marquee": false,
+   "purpose": "See why smooth bands on calm water lie over waves on the boundary between two layers far below.",
+   "now": "The two layers are cut open on the dark ground, with the slicks as bright smooth bands between the ripples and the squeezing arrows under them.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "estuary",
+   "id": "estuary-wedge",
+   "title": "A salt wedge in a river mouth",
+   "marquee": false,
+   "purpose": "Work out that the river's flow and the salt push against each other along the bed, so a low river lets the salt run miles upstream.",
+   "now": "River water is the lighter blue and the salt the darker, in flat steps, and the toe you started with stays marked so you can see how far a new flow moves it.",
+   "states": [
+    "set(0,0)",
+    "set(0,500)",
+    "set(0,1000)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "estuary",
+   "id": "estuary-locks",
+   "title": "The drain at the locks",
+   "marquee": false,
+   "purpose": "Follow the salt each opening lets in, along the bottom of the canal to a drain and back out to the Sound.",
+   "now": "The locks cut open on the dark ground, with one salt color all the way round: into the lock, along the bottom, down the drain and back to the Sound.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "hoodcanal",
+   "id": "hoodcanal-flush",
+   "title": "Oxygen left when the water is replaced",
+   "marquee": false,
+   "purpose": "Work out that deep water runs short of oxygen when it is replaced more slowly than decay uses the oxygen up.",
+   "now": "The line is now solid only until the water is replaced, with what is left written on the dot, so the race between exchange and decay reads at a glance.",
+   "states": [
+    "set(0,0)",
+    "set(1,0.05); set(0,300)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "hoodcanal",
+   "id": "hoodcanal-year",
+   "title": "A year along Hood Canal",
+   "marquee": false,
+   "purpose": "Work out that new water running in along the floor lifts the old, oxygen-poor water toward the fish, and that a south wind then brings it up to them.",
+   "now": "Oxygen is laid in flat steps you can read off the key, with a dark red line where fish cannot live. A chart in the rock keeps the oxygen at the south end's surface through the year, so the September drop can be compared with the switches off.",
+   "states": [
+    "click('Hurts: it lifts the old water'); click('Lock it in'); click('South wind'); set(0,34)",
+    "click('Hurts: it lifts the old water'); click('Lock it in'); click('South wind'); set(0,37)",
+    "click('Hurts: it lifts the old water'); click('Lock it in'); click('South wind'); click('Dense inflow'); set(0,37)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "beach",
+   "id": "beach-swash",
+   "title": "The zigzag of swash and backwash",
+   "marquee": false,
+   "purpose": "See how going up slantwise and coming straight down adds up to a walk along the shore.",
+   "now": "A bigger pebble leaves its solid and dashed tracks on the wet sand, one zigzag a wave.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "beach",
+   "id": "beach-table",
+   "title": "A drift cell on the sand table",
+   "marquee": false,
+   "purpose": "Find that sand cut from the bluffs ends up at the down-drift end, whichever side the waves come from.",
+   "now": "Two bars now count the sand in each bay, the first shoreline stays dashed, and the drift arrow waits until you have guessed.",
+   "states": [
+    "click('Piled up at the east end'); click('Lock it in'); set(0,120)",
+    "click('Piled up at the east end'); click('Lock it in'); click('Waves from the east'); set(0,120)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "beach",
+   "id": "beach-cell",
+   "title": "A bulkhead on a feeder bluff",
+   "marquee": false,
+   "purpose": "Work out that a wall on the bluff starves the beach further along: the waves carry as much away as before, and less arrives.",
+   "now": "The water now moves in toward the houses as the beach narrows, against its dashed first edge, with the width written on it. The slider that slid the wall along is gone, since it changed little.",
+   "states": [
+    "click('It narrows'); click('Lock it in'); set(0,30)",
+    "click('It narrows'); click('Lock it in'); set(0,20); set(1,45); set(2,0.3)",
+    "click('It narrows'); click('Lock it in'); click('Bulkhead'); set(0,30); set(1,0)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "cedar",
+   "id": "cedar-seep",
+   "title": "Water through the moraine",
+   "marquee": false,
+   "purpose": "Work out why twice the depth gives four times the seepage: the water pushes twice as hard through a layer twice as thick.",
+   "now": "A small chart under the hill now shows the seepage growing as the square of the depth: 1, 4, 9 times at each 20 meters. The gravel itself gets coarser or finer with the slider.",
+   "states": [
+    "click('About four times as much'); click('Lock it in'); set(0,40)",
+    "click('About four times as much'); click('Lock it in'); set(0,60); set(1,1)",
+    "click('About four times as much'); click('Lock it in'); set(0,0)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "lowering",
+   "id": "lowering-outlet",
+   "title": "The summer the lake fell",
+   "marquee": true,
+   "purpose": "Work out that a lake's lowest lip sets its level and takes its outflow, so a lower outlet at one end dries the river at the other.",
+   "now": "Marquee: the lake painted between its two outlets, heights to scale. Each moving line is 5 cubic meters a second, so you can count three streams in against what leaves by the river and by the cut, and the chart in the rock keeps both flows. No guess: run the days and watch the dock go dry.",
+   "states": [
+    "set(0,4)",
+    "set(0,70)",
+    "set(1,8.8); set(0,60)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "lowering",
+   "id": "lowering-locks",
+   "title": "The salt a lock lets in",
+   "marquee": false,
+   "purpose": "Follow the sea water each lift leaves behind, and find the barrier and the drain that stop it reaching the lake.",
+   "now": "The same section in the dark look, with sea water one color wherever it goes and its arrows larger.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "duwamish",
+   "id": "duwamish-channel",
+   "title": "The Duwamish, wound and straightened",
+   "marquee": false,
+   "purpose": "Work out that digging the river deep and straight let the sea in along its bed.",
+   "now": "After the guess, a dashed line marks how far the salt reaches in the other channel at the same flow, so the two can be compared without switching back and forth.",
+   "states": [
+    "click('Much farther'); click('Lock it in'); ",
+    "click('Much farther'); click('Lock it in'); click('Today: the waterway')",
+    "click('Much farther'); click('Lock it in'); click('Today: the waterway'); set(0,1000)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "duwamish",
+   "id": "duwamish-flats",
+   "title": "Four tides on the flats and in the waterway",
+   "marquee": false,
+   "purpose": "See that flats let the tide spread and the mud settle widely, while a deep straight channel drops it in the basin at its head.",
+   "now": "A tide gauge and two bars for where the mud lies now stand beside the sand table, so the difference between the two estuaries can be read off.",
+   "states": [
+    "set(0,160)",
+    "click('Waterway (1920)'); set(0,160)",
+    "set(0,30)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "celilo",
+   "id": "celilo-falls",
+   "title": "Celilo Falls in three states",
+   "marquee": false,
+   "purpose": "See that the step is the ledge's height less the height of the water below it, so a flood or a dam drowns the falls without touching the rock.",
+   "now": "Three cuts through the same rock, side by side in the dark look, with the step measured in the first two and a fisher with a dip net for scale.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "celilo",
+   "id": "celilo-stair",
+   "title": "The river becomes a stair",
+   "marquee": false,
+   "purpose": "Work out how little of the Columbia still runs, by watching each lake reach back to the foot of the next dam.",
+   "now": "A bar under the chart now adds up the free river, on the same kilometers, so the answer to the guess shrinks as the dams go in.",
+   "states": [
+    "click('Less than a tenth'); click('Lock it in'); set(0,1957)",
+    "click('Less than a tenth'); click('Lock it in'); set(0,1975)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "celilo",
+   "id": "celilo-dams",
+   "title": "A year evened out",
+   "marquee": false,
+   "purpose": "Work out that water held back in June has to come out later, so the winter river runs higher than it did.",
+   "now": "The water held back and the water let out are now two clear patches of the same size, named on the chart.",
+   "states": [
+    "click('Winter'); click('Lock it in'); set(0,20)",
+    "click('Winter'); click('Lock it in'); set(0,45)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "vanport",
+   "id": "vanport-bowl",
+   "title": "Vanport in its bowl",
+   "marquee": false,
+   "purpose": "See that the town lay below the river in flood, with only embankments between, one of them never built to hold back water.",
+   "now": "The same plan and section, larger and firmer, with the break and the height of the river over the streets standing out.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "vanport",
+   "id": "vanport-levee",
+   "title": "Levees near and far",
+   "marquee": false,
+   "purpose": "Work out that levees close to the bank leave the same flood less room, so it stands higher against them.",
+   "now": "A chart under the valley now shows how high the flood stands for every distance, with the top of the levee as a dashed line, so you can see where it would pour over.",
+   "states": [
+    "click('Beside the bank'); click('Lock it in'); set(0,28600)",
+    "click('Beside the bank'); click('Lock it in'); set(0,28600); set(1,100); set(2,16)",
+    "click('Beside the bank'); click('Lock it in'); set(0,28600); set(1,200)",
+    "click('Beside the bank'); click('Lock it in'); set(0,36000); set(2,0)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "bar",
+   "id": "bar-waves",
+   "title": "Swell against the ebb",
+   "marquee": true,
+   "purpose": "Work out that the same swell is a hill on the flood and a breaking wall on the ebb, because water running against the waves shortens and lifts them.",
+   "now": "Marquee: the bar painted in section, with crests that crowd together, steepen and break where the model says they do. Two charts in the seabed keep the whole tide, so the hours when the bar closes line up with the ebb. No guess: play the tide.",
+   "states": [
+    "set(0,9.4)",
+    "set(0,9.4); set(1,3); set(2,15000)",
+    "set(0,9.4); set(1,6); set(2,15000)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "bar",
+   "id": "bar-mouth",
+   "title": "The mouth of the Columbia",
+   "marquee": false,
+   "purpose": "See how the jetties squeeze the river into one channel, and that the bar lies across it, in the way of the swell.",
+   "now": "The same sketch as a tinted chart, with firm shores, the jetties in the color of works and the bar as a dashed shoal.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "tables",
+   "id": "tables-beach",
+   "title": "A minus tide on a beach",
+   "marquee": false,
+   "purpose": "See that a foot of tide near zero is worth many times more beach than a foot higher up, because the terrace there is nearly flat.",
+   "now": "A firm beach section with the sea in depth tints. After the guess the two falls it asks about are measured side by side in the ground.",
+   "states": [
+    "click('Several times as much'); click('Lock it in'); set(0,2)",
+    "click('Several times as much'); click('Lock it in'); set(0,-2.5)",
+    "click('Several times as much'); click('Lock it in'); set(0,14)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "tables",
+   "id": "tables-twelfths",
+   "title": "The rule of twelfths",
+   "marquee": false,
+   "purpose": "Use the rule of twelfths between two entries of a tide table, and check it against the curve.",
+   "now": "The table stands as four cards over the chart. The six steps between the turns now carry their shares, 1 2 3 3 2 1, darkest where the water moves most.",
+   "states": [
+    "set(0,7.8)",
+    "set(0,14)",
+    "set(0,23)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "tables",
+   "id": "tables-current",
+   "title": "Slack water in a pass and an inlet",
+   "marquee": false,
+   "purpose": "See that slack comes after high water, not at it, and how little slow water a fast pass gives.",
+   "now": "Tide over current on one clock, with the current table under the curves it is read from. The slow window round the nearest slack is shaded and timed.",
+   "states": [
+    "click('Under an hour'); click('Lock it in'); set(0,12.6)",
+    "click('Under an hour'); click('Lock it in'); click('A wide inlet (model)'); set(0,11.9)",
+    "click('Under an hour'); click('Lock it in'); set(0,17)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "tables",
+   "id": "tables-week",
+   "title": "A noon walk",
+   "marquee": false,
+   "purpose": "Read a week of a tide table for one hour of the day: the low nearest noon wins, not the lowest low.",
+   "now": "The same table, cleaner, with minus tides in the color of salt water; the day's curve below fills in where the water stands under zero.",
+   "states": [
+    "click('Sat'); click('Lock it in')",
+    "click('Sat'); click('Lock it in'); set(0,1)",
+    "click('Sat'); click('Lock it in'); set(0,6)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "gauge",
+   "id": "gauge-profile",
+   "title": "Speed down through the depth",
+   "marquee": false,
+   "purpose": "See why a float reads fast: the water slows toward the bed, and the average is the speed about six-tenths of the way down.",
+   "now": "The same profile over a stony bed, with the arrow that matches the average drawn heavier.",
+   "states": []
+  },
+  {
+   "course": "rivers",
+   "lesson": "gauge",
+   "id": "gauge-section",
+   "title": "A creek, panel by panel",
+   "marquee": false,
+   "purpose": "Add up a creek's discharge panel by panel and see that the deep middle carries most of it.",
+   "now": "A creek between its banks, each panel shaded by its share. The row of point buttons is gone: tap a point on the drawing to set its depth, which leaves three sliders.",
+   "states": [
+    "click('About two thirds'); click('Lock it in')",
+    "click('About two thirds'); click('Lock it in'); set(1,20); set(2,8)",
+    "click('About two thirds'); click('Lock it in'); set(0,60); set(1,40)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "gauge",
+   "id": "gauge-rating",
+   "title": "From height to flow",
+   "marquee": false,
+   "purpose": "Turn a height of water into a flow with a curve measured by hand, and see the curve go wrong when a flood moves the gravel.",
+   "now": "The channel over its rating curve, with the reading traced from stage to discharge. The old curve stays as a dashed line after the flood.",
+   "states": [
+    "click('About eight times'); click('Lock it in'); set(0,8)",
+    "click('About eight times'); click('Lock it in'); set(0,8); click('After a flood: gravel bar built up')",
+    "click('About eight times'); click('Lock it in'); set(0,20)"
+   ]
+  },
+  {
+   "course": "rivers",
+   "lesson": "gauge",
+   "id": "gauge-storm",
+   "title": "A storm at two gauges",
+   "marquee": false,
+   "purpose": "Read how long a basin takes to answer the rain: an hour or two for a city creek, half a day for a big river.",
+   "now": "Rain over flow on one clock. Once the peak has passed, the gap from the heaviest rain to the peak is drawn and timed.",
+   "states": [
+    "click('About half a day later'); click('Lock it in'); set(0,46)",
+    "click('About half a day later'); click('Lock it in'); set(0,72)",
+    "click('About half a day later'); click('Lock it in'); click('City creek'); set(0,72)"
+   ]
+  }
+ ]
+}

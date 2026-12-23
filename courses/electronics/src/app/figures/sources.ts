@@ -13,7 +13,7 @@ import { hunt } from './bench';
 import { meterFace, stars } from './guess';
 import { COL, figure, slider } from './kit';
 import { ladder } from './ladder';
-import { deep, INK, LOOK, pad, trace, VELLUM, volt } from './look';
+import { deep, INK, LOOK, pad, trace, volt } from './look';
 import { axes } from '../../../../../models/diagram-art/src/axes';
 
 /** A divider drawn upright from + at the top to ground: R1 above the output, R2 below it. */
@@ -45,7 +45,7 @@ export const dividerFigure = figure(['three'], (ctx, t) => {
   const r2 = { id: 'r2', kind: 'resistor' as const, a: 'out2', b: 'r2-bot', ohms: 1000 };
   const { parts, places } = dividerCircuit(r1, r2);
   const tap = wire('tap', 'out', 'out-pin');
-  const sch = schematic(ctx, [...places, { part: tap, path: [[150, 117], [232, 117]] }], { topVolts: 9, typicalAmps: 0.003, grounds: [[50, 215]], dress: VELLUM });
+  const sch = schematic(ctx, [...places, { part: tap, path: [[150, 117], [232, 117]] }], { topVolts: 9, typicalAmps: 0.003, grounds: [[50, 215]] });
   parts.push(tap);
   const face = meterFace(232, 90, 78);
   const column = ladder({ x: 352, y: 28, h: 190, top: 9, marks: [0, 3, 6, 9] });
@@ -93,7 +93,7 @@ export const potFigure = figure(['half'], (ctx, t) => {
     { ...places[1], path: [[50, 95], [50, 25], [X, 25], [X, Y0]] } as Placement,
     { ...places[5], path: [[X, Y1], [X, 215], [50, 215], [50, 155]] } as Placement,
   ];
-  const sch = schematic(ctx, ends, { topVolts: 9, typicalAmps: 0.0009, grounds: [[50, 215]], dress: VELLUM });
+  const sch = schematic(ctx, ends, { topVolts: 9, typicalAmps: 0.0009, grounds: [[50, 215]] });
   const face = meterFace(232, 90, 78);
   const column = ladder({ x: 352, y: 28, h: 190, top: 9, marks: [0, 3, 6, 9] });
   const strip = svg('g', {},
@@ -156,7 +156,6 @@ export const sagFigure = figure(['stiff'], (ctx, t) => {
   });
   const sch = schematic(ctx, places, {
     topVolts: 9,
-    dress: VELLUM,
     typicalAmps: 0.002,
     grounds: [[50, 215]],
     onToggle: () => {

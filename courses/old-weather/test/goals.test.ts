@@ -43,7 +43,7 @@ describe('the figures\' goals', () => {
 
   it('dust-fall: far in a strong wind', async () => {
     const h = FIGURES['dust-fall'](context(), 'far');
-    setSlider(h.node, 0, 14);
+    setSlider(h.node, 0, 16);
     expect(await settled(h.done)).toBe(true);
   });
 

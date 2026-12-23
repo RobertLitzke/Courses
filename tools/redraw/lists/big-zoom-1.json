@@ -1,0 +1,125 @@
+{
+ "title": "Big zoom",
+ "intro": "A bridge between Photography and Astronomy, in their two looks. Charts sit on Photography's gray card, the sky and the bodies in it take Astronomy's deep blue, and whatever the camera takes in has an amber edge.",
+ "items": [
+  {
+   "course": "big-zoom",
+   "lesson": "moon",
+   "id": "light",
+   "title": "Low sun on a crater",
+   "purpose": "Work out that craters stand out when sunlight comes in low, and that a full Moon, lit from behind you, shows almost none.",
+   "now": "The crater is now a solid slice with real sunlight falling into it, so you can see the wall's shadow being made.",
+   "states": [
+    "click('At full Moon, when it is brightest');click('Lock it in');set(0,9.6)",
+    "click('At full Moon, when it is brightest');click('Lock it in');set(0,14.5)"
+   ]
+  },
+  {
+   "course": "big-zoom",
+   "lesson": "moon",
+   "id": "peak",
+   "title": "Galileo's mountain",
+   "purpose": "Work out that a peak in the dark beyond the terminator gives its height from how far out it catches the light.",
+   "now": "The grazing ray and the peak are drawn on the Moon's own curve, and a mark shows the distance Galileo measured.",
+   "states": [
+    "set(0,8.7)",
+    "set(0,12)"
+   ]
+  },
+  {
+   "course": "big-zoom",
+   "lesson": "horizon",
+   "id": "illusion",
+   "title": "The Moon illusion",
+   "purpose": "Find out whether the same Moon looks bigger to you beside the land than alone in the sky.",
+   "now": "The same test with a painted ridge, firs and a cabin, and Moons with a face. After you measure, a dashed ring shows the rising Moon's size on both.",
+   "states": [
+    "set(0,18);click('Measure')"
+   ]
+  },
+  {
+   "course": "big-zoom",
+   "lesson": "horizon",
+   "id": "squash",
+   "title": "The squashed Moon",
+   "purpose": "Work out that a low Moon is shorter, redder and dimmer in the camera, not bigger.",
+   "now": "The Moon now has a face, and the amounts for air, dimming and squash stand beside it. A dashed ring keeps its shape without the air.",
+   "states": [
+    "set(0,10)",
+    "set(0,0.5)"
+   ]
+  },
+  {
+   "course": "big-zoom",
+   "lesson": "horizon",
+   "id": "orbit",
+   "title": "Near and far through the month",
+   "purpose": "Work out that the Moon's width in the frame follows its distance, and that the widest day is perigee.",
+   "now": "The frame shows the Moon against a dashed ring of its size at apogee, and the chart below marks the same size with a dashed line.",
+   "states": [
+    "set(0,0.2)"
+   ]
+  },
+  {
+   "course": "big-zoom",
+   "lesson": "trails",
+   "id": "drift",
+   "title": "How far a star drifts",
+   "purpose": "Work out that how long the shutter may stay open depends on how much sky one pixel covers.",
+   "now": "The star is now lit pixels, as bright as the smear covers them, with a gold span for how far it moved and a dashed one for what the 500 rule allows.",
+   "states": [
+    "set(1,13)",
+    "set(0,6);set(1,8)",
+    "set(0,6);set(1,10)"
+   ]
+  },
+  {
+   "course": "big-zoom",
+   "lesson": "trails",
+   "id": "trails",
+   "title": "Star trails over Seattle",
+   "marquee": true,
+   "purpose": "Work out that every star turns by the same angle, so the shape of the trails depends only on where the camera points.",
+   "now": "A painted night with land under it and a Play button that opens the shutter. The camera now points a little lower than before, so the trees show.",
+   "states": [
+    "set(0,2.5)",
+    "click('East');set(0,2)",
+    "click('South');set(0,1.5)"
+   ]
+  },
+  {
+   "course": "big-zoom",
+   "lesson": "trails",
+   "id": "pole",
+   "title": "The pole star and your latitude",
+   "purpose": "See that the horizon leans from the axis by the same angle as you stand up from the equator.",
+   "now": "The same drawing with a round Earth, and both angles filled in alike and labeled."
+  },
+  {
+   "course": "big-zoom",
+   "lesson": "jupiter",
+   "id": "nights",
+   "title": "Galileo's nights at Jupiter",
+   "purpose": "Work out from the changing dots that the moons go round Jupiter, and that one is sometimes in front or behind.",
+   "now": "Each evening you pass now stays on the drawing as a row, so the moons' swings from side to side build up under the frame.",
+   "states": [
+    "set(0,3);click('Name the moons')",
+    "set(0,8.5);click('Name the moons')",
+    "set(0,16);click('Name the moons')"
+   ]
+  },
+  {
+   "course": "big-zoom",
+   "lesson": "jupiter",
+   "id": "weigh",
+   "title": "Weighing Jupiter",
+   "purpose": "Work out that one mass fits all four moons, so the moons' orbits weigh the planet.",
+   "now": "A short line now joins each moon to the point where the chosen mass would put it, so you can see how far off a wrong mass is.",
+   "states": [
+    "set(0,1.3)",
+    "set(0,2.5)",
+    "set(0,3.3)"
+   ]
+  }
+ ]
+}

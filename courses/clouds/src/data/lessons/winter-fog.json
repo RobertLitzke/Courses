@@ -38,7 +38,7 @@
           "type": "interactive_diagram",
           "id": "coldPool",
           "caption": "A basin ringed by hills after a run of calm winter nights, with the temperature on the floor of the basin and up on the ridge.",
-          "task": "Guess what clears the grey, then build a week of it and find the wind that clears it.",
+          "task": "Build a week of calm nights, then find the wind that clears the gray.",
           "goal": "scour"
         },
         {
@@ -97,7 +97,7 @@
         {
           "type": "diagram",
           "id": "rime",
-          "caption": "Rime and hoar frost: two kinds of white on a fence wire."
+          "caption": "Rime and hoar frost: two kinds of white on a fence post."
         },
         {
           "type": "text",

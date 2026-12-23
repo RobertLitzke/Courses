@@ -56,7 +56,7 @@
         {
           "type": "interactive_diagram",
           "id": "spanner-2pc",
-          "caption": "Two-phase commit between a coordinator and two shards, slowed down so that a few tens of milliseconds take 12 seconds. You can terminate the coordinator after the votes arrive, and convert each node into a Paxos group.",
+          "caption": "Two-phase commit between a coordinator and two shards, slowed down so that a few tens of milliseconds take ten seconds. You can terminate the coordinator after the votes arrive, and convert each node into a Paxos group.",
           "task": "Terminate the coordinator after the votes arrive, convert each node into a Paxos group, and run the commit again",
           "goal": "unblocked"
         },

@@ -14,13 +14,13 @@
         },
         {
           "type": "text",
-          "text": "The charge a capacitor holds for each volt across it is its capacitance, measured in farads.[^farad] One farad is huge; everyday parts are measured in microfarads (µF, millionths of a farad) and nanofarads (nF, thousandths of a microfarad), down to picofarads (pF, thousandths of a nanofarad). Here a capacitor charges from a 9 V battery through a resistor while the scope plots its voltage in real time."
+          "text": "The charge a capacitor holds for each volt across it is its capacitance, measured in farads.[^farad] One farad is huge; everyday parts are measured in microfarads (µF, millionths of a farad) and nanofarads (nF, thousandths of a microfarad), down to picofarads (pF, thousandths of a nanofarad). Here a capacitor charges from a 9 V battery through a resistor, with its voltage plotted in real time."
         },
         {
           "type": "interactive_diagram",
           "id": "rc-charge",
-          "caption": "A 9 V battery, a switch, a resistor, a capacitor, and a scope on the capacitor",
-          "task": "Guess, then set R and C to take one second",
+          "caption": "A 9 V battery, a resistor and a capacitor drawn open, not to scale. Twelve signs on a plate mean it is full. The dashed curve is the run before.",
+          "task": "Set R and C to take one second",
           "goal": "tau"
         }
       ]

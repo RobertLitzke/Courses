@@ -2,8 +2,10 @@
 // lesson 2's curve, by a fixed catch or a fixed share, through one bad year.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, pick, slider, toggles } from './kit';
+import { redraw } from 'didactics/draw';
+import { block, chart, deep, key } from './chart';
+import { COL, figure, guessFirst, pick, slider, toggles } from './kit';
+import { LOOK } from './look';
 
 const W = 400;
 
@@ -43,24 +45,42 @@ export function fishery(o: Fishing, years = 50): { stock: number[]; caught: numb
   return { stock, caught };
 }
 
+/**
+ * What the reader should be able to work out: a fixed catch is a growing share
+ * of a shrinking stock, so it keeps pushing down what a fixed share would let
+ * recover. The stock and the catch are drawn to one scale, and the share taken
+ * has a chart of its own under them. Before the guess the run stops at the bad
+ * year.
+ */
 export const codFigure = figure(['share'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 312, 5);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   const o: Fishing = { rule: 'catch', effort: 0.9, bad: true };
+  const years = { from: 0, to: 50 };
+  const a = chart({ x: 36, y: 30, w: 350, h: 140, across: { ...years, marks: [] }, up: { from: 0, to: 100, marks: [0, 50, 100], name: 'Fish in the sea, and the catch (unfished = 100)' } });
+  const b = chart({ x: 36, y: 224, w: 350, h: 46, across: { ...years, marks: [0, 10, 20, 30, 40, 50], name: 'years' }, up: { from: 0, to: 100, marks: [0, 100], name: 'Share of the fish caught that year, %' } });
   const paint = () => {
     const run = fishery(o);
-    const a = axes({ x: 40, y: 20, w: 346, h: 150, xmin: 0, xmax: 50, ymin: 0, ymax: 100, xticks: [0, 10, 20, 30, 40, 50], yticks: [0, 50, 100], xlabel: 'years', ylabel: 'fish in the sea, unfished = 100', ink: COL.ink, grid: COL.grid });
+    const upto = open() ? 50 : BAD_YEAR - 1;
+    const shares = run.caught.map((c, i) => {
+      const was = run.stock[i - 1] ?? 0;
+      return [i, was > 0 ? (100 * c) / (was + R * was * (1 - was / K)) : 0] as const;
+    }).slice(1, upto + 1).filter(([i]) => run.stock[i - 1] > 0);
+    const last = shares[shares.length - 1];
     redraw(g,
-      ...a.parts,
-      line(a.X(0), a.Y(K / 2), a.X(50), a.Y(K / 2), COL.model, 1, { 'stroke-dasharray': '4 3' }),
-      small(a.X(50) - 2, a.Y(K / 2) - 4, 'half: where it grows fastest', { anchor: 'end', fill: COL.model }),
-      o.bad ? line(a.X(BAD_YEAR), a.Y(0), a.X(BAD_YEAR), a.Y(100), COL.heat, 1, { 'stroke-dasharray': '2 3' }) : null,
-      o.bad ? small(a.X(BAD_YEAR) + 4, a.Y(92), 'a bad year', { fill: COL.heat }) : null,
-      a.path(run.stock.map((v, i) => [i, v]), COL.sea, 2.2),
-      a.path(run.caught.map((v, i) => [i, v * 5] as [number, number]).slice(1), COL.prey, 1.6),
-      ...legend(40, 212, [{ text: 'fish in the sea', color: COL.sea }, { text: 'catch, ×5 to show', color: COL.prey }]),
-      small(392, 212, 'A model', { anchor: 'end', soft: true }),
+      ...a.ground,
+      a.level(K / 2, COL.model),
+      soft(383, a.Y(K / 2) - 6, 'half: where it grows fastest', { anchor: 'end', color: deep(COL.model), edge: LOOK.paper[0] }),
+      ...a.ridge(run.stock.slice(0, upto + 1).map((v, i) => [i, v] as const), COL.sea, { fill: 0.42 }),
+      ...run.caught.slice(1, upto + 1).map((c, i) => block(a.X(i + 1) - 2.4, a.Y(c), 4.8, a.Y(0) - a.Y(c), COL.prey)),
+      ...(o.bad ? [a.moment(BAD_YEAR, COL.heat), soft(a.X(BAD_YEAR) + 5, a.Y(94), 'a bad year', { color: deep(COL.heat) }), b.moment(BAD_YEAR, COL.heat)] : []),
+      ...key(36, 190, [{ text: 'fish in the sea', color: COL.sea }, { text: 'catch, to the same scale', color: COL.prey, as: 'patch' }]),
+      ...b.ground,
+      ...b.ridge(shares, COL.prey, { fill: 0.5 }),
+      b.dot(last[0], last[1], COL.prey, 3.8),
+      ink(b.X(last[0]) + (last[0] > 40 ? -8 : 8), Math.max(236, b.Y(last[1]) - 6), `${Math.round(last[1])}%`, { anchor: last[0] > 40 ? 'end' : 'start', edge: LOOK.paper[0] }),
     );
     if (!open()) return;
     const end = run.stock[run.stock.length - 1];

@@ -2,9 +2,12 @@
 // enemies it had at home. Most fizzle out; a few take off.
 
 import { svg } from 'didactics/dom';
-import { redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { axes, COL, figure, frame, legend, slider, toggles } from './kit';
+import { chart, deep } from './chart';
+import { COL, figure, slider, toggles } from './kit';
+import { LOOK } from './look';
+import { shape } from './shapes';
 
 const W = 400;
 
@@ -61,26 +64,38 @@ export const fate = (runs: number[][]) => {
   return { gone: last.filter((n) => n === 0).length, boom: last.filter((n) => n >= BOOM).length };
 };
 
+/**
+ * What the reader should be able to work out: chance kills most small
+ * releases, and freedom from old enemies is what lets the survivors run away.
+ * Twenty lines are twenty releases, and the row of twenty under them counts
+ * how each one ended.
+ */
 export const releaseFigure = figure(['boom'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 284, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   const r: Release = { founders: 10, enemies: true };
   const tried = new Set<boolean>();
+  const a = chart({ x: 50, y: 30, w: 336, h: 160, across: { from: 0, to: 30, marks: [0, 10, 20, 30], name: 'years after release' }, up: { from: 1, to: 10000, log: true, marks: [1, 10, 100, 1000, 10000], name: 'Animals, twenty releases' } });
+  const FATES = [['took over', COL.heat], ['hanging on', COL.prey], ['died out', '#8b968c']] as const;
+  const fateOf = (run: number[]) => { const last = run[run.length - 1]; return last >= BOOM ? 0 : last ? 1 : 2; };
   const paint = () => {
     const runs = releases(r);
     const { gone, boom } = fate(runs);
-    const a = axes({ x: 44, y: 20, w: 340, h: 150, xmin: 0, xmax: 30, ymin: 1, ymax: 10000, ylog: true, xticks: [0, 10, 20, 30], yticks: [1, 10, 100, 1000, 10000], yfmt: (v) => v.toLocaleString('en-US'), xlabel: 'years after release', ylabel: 'animals, in each of twenty releases', ink: COL.ink, grid: COL.grid });
+    const counts = [boom, TRIES - boom - gone, gone];
+    const sorted = runs.map(fateOf).sort((x, y) => x - y);
     redraw(g,
-      ...a.parts,
-      ...runs.map((run) => {
+      ...a.ground,
+      soft(386, 22, 'each line ten times the last', { anchor: 'end' }),
+      ...[2, 1, 0].flatMap((k) => runs.filter((run) => fateOf(run) === k).flatMap((run) => {
         const end = run.indexOf(0);
-        const pts = run.slice(0, end < 0 ? run.length : end + 1).map((n, i) => [i, Math.max(n, 1)] as [number, number]);
-        const last = run[run.length - 1];
-        return a.path(pts, last >= BOOM ? COL.heat : last === 0 ? COL.soft : COL.prey, last >= BOOM ? 1.8 : 1.1, { opacity: 0.8 });
-      }),
-      ...legend(44, 212, [{ text: 'took over', color: COL.heat }, { text: 'hanging on', color: COL.prey }, { text: 'died out', color: COL.soft }]),
-      small(392, 212, 'A model', { anchor: 'end', soft: true }),
+        const pts = run.slice(0, end < 0 ? run.length : end + 1).map((n, i) => [i, Math.max(n, 1)] as const);
+        const last = pts[pts.length - 1];
+        return [a.curve(pts, FATES[k][1], k ? 1.3 : 2.2), a.dot(last[0], last[1], FATES[k][1], k ? 2.8 : 3.4)];
+      })),
+      ...sorted.map((k, i) => shape('bird', 20 + i * 19, 256, 19, FATES[k][1])),
+      ...FATES.map(([w, color], k) => ink([8, 146, 392][k], 277, `${counts[k]} ${w}`, { anchor: k === 2 ? 'end' : 'start', color: deep(color) })),
     );
     tried.add(r.enemies);
     f.readout.textContent = `Of ${TRIES} releases of ${r.founders} animals ${r.enemies ? 'that brought their enemies with them' : 'free of their old enemies'}, ${gone} died out and ${boom} took over, passing ${BOOM.toLocaleString('en-US')} within 30 years.`;

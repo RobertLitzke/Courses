@@ -5,8 +5,9 @@
 // a correction moves the date.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, pick, slider, tint, toggles, wrapped } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, guessFirst, pick, slider, toggles } from './kit';
+import { INK, LOOK } from './look';
 
 const W = 400;
 
@@ -41,42 +42,53 @@ export function lichenDate(curve: number): { year: number; plus: number } {
   return { year: Math.round(SAMPLED - age), plus: Math.round(age / 6) };
 }
 
+/** What each correction is called on the drawing, and its color. */
+const STEPS = ['missing rings', 'missed pith', 'to coring height'] as const;
+
 export const fourClocksFigure = figure(['close'], (_ctx, t) => {
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 292, 4);
   const g = svg('g');
-  f.svg.append(g);
   let on = [false, false, false];
   let wait = 0;
   let curve = 1;
-  const X = (y: number) => 30 + ((y - 1790) / 100) * 350;
+  const X = (y: number) => 14 + ((y - 1790) / 110) * 372;
+  const [blue, brown, olive] = [LOOK.deep(COL.truth), LOOK.deep(COL.wood), LOOK.deep(COL.lichen)];
+  const [treeY, lichenY, axisY] = [102, 214, 252];
+  f.svg.append(
+    svg('rect', { x: X(TRUE_YEAR - 5), y: 26, width: X(TRUE_YEAR + 5) - X(TRUE_YEAR - 5), height: axisY - 26, fill: COL.truth, opacity: 0.16 }), svg('path', { d: `M${X(TRUE_YEAR)},26V${axisY}`, stroke: blue, 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }),
+    LOOK.ink(X(TRUE_YEAR), 18, `Survey: the ice left in ${TRUE_YEAR}`, { anchor: 'middle', color: blue }),
+    svg('path', { d: `M14,${axisY}H386`, stroke: INK, 'stroke-width': 1.2 }), ...[1800, 1820, 1840, 1860, 1880].flatMap((y) => [svg('path', { d: `M${X(y)},${axisY}v5`, stroke: INK, 'stroke-width': 1.2 }), LOOK.soft(X(y), axisY + 18, String(y), { anchor: 'middle' })]),
+    // The two clocks: a core of the oldest tree, and the largest lichen on its stone.
+    LOOK.ink(14, 46, 'Oldest tree', { as: 'title' }), LOOK.soft(14, 62, 'cored 50 cm up, in 1958'),
+    LOOK.ink(14, 168, 'Largest lichen', { as: 'title' }), LOOK.soft(14, 184, `${LICHEN} mm across, in 1958`),
+    svg('path', { d: 'M10,238q-2,-28 22,-32q30,-3 34,14q2,16 -4,19Z', fill: '#a49a8a' }), ...[[34, 222, 11], [52, 230, 5], [26, 232, 4]].flatMap(([x, y, r]) => [svg('circle', { cx: x, cy: y, r, fill: COL.lichen, stroke: '#2c2f10', 'stroke-width': 1.4, 'stroke-dasharray': '2 1.4' })]),
+    LOOK.soft(14, 286, 'Seedlings on ground bared in 1910 took root 12 to 16 years on.'), g);
   const paint = () => {
     const tree = treeDate(on, wait);
     const lich = lichenDate(curve);
-    const ticks = [1800, 1820, 1840, 1860, 1880].map((y) => small(X(y), 206, String(y), { anchor: 'middle', soft: true }));
-    redraw(g,
-      line(X(1790), 194, X(1890), 194, tint(COL.ink, 0.35), 1),
-      ...ticks,
-      line(X(TRUE_YEAR), 24, X(TRUE_YEAR), 196, COL.truth, 2, { 'stroke-dasharray': '4 3' }),
-      small(X(TRUE_YEAR) + 4, 22, `Survey: the ice left in ${TRUE_YEAR}`, { fill: COL.truth, bold: true }),
-      small(14, 54, 'Oldest tree', { bold: true }),
-      small(14, 68, `core at 50 cm, sampled ${SAMPLED}`, { soft: true }),
-      svg('circle', { cx: X(COUNTED), cy: 84, r: 4, fill: 'none', stroke: COL.soft, 'stroke-width': 1.5 }),
-      small(X(COUNTED) + 8, 70, `first ring in the core: ${COUNTED}`, { anchor: 'end', soft: true }),
-      line(X(COUNTED), 84, X(Math.max(1792, tree)), 84, COL.wood, 1.5),
-      svg('circle', { cx: X(Math.max(1792, tree)), cy: 84, r: 6, fill: COL.wood }),
-      label(X(Math.max(1792, tree)), 106, String(tree), { anchor: 'middle', bold: true, fill: COL.wood }),
-      small(14, 136, 'Largest lichen', { bold: true }),
-      small(14, 150, `${LICHEN} mm across`, { soft: true }),
-      line(X(lich.year - lich.plus), 160, X(lich.year + lich.plus), 160, COL.lichen, 4),
-      svg('circle', { cx: X(lich.year), cy: 160, r: 6, fill: COL.lichen, stroke: COL.ink, 'stroke-width': 0.8 }),
-      label(X(lich.year), 182, `${lich.year} ± ${lich.plus}`, { anchor: 'middle', bold: true, fill: '#6f7520' }),
-      ...wrapped(14, 222, 'Seedlings on ground the ice left in 1910 took root 12 to 16 years later.', 70, { soft: true }),
-    );
+    const parts: SVGElement[] = [];
+    // The tree's date is walked back from the first ring counted, a step for each correction.
+    let from = COUNTED;
+    const steps = [...CORRECTIONS.map((c, i) => ({ years: on[i] ? c.years : 0, name: STEPS[i] as string, color: COL.wood as string })), { years: wait, name: 'wait for seedlings', color: COL.leaf as string }];
+    steps.forEach((s, i) => {
+      if (!s.years) return;
+      const [a, b] = [X(from - s.years), X(from)];
+      const y = treeY + i * 13 - 18;
+      parts.push(svg('rect', { x: a, y, width: b - a, height: 10, fill: s.color, opacity: 0.85 }), svg('path', { d: `M${a},${y}v23`, stroke: INK, 'stroke-width': 1, 'stroke-dasharray': '2 2', opacity: 0.7 }), LOOK.soft(b + 6, y + 10, `−${s.years} ${s.name}`));
+      from -= s.years;
+    });
+    const tx = X(Math.max(1792, tree));
+    parts.push(
+      svg('circle', { cx: X(COUNTED), cy: treeY - 28, r: 4.5, fill: '#fff', stroke: brown, 'stroke-width': 2 }), LOOK.soft(386, treeY - 36, `first ring counted: ${COUNTED}`, { anchor: 'end' }),
+      svg('circle', { cx: tx, cy: treeY + 38, r: 6, fill: brown, stroke: '#fff', 'stroke-width': 1.4 }), LOOK.ink(tx + (tree > 1845 || tx < 130 ? 10 : -10), treeY + 43, `tree: ${tree}`, { as: 'title', anchor: tree > 1845 || tx < 130 ? 'start' : 'end', color: brown }),
+      svg('rect', { x: X(lich.year - lich.plus), y: lichenY - 5, width: Math.min(386, X(lich.year + lich.plus)) - X(lich.year - lich.plus), height: 10, fill: COL.lichen, opacity: 0.75 }),
+      svg('circle', { cx: X(lich.year), cy: lichenY, r: 6, fill: olive, stroke: '#fff', 'stroke-width': 1.4 }), LOOK.ink(X(lich.year), lichenY + 24, `lichen: ${lich.year} ± ${lich.plus}`, { as: 'title', anchor: lich.year > 1870 ? 'end' : 'middle', color: olive, edge: '#e6eed7' }));
+    redraw(g, ...parts);
     if (!open()) return;
     const off = tree - TRUE_YEAR;
     const missing = CORRECTIONS.filter((_, i) => !on[i]).map((c) => c.why);
     f.readout.textContent = Math.abs(off) <= 5
-      ? `The tree gives ${tree}, within ${Math.abs(off)} years of the survey: every correction made and a wait measured on this ground. The lichen gives ${lich.year}${curve === 0 ? ', close, with an uncertainty of decades' : ', far too young: town lichens grow faster than lichens on a cold moraine'}.`
+      ? `The tree gives ${tree}, ${off ? `within ${Math.abs(off)} year${Math.abs(off) > 1 ? 's' : ''} of the survey` : 'the survey’s own year'}. The lichen gives ${lich.year}${curve === 0 ? ', close, with an uncertainty of decades' : ', far too young: town lichens grow faster than lichens on a cold moraine'}.`
       : `The tree gives ${tree}, ${Math.abs(off)} years ${off > 0 ? 'too late' : 'too early'}. ${off > 0 && missing.length ? `Still uncorrected: ${missing.join('; ')}.` : off > 0 ? 'The wait before seedlings is too short for this ground.' : 'The wait before seedlings is too long for this ground.'}`;
     if (Math.abs(off) <= 5) t.done();
   };

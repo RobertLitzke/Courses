@@ -92,7 +92,7 @@
         {
           "type": "interactive_diagram",
           "id": "caliche",
-          "caption": "A soil profile under a chosen rainfall. The white band is the carbonate layer; the pale band around it is the spread of Retallack's fit.",
+          "caption": "A soil profile under a chosen rainfall. The white band is the carbonate layer; the pale band around it is the spread of Retallack's fit. The chart beside it has the same scale of depth.",
           "task": "Guess the rainfall for a carbonate layer 40 cm down, then set the rain to match",
           "goal": "matched",
           "aspect_ratio": 1.74
@@ -121,7 +121,7 @@
         {
           "type": "interactive_diagram",
           "id": "heavy-rain",
-          "caption": "Sea air climbing a range and raining out. The gauge shows the vapor left at the crest; the labels show the heavy oxygen in the rain on each side, in per mil against sea water.",
+          "caption": "Sea air climbing a range and raining out. The stream of air narrows as its vapor rains out and pales as the heavy water leaves it. The scale compares the rain on the two sides, in per mil against sea water.",
           "task": "Raise the range to 2,000 m and compare the rain on the two sides, then try a colder climate",
           "goal": "tall",
           "aspect_ratio": 1.74

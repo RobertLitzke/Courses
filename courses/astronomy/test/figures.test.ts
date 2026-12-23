@@ -121,7 +121,6 @@ describe('figures', () => {
 
   it('lesson 7: glow goes red and blue, never green', async () => {
     const g = FIGURES.glow(context(), 'no-green');
-    guess(g.node, 'White');
     setSlider(g.node, 0, Math.log10(3000));
     setSlider(g.node, 0, Math.log10(15000));
     await expect(g.done).resolves.toBeUndefined();

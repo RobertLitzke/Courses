@@ -1,11 +1,14 @@
 // Lesson 4, The rock that was once on fire: molten rock that cools fast makes
-// glass, slowly makes crystals; a cooling lava flow cracks into columns.
+// glass, slowly makes crystals. The columns of a cooling flow are in columns.ts.
 
-import { el } from 'didactics/dom';
+import { el, svg } from 'didactics/dom';
+import { line, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { segmented } from 'didactics/ui';
 import { photoNode } from '../photos';
-import { choices, figure, frame, lock, lockIn, rgbOf, slider } from './kit';
+import { choices, COL, figure, frame, lock, lockIn, rgbOf, slider } from './kit';
+import { INK, LOOK } from './look';
+import { sheet } from '../../../../models/diagram-art/src/sheet';
 
 // ---- Hall's furnace: cooling speed and crystal size ----------------------------------
 
@@ -40,7 +43,7 @@ interface Rock {
   says: string;
 }
 
-/** The rock a melt becomes, by crystal size in millimetres (0 for glass). */
+/** The rock a melt becomes, by crystal size in millimeters (0 for glass). */
 function rockFor(melt: Melt, mm: number, crystalline: number): Rock {
   if (crystalline < 0.5) {
     return melt === 'dark'
@@ -48,14 +51,14 @@ function rockFor(melt: Melt, mm: number, crystalline: number): Rock {
       : { name: 'Obsidian', photo: 'obsidian', says: 'volcanic glass, sharp enough for stone-age blades' };
   }
   if (mm < 1) return melt === 'dark' ? { name: 'Basalt', photo: 'basalt', says: 'crystals too small to see without a lens' } : { name: 'Rhyolite', photo: 'rhyolite', says: 'crystals too small to see without a lens' };
-  if (mm < 3) return melt === 'dark' ? { name: 'Dolerite', says: 'crystals about a millimetre across, just visible' } : { name: 'Microgranite', says: 'crystals about a millimetre across, just visible' };
-  return melt === 'dark' ? { name: 'Gabbro', photo: 'gabbro', says: 'crystals several millimetres across, easy to see' } : { name: 'Granite', photo: 'granite', says: 'crystals several millimetres across, easy to see' };
+  if (mm < 3) return melt === 'dark' ? { name: 'Dolerite', says: 'crystals about a millimeter across, just visible' } : { name: 'Microgranite', says: 'crystals about a millimeter across, just visible' };
+  return melt === 'dark' ? { name: 'Gabbro', photo: 'gabbro', says: 'crystals several millimeters across, easy to see' } : { name: 'Granite', photo: 'granite', says: 'crystals several millimeters across, easy to see' };
 }
 
 /** Crystal size in mm after cooling for `seconds`; glass below about ten minutes. */
 const crystalMm = (seconds: number) => 0.02 * Math.pow(Math.max(1, seconds / 60), 0.25);
-/** How much of the melt has crystallised, 0 to 1. */
-const crystallised = (seconds: number) => Math.min(1, Math.max(0, (Math.log10(seconds) - 2.6) / 1.6));
+/** How much of the melt has crystallized, 0 to 1. */
+const crystallized = (seconds: number) => Math.min(1, Math.max(0, (Math.log10(seconds) - 2.6) / 1.6));
 
 const sayTime = (s: number) => {
   const units: [number, string][] = [[3.15e7, 'year'], [86400, 'day'], [3600, 'hour'], [60, 'minute'], [1, 'second']];
@@ -126,21 +129,34 @@ function paintTexture(ctx: CanvasRenderingContext2D, melt: Melt, mm: number, cry
   ctx.putImageData(img, 0, 0);
 }
 
+/** The rocks along the scale of cooling times, log10 seconds, where each begins. */
+const BANDS: Record<Melt, [number, string][]> = {
+  dark: [[0, 'black glass'], [3.4, 'basalt'], [8.57, 'dolerite'], [10.48, 'gabbro']],
+  pale: [[0, 'obsidian'], [3.4, 'rhyolite'], [8.57, ''], [10.48, 'granite']],
+};
+const VIEW = 176;
+
+// What it is for: seeing that one melt gives glass, fine rock or coarse rock,
+// and that time alone decides which. The scale below the close-up is the whole
+// range, so a minute and a million years can be compared.
 export const furnaceFigure = figure(['crystals'], (_ctx, t) => {
-  const canvas = el('canvas', { width: TW, height: TH, role: 'img', 'aria-label': 'A close-up of the cooled rock, 2 centimetres across.' }) as HTMLCanvasElement;
-  canvas.style.cssText = `display:block;width:100%;height:auto;aspect-ratio:${TW} / ${TH};border-radius:4px;`;
+  const art = sheet(TW, 272, ...LOOK.paper, LOOK.grain);
+  art.svg.setAttribute('aria-label', 'A close-up of the cooled rock, 2 centimeters across, over a scale of cooling times from a second to a million years.');
+  const canvas = el('canvas', { width: TW, height: TH, 'aria-hidden': 'true' }) as HTMLCanvasElement;
+  canvas.style.cssText = `position:absolute;left:0;top:0;width:100%;height:${((100 * VIEW) / 272).toFixed(2)}%;display:block`;
+  art.node.prepend(canvas);
+  const g = svg('g');
+  art.svg.append(g);
   const ctx = canvas.getContext?.('2d') ?? null;
-  const name = el('p.fig-readout');
-  name.style.cssText = 'margin:0;font-weight:600;';
+  const name = el('p');
+  name.style.cssText = `margin:0;font-weight:600;font-size:0.92rem;line-height:1.4;color:${INK}`;
   const shot = el('div');
-  shot.style.cssText = 'width:42%;flex:none;';
+  shot.style.cssText = 'width:44%;flex:none;font-size:0.72rem;';
   const side = el('div', {}, name);
   side.style.cssText = 'flex:1;min-width:0;';
   const row = el('div', {}, shot, side);
-  row.style.cssText = 'display:flex;gap:10px;align-items:flex-start;margin-top:8px;';
-  const scale = el('p.fig-readout', {}, 'Close-up, 2 cm across');
-  scale.style.cssText = 'margin:2px 0 0;font-size:0.8em;opacity:0.75;';
-  const f = frame({ drawing: el('div', {}, canvas, scale, row), lines: 3 });
+  row.style.cssText = `display:flex;gap:12px;align-items:flex-start;padding:8px 14px 10px;background:${LOOK.paper[1]}`;
+  const f = frame({ drawing: el('div', {}, art.node, row), lines: 3 });
   let melt: Melt = 'dark';
   let logT = 1.5;
   let open = false;
@@ -148,7 +164,7 @@ export const furnaceFigure = figure(['crystals'], (_ctx, t) => {
   const paint = () => {
     const seconds = 10 ** logT;
     const mm = crystalMm(seconds);
-    const cr = crystallised(seconds);
+    const cr = crystallized(seconds);
     const rock = rockFor(melt, mm, cr);
     if (ctx) paintTexture(ctx, melt, mm, cr);
     if (rock.photo !== shown) {
@@ -157,6 +173,19 @@ export const furnaceFigure = figure(['crystals'], (_ctx, t) => {
       shot.style.display = rock.photo ? '' : 'none';
     }
     name.textContent = `${rock.name}: ${rock.says}.`;
+    const X = (v: number) => 14 + (v / 13.5) * 372;
+    redraw(g,
+      svg('rect', { x: 268, y: VIEW - 30, width: 122, height: 22, rx: 4, fill: '#171b30', opacity: 0.82 }),
+      line(276, VIEW - 19, 326, VIEW - 19, LOOK.color.cream, 2.4), LOOK.cream(334, VIEW - 15, '2.5 mm'),
+      LOOK.ink(14, 193, 'time it takes to cool, each step ten times longer'),
+      // The names wait for the guess: they are its answer.
+      ...(open ? BANDS[melt].map(([from, text], i, all) => svg('g', {},
+        svg('rect', { x: X(from).toFixed(1), y: 206, width: (X(all[i + 1]?.[0] ?? 13.5) - X(from) - 1.5).toFixed(1), height: 24, fill: ['#26242c', '#4b4a56', '#62616a', '#77767a'][i], ...(logT >= from && logT < (all[i + 1]?.[0] ?? 99) ? { stroke: COL.heat, 'stroke-width': 2.4 } : {}) }),
+        LOOK.cream((X(from) + X(all[i + 1]?.[0] ?? 13.5)) / 2 - 0.7, 222, text, { anchor: 'middle', color: '#ffffff' }))) : [svg('rect', { x: X(0), y: 206, width: X(13.5) - X(0), height: 24, fill: COL.mud, opacity: 0.35 })]),
+      ...([[0, '1 second'], [3.556, '1 hour'], [7.5, '1 year'], [10.5, '1,000'], [13.5, '1 million']] as const).flatMap(([v, text], i) => [line(X(v), 230, X(v), 236, INK, 1.2), LOOK.soft(X(v), 249, text, { anchor: i === 0 ? 'start' : i === 4 ? 'end' : 'middle' })]),
+      LOOK.soft(386, 264, 'years', { anchor: 'end' }),
+      svg('path', { d: `M${X(logT)},207l-6,-10h12Z`, fill: COL.heat, stroke: '#ffffff', 'stroke-width': 1.2 }),
+    );
     if (!open) return;
     f.readout.textContent = cr < 0.5
       ? `Cooled in ${sayTime(seconds)}. The atoms had no time to line up into crystals, so the melt froze as glass.`
@@ -190,120 +219,5 @@ export const furnaceFigure = figure(['crystals'], (_ctx, t) => {
     pick.pick(t.kept);
     go.click();
   }
-  return f.node;
-});
-
-// ---- Columns: a cooling flow cracks into hexagons --------------------------------------
-
-const CW = 300;
-const CH = 165;
-const MAX_STEPS = 12;
-
-interface Pattern {
-  /** Which column each pixel belongs to. */
-  owner: Int16Array;
-  /** Sides of each column (0 where it touches the edge). */
-  sides: number[];
-}
-
-/**
- * Cracks at each depth. At the cold surface they start wherever the rock first
- * gives, at random; deeper in, each crack follows the one above but is nudged
- * toward meeting its neighbours at even angles, so the pattern relaxes toward
- * hexagons. Drawn as points moving from random spots to a hexagonal grid.
- */
-function columns(n: number): Pattern[] {
-  const rng = makeRng(11 + n);
-  const a = Math.sqrt((2 * CW * CH) / (Math.sqrt(3) * n));
-  const home: [number, number][] = [];
-  for (let r = 0, y = a / 2; y < CH + a; r++, y += (a * Math.sqrt(3)) / 2) {
-    for (let x = (r % 2 ? a / 2 : 0) - a / 2; x < CW + a; x += a) home.push([x, y]);
-  }
-  const jitter = home.map(() => [(rng() - 0.5) * a * 1.1, (rng() - 0.5) * a * 1.1] as [number, number]);
-  n = home.length;
-  const out: Pattern[] = [];
-  for (let step = 0; step <= MAX_STEPS; step++) {
-    const loose = 0.42 + 0.58 * (1 - step / MAX_STEPS);
-    const seeds = home.map(([x, y], k) => [x + jitter[k][0] * loose, y + jitter[k][1] * loose] as [number, number]);
-    const owner = new Int16Array(CW * CH);
-    for (let y = 0; y < CH; y++) {
-      for (let x = 0; x < CW; x++) {
-        let best = 0;
-        let bd = Infinity;
-        for (let k = 0; k < n; k++) {
-          const d = (seeds[k][0] - x) ** 2 + (seeds[k][1] - y) ** 2;
-          if (d < bd) { bd = d; best = k; }
-        }
-        owner[y * CW + x] = best;
-      }
-    }
-    const touch = new Uint8Array(n);
-    // Two columns are neighbours if they share a stretch of crack, not just a corner.
-    const contact: Map<number, number>[] = Array.from({ length: n }, () => new Map());
-    const meet = (a: number, b: number) => {
-      if (a === b) return;
-      contact[a].set(b, (contact[a].get(b) ?? 0) + 1);
-      contact[b].set(a, (contact[b].get(a) ?? 0) + 1);
-    };
-    for (let y = 0; y < CH; y++) {
-      for (let x = 0; x < CW; x++) {
-        const o = owner[y * CW + x];
-        if (x === 0 || y === 0 || x === CW - 1 || y === CH - 1) touch[o] = 1;
-        if (x + 1 < CW) meet(o, owner[y * CW + x + 1]);
-        if (y + 1 < CH) meet(o, owner[(y + 1) * CW + x]);
-      }
-    }
-    const nb = contact.map((m) => [...m.values()].filter((v) => v >= 4));
-    out.push({ owner, sides: nb.map((s, k) => (touch[k] ? 0 : s.length)) });
-  }
-  return out;
-}
-
-/** Hexagons blue-grey, every other shape a warmer brown. */
-const HEX = '#5d6672';
-const OTHER = '#8f7b69';
-
-export const columnsFigure = figure(['hexagons'], (_ctx, t) => {
-  const canvas = el('canvas', { width: CW, height: CH, role: 'img', 'aria-label': 'Looking down on the tops of the columns in a cooled lava flow.' }) as HTMLCanvasElement;
-  canvas.style.cssText = `display:block;width:100%;height:auto;aspect-ratio:${CW} / ${CH};border-radius:4px;`;
-  const ctx = canvas.getContext?.('2d') ?? null;
-  const f = frame({ drawing: canvas, lines: 3 });
-  let depth = 0;
-  let speed = 1;
-  const cache = new Map<number, Pattern[]>();
-  const patternFor = () => {
-    const n = [55, 100, 170][speed];
-    if (!cache.has(n)) cache.set(n, columns(n));
-    return cache.get(n)!;
-  };
-  const paint = () => {
-    const p = patternFor()[depth];
-    if (ctx) {
-      const img = ctx.createImageData(CW, CH);
-      for (let i = 0; i < p.owner.length; i++) {
-        const o = p.owner[i];
-        const x = i % CW;
-        const edge = (x + 1 < CW && p.owner[i + 1] !== o) || (i + CW < p.owner.length && p.owner[i + CW] !== o);
-        const s = p.sides[o];
-        const c = rgbOf(edge ? '#1b1a1d' : s === 0 ? '#aaa59e' : s === 6 ? HEX : OTHER);
-        img.data.set([c[0], c[1], c[2], 255], i * 4);
-      }
-      ctx.putImageData(img, 0, 0);
-    }
-    const inner = p.sides.filter((s) => s > 0);
-    const hex = inner.filter((s) => s === 6).length / Math.max(1, inner.length);
-    const mean = inner.reduce((a, b) => a + b, 0) / Math.max(1, inner.length);
-    const pct = Math.round(hex * 100);
-    f.readout.textContent = depth === 0
-      ? `At the cold surface, cracks start wherever the rock first gives, in a jumble of shapes. Only ${pct}% of the columns are hexagons (blue-grey). Go deeper.`
-      : hex > 0.6
-        ? `${depth * 10} cm in, the cracks have settled into a pattern: ${pct}% of the columns are hexagons, and the average is ${mean.toFixed(1)} sides. Cracks meeting at even angles release the stress most evenly.`
-        : `${depth * 10} cm in, each new crack follows the one above it, nudged toward meeting its neighbours at even angles. ${pct}% hexagons so far.`;
-    if (hex > 0.6 && t.goal === 'hexagons') t.done();
-  };
-  const ds = slider('Depth into the flow', 0, MAX_STEPS, 1, 0, (v) => `${v * 10} cm`, (v) => { depth = v; paint(); }, 'heat');
-  const ss = segmented([{ value: 0, label: 'Slow cooling' }, { value: 1, label: 'Medium' }, { value: 2, label: 'Fast' }] as const, 1, (v) => { speed = v; paint(); });
-  f.controls.append(ss, ds.node);
-  paint();
   return f.node;
 });

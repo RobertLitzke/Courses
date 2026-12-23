@@ -7,10 +7,12 @@ import { asset } from '../asset';
 import { checkFigure } from './check';
 import { COL } from './kit';
 import { photoFigure } from './photo';
-import { ampStill, astableFigure, batteryFigure, circuitStill, insideStill } from './timer';
+import { ampStill, circuitStill, insideStill, rcStill } from './circuits';
+import { astableFigure, batteryFigure } from './timer';
 import { tiltFigure } from './shapes';
-import { rcFigure, rcStill } from './filter';
-import { cvFigure, octavesStill, sirenFigure } from './voltage';
+import { rcFigure } from './filter';
+import { sirenFigure } from './siren';
+import { cvFigure, octavesStill } from './voltage';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),

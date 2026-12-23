@@ -51,7 +51,7 @@
         {
           "type": "interactive_diagram",
           "id": "moho",
-          "caption": "Above, the two routes from the quake (red) to a station 520 km away; depths are drawn about 1.4 times deeper than true, so the slants show. Below, arrival times against distance for the direct wave (orange) and the deep wave (blue). The circles are arrivals calculated from Mohorovičić's own speeds and depth, standing in for his records.",
+          "caption": "Above, the two routes from the quake (red) to a station 520 km away; depths are drawn about 1.4 times deeper than true, so the slants show. Below, arrival times against distance for the direct wave (brown) and the deep wave (blue). The circles are arrivals calculated from Mohorovičić's own speeds and depth, standing in for his records.",
           "task": "Find the crust thickness that matches the records",
           "goal": "fit",
           "aspect_ratio": 1.6

@@ -9,10 +9,12 @@
 
 import { svg } from 'didactics/dom';
 import { readable } from '../../diagram-art/src/tone';
-import { mark, text } from './view';
+import { TRAIL, traffic, type Mover } from '../../diagram-art/src/traffic';
+import { text } from './view';
 
 export interface Lane {
   id: string;
+  /** Its name; what follows a line break stands under it in the quiet voice. */
   label: string;
   /** Drawn faded from this time on: the node has failed. */
   downFrom?: number;
@@ -31,15 +33,20 @@ export interface Message {
   at?: number;
   /** Lost on the way: drawn to its middle, then a cross. */
   lost?: boolean;
+  /** The width of its line. Default 2; less for what is only background. */
+  wide?: number;
 }
 
 export interface Mark {
   lane: string;
   at: number;
+  /** What it did; a line break starts another line. */
   text: string;
   color?: string;
   /** Which side of the lane its words stand on; default right, and left of the last lane. */
   side?: 'left' | 'right';
+  /** How far its words stand below their line, units: about 10 clears a message arriving, -7 one leaving. Default 0, and 9 on the last lane. */
+  drop?: number;
 }
 
 export interface SequenceColors {
@@ -60,7 +67,7 @@ export interface SequenceOptions {
   /** The time at the bottom of the drawing; the top is 0. */
   tMax: number;
   colors: SequenceColors;
-  /** Room at the top for lane names. Default 30. */
+  /** Room at the top for lane names. Default 30, or 44 when a name has a second line. */
   head?: number;
 }
 
@@ -80,7 +87,7 @@ export function progress(m: Message, now: number): number {
 }
 
 export function sequenceView(into: SVGElement, o: SequenceOptions): SequenceView {
-  const head = o.head ?? 30;
+  const head = o.head ?? (o.lanes.some((l) => l.label.includes('\n')) ? 44 : 30);
   const C = o.colors;
   /** A colour dark (or light) enough for words here. */
   const word = (c: string) => readable(c, [C.paper], C.ink);
@@ -95,20 +102,28 @@ export function sequenceView(into: SVGElement, o: SequenceOptions): SequenceView
   const lanesG = svg('g', {});
   for (const l of o.lanes) {
     const x = laneX(l.id);
-    lanesG.append(text(x, o.y + 14, l.label, { anchor: 'middle', fill: C.ink, bold: true }));
+    const [name, under] = l.label.split('\n');
+    lanesG.append(text(x, o.y + 14, name, { anchor: 'middle', fill: C.ink, bold: true }));
+    if (under) lanesG.append(text(x, o.y + 28, under, { anchor: 'middle', fill: C.soft }));
     lanesG.append(svg('path', { d: `M${x - 9},${o.y + head - 3}h18 M${x},${o.y + head - 3}V${o.y + o.h}`, stroke: C.ink, 'stroke-opacity': 0.55, 'stroke-width': 1.3 }));
-    if (l.downFrom !== undefined) {
-      const [y1, y2] = [timeY(l.downFrom), timeY(l.downTo ?? o.tMax)];
-      lanesG.append(svg('rect', { x: x - 6, y: y1, width: 12, height: Math.max(0, y2 - y1), fill: C.error, opacity: 0.28 }), svg('path', { d: `M${x - 5},${y1 - 5}l10,10m0,-10l-10,10`, stroke: C.error, 'stroke-width': 2.4 }));
-    }
   }
   const live = svg('g', {});
-  node.append(lanesG, live);
+  const over = svg('g', {});
+  // What is on its way keeps its element from frame to frame, so it glides.
+  const moving = traffic({ edge: C.dark ? '#0f1830' : '#ffffff', glow: C.dark });
+  node.append(lanesG, live, moving.node, over);
 
   function draw(messages: readonly Message[], marks: readonly Mark[], now: number) {
     const names: SVGElement[] = [];
     const heads: SVGElement[] = [];
+    const going: Mover[] = [];
     live.replaceChildren(svg('line', { x1: o.x, y1: timeY(now), x2: o.x + o.w, y2: timeY(now), stroke: C.soft, 'stroke-width': 1, 'stroke-dasharray': '3 4' }));
+    // A node that is down, as far as time has come.
+    for (const l of o.lanes) {
+      if (l.downFrom === undefined || l.downFrom > now) continue;
+      const [x, y1, y2] = [laneX(l.id), timeY(l.downFrom), timeY(Math.min(now, l.downTo ?? o.tMax))];
+      live.append(svg('rect', { x: x - 6, y: y1, width: 12, height: Math.max(0, y2 - y1), fill: C.error, opacity: 0.28 }), svg('path', { d: `M${x - 5},${y1 - 5}l10,10m0,-10l-10,10`, stroke: C.error, 'stroke-width': 2.4 }));
+    }
     for (const m of messages) {
       const f = progress(m, now);
       if (f <= 0) continue;
@@ -116,12 +131,12 @@ export function sequenceView(into: SVGElement, o: SequenceOptions): SequenceView
       const [x, y] = [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f];
       const col = m.color ?? C.ink;
       const a = Math.atan2(y1 - y0, x1 - x0);
-      live.append(svg('line', { x1: x0, y1: y0, x2: x, y2: y, stroke: col, 'stroke-width': 2 }));
+      live.append(svg('line', { x1: x0, y1: y0, x2: x, y2: y, stroke: col, 'stroke-width': m.wide ?? 2 }));
       if (f >= 1) {
-        const k = 9;
+        const k = (m.wide ?? 2) < 1.6 ? 7 : 9;
         heads.push(svg('path', { d: `M${x1},${y1} L${x1 - k * Math.cos(a - 0.42)},${y1 - k * Math.sin(a - 0.42)} L${x1 - k * Math.cos(a + 0.42)},${y1 - k * Math.sin(a + 0.42)} Z`, fill: col }));
       } else if (m.lost && f >= 0.5) heads.push(svg('path', { d: `M${x - 5},${y - 5} l10,10 m0,-10 l-10,10`, stroke: C.error, 'stroke-width': 2.6 }));
-      else heads.push(mark(x, y, (a * 180) / Math.PI, col, { edge: C.dark ? '#0f1830' : '#ffffff' }));
+      else going.push({ key: `${m.from} ${m.to} ${m.send}`, x, y, angle: (a * 180) / Math.PI, color: col, trail: Math.min(TRAIL, Math.hypot(x - x0, y - y0)) });
       const at = m.at ?? (m.lost ? 0.25 : 0.5);
       if (m.label && f > 0.3) names.push(text(x0 + (x1 - x0) * at, y0 + (y1 - y0) * at - 5, m.label, { anchor: 'middle', fill: word(col), edge: C.paper }));
     }
@@ -132,9 +147,12 @@ export function sequenceView(into: SVGElement, o: SequenceOptions): SequenceView
       const last = k.lane === o.lanes[n - 1].id && n > 1;
       const left = k.side ? k.side === 'left' : last;
       heads.push(svg('circle', { cx: x, cy: y, r: 4.4, fill: col, stroke: C.dark ? '#0f1830' : '#ffffff', 'stroke-width': 1.3 }));
-      names.push(text(x + (left ? -8 : 8), y + 4 + (last ? 9 : 0), k.text, { anchor: left ? 'end' : 'start', fill: word(col), bold: true, edge: C.paper }));
+      k.text.split('\n').forEach((s, i) => names.push(text(x + (left ? -8 : 8), y + 4 + (k.drop ?? (last ? 9 : 0)) + i * 14, s, { anchor: left ? 'end' : 'start', fill: word(col), bold: true, edge: C.paper })));
     }
-    live.append(...heads, ...names);
+    moving.draw(going);
+    // Lines run under the words: a band of the ground parts them.
+    for (const t of names) t.setAttribute('stroke-width', '4.5');
+    over.replaceChildren(...heads, ...names);
   }
 
   return { node, draw, laneX, timeY };

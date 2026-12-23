@@ -52,7 +52,7 @@
           "type": "interactive_diagram",
           "id": "crystal-sky",
           "caption": "The whole sky as if you were lying on your back: the horizon around the edge, the zenith in the middle and the Sun at the bottom. Choose which crystals are in the cloud and how high the Sun is.",
-          "task": "Find a Sun height where neither coloured arc can appear",
+          "task": "Find a Sun height where neither colored arc can appear",
           "goal": "no-arcs",
           "aspect_ratio": 1
         },
@@ -93,7 +93,7 @@
         {
           "type": "diagram",
           "id": "plate",
-          "caption": "One flat ice plate, seen from the side, and the paths light takes through it: side to side (60°, sundogs), top to side (90°, circumzenithal arc) and side to bottom (90°, circumhorizontal arc).",
+          "caption": "One flat ice plate, seen from above and from the side, and the paths light takes through it: side to side (60°, sundogs), top to side (90°, circumzenithal arc) and side to bottom (90°, circumhorizontal arc).",
           "aspect_ratio": 1.6
         },
         {

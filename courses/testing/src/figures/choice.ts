@@ -5,14 +5,14 @@
 // each choice gets its own reply. Options: { ask, choices, answer?, why?,
 // replies? }.
 //
-// `blame`: a prediction that failed, built from the parts it rested on, each a
-// box. Tap a box to blame it and read who did, and what came of it; the task is
+// `blame`: a prediction in trouble, built from the parts it rested on, each a
+// row on the clay. Tap a row to blame it and read who did, and what came of it; the task is
 // to try every part. Options: { title, predicted, seen, parts: [{ name, who }] }.
 
-import { svg } from 'didactics/dom';
-import { arrow, note, redraw, small } from 'didactics/draw';
-import type { Options } from 'didactics/figure';
-import { COL, figure, frame, guessFirst, tint } from './kit';
+import { el } from 'didactics/dom';
+import { verdict, type Options } from 'didactics/figure';
+import { figure, frame, lockIn } from './kit';
+import { CLAY, clay, GLAZE, INK, LOOK, styled, tapRow } from './look';
 
 interface ChoiceOptions extends Options {
   ask: string;
@@ -33,20 +33,51 @@ function choiceProblems(o: Options | undefined): string[] {
   return out;
 }
 
+// What the reader should do: take a side before the lesson tells. The question
+// and its answers are Philosophy's clay ballot; the one locked in goes black.
 export const choiceFigure = figure<ChoiceOptions>(['answer'], (_ctx, t, o) => {
-  const f = frame({ drawing: svg('svg', { viewBox: '0 0 400 1', class: 'fig-svg', 'aria-hidden': 'true' }), lines: 4 });
-  f.drawing.setAttribute('style', 'display:none');
+  const rows = (o?.choices ?? []).map((c, i) => tapRow([c], () => pick(i)));
+  const list = el('div', { role: 'group', 'aria-label': o?.ask ?? '' }, ...rows.map((r) => r.node));
+  const f = frame({ drawing: clay(styled('p', `margin:0;padding:14px 14px 10px;font:700 1rem/1.4 var(--font);color:${INK.ink}`, o?.ask ?? ''), list), lines: 4 });
   if (!o) return f.node;
-  guessFirst(t, f, {
-    ask: o.ask,
-    options: o.choices,
-    answer: o.answer,
-    why: o.why,
-    sliders: [],
-    after: (pick) => {
-      f.readout.textContent = o.replies?.[pick] ?? '';
-      if (t.goal === 'answer') t.done();
-    },
+  let [picked, locked] = [-1, false];
+  const lock = lockIn('Lock it in', () => settle());
+  lock.disabled = true;
+  f.controls.append(lock);
+  f.readout.textContent = 'Pick the answer closest to yours, then lock it in.';
+  const paint = () => rows.forEach((r, i) => {
+    r.node.disabled = locked;
+    r.mark({ on: i === picked, slab: locked && i === picked });
+  });
+  const pick = (i: number) => {
+    if (locked) return;
+    picked = i;
+    lock.disabled = false;
+    paint();
+  };
+  const settle = () => {
+    if (picked < 0 || locked) return;
+    locked = true;
+    if (!t.card) t.keep(picked);
+    paint();
+    rows[picked].node.setAttribute('aria-label', `Your answer: ${o.choices[picked]}`);
+    lock.remove();
+    f.readout.textContent = o.replies?.[picked] ?? '';
+    if (o.answer === undefined) f.controls.style.display = 'none';
+    else {
+      const right = picked === o.answer;
+      const why = right ? [o.why?.[o.answer] ?? ''] : [o.why?.[picked] ?? '', o.why?.[o.answer] ?? ''];
+      f.controls.append(verdict(right, right ? 'Your guess was right.' : `Your guess was wrong. The answer: ${o.choices[o.answer]}.`, why));
+      if (!o.replies) f.readout.style.display = 'none';
+      t.card?.verdict(right);
+    }
+    if (t.goal === 'answer') t.done();
+  };
+  paint();
+  queueMicrotask(() => {
+    if (t.card || typeof t.kept !== 'number' || locked || !rows[t.kept]) return;
+    pick(t.kept);
+    settle();
   });
   return f.node;
 }, { options: choiceProblems });
@@ -66,76 +97,43 @@ function blameProblems(o: Options | undefined): string[] {
   return b.parts.flatMap((p, i) => (p.name && p.who ? [] : [`part ${i + 1} needs "name" and "who"`]));
 }
 
-/** Split `text` into lines of at most `n` characters, at spaces. */
-const wrapText = (text: string, n: number): string[] => {
-  const out: string[] = [];
-  let lineText = '';
-  for (const w of text.split(' ')) {
-    if (lineText && (lineText + ' ' + w).length > n) {
-      out.push(lineText);
-      lineText = w;
-    } else lineText = lineText ? `${lineText} ${w}` : w;
-  }
-  if (lineText) out.push(lineText);
-  return out;
-};
+/** The color of blame, deep enough for the clay. */
+const BLAME = LOOK.deep('#b4372f');
 
+// What the reader should work out: the prediction rested on every part at once,
+// so if it fails, any one of them could be the part that is wrong.
 export const blameFigure = figure<BlameOptions>(['all-blamed'], (_ctx, t, o) => {
-  const W = 400;
-  const H = 214;
-  const f = frame(W, H, 5);
-  const g = svg('g');
-  f.svg.append(g);
-  if (!o) return f.node;
-  const n = o.parts.length;
+  if (!o) return frame({ drawing: clay(), lines: 5 }).node;
   const tried = new Set<number>();
   let on = -1;
-  const boxW = (W - 28 - (n - 1) * 8) / n;
-  const bx = (i: number) => 14 + i * (boxW + 8);
+  const rows = o.parts.map((p, i) => tapRow([styled('span', `color:${BLAME};font-weight:700`, 'Blame'), ` ${p.name.replace(/^The /, 'the ')}`], () => pickPart(i)));
+  const small = `margin:0;padding:8px 14px 5px 42px;font:500 0.8rem/1.35 var(--font);color:${INK.soft}`;
+  const slab = styled('p', '');
+  const link = styled('p', small);
+  const f = frame({
+    drawing: clay(
+      styled('p', `margin:0;padding:14px 14px 2px;font:700 1rem/1.35 var(--font);color:${INK.ink}`, o.title),
+      styled('p', `${small};padding-left:14px`, 'It rests on all of these being right:'),
+      el('div', { role: 'group', 'aria-label': o.title }, ...rows.map((r) => r.node)),
+      link, slab,
+      styled('p', `margin:0;padding:9px 14px 4px 42px;font:700 0.95rem/1.35 var(--font);color:${BLAME}`, o.seen)),
+    lines: 7,
+  });
+  f.controls.style.display = 'none';
   const paint = () => {
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.paper })];
-    parts.push(note(14, 20, o.title, { bold: true }));
-    o.parts.forEach((p, i) => {
-      const x = bx(i);
-      const box = svg('rect', {
-        x, y: 36, width: boxW, height: 50, rx: 6,
-        fill: i === on ? tint(COL.bad, 0.16) : tried.has(i) ? tint(COL.soft, 0.08) : '#fff',
-        stroke: i === on ? COL.bad : COL.soft, 'stroke-width': i === on ? 2 : 1, style: 'cursor:pointer',
-      });
-      box.addEventListener('click', () => pickPart(i));
-      parts.push(box);
-      wrapText(p.name, Math.max(10, Math.floor(boxW / 6.2))).slice(0, 4).forEach((l, k) => {
-        const tx = small(x + boxW / 2, 52 + k * 11, l, { anchor: 'middle', bold: true, attrs: { style: 'pointer-events:none' } });
-        parts.push(tx);
-      });
-      parts.push(arrow(x + boxW / 2, 88, W / 2, 122, COL.soft, 1));
-    });
-    parts.push(svg('rect', { x: 60, y: 124, width: W - 120, height: 26, rx: 6, fill: tint(COL.newton, 0.14), stroke: COL.newton }));
-    parts.push(small(W / 2, 141, o.predicted, { anchor: 'middle', bold: true }));
-    parts.push(svg('rect', { x: 60, y: 172, width: W - 120, height: 26, rx: 6, fill: '#fff', stroke: COL.seen }));
-    parts.push(small(W / 2, 189, o.seen, { anchor: 'middle', bold: true }));
-    parts.push(small(W / 2 + 92, 164, 'they disagree', { fill: COL.bad, bold: true }), arrow(W / 2 + 80, 152, W / 2 + 80, 170, COL.bad, 1.5));
-    redraw(g, ...parts);
+    rows.forEach((r, i) => r.mark({ on: i === on, tried: tried.has(i), color: BLAME }));
+    link.textContent = on < 0 ? 'and together they give' : 'with that part wrong, this no longer follows';
+    // What followed is on a black slab; take a part away and only its outline is left.
+    slab.style.cssText = `margin:0;box-sizing:border-box;padding:10px 14px 10px 42px;font:700 0.95rem/1.35 var(--font);${on < 0 ? `background:${GLAZE};color:${CLAY};box-shadow:inset 0 0 0 1.6px ${GLAZE}` : `background:none;color:${INK.soft};outline:1.6px dashed ${INK.soft};outline-offset:-4px`}`;
+    slab.textContent = o.predicted;
   };
   const pickPart = (i: number) => {
     on = i;
     tried.add(i);
     paint();
     f.readout.textContent = o.parts[i].who;
-    if (tried.size === n && t.goal === 'all-blamed') t.done();
+    if (tried.size === o.parts.length && t.goal === 'all-blamed') t.done();
   };
-  const buttons = o.parts.map((p, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chip';
-    b.textContent = `Blame ${p.name.replace(/^The /, 'the ')}`;
-    b.addEventListener('click', () => pickPart(i));
-    return b;
-  });
-  const row = document.createElement('div');
-  row.className = 'chips';
-  row.append(...buttons);
-  f.controls.append(row);
   f.readout.textContent = 'Every part above went into the prediction. Tap one to blame it, and see who did.';
   paint();
   return f.node;

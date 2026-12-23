@@ -1,0 +1,399 @@
+{
+ "title": "Clouds, part 2",
+ "intro": "Fronts, mountains, ice, tornadoes, winter rain, winter fog and the low sky, redrawn in the gouache look.",
+ "items": [
+  {
+   "course": "clouds",
+   "lesson": "ice-realm",
+   "id": "glide",
+   "title": "Warm air gliding over cold",
+   "purpose": "See why the cloud of a warm front arrives highest first: the front slopes up ahead of itself, hundreds of kilometers.",
+   "now": "The front, its cloud thickening toward it, and you far ahead under the first thin cloud.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "ice-realm",
+   "id": "front",
+   "title": "The order of a warm front",
+   "purpose": "Work out the order the clouds pass overhead from the slope of the front above you.",
+   "now": "The sky above you and the slope that made it move in together, after you set the order.",
+   "states": [
+    "for (const n of ['Cirrus','Cirrostratus','Altostratus','Nimbostratus']) f.querySelectorAll('.chip').forEach((c)=>{if(c.textContent.endsWith(n)&&!c.classList.contains('on'))c.click()});click('Mark the order');set(0,30)",
+    "for (const n of ['Cirrostratus','Cirrus','Altostratus','Nimbostratus']) f.querySelectorAll('.chip').forEach((c)=>{if(c.textContent.endsWith(n)&&!c.classList.contains('on'))c.click()});click('Mark the order');set(0,3)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "local-sky",
+   "id": "rainShadow",
+   "title": "Over the Cascades",
+   "purpose": "Work out why the far side of a range is dry: the air loses its water on the way up and warms on the way down.",
+   "now": "The climb, the rain and the dry descent are on one slope, with the same air's temperature and vapor read off before and after.",
+   "states": [
+    "set(0,1.6);set(1,10)",
+    "set(0,3);set(1,13)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "local-sky",
+   "id": "wave",
+   "title": "Waves behind a ridge",
+   "marquee": true,
+   "purpose": "See that a lens cloud marks the crest of a standing wave: the air streams through and the cloud stays put.",
+   "now": "Painted dusk ridge; the wind runs through the lens at one steady pace. It now starts clear, so the task has to be done.",
+   "states": [
+    "set(0,0.9);set(1,0.9)",
+    "set(0,0.3);set(1,0.8)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "local-sky",
+   "id": "billow",
+   "title": "Waves that break",
+   "purpose": "Work out that waves break when the wind shear beats the pull of warm air lying on cold.",
+   "now": "The two layers slide at their real pace and the wave curls where they meet, after a guess.",
+   "states": [
+    "click('The same');click('Mark it');set(0,14);set(1,3)",
+    "click('The same');click('Mark it');set(0,9);set(1,3)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "local-sky",
+   "id": "freezeSeeds",
+   "title": "What makes a droplet freeze",
+   "purpose": "See why most droplets stay liquid well below freezing: they lack a speck shaped like ice.",
+   "now": "Two droplets side by side at the same temperature, one frozen from its speck out.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "local-sky",
+   "id": "escape",
+   "title": "Ice holds its molecules tighter",
+   "purpose": "See why ice grows at the expense of droplets: molecules leave liquid more easily than ice.",
+   "now": "The same count of molecules in both, with the arrows leaving each drawn to compare.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "local-sky",
+   "id": "iceGrowth",
+   "title": "A crystal among droplets",
+   "purpose": "Find where crystals grow fastest, and watch the droplets shrink to feed them.",
+   "now": "The crystal grows and falls smoothly; the broken first frame of the old one is gone.",
+   "states": [
+    "set(0,-14);await wait(1300)",
+    "set(0,-14);await wait(7500)",
+    "set(0,-40)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "local-sky",
+   "id": "snowToRain",
+   "title": "Snow becomes rain",
+   "purpose": "See that most rain here starts as snow higher in the same cloud.",
+   "now": "One shaft from the ice zone to the ground, with the melting level crossing it.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "local-sky",
+   "id": "fallstreak",
+   "title": "A fallstreak hole",
+   "purpose": "See how a hole opens in a thin cloud: ice takes the droplets' water and falls out.",
+   "now": "The hole, its falling ice and what started it in one dusk sky.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "tornado",
+   "id": "shearRoll",
+   "title": "A roll of air stood on end",
+   "purpose": "Work out how spin about a level axis becomes spin about an upright one.",
+   "now": "Side view and view from above, with the low and high winds on a small compass. The roll now lies square to the shear, which the old one had wrong at 45°.",
+   "states": [
+    "set(0,40);set(1,0)",
+    "set(0,40);set(1,45)",
+    "set(0,40);set(1,90)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "tornado",
+   "id": "skater",
+   "title": "Squeeze a spinning column",
+   "marquee": true,
+   "purpose": "Feel how squeezing a turning column speeds it up.",
+   "now": "Painted storm at dusk with a column to squeeze; width × speed stays the same and the wind is rated as it grows. No guess.",
+   "states": [
+    "set(0,1000)",
+    "set(0,450)",
+    "set(0,150)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "tornado",
+   "id": "supercell",
+   "title": "A supercell from the side",
+   "purpose": "Place the parts of a supercell: updraft, anvil, rain, wall cloud, tornado.",
+   "now": "One tall storm at dusk with each part named beside it.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "tornado",
+   "id": "hookEcho",
+   "title": "The hook on the radar",
+   "purpose": "Read a hook on radar as rain wrapped round a turning updraft.",
+   "now": "The echo in radar colors with its key; the hook and the rain-free updraft are pointed out.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "tornado",
+   "id": "efScale",
+   "title": "Rated by the damage",
+   "purpose": "See that the scale is read backwards, from the damage to the wind.",
+   "now": "Six steps of damage to one house against the gusts they imply.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "rivers",
+   "id": "stormTrack",
+   "title": "The storm track through the year",
+   "purpose": "Work out why Seattle's wet and dry seasons follow the jet stream and the High.",
+   "now": "A real map, the jet and lows moving month by month, over Seattle's rain chart.",
+   "states": [
+    "set(0,1)",
+    "set(0,4)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "rivers",
+   "id": "atmosphericRiver",
+   "title": "A river of vapor",
+   "purpose": "See a long narrow stream of vapor aimed at the coast ahead of a cold front.",
+   "now": "A real map from Hawaii to Washington with the stream, the low and its front.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "rivers",
+   "id": "windward",
+   "title": "Rain wrung out on the slope",
+   "purpose": "Work out that rain on a slope goes with wind times vapor, and what makes a flood.",
+   "now": "The air climbs the range and the rain gauge fills beside it, with the first storm's mark kept.",
+   "states": [
+    "click('Less: the wind blows it over the top');click('Double the wind')",
+    "click('Less: the wind blows it over the top');click('Double the wind');set(0,80);set(1,40)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "rivers",
+   "id": "acrossWashington",
+   "title": "Across Washington",
+   "purpose": "Compare a year's rain along one line across the state, against the mountains that make it.",
+   "now": "The five places' bars stand over the profile they belong to.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "rivers",
+   "id": "snowLevel",
+   "title": "The snow level on a mountain river",
+   "purpose": "Work out why a warm storm floods a river that a cold one with the same water does not.",
+   "now": "Snow above the level, rain below, old snow melting, and the river's gauge beside the slope.",
+   "states": [
+    "click('Rises a little');click('Bring the warm storm')",
+    "click('Rises a little');click('Bring the warm storm');set(0,1300)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "rivers",
+   "id": "convergenceZone",
+   "title": "The convergence zone",
+   "purpose": "See why showers line up north of Seattle: wind split by the Olympics meets again.",
+   "now": "A map with both streams of wind and the band where they meet.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "winter-fog",
+   "id": "coldPool",
+   "title": "The cold pool",
+   "marquee": true,
+   "purpose": "Work out why a basin stays gray in January, and that only wind deeper than the pool clears it.",
+   "now": "A painted basin: calm nights fill it with cold air and cloud, and wind stirs only so deep. No guess.",
+   "states": [
+    "set(0,8)",
+    "set(0,8);set(1,17);await wait(300)",
+    "set(0,8);set(1,32);await wait(300)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "winter-fog",
+   "id": "fogMaker",
+   "title": "Which fog",
+   "purpose": "Work out which fog a surface and the air over it make.",
+   "now": "The fog changes shape with the surface, air and wind, and the three temperatures share one scale.",
+   "states": [
+    "set(0,2);set(1,10);set(2,15)",
+    "click('Water');set(0,5);set(1,-12)",
+    "set(0,-3);set(1,6);set(2,35)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "winter-fog",
+   "id": "rime",
+   "title": "Rime and hoar frost",
+   "purpose": "Tell rime from hoar frost by its shape: one side or every side.",
+   "now": "Two fence posts, one in wind-blown fog and one on a still, clear night.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "winter-fog",
+   "id": "iceLayers",
+   "title": "Through a warm layer",
+   "purpose": "Work out what lands from two layers: one that melts the snow and one that may freeze it again.",
+   "now": "The temperature chart and the falling flake share one height scale, after a guess.",
+   "states": [
+    "click('Ordinary rain');click('Let it fall')",
+    "click('Ordinary rain');click('Let it fall');set(1,1100)",
+    "click('Ordinary rain');click('Let it fall');set(0,1.5);set(1,0)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "low-sky",
+   "id": "stability",
+   "title": "Stable and unstable",
+   "purpose": "See that the same nudge ends two ways because of the air around the bubble.",
+   "now": "Two days side by side with the same bubble, its numbers, and a cork and a weight on a spring under them.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "low-sky",
+   "id": "nudge",
+   "title": "Nudge a bubble",
+   "purpose": "Work out that warmer than the air around means up, and colder means back down.",
+   "now": "The bubble, the two temperatures and the cork or spring move together. Neutral air now gets an answer too.",
+   "states": [
+    "click('Nudge the bubble up');await wait(120)",
+    "click('Nudge the bubble up');await wait(4000)",
+    "set(0,0.6);click('Nudge the bubble up');await wait(6000)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "low-sky",
+   "id": "spread",
+   "title": "Heaps under a lid",
+   "marquee": true,
+   "purpose": "Work out that a lumpy gray sheet is heaps with nowhere to go.",
+   "now": "A painted sky: thermals rise, flatten under the lid and join, and the sun goes off the fields. No guess.",
+   "states": [
+    "set(0,1);set(1,0.9)",
+    "set(0,0);set(1,0.9)",
+    "set(0,0.8);set(1,0.3)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "low-sky",
+   "id": "layerKinds",
+   "title": "Stratus and stratocumulus",
+   "purpose": "Tell a still, even layer from a stirred one, by how each looks from below.",
+   "now": "Each cloud from the side over its view from below.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "low-sky",
+   "id": "subsidence",
+   "title": "Sinking air makes the lid",
+   "purpose": "See how sinking, warming air makes a lid over the air stirred from the ground.",
+   "now": "The scene and its temperature line share one height scale, so the lid meets the kink.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "low-sky",
+   "id": "million",
+   "title": "A million droplets in a raindrop",
+   "purpose": "See why a hundred times as wide is a million times the water.",
+   "now": "A hundred droplets across one drop, to scale, and the cube they make.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "low-sky",
+   "id": "drops",
+   "title": "Droplets and drops",
+   "purpose": "Work out that size decides whether a drop stays up, dries out or lands.",
+   "now": "The trip plays faster and over again beside the fall-speed chart, which keeps its log scales.",
+   "states": [
+    "set(0,-0.6);await wait(600)",
+    "set(0,0.3);set(1,0);await wait(1200)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "low-sky",
+   "id": "collide",
+   "title": "Collecting",
+   "purpose": "See why a drop that gets ahead keeps getting further ahead.",
+   "now": "The widening path it sweeps, then the same drop three times.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "low-sky",
+   "id": "depth",
+   "title": "Shallow and deep clouds",
+   "purpose": "See why a deep cloud rains and a thin one does not: time inside it.",
+   "now": "The same start in a thin cloud and a deep one, with each drop's path and size.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "low-sky",
+   "id": "cloudWater",
+   "title": "How much water a cloud holds",
+   "purpose": "Compare how little water a cloud holds with what a storm drops.",
+   "now": "Three bars at one scale, the year's cut short and marked.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "low-sky",
+   "id": "conveyor",
+   "title": "A conveyor, not a bucket",
+   "purpose": "See that steady rain needs new moist air all the time.",
+   "now": "Air in, rain down, air out, with the gauge filling at 1, 6 and 12 hours.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "lowMap",
+   "title": "A storm seen from above",
+   "purpose": "See how the fronts, wind and cloud sit round one low, and the path a town takes through them.",
+   "now": "A map with its key; the town's path is numbered in the order the weather comes.",
+   "states": []
+  }
+ ]
+}

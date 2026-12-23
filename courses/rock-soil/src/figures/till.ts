@@ -3,25 +3,30 @@
 // till, deeper till or outwash gravel, with a raised bed as the remedy.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
-import { COL, figure, frame, pick, slider, wrapped } from './kit';
+import { redraw } from 'didactics/draw';
+import { makeRng } from 'didactics/rng';
+import { wander } from '../../../../models/diagram-art/src/paint';
+import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
+import { GROUND, H, paintBed, PX, W } from './bed-art';
+import { COL, figure, frame, pick, slider } from './kit';
+import { bed, grain, LOOK, pathOf, slab } from './look';
 
-const W = 400;
+/** Stones in a till: scattered, of every size, all in one path. */
+const stones = (x: number, y: number, w: number, h: number, n: number, seed = 1) => {
+  const rng = makeRng(seed);
+  const d = (k: number) => Array.from({ length: k }, () => { const r = 2 + 6 * rng() ** 2.5; return pathOf(grain(x + r + rng() * (w - 2 * r), y + r + rng() * (h - 2 * r), r, rng)); }).join('');
+  return [svg('path', { d: d(n), fill: '#4d463d' }), svg('path', { d: d(Math.round(n * 0.6)), fill: '#a39a88' })];
+};
 
-/** Stones in a till: scattered, of every size. */
-const stones = (x: number, y: number, w: number, h: number, n: number, seed = 1) =>
-  Array.from({ length: n }, (_, i) => {
-    const k = (i * 7919 + seed * 104729) % 1000;
-    const r = 1.5 + (k % 7) * (k % 3 === 0 ? 1.2 : 0.5);
-    return svg('ellipse', { cx: x + ((k * 37) % w), cy: y + ((k * 53) % h), rx: r * 1.3, ry: r, fill: '#45403a', opacity: 0.8 });
-  });
-
-/** Gravel in beds: rounded stones of one size per bed. */
+/** Gravel and sand that a river sorted into beds, inside (x, y, w, h). */
 const gravelBeds = (x: number, y: number, w: number, h: number) => {
+  const rng = makeRng(3);
   const out: SVGElement[] = [];
-  for (let row = 0, yy = y + 4; yy < y + h; row++, yy += 7) {
-    const r = row % 3 === 0 ? 1.2 : 2.6;
-    for (let xx = x + (row % 2) * 4 + 3; xx < x + w; xx += r * 3.2) out.push(svg('circle', { cx: xx, cy: yy, r, fill: row % 3 === 0 ? COL.sand : COL.gravel, opacity: 0.8 }));
+  for (let row = 0, yy = y + 4; yy < y + h; row++, yy += 7.5) {
+    const r = row % 3 === 1 ? 1.3 : 2.9;
+    let d = '';
+    for (let xx = x + r + rng() * 4; xx < x + w; xx += r * 2.5) d += pathOf(grain(xx, yy, r, rng));
+    out.push(svg('path', { d, fill: row % 3 === 1 ? COL.sand : COL.gravel }));
   }
   return out;
 };
@@ -29,38 +34,27 @@ const gravelBeds = (x: number, y: number, w: number, h: number) => {
 // ---- The order of the deposits (still) --------------------------------------------------------------
 
 export const sectionStill = () => {
-  const s = still(W, 234);
-  const parts: SVGElement[] = [];
-  const X = 20;
-  const Wd = 250;
-  // Advance outwash (Esperance Sand), till over it, recessional outwash in a valley cut into the till.
-  parts.push(svg('rect', { x: X, y: 120, width: Wd, height: 80, fill: COL.sandPale }));
-  for (let i = 0; i < 6; i++) parts.push(line(X, 130 + i * 12, X + Wd, 128 + i * 12, COL.sand, 0.7));
-  parts.push(svg('path', { d: `M${X},60 L${X + Wd},60 L${X + Wd},120 L${X},120 Z`, fill: COL.till }));
-  parts.push(...stones(X, 64, Wd, 52, 70));
-  // A valley in the till, floored with recessional outwash.
-  parts.push(svg('path', { d: `M${X + 140},60 Q${X + 175},104 ${X + 230},60 Z`, fill: '#e6dcc4' }));
-  parts.push(...gravelBeds(X + 152, 62, 66, 22));
-  // Topsoil.
-  parts.push(svg('rect', { x: X, y: 48, width: Wd, height: 12, fill: COL.organic, opacity: 0.55 }));
-  parts.push(line(X, 48, X + Wd, 48, COL.organic, 2));
-  // Labels.
-  const lx = X + Wd + 10;
-  parts.push(
-    small(lx, 76, 'Recessional outwash', { bold: true }), small(lx, 88, 'sand and gravel, about', { soft: true }), small(lx, 100, '16,000 years ago', { soft: true }),
-    line(X + 200, 74, lx - 4, 74, COL.soft, 0.6),
-    small(lx, 118, 'Till (hardpan)', { bold: true }), small(lx, 130, 'unsorted, packed by ice', { soft: true }),
-    line(X + 100, 112, lx - 4, 114, COL.soft, 0.6),
-    small(lx, 160, 'Advance outwash', { bold: true }), small(lx, 172, 'the Esperance Sand', { soft: true }),
-  );
-  // The two soils.
-  parts.push(
-    label(X + 60, 26, 'Alderwood soil', { anchor: 'middle', bold: true }), small(X + 60, 40, 'loam over till', { anchor: 'middle', soft: true }),
-    line(X + 60, 44, X + 60, 58, COL.ink, 1),
-    label(X + 186, 26, 'Everett soil', { anchor: 'middle', bold: true }), small(X + 186, 40, 'gravel on outwash', { anchor: 'middle', soft: true }),
-    line(X + 186, 44, X + 186, 58, COL.ink, 1),
-  );
-  parts.push(...wrapped(X, 212, 'Not to scale: the till is commonly a few metres to tens of metres thick.', 70, { soft: true }, 11));
+  const s = LOOK.still(W, 272);
+  const [x, w, lx] = [14, 230, 262];
+  const at = (x0: number, x1: number, y: (x: number) => number) => Array.from({ length: Math.round((x1 - x0) / 5) + 1 }, (_, i) => [x0 + i * 5, y(x0 + i * 5)] as const);
+  const roll = wander(5, 40);
+  const valley = (v: number) => 74 + 46 * Math.max(0, 1 - ((v - 189) / 42) ** 2);
+  const [soil, tillFoot, foot] = [62, 150, 226];
+  const parts: SVGElement[] = [
+    bed(at(x, x + w, (v) => tillFoot + roll(v) * 3), at(x, x + w, () => foot), '#e3c98d', 4),
+    // The sand's own beds, sloping the way the meltwater ran.
+    svg('path', { d: Array.from({ length: 16 }, (_, i) => `M${x + 4 + i * 14},${tillFoot + 8 + (i % 2) * 34}l${i > 13 ? 7 : 24},${i > 13 ? 8 : 26}`).join(''), stroke: '#b98f3d', 'stroke-width': 1.1, fill: 'none' }),
+    bed(at(x, x + w, () => 72), at(x, x + w, (v) => tillFoot + roll(v) * 3), '#8b8577', 8), ...stones(x + 2, 78, w - 4, 68, 52, 9),
+    svg('polygon', { points: at(145, 235, valley).map((p) => p.join(',')).join(' '), fill: '#e9dab2' }), svg('clipPath', { id: 'outwash-valley' }, svg('polygon', { points: at(145, 235, valley).map((p) => p.join(',')).join(' ') })),
+    svg('g', { 'clip-path': 'url(#outwash-valley)' }, ...gravelBeds(147, 74, 86, 46)),
+    slab(x, soil, w, 12, '#54402c', 6), svg('path', { d: `M${x},${soil}h${w}`, stroke: COL.organic, 'stroke-width': 2.4 }),
+    // Which soil a yard has, over what it formed in.
+    ...([[72, 'Alderwood soil', 'loam over till'], [189, 'Everett soil', 'gravel on outwash']] as const).flatMap(([cx, a, b]) => [LOOK.ink(cx, 22, a, { as: 'title', anchor: 'middle' }), LOOK.soft(cx, 38, b, { anchor: 'middle' }), svg('path', { d: `M${cx},44v13m-4,-5l4,5l4,-5`, stroke: LOOK.color.ink, 'stroke-width': 1.4, fill: 'none' })]),
+    ...LOOK.tag([222, 82], [lx, 78], '3. Recessional', ['outwash: gravel and', 'sand, about 16,000', 'years ago']),
+    ...LOOK.tag([238, 136], [lx, 144], '2. Till (hardpan)', ['unsorted, packed', 'hard by the ice']),
+    ...LOOK.tag([238, 196], [lx, 200], '1. Advance outwash', ['the Esperance Sand']),
+    LOOK.soft(x, 246, 'Numbers: the order they were laid. Not to scale: the till'), LOOK.soft(x, 262, 'is commonly a few meters to tens of meters thick.'),
+  ];
   s.svg.append(...parts);
   return { node: s.node };
 };
@@ -119,87 +113,60 @@ export function airyRoots(ground: number, bed: number, m: number): number {
   return Math.min(rootZone(ground, bed), bed + Math.max(0, top));
 }
 
-export const perchedFigure = figure(['remedy'], (_ctx, t) => {
-  const f = frame(W, 262, 3);
-  const g = svg('g');
-  f.svg.append(g);
+export const perchedFigure = figure(['remedy'], (ctx, t) => {
   let ground = 0;
-  let m = 2;
   let bed = 0;
+  let m = 0;
   let drowned = false;
   let saved = false;
-  const X = 40;
-  const GROUND = 96; // y of the native ground surface
-  const px = 1.15; // pixels per cm
+  let run = 0;
+  const art: Stage = stage(W, H, (c) => paintBed(c, art, { till: GROUNDS[ground].till, water: perched(ground, m), bed, zone: rootZone(ground, bed), airy: airyRoots(ground, bed, m), rain: MONTHS[m].rain, run }));
+  const f = frame({ drawing: art.node, lines: 4 });
+  const flow = stir(art.node, ctx, (dt) => { run += dt; art.flow(); }, 1.8);
+  const [blue, green, coral] = ['#9ad0f2', '#a9d08a', '#ff9f8a'];
+  const g = svg('g');
+  // The year: rain beside what the garden uses, on the same scale as each other.
+  const [bx, foot, k] = [214, 92, 0.36];
+  const bars = MONTHS.map((mo, i) => svg('g', {},
+    svg('rect', { x: bx + i * 14.6, y: foot - mo.rain * k, width: 6, height: mo.rain * k, fill: blue }), svg('rect', { x: bx + 6 + i * 14.6, y: foot - mo.use * k, width: 6, height: mo.use * k, fill: green }),
+    LOOK.pale(bx + 6 + i * 14.6, foot + 14, mo.name[0], { anchor: 'middle' })));
+  art.svg.append(
+    LOOK.cream(bx, 18, 'rain', { color: blue }), LOOK.pale(bx + 28, 18, 'and'), LOOK.cream(bx + 54, 18, 'water used', { color: green }), LOOK.pale(388, 18, 'mm', { anchor: 'end' }),
+    svg('path', { d: `M${bx - 3},${foot}H388`, stroke: LOOK.color.cream, 'stroke-width': 1.2 }), ...bars,
+    ...[0, 50, 100].map((d) => LOOK.pale(24, GROUND + d * PX + 4, `${d}`, { anchor: 'end', edge: '#1e150d' })), LOOK.pale(24, GROUND + 122 * PX, 'cm', { anchor: 'end', edge: '#1e150d' }), g);
   const paint = () => {
     const gr = GROUNDS[ground];
-    const parts: SVGElement[] = [];
-    const w = 160;
-    // Raised bed.
-    if (bed > 0) {
-      parts.push(svg('rect', { x: X + 20, y: GROUND - bed * px, width: w - 40, height: bed * px, fill: '#5a4330' }));
-      parts.push(svg('rect', { x: X + 14, y: GROUND - bed * px - 2, width: 6, height: bed * px + 2, fill: '#8a6a44' }), svg('rect', { x: X + w - 20, y: GROUND - bed * px - 2, width: 6, height: bed * px + 2, fill: '#8a6a44' }));
-    }
-    // Native soil and what lies below.
-    const deep = 130; // cm drawn below the ground
-    if (gr.till === null) {
-      parts.push(svg('rect', { x: X, y: GROUND, width: w, height: deep * px, fill: '#e6dcc4' }));
-      parts.push(...gravelBeds(X, GROUND + 4, w, deep * px - 6));
-    } else {
-      parts.push(svg('rect', { x: X, y: GROUND, width: w, height: gr.till * px, fill: '#8a6c4c' }));
-      parts.push(svg('rect', { x: X, y: GROUND + gr.till * px, width: w, height: (deep - gr.till) * px, fill: COL.till }));
-      parts.push(...stones(X, GROUND + gr.till * px + 3, w, (deep - gr.till) * px - 6, 40, 3));
-      parts.push(small(X + w + 6, GROUND + gr.till * px + 14, 'dense till', { bold: true }));
-      const h = perched(ground, m);
-      if (h > 0) {
-        parts.push(svg('rect', { x: X, y: GROUND + (gr.till - h) * px, width: w, height: h * px, fill: COL.water, opacity: 0.55 }));
-        if (h > 12) parts.push(small(X + 6, GROUND + (gr.till - h / 2) * px + 4, 'perched water', { fill: '#ffffff', bold: true }));
-      }
-    }
-    parts.push(line(X - 10, GROUND, X + w + 10, GROUND, COL.organic, 2));
-    // Roots: a plant whose roots fill the root zone, drawn dark where they sit in water.
-    const plantTop = GROUND - bed * px;
+    const h = perched(ground, m);
     const zone = rootZone(ground, bed);
-    const airy = airyRoots(ground, bed, m);
-    parts.push(svg('path', { d: `M${X + w / 2},${plantTop} c-8,-20 -22,-26 -30,-24 M${X + w / 2},${plantTop} c8,-22 20,-28 30,-26 M${X + w / 2},${plantTop} l0,-30`, stroke: COL.good, 'stroke-width': 3, fill: 'none' }));
-    for (const dx of [-30, -14, 0, 14, 30]) {
-      const yEnd = plantTop + zone * px * (0.75 + Math.abs(dx) / 140);
-      const yWet = plantTop + airy * px;
-      parts.push(line(X + w / 2, plantTop, X + w / 2 + dx, Math.min(yEnd, yWet), '#e8dcc0', 1.6));
-      if (yEnd > yWet) parts.push(line(X + w / 2 + dx * ((yWet - plantTop) / (yEnd - plantTop)), yWet, X + w / 2 + dx, yEnd, COL.bad, 1.6));
-    }
-    // Depth ticks.
-    for (const d of [0, 50, 100]) parts.push(small(X - 14, GROUND + d * px + 4, `${d}`, { anchor: 'end', soft: true }));
-    parts.push(small(X - 14, GROUND + 130 * px, 'cm', { anchor: 'end', soft: true }));
-    // The year's rain and water use, the month picked.
-    const bx = 260;
-    parts.push(small(bx, 20, 'Each month, mm:', { soft: true }), small(bx, 32, 'rain', { fill: COL.water, bold: true }), small(bx + 32, 32, 'water used', { fill: COL.good, bold: true }));
-    MONTHS.forEach((mo, i) => {
-      const x = bx + i * 11;
-      parts.push(svg('rect', { x, y: 112 - mo.rain * 0.4, width: 4.5, height: mo.rain * 0.4, fill: COL.water, opacity: i === m ? 1 : 0.4 }));
-      parts.push(svg('rect', { x: x + 4.5, y: 112 - mo.use * 0.4, width: 4.5, height: mo.use * 0.4, fill: COL.good, opacity: i === m ? 1 : 0.4 }));
-      parts.push(small(x + 4.5, 124, mo.name[0], { anchor: 'middle', soft: i !== m, bold: i === m }));
-    });
-    parts.push(label(bx, 148, MONTHS[m].name, { bold: true }));
-    parts.push(small(bx, 164, bed ? `raised bed ${bed} cm` : 'no raised bed', { soft: true }));
-    redraw(g, ...parts);
-    const wet = zone - airy;
-    const summer = MONTHS[m].use > MONTHS[m].rain + 20;
-    if (summer) {
-      const days = daysToDry(ground, bed, m);
-      f.readout.textContent = `In ${MONTHS[m].name} plants use more water than falls. A well-watered root zone here holds about ${Math.round(stored(ground, bed))} mm, enough for about ${Math.round(days)} days without rain or watering.` + (gr.till === null ? ' Gravel holds little.' : '');
+    const wet = zone - airyRoots(ground, bed, m);
+    const { name, rain, use } = MONTHS[m];
+    art.paint();
+    bars.forEach((b, i) => b.setAttribute('opacity', i === m ? '1' : '0.42'));
+    const edge = '#1e150d';
+    const [zTop, zEnd] = [GROUND - bed * PX, GROUND + (zone - bed) * PX];
+    const tag = (y: number, text: string, sub = '', color: string = LOOK.color.cream) => [LOOK.cream(256, y, text, { color, edge }), ...(sub ? [LOOK.pale(256, y + 15, sub, { edge })] : [])];
+    redraw(g,
+      LOOK.cream(12, 22, name, { as: 'title' }), LOOK.pale(12, 39, bed ? `raised bed, ${bed} cm` : 'no raised bed'),
+      svg('path', { d: `M208,${zTop}h7V${zEnd}h-7`, stroke: LOOK.color.cream, 'stroke-width': 1.5, fill: 'none' }),
+      LOOK.cream(222, zTop + 15, 'root zone', { edge }), LOOK.pale(222, zTop + 30, `${Math.round(zone)} cm`, { edge }),
+      ...(wet > 2 ? [LOOK.cream(222, zEnd - 6, `${Math.round(wet)} cm drowned`, { color: coral, edge })] : []),
+      ...(gr.till === null ? tag(GROUND + 100 * PX, 'outwash gravel', 'holds little water') : tag(GROUND + gr.till * PX + 24, 'dense till', gr.till < 90 ? 'water hardly passes' : '')),
+      ...(h > 6 && gr.till !== null ? [svg('path', { d: `M388,${GROUND + (gr.till - h) * PX}V${GROUND + gr.till * PX - 1}m-4,0h8m-4,0V${GROUND + (gr.till - h) * PX}m-4,0h8`, stroke: blue, 'stroke-width': 1.6 }), LOOK.cream(388, GROUND + (gr.till - h) * PX - (wet > 2 && h < 16 ? 16 : 7), 'perched water', { anchor: 'end', color: blue, edge })] : []));
+    if (use > rain + 20) {
+      f.readout.textContent = `In ${name} plants use more water than falls. A well-watered root zone here holds about ${Math.round(stored(ground, bed))} mm, enough for about ${Math.round(daysToDry(ground, bed, m))} days without rain or watering.` + (gr.till === null ? ' Gravel holds little.' : '');
     } else if (wet > 2) {
       drowned = true;
-      f.readout.textContent = `${MONTHS[m].name}: rain arrives faster than the dense till can pass it, and water stands in the bottom ${Math.round(wet)} cm of a ${Math.round(zone)} cm root zone. Roots there have no air.`;
+      f.readout.textContent = `${name}: rain arrives faster than the dense till can pass it, and water stands in the bottom ${Math.round(wet)} cm of a ${Math.round(zone)} cm root zone. Roots there have no air.`;
     } else {
-      f.readout.textContent = `${MONTHS[m].name}: ${gr.till === null ? 'the rain drains straight down through the gravel, and the whole root zone holds air.' : bed ? `the perched water sits below the bed, and all ${Math.round(zone)} cm of the root zone holds air.` : 'the soil above the till is wet but not saturated, and the roots have air.'}`;
-      if (drowned && bed > 0 && gr.till !== null && perched(ground, m) > 0) saved = true;
+      f.readout.textContent = `${name}: ${gr.till === null ? 'the rain drains straight down through the gravel, and the whole root zone holds air.' : bed && h > 0 ? `the perched water sits below the roots, and all ${Math.round(zone)} cm of the root zone holds air.` : 'the soil above the till is wet but not saturated, and the roots have air.'}`;
+      if (drowned && bed > 0 && gr.till !== null && h > 0) saved = true;
     }
     if (saved) t.done();
   };
-  const which = pick(GROUNDS.map((x) => x.name), ground, (i) => { ground = i; paint(); });
-  const ms = slider('Month', 0, 11, 1, m, (v) => MONTHS[v].name, (v) => { m = v; paint(); }, 'water');
-  const bs = slider('Raised bed', 0, 45, 15, bed, (v) => (v ? `${v} cm` : 'none'), (v) => { bed = v; paint(); }, 'organic');
+  const moved = () => { paint(); flow.wake(); };
+  const which = pick(GROUNDS.map((x) => x.name), ground, (i) => { ground = i; moved(); });
+  const ms = slider('Month', 0, 11, 1, m, (v) => MONTHS[v].name, (v) => { m = v; moved(); }, 'water');
+  const bs = slider('Raised bed', 0, 45, 15, bed, (v) => (v ? `${v} cm` : 'none'), (v) => { bed = v; moved(); }, 'organic');
   f.controls.append(which.node, ms.node, bs.node);
   paint();
   return f.node;

@@ -3,8 +3,11 @@
 // versioned tile address that lets every cache keep a tile for ever.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, named, pick, slider, tint } from './kit';
+import { line, redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { boardParts, key } from './board-art';
+import { COL, figure, guessFirst, named, pick, slider, tint } from './kit';
+import { card, code, deep, LOOK, TONE } from './look';
 
 /** Pixels on a tile's side. */
 export const TILE_PX = 256;
@@ -52,40 +55,42 @@ export function tileOf(lat: number, lon: number, z: number): { x: number; y: num
 // The pyramid.
 
 const pyramidFigure = figure(['deep'], (_ctx, t) => {
-  const W = 480;
-  const H = 250;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(400, 262, 4);
   const g = svg('g');
   f.svg.append(g);
   let z = 2;
-  const A = axes({ x: 262, y: 24, w: 200, h: 180, xmin: -0.5, xmax: 20.5, ymin: 1, ymax: 2e12, ylog: true, xticks: [0, 5, 10, 15, 20], yticks: [1, 1e3, 1e6, 1e9, 1e12], yfmt: (v) => (v === 1 ? '1' : v === 1e3 ? '1,000' : v === 1e6 ? '1 M' : v === 1e9 ? '1 B' : '1 T'), xlabel: 'zoom', ylabel: 'Tiles at each zoom (log)', ink: COL.ink, grid: COL.grid });
+  let open = false;
+  const A = axes(LOOK, { x: 252, y: 40, w: 138, h: 172,
+    across: { from: -0.6, to: 20.6, marks: [0, 5, 10, 15, 20], name: 'zoom' },
+    up: { from: 1, to: 2e12, log: true, marks: [[1, '1'], [1e3, '1,000'], [1e6, '1 M'], [1e9, '1 B'], [1e12, '1 T']] } });
   // Seattle, to show which tile holds a place.
   const SEA = { lat: 47.6, lon: -122.33 };
   const paint = () => {
-    const parts: SVGElement[] = [];
-    const S = 200;
-    const x0 = 20;
-    const y0 = 24;
-    parts.push(svg('rect', { x: x0, y: y0, width: S, height: S, fill: tint(COL.request, 0.06), stroke: COL.ink, 'stroke-width': 1.2 }));
+    const [S, x0, y0] = [178, 12, 40];
+    const parts: SVGElement[] = [LOOK.ink(x0, 17, 'The world in squares'), LOOK.soft(x0, 32, 'from 85° N to 85° S'), LOOK.ink(208, 17, 'Tiles at each zoom'), LOOK.soft(208, 32, 'each line 1,000 times the last'),
+      svg('rect', { x: x0, y: y0, width: S, height: S, fill: '#f7fafc', stroke: TONE.ink, 'stroke-width': 1.3 })];
     const shown = Math.min(z, 6);
     const n = 2 ** shown;
     for (let i = 1; i < n; i++) {
       const p = (i / n) * S;
-      parts.push(line(x0 + p, y0, x0 + p, y0 + S, COL.soft, shown > 4 ? 0.4 : 0.8), line(x0, y0 + p, x0 + S, y0 + p, COL.soft, shown > 4 ? 0.4 : 0.8));
+      const w = shown > 4 ? 0.5 : 1;
+      parts.push(line(x0 + p, y0, x0 + p, y0 + S, TONE.soft, w), line(x0, y0 + p, x0 + S, y0 + p, TONE.soft, w));
     }
+    // The tile that holds the place, ringed when it is too small to see.
     const tile = tileOf(SEA.lat, SEA.lon, shown);
-    parts.push(svg('rect', { x: x0 + (tile.x / n) * S, y: y0 + (tile.y / n) * S, width: S / n, height: S / n, fill: tint(COL.data, 0.45), stroke: COL.data, 'stroke-width': 1.2 }));
+    const [tx, ty] = [x0 + (tile.x / n) * S, y0 + (tile.y / n) * S];
+    parts.push(svg('rect', { x: tx, y: ty, width: S / n, height: S / n, fill: tint(COL.data, 0.5), stroke: COL.data, 'stroke-width': 1.6 }));
+    if (shown > 3) parts.push(svg('circle', { cx: tx + S / n / 2, cy: ty + S / n / 2, r: 13, fill: 'none', stroke: COL.data, 'stroke-width': 1.6 }));
     const real = tileOf(SEA.lat, SEA.lon, z);
-    parts.push(small(x0, y0 + S + 16, `Seattle is in tile ${z}/${real.x}/${real.y}`, { fill: COL.data }));
-    if (z > 6) parts.push(small(x0, y0 + S + 30, `drawn at zoom 6; each square here holds ${say(4 ** (z - 6))} tiles`, { soft: true }));
-    parts.push(small(x0, y0 - 8, 'The world, squared off at 85° N and S', { soft: true }));
-    parts.push(...A.parts);
-    for (let k = 0; k <= 20; k++) {
-      const on = k === z;
-      parts.push(svg('rect', { x: A.X(k) - 3.5, y: A.Y(tilesAt(k)), width: 7, height: A.Y(1) - A.Y(tilesAt(k)), fill: on ? COL.data : tint(COL.data, 0.3) }));
-    }
+    parts.push(LOOK.ink(x0, y0 + S + 17, `Seattle: tile ${z}/${real.x}/${real.y}`, { color: deep('data') }));
+    if (z > 6) parts.push(LOOK.soft(x0, y0 + S + 32, `Drawn at zoom 6: each holds ${say(4 ** (z - 6))}`));
+    parts.push(...A.ground);
+    // Until the guess is in, only the zooms already drawn have a bar.
+    for (let k = 0; k <= (open ? 20 : z); k++) parts.push(svg('rect', { x: A.X(k) - 2.6, y: A.Y(tilesAt(k)) - 1, width: 5.2, height: A.Y(1) - A.Y(tilesAt(k)) + 1, fill: k === z ? COL.data : tint(COL.data, 0.38) }));
+    if (open) parts.push(LOOK.ink(Math.min(382, A.X(z) + 4), Math.max(A.Y(1e12) - 6, A.Y(tilesAt(z)) - 7), say(tilesAt(z)), { anchor: z > 9 ? 'end' : 'middle', color: deep('data'), edge: '#eef3f7' }));
+    else parts.push(LOOK.ink(330, 132, '?', { as: 'figure', anchor: 'middle', color: deep('data') }));
     redraw(g, ...parts);
-    f.readout.textContent = `Zoom ${z}: ${2 ** z} × ${2 ** z} = ${say(tilesAt(z))} tiles. One pixel covers ${sayMetres(metresPerPixel(z))} at the equator. Every tile from zoom 0 to ${z} at 20 KB each would take ${sayBytes(tilesTo(z) * 20_000)}.`;
+    f.readout.textContent = `Zoom ${z}: ${(2 ** z).toLocaleString('en-US')} × ${(2 ** z).toLocaleString('en-US')} = ${say(tilesAt(z))} tiles. One pixel covers ${sayMetres(metresPerPixel(z))} at the equator. Every tile from zoom 0 to ${z} at 20 KB each would take ${sayBytes(tilesTo(z) * 20_000)}.`;
     if (z >= 18) t.done();
   };
   const zoom = slider('Zoom', 0, 20, 1, z, (v) => `${v}`, (v) => { z = v; paint(); }, 'data');
@@ -96,7 +101,7 @@ const pyramidFigure = figure(['deep'], (_ctx, t) => {
     options: ['About 69 million', 'About 69 billion', 'About 69 trillion'],
     answer: 1,
     sliders: [zoom],
-    after: () => paint(),
+    after: () => { open = true; paint(); },
   });
   return f.node;
 });
@@ -142,26 +147,24 @@ export function plan(upTo: number, dedupe: boolean): Plan {
   return { tiles, land, bytes, days, onDemand };
 }
 
-const sayDays = (d: number) => (d < 1 / 24 ? `${Math.max(1, Math.round(d * 1440))} minutes` : d < 2 ? `${Number((d * 24).toPrecision(2))} hours` : d < 730 ? `${Math.round(d)} days` : `${Math.round(d / 365)} years`);
+const sayDays = (d: number) => (d < 1 / 24 ? (d < 1.5 / 1440 ? 'about a minute' : `${Math.round(d * 1440)} minutes`) : d < 2 ? `${Number((d * 24).toPrecision(2))} hours` : d < 730 ? `${Math.round(d)} days` : `${Math.round(d / 365)} years`);
 
 const renderFigure = figure(['plan'], (_ctx, t) => {
-  const W = 480;
-  const H = 210;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(400, 236, 5);
   const g = svg('g');
   f.svg.append(g);
   let upTo = 12;
   let dedupe = true;
-  const A = axes({ x: 46, y: 22, w: 410, h: 140, xmin: -0.5, xmax: 20.5, ymin: 0, ymax: 0.16, xticks: [0, 4, 8, 12, 16, 20], yticks: [0, 0.05, 0.1, 0.15], yfmt: (v) => `${Math.round(v * 100)}%`, xlabel: 'zoom', ylabel: 'Share of tile requests at each zoom (a model)', ink: COL.ink, grid: COL.grid });
+  const A = axes(LOOK, { x: 44, y: 46, w: 346, h: 142,
+    across: { from: -0.6, to: 20.6, marks: [0, 4, 8, 12, 16, 20], name: 'zoom' },
+    up: { from: 0, to: 0.16, marks: [[0, '0'], [0.05, '5%'], [0.1, '10%'], [0.15, '15%']] } });
   const paint = () => {
-    const parts: SVGElement[] = [...A.parts];
-    REQUEST_MIX.forEach((v, z) => {
-      const ahead = z <= upTo;
-      parts.push(svg('rect', { x: A.X(z) - 7, y: A.Y(v), width: 14, height: A.Y(0) - A.Y(v), fill: ahead ? tint(COL.data, 0.7) : tint(COL.busy, 0.7) }));
-    });
+    const parts: SVGElement[] = [LOOK.ink(12, 17, 'Share of tile requests at each zoom'), LOOK.soft(232, 17, '(a model)'), ...key(12, 35, 'drawn ahead of time', COL.data), ...key(166, 35, 'drawn on first view', COL.busy), ...A.ground];
+    REQUEST_MIX.forEach((v, z) => parts.push(svg('rect', { x: A.X(z) - 6.5, y: A.Y(v), width: 13, height: A.Y(0) - A.Y(v), fill: z <= upTo ? COL.data : COL.busy })));
     const xl = A.X(upTo + 0.5);
-    parts.push(line(xl, A.Y(0.16), xl, A.Y(0), COL.ink, 1.2, { 'stroke-dasharray': '4 3' }));
-    parts.push(small(xl - 4, A.Y(0.15), 'drawn ahead', { anchor: 'end', fill: COL.data }), small(xl + 4, A.Y(0.15), 'drawn on first view', { fill: COL.busy }));
+    const deeper = REQUEST_MIX.slice(upTo + 1).reduce((a, b) => a + b, 0);
+    parts.push(line(xl, A.Y(0.16), xl, A.Y(0) + 6, TONE.ink, 1.6, { 'stroke-dasharray': '5 4' }));
+    parts.push(LOOK.ink(A.X(-0.3), 64, `${Math.round((1 - deeper) * 100)}% ahead`, { color: deep('data'), edge: '#eef3f7' }), LOOK.ink(A.X(-0.3), 80, `${Math.round(deeper * 100)}% on first view`, { color: deep('busy'), edge: '#eef3f7' }));
     redraw(g, ...parts);
     const p = plan(upTo, dedupe);
     f.readout.textContent = `Ahead of time, zooms 0 to ${upTo}: ${say(p.tiles)} tiles, ${sayBytes(p.bytes)} stored, ${sayDays(p.days)} to draw on 1,000 cores. ${Math.round(p.onDemand * 100)}% of requests are for deeper zooms, drawn the first time someone looks and then cached.`;
@@ -178,34 +181,36 @@ const renderFigure = figure(['plan'], (_ctx, t) => {
 // The versioned address.
 
 const versionStill = () => {
-  const W = 480;
-  const H = 230;
-  const s = still(W, H);
-  const g = svg('g');
-  s.svg.append(g);
+  const s = LOOK.still(400, 404);
   const parts: SVGElement[] = [];
-  const box = (x: number, y: number, w: number, name: string, color: string, dashed = false) => {
-    parts.push(svg('rect', { x, y, width: w, height: 34, rx: 5, fill: tint(color, 0.1), stroke: color, 'stroke-width': 1.4, ...(dashed ? { 'stroke-dasharray': '5 2' } : {}) }));
-    parts.push(label(x + w / 2, y + 21, name, { anchor: 'middle' }));
-  };
-  const arrow = (x1: number, y1: number, x2: number, color: string) => {
-    parts.push(line(x1, y1, x2 - 6, y1, color, 1.5), svg('path', { d: `M${x2},${y1} l-7,-4 v8 Z`, fill: color }));
-  };
-  box(8, 30, 96, 'Browser', COL.ink);
-  box(170, 30, 120, 'Edge cache', COL.cache, true);
-  box(356, 30, 116, 'Tile store', COL.data);
-  arrow(104, 47, 170, COL.request);
-  arrow(290, 47, 356, COL.request);
-  parts.push(small(108, 22, '/v812/14/2624/5722.png', { fill: COL.request, attrs: { 'font-family': 'ui-monospace, monospace' } }));
-  parts.push(small(8, 84, '1. On start, the page asks which map version is current: 812. Every tile address it builds carries it.'));
-  parts.push(small(8, 102, '2. A tile at a given version never changes, so every cache may keep it for as long as it likes.'));
-  parts.push(line(8, 118, W - 8, 118, COL.grid, 1));
-  parts.push(small(8, 138, 'Roads open and close all week. The pipeline marks the tiles each edit touches, about one per', { fill: COL.write }));
-  parts.push(small(8, 154, 'zoom, draws them again in a batch, and publishes version 813: new tiles, the rest carried over.', { fill: COL.write }));
-  parts.push(small(8, 176, '3. Pages now ask for /v813/…. Edges miss at first, so versions change every few days.'));
-  parts.push(small(8, 194, '4. Nothing is purged. Tiles under /v812/ stop being asked for and age out of the caches.'));
-  parts.push(small(8, 216, 'Every tile a page shows comes from one version, so roads meet at tile edges.', { soft: true }));
-  redraw(g, ...parts);
+  parts.push(...boardParts([
+    { id: 'page', kind: 'client', x: 46, y: 46, name: 'Browser' },
+    { id: 'edge', kind: 'cache', x: 200, y: 46, name: 'Edge cache', made: 'cache' },
+    { id: 'store', kind: 'store', x: 350, y: 46, h: 34, name: 'Tile store', made: 'data' },
+  ], [
+    { from: 'page', to: 'edge', color: 'request', weight: 0.35 },
+    { from: 'edge', to: 'store', color: 'request', weight: 0.05, text: 'only on a miss', at: [276, 36, 'middle'] },
+  ]));
+  // Two versions of one tile's address: the caches keep both, and only the pages change what they ask for.
+  const row = (y: number, version: string, rest: string, note: string, hue: 'request' | 'write') => parts.push(
+    card(12, y, 376, 24, hue), code(22, y + 16, '/'), code(29, y + 16, version, { bold: true, color: deep(hue) }), code(58, y + 16, rest), LOOK.soft(380, y + 16, note, { anchor: 'end' }));
+  parts.push(LOOK.ink(12, 106, 'One tile, two versions, two addresses'));
+  row(114, 'v812', '/14/2624/5722.png', 'kept in every cache', 'request');
+  row(142, 'v813', '/14/2624/5722.png', 'a miss at first', 'write');
+  const steps: [string, string[], ('write')?][] = [
+    ['1', ['On start, a page asks which map version is', 'current: 812. Every tile address carries it.']],
+    ['2', ['A tile at a version never changes, so every cache', 'may keep it for as long as it likes.']],
+    ['3', ['Roads change all week. The pipeline marks the', 'tiles each edit touches, about one per zoom, draws', 'them again in a batch, and publishes version 813:', 'new tiles, the rest carried over.'], 'write'],
+    ['4', ['Pages now ask for /v813/. Edges miss at first,', 'so versions change every few days.']],
+    ['5', ['Nothing is purged: /v812/ is no longer asked for', 'and ages out of the caches.']],
+  ];
+  let y = 188;
+  for (const [n, lines, hue] of steps) {
+    parts.push(LOOK.ink(12, y, n, { as: 'title', color: deep(hue ?? 'request') }), ...lines.map((l, i) => LOOK.soft(32, y + i * 15, l, { color: hue ? deep(hue) : TONE.ink })));
+    y += lines.length * 15 + 6;
+  }
+  parts.push(LOOK.soft(12, 396, 'A page shows one version, so roads meet at tile edges.'));
+  s.svg.append(...parts);
   return { node: s.node };
 };
 

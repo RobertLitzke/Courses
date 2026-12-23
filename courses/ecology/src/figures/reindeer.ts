@@ -2,11 +2,12 @@
 // stock, and what a delay does to growth.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { stage } from '../../../../models/diagram-art/src/stage';
 import { words } from '../../../../models/diagram-art/src/type';
 import { H, HEAD, paintIsland, W, type Scene } from './island-art';
 import { axes, big, COL, figure, frame, pills, player, slider } from './kit';
+import { chart, deep, rule } from './chart';
 import { LIT, LOOK, ridge } from './look';
 
 
@@ -140,21 +141,41 @@ export function delayed(lag: number, years = 30): number[] {
   return n.filter((_, i) => i % 10 === 0);
 }
 
+/**
+ * What the reader should be able to work out: a population goes on growing for
+ * as long as the brake lags after it has crossed its ceiling, so the peak
+ * comes one lag late and the longer the lag the higher it is. The bracket is
+ * that lag, from the crossing to the peak.
+ */
 export const delayFigure = figure(['overshoot'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 262, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let lag = 0;
+  const ax = chart({ x: 38, y: 44, w: 348, h: 174, across: { from: 0, to: 30, marks: [0, 10, 20, 30], name: 'years' }, up: { from: 0, to: 500, marks: [0, 100, 200, 300, 400, 500], name: 'Population (ceiling = 100)' } });
   const paint = () => {
     const run = delayed(lag);
-    const ax = axes({ x: 46, y: 20, w: 330, h: 160, xmin: 0, xmax: 30, ymin: 0, ymax: 300, xticks: [0, 10, 20, 30], yticks: [0, 100, 200, 300], xlabel: 'years', ylabel: 'population', ink: COL.ink, grid: COL.grid });
     const peak = Math.max(...run);
     const low = Math.min(...run.slice(run.indexOf(peak)));
+    const pts = run.map((v, i) => [i / 10, v] as const);
+    const cross = run.findIndex((v) => v >= 100) / 10;
+    // The first peak: later ones differ from it by a hair.
+    const crest = run.findIndex((v, i) => i > cross * 10 && run[i + 1] < v) / 10;
+    const height = run[Math.round(crest * 10)] ?? 100;
+    const over = lag > 0 && peak > 103;
     redraw(g,
-      ...ax.parts,
-      line(ax.X(0), ax.Y(100), ax.X(30), ax.Y(100), COL.deaths, 1.2, { 'stroke-dasharray': '4 3' }),
-      small(ax.X(30), ax.Y(100) - 4, 'ceiling', { anchor: 'end', fill: COL.deaths }),
-      ax.path(run.map((v, i) => [i / 10, v] as const), COL.model, 2.4),
+      ...ax.ground,
+      ...ax.ridge(pts, COL.model, { fill: 0.4 }),
+      ax.between(pts.map(([x, v]) => [x, Math.max(100, v)] as const), [[0, 100], [30, 100]], COL.heat, 0.3),
+      ax.level(100, COL.deaths, '5 3'),
+      soft(383, ax.Y(100) - 6, 'ceiling', { anchor: 'end', color: deep(COL.deaths), edge: LOOK.paper[0] }),
+      ...(over ? [
+        rule(ax.X(cross), ax.Y(height) - 9, ax.X(cross), ax.Y(100), LOOK.color.ink, 1.2, '3 3'),
+        rule(ax.X(crest), ax.Y(height) - 9, ax.X(crest), ax.Y(height), LOOK.color.ink, 1.2, '3 3'),
+        rule(ax.X(cross), ax.Y(height) - 9, ax.X(crest), ax.Y(height) - 9, LOOK.color.ink, 2.4),
+        ink(ax.X(crest) + 8, ax.Y(height) - 5, `grows ${lag.toFixed(1)} years too long, to ${Math.round(peak)}`, { edge: LOOK.paper[0] }),
+      ] : []),
     );
     f.readout.textContent = lag === 0
       ? 'The brake acts on today’s numbers: the population slows smoothly into its ceiling and stops.'

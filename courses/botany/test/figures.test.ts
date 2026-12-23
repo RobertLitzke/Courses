@@ -483,7 +483,6 @@ describe('figures', () => {
     expect(stems(grove(150, true)[150])).toBeLessThan(stems(grove(150, true)[0]) / 3);
     expect(stems(grove(150, false)[150])).toBeGreaterThan(stems(grove(150, false)[0]));
     const c = FIGURES.clone(context(), 'fence');
-    guess(c.node, 'It thins as old trunks die');
     setSlider(c.node, 0, 120);
     click(c.node, 'Fence out deer and elk');
     setSlider(c.node, 0, 120);

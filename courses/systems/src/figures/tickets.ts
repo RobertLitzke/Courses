@@ -1,13 +1,15 @@
 // Lesson D4, Fourteen million people, two million tickets: the estimate for a
-// big on-sale, a waiting room in front of the seat service, and two buyers
-// racing for one seat with a plain read-then-write, a conditional write, and
-// a hold that runs out.
+// big on-sale, the arithmetic of a waiting room in front of the seat service
+// (its scene is tickets-room.ts), and two buyers racing for one seat with a
+// plain read-then-write, a conditional write, and a hold that runs out.
 
+import { svg } from 'didactics/dom';
 import { sequenceView, type Lane, type Mark, type Message } from 'sysdiagram/sequence';
 import { count } from 'sysdiagram/numbers';
-import { liveDiagram, SEQUENCE, System as SystemClass, type LinkSpec, type PartSpec, type System } from './diagram';
-import { COL, figure, frame, named, pick, player, slider } from './kit';
-import { estimateFigure } from './limiter';
+import { SEQUENCE, System as SystemClass, type LinkSpec, type PartSpec, type System } from './diagram';
+import { COL, figure, named, pick, player, slider } from './kit';
+import { estimateFigure } from './estimate-art';
+import { deep, LOOK } from './look';
 
 // ---------------------------------------------------------------------------
 // The estimate.
@@ -34,7 +36,7 @@ export function saleSize(people: number, seats: number, hours: number, refresh: 
 /** The seat service: 8 workers at 50 ms a checkout step, about 160 a second. */
 export const SEAT_CAPACITY = 160;
 
-function roomSpec(room: boolean, fans: number, admit: number): { parts: PartSpec[]; links: LinkSpec[]; seed: number } {
+export function roomSpec(room: boolean, fans: number, admit: number): { parts: PartSpec[]; links: LinkSpec[]; seed: number } {
   const parts: PartSpec[] = [
     { id: 'fans', kind: 'client', label: 'Fans', x: 60, y: 110, rps: fans, timeoutMs: room ? 600_000 : 3000, retries: room ? 0 : 2, backoffMs: 200, keys: 2000 },
     { id: 'seats', kind: 'server', label: 'Seat service', x: 380, y: 110, serviceMs: 50, servers: 8 },
@@ -117,7 +119,8 @@ export function raceTimeline(r: Race): RaceTimeline {
   };
   let owners = 0;
   const a1 = send('a', 's1', 0, 40, 'take 14C');
-  const b1 = send('b', 's2', 30, 40, 'take 14C');
+  // B is 30 ms behind; where the database decides, a slower network keeps the two apart on the page.
+  const b1 = send('b', 's2', 30, r === 'naive' ? 40 : 66, 'take 14C');
   if (r === 'naive') {
     let a = send('s1', 'db', a1, 20, 'read 14C');
     let b = send('s2', 'db', b1, 20, 'read 14C');
@@ -160,7 +163,7 @@ export function raceTimeline(r: Race): RaceTimeline {
   k.push({ lane: 'db', at: 250, text: 'A\'s hold expires', color: COL.clock });
   let c = send('b', 's2', 280, 40, 'take 14C');
   c = send('s2', 'db', c, 20, 'hold if free');
-  k.push({ lane: 'db', at: c, text: 'B holds', color: COL.clock });
+  k.push({ lane: 'db', at: c, text: 'B holds', color: COL.clock, side: 'left' });
   c = send('db', 's2', c + 20, 20, '1 row', COL.answer);
   c = send('s2', 'b', c, 40, 'held 10 min', COL.answer);
   owners = 1;
@@ -187,47 +190,40 @@ export const FIGS = {
     ask: 'Two million seats are sold over about four hours. About how many seats must be sold each second?',
     options: ['About 140', 'About 1,400', 'About 14,000', 'About 140,000'],
     answer: 0,
+    // Each seat with the people who want it: the sum that needs no working, so it gives nothing away.
+    picture: {
+      h: 58,
+      draw: (v) => {
+        const each = v.people / v.seats;
+        const shown = Math.min(24, Math.ceil(each));
+        const person = (x: number, on: boolean, part: number) => svg('g', { transform: `translate(${x} 41) scale(1.45)`, fill: on ? COL.answer : COL.error, 'fill-opacity': on ? 1 : 0.28 + 0.35 * part },
+          svg('circle', { cx: 0, cy: -15, r: 3.6 }), svg('path', { d: 'M-5,0V-6a5,5 0 0 1 10,0V0Z' }));
+        const step = Math.min(23, 366 / shown);
+        return [
+          ...Array.from({ length: shown }, (_, i) => person(20 + i * step, i === 0, Math.min(1, each - i))),
+          LOOK.ink(12, 58, 'one seat', { color: deep('answer') }),
+          ...(each > 1 ? [LOOK.ink(76, 58, `${each >= 24 ? 'over 23' : Number((each - 1).toFixed(1))} told no, for each seat sold`, { color: deep('error') })] : []),
+        ];
+      },
+    },
     after: (v) => {
       const s = saleSize(v.people, v.seats, v.hours, 5);
       return `Selling takes ${count(s.salesRate)} seats a second. Letting everyone refresh would take ${count(s.refreshRate)} requests a second, ${count(s.refreshRate / s.salesRate)} for each seat sold.`;
     },
   }),
 
-  'tickets-room': figure(['calm'], (ctx, t) => {
-    let room = false;
-    let fans = 200;
-    const admit = 140;
-    let busy = 0;
-    const d = liveDiagram(ctx, roomSpec(room, fans, admit), {
-      w: 600, h: 210, lines: 3, speed: 200,
-      onFrame: (sys) => {
-        const s = roomSummary(sys);
-        const seat = sys.part('seats');
-        busy += (seat.busy / seat.servers - busy) * 0.05;
-        d.f.readout.textContent = [
-          `Seat service ${Math.round(busy * 100)}% busy, ${count(s.backlog)} waiting inside it; ${count(s.sold)} checkout steps a second finished.`,
-          room ? `${count(s.waiting)} fans in the waiting room, each told their place in line.` : `Fans send ${count(s.offered)} requests a second, retries included.`,
-          `${Math.round(s.failed * 100)}% of attempts failed or gave up${Number.isFinite(s.medianMs) ? `; median ${(s.medianMs / 1000).toFixed(1)} s to the seat page` : ''}.`,
-        ].join('\n');
-      },
-    });
-    d.f.readout.style.whiteSpace = 'pre-line';
-    const goal = () => {
-      if (room && fans >= 400) t.done();
-    };
-    const mode = named(pick(['Straight to the seats', 'Through a waiting room'], 0, (i) => { room = i === 1; d.rebuild(roomSpec(room, fans, admit)); goal(); }), 'Front door:');
-    const rate = slider('Fans arriving', 50, 1000, 10, fans, (v) => `${v} a second`, (v) => { fans = v; d.sys.setRate('fans', v); goal(); }, 'request');
-    d.f.controls.append(mode.node, rate.node);
-    return d.f.node;
-  }),
-
   'tickets-race': figure(['once'], (ctx, t) => {
-    const W = 560;
-    const H = 330;
-    const f = frame(W, H, 2);
+    const H = 338;
+    const f = LOOK.frame(400, H, 3);
+    const layer = svg('g');
+    f.svg.append(layer);
+    const lay = () => {
+      layer.replaceChildren();
+      return sequenceView(layer, { x: 0, y: 4, w: 400, h: H - 8, lanes: RACE_LANES, tMax: tl.tMax, colors: SEQUENCE });
+    };
     let which = 0;
     let tl = raceTimeline(RACES[which]);
-    let view = sequenceView(f.svg, { x: 6, y: 4, w: W - 12, h: H - 8, lanes: RACE_LANES, tMax: tl.tMax, colors: SEQUENCE });
+    let view = lay();
     let now = 0;
     const words = (): string => {
       if (now < tl.tMax - 1) return 'Two buyers tap seat 14C within 30 ms of each other, through different servers. Play it.';
@@ -240,13 +236,12 @@ export const FIGS = {
       f.readout.textContent = words();
       if (RACES[which] !== 'naive' && now >= tl.tMax - 1) t.done();
     };
-    const time = slider('Time', 0, 100, 1, 0, (v) => `${v}%`, (v) => { now = (v / 100) * tl.tMax; paint(); }, 'clock');
+    const time = slider('Time', 0, 100, 0.1, 0, (v) => `${Math.round(v)}%`, (v) => { now = (v / 100) * tl.tMax; paint(); }, 'clock');
     const play = player(time, ctx, { seconds: 8 });
     const races = named(pick(RACE_NAMES, 0, (i) => {
       which = i;
       tl = raceTimeline(RACES[i]);
-      f.svg.replaceChildren();
-      view = sequenceView(f.svg, { x: 6, y: 4, w: W - 12, h: H - 8, lanes: RACE_LANES, tMax: tl.tMax, colors: SEQUENCE });
+      view = lay();
       time.set(0);
     }), 'Design:');
     f.controls.append(races.node, play.node, time.node);

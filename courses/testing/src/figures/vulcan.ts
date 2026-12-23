@@ -3,9 +3,10 @@
 // Earth and the Moon, and, for Vulcan, the mass and brightness it would need.
 
 import { svg } from 'didactics/dom';
-import { line, note, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { segmented } from 'didactics/ui';
-import { COL, figure, frame, sig, slider } from './kit';
+import { COL, figure, sig, slider } from './kit';
+import { INK, LOOK } from './look';
 
 const W = 400;
 const ARCSEC = 180 * 3600 / Math.PI;
@@ -57,47 +58,53 @@ const FIXES: { value: Fix; label: string }[] = [
   { value: 'einstein', label: 'Einstein' },
 ];
 
+// What the reader should work out: any fix can be tuned to give Mercury its
+// 43″, so what tells them apart is what each then says about everything else.
 export const fixMercuryFigure = figure(['all-four'], (_ctx, t) => {
-  const H = 250;
-  const f = frame(W, H, 5);
+  const H = 276;
+  const f = LOOK.frame(W, H, 5);
   const g = svg('g');
-  f.svg.append(g);
   let fix: Fix = 'vulcan';
   let r = 0.2;
   let delta = HALL_DELTA;
   const tried = new Set<Fix>([fix]);
-  // Bars: seconds of arc a century, 0 to 50 across 110..370.
-  const MAX = 50;
-  const x0 = 110;
-  const xs = (v: number) => x0 + (Math.min(v, MAX) / MAX) * 260;
+  // Bars: seconds of arc a century, 0 to 50.
+  const [MAX, x0, wide, top, step] = [50, 82, 212, 58, 45];
+  const xs = (v: number) => x0 + (Math.min(v, MAX) / MAX) * wide;
+  const floor = top + 4 * step - 4;
+  f.svg.append(
+    LOOK.ink(14, 24, 'Extra turning of each orbit, a century'), LOOK.soft(14, 40, 'beyond what Newton’s law and the known planets give'),
+    svg('rect', { x: x0, y: top - 6, width: wide, height: floor - top + 6, fill: '#ffffff', opacity: 0.4 }),
+    ...[0, 10, 20, 30, 40, 50].flatMap((v) => [svg('path', { d: `M${xs(v)},${top - 6} V${floor}`, stroke: INK.ink, 'stroke-width': 0.8, opacity: v ? 0.18 : 0.9 }), LOOK.soft(xs(v), floor + 16, `${v}″`, { anchor: 'middle' })]),
+    LOOK.soft(14, H - 8, 'bar: what the fix predicts'), svg('path', { d: `M212,${H - 18} v13`, stroke: INK.ink, 'stroke-width': 3 }), LOOK.soft(219, H - 8, 'what is observed today'),
+    g);
   const predicted = (): number[] =>
     fix === 'vulcan' ? vulcanTurning(r) : fix === 'hall' ? hallTurning(delta) : fix === 'dust' ? [43.0, 8.6, 3.8, 0] : EINSTEIN;
-  const colour = () => (fix === 'vulcan' || fix === 'dust' ? COL.unseen : fix === 'hall' ? COL.law : COL.einstein);
+  const color = () => (fix === 'vulcan' || fix === 'dust' ? COL.unseen : fix === 'hall' ? COL.law : COL.einstein);
+  const [good, bad] = [LOOK.deep(COL.good), LOOK.deep(COL.bad)];
   const paint = () => {
     const p = predicted();
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.paper })];
-    parts.push(note(14, 20, 'Extra turning a century, beyond Newton with known masses', { bold: true }));
-    for (const v of [0, 10, 20, 30, 40, 50]) parts.push(line(xs(v), 34, xs(v), 206, COL.grid, 1), small(xs(v), 220, `${v}″`, { anchor: 'middle', soft: true }));
-    BODIES.forEach((b, i) => {
-      const y = 44 + i * 42;
-      parts.push(note(14, y + 16, b.name === 'Moon' ? 'Moon (perigee)' : b.name, { bold: true }));
-      parts.push(svg('rect', { x: x0, y, width: Math.max(0, xs(p[i]) - x0), height: 14, fill: colour(), opacity: 0.85 }));
-      if (fix === 'dust' && b.a) parts.push(small(x0 + 4, y + 11, 'set to fit', { fill: '#fff', bold: true }));
-      if (p[i] > MAX) parts.push(small(xs(MAX) - 4, y + 11, `${Math.round(p[i])}″, off the scale`, { anchor: 'end', fill: '#fff', bold: true }));
-      // What is observed: a black tick with the bar's own value beside it.
-      parts.push(line(xs(b.seen), y - 4, xs(b.seen), y + 30, COL.seen, 2.5), small(xs(b.seen) + 3, y + 28, `seen ${b.seen}″`, { soft: true }));
-      const miss = Math.abs(p[i] - b.seen);
-      if (miss > 3) parts.push(small(xs(Math.min(p[i], MAX)) + (p[i] > MAX ? -4 : 4), y + 11, p[i] > MAX ? '' : '✗', { fill: COL.bad, bold: true, anchor: p[i] > MAX ? 'end' : undefined }));
-    });
-    parts.push(small(14, 238, 'Black ticks: what is observed today. Bars: what the fix predicts. ″: seconds of arc.', { soft: true }));
-    redraw(g, ...parts);
+    redraw(g, ...BODIES.flatMap((b, i) => {
+      const y = top + i * step;
+      const miss = p[i] - b.seen;
+      const size = Math.abs(miss);
+      const [said, tone] = fix === 'dust' && b.a ? ['set to fit', INK.soft] : size < 0.45 ? ['fits', good] : [`${size < 10 ? size.toFixed(1) : Math.round(size)}″ ${miss > 0 ? 'too much' : 'short'}`, bad];
+      return [
+        LOOK.ink(14, y + 13, b.name), ...(b.a ? [] : [LOOK.soft(14, y + 28, 'perigee')]),
+        svg('rect', { x: x0, y, width: Math.max(0, xs(p[i]) - x0).toFixed(1), height: 17, fill: color() }),
+        // Past the end of the scale the bar is torn off.
+        ...(p[i] > MAX ? [svg('path', { d: `M${xs(MAX) - 9},${y - 1} l5,5 -5,5 5,5 -5,5 h6 l5,-5 -5,-5 5,-5 -5,-5Z`, fill: LOOK.paper[0] }), LOOK.ink(xs(MAX) - 16, y + 13, `${Math.round(p[i])}″`, { anchor: 'end', color: '#ffffff' })] : []),
+        svg('path', { d: `M${xs(b.seen).toFixed(1)},${y - 3} v23`, stroke: INK.ink, 'stroke-width': 3 }), LOOK.soft(b.a ? xs(b.seen) : x0 + 4, y + 33, `${b.seen}″`, { anchor: b.a ? 'middle' : 'start' }),
+        LOOK.ink(W - 10, y + 13, said, { anchor: 'end', color: tone }),
+      ];
+    }));
     if (fix === 'vulcan') {
       const m = vulcanMass(r) / EARTH;
       const mag = vulcanMagnitude(r);
-      f.readout.textContent = `A Vulcan ${sig(r, 2)} AU from the Sun needs ${sig(m, 2)} Earth masses (${sig(m / MERCURY_MASS, 2)} times Mercury) to turn Mercury’s orbit 43″ a century. It would shine at about magnitude ${sig(mag, 2)}, ${mag < SEARCH_LIMIT ? `far brighter than the magnitude ${SEARCH_LIMIT} the eclipse plates reached. It would have been found.` : 'faint enough to hide.'} Closer in, it must be heavier.`;
+      f.readout.textContent = `A Vulcan ${sig(r, 2)} AU from the Sun needs ${sig(m, 2)} Earth masses (${sig(m / MERCURY_MASS, 2)} times Mercury) to turn Mercury’s orbit 43″ a century. It would shine at about magnitude ${sig(mag, 2).replace('-', '−')}, ${mag < SEARCH_LIMIT ? `far brighter than the magnitude ${SEARCH_LIMIT} the eclipse plates reached. It would have been found.` : 'faint enough to hide.'} Closer in, it must be heavier.`;
     } else if (fix === 'hall') {
       const ok = Math.abs(p[0] - 43) < 3;
-      f.readout.textContent = `Gravity falling off as distance to the power 2 + ${sig(delta * 1e7, 3)} ten-millionths. ${ok ? 'Mercury fits, but every orbit now turns the same amount each time round, and the Moon goes round 1,326 times a century: its perigee would turn about ' + Math.round(p[3]) + '″ too fast. The Moon’s motion ruled it out.' : 'Find the exponent that gives Mercury its 43″.'}`;
+      f.readout.textContent = `Gravity falling off as distance to the power 2 + ${sig(delta * 1e7, 3)} ten-millionths. ${ok ? 'Mercury fits, but every orbit now turns the same amount each time round, and the Moon goes round 1,326 times a century: its perigee would turn an extra ' + Math.round(p[3]) + '″. The Moon’s motion ruled it out.' : 'Find the exponent that gives Mercury its 43″.'}`;
     } else if (fix === 'dust') {
       f.readout.textContent = 'Seeliger’s dust: clouds round the Sun, as heavy as needed, wherever needed. He set their masses and tilts to match Mercury and the smaller misfits of other planets at once. It fits everything because it was built to, and it predicts nothing that could be checked.';
     } else {

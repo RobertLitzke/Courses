@@ -64,7 +64,7 @@
         {
           "type": "interactive_diagram",
           "id": "dynamo-ring",
-          "caption": "Servers placed on a hash ring. The arcs [[C|data]] owns are drawn thick, and the bars show each server's share of the keys against a fair share. [[Key 17|request]] is stored on the first three distinct servers clockwise from it. Take C out to see who inherits its keys.",
+          "caption": "Servers placed on a hash ring. The keys [[C|data]] owns are violet. Each server stands as tall as its share of the keys, and the dashed line marks a fair share. [[Key 17|request]] is stored on the first three distinct servers clockwise from it. Take C out to see who inherits its keys.",
           "task": "With at least five servers, give each enough points that the busiest holds at most 1.3 times its fair share.",
           "goal": "even"
         },

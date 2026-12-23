@@ -1,0 +1,290 @@
+{
+  "title": "Circuitry, part 2",
+  "intro": "The first circuits, series and parallel, signals, capacitors, two diode circuits and the dead boards in the Circuitry look. The yellow marks of current in every circuit now glide at twice the speed for twice the current.",
+  "items": [
+    {
+      "course": "electronics",
+      "lesson": "what-flows",
+      "id": "true-speed",
+      "title": "How fast electrons really go",
+      "purpose": "Work out that the lamp lights at once because the wire is already full of charge, although each electron barely moves.",
+      "now": "At the true pace a millimeter of the wire is now magnified, with electrons creeping along it at their real speed. Before, the marks only stopped, which looked like no current at all.",
+      "states": [
+        "f.querySelector('.switch').dispatchEvent(new MouseEvent('click')); ",
+        "f.querySelector('.switch').dispatchEvent(new MouseEvent('click')); click('Show the true pace'); await wait(3000)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "what-flows",
+      "id": "meter",
+      "title": "Volts across, amps through",
+      "purpose": "Work out where the two probes go: on both sides of a part for volts, and in a gap in the loop for amps.",
+      "now": "The same circuit and meter in the new look, with the lamp's and resistor's names clear of the wires.",
+      "states": [
+        "var h=f.querySelectorAll('polyline[stroke=transparent]'); h[2].dispatchEvent(new MouseEvent('click')); ",
+        "click('Amps'); var h=f.querySelectorAll('polyline[stroke=transparent]'); h[1].dispatchEvent(new MouseEvent('click')); ",
+        "click('Amps'); var h=f.querySelectorAll('polyline[stroke=transparent]'); h[2].dispatchEvent(new MouseEvent('click')); "
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "what-flows",
+      "id": "ohm-target",
+      "title": "A resistor for 20 mA",
+      "purpose": "Work out the resistor from the volts and the amps wanted, R = V / I, and that a standard value lands close enough.",
+      "now": "A scale of milliamps now shows how far each resistor lands from 20 mA, with the band that counts as close enough.",
+      "states": [
+        "set(0, 8)",
+        "set(0, 2)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "series-parallel",
+      "id": "parallel-bulbs",
+      "title": "A second bulb beside the first",
+      "purpose": "Work out that a bulb added in parallel leaves the first alone, and that the battery gives twice the current.",
+      "now": "The current is printed at the battery and at each bulb once the guess is in, so the battery's doubling can be read beside the bulbs that did not change.",
+      "states": [
+        "click('It stays the same'); click('Lock it in')",
+        "click('It stays the same'); click('Lock it in'); f.querySelector('.switch').dispatchEvent(new MouseEvent('click')); "
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "series-parallel",
+      "id": "junction",
+      "title": "Currents add at a junction",
+      "purpose": "Work out that the battery gives the sum of the branch currents, and that the smallest resistor takes the largest share.",
+      "now": "Each branch's current is printed on it, and a bar underneath stacks the three against the 30 mA to aim for. Before, the sum was only in the text.",
+      "states": [
+        "set(0, 8); set(1, 12); set(2, 20)",
+        "set(0, 0)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "series-parallel",
+      "id": "ranking",
+      "title": "Rank three bulbs",
+      "purpose": "Work out brightness from the current through each bulb, and that taking one path away dims the bulb in line with it.",
+      "now": "Once each guess is in, the current is printed beside each bulb, with what it was before C came out.",
+      "states": [
+        "click('A, then B and C equal'); click('Lock it in')",
+        "click('A, then B and C equal'); click('Lock it in'); click('A dims'); click('Lock it in')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "series-parallel",
+      "id": "cells",
+      "title": "Two cells, three ways",
+      "purpose": "Work out that cells in series add volts, cells side by side share the current, and a flat cell beside a fresh one is charged by it.",
+      "now": "The volts at the lamp and the current through each cell are printed on the drawing, and the flat cell says when it is taking current instead of giving it.",
+      "states": [
+        "click('Side by side')",
+        "click('Side by side, one flat')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "series-parallel",
+      "id": "broken-wire",
+      "title": "One bulb dark",
+      "purpose": "Work out from voltages where a loop is broken: the whole 9 V turns up across the break.",
+      "now": "The same fault hunt in the new look.",
+      "states": [
+        "var h=f.querySelectorAll('polyline[stroke=transparent]'); h[6].dispatchEvent(new MouseEvent('click')); h[7].dispatchEvent(new MouseEvent('click')); click('Mark the fault'); var h=f.querySelectorAll('polyline[stroke=transparent]'); h[7].dispatchEvent(new MouseEvent('click')); "
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "signals",
+      "id": "sine",
+      "title": "A sine on the scope",
+      "purpose": "Work out what the height and the speed of a wave look like on a scope, and how speed and period are each other upside down.",
+      "now": "The wave now has its height and the time of one cycle marked on it, so both sliders can be seen doing their work.",
+      "states": [
+        "set(0, 3); set(1, 150)",
+        "set(0, 3); set(1, 150); click('A guitar note')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "signals",
+      "id": "offset",
+      "title": "A wave that has to fit",
+      "purpose": "Work out that a stage on one battery needs its signal lifted to the middle of what it can reach, or one side is cut flat.",
+      "now": "The two limits, 1.5 V and 7.5 V, are now drawn across the scope once the guess is in, so the reader can see what is cut and how much room is left.",
+      "states": [
+        "click('The bottom of the wave is cut flat'); click('Lock it in')",
+        "click('The bottom of the wave is cut flat'); click('Lock it in'); set(0, 4.5); set(1, 3)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "signals",
+      "id": "stuck-bias",
+      "title": "An output stuck high",
+      "purpose": "Work out from the bias voltage which resistor of the divider has failed.",
+      "now": "The same fault hunt in the new look.",
+      "states": [
+        "var h=f.querySelectorAll('polyline[stroke=transparent]'); h[4].dispatchEvent(new MouseEvent('click')); "
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "capacitors",
+      "id": "rc-charge",
+      "title": "A capacitor fills",
+      "marquee": true,
+      "purpose": "Work out why the charge rushes in at first and then slows, and that a larger resistor or capacitor makes it take longer: R times C is the time.",
+      "now": "A painted board with a clear capacitor: charge piles up on its plates while the curve is drawn underneath, with 63% and one time constant marked. The guess is gone, and the last run stays as a dashed line to compare with.",
+      "states": [
+        "await wait(200)",
+        "await wait(4800)",
+        "await wait(1500); set(0, 4); await wait(1500)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "capacitors",
+      "id": "coupling",
+      "title": "What gets past a capacitor",
+      "purpose": "Work out that a capacitor stops the steady part of a signal and passes the change.",
+      "now": "In the new look, with the input and output named under the scope and the volts the capacitor holds back printed beside it.",
+      "states": [
+        "click('Just the wiggle, around 0 V'); click('Lock it in')",
+        "click('Just the wiggle, around 0 V'); click('Lock it in'); click('1 nF')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "capacitors",
+      "id": "lowpass",
+      "title": "A tone knob",
+      "purpose": "Work out that slow changes pass and fast ones are lost, and find the frequency where 71% is left.",
+      "now": "The chart of how much gets through now has a proper log scale and a level line at 71%, and each frequency tried stays on it.",
+      "states": [
+        "set(0, 45)",
+        "set(0, 58)",
+        "set(0, 85); set(0, 70); set(0, 58)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "capacitors",
+      "id": "decoupling",
+      "title": "Holding up the supply",
+      "purpose": "Work out that a capacitor beside the chip supplies the short bursts, so the leads do not have to and the chip's volts hold.",
+      "now": "In the new look, with the dip marked on the scope as a height, from the highest to the lowest the supply reaches.",
+      "states": [
+        "click('10 µF')",
+        "click('100 µF')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "capacitors",
+      "id": "kickback",
+      "title": "A coil kicks back",
+      "purpose": "Work out that a coil's current cannot stop at once, so opening the switch drives hundreds of volts across it.",
+      "now": "The scope now marks when the switch opens and what the battery alone would give, and a spark shows at the contacts.",
+      "states": [
+        "click('far more than 12 V, for an instant'); click('Lock it in')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "capacitors",
+      "id": "shorted-cap",
+      "title": "A capacitor that has shorted",
+      "purpose": "Work out from two stages' steady voltages that the capacitor between them no longer keeps them apart.",
+      "now": "The same fault hunt in the new look.",
+      "states": [
+        "var h=f.querySelectorAll('polyline[stroke=transparent]'); h[7].dispatchEvent(new MouseEvent('click')); h[9].dispatchEvent(new MouseEvent('click')); "
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "diodes",
+      "id": "rectifier",
+      "title": "From AC to DC",
+      "purpose": "Work out that a diode passes half of each wave, and that a larger capacitor carries the load further between peaks.",
+      "now": "In the new look, with the ripple marked on the scope as a height, so what a larger capacitor buys can be compared.",
+      "states": [
+        "click('100 µF')",
+        "click('1000 µF')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "diodes",
+      "id": "clipper",
+      "title": "Clipping a signal",
+      "purpose": "Work out that a pair of diodes holds a signal at their knee, and that the kind of diode sets how high that is.",
+      "now": "In the new look, with the level where each kind cuts printed on the scope.",
+      "states": [
+        "click('The wave, cut flat at under a volt each way'); click('Lock it in')",
+        "click('The wave, cut flat at under a volt each way'); click('Lock it in'); click('Red LED')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "diodes",
+      "id": "backwards-led",
+      "title": "One LED dark",
+      "purpose": "Work out from the voltages that no current flows in one branch because its LED faces the wrong way.",
+      "now": "The same fault hunt in the new look.",
+      "states": [
+        "var h=f.querySelectorAll('polyline[stroke=transparent]'); h[6].dispatchEvent(new MouseEvent('click')); h[7].dispatchEvent(new MouseEvent('click')); "
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "dead-circuit",
+      "id": "two-views",
+      "title": "One circuit, two drawings",
+      "purpose": "Find the same junction on a schematic and on its board, by which parts meet there.",
+      "now": "Both drawings are in the new look, and the board has real parts on it, with names that can be read. After the base is found, it is ringed on both.",
+      "states": [
+        "click('Board')",
+        "click('Board'); [...f.querySelectorAll('.board polyline[stroke=transparent]')].forEach(x=>x.dispatchEvent(new MouseEvent('click')))"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "dead-circuit",
+      "id": "dead-led",
+      "title": "D1 is dark",
+      "purpose": "Work out, stretch by stretch from the LED back to the supply, where the 9 V stops.",
+      "now": "The same fault hunt on the redrawn board.",
+      "states": [
+        "var h=f.querySelectorAll('polyline[stroke=transparent]'); h[10].dispatchEvent(new MouseEvent('click')); "
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "dead-circuit",
+      "id": "wrong-rc",
+      "title": "A weak output",
+      "purpose": "Work out from three steady voltages which resistor is not the value it should be, then read it off its bands.",
+      "now": "The same fault hunt on the redrawn board, with bands that are large enough to read.",
+      "states": [
+        "var h=f.querySelectorAll('polyline[stroke=transparent]'); h[3].dispatchEvent(new MouseEvent('click')); "
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "dead-circuit",
+      "id": "dry-joint",
+      "title": "Almost nothing comes out",
+      "purpose": "Work out that a volt across a joint, which should drop none, is the fault.",
+      "now": "The same fault hunt on the redrawn board.",
+      "states": [
+        "var h=f.querySelectorAll('polyline[stroke=transparent]'); h[5].dispatchEvent(new MouseEvent('click')); "
+      ]
+    }
+  ]
+}

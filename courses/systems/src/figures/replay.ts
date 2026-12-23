@@ -4,11 +4,13 @@
 // scheduler that runs them, and a workbench of a night on a shared cluster.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { count } from 'sysdiagram/numbers';
-import { COL, figure, frame, guessFirst, named, pick, slider, tint } from './kit';
-import { drawBoard, estimateFigure, type BoardBox, type BoardWire } from './limiter';
+import { board, key, panel, type Spot, type Way } from './board-art';
+import { estimateFigure } from './estimate-art';
+import { COL, figure, guessFirst, named, pick, slider, tint } from './kit';
+import { card, code, deep, LOOK, TONE } from './look';
 
 // ---------------------------------------------------------------------------
 // Replaying a run: a puck among pegs, steered by recorded inputs.
@@ -195,37 +197,43 @@ export const clockAt = (hoursAfterStart: number) => {
 
 export const FIGS = {
   'replay-drift': figure(['drift'], (_ctx, t) => {
-    const W = 560;
-    const H = 300;
-    const f = frame(W, H, 2);
+    const f = LOOK.frame(400, 240, 4);
     const g = svg('g');
     f.svg.append(g);
-    const S = (W - 40) / BOX_W;
-    const X = (x: number) => 20 + x * S;
-    const Y = (y: number) => 26 + y * S;
+    const S = 376 / BOX_W;
+    const X = (x: number) => 12 + x * S;
+    const Y = (y: number) => 28 + y * S;
     const recorded = trajectory();
     let mode = 0;
     let open = false;
     const pathOf = (pts: readonly (readonly [number, number])[]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join('');
+    const draw = (pts: readonly (readonly [number, number])[], color: string, wide: number, more: Record<string, string | number> = {}) =>
+      svg('path', { d: pathOf(pts), fill: 'none', stroke: color, 'stroke-width': wide, 'stroke-linejoin': 'round', ...more });
+    /** Where a puck comes to rest. */
+    const puck = (p: readonly [number, number], fill: string) => svg('circle', { cx: X(p[0]), cy: Y(p[1]), r: 7, fill, stroke: '#ffffff', 'stroke-width': 1.6 });
     const paint = () => {
-      const parts: SVGElement[] = [];
-      parts.push(svg('rect', { x: X(0), y: Y(0), width: BOX_W * S, height: BOX_H * S, fill: 'none', stroke: COL.soft, 'stroke-width': 1.2 }));
-      for (const [px, py] of PEGS) parts.push(svg('circle', { cx: X(px), cy: Y(py), r: PEG_R * S, fill: tint(COL.soft, 0.2), stroke: COL.soft }));
-      parts.push(svg('path', { d: pathOf(recorded), fill: 'none', stroke: COL.ink, 'stroke-width': 3, opacity: 0.25 }));
-      parts.push(small(20, 16, 'Recorded run', { bold: true, soft: true }));
+      const parts: SVGElement[] = [panel(X(0), Y(0), BOX_W * S, BOX_H * S)];
+      parts.push(draw(recorded, '#8496ab', open ? 4.6 : 2.6, { 'stroke-opacity': open ? 0.55 : 0.9 }));
+      for (const [px, py] of PEGS) {
+        parts.push(svg('circle', { cx: X(px) + 3, cy: Y(py) + 3, r: PEG_R * S, fill: tint(TONE.ink, 0.13) }), svg('circle', { cx: X(px), cy: Y(py), r: PEG_R * S, fill: '#c6d3df', stroke: TONE.ink, 'stroke-width': 1.3 }), svg('circle', { cx: X(px) - 4, cy: Y(py) - 4, r: PEG_R * S * 0.42, fill: '#ffffff', opacity: 0.55 }));
+      }
+      parts.push(svg('rect', { x: X(0), y: Y(0), width: BOX_W * S, height: BOX_H * S, fill: 'none', stroke: TONE.ink, 'stroke-width': 1.3 }));
+      const last = (p: readonly (readonly [number, number])[]) => p[p.length - 1];
+      parts.push(puck(last(recorded), '#8496ab'), svg('rect', { x: 12, y: 10, width: 16, height: 5, fill: '#8496ab' }), LOOK.ink(34, 18, 'Recorded run'));
       if (open) {
         const run = trajectory(DRIFT_MODES[mode]);
         const at = splitAt(recorded, run);
-        const col = at < 0 ? COL.answer : COL.error;
-        parts.push(svg('path', { d: pathOf(run), fill: 'none', stroke: col, 'stroke-width': 1.6 }));
-        parts.push(small(110, 16, `Replay: ${DRIFT_NAMES[mode].toLowerCase()}`, { bold: true, fill: col }));
+        const hue = at < 0 ? 'answer' : 'error';
+        const said: SVGElement[] = [];
+        // Up to the split the two lie together; after it the replay is a run that never happened.
+        parts.push(draw(at < 0 ? run : run.slice(0, at + 1), COL.answer, 1.8), ...(at < 0 ? [] : [draw(run.slice(at), COL.error, 1.8)]));
+        parts.push(svg('rect', { x: 132, y: 11, width: 16, height: 3, fill: COL[hue] }), LOOK.ink(154, 18, `Replay: ${DRIFT_NAMES[mode].replace(/^An? /, '').replace(/^./, (c) => c.toLowerCase())}`, { color: deep(hue) }));
         if (at >= 0) {
           const [x, y] = run[at];
-          parts.push(svg('circle', { cx: X(x), cy: Y(y), r: 6, fill: 'none', stroke: COL.error, 'stroke-width': 2 }));
-          parts.push(label(X(x), Y(y) - 10, `apart at tic ${at}`, { anchor: 'middle', size: 'note', bold: true, fill: COL.error, halo: COL.paper }));
+          const cx = Math.max(60, Math.min(340, X(x)));
+          said.push(svg('circle', { cx: X(x), cy: Y(y), r: 9, fill: 'none', stroke: COL.error, 'stroke-width': 2.6 }), LOOK.ink(cx, Y(y) - 15, `apart at tic ${at}`, { anchor: 'middle', color: deep('error'), edge: '#eef3f7' }));
         }
-        const end = run[run.length - 1];
-        parts.push(svg('circle', { cx: X(end[0]), cy: Y(end[1]), r: 4, fill: col }));
+        parts.push(puck(last(run), COL[hue]), ...said);
         f.readout.textContent = at < 0
           ? `All ${TICS} tics land exactly on the recorded run: the same inputs into the same code with the same seed give the same answer, bit for bit.`
           : mode === 1
@@ -233,8 +241,6 @@ export const FIGS = {
             : `Rounding moved the puck by about one part in ten million. Each bounce off a peg magnified the difference, and by tic ${at} the paths had split.`;
         if (mode === 2) t.done();
       }
-      const end = recorded[recorded.length - 1];
-      parts.push(svg('circle', { cx: X(end[0]), cy: Y(end[1]), r: 4, fill: COL.ink, opacity: 0.5 }));
       redraw(g, ...parts);
     };
     const modes = named(pick(DRIFT_NAMES, 0, (i) => { mode = i; paint(); }), 'Replay with:');
@@ -244,7 +250,7 @@ export const FIGS = {
       options: ['On the recorded path', 'A hair off, too small to see', 'Somewhere else entirely'],
       answer: 2,
       sliders: [],
-      buttons: modes.buttons,
+      hidden: [modes.node],
       after: () => { open = true; paint(); },
     });
     paint();
@@ -269,6 +275,24 @@ export const FIGS = {
     ask: 'A million scenarios of 30 seconds each, simulated at one core-second per simulated second, on 10,000 cores. How long does the run take?',
     options: ['About a minute', 'About an hour', 'About a day', 'About a year'],
     answer: 1,
+    // The run laid against one night, ten in the evening to seven in the morning.
+    picture: {
+      h: 62,
+      draw: (v, open) => {
+        const s = suiteSize(v.scenarios, 30, v.speed, v.cores);
+        const hours = s.wallSeconds / 3600;
+        const X = (h: number) => 14 + (h / 9) * 372;
+        const w = Math.min(372, (hours / 9) * 372);
+        return [
+          LOOK.ink(12, 18, 'One night on the cluster'),
+          svg('rect', { x: 14, y: 26, width: 372, height: 16, fill: '#ffffff', opacity: 0.5 }),
+          ...(open ? [svg('rect', { x: 14, y: 26, width: Math.max(2, w), height: 16, fill: hours > 9 ? COL.error : COL.busy }),
+            LOOK.ink(w > 230 ? w + 6 : w + 22, 38.5, hours > 9 ? `${sayTime(s.wallSeconds)}: does not fit` : sayTime(s.wallSeconds), { anchor: w > 230 ? 'end' : 'start', color: w > 230 ? '#ffffff' : deep('busy') })]
+            : [LOOK.soft(200, 38.5, 'how much of it does the run take?', { anchor: 'middle' })]),
+          ...[0, 3, 6, 9].flatMap((h) => [line(X(h), 42, X(h), 47, TONE.ink, 1.3, { opacity: 0.6 }), LOOK.soft(X(h), 60, clockAt(h), { anchor: h === 0 ? 'start' : h === 9 ? 'end' : 'middle' })]),
+        ];
+      },
+    },
     after: (v) => {
       const s = suiteSize(v.scenarios, 30, v.speed, v.cores);
       return `${sayYears(s.simSeconds)} of driving in ${sayTime(s.wallSeconds)}. Every night, ${count(s.falseAlarms)} scenarios would cross a 1% threshold by chance alone.`;
@@ -276,86 +300,71 @@ export const FIGS = {
   }),
 
   'replay-scheduler': () => {
-    const W = 600;
-    const H = 260;
-    const s = still(W, H);
+    const s = LOOK.still(400, 424);
+    const spots: Spot[] = [
+      { id: 'api', kind: 'server', x: 58, y: 44, name: 'Job API', sub: 'submit, schedule', windows: [1] },
+      { id: 'store', kind: 'store', x: 200, y: 44, w: 64, h: 36, made: 'data', name: 'Job store', sub: 'jobs, tasks, leases' },
+      { id: 'sched', kind: 'server', x: 338, y: 44, made: 'leader', name: 'Scheduler', sub: 'one elected leader', stack: true, windows: [1] },
+      { id: 'workers', kind: 'server', x: 200, y: 164, w: 60, name: 'Workers', sub: 'pull, lease, heartbeat', stack: true, windows: [1, 1, 1] },
+      { id: 'results', kind: 'store', x: 340, y: 164, w: 60, h: 34, made: 'cache', name: 'Results', sub: ['named by', 'input hash'] },
+    ];
+    const ways: Way[] = [
+      { from: 'api', to: 'store', text: 'write', at: [122, 33], weight: 0.1, color: 'write' },
+      { from: 'sched', to: 'store', text: 'due runs,', at: [274, 20], weight: 0.1, color: 'leader' },
+      { from: 'workers', to: 'store', via: [[120, 164], [120, 58]], text: 'claim with a lease', at: [112, 136, 'end'], weight: 0.2, color: 'busy' },
+      { from: 'workers', to: 'results', text: 'write once', at: [274, 140], weight: 0.15, color: 'cache' },
+    ];
     const g = svg('g');
-    const boxes: BoardBox[] = [
-      { id: 'api', x: 70, y: 60, label: 'Job API', sub: 'submit, schedule', shape: 'pill', color: 'request', w: 110 },
-      { id: 'store', x: 300, y: 60, label: 'Job store', sub: 'jobs, tasks, leases', shape: 'store', color: 'data', w: 130, h: 44 },
-      { id: 'sched', x: 520, y: 60, label: 'Scheduler', sub: 'one elected leader', color: 'leader', stack: true, w: 120 },
-      { id: 'workers', x: 300, y: 175, label: 'Workers', sub: 'pull, lease, heartbeat', color: 'model', stack: true, w: 140 },
-      { id: 'results', x: 520, y: 175, label: 'Results', sub: 'named by input hash', shape: 'store', color: 'cache', w: 130, h: 44 },
-    ];
-    const wires: BoardWire[] = [
-      { from: 'api', to: 'store', text: 'write the job', weight: 0.15, color: 'write' },
-      { from: 'sched', to: 'store', text: 'due runs, ready tasks', weight: 0.2, color: 'leader' },
-      { from: 'workers', to: 'store', text: 'claim with a lease', weight: 0.35, color: 'model' },
-      { from: 'workers', to: 'results', text: 'write once', weight: 0.25, color: 'cache' },
-    ];
-    drawBoard(g, boxes, wires);
-    const parts: SVGElement[] = [g];
-    parts.push(svg('rect', { x: 10, y: 120, width: 190, height: 128, rx: 6, fill: tint(COL.data, 0.07), stroke: COL.data, 'stroke-width': 1 }));
-    parts.push(label(20, 138, 'One task row', { size: 'note', bold: true, fill: COL.data }));
-    const row = ['task: scenario 4471, build 9132', 'state: running, attempt 2', 'lease: worker 17 until 03:12:40', 'priority: batch', 'after: simulate, done', 'key: hash of all its inputs'];
-    row.forEach((r, i) => parts.push(small(20, 156 + i * 15, r)));
-    // The job's tasks as a small graph.
-    const dag = [['Simulate', 'model'], ['Score', 'model'], ['Compare', 'busy'], ['Report', 'answer']] as const;
-    dag.forEach(([name, col], i) => {
-      const x = 236 + i * 90;
-      parts.push(svg('rect', { x, y: 228, width: 74, height: 22, rx: 11, fill: tint(COL[col], 0.15), stroke: COL[col] }));
-      parts.push(small(x + 37, 243, name, { anchor: 'middle', bold: true }));
-      if (i) parts.push(line(x - 16, 239, x - 2, 239, COL.soft, 1.4));
+    board(g, spots, ways, LOOK.ink(274, 34, 'ready tasks', { anchor: 'middle', color: deep('leader'), edge: '#e4ecf3' }));
+    const parts: SVGElement[] = [g, card(12, 238, 376, 110, 'data'), LOOK.ink(24, 257, 'One task row', { color: deep('data') })];
+    const row = [['task', 'scenario 4471, build 9132'], ['state', 'running, attempt 2'], ['lease', 'worker 17 until 03:12:40'], ['priority', 'batch'], ['after', 'simulate, done'], ['key', 'hash of all its inputs']] as const;
+    row.forEach(([k, v], i) => parts.push(code(24, 274 + i * 12.6, k, { color: deep('data') }), code(100, 274 + i * 12.6, v)));
+    parts.push(LOOK.ink(12, 366, 'One job\'s tasks'), LOOK.soft(114, 366, 'each starts when those before it are done'));
+    (['Simulate', 'Score', 'Compare', 'Report'] as const).forEach((name, i) => {
+      const x = 12 + i * 98;
+      parts.push(svg('rect', { x, y: 380, width: 78, height: 28, fill: '#f7fafc', stroke: i === 2 ? COL.busy : COL.data, 'stroke-width': 1.6 }), LOOK.ink(x + 39, 398.5, name, { anchor: 'middle' }));
+      if (i) parts.push(svg('path', { d: `M${x - 19},394h10`, stroke: TONE.ink, 'stroke-width': 1.6 }), svg('path', { d: `M${x - 2},394l-8,-5v10Z`, fill: TONE.ink }));
     });
-    parts.push(small(236, 220, 'One job\'s tasks, each starting when those before it are done', { soft: true }));
-    redraw(s.svg, ...parts);
+    s.svg.append(...parts);
     return { node: s.node };
   },
 
   'replay-bench': figure(['night'], (_ctx, t) => {
-    const W = 600;
-    const H = 230;
-    const f = frame(W, H, 3);
+    const f = LOOK.frame(400, 250, 5);
     const g = svg('g');
     f.svg.append(g);
-    f.readout.style.whiteSpace = 'pre-line';
     const o: NightChoices = { preemptible: false, checkpoint: false, taskMin: 120, cache: false };
-    const x0 = 56;
-    const x1 = W - 16;
-    const y0 = 24;
-    const y1 = 180;
+    const [x0, x1, y0, y1] = [46, 388, 42, 200];
     const X = (h: number) => x0 + (h / 24) * (x1 - x0);
     const Y = (c: number) => y1 - (c / CLUSTER) * (y1 - y0);
     const paint = () => {
       const n = nightRun(o);
-      const parts: SVGElement[] = [];
       const pts = n.series;
-      const dt = pts.length > 1 ? pts[1].t - pts[0].t : 1 / 12;
-      const prodTop = pts.map((p) => `${X(p.t).toFixed(1)},${Y(p.prod).toFixed(1)} ${X(p.t + dt).toFixed(1)},${Y(p.prod).toFixed(1)}`).join(' ');
-      parts.push(svg('polygon', { points: `${X(0)},${Y(0)} ${prodTop} ${X(24)},${Y(0)}`, fill: tint(COL.request, 0.35) }));
+      const area = (pairs: readonly (readonly [number, number])[], fill: string, alpha: number) => svg('polygon', { points: pairs.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' '), fill, 'fill-opacity': alpha });
+      const parts: SVGElement[] = [panel(x0, y0, x1 - x0, y1 - y0)];
+      for (const c of [0, 5000, 10_000, 15_000]) parts.push(line(x0, Y(c), x1, Y(c), TONE.ink, 0.8, { opacity: 0.18 }), LOOK.soft(x0 - 6, Y(c) + 4, c ? `${c / 1000}k` : '0', { anchor: 'end' }));
+      // Production serving users, and on top of it (or in its reservation) the night's run.
+      parts.push(area([[X(0), Y(0)], ...pts.map((p) => [X(p.t), Y(p.prod)] as const), [X(24), Y(pts[0].prod)], [X(24), Y(0)]], COL.request, 0.32));
       const base = (p: NightPoint) => (o.preemptible ? p.prod : 0);
-      const upper = pts.map((p) => `${X(p.t).toFixed(1)},${Y(base(p) + p.batch).toFixed(1)}`).join(' ');
-      const lower = [...pts].reverse().map((p) => `${X(p.t).toFixed(1)},${Y(base(p)).toFixed(1)}`).join(' ');
-      parts.push(svg('polygon', { points: `${upper} ${lower}`, fill: tint(COL.model, 0.75) }));
-      if (!o.preemptible) parts.push(line(X(0), Y(RESERVED), X(24), Y(RESERVED), COL.model, 1, { 'stroke-dasharray': '4 3' }), small(X(24) - 4, Y(RESERVED) - 4, 'reserved all day', { anchor: 'end', fill: COL.model }));
-      parts.push(line(x0, Y(CLUSTER), x1, Y(CLUSTER), COL.ink, 1), small(x0 + 4, Y(CLUSTER) - 5, `the cell: ${count(CLUSTER)} cores`, { soft: true }));
-      parts.push(line(x0, y1, x1, y1, COL.ink, 1));
-      for (let h = 0; h <= 24; h += 3) parts.push(small(X(h), y1 + 14, clockAt(h), { anchor: 'middle', soft: true }));
-      parts.push(line(X(DEADLINE_H), y0, X(DEADLINE_H), y1, COL.clock, 1.6, { 'stroke-dasharray': '5 3' }), small(X(DEADLINE_H) - 4, y0 + 14, 'results due', { anchor: 'end', fill: COL.clock, bold: true, halo: COL.paper }));
+      parts.push(area([...pts.map((p) => [X(p.t), Y(base(p) + p.batch)] as const), ...[...pts].reverse().map((p) => [X(p.t), Y(base(p))] as const)], COL.model, 0.82));
+      if (!o.preemptible) parts.push(line(X(0), Y(RESERVED), X(24), Y(RESERVED), COL.model, 1.6, { 'stroke-dasharray': '5 4' }), LOOK.ink(X(24) - 5, Y(RESERVED) - 6, 'reserved', { anchor: 'end', color: deep('model') }), LOOK.ink(X(24) - 5, Y(RESERVED) + 15, 'all day', { anchor: 'end', color: deep('model') }));
+      parts.push(line(x0, y1, x1, y1, TONE.ink, 1.3), LOOK.ink(12, 18, 'Cores in use'), LOOK.soft(388, 18, `the cell has ${count(CLUSTER)}`, { anchor: 'end' }));
+      for (let h = 0; h <= 24; h += 6) parts.push(line(X(h), y1, X(h), y1 + 5, TONE.ink, 1.3), LOOK.soft(X(h), y1 + 18, clockAt(h), { anchor: h === 24 ? 'end' : 'middle' }));
+      parts.push(line(X(DEADLINE_H), y0 - 8, X(DEADLINE_H), y1, TONE.ink, 1.3, { 'stroke-dasharray': '5 4' }), LOOK.ink(X(DEADLINE_H), y0 - 11, `results due ${clockAt(DEADLINE_H)}`, { anchor: 'middle' }));
       if (Number.isFinite(n.finish)) {
-        const late = n.finish > DEADLINE_H;
-        parts.push(line(X(n.finish), y0 + 16, X(n.finish), y1, late ? COL.error : COL.answer, 2), small(X(n.finish) + 4, y0 + 26, `done ${clockAt(n.finish)}`, { bold: true, fill: late ? COL.error : COL.answer }));
+        const hue = n.finish > DEADLINE_H ? 'error' : 'good';
+        const near = n.finish < 5;
+        const left = n.finish > 16;
+        parts.push(line(X(n.finish), y0 + 12, X(n.finish), y1, COL[hue], 2.6), LOOK.ink(X(n.finish) + (left ? -6 : 6), y0 + 22, `done ${clockAt(n.finish)}`, { anchor: left ? 'end' : 'start', color: deep(hue), edge: '#eef3f7', as: near ? 'name' : 'title' }));
       }
-      parts.push(svg('rect', { x: x0, y: y1 + 24, width: 10, height: 10, fill: tint(COL.request, 0.35) }), small(x0 + 14, y1 + 33, 'production serving users'));
-      parts.push(svg('rect', { x: x0 + 190, y: y1 + 24, width: 10, height: 10, fill: tint(COL.model, 0.75) }), small(x0 + 204, y1 + 33, 'the nightly simulation run'));
-      parts.push(small(8, (y0 + y1) / 2, 'cores', { soft: true }));
-      redraw(g, ...parts);
+      parts.push(...key(x0, 240, 'production serving users', tint(COL.request, 0.4)), ...key(x0 + 172, 240, 'the nightly simulation run', COL.model));
       const share = n.used ? n.wasted / n.used : 0;
+      redraw(g, ...parts);
       f.readout.textContent = [
         Number.isFinite(n.finish) ? `Done at ${clockAt(n.finish)}${n.finish > DEADLINE_H ? `, ${count((n.finish - DEADLINE_H) * 60)} minutes after the results were due` : ', in time for the morning'}.` : 'Not done within 24 hours: tonight\'s run collides with tomorrow\'s.',
         `${count(n.used)} core-hours used, ${Math.round(share * 100)}% of them wasted on start-up, checkpoints and work lost to preemption.`,
         `Cost about $${count(n.cost)} a night${o.preemptible ? ' at batch prices' : ' for 4,000 cores reserved all day at production prices'}.`,
-      ].join('\n');
+      ].join(' ');
       if (o.preemptible && n.finish <= DEADLINE_H && share < 0.1) t.done();
     };
     const prio = named(pick(['Reserve 4,000 cores', 'Batch, preemptible'], 0, (i) => { o.preemptible = i === 1; paint(); }), 'Capacity:');

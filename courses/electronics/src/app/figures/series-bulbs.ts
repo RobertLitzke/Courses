@@ -4,7 +4,7 @@
 // all three stretches of copper, while the volts step down at each bulb and
 // the bulb with more resistance takes the larger step and glows brighter.)
 //
-// A playground with no guess. The parts are not to scale and the lights
+// A playground with no guess. The parts are not to scale and the marks
 // on the copper are slowed down to be seen, as the caption says.
 
 import { redraw } from 'didactics/draw';
@@ -13,11 +13,12 @@ import type { Part } from 'circuit-kit/parts';
 import { solve } from 'circuit-kit/solve';
 import { stage, stir, type Stage } from '../../../../../models/diagram-art/src/stage';
 import { wire } from '../circuit/build';
+import { currents } from '../circuit/current';
 import { amps, ohms, volts } from '../circuit/units';
 import { figure, slider } from './kit';
 import { frame } from 'didactics/figure';
 import { LOOK, voltWord } from './look';
-import { AT, board, H, RUNS, scene, stream, W, type Lit } from './series-bulbs-art';
+import { AT, board, H, RUNS, scene, W, type Lit } from './series-bulbs-art';
 
 const TOP_VOLTS = 9;
 /** Volts to two places and never in millivolts, so the stretches compare at a glance. */
@@ -31,17 +32,17 @@ export const seriesBulbsFigure = figure(['reveal'], (ctx, t) => {
 
   let lit: Lit = { v: [9, 4.5, 0], top: TOP_VOLTS, a: 0, b: 0 };
   let i = 0;
-  let run = 0;
   const art: Stage = stage(W, H, (c) => {
     art.still(c, 'board', board);
     art.still(c, 'scene', (k) => scene(k, lit), { key: `${bat.volts}/${a.ohms}/${b.ohms}` });
-    stream(c, run, i > 0);
   }, 0.5);
   const f = frame({ drawing: art.node, lines: 4 });
   const words = svg('g');
-  art.svg.append(words);
-  // 60 units a second at 150 mA: twice the current, twice the speed.
-  const current = stir(art.node, ctx, (dt) => { run += dt * i * 400; art.flow(); }, 6);
+  // 180 units a second at 150 mA: twice the current, twice the speed.
+  const marks = currents(RUNS, { edge: LOOK.dusk[1], lit: true });
+  const flow = (dt: number) => marks.run(dt, () => i * 1200);
+  art.svg.append(marks.node, words);
+  const current = stir(art.node, ctx, flow, 6);
 
   const paint = () => {
     const s = solve(parts);
@@ -62,6 +63,7 @@ export const seriesBulbsFigure = figure(['reveal'], (ctx, t) => {
       }),
       LOOK.cream(34, 208, '+', { as: 'title', anchor: 'middle' }), LOOK.cream(34, 257, '−', { as: 'title', anchor: 'middle' }));
     art.paint();
+    flow(0);
     current.wake();
 
     const [va, vb] = [s.v['a-in'] - s.v.mid, s.v.mid2 - s.v['b-out']];

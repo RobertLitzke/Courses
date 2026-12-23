@@ -4,10 +4,12 @@
 // from plants that survived on the same rock. A model.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, player, slider } from './kit';
-
-const W = 400;
+import { redraw } from 'didactics/draw';
+import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
+import { PACE } from '../../../../models/diagram-art/src/traffic';
+import { COL, figure, frame, player, slider } from './kit';
+import { LOOK } from './look';
+import { H, levelY, paintShore, ROCK, W } from './shore-art';
 
 /** How a band's young reach bare rock: from far off in the plankton, or only from survivors nearby. */
 type Spread = 'drift' | 'near';
@@ -43,78 +45,57 @@ export function bandAfter(b: (typeof BANDS)[number], uplift: number, years: numb
   return { survivors, cover: Math.min(1, kept + crept / thick) };
 }
 
+/** What each band is called beside the rock. */
+const SHORT = ['black lichen', 'barnacles', 'mussels', 'red algae', 'kelp'] as const;
+
 export const liftFigure = figure(['both'], (ctx, t) => {
-  const f = frame(W, 250, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let uplift = 3;
   let years = 0;
+  let run = 0;
   const seen = { small: false, large: false };
-  const top = 7.5;
-  const bottom = -1.4;
-  const Y = (h: number) => 16 + ((top - h) / (top - bottom)) * 214;
-  const x0 = 70;
-  const w = 120;
+  const art: Stage = stage(W, H, (c) => paintShore(c, art, { uplift, years, run, bands: BANDS.map((b) => ({ ...b, ...bandAfter(b, uplift, years) })) }));
+  const f = frame({ drawing: art.node, lines: 4 });
+  const flow = stir(art.node, ctx, (dt) => { run += dt * PACE; art.flow(); }, 1.6);
+  const [blue, gold] = ['#a9dcf5', '#ffd79a'];
+  const g = svg('g');
+  art.svg.append(g);
   const paint = () => {
-    const parts: SVGElement[] = [];
-    parts.push(svg('rect', { x: 0, y: Y(0), width: W, height: 230 - Y(0), fill: COL.water, opacity: 0.16 }));
-    parts.push(line(0, Y(0), W, Y(0), COL.sea, 1.2, { 'stroke-dasharray': '5 3' }), small(6, Y(0) - 4, 'lowest tides', { soft: true }));
-    parts.push(line(0, Y(2.6), W, Y(2.6), COL.sea, 1, { 'stroke-dasharray': '1 3' }), small(6, Y(2.6) - 4, 'high tide', { soft: true }));
-    parts.push(svg('rect', { x: x0, y: Y(top), width: w, height: Y(bottom) - Y(top), fill: COL.rock, rx: 4 }));
-    // The dead: everything lifted above its own band's top, bleached, fading over the years as storms scour it.
-    const fade = Math.max(0.15, 1 - years / 5);
-    for (const b of BANDS) {
-      const deadLo = Math.max(b.lo + uplift, b.hi);
-      const deadHi = b.hi + uplift;
-      if (uplift > 0 && deadHi > deadLo) parts.push(svg('rect', { x: x0, y: Y(deadHi), width: w, height: Y(deadLo) - Y(deadHi), fill: COL.dead, opacity: fade }));
-    }
-    // The living, at their proper heights: survivors, then the part filled again.
-    for (const b of BANDS) {
-      const s = bandAfter(b, uplift, years);
-      const h = b.hi - b.lo;
-      const filled = s.cover * h;
-      // Survivors sit at the bottom of the band's place; arrivals fill it from there for kelp, everywhere at once for drifters.
-      if (b.spread === 'near') {
-        if (s.survivors) parts.push(svg('rect', { x: x0, y: Y(s.survivors[1]), width: w, height: Y(s.survivors[1] - filled) - Y(s.survivors[1]), fill: b.color }));
-      } else {
-        parts.push(svg('rect', { x: x0, y: Y(b.hi), width: w, height: Y(b.lo) - Y(b.hi), fill: b.color, opacity: 0.12 + 0.88 * s.cover }));
-      }
-      parts.push(small(x0 + w + 10, Y((b.lo + b.hi) / 2) + 4, `${b.name}: ${Math.round(s.cover * 100)}%`));
-    }
-    parts.push(small(x0 + w / 2, 244, years === 0 ? 'the day after' : `${years.toFixed(0)} year${years >= 1.5 ? 's' : ''} after`, { anchor: 'middle' }));
-    parts.push(small(W - 8, 244, 'A model', { anchor: 'end', soft: true }));
-    redraw(g, ...parts);
-    if (!open()) return;
-    const kelp = bandAfter(BANDS[4], uplift, years);
-    const barn = bandAfter(BANDS[1], uplift, years);
-    f.readout.textContent = `Lifted ${uplift.toFixed(1)} m, ${years.toFixed(0)} years on. ` +
-      `Barnacles hold ${Math.round(barn.cover * 100)}% of their band, from larvae drifting in. ` +
+    art.paint();
+    const states = BANDS.map((b) => bandAfter(b, uplift, years));
+    const lifted = uplift > 0.05;
+    redraw(g,
+      LOOK.cream(12, 30, years < 0.5 ? 'The day after' : `Year ${years.toFixed(0)}`, { as: years < 0.5 ? 'title' : 'figure' }),
+      LOOK.cream(388, 24, `lifted ${uplift.toFixed(1)} m`, { anchor: 'end', as: 'title', color: gold }), LOOK.pale(388, 41, 'a model', { anchor: 'end' }),
+      // Where the tides reach now, and where the old high tide line has gone.
+      svg('path', { d: `M0,${levelY(2.6)}H${ROCK[1] + 12}`, stroke: blue, 'stroke-width': 1.3, 'stroke-dasharray': '6 4' }), LOOK.cream(6, levelY(2.6) + 15, 'high tide', { color: blue }),
+      LOOK.cream(6, levelY(0) - 6, 'low tide', { color: blue }),
+      ...(lifted ? [
+        svg('path', { d: `M${ROCK[0] - 10},${levelY(2.6)}V${levelY(2.6 + uplift) + 6}M${ROCK[0] - 15},${levelY(2.6 + uplift) + 9}l5,-9l5,9`, stroke: gold, 'stroke-width': 2.2, fill: 'none' }),
+        LOOK.cream(ROCK[0] - 18, Math.min(levelY(2.6 + uplift) + 26, levelY(2.6) - 7) - 14, 'old high', { anchor: 'end', color: gold }), LOOK.cream(ROCK[0] - 18, Math.min(levelY(2.6 + uplift) + 26, levelY(2.6) - 7), 'tide line', { anchor: 'end', color: gold })] : []),
+      // How much of each band's proper place is held again.
+      ...BANDS.flatMap((b, i) => {
+        const y = levelY((b.lo + b.hi) / 2);
+        const cover = states[i].cover;
+        return [
+          svg('path', { d: `M${ROCK[1] - 4},${y}H258`, stroke: LOOK.color.cream, 'stroke-width': 1.2, opacity: 0.8 }), svg('circle', { cx: ROCK[1] - 4, cy: y, r: 2.4, fill: LOOK.color.cream }),
+          LOOK.cream(263, y - 1, SHORT[i], {}), LOOK.cream(388, y - 1, `${Math.round(cover * 100)}%`, { anchor: 'end', color: cover > 0.995 ? '#c3e59a' : cover < 0.005 ? '#ffab97' : LOOK.color.cream }),
+          svg('rect', { x: 263, y: y + 4, width: 125, height: 4, rx: 2, fill: '#000', opacity: 0.4 }), svg('rect', { x: 263, y: y + 4, width: 125 * cover, height: 4, rx: 2, fill: cover > 0.995 ? '#c3e59a' : LOOK.color.cream })];
+      }));
+    const kelp = states[4];
+    const now = years < 0.5;
+    f.readout.textContent = `Lifted ${uplift.toFixed(1)} m, ${now ? 'the day after' : `${years.toFixed(0)} years on`}. Barnacles hold ${Math.round(states[1].cover * 100)}% of their band${now ? '' : ', from larvae drifting in'}. ` +
       (kelp.survivors
-        ? `Some kelp survived low on the rock and has spread back over ${Math.round(kelp.cover * 100)}% of its band.`
-        : 'Every kelp plant was lifted above its band and died; with no parents within reach, none has come back.');
+        ? now ? `Low on the rock some kelp is still under water, over ${Math.round(kelp.cover * 100)}% of its band.` : `Some kelp survived low on the rock and has spread back over ${Math.round(kelp.cover * 100)}% of its band.`
+        : 'Every kelp plant was lifted out of its band and died; with no parents near, none has come back.');
     if (years >= 5) {
       if (uplift < 1) seen.small = true;
       if (uplift >= 2) seen.large = true;
       if (seen.small && seen.large && t.goal === 'both') t.done();
     }
   };
-  const lift = slider('Lift', 0, 6, 0.1, uplift, (v) => `${v.toFixed(1)} m`, (v) => { uplift = v; years = 0; time.input.value = '0'; time.input.dispatchEvent(new Event('input')); paint(); }, 'rose');
-  const time = slider('Years after', 0, 6, 0.1, 0, (v) => `${v.toFixed(0)}`, (v) => { years = v; paint(); }, 'sea');
-  const play = player(time, ctx, { seconds: 8 });
-  f.controls.append(lift.node, time.node, play.node);
-  const open = guessFirst(t, f, {
-    ask: 'This shore is about to rise 3 m. Which band will be back at its proper height first?',
-    options: ['Barnacles', 'Mussels', 'Kelp'],
-    answer: 0,
-    why: [
-      'Right: barnacle larvae drift in from far along the coast, so the line re-forms in the first year.',
-      'Mussel larvae drift in too, but mussels take a few years to grow into a bed.',
-      'Kelp young settle within metres of a parent, and a 3 m lift kills every parent on this rock.',
-    ],
-    sliders: [lift, time],
-    buttons: [play.node as HTMLButtonElement],
-    after: () => paint(),
-  });
+  const lift = slider('Lift', 0, 6, 0.1, uplift, (v) => `${v.toFixed(1)} m`, (v) => { uplift = v; years = 0; time.input.value = '0'; time.input.dispatchEvent(new Event('input')); }, 'rose');
+  const time = slider('Years after', 0, 6, 0.1, 0, (v) => `${v.toFixed(0)}`, (v) => { years = v; paint(); if (v > 0) flow.wake(); }, 'sea');
+  f.controls.append(lift.node, player(time, ctx, { seconds: 6 }).node, time.node);
   paint();
   return f.node;
 });

@@ -15,7 +15,7 @@ import { hunt } from './bench';
 import { guess, meterFace, stars } from './guess';
 import { gauge } from './gauge';
 import { COL, figure, slider } from './kit';
-import { deep, INK, LOOK, pad, VELLUM } from './look';
+import { deep, INK, LOOK, pad } from './look';
 
 /** A cable's jacket along a run of wire, under the schematic: as thick as the cable, and redder the hotter it gets, 0 to 1. */
 function jacket(points: string) {
@@ -149,7 +149,7 @@ export const longWireFigure = figure(['pump'], (ctx, t) => {
     { part: back[3], path: [[xs[0], 200], [40, 200], [40, 150]] },
   ];
   // The colours run to the system voltage, so 12 V and 48 V both read from blue to orange.
-  const scale = { topVolts: 12, typicalAmps: 2, grounds: [[40, 200]] as [number, number][], dress: VELLUM };
+  const scale = { topVolts: 12, typicalAmps: 2, grounds: [[40, 200]] as [number, number][] };
   const sch: Schematic = schematic(ctx, places, scale);
   const face = meterFace(136, 94, 92);
   const jackets = [jacket('60,40 330,40 330,80'), jacket('330,150 330,200 60,200')];
@@ -229,7 +229,7 @@ export const fuseFigure = figure(['protect'], (ctx, t) => {
     { part: run, path: [[130, 34], [340, 34], [340, 80]] },
     { part: motor, path: [[340, 80], [340, 160]], tag: 'Motor', tagSide: 'left' },
     { part: back, path: [[340, 160], [340, 200], [40, 200], [40, 150]] },
-  ], { topVolts: 12, typicalAmps: 8, grounds: [[40, 200]], dress: VELLUM });
+  ], { topVolts: 12, typicalAmps: 8, grounds: [[40, 200]] });
   const scale = gauge({ x0: 92, x1: 292, y: 124, from: 4, to: 150, unit: 'A', marks: [5, 10, 20, 50, 100].map((a) => [a, `${a}`] as const), zone: { from: 20, to: 150, key: 'power' } });
   f.svg.append(...cable.map((c) => c.node), sch.node, LOOK.soft(238, 20, 'cable rated for 20 A', { anchor: 'middle' }), scale.node);
   const verdicts: Partial<Record<Trouble, boolean>> = {};
@@ -288,7 +288,7 @@ export const matchingFigure = figure(['peak'], (ctx, t) => {
     { part: w1, path: [[26, 90], [26, 40], [130, 40], [130, 80]] },
     { part: load, path: [[130, 80], [130, 160]] },
     { part: w2, path: [[130, 160], [130, 206], [26, 206], [26, 150]] },
-  ], { topVolts: 12, typicalAmps: 1.5, grounds: [[26, 206]], dress: VELLUM });
+  ], { topVolts: 12, typicalAmps: 1.5, grounds: [[26, 206]] });
   const RMAX = 20;
   const a = axes(LOOK, { x: 184, y: 40, w: 168, h: 160,
     up: { from: 0, to: 10, marks: [0, 5, 10] },

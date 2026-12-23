@@ -3,8 +3,11 @@
 // ocean water lifts the old water and a south wind brings it up.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { COL, axes, figure, frame, guessFirst, player, slider, tint, toggles, type FigureFactory } from './kit';
+import { arrow, redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, guessFirst, player, slider, toggles, type FigureFactory } from './kit';
+import { hachures, INK, LOOK, type Pt } from './look';
+import { box, patch, rule, run } from './pieces';
 
 const W = 400;
 
@@ -29,28 +32,41 @@ export function oxygenLeft(oIn: number, use: number, days: number): number {
   return Math.max(0, oIn - use * days);
 }
 
+// What it is for: work out that the deep water runs short of oxygen when it is
+// replaced more slowly than decay uses the oxygen up.
 const flushFigure = figure(['hypoxic'], (_ctx, t) => {
-  const f = frame(W, 210, 3);
+  const f = LOOK.frame(W, 238, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
+  const [green, red, blue] = [deep(COL.oxygen), deep(COL.bad), deep(COL.salt)];
   let q = 6000;
   let use = 0.03;
-  const ax = axes({ x: 44, y: 26, w: 336, h: 140, xmin: 0, xmax: 365, ymin: 0, ymax: 10, xticks: [0, 60, 120, 180, 240, 300, 365], yticks: [0, 2, 4, 6, 8, 10], xlabel: 'days since the water crossed the sill', ylabel: 'oxygen, mg/L', ink: COL.ink, grid: COL.grid });
+  const ax = axes(LOOK, { x: 36, y: 36, w: 346, h: 152, across: { from: 0, to: 365, marks: [0, 60, 120, 180, 240, 300, [360, '360']], name: 'days since the water crossed the sill' }, up: { from: 0, to: 10, marks: [0, 2, 4, 6, 8, 10] } });
   const paint = () => {
     const tau = residenceDays(VOLUME_KM3, q);
     const left = oxygenLeft(O_IN, use, tau);
-    const pts: [number, number][] = [];
-    for (let d = 0; d <= 365; d += 5) pts.push([d, oxygenLeft(O_IN, use, d)]);
-    const tx = Math.min(365, tau);
     const shown = tau <= 365;
+    const end = Math.min(365, tau);
+    const line = (from: number, to: number): Pt[] => {
+      const empty = O_IN / use;
+      return [from, ...(empty > from && empty < to ? [empty] : []), to].map((d) => [d, oxygenLeft(O_IN, use, d)] as Pt);
+    };
+    const flip = ax.X(end) > 225;
     redraw(g,
-      svg('rect', { x: ax.X(0), y: ax.Y(HYPOXIC), width: ax.o.w, height: ax.Y(0) - ax.Y(HYPOXIC), fill: tint(COL.bad, 0.12) }),
-      small(ax.X(365) - 4, ax.Y(0) - 5, 'hypoxic', { anchor: 'end', fill: COL.bad, bold: true }),
-      ...ax.parts,
-      ax.path(pts, COL.oxygen, 2.5),
-      line(ax.X(tx), ax.Y(0), ax.X(tx), ax.Y(10), COL.flow, 1.2, { 'stroke-dasharray': '4 3' }),
-      svg('circle', { cx: ax.X(tx), cy: ax.Y(shown ? left : oxygenLeft(O_IN, use, 365)), r: 5, fill: left < HYPOXIC ? COL.bad : COL.oxygen, stroke: COL.paper, 'stroke-width': 1.5 }),
-      small(Math.min(ax.X(tx) + 5, 372), ax.Y(10) + 10, shown ? `replaced after ${Math.round(tau)} days` : 'replaced after more than a year', { anchor: ax.X(tx) > 260 ? 'end' : undefined, fill: COL.flow, bold: true }),
+      ink(12, 21, 'Oxygen in the deep water, mg/L'),
+      ...ax.ground,
+      box(ax.X(0), ax.Y(HYPOXIC), 346, ax.Y(0) - ax.Y(HYPOXIC), COL.bad, { opacity: 0.15 }),
+      rule(ax.X(0), ax.Y(HYPOXIC), ax.X(365), ax.Y(HYPOXIC), red, 1.2, { 'stroke-dasharray': '5 3' }),
+      ink(end > 200 ? ax.X(0) + 6 : ax.X(365) - 5, ax.Y(HYPOXIC) + 14, 'hypoxic, below 2', { anchor: end > 200 ? 'start' : 'end', color: red }),
+      ax.between(line(0, end), [[0, 0], [end, 0]], COL.oxygen, 0.16),
+      ax.curve(line(0, end), green, 2.8),
+      ...(shown ? [ax.curve(line(end, 365), green, 1.4, '3 4')] : []),
+      ...(end > 100 ? [soft(ax.X(0) + 14, ax.Y(O_IN) - 3, 'arrives with 7')] : []),
+      rule(ax.X(end), ax.Y(0), ax.X(end), ax.Y(10), blue, 1.4, { 'stroke-dasharray': '5 3' }),
+      ink(ax.X(end) + (flip ? -7 : 7), ax.Y(10) + 13, shown ? `replaced after ${Math.round(tau)} days` : 'not replaced within a year', { anchor: flip ? 'end' : 'start', color: blue }),
+      ax.dot(end, oxygenLeft(O_IN, use, end), left < HYPOXIC ? red : green, 6),
+      ink(ax.X(end) + (flip ? -9 : 10), Math.min(ax.Y(oxygenLeft(O_IN, use, end)) - 8, ax.Y(0) - 8), `${oxygenLeft(O_IN, use, end).toFixed(1)} left`, { anchor: flip ? 'end' : 'start', color: left < HYPOXIC ? red : green, edge: LOOK.paper[0] }),
     );
     const months = tau / 30.4;
     const say = tau < 45 ? `${Math.round(tau)} days` : tau < 365 ? `about ${months.toFixed(1)} months` : `about ${(tau / 365).toFixed(1)} years`;
@@ -166,88 +182,97 @@ const mix = (a: string, b: string, k: number) => {
 };
 export const oxygenColor = (o: number) => (o < 3 ? mix(COL.bad, '#f3eedc', o / 3) : mix('#f3eedc', COL.oxygen, (o - 3) / 5.5));
 
+
+// What it is for: work out that new water arriving along the floor lifts the
+// old, oxygen-poor water toward the fish, and that a south wind then brings it
+// up where they are. Oxygen is laid in flat steps of 1 mg/L; the chart in the
+// rock keeps what the fish at the surface have had to breathe.
 const yearFigure = figure(['kill'], (ctx, t) => {
-  const H = 242;
-  const f = frame(W, H, 3);
-  const X0 = 30;
-  const X1 = 390;
-  const Y0 = 52;
-  const DEPTH = 190;
-  const SCALE = 150 / DEPTH;
-  const NX = 45;
-  const NZ = 38;
+  const H = 296;
+  const f = LOOK.frame(W, H, 4, LOOK.dusk);
+  const { cream, pale } = LOOK;
+  const [X0, X1, Y0, DEPTH, SCALE] = [8, 392, 66, 190, 0.62];
+  const [NX, NZ] = [96, 95];
   const xs = (x: number) => X0 + x * (X1 - X0);
   const ys = (z: number) => Y0 + z * SCALE;
-  const cells = svg('g', { 'shape-rendering': 'crispEdges' });
-  const rects: SVGElement[][] = [];
-  for (let i = 0; i < NX; i++) {
-    rects.push([]);
-    for (let j = 0; j < NZ; j++) {
-      const r = svg('rect', { x: xs(i / NX), y: ys((j * DEPTH) / NZ), width: (X1 - X0) / NX + 0.4, height: (DEPTH / NZ) * SCALE + 0.4 });
-      rects[i].push(r);
-      cells.append(r);
-    }
-  }
-  const bedPts: string[] = [];
-  for (let k = 0; k <= 60; k++) bedPts.push(`${xs(k / 60)},${ys(bedDepth(k / 60))}`);
-  const floor = svg('polygon', { points: `${xs(0)},${ys(DEPTH) + 2} ${bedPts.join(' ')} ${xs(1)},${ys(DEPTH) + 2}`, fill: COL.rock });
-  const key: SVGElement[] = [small(X0, H - 8, 'Oxygen, mg/L', { bold: true })];
-  [0, 2, 4, 6, 8].forEach((o, i) => {
-    const kx = 120 + i * 46;
-    key.push(svg('rect', { x: kx, y: H - 17, width: 14, height: 11, fill: oxygenColor(o), stroke: COL.grid }), small(kx + 18, H - 8, String(o)));
-  });
-  const places = [
-    small(xs(PLACES.sill), Y0 - 6, 'Sill', { anchor: 'middle', soft: true }),
-    small(xs(PLACES.hoodsport), Y0 - 6, 'Hoodsport', { anchor: 'middle', soft: true }),
-    small(xs(PLACES.lynch) - 2, Y0 - 6, 'Lynch Cove', { anchor: 'end', soft: true }),
-    small(X0, 16, '◀ North', { soft: true }),
-    small(X1, 16, 'South ▶', { anchor: 'end', soft: true }),
-  ];
+  const steps = Array.from({ length: 10 }, (_, o) => svg('path', { fill: oxygenColor(o + 0.5) }));
+  const low = svg('path', { fill: 'none', stroke: '#7d1512', 'stroke-width': 1.6 });
+  const water = svg('g', { 'shape-rendering': 'crispEdges' }, ...steps, low);
+  const bed: Pt[] = [];
+  for (let k = 0; k <= 80; k++) bed.push([xs(k / 80), ys(bedDepth(k / 80))]);
   const live = svg('g');
-  f.svg.append(cells, floor, ...places, ...key, live);
+  const bedAt = (x: number) => ys(bedDepth(clamp01((x - X0) / (X1 - X0))));
+  const chart = axes(LOOK, { dusk: true, x: 34, y: 230, w: 354, h: 44, across: { from: 0, to: 52, marks: [2, 6.3, 10.7, 15, 19.5, 23.8, 28.2, 32.5, 37, 41.2, 45.5, 50].map((w, i) => [w, 'JFMAMJJASOND'[i]] as const) }, up: { from: 0, to: 10, marks: [[0, '0'], [9, '9']] } });
+  f.svg.append(water,
+    patch([[0, H], [0, bed[0][1]], ...bed, [W, bed[80][1]], [W, H]], '#33545a'), hachures(bedAt, 4, 396, { color: INK.pale, every: 7, long: 8 }), run([[0, bed[0][1]], ...bed, [W, bed[80][1]]], INK.cream, 1.3),
+    ...[50, 100, 150].map((z) => pale(394, ys(z) + (z < 60 ? 15 : 4), `${z} m`, { anchor: 'end' })),
+    // The key lies in the rock under the sill and the south end.
+    cream(xs(0.02), 210, 'oxygen, mg/L'),
+    ...Array.from({ length: 9 }, (_, o) => box(108 + o * 21, 200, 21, 12, oxygenColor(o + 0.5))),
+    ...[0, 2, 4, 6, 8].map((o) => svg('path', { d: `M${108 + o * 21},200v15`, stroke: INK.cream, 'stroke-width': 0.8 })),
+    ...[0, 2, 4, 6, 8].map((o) => pale(110 + o * 21, 211, `${o}`, { color: o < 2 ? '#ffffff' : INK.ink })),
+    pale(304, 210, 'red line: 2'),
+    live);
   let week = 0;
   let inflow = true;
   let wind = false;
-  const fish = (x: number, y: number, dead: boolean) => svg('g', { transform: `translate(${x} ${y})${dead ? ' scale(1 -1)' : ''}` },
-    svg('ellipse', { cx: 0, cy: 0, rx: 5, ry: 2.4, fill: dead ? COL.bad : COL.ink }),
-    svg('path', { d: 'M 4.5 0 l 4 -2.6 l 0 5.2 z', fill: dead ? COL.bad : COL.ink }));
-  const paint = () => {
+  const fish = (x: number, y: number, dead: boolean) => svg('path', {
+    d: 'M-8,0C-4,-5 4,-4.6 7,-0.6L12,-4.6V4.6L7,0.8C4,4.6 -4,5 -8,0Z',
+    transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})${dead ? ' scale(1 -1) rotate(8)' : ''}`,
+    fill: dead ? '#ffd9d2' : INK.ink, stroke: dead ? COL.bad : '#ffffff', 'stroke-width': dead ? 1.8 : 1,
+  });
+  const band = () => {
+    const d = Array.from({ length: 10 }, () => '');
+    const [cw, ch] = [(X1 - X0) / NX, (DEPTH / NZ) * SCALE];
+    let edge = '';
     for (let i = 0; i < NX; i++) {
-      const x = (i + 0.5) / NX;
-      for (let j = 0; j < NZ; j++) {
-        const z = ((j + 0.5) * DEPTH) / NZ;
-        rects[i][j].setAttribute('fill', oxygenColor(oxygenAt(x, z, week, inflow, wind)));
+      const x = X0 + i * cw;
+      let from = 0;
+      let was = -1;
+      for (let j = 0; j <= NZ; j++) {
+        const o = j === NZ ? -2 : Math.min(9, Math.floor(oxygenAt((i + 0.5) / NX, ((j + 0.5) * DEPTH) / NZ, week, inflow, wind)));
+        if (o === was) continue;
+        if (was >= 0) d[was] += `M${x.toFixed(1)},${(Y0 + from * ch).toFixed(1)}h${(cw + 0.3).toFixed(1)}v${((j - from) * ch + 0.3).toFixed(1)}h${(-cw - 0.3).toFixed(1)}z`;
+        if (was >= 0 && o >= 0 && was < HYPOXIC !== o < HYPOXIC && ys((j * DEPTH) / NZ) < ys(bedDepth((i + 0.5) / NX))) edge += `M${x.toFixed(1)},${(Y0 + j * ch).toFixed(1)}h${cw.toFixed(1)}`;
+        was = o;
+        from = j;
       }
     }
+    steps.forEach((p, i) => p.setAttribute('d', d[i] || 'M0,0'));
+    low.setAttribute('d', edge || 'M0,0');
+  };
+  const paint = () => {
+    band();
     const surf = southSurface(week, inflow, wind);
     const squeezed = inflow && underLid(week, true) < 3;
     const kill = surf < HYPOXIC;
     // Where the fish at Hoodsport can be: the deepest water with 4 mg/L or more, near the top.
     let deep = 0;
     for (let z = 1; z < 40; z += 1) if (oxygenAt(PLACES.hoodsport, z, week, inflow, wind) >= 4) deep = z; else break;
-    const fy = kill ? Y0 + 3 : ys(Math.min(24, Math.max(2, deep * 0.6)));
-    const parts: SVGElement[] = [
-      label(W / 2, 16, `${monthOf(week)}, week ${Math.floor(week) + 1}`, { anchor: 'middle', bold: true }),
-      line(X0, Y0, X1, Y0, COL.salt, 1.2),
-      fish(xs(0.68), fy, kill), fish(xs(0.74), fy + (kill ? 0 : 4), kill), fish(xs(0.79), fy - (kill ? 0 : 2), kill),
-    ];
+    const fy = kill ? Y0 + 2 : ys(Math.min(32, Math.max(9, deep * 0.7)));
     const coming = inflow && week >= 30.5 && week <= 38;
-    if (coming) {
-      parts.push(
-        svg('path', { d: `M ${xs(0.005)} ${ys(48)} L ${xs(0.06)} ${ys(48)} Q ${xs(0.12)} ${ys(70)} ${xs(0.2)} ${ys(130)}`, fill: 'none', stroke: COL.salt, 'stroke-width': 3, 'marker-end': '' }),
-        svg('path', { d: `M ${xs(0.2) - 6} ${ys(124)} L ${xs(0.2) + 1} ${ys(132)} L ${xs(0.2) + 4} ${ys(122)} z`, fill: COL.salt }),
-        small(xs(0.13), ys(150), 'dense inflow', { anchor: 'middle', fill: COL.paper, bold: true }),
-      );
-    }
     const blow = wind ? windAt(week) : 0;
-    if (blow > 0.05) {
-      parts.push(
-        line(xs(0.86), Y0 - 18, xs(0.56), Y0 - 18, COL.wind, 2.5),
-        svg('path', { d: `M ${xs(0.56)} ${Y0 - 18} l 7 -4 l 0 8 z`, fill: COL.wind }),
-        small(xs(0.58), Y0 - 24, 'south wind', { fill: COL.wind, bold: true }),
-      );
-    }
-    redraw(live, ...parts);
+    const past: Pt[] = [];
+    for (let w = 0; w <= week; w += 0.5) past.push([w, southSurface(w, inflow, wind)]);
+    past.push([week, surf]);
+    redraw(live,
+      cream(200, 21, `${monthOf(week)}, week ${Math.floor(week) + 1}`, { as: 'title', anchor: 'middle' }),
+      pale(8, 21, '◀ north'), pale(392, 21, 'south ▶', { anchor: 'end' }),
+      cream(xs(PLACES.sill), Y0 - 10, 'sill', { anchor: 'middle' }), cream(xs(PLACES.hoodsport), Y0 - 10, 'Hoodsport', { anchor: 'middle' }), cream(392, Y0 - 10, 'Lynch Cove', { anchor: 'end' }),
+      rule(0, Y0, W, Y0, '#e3f4f2', 1.6),
+      ...[[0.665, 0], [0.735, 5], [0.8, -1]].map(([x, dy]) => fish(xs(x), fy + (kill ? 0 : dy), kill)),
+      ...(coming ? [
+        svg('path', { d: `M${xs(0)},${ys(38)}L${xs(0.055)},${ys(40)}Q${xs(0.13)},${ys(66)} ${xs(0.19)},${ys(118)}`, fill: 'none', stroke: '#083445', 'stroke-width': 3.4 }),
+        arrow(xs(0.185), ys(113), xs(0.215), ys(134), '#083445', 3.4),
+        cream(xs(0.25), ys(152), 'dense inflow', { color: '#062732' }),
+        ...(week > 31.5 ? [0.36, 0.5, 0.64].map((x) => arrow(xs(x), ys(112), xs(x), ys(78), '#083445', 2.2)) : []),
+      ] : []),
+      ...(blow > 0.05 ? [arrow(xs(0.6), Y0 - 24, xs(0.32), Y0 - 24, '#a5d6a0', 3), cream(xs(0.3), Y0 - 9, 'south wind', { color: '#a5d6a0' })] : []),
+      ...chart.ground,
+      cream(34, 226, "mg/L at the south end's surface"),
+      rule(34, chart.Y(HYPOXIC), 388, chart.Y(HYPOXIC), '#ff9d8c', 1.1, { 'stroke-dasharray': '4 3' }),
+      chart.curve(past, '#8fe0a8', 2.2), chart.dot(week, surf, kill ? '#ff9d8c' : '#8fe0a8', 4.2),
+    );
     if (!open()) return;
     f.readout.textContent = kill
       ? `The south wind has pushed the surface layer north, and the lifted old water wells up at the south end: ${surf.toFixed(1)} mg/L at the surface. The fish have nowhere to go.`
@@ -267,7 +292,7 @@ const yearFigure = figure(['kill'], (ctx, t) => {
     if (kill && t.goal === 'kill') t.done();
   };
   const tg = toggles(['Dense inflow', 'South wind'], [inflow, wind], (on) => { inflow = on[0]; wind = on[1]; paint(); });
-  const wk = slider('Week', 0, 52, 0.25, week, (v) => monthOf(v).slice(0, 3), (v) => { week = v; paint(); }, 'ink');
+  const wk = slider('Week', 0, 52, 0.25, week, (v) => monthOf(v).slice(0, 3), (v) => { week = v; paint(); }, 'moon');
   const play = player(wk, ctx, { seconds: 16 });
   const row = document.createElement('div');
   row.className = 'fig-row';

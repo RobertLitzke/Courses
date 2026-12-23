@@ -1,26 +1,24 @@
 // Lesson 7, curved lines: the diode's bent current curve and how it moves
 // with temperature, the resistor that keeps an LED alive, a diode guarding
-// against a battery put in backwards, a rectifier and its reservoir
-// capacitor, diodes clipping a signal, and an LED put in the wrong way round.
+// against a battery put in backwards, and an LED put in the wrong way round. The
+// rectifier and the clipper are in rectifier.ts.
 
 import { el, svg } from 'didactics/dom';
-import { redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { e12, type DiodeKind, type Part } from 'circuit-kit/parts';
 import { solve } from 'circuit-kit/solve';
 import { wire } from '../circuit/build';
 import { schematic } from '../circuit/schematic';
 import { amps, ohms, si, volts, watts } from '../circuit/units';
 import { hunt } from './bench';
+import { chipRow } from './chips';
 import { guess, stars } from './guess';
 import { axes } from '../../../../../models/diagram-art/src/axes';
 import { gauge } from './gauge';
-import { COL, figure, frame, slider } from './kit';
-import { deep, INK, LOOK, pad, trace, VELLUM } from './look';
-import { capture, scope } from './scope';
+import { COL, figure, slider } from './kit';
+import { deep, INK, LOOK, pad, trace } from './look';
 
-const IN = '#5b9bd5';
-
-const NAMES: Record<DiodeKind, string> = {
+export const NAMES: Record<DiodeKind, string> = {
   silicon: 'Silicon',
   germanium: 'Germanium',
   schottky: 'Schottky',
@@ -36,14 +34,6 @@ const TRACE: Record<DiodeKind, string> = {
   'led-green': '#2fbf4a',
   'led-blue': '#3a6ff0',
 };
-
-/** A row of chips, one picked, which calls `pick` with the chosen value. */
-function chipRow<T>(values: readonly T[], show: (v: T) => string, at: () => T, pick: (v: T) => void): HTMLElement {
-  const row = el('div.chips', { style: 'margin: 4px 0 8px' });
-  const paint = () => row.replaceChildren(...values.map((v) => el('button.chip', { type: 'button', className: v === at() ? 'chip on' : 'chip', onclick: () => { pick(v); paint(); } }, show(v))));
-  paint();
-  return row;
-}
 
 // ---------------------------------------------------------------------------
 // The curve: a diode's current against the voltage across it, and how it moves with temperature.
@@ -76,14 +66,14 @@ export const diodeIvFigure = figure(['curves'], (ctx, t) => {
   const w2 = wire('w2', 'd-out', 'gnd');
   const parts: Part[] = [sup, guard, d, w2];
   const holder = svg('g');
-  let sch = schematic(ctx, [], { topVolts: 4, typicalAmps: 0.01, dress: VELLUM });
+  let sch = schematic(ctx, [], { topVolts: 4, typicalAmps: 0.01 });
   const build = () => {
     sch = schematic(ctx, [
       { part: sup, path: [[24, 110], [24, 170]] },
       { part: guard, path: [[24, 110], [24, 62], [98, 62], [98, 88]], tag: '10 Ω', tagSide: 'right' },
       { part: d, path: [[98, 88], [98, 168]] },
       { part: w2, path: [[98, 168], [98, 226], [24, 226], [24, 170]] },
-    ], { topVolts: 4, typicalAmps: 0.01, grounds: [[24, 226]], dress: VELLUM });
+    ], { topVolts: 4, typicalAmps: 0.01, grounds: [[24, 226]] });
     holder.replaceChildren(sch.node);
   };
   build();
@@ -201,7 +191,7 @@ export const ledResistorFigure = figure(['design'], (ctx, t) => {
     { part: r, path: [[150, 42], [230, 42], [306, 42], [306, 84]] },
     { part: led, path: [[306, 84], [306, 164]] },
     { part: w2, path: [[306, 164], [306, 206], [30, 206], [30, 154]] },
-  ], { topVolts: 9, typicalAmps: 0.015, grounds: [[30, 206]], dress: VELLUM });
+  ], { topVolts: 9, typicalAmps: 0.015, grounds: [[30, 206]] });
   // Where the current falls against the 10 to 20 mA the LED wants.
   const scale = gauge({ x0: 84, x1: 254, y: 138, from: 0.001, to: 0.2, unit: 'mA', marks: [1, 5, 10, 20, 50, 100].map((a) => [a / 1000, `${a}`] as const), zone: { from: 0.01, to: 0.02, key: 'good' } });
   const live = svg('g');
@@ -259,7 +249,7 @@ export const reverseFigure = figure(['protect'], (ctx, t) => {
   let kind: Guard = 'none';
   let backwards = false;
   const holder = svg('g');
-  let sch = schematic(ctx, [], { topVolts: 9, typicalAmps: 0.009, dress: VELLUM });
+  let sch = schematic(ctx, [], { topVolts: 9, typicalAmps: 0.009 });
   const build = () => {
     const g = kind === 'none' ? wGuard : dGuard;
     sch = schematic(ctx, [
@@ -269,7 +259,7 @@ export const reverseFigure = figure(['protect'], (ctx, t) => {
       { part: g, path: [[110, 44], [200, 44], [282, 44], [282, 84]] },
       { part: pedal, path: [[282, 84], [282, 154]] },
       { part: w2, path: [[282, 154], [282, 206], [60, 206], [60, 154]] },
-    ], { topVolts: 9, typicalAmps: 0.009, grounds: [[60, 206]], dress: VELLUM });
+    ], { topVolts: 9, typicalAmps: 0.009, grounds: [[60, 206]] });
     holder.replaceChildren(sch.node);
   };
   const box = svg('rect', { x: 252, y: 76, width: 60, height: 86, rx: 7, stroke: INK, 'stroke-width': 1.6 });
@@ -311,118 +301,6 @@ export const reverseFigure = figure(['protect'], (ctx, t) => {
     chipRow([false, true], (b) => (b ? 'Battery in backwards' : 'Battery the right way'), () => backwards, (b) => { backwards = b; paint(); }),
     chipRow<Guard>(['none', 'silicon', 'schottky'], (g) => (g === 'none' ? 'No diode' : `${NAMES[g]} diode`), () => kind, (g) => { kind = g; paint(); }),
   );
-  paint();
-  return f.node;
-});
-
-// ---------------------------------------------------------------------------
-// A rectifier: AC in, a diode, and a reservoir capacitor.
-
-const WINDOW_RECT = 0.06;
-const RESERVOIRS = [0, 10e-6, 100e-6, 1000e-6];
-
-export const rectifierFigure = figure(['smooth'], (ctx, t) => {
-  const f = frame(400, 290, 4);
-  const ac = { id: 'ac', kind: 'source' as const, a: 'in', b: 'gnd', volts: 0, wave: { shape: 'sine' as const, amp: 12, hz: 50 } };
-  const d = { id: 'd', kind: 'diode' as const, a: 'in', b: 'out', model: 'silicon' as DiodeKind };
-  const cap = { id: 'cap', kind: 'capacitor' as const, a: 'out', b: 'cb', farads: 1e-12 };
-  const cw = wire('cw', 'cb', 'gnd');
-  const load = { id: 'load', kind: 'resistor' as const, a: 'out', b: 'lb', ohms: 1000 };
-  const lw = wire('lw', 'lb', 'gnd');
-  const parts: Part[] = [ac, d, cap, cw, load, lw];
-  const sch = schematic(ctx, [
-    { part: ac, path: [[40, 70], [40, 120]], tag: '12 V AC', tagSide: 'left' },
-    { part: d, path: [[40, 70], [40, 30], [110, 30], [150, 30], [200, 30]], tag: 'Diode', tagSide: 'right' },
-    { part: cap, path: [[200, 30], [200, 120]], tag: 'C', tagSide: 'left' },
-    { part: load, path: [[200, 30], [300, 30], [300, 120]], tag: '1 kΩ load', tagSide: 'left' },
-  ], { topVolts: 12, typicalAmps: 0.01, grounds: [[40, 120], [200, 120], [300, 120]] });
-  const scr = scope({ x: 14, y: 150, w: 372, h: 125, vmin: -13, vmax: 13, window: WINDOW_RECT });
-  f.svg.append(sch.node, scr.node);
-  let picked = 0;
-  let done = false;
-
-  const paint = () => {
-    cap.farads = picked || 1e-12;
-    const [vin, vout] = capture(parts, [(s) => s.v.in, (s) => s.v.out], { window: WINDOW_RECT, n: 240, settle: 0.1 });
-    scr.draw([{ volts: vout, colour: COL.voltage, label: 'out' }, { volts: vin, colour: IN, ghost: true }]);
-    sch.show(solve(parts, { t: 0.005 }));
-    const tail = vout.slice(80);
-    const ripple = Math.max(...tail) - Math.min(...tail);
-    f.readout.textContent = !picked
-      ? `The diode passes only the forward half of each wave, minus its 0.7 V drop, leaving bumps of DC that peak at ${volts(Math.max(...vout))} with nothing between them. Add a reservoir capacitor.`
-      : `The capacitor fills at each peak and feeds the load between them, so the output only sags by ${volts(ripple)} before the next peak tops it up. ` + (ripple < 0.5 ? 'The ripple is under 0.5 V, smooth enough to run a circuit.' : 'There is still a lot of ripple; a larger capacitor will hold the voltage up longer between peaks.');
-    if (picked && ripple < 0.5 && !done) {
-      done = true;
-      t.done();
-    }
-  };
-  f.controls.append(chipRow(RESERVOIRS, (v) => (v ? (v >= 1e-3 ? '1000 µF' : si(v, 'F')) : 'No capacitor'), () => picked, (v) => { picked = v; paint(); }));
-  paint();
-  return f.node;
-});
-
-// ---------------------------------------------------------------------------
-// Clipping: two diodes back to back across a signal.
-
-const WINDOW_CLIP = 0.01;
-
-export const clipperFigure = figure(['clip'], (ctx, t) => {
-  const f = frame(400, 290, 4);
-  const sig = { id: 'sig', kind: 'source' as const, a: 'in', b: 'gnd', volts: 0, wave: { shape: 'sine' as const, amp: 3, hz: 200 } };
-  const r = { id: 'r', kind: 'resistor' as const, a: 'in', b: 'out', ohms: 10000 };
-  const up: Extract<Part, { kind: 'diode' }> = { id: 'up', kind: 'diode', a: 'out', b: 'gnd', model: 'silicon' };
-  const down: Extract<Part, { kind: 'diode' }> = { id: 'down', kind: 'diode', a: 'dn', b: 'out', model: 'silicon' };
-  const wd = wire('wd', 'gnd', 'dn');
-  const parts: Part[] = [sig, r, up, down, wd];
-  const sch = schematic(ctx, [
-    { part: sig, path: [[40, 70], [40, 120]], tag: 'Signal', tagSide: 'left' },
-    { part: r, path: [[40, 70], [40, 30], [100, 30], [180, 30]], tag: '10 kΩ', tagSide: 'right' },
-    { part: up, path: [[180, 30], [180, 120]] },
-    { part: down, path: [[260, 120], [260, 30], [180, 30]] },
-    { part: wd, path: [[180, 120], [260, 120]] },
-  ], { topVolts: 3, typicalAmps: 0.0003, grounds: [[40, 120], [180, 120]] });
-  const scr = scope({ x: 14, y: 150, w: 372, h: 125, vmin: -4, vmax: 4, window: WINDOW_CLIP });
-  f.svg.append(sch.node, scr.node, small(275, 80, 'two diodes,', { soft: true }), small(275, 92, 'opposite ways', { soft: true }));
-  let guessed = false;
-  let fresh = false;
-  const tried = new Set<DiodeKind>();
-
-  const paint = () => {
-    if (!guessed) {
-      scr.hide('Guess first');
-      f.readout.textContent = 'A signal swinging 3 V each way, through a resistor, with two silicon diodes across the output: one pointing down to ground, one pointing up from it.';
-      return;
-    }
-    scr.hide(null);
-    const [vin, vout] = capture(parts, [(s) => s.v.in, (s) => s.v.out], { window: WINDOW_CLIP, n: 240 });
-    scr.draw([{ volts: vout, colour: COL.current, label: 'out' }, { volts: vin, colour: IN, ghost: true }]);
-    tried.add(up.model as DiodeKind);
-    f.readout.textContent =
-      (fresh ? `${q.reply()} ` : '') +
-      `${NAMES[up.model as DiodeKind]} diodes: the output stops at about ${volts(Math.max(...vout))} each way, wherever the diodes reach their knee, and the rest of the wave drops across the resistor. ` +
-      (tried.size < 3 ? 'Try the other kinds.' : 'Lower knees clip harder and sooner; higher knees let more through, louder.');
-    fresh = false;
-    if (tried.size >= 3) t.done();
-  };
-  const q = guess({
-    question: 'What comes out?',
-    options: ['The wave, cut flat at under a volt each way', 'The same wave, smaller', 'Only the top half'],
-    answer: 0,
-    replies: [
-      'Right: once the wave passes a diode’s knee, that diode conducts and holds it there, so both peaks are cut flat at under a volt.',
-      'A resistor divider scales the whole wave down, whereas diodes clamp the peaks once the signal reaches their knee.',
-      'A single diode clips only one half of the wave; the second diode, facing the opposite way, clips the other half too.',
-    ],
-    onLock: () => {
-      guessed = fresh = true;
-      kinds.style.display = '';
-      paint();
-    },
-  });
-  const kinds = chipRow<DiodeKind>(['silicon', 'germanium', 'led-red'], (m) => NAMES[m], () => up.model as DiodeKind, (m) => { up.model = down.model = m; paint(); });
-  kinds.style.display = 'none';
-  f.controls.append(q.node, kinds);
-  sch.show(solve(parts));
   paint();
   return f.node;
 });

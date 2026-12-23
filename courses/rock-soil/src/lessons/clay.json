@@ -105,7 +105,7 @@
         {
           "type": "interactive_diagram",
           "id": "leaching",
-          "caption": "A soil profile under more or less rain each year. White dots are lime; purple dots are calcium and magnesium held on the clay. A model of soils in similar silt; real soils vary with their parent material, slope and drainage.",
+          "caption": "A soil profile under more or less rain each year. White dots are lime; purple dots are calcium and magnesium held on the clay. A model of soils in similar silt; real soils vary with their parent material, slope and drainage. The line at the bottom places five parts of Washington by their rain.",
           "task": "Guess, then move the rainfall from Yakima to the Olympics",
           "goal": "transect",
           "aspect_ratio": 1.6

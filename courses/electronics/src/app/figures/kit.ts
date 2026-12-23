@@ -4,7 +4,7 @@
 // drawn on the lesson's paper, in ink, with a handful of colours that always
 // mean the same thing in every figure and in the text around them: voltage
 // runs from the deep blue of ground up to a hot orange, current is the yellow
-// of the dots that move along the wires, resistance is violet, and power and
+// of the arrows that move along the wires, resistance is violet, and power and
 // heat are red. Boards are solder-mask green with copper traces.
 
 import { courseKit } from 'didactics/kit';

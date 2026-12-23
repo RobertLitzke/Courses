@@ -65,7 +65,7 @@
         {
           "type": "interactive_diagram",
           "id": "plume",
-          "caption": "Silt blowing downwind from a source of bare sediment and settling as loess, sorted by size: coarse silt nearest, fine silt farthest. A model, not drawn to the Palouse's exact distances.",
+          "caption": "Silt blowing downwind from a source of bare sediment and settling as loess, sorted by size: coarse silt nearest, fine silt farthest. The top chart shows the average grain, and the dashed curve the loess with no floods. A model, not drawn to the Palouse's exact distances.",
           "task": "Guess, then change the wind and the floods",
           "goal": "downwind",
           "aspect_ratio": 1.6

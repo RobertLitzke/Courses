@@ -2,8 +2,10 @@
 // yearly wave read as a stock driven by two flows (release and uptake).
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, pick, player, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { chart, deep, key, rule, spot } from './chart';
+import { COL, figure, guessFirst, pick, player, slider } from './kit';
+import { LOOK } from './look';
 
 const W = 400;
 
@@ -137,36 +139,59 @@ export const reading = (st: Station, t: number) => trend(t) + st.offset + st.swi
 
 const VIEWS = ['The record', 'Trend only', 'One year’s wave'];
 
+/** North on the globe, degrees: Mauna Loa, Barrow, the South Pole. */
+const NORTH = [19.5, 71.3, -90];
+
+/**
+ * What the reader should be able to work out: every station rises together,
+ * but the yearly wave is large over the northern forests and almost gone at
+ * the South Pole, so the forests make it. The small globe says how far north
+ * the chosen station stands.
+ */
 export const keelingFigure = figure(['barrow'], (_ctx, t) => {
-  const f = frame(W, 240, 3);
+  const f = LOOK.frame(W, 256, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let at = 0;
   let view = 0;
+  const globe = () => {
+    const [cx, cy, r] = [354, 76, 33];
+    const place = (north: number): [number, number] => [cx + Math.cos((north * Math.PI) / 180) * r * (north < -80 ? 0 : 0.55), cy - Math.sin((north * Math.PI) / 180) * r];
+    return [
+      spot(cx, cy, r, COL.water, { opacity: 0.3 }), svg('circle', { cx, cy, r, fill: 'none', stroke: LOOK.color.ink, 'stroke-width': 1.3 }),
+      rule(cx - r, cy, cx + r, cy, LOOK.color.ink, 0.8, '3 3'),
+      ...NORTH.map((n, i) => spot(...place(n), i === at ? 5.4 : 3, i === at ? COL.heat : LOOK.color.soft, { stroke: '#ffffff', 'stroke-width': 1.3 })),
+      soft(cx, cy + r + 18, ['19° north', '71° north', '90° south'][at], { anchor: 'middle' }),
+    ];
+  };
   const paint = () => {
     const st = STATIONS[at];
     if (view < 2) {
-      const a = axes({ x: 44, y: 20, w: 336, h: 170, xmin: 1955, xmax: 2025, ymin: 300, ymax: 440, xticks: [1960, 1980, 2000, 2020], yticks: [300, 340, 380, 420], ylabel: 'CO₂, parts per million', ink: COL.ink, grid: COL.grid });
+      const a = chart({ x: 38, y: 34, w: 262, h: 162, across: { from: 1955, to: 2025, marks: [1960, 1980, 2000, 2020].map((y) => [y, String(y)] as const) }, up: { from: 300, to: 440, marks: [300, 340, 380, 420], name: 'CO₂, parts per million' } });
       const pts: [number, number][] = [];
       for (let y = st.from; y <= 2024.95; y += 1 / 12) pts.push([y, view === 1 ? trend(y) + st.offset : reading(st, y)]);
       redraw(g,
-        ...a.parts,
-        a.path(pts, view === 1 ? COL.model : COL.heat, view === 1 ? 2 : 1.1),
-        ...(st.name === 'Mauna Loa' ? a.dots(MAUNA_LOA, COL.data, 2.6) : []),
-        ...legend(44, 228, [{ text: view === 1 ? 'the yearly mean' : 'month by month', color: view === 1 ? COL.model : COL.heat }, ...(st.name === 'Mauna Loa' ? [{ text: 'NOAA’s yearly means', color: COL.data, dot: true }] : [])]),
+        ...a.ground, ...globe(),
+        ...a.ridge(pts, view === 1 ? COL.model : COL.heat, { fill: 0.3, width: view === 1 ? 2.4 : 1.3 }),
+        ...(at === 0 ? MAUNA_LOA.map(([x, y]) => a.dot(x, y, COL.data, 3.2)) : []),
+        ink(38, 232, `${st.name}, ${view === 1 ? 'the yearly mean' : 'month by month'}`, { color: deep(view === 1 ? COL.model : COL.heat) }),
+        ...(at === 0 ? key(38, 249, [{ text: 'NOAA’s yearly means', color: COL.data, as: 'dot' }]) : []),
       );
       f.readout.textContent = view === 1
         ? `${st.name} with each year’s wave taken out: a rise from about ${Math.round(trend(st.from) + st.offset)} ppm to ${Math.round(trend(2024) + st.offset)} ppm, and getting steeper.`
         : `${st.name} (${st.where}), a smooth version of the record. The line climbs year on year and wobbles every year. Pick “One year’s wave” to see the wobble.`;
     } else {
-      const a = axes({ x: 44, y: 20, w: 336, h: 170, xmin: 0, xmax: 12, ymin: -10, ymax: 10, xticks: [], yticks: [-10, -5, 0, 5, 10], ylabel: 'CO₂ above or below the year’s mean, ppm', ink: COL.ink, grid: COL.grid });
+      const a = chart({ x: 38, y: 34, w: 262, h: 180, across: { from: 0, to: 12, marks: [] }, up: { from: -10, to: 10, marks: [-10, -5, 0, 5, 10], name: 'CO₂ against the year’s mean, ppm' } });
       const wave = (s: Station) => TODAY.m.filter((_, i) => i % 4 === 0).map((m) => [m, s.swing * waveAt(m - s.lag)] as [number, number]);
       redraw(g,
-        ...a.parts,
-        ...SHORT.map((s, i) => small(a.X(i + 0.5), 204, s, { anchor: 'middle', soft: true })),
-        ...STATIONS.filter((s) => s !== st).map((s) => a.path(wave(s), COL.grid, 1.4)),
-        a.path(wave(st), COL.heat, 2.4),
-        ...legend(44, 228, [{ text: st.name, color: COL.heat }, { text: 'the other two stations', color: COL.grid }]),
+        ...a.ground, ...globe(),
+        ...SHORT.map((s, i) => soft(a.X(i + 0.5), 229, s, { anchor: 'middle' })),
+        ...STATIONS.filter((s) => s !== st).map((s) => a.curve(wave(s), LOOK.color.soft, 1.3, s.name === 'South Pole' ? '2 3' : '6 3')),
+        a.between(wave(st), [[0, 0], [12, 0]], COL.heat, 0.18),
+        a.curve(wave(st), COL.heat),
+        ink(38, 249, st.name, { color: deep(COL.heat) }),
+        soft(392, 249, `dashes: ${STATIONS.filter((s) => s !== st).map((s) => s.name).join(', ')}`, { anchor: 'end' }),
       );
       const ws = wave(st).map((p) => p[1]);
       const hi = TODAY.m.filter((_, i) => i % 4 === 0)[ws.indexOf(Math.max(...ws))];
@@ -185,42 +210,57 @@ export const keelingFigure = figure(['barrow'], (_ctx, t) => {
 
 // ---- The wave as a stock and two flows -------------------------------------------------------
 
+/**
+ * What the reader should be able to work out: the carbon dioxide falls for as
+ * long as more is taken in than given off, so it is lowest when the two flows
+ * cross again in autumn and not when growth is fastest. Green between the
+ * lines is carbon leaving the air. Before the guess only the flows show.
+ */
 export const flowFigure = figure(['lowest'], (ctx, t) => {
-  const f = frame(W, 262, 3);
+  const f = LOOK.frame(W, 296, 5);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   const s: Season = { growth: 1, shift: 0 };
   let month = 0;
+  const across = { from: 0, to: 12, marks: [] };
+  const top = chart({ x: 34, y: 30, w: 352, h: 100, across, up: { from: 0, to: 6.4, marks: [0, 2, 4, 6], name: 'Carbon a month, north of the tropics' } });
+  const bot = chart({ x: 34, y: 174, w: 352, h: 78, across, up: { from: -6, to: 6, marks: [-5, 0, 5], name: 'CO₂ against the year’s mean, ppm' } });
   const paint = () => {
     const r = season(s);
     const e = extremes(s);
-    const top = axes({ x: 44, y: 18, w: 336, h: 92, xmin: 0, xmax: 12, ymin: 0, ymax: 5.5, xticks: [], yticks: [0, 2, 4], ylabel: 'carbon a month, north of the tropics', ink: COL.ink, grid: COL.grid });
-    const bot = axes({ x: 44, y: 140, w: 336, h: 84, xmin: 0, xmax: 12, ymin: -6, ymax: 6, xticks: [], yticks: [-5, 0, 5], ylabel: 'CO₂ against the year’s mean, ppm', ink: COL.ink, grid: COL.grid });
-    const thin = <T,>(a: T[]) => a.filter((_, i) => i % 4 === 0);
-    const ms = thin(r.m);
+    const thin = r.m.map((_, i) => i).filter((i) => i % 4 === 0);
+    const run = (v: readonly number[]) => thin.map((i) => [r.m[i], v[i]] as const);
     const i = Math.min(STEPS, Math.round((month / 12) * STEPS));
     const into = r.release[i] > r.uptake[i];
+    const [off, taken] = [run(r.release), run(r.uptake)];
     redraw(g,
-      ...top.parts,
-      top.path(ms.map((m, k) => [m, thin(r.release)[k]]), COL.deaths, 2),
-      top.path(ms.map((m, k) => [m, thin(r.uptake)[k]]), COL.plant, 2),
-      ...bot.parts,
-      bot.path(ms.map((m, k) => [m, thin(r.co2)[k]]), COL.heat, 2.2),
-      ...SHORT.map((x, k) => small(bot.X(k + 0.5), 238, x, { anchor: 'middle', soft: true })),
-      line(top.X(month), 18, top.X(month), 224, COL.ink, 1, { 'stroke-dasharray': '3 3' }),
-      svg('circle', { cx: bot.X(month), cy: bot.Y(r.co2[i]), r: 4, fill: COL.heat }),
-      ...legend(44, 256, [{ text: 'given off (rot, breathing)', color: COL.deaths }, { text: 'taken in (growth)', color: COL.plant }, { text: 'CO₂', color: COL.heat }]),
-      label(380, 132, 'A model', { anchor: 'end', size: 'small', soft: true }),
+      ...top.ground,
+      top.between(off.map(([m, v], k) => [m, Math.max(v, taken[k][1])] as const), off, COL.plant, 0.34),
+      top.between(off, off.map(([m, v], k) => [m, Math.min(v, taken[k][1])] as const), COL.deaths, 0.16),
+      top.curve(off, COL.deaths), top.curve(taken, COL.plant),
+      soft(38, top.Y(2.2), 'given off: rot, breathing', { color: deep(COL.deaths), edge: LOOK.paper[0] }),
+      ink(top.X(8.9), top.Y(4.1), 'taken in: growth', { color: deep(COL.plant) }),
+      ...bot.ground,
+      ...(open() ? [
+        rule(34, bot.Y(0), 386, bot.Y(0), LOOK.color.ink, 0.8),
+        bot.curve(run(r.co2), COL.heat),
+        rule(bot.X(e.low), top.Y(r.release[Math.round((e.low / 12) * STEPS)]), bot.X(e.low), bot.Y(-e.swing / 2), LOOK.color.ink, 1.2, '3 3'),
+        rule(top.X(month), 30, top.X(month), 252, LOOK.color.ink, 1.3),
+        top.dot(month, r.release[i], COL.deaths, 3.6), top.dot(month, r.uptake[i], COL.plant, 3.6), bot.dot(month, r.co2[i], COL.heat, 5),
+      ] : [soft(210, 217, 'after your guess', { anchor: 'middle' })]),
+      ...SHORT.map((x, k) => soft(bot.X(k + 0.5), 267, x, { anchor: 'middle' })),
+      ...key(34, 288, [{ text: 'more given off', color: '#d9a796', as: 'patch' }, { text: 'more taken in', color: '#a9c79c', as: 'patch' }]),
     );
     if (!open()) return;
     const near = Math.abs(month - e.low) < 0.5;
     f.readout.textContent = near
-      ? `${early(month)[0].toUpperCase()}${early(month).slice(1)} ${monthName(month)}: the green line has just dropped back under the red one. The air stops losing CO₂ here, so this is the lowest point of the year, long after the leaves were greenest.`
+      ? `${early(month)[0].toUpperCase()}${early(month).slice(1)} ${monthName(month)}: growth has just dropped back below what is given off. The air stops losing CO₂ here, so this is the lowest point of the year, long after the leaves were greenest.`
       : `${monthName(month)}: plants are ${into ? 'giving off more than they take in, so the CO₂ is rising' : 'taking in more than they give off, so the CO₂ is falling'}. Lowest in ${early(e.low)} ${monthName(e.low)}, highest in ${early(e.high)} ${monthName(e.high)}, a swing of ${e.swing.toFixed(1)} ppm.`;
     if (near && month > 7) t.done();
   };
   const ms = slider('Month', 0, 12, 0.05, 0, (v) => monthName(Math.min(11.99, v)), (v) => { month = v; paint(); }, 'heat');
-  const play = player(ms, ctx, { seconds: 12 });
+  const play = player(ms, ctx, { seconds: 9 });
   const grow = slider('Strength of the northern summer', 0.6, 1.6, 0.05, 1, (v) => `${Math.round(v * 100)}% of today’s`, (v) => { s.growth = v; paint(); }, 'plant');
   const shift = slider('Spring comes', -1.5, 1.5, 0.1, 0, (v) => (Math.abs(v) < 0.05 ? 'as now' : `${Math.abs(Math.round(v * 30))} days ${v < 0 ? 'earlier' : 'later'}`), (v) => { s.shift = v; paint(); }, 'sun');
   f.controls.append(play.node, ms.node, grow.node, shift.node);

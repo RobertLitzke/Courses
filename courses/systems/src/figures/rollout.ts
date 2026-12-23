@@ -1,13 +1,15 @@
-// Lesson D7, One update, 8.5 million screens: a defective update sent to a
-// whole fleet at once or in stages behind a health gate, A/B partitions with
+// Lesson D7, One update, 8.5 million screens: the arithmetic of a defective
+// update sent to a whole fleet at once or in stages behind a health gate (its
+// scene is rollout-stages.ts), A/B partitions with
 // a bootloader that falls back, the signed metadata of The Update Framework,
 // and a workbench of bytes, cost and versions for a fleet of two million cars.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { count } from 'sysdiagram/numbers';
-import { COL, figure, frame, guessFirst, named, pick, player, slider, tint, type ColorKey } from './kit';
-import { drawBoard, type BoardBox, type BoardWire } from './limiter';
+import { board, panel, type Spot, type Way } from './board-art';
+import { COL, figure, named, pick, player, slider, type ColorKey } from './kit';
+import { card, deep, LIT, LOOK, TONE, type LitKey } from './look';
 
 // ---------------------------------------------------------------------------
 // Staged rollouts.
@@ -70,7 +72,7 @@ export function rollout(staged: boolean, defect: number, hours = 36): Rollout {
   return { haltedAt, haltedStage, updated, broken: updated * defect, byHour };
 }
 
-const pct = (x: number) => (x >= 0.01 ? `${Math.round(x * 100)}%` : x >= 0.001 ? `${(x * 100).toFixed(1)}%` : `${(x * 100).toFixed(2)}%`);
+export const pct = (x: number) => (x >= 0.01 ? `${Math.round(x * 100)}%` : x >= 0.001 ? `${(x * 100).toFixed(1)}%` : `${Number((x * 100).toPrecision(1))}%`);
 
 // ---------------------------------------------------------------------------
 // A/B partitions.
@@ -253,107 +255,37 @@ const weight = (bytes: number) => Math.max(0.05, Math.min(1, (Math.log10(Math.ma
 // ---------------------------------------------------------------------------
 
 export const FIGS = {
-  'rollout-stages': figure(['subtle'], (_ctx, t) => {
-    const W = 600;
-    const H = 250;
-    const f = frame(W, H, 2);
-    const g = svg('g');
-    f.svg.append(g);
-    let staged = false;
-    let defect = 0.2;
-    let open = false;
-    const HOURS = 36;
-    const x0 = 64;
-    const x1 = W - 16;
-    const y0 = 30;
-    const y1 = 196;
-    const X = (h: number) => x0 + (h / HOURS) * (x1 - x0);
-    // Log scale from 1 device to the whole fleet.
-    const Y = (n: number) => y1 - (Math.log10(Math.max(1, n)) / Math.log10(FLEET)) * (y1 - y0);
-    const paint = () => {
-      const r = rollout(staged, defect, HOURS);
-      const other = rollout(!staged, defect, HOURS);
-      const parts: SVGElement[] = [];
-      for (const n of [1, 10, 100, 1000, 10_000, 100_000, 1_000_000]) {
-        parts.push(line(x0, Y(n), x1, Y(n), COL.soft, 0.6, { opacity: 0.4 }), small(x0 - 6, Y(n) + 4, count(n), { anchor: 'end', soft: true }));
-      }
-      for (let h = 0; h <= HOURS; h += 6) parts.push(small(X(h), y1 + 14, `${h} h`, { anchor: 'middle', soft: true }));
-      parts.push(line(x0, y1, x1, y1, COL.ink, 1));
-      if (staged) {
-        STAGES.forEach((s, k) => {
-          const start = k * (RAMP_H + BAKE_H);
-          if (r.haltedStage >= 0 && k > r.haltedStage) return;
-          parts.push(svg('rect', { x: X(start), y: y0 - 18, width: X(RAMP_H + BAKE_H) - X(0) - 2, height: 14, rx: 3, fill: tint(COL.request, 0.12 + 0.12 * k) }), small(X(start) + 4, y0 - 7, `${Math.round(s * 100)}%`, { bold: true }));
-        });
-      }
-      const pathOf = (rr: Rollout, scale: number) => rr.byHour.map((n, h) => `${h ? 'L' : 'M'}${X(h).toFixed(1)},${Y(n * scale).toFixed(1)}`).join('');
-      if (open) {
-        parts.push(svg('path', { d: pathOf(other, defect), fill: 'none', stroke: COL.error, 'stroke-width': 1.2, opacity: 0.3, 'stroke-dasharray': '4 3' }));
-        parts.push(svg('path', { d: pathOf(r, defect), fill: 'none', stroke: COL.error, 'stroke-width': 2.4 }));
-      }
-      parts.push(svg('path', { d: pathOf(r, 1), fill: 'none', stroke: COL.request, 'stroke-width': 1.6 }));
-      if (staged && open && Number.isFinite(r.haltedAt)) {
-        parts.push(line(X(r.haltedAt), y0, X(r.haltedAt), y1, COL.clock, 1.6, { 'stroke-dasharray': '5 3' }), small(X(r.haltedAt) + 4, y0 + 12, 'health gate halts it', { fill: COL.clock, bold: true }));
-      }
-      parts.push(small(x0, y1 + 32, 'devices updated', { fill: COL.request, bold: true }), small(x0 + 120, y1 + 32, open ? 'devices broken' : 'devices broken: guess first', { fill: COL.error, bold: true }));
-      parts.push(small(x1, y1 + 32, staged ? 'stages of 1 hour, then 6 hours of watching' : 'everyone within 78 minutes', { anchor: 'end', soft: true }));
-      redraw(g, ...parts);
-      if (open) {
-        f.readout.textContent = staged
-          ? Number.isFinite(r.haltedAt)
-            ? `Halted after the ${pct(STAGES[r.haltedStage])} stage, at hour ${r.haltedAt}: ${count(r.broken)} devices broken. The excess failures in that stage stood out from the everyday ones.`
-            : `No stage showed ${DETECT} extra failures before the next began, so the defect reached everyone: ${count(r.broken)} devices broken, more slowly.`
-          : `${count(r.broken)} devices broken within ${Math.round(ALL_AT_ONCE_H * 60)} minutes, before anyone could have read a graph.`;
-        if (staged && r.haltedStage >= 1) t.done();
-      }
-    };
-    const mode = named(pick(['Everyone at once', 'Stages behind a health gate'], 0, (i) => { staged = i === 1; paint(); }), 'Rollout:');
-    const rate = slider('Devices the defect breaks', { min: 0.00001, max: 0.5, scale: 'log', value: defect, show: (v) => pct(v), onInput: (v) => { defect = v; paint(); }, color: 'error' });
-    f.controls.append(mode.node, rate.node);
-    guessFirst(t, f, {
-      ask: 'An update breaks one device in five, across a fleet of a million. Sent in stages of 1%, 10%, 50% and everyone, each watched for six hours, how many devices break before it stops?',
-      options: ['About 200,000', 'About 20,000', 'About 2,000', 'None'],
-      answer: 2,
-      sliders: [rate],
-      buttons: mode.buttons,
-      after: () => { open = true; paint(); },
-    });
-    paint();
-    return f.node;
-  }),
-
   'rollout-ab': figure(['fallback'], (ctx, t) => {
-    const W = 560;
-    const H = 200;
-    const f = frame(W, H, 2);
+    const f = LOOK.frame(400, 226, 4);
     const g = svg('g');
     f.svg.append(g);
     let layout: Layout = 'inplace';
     let c: AbCase = 'good';
     let steps = abSteps(layout, c);
     let at = 0;
-    const slot = (x: number, y: number, name: string, s: SlotState, live: boolean): SVGElement[] => [
-      svg('rect', { x, y, width: 150, height: 56, rx: 6, fill: tint(COL[s.color], 0.14), stroke: COL[s.color], 'stroke-width': live ? 2.6 : 1.2 }),
-      label(x + 10, y + 20, name, { size: 'note', bold: true }),
-      small(x + 10, y + 40, s.text, { bold: true, fill: COL[s.color] }),
-    ];
     const paint = () => {
       const s = steps[Math.min(at, steps.length - 1)];
-      const parts: SVGElement[] = [];
-      parts.push(svg('rect', { x: 14, y: 14, width: 190, height: 40, rx: 6, fill: tint(COL.leader, 0.1), stroke: COL.leader }));
-      parts.push(label(24, 30, 'Bootloader', { size: 'note', bold: true, fill: COL.leader }), small(24, 46, s.boot));
       const bootsB = s.boot.includes('B');
-      if (layout === 'ab' && s.b) {
-        parts.push(...slot(14, 90, 'Slot A', s.a, !bootsB), ...slot(184, 90, 'Slot B', s.b, bootsB));
-        parts.push(line(109, 54, bootsB ? 259 : 89, 88, COL.leader, 1.6));
-      } else {
-        parts.push(...slot(14, 90, 'System', s.a, true));
-        parts.push(line(89, 54, 89, 88, COL.leader, 1.6));
-      }
-      parts.push(svg('rect', { x: 370, y: 90, width: 170, height: 56, rx: 28, fill: tint(COL[s.device.color], 0.14), stroke: COL[s.device.color], 'stroke-width': 1.6 }));
-      parts.push(label(455, 112, 'The device', { anchor: 'middle', size: 'note', bold: true }), small(455, 130, s.device.text, { anchor: 'middle', bold: true, fill: COL[s.device.color] }));
-      parts.push(small(14, 176, `Step ${Math.min(at, steps.length - 1) + 1} of ${steps.length}`, { soft: true }));
-      redraw(g, ...parts);
+      const runs = s.device.text.startsWith('running') || s.device.text.startsWith('downloading');
+      const slot = (id: string, x: number, name: string, st: SlotState, chosen: boolean): Spot =>
+        ({ id, kind: 'store', x, y: 140, w: 104, h: 44, name, sub: st.text, tone: st.color === 'soft' ? undefined : st.color, made: st.color === 'soft' ? undefined : st.color, windows: [chosen && runs ? 1 : 0] });
+      const none: Spot = { id: 'none', kind: 'store', x: 290, y: 140, w: 104, h: 44, name: 'No second slot', faded: true };
+      const spots: Spot[] = [
+        { id: 'boot', kind: 'lb', x: 62, y: 50, made: 'leader', name: 'Bootloader', sub: s.boot, words: 'right' },
+        ...(layout === 'ab' && s.b ? [slot('a', 110, 'Slot A', s.a, !bootsB), slot('b', 290, 'Slot B', s.b, bootsB)] : [slot('a', 110, 'System', s.a, true), none]),
+      ];
+      const x = bootsB ? 290 : 110;
+      const ways: Way[] = [{ from: 'boot', to: bootsB ? 'b' : 'a', via: [[62, 88], [x, 88]], weight: 0.12, color: 'leader' }];
+      // The device: a case round everything, and what its screen shows.
+      const hue: LitKey = s.device.color === 'answer' ? 'answer' : s.device.color === 'error' ? 'error' : s.device.color === 'request' ? 'request' : 'busy';
+      const front = svg('g');
+      board(front, spots, ways);
+      redraw(g,
+        svg('rect', { x: 10, y: 8, width: 380, height: 210, fill: '#f7fafc', 'fill-opacity': 0.6, stroke: TONE.ink, 'stroke-width': 1.6 }),
+        LOOK.soft(222, 26, 'The device\'s screen'),
+        svg('rect', { x: 222, y: 32, width: 156, height: 36, fill: '#16223a', stroke: TONE.ink, 'stroke-width': 1.6 }),
+        LOOK.cream(300, 54.5, s.device.text, { anchor: 'middle', color: LIT[hue] }),
+        front);
       f.readout.textContent = s.say;
       if (layout === 'ab' && c === 'bad' && at >= steps.length - 1) t.done();
     };
@@ -368,69 +300,76 @@ export const FIGS = {
   }),
 
   'rollout-sign': () => {
-    const W = 600;
-    const H = 290;
-    const s = still(W, H);
-    const parts: SVGElement[] = [];
-    const role = (x: number, y: number, name: string, keys: string, holds: string, stops: string, col: ColorKey) => {
-      parts.push(svg('rect', { x, y, width: 270, height: 62, rx: 6, fill: tint(COL[col], 0.08), stroke: COL[col], 'stroke-width': 1.3 }));
-      parts.push(label(x + 10, y + 18, name, { size: 'note', bold: true, fill: COL[col] }), small(x + 260, y + 18, keys, { anchor: 'end', soft: true }));
-      parts.push(small(x + 10, y + 36, holds), small(x + 10, y + 52, stops, { fill: COL.answer }));
-    };
-    role(10, 10, 'Root', 'offline keys, 3 of 5', 'Lists the keys trusted for every role.', 'Stops: one stolen key taking over.', 'leader');
-    role(320, 10, 'Timestamp', 'online key, expires in a day', 'Names the newest snapshot.', 'Stops: being fed old files for ever.', 'clock');
-    role(320, 100, 'Snapshot', 'online key', 'Names the version of every targets file.', 'Stops: mixing files from two releases.', 'data');
-    role(10, 100, 'Targets', 'offline keys', 'Lists every file with its hash and size.', 'Stops: a changed or swapped file.', 'write');
-    parts.push(line(145, 72, 145, 98, COL.leader, 1.4), line(280, 72, 330, 98, COL.leader, 1.4), line(280, 42, 318, 42, COL.leader, 1.4));
-    parts.push(small(150, 90, 'signs the keys of', { soft: true }));
-    // The device's checks, in order.
-    parts.push(label(10, 190, 'What a device checks, in this order', { size: 'note', bold: true }));
-    const checks: [string, ColorKey][] = [['Timestamp: signed, not expired', 'clock'], ['Snapshot: no version goes down', 'data'], ['Targets: signed, lists this file', 'write'], ['File: hash and size match', 'answer']];
-    checks.forEach(([text, col], i) => {
-      const x = 10 + i * 148;
-      parts.push(svg('rect', { x, y: 202, width: 138, height: 44, rx: 6, fill: tint(COL[col], 0.12), stroke: COL[col] }));
-      const words = text.split(': ');
-      parts.push(small(x + 8, 220, words[0], { bold: true }), small(x + 8, 236, words[1]));
-      if (i) parts.push(line(x - 9, 224, x - 2, 224, COL.soft, 1.4));
+    const s = LOOK.still(400, 482);
+    const parts: SVGElement[] = [
+      card(12, 10, 376, 62, 'leader'),
+      LOOK.ink(24, 29, 'Root', { as: 'title', color: deep('leader') }), LOOK.soft(380, 29, 'offline keys, 3 of 5 must sign', { anchor: 'end' }),
+      LOOK.ink(24, 47, 'Lists the keys trusted for every role below.', { as: 'note' }), LOOK.ink(24, 62, 'Stops: one stolen key taking over.', { color: deep('answer') }),
+      LOOK.ink(12, 96, 'What a device checks, in this order'),
+    ];
+    // In the order a device reads them; root signs the keys of the first three.
+    const roles: readonly (readonly [string, string, string, string, string, ColorKey])[] = [
+      ['Timestamp', 'online key, expires in a day', 'Names the newest snapshot.', 'being fed old files for ever.', 'signed, not expired', 'clock'],
+      ['Snapshot', 'online key', 'Names the version of every targets file.', 'mixing files from two releases.', 'no version goes down', 'data'],
+      ['Targets', 'offline keys', 'Lists every file with its hash and size.', 'a changed or swapped file.', 'signed, lists this file', 'write'],
+    ];
+    roles.forEach(([name, keys, holds, stops, check, col], i) => {
+      const y = 106 + i * 94;
+      parts.push(
+        card(48, y, 340, 80, col), svg('circle', { cx: 27, cy: y + 18, r: 11, fill: COL[col] }), LOOK.ink(27, y + 22.5, String(i + 1), { anchor: 'middle', color: '#ffffff' }),
+        LOOK.ink(60, y + 19, name, { as: 'title', color: deep(col) }), LOOK.soft(380, y + 19, keys, { anchor: 'end' }),
+        LOOK.ink(60, y + 37, holds, { as: 'note' }), LOOK.ink(60, y + 53, `Stops: ${stops}`, { color: deep('answer') }), LOOK.ink(60, y + 70, `Check: ${check}`),
+        svg('path', { d: `M27,${y + 34}V${y + 91}`, stroke: TONE.ink, 'stroke-width': 1.6 }), svg('path', { d: `M27,${y + 98}l-5,-9h10Z`, fill: TONE.ink }));
     });
-    parts.push(small(10, 266, 'Any failed check: keep the current version and report it.', { soft: true }), small(10, 282, 'Version numbers never go down, so an old release, signed but vulnerable, can\'t be sent again.', { soft: true }));
-    redraw(s.svg, ...parts);
+    const y = 106 + 3 * 94;
+    parts.push(
+      card(48, y, 340, 32, 'answer'), svg('circle', { cx: 27, cy: y + 16, r: 11, fill: COL.answer }), LOOK.ink(27, y + 20.5, '4', { anchor: 'middle', color: '#ffffff' }),
+      LOOK.ink(60, y + 21, 'File', { as: 'title', color: deep('answer') }), LOOK.ink(104, y + 20.5, 'Check: hash and size match'),
+      LOOK.soft(12, y + 52, 'Any failed check: keep the current version and report it.'),
+      LOOK.soft(12, y + 68, 'Version numbers never go down, so an old release, signed'), LOOK.soft(12, y + 83, 'but vulnerable, can\'t be sent again.'));
+    s.svg.append(...parts);
     return { node: s.node };
   },
 
   'rollout-fleet': figure(['lean'], (_ctx, t) => {
-    const W = 620;
-    const H = 230;
-    const f = frame(W, H, 3);
+    const f = LOOK.frame(400, 296, 5);
     const g = svg('g');
     f.svg.append(g);
-    f.readout.style.whiteSpace = 'pre-line';
     const o: FleetChoices = { delta: false, wifiFirst: false, deltaPaths: 1, spreadDays: 1 };
+    const [x0, x1, y0, y1] = [48, 388, 212, 270];
+    const DAYS = 42;
+    const X = (d: number) => x0 + (d / DAYS) * (x1 - x0);
+    const Y = (v: number) => y1 - v * (y1 - y0);
     const paint = () => {
       const p = fleetPlan(o);
       const wifiBytes = p.totalBytes - p.cellBytes;
-      const boxes: BoardBox[] = [
-        { id: 'build', x: 56, y: 60, label: 'Release', sub: o.delta ? `deltas from ${o.deltaPaths} back` : 'full images', color: 'write', w: 100 },
-        { id: 'origin', x: 56, y: 160, label: 'Signed store', sub: 'origin', shape: 'store', color: 'data', w: 100, h: 42 },
-        { id: 'cdn', x: 220, y: 110, label: 'CDN', sub: `peak ${count(p.peakGbps)} Gb/s`, color: p.peakGbps > 1000 ? 'error' : 'request', stack: true, w: 104 },
-        { id: 'wifi', x: 385, y: 55, label: 'Home Wi-Fi', sub: 'free', color: 'request', faded: !o.wifiFirst, w: 100 },
-        { id: 'cell', x: 385, y: 165, label: 'Cellular', sub: `$${CELL_PER_GB} a GB`, color: p.cellCost > 1e6 ? 'error' : 'cost', w: 100 },
-        { id: 'cars', x: 548, y: 110, label: '2,000,000 cars', sub: `${(p.perCar).toFixed(2)} GB each`, shape: 'pill', color: 'model', stack: true, w: 120 },
+      const dear = p.cellCost > 1e6;
+      const spots: Spot[] = [
+        { id: 'build', kind: 'server', x: 50, y: 30, name: 'Release', sub: o.delta ? `deltas from ${o.deltaPaths} back` : 'full images', words: 'right', windows: [1, 1] },
+        { id: 'origin', kind: 'store', x: 50, y: 104, h: 28, made: 'data', name: 'Signed store', sub: 'origin' },
+        { id: 'cdn', kind: 'server', x: 158, y: 104, name: 'CDN', sub: `peak ${count(p.peakGbps)} Gb/s`, tone: p.peakGbps > 100 ? 'error' : 'good', stack: true, windows: [1, 1, 1] },
+        { id: 'cars', kind: 'client', x: 360, y: 104, w: 44, name: '2,000,000 cars', sub: `${p.perCar.toFixed(2)} GB each`, words: 'left' },
       ];
-      const wires: BoardWire[] = [
-        { from: 'build', to: 'origin', weight: 0.15, color: 'write' },
-        { from: 'origin', to: 'cdn', weight: 0.2, color: 'data' },
-        { from: 'cdn', to: 'wifi', text: o.wifiFirst ? sayBytes(wifiBytes) : undefined, weight: weight(wifiBytes), color: 'request', faded: !o.wifiFirst },
-        { from: 'cdn', to: 'cell', text: sayBytes(p.cellBytes), weight: weight(p.cellBytes), color: 'cost' },
-        { from: 'wifi', to: 'cars', weight: weight(wifiBytes), color: 'request', faded: !o.wifiFirst },
-        { from: 'cell', to: 'cars', weight: weight(p.cellBytes), color: 'cost' },
+      const ways: Way[] = [
+        { from: 'build', to: 'origin', weight: 0.1, color: 'write' },
+        { from: 'origin', to: 'cdn', weight: 0.15, color: 'data' },
+        { from: 'cdn', to: 'cars', via: [[222, 104], [222, 58], [360, 58]], text: o.wifiFirst ? `Home Wi-Fi, free: ${sayBytes(wifiBytes)}` : undefined, at: [300, 44], weight: weight(wifiBytes), color: 'request', faded: !o.wifiFirst },
+        { from: 'cdn', to: 'cars', via: [[222, 104], [222, 150], [360, 150]], text: `Cellular, $${CELL_PER_GB} a GB: ${sayBytes(p.cellBytes)}`, at: [300, 173], weight: weight(p.cellBytes), color: dear ? 'error' : 'cost' },
       ];
-      drawBoard(g, boxes, wires);
+      // How the fleet moves to the new release, against the target: 95% within three weeks.
+      const pts = p.byDay.slice(0, DAYS + 1).map((v, d) => `${X(Math.min(DAYS, d + 1)).toFixed(1)},${Y(v).toFixed(1)}`);
+      board(g, spots, ways,
+        LOOK.ink(12, 204, 'Cars on the new release'), panel(x0, y0, x1 - x0, y1 - y0),
+        svg('path', { d: `M${X(0)},${Y(0)}L${pts.join('L')}L${X(DAYS)},${Y(0)}Z`, fill: COL.request, 'fill-opacity': 0.18 }), svg('path', { d: `M${X(0)},${Y(0)}L${pts.join('L')}`, fill: 'none', stroke: COL.request, 'stroke-width': 2.6 }),
+        line(x0, Y(0.95), X(21), Y(0.95), TONE.ink, 1.3, { 'stroke-dasharray': '5 4' }), line(X(21), Y(0.95), X(21), y1, TONE.ink, 1.3, { 'stroke-dasharray': '5 4' }),
+        LOOK.soft(x0 - 6, Y(0.95) + 4, '95%', { anchor: 'end' }), LOOK.soft(x0 - 6, y1 + 2, '0', { anchor: 'end' }), line(x0, y1, x1, y1, TONE.ink, 1.3),
+        ...[0, 7, 14, 21, 28, 35, 42].map((d) => LOOK.soft(X(d), y1 + 17, d ? `${d}` : 'day 0', { anchor: d === 42 ? 'end' : 'middle' })),
+        ...(p.daysTo95 <= DAYS ? [svg('circle', { cx: X(p.daysTo95), cy: Y(0.95), r: 4.6, fill: COL[p.daysTo95 <= 21 ? 'good' : 'error'], stroke: '#ffffff', 'stroke-width': 1.4 })] : []));
       f.readout.textContent = [
         `Each monthly release: ${sayBytes(p.totalBytes)} sent, ${sayBytes(p.cellBytes)} of it over cellular for about $${count(p.cellCost)}.`,
         `${Number.isFinite(p.daysTo95) ? `95% of cars have it after ${p.daysTo95} days` : 'Fewer than 95% have it after 90 days'}; ${pct(p.lagging30)} still on older releases after 30 days.`,
         o.delta ? `${pct(p.fullShare)} of cars are too far behind for a delta and get everything. ${o.deltaPaths} upgrade ${o.deltaPaths === 1 ? 'path' : 'paths'} to build and test.` : 'Every car downloads the whole release, though most of it hasn\'t changed.',
-      ].join('\n');
+      ].join(' ');
       if (o.delta && o.wifiFirst && p.cellCost < 1e6 && p.peakGbps < 100 && p.daysTo95 <= 21) t.done();
     };
     const delta = named(pick(['Full release', 'Delta from what the car has'], 0, (i) => { o.delta = i === 1; paint(); }), 'Send:');

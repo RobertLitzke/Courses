@@ -2,9 +2,14 @@
 // suckers, with deer and elk eating the young shoots or fenced out.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { COL, figure, frame, guessFirst, player, slider, toggles } from './kit';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { stage, type Stage } from '../../../../models/diagram-art/src/stage';
+import { words } from '../../../../models/diagram-art/src/type';
+import { H, paintGrove } from './grove-art';
+import { figure, frame, player, slider, toggles } from './kit';
+import { LOOK } from './look';
 
 const W = 400;
 export const COLS = 36;
@@ -55,40 +60,45 @@ export function grove(years: number, browsed: boolean, seed = 5): Grove[] {
 export const stems = (g: Grove) => g.reduce((s, a) => s + (a > 0 ? 1 : 0), 0);
 export const young = (g: Grove) => g.reduce((s, a) => s + (a > 0 && a < 30 ? 1 : 0), 0);
 
+/** What the reader should work out: trunks die in about a century while the roots live on, so a clone lasts only if some of its suckers grow up, and browsing stops that. */
 export const cloneFigure = figure(['fence'], (ctx, t) => {
-  const f = frame(W, 236, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let year = 0;
   let browsed = true;
   let sawBrowsed = false;
+  // The two histories never change, so they are worked out once.
+  const runs = { browsed: grove(150, true), fenced: grove(150, false) };
+  const counts = { browsed: runs.browsed.map(stems), fenced: runs.fenced.map(stems) };
+  const seen = { browsed: 0, fenced: 0 };
+  const which = () => (browsed ? 'browsed' : 'fenced');
+  const art: Stage = stage(W, H, (c) => paintGrove(c, art, runs[which()][year], !browsed), 0.4);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const g = svg('g');
+  art.svg.append(g);
+  const note = { as: 'note', edge: 'none' } as const;
+  const tint = { browsed: '#f0bd3a', fenced: '#b7ec6a' };
+  const a = axes(LOOK, { x: 44, y: 262, w: 276, h: 50, dusk: true, across: { from: 0, to: 150, marks: [0, 50, 100, [150, '150 years']] }, up: { from: 0, to: 600, marks: [0, 300, 600] } });
   const paint = () => {
-    const shown = open();
-    const runs = grove(150, browsed);
-    const now = runs[year];
-    const cell = 10;
-    const x0 = (W - COLS * cell) / 2;
-    const parts: SVGElement[] = [];
-    for (let i = 0; i < now.length; i++) {
-      const a = now[i];
-      if (!a) continue;
-      const x = x0 + (i % COLS) * cell + cell / 2;
-      const y = 40 + Math.floor(i / COLS) * cell + cell / 2;
-      const r = a < 10 ? 1.6 : a < 40 ? 2.8 : 4;
-      parts.push(svg('circle', { cx: x, cy: y, r, fill: a < 30 ? '#9fcf6a' : a > 110 ? '#c9b26a' : '#e8e2d0', stroke: a < 30 ? COL.leaf : COL.soft, 'stroke-width': 0.5 }));
-    }
+    const now = runs[which()][year];
+    seen[which()] = Math.max(seen[which()], year);
     redraw(g,
-      svg('rect', { x: x0, y: 40, width: COLS * cell, height: ROWS * cell, fill: COL.leaf, opacity: 0.06 }),
-      ...parts,
-      label(16, 22, `Year ${year}: ${stems(now)} stems, ${young(now)} under 30 years old`, { bold: true }),
-      small(16, 230, 'Green: young. Pale: grown. Gold: over 110 years. One root system; a model.', { soft: true }),
+      words(12, 22, `Year ${year}`, { as: 'title', edge: 'none' }), words(388, 22, `${stems(now)} trunks, ${young(now)} under 30 years old`, { edge: 'none', anchor: 'end' }),
+      words(200, 211, 'one root system joins them all', { anchor: 'middle', color: '#ffe3a0', edge: '#2a2018' }),
+      ...([['#b7ec6a', 'young', 14], ['#7db357', 'grown', 76], ['#f0bd3a', 'over 110 years', 142]] as const).flatMap(([color, name, x]) => [svg('circle', { cx: x + 4, cy: 243, r: 4.6, fill: color }), words(x + 13, 247, name, note)]), words(388, 247, 'trunks alive', { ...note, anchor: 'end' }),
+      ...a.ground,
+      ...(['browsed', 'fenced'] as const).flatMap((k) => {
+        const mine = k === which();
+        const to = mine ? year : seen[k];
+        if (!mine && !to) return [];
+        const pts = counts[k].slice(0, to + 1).map((v, i) => [i, v] as const);
+        return [...(to ? [a.curve(pts, tint[k], mine ? 3 : 1.8, mine ? '' : '4 4')] : []), ...(mine ? [a.dot(year, counts[k][year], tint[k], 5)] : []), ...(to > 20 ? [words(328, a.Y(counts[k][150]) + 4, k === 'browsed' ? 'eaten' : 'fenced', { color: tint[k], edge: 'none' })] : [])];
+      }),
     );
-    if (!shown) return;
+    art.paint();
     if (browsed && year >= 100) sawBrowsed = true;
     f.readout.textContent = year === 0
       ? 'A grove of aspen trunks, all one plant joined underground. Play the years.'
       : browsed
-        ? `Deer and elk eat almost every sucker the roots send up. Old trunks die and nothing replaces them: ${stems(now)} stems left. The roots live on for a while, but the grove is ageing out.`
+        ? `Deer and elk eat almost every sucker the roots send up. Old trunks die and nothing replaces them: ${stems(now)} stems left. The roots live on for a while, but the grove is aging out.`
         : `Fenced, the roots' suckers grow up in every gap where a trunk falls, and the clone slowly spreads at its edges: ${stems(now)} stems.`;
     if (!browsed && sawBrowsed && year >= 100) t.done();
   };
@@ -96,15 +106,6 @@ export const cloneFigure = figure(['fence'], (ctx, t) => {
   const play = player(ys, ctx, { seconds: 10 });
   const sw = toggles(['Fence out deer and elk'], [false], (on) => { browsed = !on[0]; ys.set(0); });
   f.controls.append(play.node, ys.node, sw.node);
-  const open = guessFirst(t, f, {
-    ask: 'An aspen grove is one plant: every trunk grows from the same roots. If deer eat every new shoot for a century, what happens?',
-    options: ['It thins as old trunks die', 'Nothing changes', 'The roots keep up'],
-    answer: 0,
-    reveal: 'done',
-    sliders: [ys],
-    buttons: sw.buttons,
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });

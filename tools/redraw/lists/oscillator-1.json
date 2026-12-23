@@ -1,0 +1,125 @@
+{
+  "title": "Building an oscillator",
+  "items": [
+    {
+      "course": "oscillator",
+      "lesson": "timer",
+      "id": "astable",
+      "title": "Ticks into a note",
+      "purpose": "Work out that a smaller capacitor or resistor fills and empties sooner, so the cycle shortens and ticks become a pitch.",
+      "now": "The capacitor's saw-tooth on the 555's chip, with one second of pin 3 and an octave ruler of pitch under it.",
+      "states": [
+        "set(0,3);",
+        "set(0,6);set(1,600);",
+        "set(0,9);set(1,0);"
+      ]
+    },
+    {
+      "course": "oscillator",
+      "lesson": "timer",
+      "id": "inside",
+      "title": "Inside the 555",
+      "purpose": "Follow the capacitor's voltage through the chip: compared with 6 V and 3 V, remembered, and sent out as fill or drain.",
+      "now": "The chip opened up: two comparators, a memory and the drain switch, with the 6 V and 3 V levels.",
+      "states": []
+    },
+    {
+      "course": "oscillator",
+      "lesson": "timer",
+      "id": "circuit",
+      "title": "The 555 as an oscillator",
+      "purpose": "Trace the way the capacitor fills (through R1 and R2) and the way it drains (through R2 into pin 7), and see why pin 3 follows.",
+      "now": "The schematic on circuit paper, with the filling path and the draining path in their own colors.",
+      "states": []
+    },
+    {
+      "course": "oscillator",
+      "lesson": "timer",
+      "id": "battery",
+      "title": "Half the battery",
+      "purpose": "Work out that the levels fall with the battery, so the capacitor has half as far to go at half the speed and the note stays.",
+      "now": "The 9 V and 4.5 V waves on one time scale, each between its own two levels, with the battery's line above.",
+      "states": [
+        "click('It stays the same');click('Lock it in');await wait(300);click('4.5 V');"
+      ]
+    },
+    {
+      "course": "oscillator",
+      "lesson": "shapes",
+      "id": "tilt",
+      "title": "Two waves from one circuit",
+      "purpose": "See that the share between R1 and R2 sets how long the output stays high and how fast the capacitor drops, and that this decides the harmonics.",
+      "now": "Both waves on a scope screen, and the harmonics of the one being listened to.",
+      "states": [
+        "set(0,749);",
+        "click('Listen to the capacitor');set(0,1000);"
+      ]
+    },
+    {
+      "course": "oscillator",
+      "lesson": "shapes",
+      "id": "amp",
+      "title": "A weak signal needs an amplifier",
+      "purpose": "See why the capacitor's voltage goes through an amplifier: the speaker takes a lot of current, and the signal can give almost none.",
+      "now": "The small current into the amplifier beside the large one through the speaker.",
+      "states": []
+    },
+    {
+      "course": "oscillator",
+      "lesson": "filter",
+      "id": "rc-circuit",
+      "title": "A filter from two parts",
+      "purpose": "See where the two filter parts sit, and that the voltage across C is what goes on.",
+      "now": "The filter's two parts, with the voltage across C marked as what goes on.",
+      "states": []
+    },
+    {
+      "course": "oscillator",
+      "lesson": "filter",
+      "id": "rc",
+      "title": "What gets through",
+      "purpose": "Work out how much of each harmonic passes a fixed corner, and why a high note loses more than a low one and four stages cut harder than one.",
+      "now": "Harmonics laid out by frequency move under a filter curve that stays put.",
+      "states": [
+        "click('About a third');click('Lock it in');await wait(300);",
+        "click('About a third');click('Lock it in');await wait(300);set(1,1000);",
+        "click('About a third');click('Lock it in');await wait(300);click('Four in a row');"
+      ]
+    },
+    {
+      "course": "oscillator",
+      "lesson": "voltage",
+      "id": "siren",
+      "title": "A slow 555 turns the knob",
+      "marquee": true,
+      "purpose": "Hear and see that the slow wave's shape becomes the shape of the pitch: a square jumps, a ramp slides, and the resistor sets how far.",
+      "now": "Two 555 chips joined by a wire that carries the slow voltage, with the note's pitch and wave drawn in time with the sound.",
+      "states": [
+        "click(\"Slow 555's capacitor\");",
+        "click(\"Slow 555's capacitor\");set(0,200);set(1,900);",
+        "click('▶ Listen');await wait(500);"
+      ]
+    },
+    {
+      "course": "oscillator",
+      "lesson": "voltage",
+      "id": "cv",
+      "title": "Pitch from pin 5",
+      "purpose": "Work out why a lower voltage on pin 5 gives a higher note: both levels drop, so the climb is shorter and steeper.",
+      "now": "A fixed 12 milliseconds of the scope over the curve of pitch against pin 5's voltage, which waits for the guess.",
+      "states": [
+        "click('Up more than an octave');click('Lock it in');await wait(300);set(0,3.83);",
+        "click('Up more than an octave');click('Lock it in');await wait(300);set(0,8);"
+      ]
+    },
+    {
+      "course": "oscillator",
+      "lesson": "voltage",
+      "id": "octaves",
+      "title": "Volts and octaves",
+      "purpose": "Compare one volt an octave, a straight line, with the 555's pin 5, which runs the other way and bends.",
+      "now": "One volt an octave as a straight line, with the 555's pin 5 bending the other way.",
+      "states": []
+    }
+  ]
+}

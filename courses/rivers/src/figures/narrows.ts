@@ -4,9 +4,13 @@
 // follows the difference between the two levels.
 
 import { svg } from 'didactics/dom';
-import { arrow, line, redraw, small } from 'didactics/draw';
+import { arrow, redraw } from 'didactics/draw';
 import { length } from 'didactics/units';
-import { axes, COL, figure, frame, guessFirst, legend, player, slider, tint } from './kit';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { smooth } from '../../../../models/diagram-art/src/lines';
+import { COL, figure, guessFirst, player, slider } from './kit';
+import { hachures, INK, LOOK, tints, type Pt } from './look';
+import { box, DASH, key, rule } from './pieces';
 
 const G = 9.81;
 /** One knot, in metres a second. */
@@ -121,54 +125,64 @@ export const hm = (h: number) => {
 };
 
 const W = 400;
-const H = 345;
+const H = 356;
 
+// What it is for: work out that the current follows the difference in level
+// across the pass, so it still runs in at high water and stops only when the
+// two sides are level. The plan, the side view and the chart share the time.
 export const narrowsFigure = figure(['slack'], (ctx, t) => {
   const units = ctx.save.units;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, H, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
+  const [salt, inside, orange] = [deep(COL.salt), deep(COL.ground), deep(COL.flow)];
   let range = 2.5;
   let width = 160;
   let now = 0;
   let run = narrowsTide(range, width);
   let passedSlack = false;
 
-  // Plan view: two basins and the gap, the gap drawn to scale with the slider.
+  // From above: two waters and the gap, as wide as the slider says.
+  const [mid, topY, footY] = [44, 8, 80];
   const plan = (v: number) => {
-    const gap = Math.max(3, width / 12);
-    const cy = 40;
-    const parts: SVGElement[] = [
-      svg('rect', { x: 0, y: 8, width: W, height: 64, fill: tint(COL.salt, 0.18) }),
-      svg('path', { d: `M150,8 L250,8 L250,${cy - gap / 2} L150,${cy - gap / 2} Z`, fill: COL.land }),
-      svg('path', { d: `M150,72 L250,72 L250,${cy + gap / 2} L150,${cy + gap / 2} Z`, fill: COL.land }),
-      small(12, 22, 'Strait side', { bold: true }),
-      small(W - 12, 22, 'Skagit Bay side', { bold: true, anchor: 'end' }),
-      small(200, 84, `the pass, ${length(width, units)} wide`, { anchor: 'middle', soft: true }),
+    const half = Math.max(1.5, width / 24);
+    const shore = (s: 1 | -1): Pt[] => {
+      const out = s > 0 ? footY : topY;
+      const y = (k: number) => mid + s * (half + (Math.abs(out - mid) - half) * k);
+      return [[116, out], [134, y(0.62)], [158, y(0.2)], [180, y(0.02)], [200, y(0)], [220, y(0.03)], [240, y(0.16)], [262, y(0.58)], [286, out]];
+    };
+    const knots = Math.abs(v) / KNOT;
+    const way = Math.sign(v) || 1;
+    const long = knots < 0.1 ? 0 : 14 + knots * 11;
+    const lanes = half > 9 ? [-half * 0.5, 0, half * 0.5] : [0];
+    return [
+      box(0, topY, W, footY - topY, COL.salt, { opacity: 0.2 }),
+      ...[1, -1].map((s) => svg('path', { d: `${smooth(shore(s as 1 | -1))}Z`, fill: '#cfd8c6', stroke: INK.ink, 'stroke-width': 1.2, 'stroke-linejoin': 'round' })),
+      rule(0, topY, W, topY, INK.ink, 0.8), rule(0, footY, W, footY, INK.ink, 0.8),
+      ink(10, 26, 'Strait side'), ink(390, 26, 'Skagit Bay', { anchor: 'end' }),
+      soft(200, 96, `the pass from above, ${length(width, units)} wide`, { anchor: 'middle' }),
+      ...(long ? lanes.map((dy) => arrow(200 - (way * long) / 2, mid + dy, 200 + (way * long) / 2, mid + dy, orange, 3)) : []),
+      ink(way > 0 && long ? 390 : 10, mid + 24, knots < 0.1 ? 'slack' : `${knots.toFixed(1)} knots`, { as: 'title', anchor: way > 0 && long ? 'end' : 'start', color: orange }),
     ];
-    const len = Math.min(90, Math.abs(v) / KNOT * 9);
-    if (len > 4) {
-      const x0 = 200 - (len / 2) * Math.sign(v);
-      parts.push(arrow(x0, cy, x0 + len * Math.sign(v), cy, COL.flow, 3));
-    }
-    parts.push(small(200, cy - gap / 2 - 5, Math.abs(v) < 0.05 ? 'slack' : `${(Math.abs(v) / KNOT).toFixed(1)} knots`, { anchor: 'middle', bold: true, fill: COL.flow, halo: COL.paper }));
-    return parts;
   };
 
-  // Side view: the two water levels, exaggerated, with the slope through the pass.
+  const signed = (m: number) => length(m, units).replace('-', '−');
+  // From the side: the two levels, heights far exaggerated, sloping through the pass.
   const side = (o: number, i: number) => {
-    const y0 = 128;
-    const k = 13;
-    const yo = y0 - o * k;
-    const yi = y0 - i * k;
+    const [y0, k, bed] = [134, 13, 168];
+    const [yo, yi] = [y0 - o * k, y0 - i * k];
+    const line: Pt[] = [];
+    for (let x = 0; x <= W; x += 5) {
+      const s = Math.max(0, Math.min(1, (x - 160) / 80));
+      line.push([x, yo + (yi - yo) * s * s * (3 - 2 * s)]);
+    }
     return [
-      line(0, y0, W, y0, COL.grid, 1, { 'stroke-dasharray': '3 3' }),
-      small(200, y0 + 22, 'mean level', { soft: true, anchor: 'middle' }),
-      svg('path', { d: `M0,${yo} L160,${yo} C200,${yo} 200,${yi} 240,${yi} L${W},${yi} L${W},160 L0,160 Z`, fill: tint(COL.salt, 0.35) }),
-      svg('path', { d: `M0,${yo} L160,${yo} C200,${yo} 200,${yi} 240,${yi} L${W},${yi}`, fill: 'none', stroke: COL.salt, 'stroke-width': 2 }),
-      svg('rect', { x: 0, y: 160, width: W, height: 8, fill: COL.rock }),
-      small(70, yo - 5, length(o, units), { anchor: 'middle', bold: true, fill: COL.salt }),
-      small(330, yi - 5, length(i, units), { anchor: 'middle', bold: true, fill: COL.salt }),
+      tints(line, bed, [y0, y0 + 18], COL.salt),
+      rule(0, y0, W, y0, INK.ink, 0.8, { ...DASH, opacity: 0.5 }),
+      rule(0, bed, W, bed, INK.ink, 1.2), hachures(() => bed, 4, 396, { long: 6, every: 8 }),
+      ink(10, yo - 6, signed(o), { color: salt, edge: LOOK.paper[0] }), ink(390, yi - 6, signed(i), { anchor: 'end', color: salt, edge: LOOK.paper[0] }),
+      soft(200, bed - 6, 'from the side; dashed: mean level', { anchor: 'middle' }),
     ];
   };
 
@@ -177,37 +191,31 @@ export const narrowsFigure = figure(['slack'], (ctx, t) => {
     const o = run.outer[i];
     const n = run.inner[i];
     const v = run.speed[i];
-    const ax = axes({
-      x: 34, y: 190, w: 316, h: 100, xmin: 0, xmax: PERIOD, ymin: -2, ymax: 2,
-      xticks: [0, 2, 4, 6, 8, 10, 12],
-      yticks: units === 'metric' ? [-2, -1, 0, 1, 2] : [-6, -3, 0, 3, 6].map((ft) => ft / 3.2808),
-      yfmt: (y) => (units === 'metric' ? `${y}` : `${Math.round(y * 3.2808)}`),
-      xlabel: 'hours from low water', ylabel: units === 'metric' ? 'level, m' : 'level, ft', ink: COL.ink, grid: COL.grid,
-    });
-    // The current on the same box: ±10 knots spans the height.
-    const cur = (s: number) => (s / KNOT / 10) * 2;
-    const upto = (arr: number[], map = (x: number) => x) => arr.slice(0, i + 1).map((y, j) => [run.hours[j], map(y)] as [number, number]);
-    const mark = (h: number, text: string, color: string, below = false) => (now >= h ? [
-      line(ax.X(h), 190, ax.X(h), 290, color, 1.2, { 'stroke-dasharray': '4 3' }),
-      small(ax.X(h) + (below ? 3 : -3), below ? 286 : 200, text, { anchor: below ? undefined : 'end', bold: true, fill: color, halo: COL.paper }),
+    const ft = (y: number) => y / 3.2808;
+    const [ay, ah] = [207, 100];
+    const ax = axes(LOOK, { x: 34, y: ay, w: 326, h: ah,
+      across: { from: 0, to: PERIOD, marks: [0, 2, 4, 6, 8, 10, 12].map((h) => [h, h ? `${h}` : '0 h'] as const) },
+      up: { from: -2, to: 2, marks: units === 'metric' ? [-2, -1, 0, 1, 2] : [-6, -3, 0, 3, 6].map((y) => [ft(y), `${y}`.replace('-', '−')] as const) } });
+    const cur = (s: number) => (s / KNOT / 10) * 2; // ±10 knots spans the height
+    const upto = (arr: number[], map = (x: number) => x) => arr.slice(0, i + 1).map((y, j) => [run.hours[j], map(y)] as Pt);
+    const mark = (h: number, text: string, color: string, low = false) => (now >= h ? [
+      rule(ax.X(h), ay, ax.X(h), ay + ah, color, 1.3, DASH),
+      ink(ax.X(h) + (low ? 4 : -4), ay + ah - 5, text, { anchor: low ? 'start' : 'end', color, edge: LOOK.paper[0] }),
     ] : []);
+    const [seen, held] = [upto(run.outer), upto(run.inner)];
     redraw(g,
       ...plan(v),
       ...side(o, n),
-      ...ax.parts,
-      small(W - 12, 180, 'knots', { anchor: 'end', fill: COL.flow }),
-      ...[-10, -5, 5, 10].map((kn) => small(W - 12, ax.Y(cur(kn * KNOT)) + 3, `${kn > 0 ? '+' : ''}${kn}`, { anchor: 'end', fill: COL.flow })),
-      ...mark(run.high, 'high water', COL.salt),
-      ...mark(run.slack, 'slack', COL.flow, true),
-      ax.path(upto(run.outer), COL.salt, 2.2),
-      ax.path(upto(run.inner), COL.salt, 2.2, { 'stroke-dasharray': '5 3' }),
-      ax.path(upto(run.speed, cur), COL.flow, 2),
-      line(ax.X(now), 190, ax.X(now), 290, COL.ink, 1),
-      ...legend(34, 338, [
-        { text: 'Strait side', color: COL.salt },
-        { text: 'Skagit Bay side', color: COL.salt, dash: true },
-        { text: 'current (+ flood)', color: COL.flow },
-      ]),
+      ink(10, 191, units === 'metric' ? 'Level, m' : 'Level, ft'), ink(390, 191, 'Current, knots', { anchor: 'end', color: orange }),
+      ...ax.ground,
+      ...[-10, -5, 0, 5, 10].map((kn) => soft(ax.X(PERIOD) + 6, ax.Y(cur(kn * KNOT)) + 4, `${kn > 0 ? '+' : kn < 0 ? '−' : ''}${Math.abs(kn)}`, { color: orange })),
+      ...(i > 1 ? [ax.between(seen, held, COL.flow, 0.16)] : []),
+      ...mark(run.high, 'high water', salt),
+      ...mark(run.slack, 'slack', orange, true),
+      ax.curve(seen, salt), ax.curve(held, inside, 2.2, '6 3'), ax.curve(upto(run.speed, cur), orange, 2),
+      rule(ax.X(now), ay, ax.X(now), ay + ah, INK.ink, 1),
+      ax.dot(run.hours[i], o, salt, 3.6), ax.dot(run.hours[i], n, inside, 3.6), ax.dot(run.hours[i], cur(v), orange, 3.6),
+      ...key(12, 346, 'Strait side', salt, { line: true }), ...key(118, 346, 'Skagit Bay', inside, { dash: true }), ...key(222, 346, 'current, up is flood', orange, { line: true }),
     );
     if (!open()) return;
     if (now >= run.slack) passedSlack = true;

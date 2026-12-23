@@ -4,8 +4,8 @@
 
 import type { Lane, Mark, Message } from 'sysdiagram/sequence';
 import { Ring } from 'sysdiagram/ring';
-import { liveDiagram, statsLine, type PartSpec } from './diagram';
-import { msg, seqFigure, type Script } from './leases';
+import { liveDiagram, statsLine, type PartSpec, type System } from './diagram';
+import { msg, seqFigure, type Script } from './sequence-art';
 import { COL, figure, named, pick, slider, toggles } from './kit';
 
 // ---------------------------------------------------------------------------
@@ -152,39 +152,42 @@ function flowFigure(ctx: Parameters<Parameters<typeof figure>[1]>[0], t: Paramet
     if (routing === 'hash' || key >= HOT) return ownerOf(key);
     return SERVERS[Math.floor(Math.random() * SERVERS.length)];
   };
+  let sys: System | null = null;
+  // Half the checks at twice the work each, so the servers are as busy and the marks can be followed.
   const parts = (): PartSpec[] => [
-    { id: 'apps', kind: 'client', label: 'Products', x: 52, y: 125, rps: 260, keys: OBJECTS, skew, timeoutMs: 3000 },
+    { id: 'apps', kind: 'client', label: 'Products', x: 36, y: 150, rps: 130, keys: OBJECTS, skew, timeoutMs: 3000 },
     {
-      id: 'route', kind: 'lb', label: 'Router', x: 165, y: 125,
+      id: 'route', kind: 'lb', label: 'Router', x: 122, y: 150,
       policy: routing === 'any' ? { type: 'spread', mode: 'random' } : { type: 'hash', ring: route },
     },
     ...SERVERS.map((id, i): PartSpec => ({
-      id, kind: 'server', label: `Check ${i + 1}`, x: 300, y: 35 + i * 60, serviceMs: 8, servers: 1, queue: 60,
+      id, kind: 'server', label: `Check ${i + 1}`, x: 232, y: 36 + i * 76, serviceMs: 16, servers: 1, queue: 60,
       policy: {
         type: 'cache',
         hot: (key) => {
           const hit = caches[i].has(key);
-          log.push({ t: d?.sys.now ?? 0, hit, at: i });
+          log.push({ t: sys?.now ?? 0, hit, at: i });
           return hit;
         },
       },
     })),
-    { id: 'spanner', kind: 'db', label: 'Spanner', x: 460, y: 125, serviceMs: 10, servers: 40 },
+    { id: 'spanner', kind: 'db', label: 'Spanner', x: 356, y: 150, serviceMs: 10, servers: 40 },
   ];
   const links = [
     { from: 'apps', to: 'route', ms: 15 },
     ...SERVERS.map((id) => ({ from: 'route', to: id, ms: 5 })),
     ...SERVERS.map((id) => ({ from: id, to: 'spanner', ms: 30 })),
   ];
-  const hook = () => {
-    d.sys.hooks.serve = (part, call) => {
-      if (part.id !== 'spanner' || !call.parent) return;
-      const i = SERVERS.indexOf(call.parent.at as (typeof SERVERS)[number]);
-      if (i >= 0) caches[i].add(call.key);
-    };
-  };
   const d = liveDiagram(ctx, { parts: parts(), links, seed: 5 }, {
-    w: 520, h: 250, lines: 4, speed: 200,
+    w: 400, h: 318, lines: 6, warm: 9000,
+    onBuild: (built) => {
+      sys = built;
+      built.hooks.serve = (part, call) => {
+        if (part.id !== 'spanner' || !call.parent) return;
+        const i = SERVERS.indexOf(call.parent.at as (typeof SERVERS)[number]);
+        if (i >= 0) caches[i].add(call.key);
+      };
+    },
     sub: (p) => {
       const i = SERVERS.indexOf(p.id as (typeof SERVERS)[number]);
       if (i < 0) return undefined;
@@ -201,12 +204,10 @@ function flowFigure(ctx: Parameters<Parameters<typeof figure>[1]>[0], t: Paramet
       d.f.readout.textContent = `${ROUTE_TEXT[ROUTINGS.indexOf(routing)]} Cache hits ${Math.round((hits / n) * 100)}%, Spanner reads ${Math.round(reads)} a second, busiest server ${Math.round(busiest * 100)}% of checks. ${statsLine(sys.stats(3000))}`;
     },
   });
-  hook();
   const rebuild = () => {
     caches = SERVERS.map(() => new Lru(CAP));
     log = [];
     d.rebuild({ parts: parts(), links, seed: 5 });
-    hook();
     if (t.goal === 'spread' && routing === 'spread' && skew >= 1.2) t.done();
   };
   const r = named(pick(ROUTE_NAMES, 0, (i) => {
@@ -225,7 +226,7 @@ export const FIGS = {
   'zanzibar-enemy': figure(['token'], (ctx, t) => {
     let zookie = false;
     const s = seqFigure(ctx, {
-      w: 540, h: 290, lines: 4, seconds: 12,
+      h: 360, lines: 5, seconds: 10,
       script: () => enemyScript(zookie),
       onTime: (now) => {
         if (t.goal === 'token' && zookie && now >= 80) t.done();

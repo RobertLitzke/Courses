@@ -5,10 +5,11 @@
 // live positions by cell, with a busy city making one shard hot.
 
 import { svg } from 'didactics/dom';
-import { hexagon, label, line, redraw, small } from 'didactics/draw';
+import { hexagon, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { liveDiagram, statsLine, type LinkSpec, type PartSpec, type System } from './diagram';
-import { COL, figure, frame, named, pick, slider, tint } from './kit';
+import { liveDiagram, type LinkSpec, type PartSpec, type System } from './diagram';
+import { COL, figure, named, pick, slider } from './kit';
+import { deep, LIT, LOOK, TONE } from './look';
 
 // ---------------------------------------------------------------------------
 // Drivers on a 20 km square, and three ways to cut it into cells.
@@ -118,51 +119,56 @@ const allGrid = (s: number): Rect[] => {
 };
 
 const cellsFigure = figure(['all'], (_ctx, t) => {
-  const W = 450;
-  const PX = 19;
-  const M = 10;
-  const H = AREA * PX + 2 * M;
-  const f = frame(W, H, 3);
+  const W = 400;
+  const PX = 18.8;
+  const M = 12;
+  const TOP = 30;
+  const H = TOP + AREA * PX + 10;
+  const f = LOOK.frame(W, H, 4, LOOK.dusk);
   const g = svg('g');
-  f.svg.append(g);
   const pts = drivers();
   let scheme: Scheme = 'grid';
   let r = 1.5;
   let c: Pt = { x: 12.6, y: 8.2 };
   const tried = new Set<Scheme>();
   const X = (km: number) => M + km * PX;
+  const Y = (km: number) => TOP + km * PX;
+  const clip = 'nearby-cells-map';
+  const map = svg('g', { 'clip-path': `url(#${clip})` });
+  f.svg.append(svg('clipPath', { id: clip }, svg('rect', { x: M, y: TOP, width: AREA * PX, height: AREA * PX })), map, g);
   const sizeOf = () => (scheme === 'grid' ? 2.5 : scheme === 'quad' ? 12 : 1.4);
   const paint = () => {
-    const parts: SVGElement[] = [svg('rect', { x: M, y: M, width: AREA * PX, height: AREA * PX, fill: COL.paper, stroke: COL.ink, 'stroke-width': 1 })];
     const size = sizeOf();
     const s = search(pts, scheme, size, c, r);
+    const parts: SVGElement[] = [svg('rect', { x: M, y: TOP, width: AREA * PX, height: AREA * PX, fill: '#0f1830', 'fill-opacity': 0.55 })];
+    // The cells a search must scan are lit; the rest are only their outlines.
+    const cell = (hit: boolean) => ({ fill: hit ? LIT.request : 'none', 'fill-opacity': 0.26, stroke: hit ? LIT.request : TONE.pale, 'stroke-width': hit ? 1.3 : 0.8, 'stroke-opacity': hit ? 0.95 : 0.36 });
+    const lit: SVGElement[] = [];
     if (scheme === 'hex') {
-      const cs = hexCentres(size);
-      for (const h of cs) {
+      for (const h of hexCentres(size)) {
         const hit = (h.x - c.x) ** 2 + (h.y - c.y) ** 2 <= (r + size) ** 2;
         if (h.x < -size || h.y < -size || h.x > AREA + size || h.y > AREA + size) continue;
-        parts.push(hexagon(X(h.x), X(h.y), size * PX, { fill: hit ? tint(COL.request, 0.16) : 'none', stroke: COL.soft, 'stroke-width': 0.6 }, Math.PI / 6));
+        (hit ? lit : parts).push(hexagon(X(h.x), Y(h.y), size * PX, cell(hit), Math.PI / 6));
       }
     } else {
-      const cells = scheme === 'grid' ? allGrid(size) : quadtree(pts, size);
-      for (const b of cells) {
+      for (const b of scheme === 'grid' ? allGrid(size) : quadtree(pts, size)) {
         const hit = circleHitsRect(c, r, b);
-        parts.push(svg('rect', { x: X(b.x), y: X(b.y), width: b.w * PX, height: b.h * PX, fill: hit ? tint(COL.request, 0.16) : 'none', stroke: COL.soft, 'stroke-width': 0.6 }));
+        (hit ? lit : parts).push(svg('rect', { x: X(b.x), y: Y(b.y), width: b.w * PX, height: b.h * PX, ...cell(hit) }));
       }
     }
+    parts.push(...lit);
     for (const p of pts) {
       const inside = (p.x - c.x) ** 2 + (p.y - c.y) ** 2 <= r * r;
-      parts.push(svg('circle', { cx: X(p.x), cy: X(p.y), r: inside ? 2.6 : 1.8, fill: inside ? COL.answer : COL.ink, opacity: inside ? 1 : 0.6 }));
+      parts.push(svg('circle', { cx: X(p.x).toFixed(1), cy: Y(p.y).toFixed(1), r: inside ? 2.9 : 2.1, fill: inside ? LIT.answer : TONE.cream, 'fill-opacity': inside ? 1 : 0.72 }));
     }
-    parts.push(svg('circle', { cx: X(c.x), cy: X(c.y), r: r * PX, fill: 'none', stroke: COL.request, 'stroke-width': 1.6 }));
-    parts.push(svg('circle', { cx: X(c.x), cy: X(c.y), r: 4, fill: COL.request }));
-    // Clip anything outside the area (hexagons at the edge).
-    parts.push(svg('path', { d: `M0,0 H${W} V${H} H0 Z M${M},${M} V${M + AREA * PX} H${M + AREA * PX} V${M} Z`, fill: COL.paper, 'fill-rule': 'evenodd' }));
-    parts.push(svg('rect', { x: M, y: M, width: AREA * PX, height: AREA * PX, fill: 'none', stroke: COL.ink, 'stroke-width': 1 }));
-    parts.push(small(M + AREA * PX + 6, M + 12, '20 km', { soft: true }), small(M + AREA * PX + 6, M + 26, 'square', { soft: true }));
-    parts.push(small(M + AREA * PX + 6, H - 30, 'tap the', { soft: true }), small(M + AREA * PX + 6, H - 16, 'map', { soft: true }));
-    redraw(g, ...parts);
-    const name = scheme === 'grid' ? 'Fixed 2.5 km squares' : scheme === 'quad' ? 'Quadtree, split above 12 drivers' : 'Hexagons 1.4 km across the corners';
+    parts.push(svg('circle', { cx: X(c.x), cy: Y(c.y), r: r * PX, fill: 'none', stroke: '#0f1830', 'stroke-width': 5, 'stroke-opacity': 0.6 }), svg('circle', { cx: X(c.x), cy: Y(c.y), r: r * PX, fill: 'none', stroke: LIT.answer, 'stroke-width': 2.4 }),
+      svg('path', { d: `M${X(c.x)},${Y(c.y) - 7}v14m-7,-7h14`, stroke: '#0f1830', 'stroke-width': 5 }), svg('path', { d: `M${X(c.x)},${Y(c.y) - 7}v14m-7,-7h14`, stroke: LIT.request, 'stroke-width': 2.6 }));
+    redraw(map, ...parts);
+    // What was looked at against what was wanted, at the size of the numbers.
+    const row: SVGElement[] = [svg('rect', { x: M, y: TOP, width: AREA * PX, height: AREA * PX, fill: 'none', stroke: TONE.pale, 'stroke-width': 1.3 })];
+    row.push(LOOK.cream(M, 20, `${s.scanned} looked at`, { color: LIT.request }), LOOK.cream(140, 20, `${s.found} near enough`, { color: LIT.answer }), LOOK.pale(W - M, 20, '20 km square', { anchor: 'end' }));
+    redraw(g, ...row);
+    const name = scheme === 'grid' ? 'Fixed 2.5 km squares' : scheme === 'quad' ? 'Quadtree, split above 12 drivers' : 'Hexagons 2.8 km from corner to corner';
     f.readout.textContent = `${name}: ${s.cells} cells scanned, holding ${s.scanned} drivers, to find the ${s.found} within ${r} km. The fullest cell holds ${s.fullest}.`;
   };
   f.svg.addEventListener('click', (e) => {
@@ -170,7 +176,7 @@ const cellsFigure = figure(['all'], (_ctx, t) => {
     if (!box.width) return;
     const scale = W / box.width;
     const x = ((e.clientX - box.left) * scale - M) / PX;
-    const y = ((e.clientY - box.top) * scale - M) / PX;
+    const y = ((e.clientY - box.top) * scale - TOP) / PX;
     if (x >= 0 && x <= AREA && y >= 0 && y <= AREA) {
       c = { x, y };
       paint();
@@ -241,17 +247,15 @@ export function queryRanges(n: number, qx: number, qy: number, k: number): { z: 
 const curveFigure = figure(['hilbert'], (_ctx, t) => {
   const N = 8;
   const K = 3;
-  const C = 40;
-  const W = 470;
-  const H = N * C + 20;
-  const f = frame(W, H, 2);
+  const C = 35;
+  const f = LOOK.frame(400, N * C + 24, 4);
   const g = svg('g');
   f.svg.append(g);
   let curve: 'z' | 'h' = 'z';
   let qx = 2;
   let qy = 1;
-  const x0 = 10;
-  const y0 = 10;
+  const x0 = 12;
+  const y0 = 12;
   const paint = () => {
     const parts: SVGElement[] = [];
     const num = (x: number, y: number) => (curve === 'z' ? zOrder(x, y, 3) : hilbert(N, x, y));
@@ -259,25 +263,31 @@ const curveFigure = figure(['hilbert'], (_ctx, t) => {
     for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) at[num(x, y)] = { x: x0 + x * C + C / 2, y: y0 + y * C + C / 2 };
     const inQ = (x: number, y: number) => x >= qx && x < qx + K && y >= qy && y < qy + K;
     for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) {
-      parts.push(svg('rect', { x: x0 + x * C, y: y0 + y * C, width: C, height: C, fill: inQ(x, y) ? tint(COL.request, 0.2) : COL.paper, stroke: COL.grid, 'stroke-width': 1 }));
-    }
-    for (let i = 1; i < at.length; i++) parts.push(line(at[i - 1].x, at[i - 1].y, at[i].x, at[i].y, COL.data, 1.6));
-    for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) {
-      parts.push(label(x0 + x * C + C / 2, y0 + y * C + C / 2 + 4, String(num(x, y)), { anchor: 'middle', size: 'note', fill: inQ(x, y) ? COL.request : COL.soft, halo: COL.paper }));
+      parts.push(svg('rect', { x: x0 + x * C, y: y0 + y * C, width: C, height: C, fill: inQ(x, y) ? '#cfe0f2' : '#f7fafc', stroke: TONE.ink, 'stroke-width': 0.8, 'stroke-opacity': 0.2 }));
     }
     const ids: number[] = [];
     for (let x = qx; x < qx + K; x++) for (let y = qy; y < qy + K; y++) ids.push(num(x, y));
-    const sorted = [...ids].sort((a, b) => a - b);
     const groups: number[][] = [];
-    for (const v of sorted) {
+    for (const v of ids.sort((a, b) => a - b)) {
       const last = groups[groups.length - 1];
       if (last && v === last[last.length - 1] + 1) last.push(v);
       else groups.push([v]);
     }
-    const sx = x0 + N * C + 16;
-    parts.push(small(sx, 24, 'Range scans', { bold: true }));
-    groups.slice(0, 9).forEach((gr, i) => parts.push(small(sx, 44 + i * 16, gr.length > 1 ? `${gr[0]} to ${gr[gr.length - 1]}` : `${gr[0]}`, { fill: COL.request })));
-    if (groups.length > 9) parts.push(small(sx, 44 + 9 * 16, `and ${groups.length - 9} more`, { soft: true }));
+    const path = (from: number, to: number) => at.slice(from, to + 1).map((p) => `${p.x},${p.y}`).join('L');
+    parts.push(svg('path', { d: `M${path(0, 63)}`, fill: 'none', stroke: COL.data, 'stroke-width': 1.5, 'stroke-opacity': 0.55, 'stroke-linejoin': 'round' }));
+    // The stretches of the curve the search reads, each one scan.
+    for (const gr of groups) {
+      const p = at[gr[0]];
+      parts.push(gr.length > 1 ? svg('path', { d: `M${path(gr[0], gr[gr.length - 1])}`, fill: 'none', stroke: '#93bfe9', 'stroke-width': 18, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }) : svg('circle', { cx: p.x, cy: p.y, r: 9, fill: '#93bfe9' }));
+    }
+    for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) {
+      const on = inQ(x, y);
+      parts.push(LOOK.ink(x0 + x * C + C / 2, y0 + y * C + C / 2 + 4.5, String(num(x, y)), { as: on ? 'name' : 'note', anchor: 'middle', color: on ? deep('request') : TONE.soft, edge: on ? 'none' : '#f7fafc' }));
+    }
+    parts.push(svg('rect', { x: x0 + qx * C, y: y0 + qy * C, width: K * C, height: K * C, fill: 'none', stroke: COL.request, 'stroke-width': 2.4 }));
+    const sx = x0 + N * C + 14;
+    parts.push(LOOK.ink(sx, 36, String(groups.length), { as: 'figure', color: deep('request') }), LOOK.ink(sx, 54, groups.length > 1 ? 'range scans' : 'range scan'));
+    groups.forEach((gr, i) => parts.push(LOOK.ink(sx, 78 + i * 19, gr.length > 1 ? `${gr[0]} to ${gr[gr.length - 1]}` : `${gr[0]}`, { as: 'note', color: deep('request') })));
     redraw(g, ...parts);
     f.readout.textContent = `${curve === 'z' ? 'Z-order (as geohash numbers its cells)' : 'Hilbert curve (as S2 numbers its cells)'}: the 9 cells around the search make ${groups.length} run${groups.length > 1 ? 's' : ''} of consecutive numbers, so a store sorted by cell number answers with ${groups.length} range scan${groups.length > 1 ? 's' : ''}.`;
     if (curve === 'h') t.done();
@@ -296,39 +306,59 @@ const curveFigure = figure(['hilbert'], (_ctx, t) => {
 const SHARDS = 4;
 
 const shardParts = (rps: number, fine: boolean): PartSpec[] => [
-  { id: 'phones', kind: 'client', label: 'Driver apps', x: 60, y: 120, rps, keys: fine ? 400 : 40, skew: fine ? 0.5 : 1.3, timeoutMs: 1500 },
-  { id: 'router', kind: 'lb', label: 'By cell', x: 190, y: 120, policy: { type: 'hash' } },
-  ...Array.from({ length: SHARDS }, (_, i): PartSpec => ({ id: `s${i}`, kind: 'shard', label: `Shard ${i + 1}`, x: 360, y: 30 + i * 60, serviceMs: 8, servers: 2 })),
+  { id: 'phones', kind: 'client', label: 'Driver apps', x: 40, y: 134, rps: rps / SCALE, keys: fine ? 400 : 40, skew: fine ? 0.5 : 1.3, timeoutMs: 1500 * SCALE },
+  { id: 'router', kind: 'lb', label: 'By cell', x: 138, y: 134, policy: { type: 'hash' } },
+  ...Array.from({ length: SHARDS }, (_, i): PartSpec => ({ id: `s${i}`, kind: 'shard', label: `Shard ${i + 1}`, x: 272, y: 44 + i * 62, serviceMs: 8 * SCALE, servers: 2 })),
 ];
 
 const shardLinks = (): LinkSpec[] => [
-  { from: 'phones', to: 'router', ms: 30 },
-  ...Array.from({ length: SHARDS }, (_, i): LinkSpec => ({ from: 'router', to: `s${i}`, ms: 25 })),
+  { from: 'phones', to: 'router', ms: 40 },
+  ...Array.from({ length: SHARDS }, (_, i): LinkSpec => ({ from: 'router', to: `s${i}`, ms: 60 })),
 ];
+/** The drawing runs at an eighth of the real rate, with work that takes eight times as long. */
+const SCALE = 8;
 
 const shardsFigure = figure(['split'], (ctx, t) => {
   let rps = 300;
   let fine = false;
-  const counts = new Map<string, number>();
+  /** When each shard finished its last updates. */
+  const served = new Map<string, number[]>();
   const spec = () => ({ parts: shardParts(rps, fine), links: shardLinks(), seed: 5 });
-  let since = 0;
-  let clock = 0;
-  const hook = (sys: System) => {
-    sys.hooks.serve = (p) => counts.set(p.id, (counts.get(p.id) ?? 0) + 1);
+  const SPAN = 3000;
+  let clock = SPAN;
+  const rate = (id: string, now: number) => {
+    const at = (served.get(id) ?? []).filter((x) => x > now - SPAN);
+    served.set(id, at);
+    return (at.length / (Math.min(SPAN, Math.max(1, now)) / 1000)) * SCALE;
   };
+  /** Two at a time, 8 ms each: the most a shard can do in a second. */
+  const MOST = 250;
   const d = liveDiagram(ctx, spec(), {
-    w: 470, h: 240, lines: 3, speed: 150,
-    sub: (p) => (p.id.startsWith('s') ? `${Math.round(((counts.get(p.id) ?? 0) / Math.max(1, clock - since)) * 1000)} a second` : undefined),
+    w: 400, h: 276, lines: 4, warm: SPAN,
+    names: (p) => (p.kind === 'shard' ? 'right' : 'below'),
+    sub: (p) => {
+      if (p.kind !== 'shard') return undefined;
+      const v = rate(p.id, clock);
+      return { text: `${Math.round(v / 10) * 10} a second`, color: v > 0.85 * MOST || p.waiting.length > 6 ? LIT.busy : TONE.pale };
+    },
+    mark: (m) => (m.what === 'request' ? LIT.write : undefined),
+    onBuild: (sys: System) => {
+      served.clear();
+      clock = SPAN;
+      sys.hooks.serve = (p, _call, now) => { if (p.kind === 'shard') (served.get(p.id) ?? served.set(p.id, []).get(p.id)!).push(now); };
+    },
     onFrame: (sys) => {
       clock = sys.now;
-      if (sys.now - since > 4000) { counts.clear(); since = sys.now; }
-      d.f.readout.textContent = `${fine ? 'Smaller cells where drivers are dense' : 'One cell size everywhere: the city centre is a few cells'}. ${statsLine(sys.stats(2500))}`;
+      const all = Array.from({ length: SHARDS }, (_, i) => rate(`s${i}`, sys.now));
+      const top = Math.max(...all);
+      const total = all.reduce((a, b) => a + b, 0) || 1;
+      const line = Math.max(...Array.from({ length: SHARDS }, (_, i) => sys.part(`s${i}`).waiting.length));
+      d.f.readout.textContent = `${fine ? 'Smaller cells where drivers are dense' : 'One cell size everywhere, so the city centre is a few cells'}. The busiest shard takes ${Math.round((top / total) * 100)}% of the updates${top > 0.85 * MOST || line > 6 ? `, close to the ${MOST} a second it can do, with ${line} waiting` : ''}; an even split would be 25%.`;
     },
   });
-  hook(d.sys);
-  const rebuild = () => { d.rebuild(spec()); hook(d.sys); counts.clear(); since = 0; clock = 0; };
+  const rebuild = () => d.rebuild(spec());
   const check = () => { if (fine && rps >= 400) t.done(); };
-  const load = slider('Updates a second', 100, 600, 50, rps, (v) => `${v}`, (v) => { rps = v; d.sys.setRate('phones', v); check(); }, 'write');
+  const load = slider('Updates a second', 100, 600, 50, rps, (v) => `${v}`, (v) => { rps = v; d.sys.setRate('phones', v / SCALE); d.skip(SPAN / 2); check(); }, 'write');
   const cells = named(pick(['One size', 'Smaller where busy'], 0, (i) => { fine = i === 1; rebuild(); check(); }), 'Cells:');
   d.f.controls.append(load.node, cells.node);
   return d.f.node;

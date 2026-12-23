@@ -3,230 +3,28 @@
 // completions searched at query time or precomputed, and a workbench for
 // serving suggestions as people type.
 
-import { makeRng } from 'didactics/rng';
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { count } from 'sysdiagram/numbers';
-import { COL, figure, frame, guessFirst, named, pick, slider, tint } from './kit';
+import { bar, board, boardParts, key, panel, type Way } from './board-art';
+import { COL, figure, guessFirst, named, pick, slider, tint } from './kit';
 import { compact } from './chat';
-import { drawBoard, type BoardBox, type BoardWire } from './limiter';
+import { deep, LOOK, TONE } from './look';
+import { buildTrie, complete, crawl, FRONTIERS, FRONTIER_NAMES, HOSTS, QUERY_LOG, scan, SEARCHES, suggestLoad, type SuggestChoices } from './search-model';
 
-// ---------------------------------------------------------------------------
-// The frontier.
-
-export type Frontier = 'none' | 'fifo' | 'perhost';
-export const FRONTIERS: readonly Frontier[] = ['fifo', 'perhost', 'none'];
-export const FRONTIER_NAMES = ['One queue, polite', 'A queue per host', 'One queue, impolite'];
-
-/** Seconds one fetch takes, and the least gap between two requests to one host. */
-export const FETCH_S = 0.5;
-export const POLITE_S = 1;
-export const HOSTS = 1000;
-
-export interface CrawlResult {
-  /** Pages fetched a second. */
-  pages: number;
-  /** Requests a second to the biggest host. */
-  bigRate: number;
-  /** Share of fetcher time spent waiting for a host to allow another request. */
-  waiting: number;
-  /** URLs for the biggest host found but not yet fetched, piling up a second. */
-  backlog: number;
-}
-
-/**
- * A crawl of `seconds`: `fetchers` fetchers, a stream of discovered URLs of
- * which `bigShare` belong to one big host and the rest are spread over 999
- * others. `fifo` takes URLs in order and waits when the host isn't ready;
- * `perhost` keeps a queue per host and takes the host that is ready soonest;
- * `none` ignores politeness.
- */
-export function crawl(design: Frontier, fetchers: number, bigShare: number, seconds = 60, seed = 3): CrawlResult {
-  const rng = makeRng(seed);
-  const nextHost = () => (rng() < bigShare ? 0 : 1 + Math.floor(rng() * (HOSTS - 1)));
-  const ready = new Float64Array(HOSTS);
-  let pages = 0;
-  let big = 0;
-  let waitTime = 0;
-  // Measured over the second half, once the crawl has settled.
-  const counted = (end: number) => end > seconds / 2 && end <= seconds;
-  const span = (a: number, b: number) => Math.max(0, Math.min(b, seconds) - Math.max(a, seconds / 2));
-  if (design === 'perhost') {
-    // Every host has URLs waiting, and the frontier hands out the host that is
-    // ready soonest. With equal gaps that is a rotation through the hosts: a
-    // heap of ready times, in effect, with every host taking its turn.
-    const order = Array.from({ length: HOSTS }, (_, i) => i);
-    let head = 0;
-    const free = new Float64Array(fetchers);
-    for (;;) {
-      let f = 0;
-      for (let i = 1; i < fetchers; i++) if (free[i] < free[f]) f = i;
-      const now = free[f];
-      if (now >= seconds) break;
-      const h = order[head];
-      head = (head + 1) % HOSTS;
-      const start = Math.max(now, ready[h]);
-      waitTime += span(now, start);
-      ready[h] = start + POLITE_S;
-      free[f] = start + FETCH_S;
-      if (counted(start + FETCH_S)) {
-        pages++;
-        if (h === 0) big++;
-      }
-    }
-    const rate = pages / (seconds / 2);
-    return { pages: rate, bigRate: big / (seconds / 2), waiting: waitTime / (fetchers * (seconds / 2)), backlog: Math.max(0, rate * bigShare - big / (seconds / 2)) };
-  }
-  const free = new Float64Array(fetchers);
-  for (;;) {
-    let f = 0;
-    for (let i = 1; i < fetchers; i++) if (free[i] < free[f]) f = i;
-    const now = free[f];
-    if (now >= seconds) break;
-    const h = nextHost();
-    const start = design === 'none' ? now : Math.max(now, ready[h]);
-    waitTime += span(now, start);
-    ready[h] = Math.max(ready[h], start) + (design === 'none' ? 0 : POLITE_S);
-    free[f] = start + FETCH_S;
-    if (counted(start + FETCH_S)) {
-      pages++;
-      if (h === 0) big++;
-    }
-  }
-  const half = seconds / 2;
-  return { pages: pages / half, bigRate: big / half, waiting: waitTime / (fetchers * half), backlog: 0 };
-}
-
-// ---------------------------------------------------------------------------
-// The trie of completions.
-
-export interface TrieNode {
-  children: Map<string, TrieNode>;
-  /** Times this exact query was asked, if it is one. */
-  count: number;
-  /** The best completions under this node, precomputed: query and count. */
-  top: [string, number][];
-}
-
-/** A small query log: a day's counts, in thousands, for queries starting with "s". */
-export const QUERY_LOG: readonly [string, number][] = [
-  ['seattle weather', 900],
-  ['seahawks', 850],
-  ['seattle times', 700],
-  ['seafood near me', 500],
-  ['search engine', 400],
-  ['sea level', 300],
-  ['sears', 200],
-  ['season tickets', 150],
-  ['seattle zoo', 120],
-  ['sean penn', 100],
-  ['sentence', 90],
-  ['seattle to portland', 80],
-];
-
-/** A trie of `log`, each node holding its `k` most asked completions. */
-export function buildTrie(log: readonly (readonly [string, number])[], k = 3): TrieNode {
-  const root: TrieNode = { children: new Map(), count: 0, top: [] };
-  for (const [q, n] of log) {
-    let node = root;
-    for (const ch of q) {
-      let next = node.children.get(ch);
-      if (!next) node.children.set(ch, (next = { children: new Map(), count: 0, top: [] }));
-      node = next;
-    }
-    node.count += n;
-  }
-  const fill = (node: TrieNode, prefix: string): [string, number][] => {
-    const all: [string, number][] = node.count ? [[prefix, node.count]] : [];
-    for (const [ch, child] of node.children) all.push(...fill(child, prefix + ch));
-    all.sort((a, b) => b[1] - a[1]);
-    node.top = all.slice(0, k);
-    return all.slice(0, k);
-  };
-  fill(root, '');
-  return root;
-}
-
-/** The node at the end of `prefix`, and how many nodes the walk touched. */
-function walk(root: TrieNode, prefix: string): { node?: TrieNode; steps: number } {
-  let node: TrieNode | undefined = root;
-  let steps = 0;
-  for (const ch of prefix) {
-    node = node?.children.get(ch);
-    steps++;
-    if (!node) break;
-  }
-  return { node, steps };
-}
-
-/** Completions read from the node's stored list: touches one node per letter typed. */
-export function complete(root: TrieNode, prefix: string): { top: [string, number][]; visited: number } {
-  const { node, steps } = walk(root, prefix);
-  return { top: node ? node.top : [], visited: steps };
-}
-
-/** Completions found by visiting every node under the prefix, as a design that stores nothing extra must. */
-export function scan(root: TrieNode, prefix: string, k = 3): { top: [string, number][]; visited: number } {
-  const { node, steps } = walk(root, prefix);
-  if (!node) return { top: [], visited: steps };
-  const found: [string, number][] = [];
-  let visited = steps;
-  const go = (n: TrieNode, p: string) => {
-    if (n.count) found.push([p, n.count]);
-    for (const [ch, c] of n.children) {
-      visited++;
-      go(c, p + ch);
-    }
-  };
-  go(node, prefix);
-  found.sort((a, b) => b[1] - a[1]);
-  return { top: found.slice(0, k), visited };
-}
-
-// ---------------------------------------------------------------------------
-// Serving suggestions.
-
-export interface SuggestChoices {
-  /** Send a request on every keystroke, or only after a pause in typing. */
-  pause: boolean;
-  edge: 'off' | 'short' | 'top';
-  shard: 'letter' | 'hash';
-}
-
-export const SEARCHES = 100_000;
-export const KEYS_PER_SEARCH = 8;
-/** Lookups a second one suggestion server answers from its table in memory. */
-export const LOOKUPS_PER_SERVER = 20_000;
-
-export interface SuggestLoad {
-  requests: number;
-  hit: number;
-  origin: number;
-  /** Load on the busiest shard over the average. */
-  hot: number;
-  servers: number;
-  /** Median time to show suggestions, ms. */
-  medianMs: number;
-}
-
-/** Load for 100,000 searches a second, about 8 keystrokes each. */
-export function suggestLoad(o: SuggestChoices): SuggestLoad {
-  const requests = SEARCHES * (o.pause ? KEYS_PER_SEARCH / 2 : KEYS_PER_SEARCH);
-  const hit = o.edge === 'off' ? 0 : o.edge === 'short' ? 3 / KEYS_PER_SEARCH : 0.7;
-  const origin = requests * (1 - hit);
-  // Queries starting with "s" are about 11% of English queries; with 26 shards by first letter that shard has ~2.9x the average.
-  const hot = o.shard === 'letter' ? 2.9 : 1.1;
-  const servers = Math.ceil((origin * hot) / LOOKUPS_PER_SERVER);
-  return { requests, hit, origin, hot, servers, medianMs: Math.round(hit * 15 + (1 - hit) * 60) };
-}
+export * from './search-model';
 
 const weight = (n: number) => Math.max(0, Math.min(1, (Math.log10(Math.max(n, 1)) - 4) / 2.5));
 
+/** The query log as rows of letters in the order of the alphabet: each row draws only the letters no row above it has. */
+const TRIE_ROWS = [...QUERY_LOG].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([q, n], i, all) => {
+  const shared = Math.max(0, ...all.slice(0, i).map(([p]) => { let k = 0; while (k < q.length && p[k] === q[k]) k++; return k; }));
+  return { q, n, from: shared, parent: shared ? all.findIndex(([p]) => p.startsWith(q.slice(0, shared))) : 0 };
+});
+
 export const FIGS = {
   'search-frontier': figure(['polite'], (_ctx, t) => {
-    const W = 560;
-    const H = 230;
-    const f = frame(W, H, 2);
+    const f = LOOK.frame(400, 312, 3);
     const g = svg('g');
     f.svg.append(g);
     let design = 0;
@@ -234,45 +32,41 @@ export const FIGS = {
     let share = 0.2;
     let open = false;
     const paint = () => {
-      const r = crawl(FRONTIERS[design], fetchers, share);
-      const parts: SVGElement[] = [];
-      // Fetchers: a grid of dots, coloured by how they spend their time.
-      const n = Math.min(fetchers, 200);
-      const waitingDots = Math.round(n * r.waiting);
-      parts.push(label(14, 18, `${fetchers} fetchers`, { size: 'note', bold: true }));
-      for (let i = 0; i < n; i++) {
-        const cx = 20 + (i % 20) * 11;
-        const cy = 34 + Math.floor(i / 20) * 11;
-        parts.push(svg('circle', { cx, cy, r: 4, fill: open ? (i < waitingDots ? COL.busy : COL.request) : COL.soft, opacity: open ? 1 : 0.4 }));
-      }
-      if (open) {
-        parts.push(svg('circle', { cx: 20, cy: 160, r: 4, fill: COL.request }), small(28, 163, 'fetching'));
-        parts.push(svg('circle', { cx: 80, cy: 160, r: 4, fill: COL.busy }), small(88, 163, 'waiting for a host'));
-        parts.push(label(14, 190, `${count(r.pages)} pages a second`, { bold: true, fill: COL.answer }));
-      }
-      // Hosts: the biggest one's request rate against the polite limit.
-      const x0 = 280;
-      const top = 30;
-      const hgt = 150;
-      const max = 10;
-      const Y = (v: number) => top + hgt - (Math.min(v, max) / max) * hgt;
-      parts.push(label(x0, 18, 'Requests a second to each host', { size: 'note', bold: true }));
-      parts.push(line(x0, top + hgt, W - 14, top + hgt, COL.ink, 1));
-      parts.push(line(x0, Y(1), W - 14, Y(1), COL.answer, 1.2, { 'stroke-dasharray': '4 3' }), small(W - 14, Y(1) - 4, 'polite: 1 a second', { anchor: 'end', fill: COL.answer }));
-      const others = open ? (r.pages - r.bigRate) / (HOSTS - 1) : 0;
-      const bars: [string, number][] = [['big site', open ? r.bigRate : 0], ...Array.from({ length: 6 }, (_, i) => [`site ${i + 2}`, others] as [string, number])];
-      bars.forEach(([name, v], i) => {
-        const x = x0 + 12 + i * 38;
+      // The shared queue is slow, and its rate settles only over a long crawl.
+      const r = crawl(FRONTIERS[design], fetchers, share, FRONTIERS[design] === 'fifo' && share > 0 ? 600 : 60);
+      const parts: SVGElement[] = [panel(12, 48, 376, 130)];
+      // The fetchers, a square for each, by how they spend their time.
+      const waiting = Math.round(fetchers * r.waiting);
+      parts.push(LOOK.ink(12, 20, `${fetchers} fetchers`, { as: 'title' }));
+      parts.push(...(open ? [...key(12, 40, `${fetchers - waiting} fetching`, COL.request), ...key(124, 40, `${waiting} waiting for a site`, COL.busy)] : [LOOK.soft(12, 40, 'each fetches one page at a time')]));
+      if (open) parts.push(LOOK.ink(388, 26, r.pages < 10 ? r.pages.toFixed(1) : count(r.pages), { as: 'figure', anchor: 'end', color: deep(r.pages > 300 ? 'answer' : 'busy') }), LOOK.soft(388, 41, 'pages a second', { anchor: 'end' }));
+      // As big as lets them all fit.
+      let across = 10;
+      while (Math.ceil(fetchers / across) * (366 / across) > 121) across++;
+      const step = 366 / across;
+      for (let i = 0; i < fetchers; i++)
+        parts.push(svg('rect', { x: 17 + (i % across) * step, y: 53 + Math.floor(i / across) * step, width: step - 2.2, height: step - 2.2, fill: !open ? tint(TONE.soft, 0.35) : i < fetchers - waiting ? COL.request : COL.busy }));
+      // What the sites feel, against the polite limit.
+      const X = (v: number) => 104 + (Math.min(v, 5) / 5) * 270;
+      const others = (r.pages - r.bigRate) / (HOSTS - 1);
+      parts.push(LOOK.ink(12, 204, 'Requests a second to one site', { as: 'title' }), svg('rect', { x: 104, y: 216, width: 284, height: 64, fill: '#ffffff', opacity: 0.42 }));
+      ([['The big site', r.bigRate], ['Any other site', others]] as const).forEach(([name, v], i) => {
+        const y = 221 + i * 30;
+        parts.push(LOOK.ink(98, y + 15, name, { anchor: 'end' }));
+        if (!open) return parts.push(LOOK.ink(112, y + 15, '?'));
         const over = v > 1.05;
-        parts.push(svg('rect', { x, y: Y(v), width: 26, height: top + hgt - Y(v), fill: over ? COL.error : COL.request, opacity: 0.85 }));
-        if (v > max) parts.push(small(x + 13, top + 10, `${Math.round(v)}`, { anchor: 'middle', bold: true, fill: COL.error, halo: COL.paper }));
-        parts.push(small(x + 13, top + hgt + 12, name, { anchor: 'middle', soft: true }));
+        const off = v > 5;
+        parts.push(...bar(104, y, off ? 284 : X(v) - 104, 22, over ? 'error' : 'request', v < 0.1 ? '' : v.toFixed(v < 10 ? 1 : 0), 388));
+        if (v < 0.1) parts.push(LOOK.ink(X(1) + 6, y + 15.5, 'under 0.1', { color: deep('request') }));
+        // A bar too long for the drawing is cut through.
+        if (off) parts.push(svg('path', { d: `M330,${y + 25}l8,-28`, stroke: '#ffffff', 'stroke-width': 5 }));
       });
-      parts.push(small(x0, top + hgt + 30, `${Math.round(share * 100)}% of links found point at the big site`, { soft: true }));
+      parts.push(line(X(1), 212, X(1), 284, COL.answer, 2, { 'stroke-dasharray': '5 4' }), LOOK.ink(X(1), 298, 'polite: 1', { anchor: 'middle', color: deep('answer') }));
+      parts.push(LOOK.soft(388, 298, `${Math.round(share * 100)}% of links go to the big site`, { anchor: 'end' }));
       redraw(g, ...parts);
       if (open) {
         const fair = r.bigRate <= 1.05;
-        f.readout.textContent = `${FRONTIER_NAMES[design]}: ${count(r.pages)} pages a second, ${Math.round(r.waiting * 100)}% of fetcher time waiting; the big site gets ${r.bigRate.toFixed(1)} requests a second${fair ? '' : ', far over the polite rate'}.`;
+        f.readout.textContent = `${FRONTIER_NAMES[design]}: ${r.pages < 10 ? r.pages.toFixed(1) : count(r.pages)} pages a second, with fetchers waiting ${Math.round(r.waiting * 100)}% of the time. The big site gets ${r.bigRate.toFixed(1)} requests a second${fair ? '' : ', far over the polite rate'}.`;
         if (FRONTIERS[design] === 'perhost' && r.pages > 300) t.done();
       }
     };
@@ -285,7 +79,7 @@ export const FIGS = {
       options: ['About 400', 'About 100', 'About 5'],
       answer: 2,
       sliders: [fet, sh],
-      buttons: designs.buttons,
+      hidden: [designs.node],
       after: () => { open = true; paint(); },
     });
     paint();
@@ -293,46 +87,39 @@ export const FIGS = {
   }),
 
   'search-index': () => {
-    const W = 560;
-    const H = 280;
-    const s = still(W, H);
-    const parts: SVGElement[] = [];
-    parts.push(label(14, 20, 'An inverted index: each word to the documents that hold it', { size: 'note', bold: true }));
-    const rows: [string, string, string][] = [
-      ['salmon', '3, 17, 18, 102, 4051 …', '3, +14, +1, +84, +3949 …'],
-      ['seattle', '3, 9, 17, 88, 102 …', '3, +6, +8, +71, +14 …'],
-      ['weather', '9, 17, 40, 102, 977 …', '9, +8, +23, +62, +875 …'],
-    ];
-    parts.push(small(14, 40, 'word', { soft: true }), small(90, 40, 'posting list: document ids, sorted', { soft: true }), small(330, 40, 'on disk: gaps, a byte or two each', { soft: true }));
-    rows.forEach(([w, ids, gaps], i) => {
-      const y = 58 + i * 20;
-      parts.push(label(14, y, w, { size: 'note', bold: true, fill: COL.data }));
-      parts.push(svg('rect', { x: 86, y: y - 12, width: 230, height: 16, rx: 3, fill: tint(COL.data, 0.08) }), small(92, y, ids));
-      parts.push(svg('rect', { x: 326, y: y - 12, width: 220, height: 16, rx: 3, fill: tint(COL.write, 0.08) }), small(332, y, gaps));
+    const s = LOOK.still(400, 470);
+    const parts: SVGElement[] = [LOOK.ink(12, 20, 'Each word leads to the documents that hold it', { as: 'title' }), LOOK.soft(12, 37, 'Document numbers, in order. Under them, what the disk holds:'), LOOK.soft(12, 52, 'the first number, then the gap to each next one.')];
+    const words: [string, number[]][] = [['salmon', [3, 17, 18, 102, 4051]], ['seattle', [3, 9, 17, 88, 102]], ['weather', [9, 17, 40, 102, 977]]];
+    const both = words[1][1].filter((d) => words[2][1].includes(d));
+    words.forEach(([word, ids], i) => {
+      const y = 64 + i * 50;
+      const asked = i > 0;
+      parts.push(LOOK.ink(12, y + 16, word, { as: 'name', color: deep('data') }));
+      ids.forEach((d, k) => {
+        const x = 78 + k * 57;
+        const hit = asked && both.includes(d);
+        parts.push(svg('rect', { x, y, width: 55, height: 23, fill: hit ? COL.answer : '#f7fafc', stroke: hit ? COL.answer : COL.data, 'stroke-width': 1.3 }),
+          LOOK.ink(x + 27.5, y + 16, String(d), { anchor: 'middle', color: hit ? '#ffffff' : TONE.ink }),
+          LOOK.soft(x + 27.5, y + 38, k ? `+${d - ids[k - 1]}` : String(d), { anchor: 'middle', color: deep('write') }));
+      });
+      parts.push(LOOK.soft(368, y + 16, '…'));
     });
-    parts.push(small(14, 128, '"seattle weather" = the documents in both lists: 9, 17, 102 …, walked side by side in id order.', { soft: true }));
+    parts.push(svg('rect', { x: 12, y: 215, width: 11, height: 11, fill: COL.answer }), LOOK.ink(29, 225, `"seattle weather": in both lists, ${both.join(', ')}`), LOOK.soft(29, 241, 'found by walking the two lists side by side'));
     // Sharded by document, asked by scatter and gather.
-    const y0 = 150;
-    parts.push(label(14, y0 + 6, 'Sharded by document', { size: 'note', bold: true }));
-    const root: [number, number] = [W / 2, y0 + 22];
-    parts.push(svg('rect', { x: root[0] - 50, y: root[1] - 12, width: 100, height: 24, rx: 4, fill: tint(COL.request, 0.12), stroke: COL.request }), small(root[0], root[1] + 4, 'query root', { anchor: 'middle', bold: true }));
-    const shards = ['docs 0–1B', 'docs 1–2B', 'docs 2–3B', 'docs 3–4B', '…'];
-    shards.forEach((name, i) => {
-      const x = 70 + i * 105;
-      const y = y0 + 82;
-      parts.push(line(root[0], root[1] + 12, x, y - 14, COL.request, 1.2));
-      parts.push(svg('rect', { x: x - 44, y: y - 14, width: 88, height: 28, rx: 4, fill: tint(COL.data, 0.1), stroke: COL.data }));
-      parts.push(small(x, y - 1, name, { anchor: 'middle', bold: true }), small(x, y + 10, 'its own top 10', { anchor: 'middle', soft: true }));
-    });
-    parts.push(small(W / 2, H - 8, 'Every shard searches its own documents; the root merges their top tens and waits for the slowest (lesson 9).', { anchor: 'middle', soft: true }));
+    parts.push(LOOK.ink(12, 276, 'Split by document, so every shard is asked', { as: 'title' }));
+    const xs = [56, 152, 248, 344];
+    const ways: Way[] = xs.map((x, i) => ({ from: 'root', to: `s${i}`, color: 'request', weight: 0.08, via: [[200, 356], [x, 356]] }));
+    parts.push(...boardParts([
+      { id: 'root', kind: 'server', x: 200, y: 312, w: 60, name: 'Query root', sub: 'merges their top tens', words: 'right' },
+      ...xs.map((x, i) => ({ id: `s${i}`, kind: 'store' as const, x, y: 396, w: 52, made: 'data' as const, name: `Docs ${i} to ${i + 1}B`, sub: 'its own top 10' })),
+    ], ways));
+    parts.push(LOOK.soft(12, 462, 'The answer waits for the slowest shard (lesson 9).'));
     redraw(s.svg, ...parts);
     return { node: s.node };
   },
 
   'search-trie': figure(['typed'], (_ctx, t) => {
-    const W = 560;
-    const H = 210;
-    const f = frame(W, H, 2);
+    const f = LOOK.frame(400, 400, 3);
     const g = svg('g');
     f.svg.append(g);
     const root = buildTrie(QUERY_LOG, 3);
@@ -340,35 +127,39 @@ export const FIGS = {
     let at = 2;
     let pre = false;
     const seen = new Set<number>();
+    const [CW, RH, TOP] = [15.6, 18.5, 62];
     const paint = () => {
       const p = prefixes[at];
       const r = pre ? complete(root, p) : scan(root, p);
-      const parts: SVGElement[] = [];
-      // The typed prefix, one box per letter: the walk down the trie.
-      parts.push(label(14, 20, 'Typed so far', { size: 'note', bold: true }));
-      [...p].forEach((ch, i) => {
-        parts.push(svg('rect', { x: 14 + i * 26, y: 30, width: 22, height: 24, rx: 4, fill: tint(COL.request, 0.12), stroke: COL.request }));
-        parts.push(label(25 + i * 26, 47, ch, { anchor: 'middle', bold: true }));
+      const hue = pre ? 'cache' : 'busy';
+      const parts: SVGElement[] = [LOOK.ink(12, 28, String(r.visited), { as: 'figure', color: deep(hue) }), LOOK.ink(62, 19, 'nodes read'), LOOK.soft(62, 34, pre ? 'one for each letter typed' : 'the letters typed, then all below')];
+      parts.push(...key(12, 52, 'typed', COL.request), ...(pre ? [] : key(76, 52, 'read as well', COL.busy)), LOOK.soft(388, 52, 'times asked a day', { anchor: 'end' }));
+      // The trie: one square a letter, each row a query's own letters.
+      TRIE_ROWS.forEach((row, i) => {
+        const y = TOP + i * RH;
+        if (row.from) {
+          const x = 12 + (row.from - 0.5) * CW;
+          parts.push(svg('path', { d: `M${x},${TOP + row.parent * RH + RH - 2}V${y + RH / 2}H${12 + row.from * CW}`, fill: 'none', stroke: TONE.soft, 'stroke-width': 1.3 }));
+        }
+        [...row.q].forEach((ch, k) => {
+          if (k < row.from) return;
+          const typed = p.startsWith(row.q.slice(0, k + 1));
+          const read = !typed && !pre && row.q.startsWith(p);
+          const x = 12 + k * CW;
+          parts.push(svg('rect', { x: x + 0.6, y: y + 0.8, width: CW - 1.2, height: RH - 2.6, fill: typed ? COL.request : read ? COL.busy : '#f7fafc', 'fill-opacity': read ? 0.6 : 1, stroke: TONE.soft, 'stroke-width': 0.7 }));
+          if (ch !== ' ') parts.push(LOOK.ink(x + CW / 2, y + 13, ch, { anchor: 'middle', color: typed ? '#ffffff' : TONE.ink }));
+        });
+        const best = r.top.some(([q]) => q === row.q);
+        parts.push(LOOK.ink(388, y + 13, `${row.n}k`, { anchor: 'end', color: best ? deep('answer') : TONE.soft }));
+        if (best) parts.push(svg('path', { d: `M352,${y + RH / 2}l-9,-5v10z`, fill: COL.answer }));
       });
-      parts.push(small(14, 72, pre ? 'Each node already holds its top three: read them at the last letter.' : 'Visit every node under the last letter, then pick the top three.', { soft: true }));
-      // The cost: nodes touched.
-      const all = scan(root, p).visited;
-      const max = scan(root, 's').visited;
-      const bw = W - 200;
-      parts.push(label(14, 100, 'Nodes touched', { size: 'note', bold: true }));
-      parts.push(svg('rect', { x: 120, y: 88, width: bw, height: 14, fill: tint(COL.soft, 0.15) }));
-      parts.push(svg('rect', { x: 120, y: 88, width: (bw * r.visited) / max, height: 14, fill: pre ? COL.cache : COL.busy }));
-      parts.push(small(124 + (bw * r.visited) / max, 99, `${r.visited}${pre ? '' : ` (of ${all})`}`, { bold: true }));
       // The answers.
-      parts.push(label(14, 132, 'Suggestions', { size: 'note', bold: true }));
-      r.top.forEach(([q, n], i) => {
-        const y = 150 + i * 20;
-        const best = r.top[0]?.[1] ?? 1;
-        parts.push(svg('rect', { x: 120, y: y - 11, width: ((bw - 60) * n) / best, height: 14, fill: tint(COL.answer, 0.2) }));
-        parts.push(small(126, y, q, { bold: true }), small(W - 70, y, `${n}k a day`, { soft: true }));
-      });
+      const y0 = TOP + TRIE_ROWS.length * RH + 24;
+      parts.push(svg('rect', { x: 12, y: y0 - 6, width: 376, height: 76, fill: '#f7fafc', 'fill-opacity': 0.8, stroke: COL.answer, 'stroke-width': 1.3 }));
+      parts.push(LOOK.ink(22, y0 + 11, `Suggested for "${p}"`), LOOK.soft(378, y0 + 11, pre ? 'stored at its last letter' : 'picked from all that were read', { anchor: 'end' }));
+      r.top.forEach(([q], i) => parts.push(LOOK.ink(22, y0 + 29 + i * 16, `${i + 1}. ${q}`, { color: deep('answer') })));
       redraw(g, ...parts);
-      f.readout.textContent = `"${p}": ${pre ? `${r.visited} nodes, one per letter, however many queries start this way` : `${r.visited} nodes; with a billion real queries the subtree under "s" alone holds hundreds of millions`}.`;
+      f.readout.textContent = `"${p}": ${pre ? `${r.visited} node${r.visited === 1 ? '' : 's'}, one for each letter, however many queries start this way` : `${r.visited} nodes. With a billion real queries, those under "s" alone would number hundreds of millions`}.`;
       if (pre) seen.add(at);
       if (seen.size >= 3) t.done();
     };
@@ -380,34 +171,38 @@ export const FIGS = {
   }),
 
   'search-bench': figure(['fast'], (_ctx, t) => {
-    const W = 600;
-    const H = 220;
-    const f = frame(W, H, 3);
+    const f = LOOK.frame(400, 318, 3);
     const g = svg('g');
     f.svg.append(g);
-    f.readout.style.whiteSpace = 'pre-line';
     const o: SuggestChoices = { pause: false, edge: 'off', shard: 'letter' };
     const paint = () => {
       const L = suggestLoad(o);
-      const boxes: BoardBox[] = [
-        { id: 'browser', x: 52, y: 100, label: 'Browsers', sub: `${count(SEARCHES)} searches/s`, shape: 'pill', color: 'request', w: 96 },
-        { id: 'edge', x: 200, y: 100, label: 'Edge cache', sub: o.edge === 'off' ? 'off' : `${Math.round(L.hit * 100)}% hits`, color: 'cache', faded: o.edge === 'off', w: 92 },
-        { id: 'suggest', x: 350, y: 100, label: 'Suggest servers', sub: `${count(L.servers)} servers`, stack: true, color: 'busy', w: 104 },
-        { id: 'table', x: 530, y: 100, label: 'Prefix table', sub: o.shard === 'letter' ? 'in memory, by letter' : 'in memory, by hash', shape: 'store', color: 'data', w: 112 },
-        { id: 'logs', x: 350, y: 190, label: 'Daily build', sub: 'from query logs', color: 'write', w: 104 },
-      ];
-      const wires: BoardWire[] = [
-        { from: 'browser', to: 'edge', text: `${compact(L.requests)}/s`, weight: weight(L.requests), color: 'request' },
-        { from: 'edge', to: 'suggest', text: `${compact(L.origin)}/s`, weight: weight(L.origin), color: 'request' },
-        { from: 'suggest', to: 'table', weight: 0.2, color: 'data' },
-        { from: 'logs', to: 'table', text: 'new table each day', weight: 0.05, color: 'write', lift: -14 },
-      ];
-      drawBoard(g, boxes, wires);
-      f.readout.textContent = [
-        `${count(L.requests)} requests a second; ${count(L.origin)} reach the suggest servers. Median ${L.medianMs} ms to show suggestions.`,
-        `Busiest shard: ${L.hot.toFixed(1)} times the average, so every shard is sized for it: ${count(L.servers)} servers.`,
-      ].join('\n');
-      if (L.origin < 400_000 && L.hot < 1.5) t.done();
+      const X = (v: number) => (v / 800_000) * 376;
+      const H = (v: number) => (v / 3) * 376;
+      const small = L.origin < 400_000;
+      const even = L.hot < 1.5;
+      board(g, [
+        { id: 'browser', kind: 'client', x: 42, y: 74, name: 'Browsers', sub: [compact(SEARCHES), 'searches/s'] },
+        { id: 'edge', kind: 'cache', x: 146, y: 74, name: 'Edge cache', sub: o.edge === 'off' ? 'off' : `${Math.round(L.hit * 100)}% hits`, made: 'cache', faded: o.edge === 'off' },
+        { id: 'suggest', kind: 'server', x: 250, y: 74, name: 'Suggest', sub: `${count(L.servers)} servers`, stack: true },
+        { id: 'table', kind: 'store', x: 350, y: 74, name: 'Prefix table', words: 'above', sub: o.shard === 'letter' ? 'by letter' : 'by hash', made: 'data' },
+        { id: 'logs', kind: 'worker', x: 250, y: 152, name: 'Daily build', sub: 'from the query logs', words: 'left' },
+      ], [
+        { from: 'browser', to: 'edge', color: 'request', weight: weight(L.requests), text: `${compact(L.requests)}/s`, at: [92, 52] },
+        { from: 'edge', to: 'suggest', color: 'request', weight: weight(L.origin), text: `${compact(L.origin)}/s`, at: [198, 44] },
+        { from: 'suggest', to: 'table', color: 'data', weight: 0.2 },
+        { from: 'logs', to: 'table', color: 'write', weight: 0.05, via: [[350, 152]] },
+      ],
+      LOOK.ink(12, 192, 'Requests that reach the suggest servers'), LOOK.ink(388, 192, `${count(L.origin)} a second`, { anchor: 'end', color: deep(small ? 'answer' : 'busy') }),
+      svg('rect', { x: 12, y: 198, width: 376, height: 22, fill: '#ffffff', opacity: 0.42 }),
+      svg('rect', { x: 12, y: 198, width: X(L.origin), height: 22, fill: COL[small ? 'answer' : 'busy'] }),
+      line(12 + X(400_000), 194, 12 + X(400_000), 224, TONE.ink, 1.6, { 'stroke-dasharray': '5 4' }), LOOK.soft(12 + X(400_000), 237, 'aim: under 400,000', { anchor: 'middle' }),
+      LOOK.ink(12, 262, 'Load on the busiest shard'), LOOK.ink(388, 262, `${L.hot.toFixed(1)} times the average`, { anchor: 'end', color: deep(even ? 'answer' : 'busy') }),
+      svg('rect', { x: 12, y: 268, width: 376, height: 22, fill: '#ffffff', opacity: 0.42 }),
+      svg('rect', { x: 12, y: 268, width: H(L.hot), height: 22, fill: COL[even ? 'answer' : 'busy'] }),
+      line(12 + H(1), 264, 12 + H(1), 294, TONE.ink, 1.6, { 'stroke-dasharray': '5 4' }), LOOK.soft(12 + H(1), 307, 'the average shard', { anchor: 'middle' }));
+      f.readout.textContent = `Suggestions show in ${L.medianMs} ms at the median. Every shard is sized for the busiest one, so it takes ${count(L.servers)} servers.`;
+      if (small && even) t.done();
     };
     const pause = named(pick(['Every keystroke', 'After a 100 ms pause'], 0, (i) => { o.pause = i === 1; paint(); }), 'Ask:');
     const edge = named(pick(['No edge cache', 'Cache prefixes of 1 to 3 letters', 'Cache the top million prefixes'], 0, (i) => { o.edge = (['off', 'short', 'top'] as const)[i]; paint(); }), 'Edge:');

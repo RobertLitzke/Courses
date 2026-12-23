@@ -83,7 +83,7 @@
         {
           "type": "interactive_diagram",
           "id": "epicentre",
-          "caption": "Three stations record the same earthquake. Each seismogram shows the P wave at the left edge and the S wave later. Move the red marker: the dashed line shows when S would arrive at each station from that spot.",
+          "caption": "Three stations record the same earthquake. Each seismogram shows the P wave at the left edge and the S wave later. Move the red marker: the dashed red line shows when S would arrive at each station from that spot.",
           "task": "Find where the earthquake happened",
           "goal": "found",
           "aspect_ratio": 1.74

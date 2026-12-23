@@ -1,5 +1,5 @@
 // A fault to find: a circuit that should work and doesn't, a multimeter, and
-// a few probes to spend. The colours and dots are off, as they are on a real
+// a few probes to spend. The colours and arrows are off, as they are on a real
 // bench, though a lamp or LED still shows whether it is lit. The reader
 // measures volts between any two points, works out which part is at fault,
 // and marks it. A hint costs a probe. Every lesson from 2 on ends with one;
@@ -13,7 +13,7 @@ import { schematic, type Placement, type SchematicOptions } from '../circuit/sch
 import { volts } from '../circuit/units';
 import { meterFace, placeTip, probeTip, stars } from './guess';
 import { type FigureContext, type Task } from './kit';
-import { LOOK, VELLUM } from './look';
+import { LOOK } from './look';
 
 export interface HuntOptions {
   /** The circuit as it really is, fault and all. */
@@ -38,7 +38,7 @@ export interface HuntOptions {
 }
 
 export function hunt(ctx: FigureContext, t: Task, o: HuntOptions) {
-  const f = LOOK.frame(o.size[0], o.size[1], 4);
+  const f = LOOK.frame(o.size[0], o.size[1], 4, o.board ? LOOK.dusk : LOOK.paper);
   const s: Solution = solve(o.parts);
   let red: string | null = null;
   let black: string | null = null;
@@ -78,7 +78,7 @@ export function hunt(ctx: FigureContext, t: Task, o: HuntOptions) {
   };
   const sch = o.board
     ? boardView(ctx, o.places, { size: o.size, typicalAmps: o.schematic.typicalAmps, grounds: o.schematic.grounds, onProbe })
-    : schematic(ctx, o.places, { dress: VELLUM, ...o.schematic, onProbe });
+    : schematic(ctx, o.places, { ...o.schematic, onProbe });
   sch.cover({ colour: true, dots: true });
   f.svg.append(sch.node, redTip, blackTip, face.node);
 

@@ -2,9 +2,13 @@
 // meadow sampled square by square.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { axes, button, COL, count, figure, frame, guessFirst, slider, toggles, wrapped } from './kit';
+import { words } from '../../../../models/diagram-art/src/type';
+import { block, chart, deep, rule, spot } from './chart';
+import { button, COL, count, figure, guessFirst, slider, toggles } from './kit';
+import { LOOK } from './look';
+import { shape } from './shapes';
 
 const W = 400;
 
@@ -20,41 +24,57 @@ export const erwinTotal = (specialists: number, beetleShare: number, canopyShare
 /** Kinds of living thing named so far, roughly. */
 const NAMED = 2.1e6;
 
+/**
+ * What the reader should be able to work out: a chain of guesses is as sure as
+ * its loosest link. The sum runs down the page with the number after each
+ * step; under it, once the guess is in, three lines show how far each guess
+ * alone could carry the total.
+ */
 export const erwinFigure = figure(['low'], (_ctx, t) => {
-  const f = frame(W, 268, 3);
+  const f = LOOK.frame(W, 306, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let s = ERWIN.specialists;
   let b = ERWIN.beetleShare;
   let c = ERWIN.canopyShare;
-  // The bar: a log scale from 100,000 to 100 million.
-  const lx = (v: number) => 30 + (Math.log10(v / 1e5) / 3) * 340;
+  // A scale of tens, from a million to a thousand million kinds.
+  const lx = (v: number) => 14 + (Math.log10(Math.max(1e6, v) / 1e6) / 3) * 372;
   const paint = () => {
     const perTree = ERWIN.beetles * s;
     const canopyBeetles = perTree * ERWIN.trees;
     const canopyAll = canopyBeetles / b;
     const total = canopyAll / c;
-    const row = (y: number, op: string, words: string, value: string, color: string = COL.ink) => [
-      label(30, y, op, { bold: true, fill: COL.soft }),
-      label(52, y, words),
-      label(370, y, value, { anchor: 'end', bold: true, fill: color }),
-      line(30, y + 7, 370, y + 7, COL.grid, 1),
+    const step = (i: number, op: string, text: string, value: string, color: string = LOOK.color.ink) => {
+      const y = 22 + i * 21;
+      return [ink(12, y, op, { color }), soft(28, y, text, { color }), ink(388, y, value, { anchor: 'end', color }), rule(12, y + 6, 388, y + 6, 'rgba(31,42,40,.16)', 0.8)];
+    };
+    const [one, two, three] = [COL.prey, COL.rival, COL.predator].map(deep);
+    const range = (y: number, low: number, high: number, name: string, color: string) => [
+      rule(lx(low), y - 4, lx(high), y - 4, color, 5),
+      spot(lx(total), y - 4, 4.4, '#ffffff', { stroke: color, 'stroke-width': 2 }),
+      soft(lx(high) + 9, y, name, { color }),
     ];
     redraw(g,
-      ...row(22, '', 'Kinds of beetle in 19 trees of one species', big(ERWIN.beetles)),
-      ...row(46, '×', `share found on this tree species only (${pct(s)})`, `${big(perTree)}`, COL.prey),
-      ...row(70, '×', 'kinds of tropical tree (about 50,000)', count(canopyBeetles)),
-      ...row(94, '÷', `beetles’ share of all arthropods (${pct(b)})`, count(canopyAll), COL.rival),
-      ...row(118, '÷', `the canopy’s share of all arthropods (${pct(c)})`, count(total), COL.predator),
-      label(52, 146, 'Tropical arthropods, by this chain:', { bold: true }),
-      label(370, 146, count(total), { anchor: 'end', bold: true, fill: COL.heat }),
-      // The bar.
-      svg('rect', { x: 30, y: 170, width: 340, height: 18, fill: COL.grid, rx: 3 }),
-      svg('rect', { x: 30, y: 170, width: Math.max(2, lx(Math.min(1e8, total)) - 30), height: 18, fill: COL.heat, rx: 3, opacity: 0.85 }),
-      line(lx(NAMED), 164, lx(NAMED), 194, COL.ink, 2),
-      small(lx(NAMED), 206, 'every kind of living thing named so far', { anchor: 'middle' }),
-      ...[1e5, 1e6, 1e7, 1e8].map((v) => small(lx(v), 222, v >= 1e6 ? `${v / 1e6} million` : '100,000', { anchor: v === 1e5 ? undefined : v === 1e8 ? 'end' : 'middle', soft: true })),
-      ...wrapped(30, 244, 'Each slider runs over the values the evidence of the time allowed. The bar is on a scale of tens: each mark is ten times the last.', 78, { soft: true }),
+      ...step(0, '', 'kinds of beetle in 19 trees of one species', big(ERWIN.beetles)),
+      shape('beetle', 17, 18, 13, LOOK.color.ink),
+      ...step(1, '×', `share found on that tree only (${pct(s)})`, big(perTree), one),
+      ...step(2, '×', 'kinds of tropical tree (about 50,000)', count(canopyBeetles)),
+      ...step(3, '÷', `beetles’ share of all arthropods (${pct(b)})`, count(canopyAll), two),
+      ...step(4, '÷', `the canopy’s share of arthropods (${pct(c)})`, count(total), three),
+      ink(12, 144, 'Kinds of tropical arthropod'),
+      words(388, 146, count(total), { as: 'title', anchor: 'end', edge: 'none', color: deep(COL.heat) }),
+      block(14, 154, 372, 16, '#ffffff', { opacity: 0.5, rx: 2 }),
+      block(14, 154, Math.max(2, lx(Math.min(1e9, total)) - 14), 16, COL.heat, { rx: 2, opacity: 0.88 }),
+      ...[1e6, 1e7, 1e8, 1e9].flatMap((v, i) => [rule(lx(v), 170, lx(v), 175, LOOK.color.ink, 1.2), soft(lx(v), 188, v < 1e9 ? `${v / 1e6} million` : '1 billion', { anchor: i === 0 ? 'start' : i === 3 ? 'end' : 'middle' })]),
+      rule(lx(NAMED), 150, lx(NAMED), 175, LOOK.color.ink, 2.4), rule(lx(NAMED), 193, lx(NAMED), 205, LOOK.color.ink, 2.4),
+      soft(lx(NAMED) + 7, 204, 'every kind of living thing named so far', { color: LOOK.color.ink }),
+      ...(open() ? [
+        ink(12, 230, 'The total, if only this guess moved'),
+        ...range(251, erwinTotal(0.01, b, c), erwinTotal(0.25, b, c), 'one tree only', one),
+        ...range(272, erwinTotal(s, 0.5, c), erwinTotal(s, 0.2, c), 'beetles', two),
+        ...range(293, erwinTotal(s, b, 0.8), erwinTotal(s, b, 0.4), 'canopy', three),
+      ] : [soft(12, 230, 'How far each guess can move the total: after your guess.')]),
     );
     if (open()) {
       f.readout.textContent = total < 5e6
@@ -116,8 +136,14 @@ export function accumulation(squares: number[][], order: number[]): number[] {
 
 const hue = (k: number) => `hsl(${(k * 137.5) % 360} 55% ${k < 8 ? 42 : 52}%)`;
 
+/**
+ * What the reader should be able to work out: common kinds turn up at once and
+ * rare ones slowly, so the curve bends but keeps climbing, and a count is
+ * always short of what lives there.
+ */
 export const samplerFigure = figure(['curve'], (_ctx, t) => {
-  const f = frame(W, 330, 3);
+  const f = LOOK.frame(W, 336, 3);
+  const { ink, soft } = LOOK;
   const g = svg('g');
   f.svg.append(g);
   let steep = false;
@@ -125,9 +151,9 @@ export const samplerFigure = figure(['curve'], (_ctx, t) => {
   // Squares are searched in a scattered order, as a field worker would pick them.
   const order = Array.from({ length: COLS * ROWS }, (_, i) => i).sort((a, b) => ((a * 17) % 40) - ((b * 17) % 40));
   let searched: number[] = [];
-  const sx = 28;
+  const sx = 14;
   const sy = 12;
-  const cw = 43;
+  const cw = 46.8;
   const ch = 26;
   const searchNext = (n: number) => {
     for (let i = 0; i < n; i++) {
@@ -140,16 +166,13 @@ export const samplerFigure = figure(['curve'], (_ctx, t) => {
   const paint = () => {
     const curve = accumulation(squares, searched);
     const found = curve[curve.length - 1];
-    const ax = axes({
-      x: 40, y: 172, w: 340, h: 118, xmin: 0, xmax: COLS * ROWS, ymin: 0, ymax: KINDS,
-      xticks: [0, 10, 20, 30, 40], yticks: [0, 30, 60, 90], xlabel: 'squares searched', ylabel: 'kinds found', ink: COL.ink, grid: COL.grid,
-    });
+    const ax = chart({ x: 34, y: 184, w: 352, h: 110, across: { from: 0, to: COLS * ROWS, marks: [0, 10, 20, 30, 40], name: 'squares searched' }, up: { from: 0, to: 100, marks: [0, 30, 60, 90], name: 'Kinds found' } });
     const cells: SVGElement[] = [];
     for (let k = 0; k < COLS * ROWS; k++) {
       const x = sx + (k % COLS) * cw;
       const y = sy + Math.floor(k / COLS) * ch;
       const done = searched.includes(k);
-      const rect = svg('rect', { x, y, width: cw - 2, height: ch - 2, rx: 2, fill: done ? '#e9efd8' : '#a7c48a', stroke: done ? COL.plant : 'none', 'stroke-width': 1, role: 'button', 'aria-label': `square ${k + 1}`, tabindex: 0 });
+      const rect = svg('rect', { x, y, width: cw - 2, height: ch - 2, rx: 2, fill: done ? '#fbfcf2' : '#9cb67c', stroke: done ? COL.plant : 'none', 'stroke-width': 1, role: 'button', 'aria-label': `square ${k + 1}`, tabindex: 0 });
       rect.addEventListener('click', () => {
         if (!searched.includes(k)) {
           searched.push(k);
@@ -159,18 +182,19 @@ export const samplerFigure = figure(['curve'], (_ctx, t) => {
       cells.push(rect);
       if (done) {
         const rng = makeRng(k + 1);
-        for (const p of squares[k]) cells.push(svg('circle', { cx: x + 3 + rng() * (cw - 8), cy: y + 3 + rng() * (ch - 8), r: 1.8, fill: hue(p) }));
+        for (const p of squares[k]) cells.push(svg('circle', { cx: x + 3 + rng() * (cw - 8), cy: y + 3 + rng() * (ch - 8), r: 2.2, fill: hue(p) }));
       }
     }
     const pts = curve.map((v, i) => [i, v] as const);
     redraw(g,
       ...cells,
-      small(sx, sy + ROWS * ch + 10, 'Tap squares to search them; each dot is a plant, its colour its kind.', { soft: true }),
-      ...ax.parts,
-      ax.path(pts, COL.plant, 2.2),
-      ...ax.dots(pts.slice(1), COL.plant, 2),
-      line(ax.X(0), ax.Y(KINDS), ax.X(40), ax.Y(KINDS), COL.soft, 1, { 'stroke-dasharray': '4 3' }),
-      note(ax.X(40) - 2, ax.Y(KINDS) + 11, `${KINDS} kinds live here`, { anchor: 'end', soft: true }),
+      soft(14, 156, 'Tap a square to search it. A dot is a plant, its color its kind.'),
+      ...ax.ground,
+      ax.level(KINDS, LOOK.color.ink, '4 3'),
+      ...ax.ridge(pts, COL.plant),
+      ax.dot(curve.length - 1, found, COL.plant, 5),
+      ...(found ? [ink(ax.X(curve.length - 1) + (curve.length > 34 ? -8 : 8), ax.Y(found) + 17, String(found), { anchor: curve.length > 34 ? 'end' : 'start', edge: LOOK.paper[0] })] : []),
+      soft(383, ax.Y(KINDS) - 5, `${KINDS} kinds live here`, { anchor: 'end' }),
     );
     const n = searched.length;
     const counts = new Map<number, number>();

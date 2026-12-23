@@ -3,11 +3,16 @@
 // pieces: two body panels running over the shoulders from front hem to back
 // hem, two sleeves (each folded at the top), two half-width front overlaps
 // cut from one length split down the middle, a collar and a collar cover.
-// Lengths are typical for an adult and rounded.
+// Lengths are typical for an adult and rounded. The bolt is drawn to scale in
+// two runs, one below the other, and the kimono at twice that scale, so the
+// reader should be able to match each piece to its place and see that the
+// pieces use the bolt up.
 
 import { svg } from 'didactics/dom';
-import { label, still } from 'didactics/draw';
-import { COL, tint } from './kit';
+import { blend } from '../../../../models/diagram-art/src/tone';
+import { COL } from './kit';
+import { linen, LOOK } from './look';
+import { weaveOver } from './pieces';
 
 export const PIECES: readonly { name: string; cm: number; half?: boolean; shade: number }[] = [
   { name: 'Body', cm: 320, shade: 0.9 },
@@ -18,56 +23,58 @@ export const PIECES: readonly { name: string; cm: number; half?: boolean; shade:
   { name: 'Collar', cm: 180, half: true, shade: 0.3 },
 ];
 
-const W = 560;
-const H = 300;
+const [W, H] = [400, 372];
+/** Units to a centimeter: along and across the bolt, and in the kimono. */
+const BOLT = 0.53;
+const WORN = 1.06;
+const CM = 38;
+const X0 = 16;
+const dye = (shade: number) => blend('#dfe6f2', COL.indigo, shade);
 
 export function kimonoStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, H);
-  const parts: SVGElement[] = [];
+  const { node, svg: s } = LOOK.still(W, H);
   const total = PIECES.reduce((a, p) => a + p.cm, 0);
-  const x0 = 15;
-  const sc = (W - 30) / total;
-  const bh = 22;
-  const y0 = 40;
-  let x = x0;
-  parts.push(label(x0, 24, `One bolt, about 38 cm wide and ${(total / 100).toFixed(1)} m long, cut straight across`, { bold: true }));
-  PIECES.forEach((p) => {
-    const w = p.cm * sc;
-    const fill = tint(COL.indigo, p.shade);
-    if (p.half) {
-      parts.push(svg('rect', { x, y: y0, width: w, height: bh / 2, fill, stroke: COL.paper }), svg('rect', { x, y: y0 + bh / 2, width: w, height: bh / 2, fill, stroke: COL.paper }));
-    } else parts.push(svg('rect', { x, y: y0, width: w, height: bh, fill, stroke: COL.paper, 'stroke-width': 1.5 }));
-    parts.push(label(x + w / 2, y0 + bh + 14, p.name, { size: 'small', anchor: 'middle', soft: true }));
-    x += w;
-  });
+  const weave = weaveOver(2.4);
+  const cut = (d: string, shade: number) => [svg('path', { d, fill: dye(shade) }), svg('path', { d, fill: weave.url }), svg('path', { d, fill: 'none', stroke: '#ffffff', 'stroke-width': 1.6, 'stroke-linejoin': 'round' })];
+  const box = (x: number, y: number, w: number, h: number) => `M${x},${y} h${w} v${h} h${-w} Z`;
+  s.append(linen(W, H), weave.defs, LOOK.ink(X0, 24, `One bolt, ${CM} cm wide and ${(total / 100).toFixed(1)} m long`, { as: 'title' }));
 
-  // The assembled kimono, front view, with each piece in its bolt shade.
-  const cx = 280;
-  const top = 100;
-  const bw = 52;
-  const bodyH = 170;
-  const fill = (n: string) => tint(COL.indigo, PIECES.find((p) => p.name === n)!.shade);
-  parts.push(
-    svg('rect', { x: cx - bw, y: top, width: bw, height: bodyH, fill: fill('Body'), stroke: COL.paper, 'stroke-width': 1.5 }),
-    svg('rect', { x: cx, y: top, width: bw, height: bodyH, fill: fill('Body'), stroke: COL.paper, 'stroke-width': 1.5 }),
-    svg('rect', { x: cx - bw - 70, y: top, width: 70, height: 80, fill: fill('Sleeve'), stroke: COL.paper, 'stroke-width': 1.5 }),
-    svg('rect', { x: cx + bw, y: top, width: 70, height: 80, fill: fill('Sleeve'), stroke: COL.paper, 'stroke-width': 1.5 }),
-    svg('rect', { x: cx - bw, y: top + 40, width: 26, height: bodyH - 40, fill: COL.paper }),
-    svg('rect', { x: cx - bw, y: top + 40, width: 26, height: bodyH - 40, fill: fill('Front overlaps'), stroke: COL.paper, 'stroke-width': 1.5 }),
-    svg('path', { d: `M${cx + 12} ${top} L${cx - bw + 26} ${top + 44} L${cx - bw + 26} ${top + bodyH}`, fill: 'none', stroke: COL.paper, 'stroke-width': 10, 'stroke-linejoin': 'round' }),
-    svg('path', { d: `M${cx + 12} ${top} L${cx - bw + 26} ${top + 44} L${cx - bw + 26} ${top + bodyH}`, fill: 'none', stroke: fill('Collar'), 'stroke-width': 8, 'stroke-linejoin': 'round' }),
-  );
-  parts.push(
-    label(cx - bw - 80, top + 40, 'Sleeve', { size: 'small', anchor: 'end', soft: true }),
-    label(cx - bw - 10, top + 140, 'Front overlap', { size: 'small', anchor: 'end', soft: true }),
-    label(cx - bw - 10, top + 156, 'and collar', { size: 'small', anchor: 'end', soft: true }),
-    label(cx + bw + 80, top + 40, 'Every seam runs', { size: 'small', soft: true }),
-    label(cx + bw + 80, top + 56, 'along a selvedge or', { size: 'small', soft: true }),
-    label(cx + bw + 80, top + 72, 'a straight cut', { size: 'small', soft: true }),
-    label(cx + bw + 80, top + 110, 'Nothing is thrown away;', { size: 'small', soft: true }),
-    label(cx + bw + 80, top + 126, 'spare width is folded', { size: 'small', soft: true }),
-    label(cx + bw + 80, top + 142, 'into the seams', { size: 'small', soft: true }),
-  );
-  s.append(...parts);
+  // The bolt in two runs: the body from the first, everything else from the second.
+  const run = (y: number, pieces: readonly (typeof PIECES)[number][]) => {
+    let x = X0;
+    for (const p of pieces) {
+      const [w, h] = [p.cm * BOLT, CM * BOLT];
+      s.append(...(p.half ? [...cut(box(x, y, w, h / 2), p.shade), ...cut(box(x, y + h / 2, w, h / 2), p.shade)] : cut(box(x, y, w, h), p.shade)));
+      s.append(LOOK.soft(x + w / 2, y + h + 15, w < 60 ? p.name : `${p.name}, ${p.cm / 100} m`, { anchor: 'middle' }));
+      x += w;
+    }
+    return x;
+  };
+  const end = run(38, PIECES.slice(0, 2));
+  // Where the first run goes on into the second.
+  s.append(svg('path', { d: `M${end + 4},38 v20 M${X0 - 4},80 v20`, stroke: LOOK.color.ink, 'stroke-width': 1.6, 'stroke-dasharray': '3 3' }));
+  run(80, PIECES.slice(2));
+
+  // The kimono from the front, the wearer's left side over the right.
+  const cx = 200;
+  const top = 146;
+  const wide = 32 * WORN;
+  const tall = 150 * WORN;
+  const [sw, sh] = [34 * WORN, 50 * WORN];
+  const shade = (n: string) => PIECES.find((p) => p.name === n)!.shade;
+  const big = 1.25;
+  const [bw, bh, ww, wh] = [wide * big, tall * big, sw * big, sh * big];
+  const lap = 15 * WORN * big;
+  s.append(
+    ...cut(box(cx - bw - ww, top, ww, wh), shade('Sleeve')), ...cut(box(cx + bw, top, ww, wh), shade('Sleeve')),
+    ...cut(box(cx - bw, top, bw, bh), shade('Body')), ...cut(box(cx, top, bw, bh), shade('Body')),
+    ...cut(`M${cx},${top + 62} L${cx - lap - 4},${top + 88} V${top + bh} H${cx} Z`, shade('Front overlaps')));
+  const collar = `M${cx - 13},${top} L${cx + 1},${top + 40} M${cx + 13},${top} L${cx - lap - 4},${top + 96}`;
+  s.append(svg('path', { d: collar, stroke: '#ffffff', 'stroke-width': 13 }), svg('path', { d: collar, stroke: dye(shade('Collar')), 'stroke-width': 10 }));
+  s.append(...LOOK.tag([cx - bw - ww * 0.6, top + wh * 0.8], [58, top + wh + 34], 'Sleeve', ['folded at the top'], { anchor: 'middle' }),
+    ...LOOK.tag([cx - lap * 0.5, top + 140], [62, top + 172], 'Front overlap', ['half a width'], { anchor: 'middle' }),
+    ...LOOK.tag([cx + bw * 0.6, top + 130], [286, top + 132], 'Body', ['front hem to back', 'hem, no shoulder', 'seam']),
+    ...LOOK.tag([cx - 9, top + 62], [286, top + 96], 'Collar'),
+    LOOK.soft(286, top + 192, 'spare width is'), LOOK.soft(286, top + 206, 'folded into seams'));
   return { node };
 }

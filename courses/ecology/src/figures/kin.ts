@@ -2,8 +2,10 @@
 // relatives, spreading or vanishing by Hamilton's rule, rB > C.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, pick, sig, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { chart, deep, path, spot } from './chart';
+import { COL, figure, pick, sig, slider } from './kit';
+import { LOOK } from './look';
 
 const W = 400;
 
@@ -33,24 +35,49 @@ export function helping(r: number, benefit: number, cost: number): number[] {
   return out;
 }
 
+/** One young: a ring filled as far round as the chance it carries the gene. */
+const young = (x: number, y: number, share: number, color: string, whole = 1): SVGElement[] => {
+  const r = 6.2;
+  const turn = share * 2 * Math.PI;
+  const to = `${(x + r * Math.sin(turn)).toFixed(2)},${(y - r * Math.cos(turn)).toFixed(2)}`;
+  return [
+    svg('circle', { cx: x, cy: y, r, fill: '#ffffff', 'fill-opacity': 0.7, stroke: color, 'stroke-width': 1.3, ...(whole < 1 ? { 'stroke-dasharray': '3 2' } : {}) }),
+    ...(share >= 1 ? [spot(x, y, r, color)] : share > 0 ? [path(`M${x},${y} L${x},${y - r} A${r},${r} 0 ${share > 0.5 ? 1 : 0} 1 ${to} Z`, color)] : []),
+  ];
+};
+
+/**
+ * What the reader should be able to work out: helping pays when the extra
+ * young, each counted for the chance it carries the gene, outnumber the young
+ * given up. The two rows are that sum, and the curve is what comes of it.
+ */
 export const kinFigure = figure(['cousin'], (_ctx, t) => {
-  const f = frame(W, 210, 3);
+  const f = LOOK.frame(W, 268, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let at = 1;
   let benefit = 3;
   let cost = 1;
+  const a = chart({ x: 38, y: 30, w: 346, h: 100, across: { from: 0, to: GENERATIONS, marks: [0, 50, 100, 150, 200], name: 'generations' }, up: { from: 0, to: 100, marks: [0, 50, 100], name: 'Carry the helping gene, %' } });
   const paint = () => {
     const r = KIN[at].r;
     const run = helping(r, benefit, cost);
-    const a = axes({ x: 40, y: 20, w: 346, h: 140, xmin: 0, xmax: GENERATIONS, ymin: 0, ymax: 100, xticks: [0, 50, 100, 150, 200], yticks: [0, 50, 100], xlabel: 'generations', ylabel: 'carry the helping gene, %', ink: COL.ink, grid: COL.grid });
     const gain = r * benefit;
+    const color = gain > cost ? COL.good : COL.bad;
     redraw(g,
-      ...a.parts,
-      line(a.X(0), a.Y(5), a.X(GENERATIONS), a.Y(5), COL.soft, 1, { 'stroke-dasharray': '3 3' }),
-      a.path(run.map((p, i) => [i, p * 100] as [number, number]), gain > cost ? COL.good : COL.bad, 2.2),
-      small(40, 200, `r × B = ${r === 0.125 ? '1/8' : sig(r)} × ${benefit} = ${sig(gain)}, against C = ${cost}`, { bold: true }),
-      small(392, 200, 'A model', { anchor: 'end', soft: true }),
+      ...a.ground,
+      a.level(5, LOOK.color.soft),
+      soft(383, a.Y(5) - 5, 'start: 5%', { anchor: 'end', edge: LOOK.paper[0] }),
+      ...a.ridge(run.map((p, i) => [i, p * 100] as const), color, { fill: 0.4 }),
+      soft(8, 192, 'Extra young raised'),
+      ...Array.from({ length: benefit }, (_, i) => young(152 + i * 14.2, 188, r, COL.good)).flat(),
+      soft(8, 216, 'Own young given up'),
+      ...Array.from({ length: Math.ceil(cost) }, (_, i) => young(152 + i * 14.2, 212, cost - i >= 1 ? 1 : cost - i, COL.bad, cost - i)).flat(),
+      ink(392, 192, `r × B = ${sig(gain, 3)}`, { anchor: 'end', color: deep(COL.good), edge: LOOK.paper[0] }),
+      ink(392, 216, `C = ${cost}`, { anchor: 'end', color: deep(COL.bad) }),
+      ink(8, 240, `${r === 0.125 ? '1/8' : sig(r)} × ${benefit} = ${sig(gain, 3)}, ${gain > cost ? 'more than' : gain === cost ? 'the same as' : 'less than'} ${cost}: the gene ${gain > cost ? 'spreads' : gain === cost ? 'holds' : 'fades'}`),
+      soft(8, 259, 'filled: the share that counts, r for each extra young'),
     );
     const end = run[run.length - 1];
     f.readout.textContent = gain > cost

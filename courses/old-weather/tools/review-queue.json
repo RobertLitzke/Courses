@@ -3,5 +3,29 @@
     "description": true,
     "added": "2026-12-01",
     "what": "the catalog description (course.json summary), first draft"
+  },
+  {
+    "lesson": "fossil-dunes",
+    "added": "2026-12-23",
+    "what": "one caption changed when the figures were redrawn",
+    "notes": [
+      "Check the caption of the rose figure, and the words in the figures rose, wind-belts, dip-needle and drift-winds."
+    ]
+  },
+  {
+    "lesson": "shadow-stone",
+    "added": "2026-12-23",
+    "what": "two captions changed when the figures were redrawn",
+    "notes": [
+      "Check the captions and readouts of caliche and heavy-rain."
+    ]
+  },
+  {
+    "lesson": "lake-mud",
+    "added": "2026-12-23",
+    "what": "one caption changed when the figures were redrawn",
+    "notes": [
+      "Check the caption and readouts of lake-level; its drought now has a slider for how dry it is, in place of the year it starts."
+    ]
   }
 ]

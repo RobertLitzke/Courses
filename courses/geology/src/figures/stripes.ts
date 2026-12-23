@@ -3,8 +3,10 @@
 // carries it away on both sides; the field flips on the timescale below.
 
 import { svg } from 'didactics/dom';
-import { line, polyline, redraw, small, type P } from 'didactics/draw';
-import { COL, figure, frame, player, slider } from './kit';
+import { line, polyline, redraw, type P } from 'didactics/draw';
+import { COL, figure, player, slider } from './kit';
+import { bed, INK, LOOK, SOFT } from './look';
+import { arrow, FILL } from './pieces';
 
 const W = 400;
 
@@ -44,47 +46,62 @@ function anomaly(m: number[]): number[] {
 // The ship's profile: the true rate, with a little noise.
 const SURVEY = anomaly(crust(TRUE_RATE, 5)).map((v, i) => v + 0.08 * Math.sin(i * 0.31) * Math.cos(i * 0.13));
 
+// What it is for: working out how fast a ridge spreads by stretching the known
+// flips of the field until the bands match a ship's survey.
 export const ridgeFigure = figure(['matched'], (ctx, t) => {
-  const f = frame(W, 236, 3);
+  const H = 300;
+  const f = LOOK.frame(W, H, 4);
+  f.svg.setAttribute('aria-label', 'Top, the magnetic field a ship measures across a ridge: a dotted survey line and the red line of your ridge. Middle, the sea floor in section, with dark and pale bands spreading out from the ridge on both sides. Bottom, the directions of the field through the last 5.5 million years.');
   const g = svg('g');
   f.svg.append(g);
   let rate = 6;
   let myr = 5;
-  const X = (km: number) => 200 + (km / SPAN) * 185;
+  const X = (km: number) => 200 + (km / SPAN) * 188;
+  const [DARK, PALE] = [COL.oceanCrust, '#efe6d3'];
+  const RED = LOOK.deep(COL.heat);
+  const band = (x0: number, x1: number, y: number, h: number, up: boolean) => svg('rect', { x: x0.toFixed(1), y, width: (x1 - x0 + 0.3).toFixed(1), height: h, fill: up ? DARK : PALE });
   const paint = () => {
     const m = crust(rate, myr);
     const a = anomaly(m);
-    const prof = (v: number[], y0: number): P[] => v.map((val, i) => [X(-SPAN + i * DX), y0 - val * 22]);
+    const MID = 74;
+    const prof = (v: number[]): P[] => v.map((val, i) => [X(-SPAN + i * DX), MID - val * 27]);
+    const [SEA, FLOOR, DEEP] = [130, 150, 176];
     const stripes: SVGElement[] = [];
     let start = 0;
     for (let i = 1; i <= m.length; i++) {
       if (i === m.length || m[i] !== m[start]) {
-        if (m[start] !== 0) stripes.push(svg('rect', { x: X(-SPAN + start * DX), y: 112, width: X(-SPAN + i * DX) - X(-SPAN + start * DX) + 0.3, height: 26, fill: m[start] > 0 ? '#3b3a48' : '#e8e1d4' }));
+        if (m[start] !== 0) stripes.push(band(X(-SPAN + start * DX), X(-SPAN + i * DX), FLOOR, DEEP - FLOOR, m[start] > 0));
         start = i;
       }
     }
+    const spread = 10 + rate * 5;
     // The timescale, youngest at the left.
-    const TX = (ma: number) => 30 + (ma / 5.5) * 345;
-    const scale: SVGElement[] = [svg('rect', { x: TX(0), y: 192, width: TX(5.5) - TX(0), height: 12, fill: '#e8e1d4' })];
-    for (const [s0, s1] of NORMAL) scale.push(svg('rect', { x: TX(s0), y: 192, width: TX(Math.min(5.5, s1)) - TX(s0), height: 12, fill: '#3b3a48' }));
-    for (let ma = 0; ma <= 5; ma++) scale.push(small(TX(ma), 216, `${ma}`, { anchor: 'middle', soft: true }));
+    const TX = (ma: number) => 12 + (ma / 5.5) * 376;
+    const TY = 254;
     redraw(g,
-      svg('rect', { width: W, height: 236, fill: COL.paper }),
-      small(10, 14, 'Magnetic field measured by a ship', { soft: true }),
-      line(X(-SPAN), 50, X(SPAN), 50, COL.grid, 1),
-      polyline(prof(SURVEY, 50), COL.soft, 1.3, { 'stroke-dasharray': '2 2' }),
-      polyline(prof(a, 50), COL.heat, 2),
-      small(X(SPAN), 92, 'dotted: survey  ·  red: your ridge', { anchor: 'end', soft: true }),
-      svg('rect', { x: X(-SPAN), y: 100, width: X(SPAN) - X(-SPAN), height: 12, fill: COL.water, opacity: 0.25 }),
-      ...stripes,
-      svg('rect', { x: X(-SPAN), y: 138, width: X(SPAN) - X(-SPAN), height: 18, fill: '#7d6a58', opacity: 0.35 }),
-      line(X(0), 104, X(0), 160, COL.heat, 1.5, { 'stroke-dasharray': '3 2' }),
-      small(X(0), 170, 'ridge axis', { anchor: 'middle', fill: COL.heat, bold: true }),
-      small(X(-SPAN), 170, `${SPAN} km`, { soft: true }),
-      small(X(SPAN), 170, `${SPAN} km`, { anchor: 'end', soft: true }),
-      small(30, 187, 'The field’s direction through time: dark, as today; pale, reversed', { soft: true }),
-      ...scale,
-      small(375, 228, 'million years ago', { anchor: 'end', soft: true }),
+      LOOK.ink(12, 22, 'The field a ship measures', { as: 'title' }),
+      svg('rect', { x: X(-SPAN), y: MID - 34, width: X(SPAN) - X(-SPAN), height: 68, fill: '#ffffff', opacity: 0.45 }),
+      line(X(-SPAN), MID, X(SPAN), MID, INK, 0.8, { opacity: 0.35 }),
+      polyline(prof(SURVEY), INK, 1.8, { 'stroke-dasharray': '1.5 3.5', 'stroke-linecap': 'round' }),
+      polyline(prof(a), RED, 2.4),
+      svg('path', { d: 'M216,18h18', stroke: INK, 'stroke-width': 2, 'stroke-dasharray': '1.5 3.5', 'stroke-linecap': 'round' }), LOOK.soft(240, 22, 'survey', { color: INK }),
+      svg('path', { d: 'M296,18h18', stroke: RED, 'stroke-width': 2.4 }), LOOK.soft(320, 22, 'your ridge', { color: RED }),
+      svg('rect', { y: SEA, width: W, height: FLOOR - SEA, fill: FILL.water }), line(0, SEA, W, SEA, LOOK.deep(COL.water), 1.2),
+      svg('path', { d: `M${X(0) - 15},${SEA - 5}h30l-5,7h-20Z M${X(0) - 4},${SEA - 5}v-6h8v6Z`, fill: INK }),
+      bed([[0, FLOOR], [W, FLOOR]], [[0, DEEP + 24], [W, DEEP + 24]], COL.lid, 3, 0.4),
+      ...stripes, line(0, FLOOR, W, FLOOR, INK, 1.6),
+      svg('path', { d: `M${X(0) - 24},${DEEP + 24}Q${X(0) - 4},${DEEP + 6} ${X(0) - 3},${FLOOR - 4}h6Q${X(0) + 4},${DEEP + 6} ${X(0) + 24},${DEEP + 24}Z`, fill: COL.heat }),
+      arrow(X(0) - 34, DEEP + 12, X(0) - 34 - spread, DEEP + 12, '#fffaf0', 3), arrow(X(0) + 34, DEEP + 12, X(0) + 34 + spread, DEEP + 12, '#fffaf0', 3),
+      LOOK.ink(X(0), DEEP + 40, 'ridge', { anchor: 'middle', color: RED }),
+      LOOK.soft(X(-SPAN), DEEP + 40, `${SPAN} km`), LOOK.soft(X(SPAN), DEEP + 40, `${SPAN} km`, { anchor: 'end' }),
+      line(0, DEEP + 24, W, DEEP + 24, INK, 0.8),
+      LOOK.ink(12, TY - 8, 'the field through time'), 
+      svg('rect', { x: 212, y: TY - 18, width: 14, height: 11, fill: DARK }), LOOK.soft(231, TY - 8, 'as today', { color: INK }),
+      svg('rect', { x: 300, y: TY - 18, width: 14, height: 11, fill: PALE, stroke: SOFT, 'stroke-width': 0.8 }), LOOK.soft(319, TY - 8, 'reversed', { color: INK }),
+      band(TX(0), TX(5.5), TY, 13, false), ...NORMAL.map(([s0, s1]) => band(TX(s0), TX(Math.min(5.5, s1)), TY, 13, true)),
+      svg('rect', { x: TX(0), y: TY, width: TX(5.5) - TX(0), height: 13, fill: 'none', stroke: INK, 'stroke-width': 0.8 }),
+      ...(myr < 4.95 ? [svg('path', { d: `M${TX(5 - myr)},${TY - 3}v19`, stroke: RED, 'stroke-width': 2.6 })] : []),
+      ...[0, 1, 2, 3].map((ma) => LOOK.soft(Math.max(16, TX(ma)), TY + 28, `${ma}`, { anchor: 'middle' })), LOOK.soft(W - 12, TY + 28, 'million years ago', { anchor: 'end' }),
     );
     const match = myr >= 4.95 && Math.abs(rate - TRUE_RATE) <= 0.25;
     f.readout.textContent = myr < 4.95

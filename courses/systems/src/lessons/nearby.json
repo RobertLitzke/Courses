@@ -54,7 +54,7 @@
         {
           "type": "interactive_diagram",
           "id": "nearby-cells",
-          "caption": "400 drivers on a 20 km square, most of them in a city centre, and a search for those within 1.5 km of the blue point. Shaded cells are the ones the search must scan. Tap the map to move the search.",
+          "caption": "400 drivers on a 20 km square, most of them in a city centre, and a search for those inside the green circle. Shaded cells are the ones the search must scan. Tap the map to move the search.",
           "task": "Try each way of cutting the map",
           "goal": "all",
           "aspect_ratio": 1

@@ -11,7 +11,8 @@ import { COL } from './kit';
 import { illusionFigure, orbitFigure, squashFigure } from './horizon';
 import { nightsFigure, weighFigure } from './jupiter';
 import { lightFigure, peakFigure } from './moon';
-import { driftFigure, poleStill, trailsFigure } from './trails';
+import { driftFigure, poleStill } from './trails';
+import { trailsFigure } from './trails-sky';
 import { photoFigure } from './photo';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {

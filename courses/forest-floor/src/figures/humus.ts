@@ -4,8 +4,11 @@
 // carbon by depth (after Clemmensen and others, 2013).
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small, still } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, pick, player, slider, wrapped } from './kit';
+import { redraw } from 'didactics/draw';
+import { makeRng } from 'didactics/rng';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, guessFirst, pick, player, slider } from './kit';
+import { branching, grit, LOOK, PALE_THREAD, thread, torn, YOU } from './look';
 
 const W = 400;
 
@@ -27,7 +30,7 @@ export const KEEP = { fast: 0.5, slow: 0.2 };
 /** Yearly decay of matter bound to minerals: a mean life of about 140 years. */
 export const K_MINERAL = 0.007;
 
-/** The share of new microbial remains that bind to minerals, for soil with `fine` per cent clay and silt. */
+/** The share of new microbial remains that bind to minerals, for soil with `fine` percent clay and silt. */
 export const capture = (fine: number) => (0.5 * fine) / (fine + 20);
 
 export interface Fate {
@@ -37,7 +40,7 @@ export interface Fate {
   mineral: number;
 }
 
-/** Where a kilogram of carbon added as `input` is after `years`, in soil with `fine` per cent clay and silt. */
+/** Where a kilogram of carbon added as `input` is after `years`, in soil with `fine` percent clay and silt. */
 export function fate(input: number, fine: number, years: number): Fate {
   const p = INPUTS[input];
   let fast = p.fast;
@@ -56,47 +59,53 @@ export function fate(input: number, fine: number, years: number): Fate {
   return { air: 1 - fragments - mineral, fragments, mineral };
 }
 
+/** What the reader should work out: over 50 years most of the carbon is breathed out, and food that microbes eat fast leaves more bound to the minerals than wood that lingers. Inputs already tried stay in the lower strip, to compare. */
 export const fateFigure = figure(['lasting'], (ctx, t) => {
-  const f = frame(W, 250, 3);
+  const f = LOOK.frame(W, 314, 5);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let input = 0;
   let fine = 30;
   let years = 10;
   const tried = new Set<number>();
-  const C_AIR = '#c9c2b4';
-  const C_FRAG = COL.wood;
-  const C_MIN = COL.carbon;
+  const [C_AIR, C_FRAG, C_MIN] = ['#fbfbf0', '#a5763f', COL.carbon];
+  const plot = axes(LOOK, { x: 46, y: 30, w: 216, h: 158, across: { from: 0, to: 50, marks: [0, 10, 20, 30, 40, 50] }, up: { from: 0, to: 1, marks: [[0, '0'], [0.5, '50%'], [1, '100%']] } });
+  const xs = Array.from({ length: 101 }, (_, i) => i / 2);
   const paint = () => {
     // Until the reader has guessed, only the empty axes are drawn.
     const shown = open();
-    const ax = axes({ x: 40, y: 20, w: 200, h: 150, xmin: 0, xmax: 50, ymin: 0, ymax: 1, xticks: [0, 10, 25, 50], yticks: [0, 0.5, 1], yfmt: (v) => `${Math.round(v * 100)}%`, xlabel: 'years', ink: COL.ink, grid: COL.grid });
-    // Stacked areas over 50 years: bound to minerals at the bottom, fragments above, air on top.
-    const xs = Array.from({ length: 51 }, (_, i) => i);
-    const fs = xs.map((y) => fate(input, fine, y));
-    const band = (lo: (v: Fate) => number, hi: (v: Fate) => number, fill: string) => svg('path', {
-      d: `M${xs.map((y, i) => `${ax.X(y)},${ax.Y(hi(fs[i]))}`).join(' L')} L${[...xs].reverse().map((y) => `${ax.X(y)},${ax.Y(lo(fs[y]))}`).join(' L')} Z`,
-      fill, opacity: 0.85,
-    });
+    if (shown) tried.add(input);
+    const run = xs.map((y) => fate(input, fine, y));
+    const under = (v: (r: Fate) => number, fill: string) => svg('path', { d: `M${plot.X(0)},${plot.Y(0)}L${xs.map((y, i) => `${plot.X(y).toFixed(1)},${plot.Y(v(run[i])).toFixed(1)}`).join('L')}L${plot.X(50)},${plot.Y(0)}Z`, fill });
     const now = fate(input, fine, years);
+    // The year the line stands on, as one tall column with its three shares.
+    const [cx, cw] = [280, 26];
+    const part = (from: number, share: number, fill: string) => svg('rect', { x: cx, y: plot.Y(from + share), width: cw, height: Math.max(0, plot.Y(from) - plot.Y(from + share)), fill, stroke: COL.ink, 'stroke-width': 1 });
+    const named = (y: number, share: number, name: string, more: string, color: string) => [ink(314, y, `${Math.round(share * 100)}%`, { color }), soft(314, y + 14, name), ...(more ? [soft(314, y + 27, more)] : [])];
     redraw(g,
+      ink(46, 18, shown ? `${INPUTS[input].name}, year ${years}` : 'A kilogram of carbon'),
+      ...plot.ground,
       ...(shown ? [
-        band(() => 0, (v) => v.mineral, C_MIN),
-        band((v) => v.mineral, (v) => v.mineral + v.fragments, C_FRAG),
-        band((v) => v.mineral + v.fragments, () => 1, C_AIR),
-        line(ax.X(years), 20, ax.X(years), 170, COL.ink, 1.2),
-        small(256, 30, `${INPUTS[input].name}, year ${years}`, { bold: true }),
-        small(256, 52, `breathed out: ${Math.round(now.air * 100)}%`),
-        small(256, 70, `fragments: ${Math.round(now.fragments * 100)}%`),
-        small(256, 88, `bound to minerals: ${Math.round(now.mineral * 100)}%`, { bold: true }),
+        svg('rect', { x: plot.X(0), y: plot.Y(1), width: plot.X(50) - plot.X(0), height: plot.Y(0) - plot.Y(1), fill: C_AIR }),
+        under((r) => r.mineral + r.fragments, C_FRAG), under((r) => r.mineral, C_MIN),
       ] : []),
-      ...ax.parts,
-      small(256, 112, `soil: ${fine}% clay and silt`, { soft: true }),
-      ...legend(40, 214, [{ text: 'breathed out', color: C_AIR }, { text: 'fragments', color: C_FRAG }, { text: 'bound to minerals', color: C_MIN }]),
-      ...wrapped(40, 232, 'A kilogram of carbon added once. A model; the shares are illustrative.', 60, { soft: true }),
+      soft(262, 219, 'years', { anchor: 'end' }),
+      ...(shown ? [
+        svg('path', { d: `M${plot.X(years)},${plot.Y(1)}V${plot.Y(0)}`, stroke: YOU, 'stroke-width': 2.6 }),
+        part(0, now.mineral, C_MIN), part(now.mineral, now.fragments, C_FRAG), part(now.mineral + now.fragments, now.air, C_AIR),
+        ...named(44, now.air, 'breathed out', '', COL.ink), ...named(102, now.fragments, 'fragments', '', deep(C_FRAG)), ...named(160, now.mineral, 'bound to', 'minerals', C_MIN),
+      ] : []),
+      // Every input tried, side by side: what is bound in the same soil at the same year.
+      ink(12, 242, 'Bound to minerals'), soft(388, 242, `year ${years}, ${fine}% clay and silt`, { anchor: 'end' }),
+      ...INPUTS.flatMap((p, i) => {
+        const y = 252 + i * 20;
+        const v = fate(i, fine, years).mineral;
+        return [svg('rect', { x: 96, y, width: 250, height: 12, fill: COL.ink, opacity: 0.08 }), (i === input && shown ? ink : soft)(12, y + 10, p.name),
+          ...(shown && tried.has(i) ? [svg('rect', { x: 96, y, width: (250 * Math.min(0.25, v)) / 0.25, height: 12, fill: C_MIN, opacity: i === input ? 1 : 0.55 }), ink(388, y + 10, `${(v * 100).toFixed(0)}%`, { anchor: 'end' })] : [soft(388, y + 10, 'not tried', { anchor: 'end' })])];
+      }),
     );
     if (!shown) return;
-    tried.add(input);
     f.readout.textContent = input === 1
       ? 'Wood chips stay as fragments for a decade or two, the brown sponge of lesson 1, but few microbial bodies are made from them, so little ends up bound to minerals.'
       : input === 0
@@ -133,25 +142,39 @@ export const LAYERS = [
   { name: 'deep humus', age: 'centuries', fromBelow: 0.75, h: 56 },
 ] as const;
 
+/** What the reader should see: the deeper and older the layer, the more of its carbon came from roots and their fungi, not from fallen needles. */
 export const islandStill = () => {
-  const s = still(W, 210);
-  const parts: SVGElement[] = [];
-  let y = 24;
-  parts.push(small(10, 14, 'layer', { bold: true }), small(150, 14, 'carbon from', { bold: true }));
-  for (const l of LAYERS) {
-    const shade = Math.round(150 - (y - 24) * 0.7);
-    parts.push(svg('rect', { x: 10, y, width: 120, height: l.h, fill: `rgb(${shade}, ${Math.round(shade * 0.78)}, ${Math.round(shade * 0.55)})` }));
-    parts.push(small(16, y + 14, l.name, { fill: '#fffaf0', bold: true }), small(16, y + 27 > y + l.h - 2 ? y + 14 : y + 27, l.h > 30 ? l.age : '', { fill: '#fffaf0' }));
-    const bw = 230;
-    parts.push(svg('rect', { x: 150, y: y + 4, width: bw * (1 - l.fromBelow), height: l.h - 8, fill: '#c98a2e', opacity: 0.8 }));
-    parts.push(svg('rect', { x: 150 + bw * (1 - l.fromBelow), y: y + 4, width: bw * l.fromBelow, height: l.h - 8, fill: COL.hypha, opacity: 0.95 }));
-    y += l.h;
-  }
-  parts.push(line(10, y, 130, y, COL.ink, 1), small(10, y + 14, 'mineral soil', { soft: true }));
-  parts.push(
-    svg('rect', { x: 150, y: y + 4, width: 11, height: 11, fill: '#c98a2e' }), small(166, y + 14, 'needles and leaves from above'),
-    svg('rect', { x: 150, y: y + 22, width: 11, height: 11, fill: COL.hypha }), small(166, y + 32, 'roots and root fungi from below'),
-  );
-  s.svg.append(...parts);
+  const s = LOOK.still(W, 326, LOOK.dusk);
+  const { cream, pale } = LOOK;
+  const rng = makeRng(30);
+  const [FALL, x0, w, first] = ['#e6a043', 12, 178, 62];
+  const shades = ['#94703f', '#7a5531', '#56371f', '#392213'];
+  const heights = [32, 42, 58, 76];
+  const needle = (x: number, y: number, a: number) => `M${x.toFixed(1)},${y.toFixed(1)}l${(Math.cos(a) * 13).toFixed(1)},${(Math.sin(a) * 13).toFixed(1)}`;
+  let y = first;
+  s.svg.append(cream(x0, 22, 'Falls from above', { color: FALL }), svg('path', { d: Array.from({ length: 9 }, (_, i) => needle(20 + i * 19, 32 + rng() * 14, 0.6 + rng())).join(''), stroke: FALL, 'stroke-width': 2, 'stroke-linecap': 'round' }),
+    cream(214, 22, 'Where each layer’s'), cream(214, 37, 'carbon came from'));
+  const foot = first + heights.reduce((a, b) => a + b, 0);
+  s.svg.append(svg('path', { d: torn(x0, foot - 2, w, 34, 44, 2), fill: '#8f8478' }), grit(x0, foot, w, 30, 0.7, 0.2, 9));
+  LAYERS.forEach((l, i) => {
+    const h = heights[i];
+    s.svg.append(svg('path', { d: torn(x0, y, w, h + 3, 50 + i, 2), fill: shades[i] }));
+    // Needles in it as fallen matter, threads as what came from below, each by its share.
+    s.svg.append(svg('path', { d: Array.from({ length: Math.round((1 - l.fromBelow) * h * 0.9) }, () => needle(x0 + 8 + rng() * (w - 26), y + 5 + rng() * (h - 12), rng() * 6.3)).join(''), stroke: FALL, 'stroke-width': 1.7, 'stroke-linecap': 'round', opacity: 0.85 }));
+    for (let k = 0; k < Math.round(l.fromBelow * h * 0.2); k++) s.svg.append(thread(branching(x0 + 26 + rng() * (w - 52), y + h * (0.3 + rng() * 0.4), rng() * 6.3, 18, 300 + i * 20 + k, 2), 1, PALE_THREAD));
+    const [bx, bw] = [214, 174];
+    const cut = bw * (1 - l.fromBelow);
+    s.svg.append(
+      svg('rect', { x: bx, y: y + 20, width: cut, height: h - 25, fill: FALL }), svg('rect', { x: bx + cut, y: y + 20, width: bw - cut, height: h - 25, fill: PALE_THREAD }),
+      cream(bx, y + 14, l.name), pale(bx + bw, y + 14, l.age, { anchor: 'end' }),
+    );
+    y += h;
+  });
+  // The root of a living tree, and the threads of its fungi going up into the humus.
+  const root = `M${x0 + w - 6},${foot + 22}C140,${foot + 6} 120,${foot - 12} 84,${foot - 20}S40,${foot - 44} 26,${foot - 62}`;
+  s.svg.append(svg('path', { d: root, fill: 'none', stroke: '#24140b', 'stroke-width': 9, 'stroke-linecap': 'round' }), svg('path', { d: root, fill: 'none', stroke: '#b98a5c', 'stroke-width': 6, 'stroke-linecap': 'round' }),
+    ...[[120, -13], [84, -20], [56, -34]].map(([x, dy], i) => thread(branching(x, foot + dy, -Math.PI / 2 + 0.3 - i * 0.2, 56, 400 + i), 1.6, PALE_THREAD)),
+    cream(x0 + 8, foot + 24, 'mineral soil', { edge: '#3a2a22' }),
+    cream(x0, 312, 'Roots and root fungi, from below', { color: PALE_THREAD }));
   return { node: s.node };
 };

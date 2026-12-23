@@ -3,33 +3,42 @@
 // heavy oxygen in its mud.
 
 import { svg } from 'didactics/dom';
-import { line, note, redraw, small, still } from 'didactics/draw';
-import { COL, figure, frame, player, slider, tint } from './kit';
+import { redraw } from 'didactics/draw';
+import { makeRng } from 'didactics/rng';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, player, slider } from './kit';
+import { bed, LOOK, slab } from './look';
 
 const W = 400;
+/** The year the figure's drought begins. */
+const START = 80;
 
 // ---- A varve, close up -----------------------------------------------------------
 
 export const varveFigure = (): { node: HTMLElement } => {
-  const s = still(W, 200);
-  const parts: SVGElement[] = [note(20, 18, 'A core of glacial lake clay, cut lengthwise', { bold: true })];
-  // Couplets from the top down: a thick light summer silt, a thin dark winter clay.
-  const thick = [16, 10, 22, 12, 18, 8, 14, 20];
-  let y = 30;
+  const s = LOOK.still(W, 262);
+  const [x, w] = [16, 124];
+  s.svg.append(LOOK.ink(16, 22, 'A core of glacial lake clay, cut lengthwise', { as: 'title' }));
+  // Couplets from the top down: a pale summer silt, thick or thin, over the dark winter clay before it.
+  const thick = [17, 10, 33, 13, 24, 7, 15, 25];
+  const rng = makeRng(5);
+  let y = 36;
   thick.forEach((h, i) => {
-    parts.push(svg('rect', { x: 40, y, width: 110, height: h, fill: COL.lime, stroke: '#b9ae93', 'stroke-width': 0.5 }));
-    y += h;
-    parts.push(svg('rect', { x: 40, y, width: 110, height: 4, fill: COL.mud }));
-    y += 4;
+    s.svg.append(slab(x, y, w, h, '#ecdfc0', i + 3));
+    // Grit in the pale layer: only it is coarse enough to see.
+    for (let k = 0; k < h * 0.9; k++) s.svg.append(svg('circle', { cx: x + 4 + rng() * (w - 8), cy: y + 4.5 + rng() * Math.max(0, h - 6), r: 0.9, fill: '#b59c6b' }));
+    s.svg.append(slab(x, y + h, w, 6, COL.mud, i + 20));
     if (i === 2) {
-      parts.push(line(152, y - 4 - h, 172, y - 4 - h, COL.ink, 1), line(152, y, 172, y, COL.ink, 1), line(162, y - 4 - h, 162, y, COL.ink, 1));
-      parts.push(note(180, y - h / 2 - 4, 'one varve: one year', { bold: true }));
-      parts.push(small(180, y - h / 2 + 8, 'light silt from the summer melt', { soft: true }));
-      parts.push(small(180, y - h / 2 + 19, 'dark clay settled under winter ice', { soft: true }));
+      const [a, b] = [y, y + h + 6];
+      s.svg.append(svg('path', { d: `M148,${a + 1}h8M148,${b}h8M152,${a + 1}V${b}`, stroke: LOOK.color.ink, 'stroke-width': 1.6, fill: 'none' }),
+        LOOK.ink(166, a + 4, 'one varve: one year', { as: 'title' }), LOOK.soft(166, a + 21, 'pale silt from the summer melt,'), LOOK.soft(166, a + 36, 'then dark clay under winter ice'));
     }
+    if (i === 4 || i === 5) s.svg.append(svg('path', { d: `M${x + w + 4},${y + h / 2}H160`, stroke: LOOK.color.ink, 'stroke-width': 1.3 }), ...(i === 4
+      ? [LOOK.ink(166, y + 4, 'thick pale layer:', { color: LOOK.deep(COL.warm) }), LOOK.soft(166 + 101, y + 4, 'a warm summer,'), LOOK.soft(166, y + 19, 'much melt')]
+      : [LOOK.ink(166, y + 9, 'thin pale layer:', { color: LOOK.deep(COL.cold) }), LOOK.soft(166 + 95, y + 9, 'a cool summer')]));
+    y += h + 6;
   });
-  parts.push(small(180, 150, 'A thick light layer: a warm summer, much melt.', { soft: true }), small(180, 162, 'A thin one: a cool summer.', { soft: true }));
-  s.svg.append(...parts);
+  s.svg.append(LOOK.soft(16, y + 18, 'older years below'));
   return { node: s.node };
 };
 
@@ -71,66 +80,62 @@ export function lakeRun(start: number, length: number, depth = 0.7, years = 300)
 }
 
 export const lakeLevelFigure = figure(['drowned'], (ctx, t) => {
-  const f = frame(W, 250, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  let start = 80;
+  const f = LOOK.frame(W, 322, 5);
   let length = 60;
+  let depth = 0.7;
   let now = 0;
-  let run = lakeRun(start, length);
+  let run = lakeRun(START, length, depth);
+  // The crater in section: water at its level, trees on the dry floor.
+  const Yl = (m: number) => 72 - m * 1.1;
+  const floorAt = (x: number) => 30 + 150 * (1 - ((x - 200) / 176) ** 2);
+  const floor = Array.from({ length: 89 }, (_, i) => [24 + i * 4, floorAt(24 + i * 4)] as const);
+  const a = axes(LOOK, { x: 48, y: 222, w: 340, h: 52, across: { from: 0, to: 300, marks: [] }, up: { from: -70, to: 12, marks: [[0, '0 m'], [-30, '−30']] } });
+  const g = svg('g');
+  f.svg.append(...a.ground, LOOK.ink(48, 214, 'Lake level'), LOOK.soft(42, 294, 'mud', { anchor: 'end' }), svg('rect', { x: 48, y: 282, width: 340, height: 16, fill: '#ffffff', opacity: 0.4 }), LOOK.soft(48, 313, 'year 0, oldest'), LOOK.soft(388, 313, 'year 300', { anchor: 'end' }), g);
   const paint = () => {
     const at = run[Math.round(now)];
-    // The crater in section, water at its level, trees on the dry floor.
-    const rim = 30;
-    const avg = 80; // drawing y of the average level
-    const Yl = (m: number) => avg - m * 1.2;
-    const crater = (x: number) => 170 * (1 - ((x - 200) / 170) ** 2); // depth of the floor below the rim at x
-    const floor = Array.from({ length: 35 }, (_, i) => {
-      const x = 30 + i * 10;
-      return [x, Math.min(200, rim + crater(x))] as [number, number];
-    });
+    const past = run.slice(0, Math.round(now) + 1);
     const water = Yl(at.level);
-    const parts: SVGElement[] = [
-      svg('polygon', { points: [...floor.map((p) => p.join(',')), '370,210', '30,210'].join(' '), fill: tint(COL.rock, 0.5) }),
-    ];
-    // Water: the part of the bowl below the level.
     const wet = floor.filter(([, y]) => y > water);
-    if (wet.length > 1) parts.push(svg('polygon', { points: [`${wet[0][0]},${water}`, ...wet.map((p) => p.join(',')), `${wet[wet.length - 1][0]},${water}`].join(' '), fill: tint(COL.water, 0.6) }));
-    parts.push(line(30, Yl(0), 370, Yl(0), COL.water, 1, { 'stroke-dasharray': '3 3' }), small(372, Yl(0) - 3, 'average', { anchor: 'end', soft: true }));
+    const grown = past.some((r) => r.dry >= 25);
+    const lowest = Math.min(...past.map((r) => r.level));
+    const parts: SVGElement[] = [];
+    if (wet.length > 1) parts.push(svg('polygon', { points: [[wet[0][0] - 2, water], ...wet, [wet[wet.length - 1][0] + 2, water]].map((p) => p.join(',')).join(' '), fill: '#8dbad0' }), svg('line', { x1: wet[0][0] - 2, y1: water, x2: wet[wet.length - 1][0] + 2, y2: water, stroke: LOOK.deep(COL.water), 'stroke-width': 2.2 }));
+    parts.push(bed(floor, [[24, 194], [376, 194]], '#a99e8d', 6));
+    parts.push(svg('line', { x1: 60, y1: Yl(0), x2: 340, y2: Yl(0), stroke: LOOK.deep(COL.water), 'stroke-width': 1, 'stroke-dasharray': '4 4' }), LOOK.soft(200, Yl(0) - 6, 'average level', { anchor: 'middle' }));
     // Trees: they grow on floor below the average shore that has been dry long enough, and stand drowned once the water returns.
-    const grown = run.slice(0, Math.round(now) + 1).some((r) => r.dry >= 25);
-    const lowest = Math.min(...run.slice(0, Math.round(now) + 1).map((r) => r.level));
-    if (grown) {
-      for (const [x, y] of floor) {
-        if (y < Yl(0) + 4 || y > Yl(lowest + 10)) continue;
-        const under = y > water;
-        parts.push(line(x, y, x, y - 12, under ? COL.mud : COL.plant, 2), svg('circle', { cx: x, cy: y - 14, r: 4, fill: under ? 'none' : COL.plant, stroke: under ? COL.mud : COL.plant }));
-      }
+    if (grown) for (let x = 24; x <= 376; x += 11) {
+      const y = floorAt(x);
+      if (y < Yl(0) + 4 || y > Yl(lowest + 10)) continue;
+      const under = y > water;
+      parts.push(under
+        ? svg('path', { d: `M${x},${y + 1}V${y - 17}M${x},${y - 8}l-5,-5M${x},${y - 11}l5,-5`, stroke: '#4b3524', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' })
+        : svg('g', {}, svg('path', { d: `M${x},${y + 1}V${y - 9}`, stroke: '#4b3524', 'stroke-width': 2 }), svg('ellipse', { cx: x, cy: y - 14, rx: 5.4, ry: 7.5, fill: COL.plant })));
     }
-    // The core: one band a year so far, darker purple where the water was heavier.
-    parts.push(note(20, 228, 'mud', { soft: true }));
-    run.slice(0, Math.round(now) + 1).forEach((r, i) => {
-      const k = Math.max(0, Math.min(1, (r.heavy - 1) / 5));
-      parts.push(svg('rect', { x: 50 + i * 1.1, y: 220, width: 1.2, height: 14, fill: COL.heavy, opacity: 0.15 + 0.8 * k }));
-    });
-    parts.push(small(50, 246, 'older', { soft: true }), small(380, 246, 'younger', { anchor: 'end', soft: true }));
-    parts.push(note(20, 18, `Year ${Math.round(now)}: rain ${Math.round(at.rain * 100)}% of average, lake ${at.level >= 0 ? '+' : ''}${Math.round(at.level)} m`, { bold: true }));
+    const X = a.X;
+    parts.push(
+      svg('rect', { x: X(START), y: 222, width: X(START + length) - X(START), height: 52, fill: COL.sand, 'fill-opacity': 0.45 }), LOOK.ink(X(START + length / 2), 214, length ? 'drought' : '', { anchor: 'middle', color: LOOK.deep(COL.sand) }),
+      a.curve(run.map((r) => [r.year, Math.min(12, r.level)] as const), LOOK.color.soft, 1, '2 3'),
+      a.curve(past.map((r) => [r.year, Math.min(12, r.level)] as const), LOOK.deep(COL.water)), a.dot(now, Math.min(12, at.level), LOOK.deep(COL.water)));
+    // The core: a band for each year so far, darker where the water was heavier.
+    past.forEach((r, i) => parts.push(svg('rect', { x: X(i), y: 282, width: 1.3, height: 16, fill: COL.heavy, opacity: 0.12 + 0.85 * Math.max(0, Math.min(1, (r.heavy - 1) / 5)) })));
+    parts.push(LOOK.ink(12, 18, `Year ${Math.round(now)}`, { as: 'title' }), LOOK.soft(388, 18, `rain ${Math.round(at.rain * 100)}% of average, lake ${at.level < -0.5 ? '−' : ''}${Math.abs(Math.round(at.level))} m`, { anchor: 'end' }));
     redraw(g, ...parts);
     const drowned = grown && at.level > lowest + 20;
     f.readout.textContent = drowned
-      ? 'The rain came back and the lake rose over the trees that grew on its floor during the drought. They stand drowned, rooted far below today\'s shore: a gauge of how low the lake fell and, by their rings and radiocarbon, when.'
+      ? 'The rain came back and the lake rose over the trees that grew on its floor. They stand drowned, rooted far below today\'s shore: a gauge of how low the lake fell and, by their rings and radiocarbon, when.'
       : at.dry >= 25
-        ? `The lake has stood ${at.dry} years far below its old shore, long enough for forest to take root on the exposed floor. Evaporation from the shrunken lake leaves its water, and the mud, richer in heavy oxygen.`
+        ? `The lake has stood more than 30 m low for ${at.dry} years, long enough for forest on the bare floor. Evaporation leaves the shrunken lake, and its mud, richer in heavy oxygen.`
         : at.level < -5
-          ? 'Less rain than evaporation: the lake falls, slowly, as its shrinking surface loses less water each year. Its water grows heavier, and so do the carbonates and shells settling into the mud.'
+          ? `Less rain than evaporation: the lake falls, more slowly as its shrinking surface loses less water. Its water grows heavier, and so does the mud. ${at.dry ? `More than 30 m low for ${at.dry} years; trees need about 25.` : ''}`
           : 'Rain and evaporation roughly balance, and the lake stands near its average level.';
     if (drowned && t.goal === 'drowned') t.done();
   };
-  const remake = () => { run = lakeRun(start, length); paint(); };
-  const ts = slider('Year', 0, 299, 1, now, (v) => `year ${Math.round(v)}`, (v) => { now = v; paint(); }, 'mud');
-  const ss = slider('Drought starts', 20, 200, 5, start, (v) => `year ${Math.round(v)}`, (v) => { start = v; remake(); }, 'sand');
+  const remake = () => { run = lakeRun(START, length, depth); paint(); };
+  const ts = slider('Year', 0, 299, 1, now, (v) => `${Math.round(v)}`, (v) => { now = v; paint(); }, 'mud');
   const ls = slider('Drought lasts', 0, 120, 5, length, (v) => `${Math.round(v)} years`, (v) => { length = v; remake(); }, 'warm');
-  f.controls.append(player(ts, ctx, { seconds: 15 }).node, ts.node, ss.node, ls.node);
+  const rs = slider('Rain in the drought', 60, 95, 5, 70, (v) => `${Math.round(v)}% of average`, (v) => { depth = v / 100; remake(); }, 'water');
+  f.controls.append(player(ts, ctx, { seconds: 10 }).node, ts.node, ls.node, rs.node);
   paint();
   return f.node;
 });

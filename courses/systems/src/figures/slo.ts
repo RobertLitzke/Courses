@@ -4,8 +4,10 @@
 // series into a bit or two a number.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, player, slider, tint } from './kit';
+import { line, redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, guessFirst, player, slider, tint } from './kit';
+import { code, deep, LOOK, TONE } from './look';
 
 // ---------------------------------------------------------------------------
 // A month against an SLO.
@@ -129,9 +131,7 @@ const pct = (v: number) => `${Math.round(v * 1000) / 10}%`;
 const SLOS = [0.99, 0.995, 0.999, 0.9995, 0.9999];
 
 const budgetFigure = figure(['month'], (ctx, t) => {
-  const W = 480;
-  const H = 300;
-  const f = frame(W, H, 4);
+  const f = LOOK.frame(400, 318, 4);
   const g = svg('g');
   f.svg.append(g);
   let slo = 0.999;
@@ -139,37 +139,40 @@ const budgetFigure = figure(['month'], (ctx, t) => {
   let run = monthRun(slo);
   const errs = errorSeries();
   const during = (m: number) => INCIDENTS.some((i) => m >= i.day * 1440 && m < i.day * 1440 + i.minutes + 60);
-  const A = axes({ x: 52, y: 20, w: W - 70, h: 150, xmin: 0, xmax: 30, ymin: -0.5, ymax: 1, xticks: [0, 5, 10, 15, 20, 25, 30], yticks: [-0.5, 0, 0.5, 1], yfmt: (v) => `${v * 100}%`, ylabel: 'Error budget left', ink: COL.ink, grid: COL.grid });
+  const A = axes(LOOK, { x: 50, y: 28, w: 338, h: 130,
+    across: { from: 0, to: 30, marks: [0, 5, 10, 15, 20, 25, 30] },
+    up: { from: -0.5, to: 1, marks: [[-0.5, '−50%'], [0, '0'], [0.5, '50%'], [1, '100%']], name: 'Error budget left' } });
   const paint = () => {
-    const parts: SVGElement[] = [...A.parts];
-    parts.push(line(A.X(0), A.Y(0), A.X(30), A.Y(0), COL.error, 1, { 'stroke-dasharray': '4 3' }));
+    const parts: SVGElement[] = [...A.ground, LOOK.soft(44, 176, 'day', { anchor: 'end' })];
+    const hours = Math.round(day * 24);
+    // The rest of each trouble's days, down through all four rows.
     for (const inc of INCIDENTS) {
       if (inc.day > day) continue;
       const x0 = A.X(inc.day);
       const x1 = Math.max(x0 + 2, A.X(Math.min(day, inc.day + inc.minutes / 1440)));
-      parts.push(svg('rect', { x: x0, y: A.Y(1), width: x1 - x0, height: A.Y(-0.5) - A.Y(1), fill: tint(COL.error, 0.12) }));
+      parts.push(svg('rect', { x: x0, y: A.Y(1), width: x1 - x0, height: A.Y(-0.5) - A.Y(1), fill: COL.error, 'fill-opacity': 0.16 }));
     }
-    const hours = Math.round(day * 24);
-    const pts = run.left.slice(0, hours).map((v, h) => [(h + 1) / 24, v] as const);
-    parts.push(A.path([[0, 1], ...pts], COL.cost, 2.2));
-    // Error strip, one bar an hour.
-    const sy = 214;
-    parts.push(small(8, sy - 8, 'Requests failing, each hour', { soft: true }));
+    parts.push(line(A.X(0), A.Y(0), A.X(30), A.Y(0), COL.error, 1.3, { 'stroke-dasharray': '5 4' }), LOOK.soft(A.X(0) + 5, A.Y(0) + 15, 'spent', { color: deep('error') }));
+    const pts = run.left.slice(0, hours).map((v, h) => [(h + 1) / 24, Math.max(-0.5, v)] as const);
+    parts.push(A.curve([[0, 1], ...pts], COL.cost, 2.6));
+    if (hours) parts.push(A.dot(pts[hours - 1][0], pts[hours - 1][1], COL.cost));
+    // The share failing, one bar an hour, with each trouble's worst written over it.
+    const sy = 226;
+    parts.push(LOOK.ink(12, 196, 'Requests failing'), LOOK.soft(118, 196, 'each hour, each step of height ten times over'));
     for (let h = 0; h < hours; h++) {
       let worst = 0;
       for (let m = h * 60; m < h * 60 + 60; m++) worst = Math.max(worst, errs[m]);
       const v = Math.min(1, Math.log10(Math.max(worst, 1e-4) / 1e-4) / 4);
-      if (worst > BACKGROUND) parts.push(svg('rect', { x: A.X(h / 24), y: sy + 14 - 14 * v, width: Math.max(1, A.X(1 / 24) - A.X(0)), height: 14 * v + 0.5, fill: COL.error }));
+      if (worst > BACKGROUND) parts.push(svg('rect', { x: A.X(h / 24), y: sy - 18 * v, width: 2.2, height: 18 * v, fill: COL.error }));
     }
-    parts.push(line(A.X(0), sy + 14.5, A.X(30), sy + 14.5, COL.grid, 1));
-    // Alert rows.
-    const row = (y: number, name: string, ms: number[], color: string) => {
-      parts.push(small(8, y + 4, name, { soft: true }));
-      for (const m of ms) if (m / 1440 <= day) parts.push(svg('path', { d: `M${A.X(m / 1440)},${y - 6} l5,10 h-10 Z`, fill: color }));
+    for (const inc of INCIDENTS) if (inc.day <= day) parts.push(LOOK.ink(A.X(inc.day + inc.minutes / 1440) + 5, sy - 5, pct(inc.errors), { color: deep('error') }));
+    parts.push(line(A.X(0), sy, A.X(30), sy, TONE.ink, 0.8, { opacity: 0.35 }));
+    const row = (y: number, name: string, what: string, wide: number, ms: number[], hue: 'error' | 'busy') => {
+      parts.push(LOOK.ink(12, y, name, { color: deep(hue) }), LOOK.soft(wide, y, what), line(A.X(0), y + 20, A.X(30), y + 20, TONE.ink, 0.8, { opacity: 0.25 }));
+      for (const m of ms) if (m / 1440 <= day) parts.push(svg('path', { d: `M${A.X(m / 1440).toFixed(1)},${y + 7}l5.5,12h-11Z`, fill: COL[hue], stroke: '#ffffff', 'stroke-width': 0.8 }));
     };
-    row(250, 'Burn-rate alerts', run.burnAlerts, COL.error);
-    row(274, 'CPU alerts', run.cpuAlerts, COL.busy);
-    parts.push(...legend(W - 230, 14, [{ text: 'budget left', color: COL.cost }, { text: 'incident', color: tint(COL.error, 0.5) }]));
+    row(248, 'Burn-rate alerts', 'budget going too fast', 116, run.burnAlerts, 'error');
+    row(288, 'CPU alerts', 'over 90% for ten minutes', 84, run.cpuAlerts, 'busy');
     redraw(g, ...parts);
     const now = Math.min(719, Math.max(0, hours - 1));
     const leftNow = hours ? run.left[now] : 1;
@@ -275,42 +278,39 @@ export const SAMPLE: readonly Point[] = [
 ];
 
 const gorillaStill = () => {
-  const W = 480;
+  const s = LOOK.still(400, 330);
   const rows = gorilla(SAMPLE);
-  const H = 70 + (rows.length + 1) * 20 + 40;
-  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'fig-svg', role: 'img' }) as SVGSVGElement;
-  const g = svg('g');
-  s.append(g);
   const parts: SVGElement[] = [];
-  const cols = [8, 52, 104, 152, 210, 388, 452];
-  const heads = ['time', 'value', 'gap', 'change', 'value XOR last value', 'bits t', 'bits v'];
-  heads.forEach((h, i) => parts.push(small(cols[i], 18, h, { soft: true, anchor: i >= 5 ? 'end' : undefined })));
-  parts.push(small(8, 40, `${SAMPLE[0].t} s`), small(52, 40, String(SAMPLE[0].v)), small(104, 40, 'first point stored in full: 64 bits of value, 14 of time', { soft: true }));
-  let y = 60;
+  const COLS = [44, 82, 122, 176, 188, 346, 388];
+  const heads = ['time', 'value', 'gap', 'change', 'value XOR last value', 'time', 'value'];
+  parts.push(LOOK.soft(388, 16, 'bits kept for', { anchor: 'end' }));
+  heads.forEach((h, i) => parts.push(LOOK.ink(COLS[i], 32, h, { anchor: i === 4 ? 'start' : 'end' })));
+  const cell = (x: number, y: number, t: string, color: string = TONE.ink) => LOOK.ink(x, y, t, { anchor: 'end', as: 'note', color });
+  parts.push(cell(COLS[0], 53, `${SAMPLE[0].t} s`), cell(COLS[1], 53, String(SAMPLE[0].v)), LOOK.soft(94, 53, 'the first point is kept in full'), cell(COLS[5], 53, '14'), cell(COLS[6], 53, '64'));
   let prev = SAMPLE[0].t;
   let total = 0;
-  for (const r of rows) {
+  rows.forEach((r, i) => {
+    const y = 74 + i * 21;
     const gap = r.t - prev;
     prev = r.t;
-    const xorShown = r.xor === '0000000000000000' ? '0 (same value)' : r.xor;
-    parts.push(
-      small(8, y, `${r.t} s`), small(52, y, String(r.v)), small(104, y, `${gap}`), small(152, y, `${r.dod}`, { fill: r.dod ? COL.clock : COL.soft }),
-      small(210, y, xorShown, { fill: r.xor === '0000000000000000' ? COL.soft : COL.data, attrs: { 'font-family': 'ui-monospace, monospace' } }),
-      small(cols[5], y, String(r.tBits), { anchor: 'end' }), small(cols[6], y, String(r.vBits), { anchor: 'end' }),
-    );
+    const same = /^0+$/.test(r.xor);
+    if (i % 2 === 0) parts.push(svg('rect', { x: 8, y: y - 14.5, width: 384, height: 20, fill: '#f7fafc', 'fill-opacity': 0.75 }));
+    parts.push(cell(COLS[0], y, `${r.t} s`), cell(COLS[1], y, String(r.v)), cell(COLS[2], y, `${gap}`), LOOK.ink(COLS[3], y, `${r.dod}`.replace('-', '−'), { anchor: 'end', color: r.dod ? deep('clock') : TONE.soft }));
+    parts.push(code(COLS[4], y, same ? '0' : r.xor, { color: same ? TONE.soft : deep('data') }), ...(same ? [LOOK.soft(COLS[4] + 12, y, 'same value')] : []));
+    // The bits, in the ink of what made them many.
+    parts.push(LOOK.ink(COLS[5], y, String(r.tBits), { anchor: 'end', color: r.tBits > 1 ? deep('clock') : deep('answer') }), LOOK.ink(COLS[6], y, String(r.vBits), { anchor: 'end', color: r.vBits > 1 ? deep('data') : deep('answer') }));
     total += r.tBits + r.vBits;
-    y += 20;
-  }
+  });
   const per = total / rows.length;
-  parts.push(line(6, y - 10, W - 6, y - 10, COL.ink, 1));
-  parts.push(small(8, y + 8, `After the first point: ${total} bits for ${rows.length} points, ${Math.round(per * 10) / 10} bits (${Math.round((per / 8) * 100) / 100} bytes) a point.`, { bold: true }));
-  parts.push(small(8, y + 28, 'Stored plainly, each point is a 64-bit time and a 64-bit value: 128 bits, 16 bytes.', { soft: true }));
-  parts.push(small(8, y + 46, 'A repeated value costs 1 bit; a gap the same as the last costs 1 bit.', { soft: true }));
-  redraw(g, ...parts);
-  const node = document.createElement('div');
-  node.className = 'fig-body fig-still';
-  node.append(s);
-  return { node };
+  const y = 212;
+  parts.push(line(8, y - 8, 392, y - 8, TONE.ink, 1.3), LOOK.ink(12, y + 12, `After the first: ${total} bits for ${rows.length} points`));
+  // One point each way, to one scale.
+  const K = 376 / 128;
+  parts.push(LOOK.soft(12, y + 36, 'One point stored plainly: 64-bit time + 64-bit value, 16 bytes'), svg('rect', { x: 12, y: y + 42, width: 64 * K, height: 13, fill: tint(COL.clock, 0.45) }), svg('rect', { x: 12 + 64 * K, y: y + 42, width: 64 * K, height: 13, fill: tint(COL.data, 0.45) }),
+    LOOK.soft(12, y + 75, `One point packed: ${Math.round(per * 10) / 10} bits on average, ${Math.round((per / 8) * 100) / 100} bytes`, { color: deep('answer') }), svg('rect', { x: 12, y: y + 81, width: per * K, height: 13, fill: COL.answer }),
+    LOOK.soft(12 + per * K + 8, y + 92, 'a repeated value or an even gap costs 1 bit'));
+  s.svg.append(...parts);
+  return { node: s.node };
 };
 
 export const FIGS = {

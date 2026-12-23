@@ -1,0 +1,114 @@
+{
+ "title": "Testing a theory",
+ "intro": "A bridge between Philosophy and Astronomy, in their two looks. Arguments and charts sit on Philosophy's fired clay, with what follows from them on a black slab, and the sky takes Astronomy's deep blue.",
+ "items": [
+  {
+   "course": "testing",
+   "lesson": "vulcan",
+   "id": "blame",
+   "title": "What to blame for Uranus",
+   "purpose": "Work out that a failed prediction only says that something in the bundle is wrong, not which part.",
+   "now": "The parts are now rows you tap on the drawing, where before there were boxes and a second set of buttons. Blame one and the black slab with the prediction empties to an outline, since it no longer follows.",
+   "states": [
+    "click('Blame the arithmetic');click('Blame the list of what pulls on Uranus')"
+   ]
+  },
+  {
+   "course": "testing",
+   "lesson": "vulcan",
+   "id": "choice",
+   "title": "Your verdict on Vulcan",
+   "purpose": "Take a side with only what was known in 1860.",
+   "now": "The question and its answers are now Philosophy's clay ballot, and the answer you lock in turns black. The same change covers the choices in lessons 2 and 3.",
+   "states": [
+    "click('On Vulcan: the method has worked before');click('Lock it in')"
+   ]
+  },
+  {
+   "course": "testing",
+   "lesson": "vulcan",
+   "id": "fix-mercury",
+   "title": "Four fixes for Mercury",
+   "purpose": "Work out that any fix can be tuned to give Mercury its 43″, so what tells them apart is what each says about everything else.",
+   "now": "Each bar now ends in plain words, such as 3.8″ short or 135″ too much, in place of a small red cross.",
+   "states": [
+    "click('Hall')",
+    "click('Dust')",
+    "click('Einstein')"
+   ]
+  },
+  {
+   "course": "testing",
+   "lesson": "eclipse",
+   "id": "plate",
+   "title": "Four things that move a star",
+   "purpose": "See that each cause moves the stars in a pattern of its own, and only the Sun’s fades with distance.",
+   "now": "The same four plates, larger, with a mark at the center of the two patterns that have one and a corona round the hidden Sun."
+  },
+  {
+   "course": "testing",
+   "lesson": "eclipse",
+   "id": "score-plates",
+   "title": "Scoring the plates",
+   "purpose": "Work out that the verdict rests on the most precise plates, so leaving the poor ones out hardly changes it.",
+   "now": "Each of the three answers now says whether it still stands, and the combined result sits below on a black slab, so you can see which lines reach it.",
+   "states": [
+    "click('Sobral astrographic')",
+    "click('Sobral 4-inch');click('Sobral astrographic')"
+   ]
+  },
+  {
+   "course": "testing",
+   "lesson": "saving",
+   "id": "searches",
+   "title": "Searching for Vulcan at eclipses",
+   "marquee": true,
+   "purpose": "Work out that a miss counts for as much as the theory said a hit was sure, so a Vulcan allowed to fade keeps its believers and loses its use.",
+   "now": "You now watch each eclipse: the Moon covers the Sun, fainter stars show with every search, and a ring marks where Vulcan should have been. The two bars underneath are the same as before.",
+   "states": [
+    "click('Next eclipse search');click('Next eclipse search');click('Next eclipse search')",
+    "click('Shrinking Vulcan');click('Next eclipse search');click('Next eclipse search')",
+    "click('Shrinking Vulcan');click('Next eclipse search');click('Next eclipse search');click('Next eclipse search');click('Next eclipse search');click('Next eclipse search');click('Next eclipse search');click('Next eclipse search')"
+   ]
+  },
+  {
+   "course": "testing",
+   "lesson": "dark",
+   "id": "peaks",
+   "title": "Ripples in the afterglow",
+   "purpose": "See that the two predictions agree about the second peak and part at the third, where the measurements side with dark matter.",
+   "now": "The gap between the two predictions at the third peak is now shaded, and the key says who predicted what."
+  },
+  {
+   "course": "testing",
+   "lesson": "dark",
+   "id": "ledger",
+   "title": "The ledger of four programs",
+   "purpose": "See that each of the two live programs has a win, a loss and a patch, unlike the old pair, whose end we know.",
+   "now": "The four programs are now in two pairs, each pair on one line of years, with a tick, a cross or a square on the year itself."
+  },
+  {
+   "course": "testing",
+   "lesson": "dark",
+   "id": "wide-binaries",
+   "title": "Two stars far apart",
+   "purpose": "Work out that the pull has to get very weak before the two laws part, which takes thousands of AU.",
+   "now": "The two stars now have an orbit. After one full turn by Newton's law you see how far past the start MOND has carried them.",
+   "states": [
+    "click('A few thousand AU');click('Lock it in');set(0,3)",
+    "click('A few thousand AU');click('Lock it in');set(0,4)"
+   ]
+  },
+  {
+   "course": "testing",
+   "lesson": "dark",
+   "id": "blame",
+   "title": "What to blame for the wide pairs",
+   "purpose": "Work out that the test of MOND rests on more than MOND, so a miss need not count against it.",
+   "now": "The same new drawing as in lesson 1, with this lesson's parts.",
+   "states": [
+    "click('Blame the pull of the Milky Way')"
+   ]
+  }
+ ]
+}

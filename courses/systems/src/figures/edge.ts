@@ -3,8 +3,14 @@
 // bandwidth drops, with and without adaptive bitrate.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { animate, axes, COL, figure, frame, guessFirst, legend, pick, player, slider, type FigureContext, type Task } from './kit';
+import { line, redraw } from 'didactics/draw';
+import { block } from 'sysdiagram/block';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import type { Pt } from '../../../../models/diagram-art/src/lines';
+import { PACE, TRAIL, traffic, type Mover } from '../../../../models/diagram-art/src/traffic';
+import { DIAGRAM } from './diagram';
+import { animate, COL, figure, guessFirst, pick, player, slider, tint, type FigureContext, type Task } from './kit';
+import { deep, LOOK, TONE } from './look';
 
 // ---------------------------------------------------------------------------
 // Popularity: title k (from 1) is watched in proportion to 1/k^s (Zipf). A
@@ -36,23 +42,31 @@ export function edgeNumbers(s: number, k: number) {
 
 const money = (d: number) => (d >= 1e6 ? `$${(d / 1e6).toFixed(1)} million` : `$${Math.round(d / 1000).toLocaleString('en-US')},000`);
 
+/** The delivery drawn under the chart: where each stands, and the roads between them. */
+const NET = { y: 292, origin: 44, cache: 214, homes: 352 };
+
 function cacheFigure(ctx: FigureContext, t: Task) {
-  const W = 540;
-  const H = 290;
-  const f = frame(W, H, 3);
-  const g = svg('g');
-  f.svg.append(g);
+  const f = LOOK.frame(400, 346, 5);
   let s = 1;
   let k = 1000;
-  let clock = 0;
   let open = () => false;
-  const ax = axes({
-    x: 46, y: 30, w: 220, h: 200, xmin: 0, xmax: 4, ymin: 0, ymax: 1,
-    xticks: [0, 1, 2, 3, 4], yticks: [0, 0.25, 0.5, 0.75, 1],
-    xfmt: (v) => ['1', '10', '100', '1k', '10k'][v], yfmt: (v) => `${Math.round(v * 100)}%`,
-    xlabel: 'titles held at the edge', ylabel: 'share of views served there', ink: COL.ink, grid: COL.grid,
+  const ax = axes(LOOK, {
+    x: 48, y: 32, w: 324, h: 160,
+    across: { from: 0, to: 4, marks: [[0, '1'], [1, '10'], [2, '100'], [3, '1,000'], [4, '10,000']], name: 'titles held at the edge, most watched first' },
+    up: { from: 0, to: 1, marks: [[0, '0%'], [0.25, '25%'], [0.5, '50%'], [0.75, '75%'], [1, '100%']], name: 'Share of views served there' },
   });
-  const curveCache = new Map<number, [number, number][]>();
+  const [chart, net] = [svg('g'), svg('g')];
+  const cars = traffic();
+  const place = (kind: 'store' | 'cache' | 'client', x: number, w: number, h: number) => {
+    const b = block(kind, w, h, 0, DIAGRAM, DIAGRAM.fill![kind]).node;
+    b.setAttribute('transform', `translate(${x} ${NET.y})`);
+    return b;
+  };
+  f.svg.append(...ax.ground, chart,
+    svg('rect', { x: 166, y: 244, width: 226, height: 96, fill: tint(TONE.ink, 0.05), stroke: TONE.soft, 'stroke-width': 1.2, 'stroke-dasharray': '6 4' }), LOOK.soft(174, 259, 'inside the internet provider'),
+    net, cars.node, place('store', NET.origin, 48, 34), place('cache', NET.cache, 48, 30), place('client', NET.homes, 48, 30),
+    LOOK.ink(NET.origin, 332, 'Origin', { anchor: 'middle' }), LOOK.ink(NET.homes, 332, 'Homes', { anchor: 'middle' }), LOOK.ink(NET.cache, 332, 'Edge cache', { anchor: 'middle' }));
+  const curveCache = new Map<number, Pt[]>();
   const curve = (sk: number) => {
     let c = curveCache.get(sk);
     if (!c) {
@@ -75,47 +89,44 @@ function cacheFigure(ctx: FigureContext, t: Task) {
     }
     return c;
   };
+  let n = edgeNumbers(s, k);
   const paint = () => {
-    const n = edgeNumbers(s, k);
-    const parts: SVGElement[] = [...ax.parts];
+    n = edgeNumbers(s, k);
     const x = Math.log10(k);
-    if (open()) {
-      parts.push(ax.path(curve(s), COL.cache, 2.4));
-      parts.push(line(ax.X(x), ax.Y(0), ax.X(x), ax.Y(n.h), COL.cache, 1.2, { 'stroke-dasharray': '3 3' }), line(ax.X(0), ax.Y(n.h), ax.X(x), ax.Y(n.h), COL.cache, 1.2, { 'stroke-dasharray': '3 3' }));
-      parts.push(svg('circle', { cx: ax.X(x), cy: ax.Y(n.h), r: 4.5, fill: COL.cache, stroke: COL.paper, 'stroke-width': 1 }));
-      parts.push(small(ax.X(x) + 6, ax.Y(n.h) + 14, `${Math.round(n.h * 100)}%`, { fill: COL.cache, bold: true }));
-    } else parts.push(small(156, 130, 'Lock in a guess to see', { anchor: 'middle', fill: COL.soft }), small(156, 143, 'the curve.', { anchor: 'middle', fill: COL.soft }));
-    // The network: origin, backbone, the provider's edge cache, homes.
-    const shownH = open() ? n.h : 0;
-    const box = (bx: number, by: number, bw: number, bh: number, name: string, sub: string, stroke: string, dash = '') => [
-      svg('rect', { x: bx, y: by, width: bw, height: bh, rx: 6, fill: COL.paper, stroke, 'stroke-width': 1.5, ...(dash ? { 'stroke-dasharray': dash } : {}) }),
-      small(bx + bw / 2, by + bh / 2 - 2, name, { anchor: 'middle' }),
-      small(bx + bw / 2, by + bh / 2 + 11, sub, { anchor: 'middle', soft: true }),
-    ];
-    parts.push(...box(330, 28, 180, 40, 'Origin (cloud region)', 'every title', COL.data));
-    parts.push(svg('rect', { x: 312, y: 108, width: 216, height: 132, rx: 8, fill: 'none', stroke: COL.soft, 'stroke-width': 1, 'stroke-dasharray': '6 4' }));
-    parts.push(small(320, 122, 'Inside the internet provider', { fill: COL.soft }));
-    parts.push(...box(340, 132, 160, 40, 'Edge cache', `${k.toLocaleString('en-US')} titles`, COL.cache, '5 2'));
-    parts.push(...box(340, 192, 160, 36, 'Homes', `${PEAK_TBPS} Tb/s at peak`, COL.ink));
-    const bw = 1 + 9 * (1 - shownH);
-    parts.push(line(420, 70, 420, 130, COL.request, bw, { opacity: 0.35 }));
-    parts.push(small(428, 96, open() ? `backbone: ${n.backbone.toFixed(2)} Tb/s` : 'backbone', { fill: COL.request }));
-    parts.push(line(420, 174, 420, 190, COL.cache, 10, { opacity: 0.35 }));
-    const phase = (clock / 900) % 1;
-    const dotsUp = Math.max(1, Math.round(8 * (1 - shownH)));
-    for (let i = 0; i < dotsUp; i++) {
-      const fr = (phase + i / dotsUp) % 1;
-      parts.push(svg('circle', { cx: 420, cy: 70 + 60 * fr, r: 2.6, fill: COL.answer }));
+    const known = open();
+    // How much each road carries: its width, on one scale.
+    const wide = (tb: number) => 2 + (tb / PEAK_TBPS) * 22;
+    redraw(net,
+      line(NET.origin + 26, NET.y, NET.cache - 26, NET.y, tint(COL.data, 0.3), known ? wide(n.backbone) : 2),
+      line(NET.cache + 32, NET.y, NET.homes - 24, NET.y, tint(COL.cache, 0.3), wide(PEAK_TBPS)),
+      LOOK.soft((NET.origin + 26 + 160) / 2, NET.y - 34, 'backbone', { anchor: 'middle' }),
+      LOOK.ink((NET.origin + 26 + 160) / 2, NET.y - 19, known ? `${n.backbone.toFixed(2)} Tb/s` : '? Tb/s', { anchor: 'middle', color: deep('data') }),
+      LOOK.ink(286, NET.y - 18, `${PEAK_TBPS} Tb/s`, { anchor: 'middle', color: deep('cache') }));
+    if (!known) return redraw(chart, LOOK.soft(210, 96, 'Lock in a guess to see the curve.', { anchor: 'middle' }));
+    const right = x > 3.4;
+    redraw(chart,
+      ax.between(curve(s), curve(s).map(([a]): Pt => [a, 0]), COL.cache, 0.1), ax.curve(curve(s), COL.cache, 2.6),
+      ax.curve([[x, 0], [x, n.h], [0, n.h]], COL.cache, 1.3, '4 3'), ax.dot(x, n.h, COL.cache, 5.4),
+      LOOK.ink(ax.X(x) + (right ? -9 : 10), ax.Y(n.h) + 18, `${Math.round(n.h * 100)}%`, { as: 'title', anchor: right ? 'end' : 'start', color: deep('cache'), edge: '#eef3f7' }));
+    f.readout.textContent = `The ${k.toLocaleString('en-US')} most popular titles (${((k / TITLES) * 100).toFixed(k < 100 ? 1 : 0)}% of the catalogue) get ${Math.round(n.h * 100)}% of the views. The other ${Math.round((1 - n.h) * 100)}% cross the backbone: ${n.backbone.toFixed(2)} Tb/s at peak, about ${money(n.cost)} a month at an illustrative $${TRANSIT} per Mb/s.`;
+    if (t.goal === 'ninety' && s <= 1.0001 && n.h >= 0.9) t.done();
+  };
+  // Views on their way to the homes: teal from the edge, violet all the way from the origin.
+  interface Trip { gone: number; far: boolean }
+  let trips: Trip[] = [];
+  let due = 0;
+  let owed = 0;
+  const drive = (dt: number) => {
+    if (!open()) return;
+    if ((due -= dt) <= 0) {
+      due = 0.16;
+      owed += 1 - n.h;
+      const far = owed >= 1;
+      if (far) owed -= 1;
+      trips.push({ gone: far ? 0 : NET.cache - NET.origin, far });
     }
-    for (let i = 0; i < 4; i++) {
-      const fr = (phase * 2 + i / 4) % 1;
-      parts.push(svg('circle', { cx: 420, cy: 174 + 16 * fr, r: 2.6, fill: COL.answer }));
-    }
-    redraw(g, ...parts);
-    if (open()) {
-      f.readout.textContent = `The ${k.toLocaleString('en-US')} most popular titles (${((k / TITLES) * 100).toFixed(k < 100 ? 1 : 0)}% of the catalogue) get ${Math.round(n.h * 100)}% of the views. The other ${Math.round((1 - n.h) * 100)}% cross the backbone: ${n.backbone.toFixed(2)} Tb/s at peak, about ${money(n.cost)} a month at an illustrative $${TRANSIT} per Mb/s.`;
-      if (t.goal === 'ninety' && s <= 1.0001 && n.h >= 0.9) t.done();
-    }
+    trips = trips.filter((x) => (x.gone += dt * PACE) < NET.homes - NET.origin - 32);
+    cars.draw(trips.map((x): Mover => ({ key: x, x: NET.origin + x.gone, y: NET.y, angle: 0, color: x.far ? COL.data : COL.cache, trail: Math.min(TRAIL, x.gone) })));
   };
   const size = slider('Titles held at the edge', { min: 10, max: TITLES, scale: 'log', step: 10, value: k, color: 'cache', show: (v) => Math.round(v).toLocaleString('en-US'), onInput: (v) => {
     k = Math.round(v);
@@ -126,10 +137,7 @@ function cacheFigure(ctx: FigureContext, t: Task) {
     paint();
   }, 'busy');
   f.controls.append(size.node, skew.node);
-  animate(f.svg, ctx, (dt) => {
-    clock += dt * 1000;
-    paint();
-  });
+  animate(f.svg, ctx, drive);
   paint();
   open = guessFirst(t, f, {
     ask: `A provider's edge cache holds the 1,000 most popular of ${TITLES.toLocaleString('en-US')} titles: a tenth of the catalogue. Popularity falls off as 1/rank. What share of the evening's viewing can it serve?`,
@@ -234,49 +242,45 @@ export function playback(abr: boolean, dropTo: number): Playback {
 }
 
 function abrFigure(ctx: FigureContext, t: Task) {
-  const W = 540;
-  const H = 260;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(400, 344, 4);
   const g = svg('g');
-  f.svg.append(g);
   let abr = false;
   let drop = 2;
   let now = T_END;
-  const top = axes({
-    x: 54, y: 24, w: 460, h: 90, xmin: 0, xmax: T_END, ymin: 0, ymax: 9,
-    yticks: [0, 3, 6, 9], yfmt: (v) => `${v}`, ylabel: 'Mb/s: bandwidth, and the bitrate fetched', ink: COL.ink, grid: COL.grid,
-  });
-  const bot = axes({
-    x: 54, y: 140, w: 460, h: 80, xmin: 0, xmax: T_END, ymin: 0, ymax: 32,
-    xticks: [0, 30, 60, 90, 120], yticks: [0, 10, 20, 30], xfmt: (v) => `${v} s`, ylabel: 'seconds of video in the buffer', xlabel: 'time', ink: COL.ink, grid: COL.grid,
-  });
+  const across = { from: 0, to: T_END, marks: [0, 30, 60, 90, 120].map((v) => [v, `${v} s`] as const) };
+  const top = axes(LOOK, { x: 36, y: 34, w: 340, h: 112, across: { ...across, marks: [] }, up: { from: 0, to: 9, marks: [0, 3, 6, 9], name: 'Mb/s: bandwidth and bitrate' } });
+  const bot = axes(LOOK, { x: 36, y: 184, w: 340, h: 118, across, up: { from: 0, to: 32, marks: [0, 10, 20, 30], name: 'Seconds of video in the buffer' } });
+  const under = svg('g');
+  f.svg.append(under, ...top.ground, ...bot.ground, g,
+    line(218, 21, 236, 21, TONE.soft, 1.8, { 'stroke-dasharray': '5 3' }), LOOK.soft(241, 25, 'bandwidth'), line(318, 21, 336, 21, COL.request, 2.6), LOOK.soft(341, 25, 'bitrate', { color: deep('request') }),
+    svg('rect', { x: 330, y: 166, width: 11, height: 11, fill: tint(COL.error, 0.35) }), LOOK.soft(346, 176, 'stalled'));
   const paint = () => {
     const r = playback(abr, drop);
     const upTo = r.t.findIndex((x) => x > now);
     const n = upTo < 0 ? r.t.length : upTo;
-    const pts = (ys: number[]) => r.t.slice(0, n).map((x, i) => [x, ys[i]] as [number, number]);
-    const parts: SVGElement[] = [...top.parts, ...bot.parts];
-    // Stalls, shaded on both charts.
+    const pts = (ys: number[]) => r.t.slice(0, n).map((x, i): Pt => [x, ys[i]]);
+    // Stalls, shaded through both charts, one block to a stall.
+    const stalls: SVGElement[] = [];
     for (let i = 0; i < n; i++) {
       if (!r.stalled[i]) continue;
-      const x = bot.X(r.t[i]);
-      const w = bot.X(0.5) - bot.X(0);
-      parts.push(svg('rect', { x, y: 24, width: w, height: 196, fill: COL.error, opacity: 0.18 }));
+      const from = i;
+      while (i < n && r.stalled[i]) i++;
+      stalls.push(svg('rect', { x: bot.X(r.t[from]), y: 34, width: Math.max(1, bot.X(r.t[i - 1] + 0.5) - bot.X(r.t[from])), height: 268, fill: tint(COL.error, 0.24) }));
     }
-    parts.push(top.path(pts(r.bw), COL.soft, 1.6, { 'stroke-dasharray': '4 3' }));
-    parts.push(top.path(pts(r.rate), COL.request, 2.2));
-    parts.push(bot.path(pts(r.buffer), COL.cache, 2.2));
-    parts.push(...legend(60, 252, [{ text: 'bandwidth', color: COL.soft, dash: true }, { text: 'bitrate fetched', color: COL.request }, { text: 'buffer', color: COL.cache }, { text: 'stalled', color: COL.error }]));
-    redraw(g, ...parts);
+    redraw(under, ...stalls);
+    redraw(g,
+      top.curve(pts(r.bw), TONE.soft, 1.8, '5 3'), top.curve(pts(r.rate), COL.request, 2.6),
+      bot.between(pts(r.buffer), pts(r.buffer).map(([x]): Pt => [x, 0]), COL.cache, 0.16), bot.curve(pts(r.buffer), COL.cache, 2.4),
+      ...(now < T_END ? [line(bot.X(now), 34, bot.X(now), 302, TONE.ink, 1.3, { 'stroke-dasharray': '4 3' })] : []));
     const shown = r.stalled.slice(0, n).filter(Boolean).length * 0.5;
     f.readout.textContent = `${abr ? 'Adaptive bitrate' : 'Always 5.8 Mb/s'}, bandwidth falling to ${drop} Mb/s from 30 s to 80 s: ${shown ? `stalled for ${shown.toFixed(1)} s so far` : 'no stalls so far'}${now >= T_END ? `, in ${r.stalls} stall${r.stalls === 1 ? '' : 's'}; average bitrate ${r.meanRate.toFixed(1)} Mb/s.` : '.'}`;
     if (t.goal === 'smooth' && abr && drop <= 2 && now >= T_END && r.stalls === 0) t.done();
   };
-  const time = slider('Time', 0, T_END, 1, now, (v) => `${v} s`, (v) => {
+  const time = slider('Time', 0, T_END, 0.5, now, (v) => `${Math.round(v)} s`, (v) => {
     now = v;
     paint();
   }, 'clock');
-  const play = player(time, ctx, { seconds: 12 });
+  const play = player(time, ctx, { seconds: 9 });
   const dropS = slider('Bandwidth during the dip', 0.5, 6, 0.5, drop, (v) => `${v} Mb/s`, (v) => {
     drop = v;
     paint();

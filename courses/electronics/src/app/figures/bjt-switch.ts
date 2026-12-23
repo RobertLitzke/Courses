@@ -12,11 +12,12 @@ import { solve } from 'circuit-kit/solve';
 import { stage, stir, type Ctx, type Stage } from '../../../../../models/diagram-art/src/stage';
 import { fade, glow, ramp } from '../../../../../models/diagram-art/src/paint';
 import { wire } from '../circuit/build';
+import { currents } from '../circuit/current';
 import { amps, ohms, volts, watts } from '../circuit/units';
 import { stars } from './guess';
 import { figure } from './kit';
 import { copper, LOOK, volt, voltWord } from './look';
-import { bandsOf, bareBoard, beads, joint, resistor, type Pt } from './board-art';
+import { bandsOf, bareBoard, joint, resistor, type Pt } from './board-art';
 import { battery, bulb } from './series-bulbs-art';
 
 const [W, H] = [400, 314];
@@ -78,7 +79,6 @@ export const bjtSwitchFigure = figure(['hard'], (ctx, t) => {
   const q = { id: 'q', kind: 'bjt' as const, type: 'npn' as const, c: 'c', b: 'b', e: 'gnd', beta: 200 };
   const parts: Part[] = [bat, wire('w1', 'v9', 'lt'), lamp, ctl, rb, q];
   let [ib, ic, vce, vb, lampW, heat] = [0, 0, 0, 0, 0, 0];
-  let [big, small] = [0, 0];
 
   const art: Stage = stage(W, H, (c) => {
     art.still(c, 'board', (k) => bareBoard(k, W, H, [230, 170]));
@@ -100,18 +100,14 @@ export const bjtSwitchFigure = figure(['hard'], (ctx, t) => {
       transistor(k, heat);
       bulb(k, LAMP, lit);
     }, { key: rb.ohms });
-    if (ic > 1e-5) for (const path of [LAMP_IN, COLLECTOR, EMITTER]) beads(c, path, big, 24);
-    beads(c, BASE, small, 34);
   }, 0.5);
   const f = frame({ drawing: art.node, lines: 5 });
   const words = svg('g');
-  art.svg.append(words);
-  // The lamp's lights keep pace with its current. The base's would hardly move beside them, so they are speeded up, as the caption says.
-  const flow = stir(art.node, ctx, (dt) => {
-    big += dt * ic * 620;
-    small += dt * (10 + 9 * Math.log10(ib / 1e-6));
-    art.flow();
-  }, 6);
+  // The lamp's marks keep pace with its current. The base's would hardly move beside them, so they are speeded up, as the caption says.
+  const marks = currents([LAMP_IN, COLLECTOR, EMITTER, BASE], { edge: LOOK.dusk[1], lit: true });
+  const run = (dt: number) => marks.run(dt, (lane) => (lane === 3 ? 60 + 45 * Math.log10(Math.max(1, ib / 1e-6)) : ic > 1e-5 ? ic * 2400 : 0));
+  art.svg.append(marks.node, words);
+  const flow = stir(art.node, ctx, run, 6);
 
   const row = el('div.chips');
   const earned = el('div');
@@ -145,6 +141,7 @@ export const bjtSwitchFigure = figure(['hard'], (ctx, t) => {
       LOOK.cream(240, 303, amps(ic + ib), { anchor: 'middle', color: amber, edge: LOOK.dusk[1] }),
       LOOK.cream(34, 208, '+', { as: 'title', anchor: 'middle' }), LOOK.cream(34, 257, '−', { as: 'title', anchor: 'middle' }));
     art.paint();
+    run(0);
     flow.wake();
 
     f.readout.textContent =

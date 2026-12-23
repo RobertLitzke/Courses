@@ -7,7 +7,7 @@ import { click, context, guess, setSlider } from './helpers';
 describe('chubby: Raft as the figures run it', () => {
   it('a new leader is elected in a higher term after the leader dies, and nothing committed is lost', () => {
     const r = raft(LEADER_DIES);
-    expect(r.marks.some((m) => m.lane === 'S3' && m.text === 'leader, term 2')).toBe(true);
+    expect(r.marks.some((m) => m.lane === 'S3' && m.text === 'leader,\nterm 2')).toBe(true);
     expect(committedAt(r, r.tMax)).toEqual(['x=1', 'x=2', 'x=3']);
     for (const id of ['S2', 'S3', 'S4', 'S5']) expect(logAt(r, id, r.tMax).log.map((e) => e.cmd)).toEqual(['x=1', 'x=2', 'x=3']);
   });

@@ -1,13 +1,11 @@
 // Lesson 17, streams: clicks in one-minute windows by event time, with a
 // watermark and late clicks; a click delivered twice and counted once; and a
-// count-min sketch.
+// count-min sketch. The first and the last are drawn in streams-charts.ts.
 
-import { svg } from 'didactics/dom';
 import { makeRng } from 'didactics/rng';
-import { label, line, redraw, small } from 'didactics/draw';
 import type { Mark } from 'sysdiagram/sequence';
-import { msg, seqFigure, type Script } from './leases';
-import { axes, COL, figure, frame, pick, player, slider, type FigureContext, type Task } from './kit';
+import { msg, seqFigure, type Script } from './sequence-art';
+import { COL, figure, pick } from './kit';
 
 // ---------------------------------------------------------------------------
 // Clicks with an event time (when the reader tapped) and an arrival time
@@ -72,88 +70,7 @@ export function windows(cs: readonly Click[], now: number, wait: number, revise:
   return out;
 }
 
-const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
-
-function windowFigure(ctx: FigureContext, t: Task) {
-  const W = 540;
-  const H = 360;
-  const f = frame(W, H, 4);
-  const g = svg('g');
-  f.svg.append(g);
-  const cs = clicks();
-  let now = 0;
-  let wait = 20;
-  let revise = false;
-  const ax = axes({
-    x: 60, y: 20, w: 450, h: 230, xmin: 0, xmax: 300, ymin: 0, ymax: NOW_MAX,
-    xticks: [0, 60, 120, 180, 240, 300], yticks: [0, 120, 240, 360, 480, 600],
-    xfmt: (v) => mmss(v), yfmt: (v) => mmss(v),
-    xlabel: 'event time: when the click happened', ylabel: 'processing time: when it arrived', ink: COL.ink, grid: COL.grid,
-  });
-  const paint = () => {
-    const res = windows(cs, now, wait, revise);
-    const parts: SVGElement[] = [];
-    // Window bands.
-    for (let k = 0; k < 5; k++) {
-      if (k % 2 === 0) parts.push(svg('rect', { x: ax.X(k * 60), y: 20, width: ax.X(60) - ax.X(0), height: 230, fill: COL.data, opacity: 0.07 }));
-    }
-    parts.push(...ax.parts);
-    // No delay at all: arrival = event.
-    parts.push(line(ax.X(0), ax.Y(0), ax.X(300), ax.Y(300), COL.soft, 1, { 'stroke-dasharray': '2 3' }));
-    // The watermark rule: a click is on time if it arrives within `wait` of happening.
-    parts.push(line(ax.X(0), ax.Y(wait), ax.X(300), ax.Y(300 + wait), COL.clock, 1.6));
-    parts.push(small(ax.X(300) - 4, ax.Y(300 + wait) - 6, `watermark: ${wait} s behind`, { anchor: 'end', fill: COL.clock }));
-    // Now.
-    parts.push(line(60, ax.Y(now), 510, ax.Y(now), COL.request, 1.2, { 'stroke-dasharray': '4 3' }));
-    const wm = Math.max(0, now - wait);
-    if (now > 0) parts.push(svg('path', { d: `M${ax.X(Math.min(300, wm))},${ax.Y(now) - 6} l-4,-7 h8 z`, fill: COL.clock }));
-    for (const c of cs) {
-      const seen = c.arrive <= now;
-      const late = c.arrive > c.event + WINDOW - (c.event % WINDOW) + wait;
-      const col = !late ? COL.write : revise ? COL.busy : COL.error;
-      parts.push(svg('circle', { cx: ax.X(c.event), cy: ax.Y(c.arrive), r: 3.4, fill: seen ? col : 'none', stroke: seen ? COL.paper : COL.grid, 'stroke-width': seen ? 0.8 : 1 }));
-    }
-    // The answers, one box per window.
-    res.forEach((r, k) => {
-      const x = ax.X(r.start) + 3;
-      const w = ax.X(60) - ax.X(0) - 6;
-      const y = 290;
-      const exact = r.firstAt !== null && r.now === r.truth;
-      parts.push(svg('rect', { x, y, width: w, height: 52, rx: 4, fill: COL.paper, stroke: r.firstAt === null ? COL.grid : exact ? COL.answer : COL.busy, 'stroke-width': 1.5 }));
-      parts.push(small(x + w / 2, y + 13, `${mmss(r.start)} to ${mmss(r.start + 60)}`, { anchor: 'middle', soft: true }));
-      if (r.firstAt === null) parts.push(small(x + w / 2, y + 32, 'waiting', { anchor: 'middle', soft: true }));
-      else {
-        parts.push(label(x + w / 2, y + 32, r.now === r.first ? String(r.first) : `${r.first} → ${r.now}`, { anchor: 'middle', fill: exact ? COL.answer : COL.busy, bold: true }));
-        parts.push(small(x + w / 2, y + 46, `true ${r.truth}${r.late && !revise ? `, ${r.late} dropped` : ''}`, { anchor: 'middle', soft: true }));
-      }
-      if (k === 0) parts.push(small(60, y - 6, 'Clicks a minute, as answered (first → revised):', { soft: true }));
-    });
-    redraw(g, ...parts);
-    const done = res.filter((r) => r.firstAt !== null);
-    const lateAll = done.reduce((s, r) => s + r.late, 0);
-    const wrong = done.filter((r) => r.now !== r.truth).length;
-    f.readout.textContent = now === 0
-      ? `Clicks arrive over ten minutes. Each minute's count is given once the watermark, ${wait} s behind the clock, passes the end of that minute.`
-      : `${mmss(now)} by the pipeline's clock; the watermark says every click up to ${mmss(wm)} is in. ${done.length} of 5 minutes answered, each ${wait} s after it ended. ${lateAll} late click${lateAll === 1 ? '' : 's'} ${revise ? 'added in revisions' : 'dropped'}; ${wrong ? `${wrong} answer${wrong === 1 ? '' : 's'} short of the true count.` : 'every answer so far matches the true count.'}`;
-    if (t.goal === 'complete' && now >= NOW_MAX && res.every((r) => r.now === r.truth)) t.done();
-  };
-  const time = slider('Pipeline clock', 0, NOW_MAX, 5, 0, (v) => mmss(v), (v) => {
-    now = v;
-    paint();
-  }, 'clock');
-  const play = player(time, ctx, { seconds: 16 });
-  const waitS = slider('Watermark waits', 0, 240, 5, wait, (v) => `${v} s`, (v) => {
-    wait = v;
-    paint();
-  }, 'clock');
-  const mode = pick(['Late clicks: drop', 'Late clicks: revise the count'], 0, (i) => {
-    revise = i === 1;
-    paint();
-  });
-  f.controls.append(mode.node, play.node, time.node, waitS.node);
-  paint();
-  return f.node;
-}
+export const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 
 // ---------------------------------------------------------------------------
 // A click delivered twice, counted once. Lanes: a phone, the click log, the
@@ -163,9 +80,9 @@ export function dedupScript(registry: boolean): Script {
   const lanes = [
     { id: 'phone', label: 'Phone' },
     { id: 'log', label: 'Click log' },
-    { id: 'j1', label: 'Joiner, DC 1' },
-    { id: 'j2', label: 'Joiner, DC 2' },
-    { id: 'reg', label: 'ID registry' },
+    { id: 'j1', label: 'Joiner\nDC 1' },
+    { id: 'j2', label: 'Joiner\nDC 2' },
+    { id: 'reg', label: 'Registry\nof IDs' },
     { id: 'n', label: 'Counts' },
   ];
   const Wr = COL.write;
@@ -188,7 +105,7 @@ export function dedupScript(registry: boolean): Script {
       msg('j2', 'reg', 66, 8, 'claim 42', COL.request),
       msg('reg', 'j2', 76, 8, 'taken', COL.error),
     );
-    marks.push({ lane: 'reg', at: 33, text: 'agreed (Paxos)', color: COL.leader });
+    marks.push({ lane: 'reg', at: 33, text: 'agreed\n(Paxos)', color: COL.leader });
     marks.push({ lane: 'j2', at: 86, text: 'dropped', color: COL.soft });
     marks.push({ lane: 'n', at: 56, text: 'ad 7: 1', color: COL.answer });
   } else {
@@ -292,64 +209,11 @@ export function sketchReport(counts: Int32Array, w: number, d: number): SketchRe
 export const PAGES = 50_000;
 export const VIEWS = 200_000;
 
-function sketchFigure(t: Task) {
-  const W = 540;
-  const H = 230;
-  const f = frame(W, H, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  const counts = zipfCounts(PAGES, VIEWS, 1.1, 5);
-  let w = 64;
-  let d = 2;
-  const paint = () => {
-    const r = sketchReport(counts, w, d);
-    const parts: SVGElement[] = [];
-    parts.push(small(10, 16, `${VIEWS.toLocaleString('en-US')} page views over ${PAGES.toLocaleString('en-US')} pages; the sketch holds ${d} × ${w} = ${(w * d).toLocaleString('en-US')} counters`, { fill: COL.soft }));
-    const shown = Math.min(w, 64);
-    const cw = 470 / shown;
-    const max = Math.max(...r.sketch.rows.map((row) => Math.max(...row)));
-    const top = 0; // the most viewed page
-    for (let row = 0; row < d; row++) {
-      const y = 30 + row * 26;
-      parts.push(small(52, y + 15, `hash ${row + 1}`, { anchor: 'end', soft: true }));
-      for (let c = 0; c < shown; c++) {
-        const v = r.sketch.rows[row][c];
-        parts.push(svg('rect', { x: 60 + c * cw, y, width: Math.max(1, cw - 1), height: 22, fill: COL.data, opacity: 0.08 + 0.85 * Math.sqrt(v / max) }));
-      }
-      const col = cell(row, top, w);
-      if (col < shown) parts.push(svg('rect', { x: 60 + col * cw - 1, y: y - 1, width: Math.max(2, cw + 1), height: 24, fill: 'none', stroke: COL.cache, 'stroke-width': 2 }));
-    }
-    if (w > shown) parts.push(small(530, 30 + d * 26 + 10, `first 64 of ${w} columns shown`, { anchor: 'end', soft: true }));
-    const y0 = 30 + 5 * 26 + 6;
-    const err = r.worstTop / VIEWS;
-    parts.push(label(10, y0 + 14, `Busiest page: ${r.top1.truth.toLocaleString('en-US')} views, estimate ${r.top1.est.toLocaleString('en-US')} (its counters ringed; the estimate is the smallest)`, { size: 'small', fill: COL.cache }));
-    parts.push(label(10, y0 + 32, `Top ten by the sketch: ${r.topRight} of 10 right. Largest overestimate among the top 100: ${r.worstTop.toLocaleString('en-US')} (${(err * 100).toFixed(2)}% of all views).`, { size: 'small', fill: r.topRight === 10 ? COL.answer : COL.error }));
-    parts.push(label(10, y0 + 50, `Memory: ${(w * d * 4).toLocaleString('en-US')} bytes, against about ${(PAGES * 12).toLocaleString('en-US')} for an exact count of every page.`, { size: 'small', fill: COL.cost }));
-    redraw(g, ...parts);
-    f.readout.textContent = r.topRight === 10
-      ? `With ${(w * d).toLocaleString('en-US')} counters the sketch names the top ten pages correctly. Each counter is shared by about ${Math.round(PAGES / w).toLocaleString('en-US')} pages, and the smallest of an item's counters is the one least crowded by heavy neighbours.`
-      : `With ${(w * d).toLocaleString('en-US')} counters, each counter is shared by about ${Math.round(PAGES / w).toLocaleString('en-US')} pages, and the noise from them pushes rare pages into the top ten. Widen the rows or add a row.`;
-    if (t.goal === 'top10' && r.topRight === 10 && w * d <= 2500) t.done();
-  };
-  const width = slider('Counters a row', { min: 16, max: 2048, scale: 'log', value: w, color: 'data', show: (v) => String(Math.round(v)), onInput: (v) => {
-    w = Math.round(v);
-    paint();
-  } });
-  const depth = slider('Rows (hashes)', 1, 5, 1, d, (v) => String(v), (v) => {
-    d = v;
-    paint();
-  }, 'data');
-  f.controls.append(width.node, depth.node);
-  paint();
-  return f.node;
-}
-
 export const FIGS = {
-  'streams-window': figure(['complete'], (ctx, t) => windowFigure(ctx, t)),
   'streams-dedup': figure(['once'], (ctx, t) => {
     let registry = false;
     const s = seqFigure(ctx, {
-      w: 540, h: 260, lines: 3, seconds: 12,
+      h: 372, lines: 5, seconds: 10,
       script: () => dedupScript(registry),
       onTime: (now) => {
         if (t.goal === 'once' && registry && now >= 88) t.done();
@@ -362,5 +226,4 @@ export const FIGS = {
     s.f.controls.prepend(mode.node);
     return s.f.node;
   }),
-  'streams-sketch': figure(['top10'], (_ctx, t) => sketchFigure(t)),
 };

@@ -40,7 +40,7 @@
         {
           "type": "interactive_diagram",
           "id": "routing-search",
-          "caption": "A small road network of 160 junctions, with a motorway running each way across (the dark lines). Orange junctions were settled from the start; pale junctions were settled from the destination. The fastest route is shown in green. The next part explains the Hierarchy method.",
+          "caption": "A small road network of 160 junctions, with a motorway running each way across (the wide lines). Orange junctions were settled from the start; pale junctions were settled from the destination. The fastest route is shown in green. The next part explains the Hierarchy method.",
           "task": "Run Dijkstra, A* and Both ends, then try Hierarchy, the method explained in the next part",
           "goal": "ch",
           "aspect_ratio": 1.6

@@ -56,7 +56,7 @@
         {
           "type": "interactive_diagram",
           "id": "true-speed",
-          "caption": "A lamp and a switch. The dots can move at the electrons' true pace.",
+          "caption": "A lamp and a switch. The arrows show the current, and the true pace shows a few of its electrons, magnified.",
           "task": "Close the switch, then show the true pace",
           "goal": "slow"
         },
@@ -263,7 +263,7 @@
     "conventional": {
       "kind": "technical",
       "title": "Conventional current",
-      "text": "The dots move from + to -, the direction Benjamin Franklin assigned to electric flow in the 1740s before anyone knew what moved inside a metal. When J. J. Thomson identified the electron in 1897, physicists realized the mobile charges in a copper wire are negative and actually drift from - to +. Because positive charge flowing one way has the exact same electrical effect as negative charge flowing the other, every schematic symbol and datasheet still uses the + to - convention.",
+      "text": "The arrows move from + to -, the direction Benjamin Franklin assigned to electric flow in the 1740s before anyone knew what moved inside a metal. When J. J. Thomson identified the electron in 1897, physicists realized the mobile charges in a copper wire are negative and actually drift from - to +. Because positive charge flowing one way has the exact same electrical effect as negative charge flowing the other, every schematic symbol and datasheet still uses the + to - convention.",
       "glossary": "Conventional current"
     },
     "ampere": {

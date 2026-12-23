@@ -2,8 +2,15 @@
 // (or its wood cut instead), and Münch's two-bulb model of pressure flow.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, pick, player, slider, toggles, wrapped } from './kit';
+import { redraw, type P } from 'didactics/draw';
+import { stir } from '../../../../models/diagram-art/src/stage';
+import { blend } from '../../../../models/diagram-art/src/tone';
+import { PACE, traffic, TRAIL } from '../../../../models/diagram-art/src/traffic';
+import { words } from '../../../../models/diagram-art/src/type';
+import { COL, figure, guessFirst, pick, player, slider, toggles } from './kit';
+import { cell, INK, inked, LOOK, through, wash } from './look';
+import { bar, lines, ribbon, shape, soil } from './plate';
+import { boxy, many, tree } from './tree';
 
 const W = 400;
 
@@ -34,40 +41,49 @@ export function girdled(cut: Cut, months: number) {
   return out;
 }
 
+/** What the reader should work out: water goes up the wood and sugar down the bark, so a ring of bark starves the roots first and the leaves only after them. */
 export const girdleFigure = figure(['roots'], (ctx, t) => {
-  const f = frame(W, 240, 3);
+  const f = LOOK.frame(W, 320, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let cut: Cut = 'bark';
   let month = 0;
+  const [cx, ground, ringY] = [116, 244, 212];
   const paint = () => {
+    const shown = open();
     const s = girdled(cut, 30)[month];
-    const ground = 190;
-    const cx = 120;
-    const ringY = 150;
-    const leafCol = s.leaves > 0.6 ? COL.leaf : s.leaves > 0.2 ? '#a3a04a' : '#9a7b4f';
-    const rootCol = s.roots > 0.6 ? '#c9a36a' : s.roots > 0.2 ? '#8a6d4c' : '#4a3a2c';
-    const bulge = 4 + s.swell * 6;
+    const swell = s.swell * 8;
+    const up = shown && s.leaves > 0 && s.roots > 0.3 && !(cut === 'wood' && month);
+    const water = (y0: number, y1: number) => svg('path', { d: `M${cx},${y0} V${y1} m-6,8 l6,-9 l6,9`, stroke: deep(COL.water), 'stroke-width': 3.4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const sugar = (x: number, y0: number, y1: number) => svg('path', { d: `M${x},${y0} V${y1} m-5,-7 l5,8 l5,-8`, stroke: COL.sugar, 'stroke-width': 3.2, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const makes = s.leaves > 0.1;
+    const roots = blend('#4a3a2c', '#c9a36a', s.roots);
+    const [l, r] = [cx - 17, cx + 17];
+    // Bark on one side, from the crown down to the ground, thick where sugar piles up over the ring.
+    const bark = (side: 1 | -1): P[][] => {
+      const x = side < 0 ? l : r;
+      const out = (d: number) => x + side * d;
+      if (cut !== 'bark') return [boxy([x, 146], [out(9), 146], [out(10), ground], [x, ground])];
+      return [[[x, 146], [x, 146], [out(8), 146], [out(8), 146], [out(8 + swell * 0.3), 180], [out(9 + swell), 197], [out(8 + swell * 0.8), ringY - 5], [x, ringY - 5], [x, ringY - 5]], boxy([x, ringY + 9], [out(9), ringY + 9], [out(10), ground], [x, ground])];
+    };
     redraw(g,
-      svg('rect', { x: 0, y: ground, width: 250, height: 50, fill: COL.soil, opacity: 0.35 }),
-      // Roots.
-      ...[-60, -35, -10, 15, 40, 62].map((dx, i) => svg('path', { d: `M${cx},${ground} q${dx * 0.4},${18 + (i % 2) * 8} ${dx},${30 + (i % 3) * 6}`, stroke: rootCol, 'stroke-width': 3, fill: 'none' })),
-      // Trunk, with the bark above the ring swollen.
-      svg('rect', { x: cx - 10, y: 60, width: 20, height: ground - 60, fill: COL.wood }),
-      cut === 'bark' ? svg('path', { d: `M${cx - 10},${ringY - 30} Q${cx - 10 - bulge},${ringY - 6} ${cx - 10},${ringY - 2} L${cx + 10},${ringY - 2} Q${cx + 10 + bulge},${ringY - 6} ${cx + 10},${ringY - 30} Z`, fill: COL.bark }) : null,
-      cut === 'bark' ? svg('rect', { x: cx - 12, y: ringY - 2, width: 24, height: 9, fill: '#e8d8b0' }) : null,
-      cut === 'wood' ? svg('rect', { x: cx - 8, y: ringY, width: 16, height: 6, fill: COL.paper, stroke: COL.bad }) : null,
-      svg('ellipse', { cx, cy: 56, rx: 70, ry: 42, fill: leafCol, opacity: 0.35 + 0.6 * Math.max(s.leaves, 0.3) }),
-      cut === 'bark' ? small(cx + 22, ringY + 6, 'ring of bark cut away', { fill: COL.bad }) : null,
-      cut === 'wood' ? small(cx + 22, ringY + 6, 'wood cut through, bark left', { fill: COL.bad }) : null,
+      ...soil(4, ground, 232, 72),
+      ...many([[-92, 40], [-58, 58], [-22, 66], [20, 64], [56, 56], [92, 42]].map(([dx, dy], i) => ribbon([[cx + dx * 0.1, ground - 2], [cx + dx * 0.35, ground + 12 + (i % 2) * 5], [cx + dx * 0.7, ground + dy * 0.7], [cx + dx, ground + dy]], 9, 1.5)), roots, 0.85, 1.2),
+      ...tree(cx, 150, { h: 108, spread: 78, trunk: 46, branches: 14, leaves: 9, leaf: [15, 7.5], droop: 0.34, bare: 0.26, seed: 8, held: 0.35 + 0.65 * s.leaves, color: s.leaves > 0.6 ? COL.leaf : blend('#9a7b4f', '#a3a04a', s.leaves) }),
+      // The trunk split open: wood in the middle, bark at each side.
+      ...shape(boxy([l, 146], [r, 146], [r, ground], [l, ground]), '#e6cf9c', 0.95, 1.2), ...many([...bark(-1), ...bark(1)], COL.bark, 0.85, 1.3),
+      ...(cut === 'wood' ? [svg('rect', { x: l + 1, y: ringY - 3, width: 32, height: 9, fill: '#eaf0da', stroke: deep(COL.bad), 'stroke-width': 1.4 })] : []),
+      ...(cut === 'bark' ? [svg('path', { d: `M${l - 9},${ringY - 5} v14 M${r + 9},${ringY - 5} v14`, stroke: deep(COL.bad), 'stroke-width': 1.6, 'stroke-dasharray': '3 2' })] : []),
+      ...(up ? (cut === 'wood' ? [water(ground, ringY + 14)] : [water(ground - 4, 158)]) : []),
+      ...(shown && makes && !(cut === 'wood' && month) ? [l - 4, r + 4].map((x) => sugar(x, 152, cut === 'bark' ? 192 : ground - 6)) : []),
+      ...(cut === 'none' ? [] : [ink(236, ringY + 8, cut === 'bark' ? 'ring of bark cut' : 'wood cut, bark left', { color: deep(COL.bad), anchor: 'start' }), svg('path', { d: `M232,${ringY + 4} H${r + 14}`, stroke: deep(COL.bad), 'stroke-width': 1.2 })]),
+      ...(shown ? [svg('path', { d: 'M242,240 v-11 m-4,4 l4,-5 l4,5', stroke: deep(COL.water), 'stroke-width': 2.4, fill: 'none' }), soft(254, 240, 'water, up the wood', { color: deep(COL.water) }), svg('path', { d: 'M242,247 v11 m-4,-4 l4,5 l4,-5', stroke: COL.sugar, 'stroke-width': 2.4, fill: 'none' }), soft(254, 258, 'sugar, down the bark', { color: deep(COL.sugar) })] : []),
+      ...(swell > 3 && shown ? [soft(238, 194, 'bark swells above it')] : []),
       // Gauges.
-      label(260, 40, `Month ${month}`, { bold: true }),
-      ...([['Leaves alive', s.leaves, COL.leaf], ['Sugar stored in roots', s.stored, COL.sugar], ['Roots alive', s.roots, '#a67c52']] as const).flatMap(([name, v, col], i) => [
-        small(260, 66 + i * 34, name, { bold: true }),
-        svg('rect', { x: 260, y: 72 + i * 34, width: 120, height: 10, fill: COL.grid, rx: 2 }),
-        svg('rect', { x: 260, y: 72 + i * 34, width: 120 * v, height: 10, fill: col, rx: 2 }),
-      ]),
-      ...wrapped(260, 182, cut === 'none' ? 'An uncut tree: sugar goes down the bark to the roots, water up the wood.' : 'A model, on a timescale typical of a young tree.', 26, { soft: true }),
+      words(244, 26, `Month ${month}`, { as: 'title', color: INK, edge: 'none' }),
+      ...([['Leaves alive', s.leaves, COL.leaf], ['Sugar stored in roots', s.stored, COL.sugar], ['Roots alive', s.roots, COL.wood]] as const).flatMap(([name, v, color], i) => [ink(244, 52 + i * 40, name), ...bar(244, 59 + i * 40, 142, v, color, 12)]),
+      ...lines(244, 286, cut === 'none' ? ['An uncut tree.'] : ['Times are typical', 'of a young tree.'], soft),
     );
     if (!open()) return;
     f.readout.textContent = cut === 'none'
@@ -117,35 +133,57 @@ export function munch(loading: number, unloading: boolean, minutes: number) {
   return out;
 }
 
+/** What the reader should work out: sap flows because the sugary end draws in more water than the other, so when the sink fills with sugar too the flow dies. */
 export const munchFigure = figure(['stops'], (ctx, t) => {
-  const f = frame(W, 200, 3);
+  const f = LOOK.frame(W, 282, 3);
   const g = svg('g');
-  f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
+  // Sap in the tube: marks that travel while the reader plays, more of them for a faster flow.
+  const sap = traffic({ edge: INK });
+  f.svg.append(g, sap.node);
   let loading = 0.6;
   let unloading = true;
   let minute = 0;
+  let run = 0;
+  let speed = 0;
+  const [A, B, Y] = [80, 320, 122];
+  const [from, to] = [A + 60, B - 60];
+  const flow = () => {
+    const n = speed > 0.01 ? Math.max(1, Math.round(speed * 26)) : 0;
+    const gap = (to - from) / Math.max(1, n);
+    sap.draw(Array.from({ length: n }, (_, i) => {
+      const at = (run + i * gap) % (to - from);
+      return { key: i, x: from + at, y: Y, color: COL.sugar, angle: 0, trail: Math.min(TRAIL, at, gap * 0.6), k: Math.min(1, 0.4 + at / 20, 0.4 + (to - from - at) / 20) };
+    }));
+  };
+  const move = stir(f.svg, ctx, (dt) => { run += dt * PACE; flow(); }, 1.6);
   const paint = () => {
     const now = munch(loading, unloading, 60)[minute];
-    const shade = (v: number) => Math.min(1, v / 1.2);
-    const bulb = (cx: number, v: number, name: string, sub: string) => [
-      svg('ellipse', { cx, cy: 110, rx: 52, ry: 40, fill: COL.sugar, 'fill-opacity': 0.08 + 0.7 * shade(v), stroke: COL.ink, 'stroke-width': 2 }),
-      label(cx, 166, name, { anchor: 'middle', bold: true }),
-      small(cx, 180, sub, { anchor: 'middle', soft: true }),
-    ];
-    const speed = now.flow;
+    speed = now.flow;
+    const arrows = (cx: number, n: number, way: 1 | -1) => Array.from({ length: n }, (_, i) => cx + (i - (n - 1) / 2) * 24).map((x) => svg('path', { d: way > 0 ? `M${x},44 V70 m-5,-6 l5,7 l5,-7` : `M${x},72 V46 m-5,6 l5,-7 l5,7`, stroke: deep(COL.water), 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    const bulb = (cx: number, v: number, name: string, sub: string) => {
+      const skin = cell(cx, Y, 118, 92, cx, 0.05, 0.015);
+      const n = Math.round(v * 24);
+      return [
+        svg('path', { d: through(skin, true), fill: '#f6f8ea' }), wash(through(skin, true), COL.sugar, 0.1 + 0.4 * Math.min(1, v / 1.2), [0, 0]),
+        ...Array.from({ length: n }, (_, i) => { const [a, r] = [i * 2.4 + cx, Math.sqrt((i + 0.5) / Math.max(n, 12))]; return svg('circle', { cx: (cx + Math.cos(a) * r * 48).toFixed(1), cy: (Y + Math.sin(a) * r * 36).toFixed(1), r: 5, fill: COL.sugar, stroke: INK, 'stroke-width': 0.9 }); }),
+        inked(skin, INK, 2.4, true),
+        ink(cx, 206, name, { anchor: 'middle' }), soft(cx, 221, sub, { anchor: 'middle' }),
+        ...bar(cx - 60, 232, 120, v / 1.2, COL.water, 11), soft(cx, 258, 'pull of its sugar on water', { anchor: 'middle' }),
+      ];
+    };
+    const pull = (v: number) => (v < 0.02 ? 0 : Math.max(1, Math.round((v / 1.2) * 4)));
     redraw(g,
-      svg('rect', { x: 10, y: 50, width: 380, height: 110, fill: COL.water, opacity: 0.1 }),
-      small(16, 64, 'water bath', { fill: COL.water }),
-      svg('rect', { x: 132, y: 104, width: 136, height: 12, fill: COL.sugar, 'fill-opacity': 0.2 + Math.min(0.7, speed * 3), stroke: COL.ink, 'stroke-width': 1.5 }),
-      ...bulb(80, now.source, 'Source: a leaf', 'sugar loaded in'),
-      ...bulb(320, now.sink, 'Sink: a root or fruit', unloading ? 'sugar used up' : 'sugar kept'),
-      speed > 0.01 ? svg('polygon', { points: `${200 + 8},104 ${200 + 22},110 ${200 + 8},116`, fill: COL.ink }) : null,
-      label(200, 96, speed > 0.01 ? `sap flowing: ${(speed * 10).toFixed(1)}` : 'no flow', { anchor: 'middle', bold: true, fill: speed > 0.01 ? COL.ink : COL.bad }),
-      ...[0, 1, 2].map((i) => svg('path', { d: `M${50 + i * 25},38 l0,14`, stroke: COL.water, 'stroke-width': 2 })),
-      small(80, 32, 'water drawn in', { anchor: 'middle', fill: COL.water }),
-      unloading ? small(320, 32, 'water pushed out', { anchor: 'middle', fill: COL.water }) : null,
-      small(200, 196, `Minute ${minute}. Membranes let water through but not sugar. A model.`, { anchor: 'middle', soft: true }),
+      svg('rect', { x: 8, y: 34, width: 384, height: 150, fill: COL.water, opacity: 0.17 }), soft(200, 50, 'water bath', { anchor: 'middle', color: deep(COL.water) }),
+      svg('rect', { x: 130, y: Y - 11, width: 140, height: 22, fill: '#fbf6e2', stroke: INK, 'stroke-width': 1.8 }), svg('rect', { x: 131, y: Y - 10, width: 138, height: 20, fill: COL.sugar, opacity: 0.12 + Math.min(0.3, speed * 1.4) }),
+      ...bulb(A, now.source, 'Source: a leaf', 'sugar loaded in'), ...bulb(B, now.sink, 'Sink: a root or fruit', unloading ? 'sugar used up' : 'sugar kept'),
+      ...arrows(A, pull(now.source), 1), ...arrows(B, unloading ? pull(speed * 3) : pull(now.sink), unloading ? -1 : 1),
+      ...(minute ? [soft(A, 24, 'water drawn in', { anchor: 'middle', color: deep(COL.water) }), ...(unloading ? [soft(B, 24, 'water pushed out', { anchor: 'middle', color: deep(COL.water) })] : now.sink > 0.02 ? [soft(B, 24, 'water drawn in here too', { anchor: 'middle', color: deep(COL.water) })] : [])] : []),
+      ink(200, 100, speed > 0.01 ? `sap flow ${(speed * 10).toFixed(1)}` : 'no flow', { anchor: 'middle', color: speed > 0.01 ? INK : deep(COL.bad) }),
+      soft(200, 276, `minute ${minute}; water passes the membranes, sugar can’t`, { anchor: 'middle' }),
     );
+    flow();
+    if (speed > 0.01) move.wake();
     f.readout.textContent = minute === 0
       ? 'Two bulbs with membrane walls in a water bath, joined by a tube. Press Play.'
       : speed > 0.01

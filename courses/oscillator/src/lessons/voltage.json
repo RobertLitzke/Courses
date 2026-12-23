@@ -45,7 +45,7 @@
         {
           "type": "interactive_diagram",
           "id": "cv",
-          "caption": "A 555 with R1 = 10 kΩ, R2 = 1 kΩ and C = 470 nF, and a control voltage on pin 5 in violet. Left, the scope with the two levels; right, the pitch at every pin 5 voltage, with a dot at the present one.",
+          "caption": "A 555 with R1 = 10 kΩ, R2 = 1 kΩ and C = 470 nF, and a control voltage on pin 5 in violet. Above, 12 milliseconds of the scope with the two levels; below, the pitch at every pin 5 voltage, with a dot at the present one.",
           "task": "Make your guess, then find the voltage that puts the note exactly one octave above where it started",
           "goal": "octave"
         },

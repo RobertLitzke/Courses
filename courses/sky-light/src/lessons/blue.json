@@ -31,7 +31,7 @@
         {
           "type": "interactive_diagram",
           "id": "particles",
-          "caption": "A beam of sunlight through particles of one size. Top: the light they send sideways. Bottom: what is left of the beam after a long path through them.",
+          "caption": "A beam of sunlight through particles of one size: how strongly they scatter blue and red, the light they send sideways, and what is left of the beam after a long path through them.",
           "task": "Guess, then grow the particles to cloud droplets",
           "goal": "droplet",
           "aspect_ratio": 1.6

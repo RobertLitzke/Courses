@@ -14,7 +14,7 @@ import { schematic } from '../circuit/schematic';
 import { amps, ohms, volts } from '../circuit/units';
 import { guess } from './guess';
 import { COL, figure, slider } from './kit';
-import { deep, INK, LOOK, pad, trace, VELLUM } from './look';
+import { deep, INK, LOOK, pad, trace } from './look';
 
 const W = 400;
 const H = 268;
@@ -45,7 +45,7 @@ export const ivCurveFigure = figure(['lamp'], (ctx, t) => {
       { part: w1, path: [[30, 100], [30, 56], [112, 56], [112, 90]] },
       { part: which === 'resistor' ? resistor : lamp, path: [[112, 90], [112, 170]], tag: which === 'resistor' ? '40 Ω' : 'Lamp', tagSide: 'left' },
       { part: w2, path: [[112, 170], [112, 212], [30, 212], [30, 160]] },
-    ], { topVolts: VMAX, typicalAmps: 0.15, grounds: [[30, 212]], dress: VELLUM });
+    ], { topVolts: VMAX, typicalAmps: 0.15, grounds: [[30, 212]] });
     holder.replaceChildren(sch.node);
     return sch;
   };

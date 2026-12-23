@@ -1,10 +1,9 @@
-// What the painted boards share: the bare board under one part's light, a
-// loop of copper with beads of current on it, and an axial resistor with its
-// color bands.
+// What the painted boards share: the bare board under one part's light, and
+// an axial resistor with its color bands.
 
 import type { Ctx } from '../../../../../models/diagram-art/src/stage';
 import { fade, glow, mix, ramp } from '../../../../../models/diagram-art/src/paint';
-import { bead, LOOK } from './look';
+import { LOOK } from './look';
 
 export type Pt = readonly [number, number];
 
@@ -27,26 +26,6 @@ export function bareBoard(c: Ctx, w: number, h: number, at: Pt): void {
     c.stroke();
   }
   c.restore();
-}
-
-/** Beads of current on a run of copper, `run` units along and `gap` apart. */
-export function beads(c: Ctx, path: readonly Pt[], run: number, gap = 27): void {
-  let start = 0;
-  const total = path.slice(1).reduce((n, p, i) => n + Math.hypot(p[0] - path[i][0], p[1] - path[i][1]), 0);
-  for (let d = ((run % gap) + gap) % gap; d < total; d += gap) {
-    if (d < 7) continue;
-    start = 0;
-    for (let i = 1; i < path.length; i++) {
-      const [x0, y0] = path[i - 1];
-      const len = Math.hypot(path[i][0] - x0, path[i][1] - y0);
-      if (d <= start + len) {
-        const [dx, dy] = [(path[i][0] - x0) / len, (path[i][1] - y0) / len];
-        bead(c, x0 + dx * (d - start), y0 + dy * (d - start), dx, dy, Math.min(7, d - start));
-        break;
-      }
-      start += len;
-    }
-  }
 }
 
 const BANDS = ['#1c1a19', '#6d3b1f', '#c8372d', '#e0782c', '#e9c53a', '#3f8a49', '#3459a8', '#7d4a9e', '#8b8f92', '#eceae2'];

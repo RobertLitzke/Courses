@@ -100,7 +100,7 @@
         {
           "type": "interactive_diagram",
           "id": "search-trie",
-          "caption": "Twelve of a day's queries that start with s, in a trie. The counts are made up, in thousands.",
+          "caption": "Twelve of a day's queries that start with s, in a trie: one square for each letter, and letters that queries share drawn once. The counts are made up.",
           "task": "Store the top three at each node, then type three prefixes",
           "goal": "typed"
         },

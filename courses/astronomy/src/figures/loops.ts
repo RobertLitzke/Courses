@@ -1,176 +1,17 @@
-// Lesson 2, Planets that loop backwards: retrograde motion as the Earth
-// overtaking an outer planet, and Kepler's ellipse with its equal areas.
+// Lesson 2, Planets that loop backwards: Kepler's ellipse with its equal areas,
+// and how thin the oval was that eight minutes of arc turned on. The backward
+// loop itself is in retrograde.ts.
 
 import { svg } from 'didactics/dom';
-import { line, note, polyline, redraw, small, type P } from 'didactics/draw';
-import { makeRng, shuffle } from 'didactics/rng';
-import { COL, figure, frame, guessFirst, player, sig, slider, startRng } from './kit';
+import { redraw, type P } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { pathOf } from '../../../../models/diagram-art/src/lines';
+import { stir } from '../../../../models/diagram-art/src/stage';
+import { COL, figure, guessFirst, sig, slider } from './kit';
+import { INKS, LOOK, orb, sunHalo } from './look';
 
 const W = 400;
 const TAU = Math.PI * 2;
-const deg = (r: number) => (r * 180) / Math.PI;
-
-// ---- Retrograde loops --------------------------------------------------------------------
-
-/** Days shown; the planet is opposite the Sun (Earth passing it) at the middle. */
-const DAYS = 800;
-const OPP = DAYS / 2;
-/** The orbit's tilt, exaggerated from Mars's 1.85° so the loop opens. */
-const TILT = (4 * Math.PI) / 180;
-
-interface Seen {
-  earth: P;
-  planet: P;
-  /** Direction from Earth to the planet, radians, east positive. */
-  lon: number;
-  /** Height above the Earth's orbital plane as seen, radians. */
-  lat: number;
-}
-
-/** Where things are on `day` for an outer planet `a` times the Earth's distance (circular orbits, Kepler's third law). */
-export function seen(day: number, a: number): Seen {
-  const yr = (day - OPP) / 365.25;
-  const te = TAU * yr;
-  const tp = (TAU * yr) / a ** 1.5;
-  const earth: P = [Math.cos(te), Math.sin(te)];
-  const planet: P = [a * Math.cos(tp), a * Math.sin(tp)];
-  const dx = planet[0] - earth[0];
-  const dy = planet[1] - earth[1];
-  const z = a * Math.sin(TILT) * Math.sin(tp + 0.6);
-  return { earth, planet, lon: Math.atan2(dy, dx), lat: Math.atan2(z, Math.hypot(dx, dy)) };
-}
-
-/** The backward run around opposition: how wide (degrees) and how long (days). */
-export function backward(a: number): { width: number; days: number } {
-  const lons: number[] = [];
-  let prev = seen(0, a).lon;
-  let acc = prev;
-  for (let d = 0; d <= DAYS; d++) {
-    const l = seen(d, a).lon;
-    let step = l - prev;
-    if (step > Math.PI) step -= TAU;
-    if (step < -Math.PI) step += TAU;
-    acc += step;
-    prev = l;
-    lons.push(acc);
-  }
-  let first = OPP;
-  while (first > 0 && lons[first - 1] > lons[first]) first--;
-  let last = OPP;
-  while (last < DAYS && lons[last + 1] < lons[last]) last++;
-  return { width: deg(lons[first] - lons[last]), days: last - first };
-}
-
-const BACKGROUND = (() => {
-  const rng = makeRng(11);
-  return Array.from({ length: 70 }, () => [rng(), rng(), 0.5 + rng() * 1.2]);
-})();
-
-export const retrogradeFigure = figure(['backwards'], (ctx, t) => {
-  const f = frame(W, 250, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  let a = 1.52;
-  let day = 330;
-  let sawBack = false;
-  const paint = () => {
-    const now = seen(day, a);
-    const scale = 82 / a;
-    const sun: P = [100, 125];
-    const at = (p: P): P => [sun[0] + p[0] * scale, sun[1] - p[1] * scale];
-    const e = at(now.earth);
-    const p = at(now.planet);
-    const far: P = [e[0] + Math.cos(now.lon) * 400, e[1] - Math.sin(now.lon) * 400];
-    const parts: SVGElement[] = [
-      svg('rect', { width: W, height: 250, fill: COL.paper }),
-      svg('rect', { x: 0, y: 0, width: 200, height: 250, fill: COL.paper }),
-      svg('circle', { cx: sun[0], cy: sun[1], r: scale, fill: 'none', stroke: COL.orbit, 'stroke-width': 1 }),
-      svg('circle', { cx: sun[0], cy: sun[1], r: scale * a, fill: 'none', stroke: COL.orbit, 'stroke-width': 1 }),
-      line(e[0], e[1], far[0], far[1], COL.light, 1.4),
-      svg('circle', { cx: sun[0], cy: sun[1], r: 7, fill: COL.sun }),
-      svg('circle', { cx: e[0], cy: e[1], r: 5, fill: COL.earth }),
-      svg('circle', { cx: p[0], cy: p[1], r: 5, fill: COL.planet }),
-      small(e[0] + 7, e[1] + 12, 'Earth', { fill: COL.earth, bold: true }),
-      small(p[0] + 7, p[1] - 6, 'planet', { fill: COL.planet, bold: true }),
-      small(10, 16, 'From above', { bold: true }),
-    ];
-    // The sky strip: the planet's track against the stars, as seen from Earth.
-    const x0 = 210;
-    const x1 = 392;
-    const mid = (x0 + x1) / 2;
-    const ref = seen(OPP, a).lon;
-    const sx = (lon: number) => {
-      let d = lon - ref;
-      if (d > Math.PI) d -= TAU;
-      if (d < -Math.PI) d += TAU;
-      return mid - (deg(d) / 60) * ((x1 - x0) / 2);
-    };
-    const syy = (lat: number) => 125 - (deg(lat) / 6) * 90;
-    parts.push(
-      svg('rect', { x: x0 - 4, y: 30, width: x1 - x0 + 8, height: 190, fill: COL.sky, rx: 4 }),
-      ...BACKGROUND.map(([u, v, r]) => svg('circle', { cx: x0 + u * (x1 - x0), cy: 34 + v * 182, r, fill: '#e8e6f2', opacity: 0.7 })),
-    );
-    const track: P[] = [];
-    for (let d = 0; d <= day; d += 2) {
-      const s = seen(d, a);
-      const x = sx(s.lon);
-      if (x >= x0 - 2 && x <= x1 + 2) track.push([x, syy(s.lat)]);
-    }
-    if (track.length > 1) parts.push(polyline(track, COL.planet, 2));
-    const px = sx(now.lon);
-    if (px >= x0 - 2 && px <= x1 + 2) parts.push(svg('circle', { cx: px, cy: syy(now.lat), r: 4.5, fill: COL.planet, stroke: COL.paper, 'stroke-width': 1 }));
-    parts.push(
-      small(x0, 16, 'Seen from Earth, against the stars', { bold: true }),
-      small(x0, 238, '← east', { soft: true }),
-      small(x1, 238, 'west →', { anchor: 'end', soft: true }),
-    );
-    redraw(g, ...parts);
-    const dl = seen(day + 1, a).lon - seen(day - 1, a).lon;
-    const step = dl > Math.PI ? dl - TAU : dl < -Math.PI ? dl + TAU : dl;
-    const back = step < 0;
-    if (back) sawBack = true;
-    const run = backward(a);
-    const name = Math.abs(a - 1.52) < 0.06 ? 'Mars' : Math.abs(a - 5.2) < 0.15 ? 'Jupiter' : `a planet ${sig(a, 2)} times the Earth’s distance from the Sun`;
-    f.readout.textContent = back
-      ? `Day ${Math.round(day)}: the Earth, on its smaller, faster orbit, is overtaking ${name}, so ${name.startsWith('a ') ? 'it' : name} slides backwards (west) against the stars. This backward run lasts ${run.days} days and spans ${sig(run.width, 2)}°.`
-      : Math.abs(step) < 0.002
-        ? `Day ${Math.round(day)}: ${name.startsWith('a ') ? 'the planet' : name} seems to stand still against the stars as the Earth begins to catch up or pull away.`
-        : `Day ${Math.round(day)}: ${name.startsWith('a ') ? 'the planet' : name} drifts east against the stars, its usual direction. Move on through the days when the Earth passes it.`;
-    if (sawBack && t.goal === 'backwards') t.done();
-  };
-  const sd = slider('Day', 0, DAYS, 2, day, (v) => `${Math.round(v)}`, (v) => { day = v; paint(); }, 'light');
-  const sa = slider('Planet’s distance from the Sun', 1.3, 5.2, 0.02, a, (v) => `${v.toFixed(2)} × Earth’s`, (v) => { a = v; paint(); }, 'planet');
-  f.controls.append(player(sd, ctx, { seconds: 16 }).node, sd.node, sa.node);
-  paint();
-  if (t.card) {
-    // A flash card: two planets out of the Earth's way, nearer and farther, in an order of its own.
-    const rnd = startRng(t);
-    const [p, q] = shuffle([1.5, 2.8, 5.2], rnd).slice(0, 2);
-    const options = shuffle([`The one ${p} times the Earth’s distance`, `The one ${q} times the Earth’s distance`], rnd);
-    const nearer = Math.min(p, q);
-    guessFirst(t, f, {
-      ask: `Two planets circle the Sun outside the Earth’s orbit, one ${p} and one ${q} times as far out as the Earth. As the Earth overtakes each, which slides backwards across a wider stretch of sky? Guess first.`,
-      options: [...options, 'Both the same'],
-      answer: options.findIndex((o) => o.includes(` ${nearer} times`)),
-      sliders: [sd, sa],
-      after: () => paint(),
-    });
-  } else {
-    guessFirst(t, f, {
-      ask: 'Jupiter is about five times as far from the Sun as the Earth, Mars about one and a half. Compared with Mars, is Jupiter’s backward run across the sky wider or narrower? Guess first.',
-      options: ['Wider', 'Narrower', 'About the same'],
-      answer: 1, reveal: 'done',
-      sliders: [sd, sa],
-      after: () => paint(),
-    });
-  }
-  return f.node;
-}, {
-  card: {
-    front: 'Two outer planets, at different distances from the Sun. As the Earth overtakes each, which slides backwards across the wider stretch of sky? Guess, then watch.',
-    back: 'The nearer one: its backward run is the Earth’s own motion seen against the stars, and like any parallax it shrinks with distance.',
-  },
-});
 
 // ---- Kepler's ellipse ----------------------------------------------------------------------
 
@@ -184,48 +25,59 @@ export function eccentricAnomaly(m: number, e: number): number {
 /** Speed nearest the Sun over speed farthest from it. */
 export const speedRatio = (e: number) => (1 + e) / (1 - e);
 
-export const ellipseFigure = figure(['fast-near'], (_ctx, t) => {
-  const f = frame(W, 290, 3);
+// What it is for: working out what equal areas mean for speed: a short, wide
+// slice near the Sun and a long, thin one far off take the same time, so the
+// planet has to hurry near the Sun.
+export const ellipseFigure = figure(['fast-near'], (ctx, t) => {
+  const H = 326;
+  const f = LOOK.frame(W, H, 5);
   const g = svg('g');
-  f.svg.append(g);
+  const planet = svg('g', {}, orb(0, 0, 8, COL.planet, 90));
   let e = 0.3;
-  const A = 130;
+  let guessed = false;
+  /** How far through its year the planet is, 0 to 1 from nearest the Sun. */
+  let year = 0;
+  const A = 128;
+  const N = 12;
+  const mid = () => 200;
+  const pos = (m: number): P => {
+    const ea = eccentricAnomaly(m, e);
+    return [mid() + A * Math.cos(ea), 166 - A * Math.sqrt(1 - e * e) * Math.sin(ea)];
+  };
+  const place = () => { const [x, y] = pos(year * TAU); planet.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)}) rotate(${((Math.atan2(166 - y, mid() + A * e - x) * -180) / Math.PI).toFixed(1)})`); };
+  f.svg.append(g, planet);
   const paint = () => {
-    const b = A * Math.sqrt(1 - e * e);
-    const c: P = [200 - A * e * 0.5, 138];
-    const focus: P = [c[0] + A * e, c[1]];
-    const pos = (mAnom: number): P => {
-      const ea = eccentricAnomaly(mAnom, e);
-      return [c[0] + A * Math.cos(ea), c[1] - b * Math.sin(ea)];
-    };
-    const parts: SVGElement[] = [svg('rect', { width: W, height: 290, fill: COL.paper })];
-    const n = 12;
-    for (let k = 0; k < n; k++) {
-      const pts: P[] = [focus];
-      for (let s = 0; s <= 10; s++) pts.push(pos(((k + s / 10) / n) * TAU));
-      parts.push(svg('polygon', { points: pts.map((q) => q.join(',')).join(' '), fill: k % 2 ? COL.light : COL.earth, opacity: 0.32, stroke: COL.paper, 'stroke-width': 0.8 }));
-    }
-    const ring: P[] = [];
-    for (let s = 0; s <= 120; s++) ring.push([c[0] + A * Math.cos((s / 120) * TAU), c[1] - b * Math.sin((s / 120) * TAU)]);
-    parts.push(polyline(ring, COL.orbit, 1.5));
-    for (let k = 0; k < n; k++) {
-      const q = pos((k / n) * TAU);
-      parts.push(svg('circle', { cx: q[0], cy: q[1], r: 3.2, fill: COL.planet }));
-    }
-    parts.push(
-      svg('circle', { cx: focus[0], cy: focus[1], r: 7, fill: COL.sun }),
-      note(focus[0], focus[1] + 24, 'Sun', { anchor: 'middle', bold: true }),
-      small(200, 284, 'Dots: where the planet is at each twelfth of its year. Every wedge has the same area.', { anchor: 'middle', soft: true }),
+    const sun: P = [mid() + A * e, 166];
+    const ring = Array.from({ length: 121 }, (_, i): P => [mid() + A * Math.cos((i / 120) * TAU), 166 - A * Math.sqrt(1 - e * e) * Math.sin((i / 120) * TAU)]);
+    const slice = (k: number): P[] => [sun, ...Array.from({ length: 61 }, (_, i) => pos(((k + (i / 60) ** (k ? 1 : 2)) / N) * TAU))];
+    // The two slices to compare: the first after nearest the Sun, and the first after farthest.
+    const pick = (k: number) => k === 0 || k === N / 2;
+    redraw(g,
+      LOOK.ink(14, 24, guessed ? 'Twelve equal times, twelve equal areas' : 'A stretched orbit', { as: 'title' }),
+      ...(guessed ? Array.from({ length: N }, (_, k) => svg('path', { d: pathOf(slice(k), true), fill: pick(k) ? COL.light : COL.orbit, 'fill-opacity': pick(k) ? 0.62 : k % 2 ? 0.26 : 0.1, stroke: INKS.soft, 'stroke-width': 0.6 })) : []),
+      svg('path', { d: pathOf(ring, true), fill: 'none', stroke: INKS.ink, 'stroke-width': 1.3 }),
+      ...(guessed ? Array.from({ length: N }, (_, k) => pos((k / N) * TAU)).map(([x, y]) => svg('circle', { cx: x, cy: y, r: 3.6, fill: COL.planet, stroke: '#ffffff', 'stroke-width': 1 })) : []),
+      // The way it goes in one of those times, near and far.
+      ...(guessed ? [0, N / 2].map((k) => svg('path', { d: pathOf(slice(k).slice(1)), fill: 'none', stroke: LOOK.deep(COL.planet), 'stroke-width': 4.4 })) : []),
+      sunHalo(...sun, 8), svg('circle', { cx: sun[0], cy: sun[1], r: 8, fill: COL.sun, stroke: INKS.ink, 'stroke-width': 0.8 }),
+      LOOK.ink(sun[0] - (e > 0.6 ? 14 : 0), sun[1] + (e > 0.6 ? 4 : 26), 'Sun', { anchor: e > 0.6 ? 'end' : 'middle', edge: LOOK.paper[0] }),
+      ...(guessed ? [LOOK.soft(14, H - 12, 'Dots: the planet at each twelfth of its year.')] : []),
     );
-    redraw(g, ...parts);
+    place();
     const r = speedRatio(e);
     const like = e < 0.03 ? ' (the Earth’s orbit is about 0.017: almost a circle)' : Math.abs(e - 0.093) < 0.02 ? ' (Mars, which gave Kepler his ellipse)' : Math.abs(e - 0.21) < 0.02 ? ' (Mercury)' : e > 0.6 ? ' (like a comet’s)' : '';
     f.readout.textContent = e < 0.01
-      ? 'A circle: the planet moves at one steady speed, and the twelve wedges are identical.'
-      : `Eccentricity ${e.toFixed(2)}${like}. The planet covers each wedge in the same time, so near the Sun, where the wedges are short and wide, it moves ${sig(r, 2)} times as fast as at the far end.`;
+      ? 'A circle: the planet moves at one steady speed, and the twelve slices are identical.'
+      : `Eccentricity ${e.toFixed(2)}${like}. The planet covers each slice in the same time, so near the Sun, where the slices are short and wide, it moves ${sig(r, r < 2 ? 3 : 2)} times as fast as at the far end.`;
     if (e >= 0.5 && t.goal === 'fast-near') t.done();
   };
-  const s = slider('How stretched (eccentricity)', 0, 0.9, 0.01, e, (v) => v.toFixed(2), (v) => { e = v; paint(); }, 'planet');
+  // The planet goes round while the reader plays, a year every four seconds, then rests.
+  const run = stir(f.svg, ctx, (dt) => {
+    if (!guessed) return;
+    year = (year + dt / 4) % 1;
+    place();
+  }, 8);
+  const s = slider('How stretched (eccentricity)', 0, 0.9, 0.01, e, (v) => v.toFixed(2), (v) => { e = v; run.wake(); paint(); }, 'planet');
   f.controls.append(s.node);
   paint();
   guessFirst(t, f, {
@@ -233,7 +85,7 @@ export const ellipseFigure = figure(['fast-near'], (_ctx, t) => {
     options: ['Nearest the Sun', 'Farthest from the Sun', 'At the same speed all the way round'],
     answer: 0, reveal: 'done',
     sliders: [s],
-    after: () => paint(),
+    after: () => { guessed = true; run.wake(); paint(); },
   });
   return f.node;
 });
@@ -246,7 +98,7 @@ const MARS_E = 0.093;
 /**
  * Mars's direction from the Sun, radians from perihelion, at each of `n`
  * equal steps through its year, for an orbit squeezed to `b` of its width
- * (1: Kepler's circle) with the Sun MARS_E off centre and the planet obeying
+ * (1: Kepler's circle) with the Sun MARS_E off center and the planet obeying
  * the area rule about the Sun.
  */
 function marsLongitudes(b: number, n: number): number[] {
@@ -266,59 +118,38 @@ const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 /** How far the model's Mars is from the true one through the year, arcminutes (positive: model ahead). */
 export const marsMiss = (squeeze: number) => marsLongitudes(1 - squeeze / 100, STEPS).map((l, i) => (wrap(l - TRUE_MARS[i]) * 180 * 60) / Math.PI);
 
+// What it is for: working out how small a change of shape Kepler was after:
+// under half a percent off a circle, seen only because Tycho was so good.
 export const squeezeFigure = figure(['ellipse'], (_ctx, t) => {
-  const H = 250;
-  const f = frame(W, H, 3);
+  const H = 270;
+  const f = LOOK.frame(W, H, 5);
   const g = svg('g');
-  f.svg.append(g);
-  let squeeze = 0;
   /** The gap between circle and orbit, drawn this many times wider than it is. */
   const BLOW = 25;
+  const [cx, cy, R] = [92, 142, 78];
+  const rose = LOOK.deep(COL.model);
+  const c = axes(LOOK, { x: 222, y: 62, w: 150, h: 146, across: { from: 0, to: 1, marks: [[0, 'nearest'], [0.5, 'farthest'], [1, 'nearest']], name: 'one Mars year' }, up: { from: -10, to: 10, marks: [[-10, '−10′'], [0, '0'], [10, '+10′']] } });
+  f.svg.append(
+    LOOK.ink(14, 24, 'Mars’s orbit', { as: 'title' }), LOOK.ink(196, 24, 'How far the model misses', { as: 'title' }), LOOK.soft(196, 41, 'minutes of arc, ahead or behind'),
+    ...c.ground, c.between([[0, 2], [1, 2]], [[0, -2], [1, -2]], COL.good, 0.3), svg('rect', { x: 290, y: H - 21, width: 14, height: 10, fill: COL.good, opacity: 0.4 }), LOOK.ink(309, H - 12, 'Tycho’s ±2′', { color: LOOK.deep(COL.good) }),
+    svg('path', { d: `M222,${c.Y(0)}h150`, stroke: INKS.ink, 'stroke-width': 1 }),
+    svg('circle', { cx, cy, r: R, fill: 'none', stroke: INKS.soft, 'stroke-width': 1.3, 'stroke-dasharray': '5 4' }), g,
+    sunHalo(cx + R * MARS_E, cy, 6), svg('circle', { cx: cx + R * MARS_E, cy, r: 6, fill: COL.sun, stroke: INKS.ink, 'stroke-width': 0.8 }), LOOK.ink(cx + R * MARS_E, cy + 23, 'Sun', { anchor: 'middle' }),
+    svg('path', { d: `M${cx - 5},${cy}h10M${cx},${cy - 5}v10`, stroke: INKS.soft, 'stroke-width': 1.2 }),
+    LOOK.soft(14, H - 12, `squeeze drawn ${BLOW} times larger`),
+  );
+  let squeeze = 0;
   const paint = () => {
     const miss = marsMiss(squeeze);
     const worst = Math.max(...miss.map(Math.abs));
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.paper })];
-    // The orbit, with the squeeze exaggerated.
-    const R = 72;
-    const cx = 100;
-    const cy = 112;
-    const circle: P[] = [];
-    const oval: P[] = [];
-    for (let s = 0; s <= 120; s++) {
-      const a = (s / 120) * TAU;
-      circle.push([cx + R * Math.cos(a), cy - R * Math.sin(a)]);
-      oval.push([cx + R * Math.cos(a), cy - R * (1 - (BLOW * squeeze) / 100) * Math.sin(a)]);
-    }
-    parts.push(
-      polyline(circle, COL.orbit, 1, { 'stroke-dasharray': '3 3' }),
-      polyline(oval, COL.planet, 2),
-      svg('circle', { cx: cx + R * MARS_E, cy, r: 5, fill: COL.sun }),
-      small(cx + R * MARS_E, cy + 16, 'Sun', { anchor: 'middle', bold: true }),
-      small(cx, cy + R + 18, `squeeze drawn ${BLOW} times larger`, { anchor: 'middle', soft: true }),
-      small(cx, 22, 'Mars’s orbit', { anchor: 'middle', bold: true }),
+    redraw(g,
+      svg('ellipse', { cx, cy, rx: R, ry: R * (1 - (BLOW * squeeze) / 100), fill: COL.planet, 'fill-opacity': 0.1, stroke: LOOK.deep(COL.planet), 'stroke-width': 2.4 }),
+      c.curve(miss.map((m, i) => [i / (STEPS - 1), Math.max(-10, Math.min(10, m))]), rose, 2.6),
+      LOOK.ink(14, 42, squeeze < 0.01 ? 'a circle' : `${squeeze.toFixed(2)}% narrower`, { color: LOOK.deep(COL.planet) }),
     );
-    // The miss through Mars's year, against Tycho's error.
-    const x0 = 200;
-    const x1 = 388;
-    const y0 = 112;
-    const PER = 5; // px per arcminute
-    const X = (i: number) => x0 + ((x1 - x0) * i) / (STEPS - 1);
-    parts.push(
-      svg('rect', { x: x0, y: y0 - 2 * PER, width: x1 - x0, height: 4 * PER, fill: COL.good, opacity: 0.18 }),
-      line(x0, y0, x1, y0, COL.ink, 0.8),
-      line(x0, y0 - 10 * PER, x0, y0 + 10 * PER, COL.ink, 0.8),
-      small(x0 + 4, y0 - 10 * PER + 4, '+10′', { soft: true }),
-      small(x0 + 4, y0 + 10 * PER + 4, '−10′', { soft: true }),
-      small(x1, y0 - 2 * PER - 4, 'Tycho’s ±2′', { anchor: 'end', fill: COL.good, bold: true }),
-      small((x0 + x1) / 2, 22, 'How far the model misses Mars', { anchor: 'middle', bold: true }),
-      small((x0 + x1) / 2, y0 + 10 * PER + 18, 'one Mars year, from nearest the Sun', { anchor: 'middle', soft: true }),
-      polyline(miss.map((m, i) => [X(i), y0 - Math.max(-11, Math.min(11, m)) * PER] as P), COL.model, 2),
-    );
-    parts.push(note(W / 2, H - 14, squeeze < 0.01 ? 'A circle, with the Sun off centre' : `Squeezed ${squeeze.toFixed(2)}% narrower`, { anchor: 'middle', bold: true }));
-    redraw(g, ...parts);
     const fits = worst < 1;
     f.readout.textContent = squeeze < 0.01
-      ? `Kepler's circle, with the Sun off centre and the area rule: it runs ahead of Mars and then behind, missing by up to ${worst.toFixed(1)} minutes of arc between the nearest and farthest points. Tycho was good to about 2.`
+      ? `Kepler's circle, with the Sun off center and the area rule: it runs ahead of Mars and then behind, missing by up to ${worst.toFixed(1)} minutes of arc between the nearest and farthest points. Tycho was good to about 2.`
       : fits
         ? `Squeezed ${squeeze.toFixed(2)}%, the model stays within ${worst.toFixed(1)}′ of Mars all year: this is an ellipse with the Sun at a focus. The sliver between it and the circle is so thin Kepler called it a lunula, a little moon.`
         : `Squeezed ${squeeze.toFixed(2)}%, the worst miss is ${worst.toFixed(1)} minutes of arc. ${worst > 2 ? 'Still outside Tycho’s error.' : 'Inside Tycho’s error, but it can be closer still.'}${squeeze > 0.6 ? ' Too far: now the model errs the other way.' : ''}`;
@@ -334,7 +165,7 @@ export const squeezeFigure = figure(['ellipse'], (_ctx, t) => {
     sliders: [s],
     after: (guess) => {
       paint();
-      f.readout.textContent = `You guessed ${['less than 1 percent', 'about 10 percent', 'about a third'][guess]}. Squeeze the orbit until the red line stays inside Tycho’s band.`;
+      f.readout.textContent = `You guessed ${['less than 1 percent', 'about 10 percent', 'about a third'][guess]}. Squeeze the orbit until the rose line stays inside Tycho’s band.`;
     },
   });
   return f.node;

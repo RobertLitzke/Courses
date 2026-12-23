@@ -3,6 +3,8 @@
 import { describe, expect, it } from 'vitest';
 import { isDiagram } from 'didactics/blocks';
 import { testContext } from 'didactics/figure';
+import { chained } from '../src/app/circuit/schematic';
+import { currents, speedOf } from '../src/app/circuit/current';
 import { FIGURES } from '../src/app/figures';
 import { makeBoard } from '../src/app/scene/board';
 import { LESSONS, type FigureId } from '../src/core/lessons';
@@ -34,6 +36,32 @@ describe('figures', () => {
     expect(loop.node.textContent).toContain('50 mA');
     loop.node.querySelector('.switch')!.dispatchEvent(new Event('click'));
     expect(loop.node.textContent).toContain('switch is open');
+  });
+});
+
+describe('current', () => {
+  it('runs twice as fast for twice the current, either way', () => {
+    expect(speedOf(2)).toBe(2 * speedOf(1));
+    expect(speedOf(-0.5)).toBe(-speedOf(0.5));
+    expect(speedOf(100)).toBeLessThan(3 * speedOf(1));
+  });
+
+  it('keeps its marks from frame to frame', () => {
+    const c = currents([[[0, 0], [300, 0]]], { edge: '#000000' });
+    c.run(0, () => 200);
+    const [, second] = c.node.children;
+    c.run(0.016, () => 200);
+    expect(c.node.children[1]).toBe(second);
+    c.run(0.016, () => 0);
+    expect(c.node.children.length).toBe(0);
+  });
+
+  it('passes from part to part in a loop, but not through a junction', () => {
+    const run = (...path: [number, number][]) => ({ path, amps: () => 1 });
+    const loop = [run([0, 0], [100, 0]), run([100, 0], [100, 100]), run([100, 100], [0, 100], [0, 0])];
+    expect(chained(loop).length).toBe(1);
+    expect(chained([...loop, run([100, 0], [200, 0])]).length).toBe(2);
+    expect(chained([...loop, run([50, 0], [50, 50])]).length).toBe(3);
   });
 });
 
@@ -296,11 +324,17 @@ describe('lesson 6', () => {
 
   it('takes a second with 100 kΩ and 10 µF, and with 10 kΩ and 100 µF', async () => {
     const fig = FIGURES['rc-charge'](ctx(), 'tau');
-    lock(fig.node, 'fast at first, then slower and slower');
-    click(chip(fig.node, '100 kΩ'));
+    // The sliders step through 1, 4.7, 10, 47 and 100 kΩ, and 1, 10, 22, 47 and 100 µF.
+    const [r, c] = fig.node.querySelectorAll('input');
+    const set = (input: HTMLInputElement, v: number) => {
+      input.value = String(v);
+      input.dispatchEvent(new Event('input'));
+    };
+    set(c, 1);
+    set(r, 4);
     await expect(fig.done).resolves.toBeUndefined();
-    click(chip(fig.node, '10 kΩ'));
-    click(chip(fig.node, '100 µF'));
+    set(r, 2);
+    set(c, 4);
     expect(fig.node.querySelectorAll('.star.got').length).toBe(3);
   });
 

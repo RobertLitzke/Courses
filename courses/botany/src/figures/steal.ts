@@ -1,10 +1,15 @@
 // Lesson O2, Plants that steal: a dodder seedling sweeping round in circles
-// and growing towards the smell of a host.
+// and growing toward the smell of a host.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
+import { redraw, type P } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { button, COL, figure, frame, guessFirst, pick } from './kit';
+import { glide } from '../../../../models/diagram-art/src/sheet';
+import { wheat } from './crops';
+import { button, COL, figure, guessFirst, pick } from './kit';
+import { curve, INK, LOOK } from './look';
+import { blade, shape, stem } from './plate';
+import { boxy, many } from './tree';
 
 const W = 400;
 
@@ -14,7 +19,7 @@ const PULL: Record<Host, number> = { tomato: 1, wheat: 0.35, none: 0 };
 
 /**
  * A dodder tip's path over `steps` hours from (0, 0), sweeping in circles and
- * leaning towards whichever host smells strongest: `left` at x = -1, `right`
+ * leaning toward whichever host smells strongest: `left` at x = -1, `right`
  * at x = +1. Returns points and which side it reached, if any.
  */
 export function seek(left: Host, right: Host, seed: number, steps = 120): { path: [number, number][]; reached: 'left' | 'right' | null } {
@@ -46,41 +51,61 @@ export function seek(left: Host, right: Host, seed: number, steps = 120): { path
 const HOSTS: Host[] = ['tomato', 'wheat', 'none'];
 const NAMES = ['A tomato', 'Wheat', 'Nothing'];
 
+const ORANGE = '#e9a23a';
+
+/** A host in its pot, the pot's rim at (x, y). */
+function host(x: number, y: number, h: Host): SVGElement[] {
+  const out: SVGElement[] = [...shape(boxy([x - 24, y - 3], [x + 24, y - 3], [x + 18, y + 33], [x - 18, y + 33]), '#c06a3c', 0.6, 1.5), ...shape(boxy([x - 27, y - 8], [x + 27, y - 8], [x + 26, y + 2], [x - 26, y + 2]), '#c06a3c', 0.7, 1.4)];
+  if (h === 'tomato') {
+    out.push(...stem([[x, y - 6], [x - 3, y - 44], [x + 2, y - 92]], 6, 3, COL.leaf, 0.75, 1.2));
+    // Cut leaves, each a stalk of uneven leaflets.
+    const cut: P[][] = [];
+    for (const [dy, side, len] of [[-26, -1, 40], [-40, 1, 42], [-58, -1, 38], [-72, 1, 34], [-88, -1, 26], [-92, 1, 22]] as const) {
+      for (let i = 1; i <= 3; i++) for (const k of [-1, 1]) cut.push(blade(x + side * len * 0.27 * i, y + dy + i * 2 - 5, len * 0.4, len * 0.2, side > 0 ? k * 48 : 180 + k * 48, 0.45));
+      cut.push(blade(x + side * len * 0.75, y + dy + 1, len * 0.5, len * 0.28, side > 0 ? 8 : 172, 0.45));
+      out.push(svg('path', { d: `M${x},${y + dy} q${side * len * 0.4},-6 ${side * len * 0.8},1`, stroke: INK, 'stroke-width': 1.4, fill: 'none' }));
+    }
+    out.push(...many(cut, COL.leaf, 0.6, 1));
+    for (const [dx, dy, r] of [[12, -30, 8], [-13, -47, 7]]) out.push(svg('circle', { cx: x + dx, cy: y + dy, r, fill: '#d6452f', 'fill-opacity': 0.85, stroke: INK, 'stroke-width': 1.3 }));
+  } else if (h === 'wheat') {
+    out.push(...wheat([-13, -5, 4, 12].map((dx) => ({ x: x + dx * 0.5, y: y - 6, h: 78 - Math.abs(dx), lean: dx * 1.2 }))));
+  } else out.push(LOOK.soft(x, y - 16, 'empty pot', { anchor: 'middle' }));
+  return out;
+}
+
+/** What the reader should work out: sweeping round and leaning toward the stronger smell brings most seedlings to the tomato, with nothing to see or touch on the way. */
 export const dodderFigure = figure(['tomato'], (_ctx, t) => {
-  const f = frame(W, 230, 3);
+  const f = LOOK.frame(W, 262, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let left: Host = 'tomato';
   let right: Host = 'wheat';
   let seed = 1;
+  /** How far the seedlings have grown, 0 to 1. */
+  let grown = 1;
+  const X = (x: number) => 200 + x * 132;
+  const Y = (y: number) => 206 + y * 100;
   const paint = () => {
     const shown = open();
-    const X = (x: number) => 200 + x * 150;
-    const Y = (y: number) => 190 + y * 150;
-    const parts: SVGElement[] = [];
     const tries = shown ? 5 : 0;
-    const results: (string | null)[] = [];
-    for (let k = 0; k < tries; k++) {
-      const r = seek(left, right, seed * 10 + k);
-      results.push(r.reached);
-      parts.push(svg('polyline', { points: r.path.map(([x, y]) => `${X(x)},${Y(y)}`).join(' '), fill: 'none', stroke: '#e0a020', 'stroke-width': 1.6, opacity: 0.85 }));
-    }
-    const plant = (x: number, h: Host) => {
-      if (h === 'none') return [small(X(x), Y(-0.2) + 4, 'empty pot', { anchor: 'middle', soft: true })];
-      const out: SVGElement[] = [line(X(x), 205, X(x), Y(-0.2) - 30, COL.leaf, 3)];
-      if (h === 'tomato') for (const d of [-1, 1]) out.push(svg('ellipse', { cx: X(x) + d * 14, cy: Y(-0.2) - 10, rx: 12, ry: 7, fill: '#6f9a3a' }));
-      else for (const d of [-1, 1]) out.push(line(X(x), Y(-0.2) + 10, X(x) + d * 18, Y(-0.2) - 30, '#a8b86a', 2));
-      return out;
-    };
+    const runs = Array.from({ length: tries }, (_, k) => seek(left, right, seed * 10 + k));
+    const results = runs.map((r) => r.reached);
     redraw(g,
-      svg('rect', { x: 0, y: 205, width: W, height: 25, fill: COL.soil, opacity: 0.25 }),
-      ...plant(-1, left),
-      ...plant(1, right),
-      svg('circle', { cx: X(0), cy: Y(0), r: 4, fill: '#e0a020' }),
-      small(X(0), 222, 'dodder seedling', { anchor: 'middle', soft: true }),
-      label(X(-1), 24, NAMES[HOSTS.indexOf(left)], { anchor: 'middle', bold: true }),
-      label(X(1), 24, NAMES[HOSTS.indexOf(right)], { anchor: 'middle', bold: true }),
-      ...parts,
+      ink(X(-1), 22, NAMES[HOSTS.indexOf(left)], { anchor: 'middle' }), ink(X(1), 22, NAMES[HOSTS.indexOf(right)], { anchor: 'middle' }),
+      // Bare ground, seen from a little above.
+      svg('path', { d: 'M0,104 H400 V262 H0 Z', fill: COL.soil, opacity: 0.2 }), svg('path', { d: 'M0,104 H400', stroke: INK, 'stroke-width': 1, opacity: 0.35 }),
+      ...host(X(-1), Y(-0.2), left), ...host(X(1), Y(-0.2), right),
+      ...runs.flatMap((r) => {
+        const all = r.path.map(([x, y]): P => [X(x), Y(y)]);
+        // One that wanders out of the picture is left at its edge.
+        const gone = all.findIndex(([x, y]) => y < 110 || y > 236 || x < 8 || x > 392);
+        const pts = all.slice(0, Math.max(2, Math.min(gone < 0 ? all.length : gone, Math.ceil(all.length * grown))));
+        const end = pts[pts.length - 1];
+        return [...curve(pts, ORANGE, 2.6), svg('circle', { cx: end[0].toFixed(1), cy: end[1].toFixed(1), r: 4.2, fill: ORANGE, stroke: INK, 'stroke-width': 1.3 })];
+      }),
+      svg('ellipse', { cx: X(0), cy: Y(0) + 1, rx: 8, ry: 4.5, fill: '#a9824f', stroke: INK, 'stroke-width': 1.3 }), soft(X(0), Y(0) + (shown ? 46 : 20), shown ? 'five dodder seedlings start here' : 'a dodder seedling', { anchor: 'middle' }),
+      ...(shown && grown === 1 ? [ink(X(-1), 252, `${results.filter((r) => r === 'left').length} of 5`, { anchor: 'middle' }), ink(X(1), 252, `${results.filter((r) => r === 'right').length} of 5`, { anchor: 'middle' })] : []),
     );
     if (!shown) return;
     const l = results.filter((r) => r === 'left').length;
@@ -88,12 +113,13 @@ export const dodderFigure = figure(['tomato'], (_ctx, t) => {
     const towards = left === right ? 'either way' : null;
     f.readout.textContent = towards
       ? 'With the same smell on both sides, the seedlings go either way, or wander.'
-      : `Five seedlings: ${l} reached the left, ${r} the right${tries - l - r ? `, ${tries - l - r} still searching` : ''}. Each tip sweeps round in circles, and leans a little each sweep towards the stronger smell. A model.`;
+      : `Five seedlings: ${l} reached the left, ${r} the right${tries - l - r ? `, ${tries - l - r} still searching` : ''}. Each tip sweeps round in circles, and leans a little each sweep toward the stronger smell. A model.`;
     if (left === 'tomato' && right === 'wheat' && l >= 3) t.done();
   };
-  const pl = pick(NAMES.map((n) => `Left: ${n.toLowerCase()}`), 0, (i) => { left = HOSTS[i]; paint(); });
-  const pr = pick(NAMES.map((n) => `Right: ${n.toLowerCase()}`), 1, (i) => { right = HOSTS[i]; paint(); });
-  const again = button('Five more seedlings', () => { seed += 1; paint(); });
+  const grow = glide((k) => { grown = k; paint(); }, 1.1);
+  const pl = pick(NAMES.map((n) => `Left: ${n.toLowerCase()}`), 0, (i) => { left = HOSTS[i]; grow(); });
+  const pr = pick(NAMES.map((n) => `Right: ${n.toLowerCase()}`), 1, (i) => { right = HOSTS[i]; grow(); });
+  const again = button('Five more seedlings', () => { seed += 1; grow(); });
   f.controls.append(pl.node, pr.node, again);
   const open = guessFirst(t, f, {
     ask: 'A dodder seedling, with no leaves and a few days of food, comes up between a tomato and a wheat plant. Which way does it grow?',
@@ -102,7 +128,7 @@ export const dodderFigure = figure(['tomato'], (_ctx, t) => {
     reveal: 'done',
     sliders: [],
     buttons: [...pl.buttons, ...pr.buttons, again],
-    after: () => paint(),
+    after: () => grow(),
   });
   paint();
   return f.node;

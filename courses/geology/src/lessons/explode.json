@@ -93,7 +93,7 @@
         {
           "type": "interactive_diagram",
           "id": "conduit",
-          "caption": "A batch of magma rising up an 8 km conduit. As the pressure falls, water comes out as bubbles. The graph shows what share of the magma is gas; the dashed line is where a foam breaks apart.",
+          "caption": "A volcano cut open down to its magma 8 km below, with a batch of it rising. As the pressure falls, water comes out as bubbles. The graph shows what share of the magma is gas; the dashed line is where a foam breaks apart.",
           "task": "Erupt Pinatubo's magma, then find a magma that reaches the surface without exploding",
           "goal": "both",
           "aspect_ratio": 1.48
@@ -133,7 +133,7 @@
         {
           "type": "interactive_diagram",
           "id": "column",
-          "caption": "An eruption jet leaving a vent. Whether it rises as a plume or collapses depends on how fast it leaves (set by the gas in the magma) and how much ash pours out each second (set by the width of the vent).",
+          "caption": "An eruption jet leaving a vent. Whether it rises as a plume or collapses depends on how fast it leaves (set by the gas in the magma) and how much ash pours out each second (set by the width of the vent). The scale below compares the two speeds.",
           "task": "Make the column collapse",
           "goal": "collapsed",
           "aspect_ratio": 1.54

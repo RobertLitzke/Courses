@@ -1,138 +1,18 @@
 // Lesson 6, Fossils in the schist: the three families of rock as the
 // conditions a rock has met. Pick a starting rock, move it through depth and
-// temperature, and see what it becomes; the igneous rocks set out by cooling
-// and make-up; and Bowen's order of crystals, which ties melting, cooling and
-// weathering together.
+// temperature, and see what it becomes. The igneous rocks and Bowen's order
+// of crystals are in bowen.ts.
 
 import { svg } from 'didactics/dom';
-import { hexagon, line, redraw, small, still } from 'didactics/draw';
-import { makeRng } from 'didactics/rng';
+import { line, redraw } from 'didactics/draw';
 import { segmented } from 'didactics/ui';
 import { sheet } from '../../../../models/diagram-art/src/sheet';
 import { words } from '../../../../models/diagram-art/src/type';
 import { COL, figure, frame, guessFirst, slider } from './kit';
+import { INK, LOOK } from './look';
+import { swatch, type Texture } from './swatches';
 
 const W = 400;
-
-// ---- Swatches: a drawn hand sample of each kind of rock ---------------------------------
-
-type Texture =
-  | 'sediment' | 'layers' | 'grains' | 'shells' | 'slate' | 'phyllite' | 'schist' | 'gneiss' | 'migmatite'
-  | 'quartzite' | 'marble' | 'granite' | 'basalt' | 'greenschist' | 'amphibolite' | 'blueschist' | 'melt' | 'diorite' | 'gabbro' | 'rhyolite' | 'andesite';
-
-/** Grains scattered at random: each colour with its share, at a grain size in drawing units. */
-function speckle(x: number, y: number, w: number, h: number, mix: [string, number][], size: number, seed: number, stretch = 1): SVGElement[] {
-  const rng = makeRng(seed);
-  const total = mix.reduce((s, [, k]) => s + k, 0);
-  const n = Math.round((w * h) / (size * size * 1.3));
-  const out: SVGElement[] = [];
-  for (let i = 0; i < n; i++) {
-    let r = rng() * total;
-    const c = mix.find(([, k]) => (r -= k) < 0)?.[0] ?? mix[0][0];
-    const s = size * (0.6 + rng() * 0.8);
-    out.push(svg('rect', { x: x + rng() * (w - s * stretch), y: y + rng() * (h - s / stretch), width: s * stretch, height: s / stretch, fill: c, rx: s * 0.2 }));
-  }
-  return out;
-}
-
-/** Wavy bands across a box, alternating two colours. */
-function bands(x: number, y: number, w: number, h: number, a: string, b: string, n: number, wave: number, seed: number): SVGElement[] {
-  const rng = makeRng(seed);
-  const out: SVGElement[] = [svg('rect', { x, y, width: w, height: h, fill: a })];
-  for (let i = 0; i < n; i++) {
-    const y0 = y + ((i + 0.5) / n) * h;
-    const th = (h / n) * (0.25 + rng() * 0.3);
-    const ph = rng() * 6;
-    const top: string[] = [];
-    const bot: string[] = [];
-    for (let k = 0; k <= 20; k++) {
-      const xx = x + (k / 20) * w;
-      const dy = Math.sin(k / 3 + ph) * wave;
-      top.push(`${xx},${Math.max(y, y0 + dy - th / 2)}`);
-      bot.unshift(`${xx},${Math.min(y + h, y0 + dy + th / 2)}`);
-    }
-    out.push(svg('polygon', { points: [...top, ...bot].join(' '), fill: b }));
-  }
-  return out;
-}
-
-function swatch(tex: Texture, x: number, y: number, w: number, h: number): SVGElement[] {
-  const box = (fill: string) => svg('rect', { x, y, width: w, height: h, fill });
-  const lines = (n: number, color: string, width: number, tilt = 0, dash?: string) =>
-    Array.from({ length: n }, (_, i) => {
-      const yy = y + ((i + 0.5) / n) * h;
-      return line(x + 1, yy - tilt / 2, x + w - 1, yy + tilt / 2, color, width, dash ? { 'stroke-dasharray': dash } : {});
-    });
-  const s = 7 + tex.length;
-  switch (tex) {
-    case 'sediment': {
-      const rng = makeRng(s);
-      return [box('#efe3c8'), ...Array.from({ length: 70 }, () => svg('circle', { cx: x + 3 + rng() * (w - 6), cy: y + h * 0.35 + rng() * h * 0.62, r: 1 + rng() * 2.5, fill: ['#b9a27c', '#8b7a66', '#d4a54a'][Math.floor(rng() * 3)] })), small(x + w / 2, y + 14, 'loose', { anchor: 'middle', soft: true })];
-    }
-    case 'layers':
-      return [box('#6f675d'), ...lines(9, '#59524a', 2.2), ...lines(9, '#857c70', 0.7).map((l, i) => (l.setAttribute('transform', `translate(0 ${3 + (i % 2)})`), l))];
-    case 'grains':
-      return [box('#c9a66b'), ...speckle(x, y, w, h, [['#e3c27a', 6], ['#d9b98a', 3], ['#a8865a', 1]], 6, s)];
-    case 'shells': {
-      const rng = makeRng(s);
-      return [box('#cfc6b4'), ...speckle(x, y, w, h, [['#c3b9a5', 1], ['#d9d1c0', 1]], 3, s), ...Array.from({ length: 9 }, () => {
-        const cx = x + 10 + rng() * (w - 20);
-        const cy = y + 10 + rng() * (h - 20);
-        return svg('path', { d: `M${cx - 6},${cy} a6,5 0 0,1 12,0`, fill: 'none', stroke: '#8a7d68', 'stroke-width': 1.6 });
-      })];
-    }
-    case 'slate':
-      return [box('#4c5058'), ...lines(16, '#5d626b', 1, -10)];
-    case 'phyllite':
-      return [box('#6b6f6a'), ...lines(12, '#a7aca3', 1.4, -8, '6 3')];
-    case 'schist': {
-      const rng = makeRng(s);
-      return [box('#8d8a80'), ...speckle(x, y, w, h, [['#d8d4c4', 4], ['#5b5a55', 2]], 5, s, 2.6),
-        ...Array.from({ length: 6 }, () => svg('circle', { cx: x + 8 + rng() * (w - 16), cy: y + 8 + rng() * (h - 16), r: 3.5, fill: '#9c2f3a', stroke: '#5e1a22', 'stroke-width': 0.8 }))];
-    }
-    case 'gneiss':
-      return bands(x, y, w, h, '#e7ddd0', '#3e3a3a', 6, 3, s);
-    case 'migmatite': {
-      const rng = makeRng(s + 3);
-      return [...bands(x, y, w, h, '#e7ddd0', '#3e3a3a', 5, 6, s),
-        ...Array.from({ length: 5 }, () => svg('ellipse', { cx: x + 10 + rng() * (w - 20), cy: y + 10 + rng() * (h - 20), rx: 6 + rng() * 9, ry: 4 + rng() * 5, fill: '#f3e6e0', opacity: 0.95 }))];
-    }
-    case 'quartzite': {
-      const out = [box('#e9e1d6')];
-      for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) out.push(hexagon(x + 6 + c * 13.5 + (r % 2) * 6.5, y + 6 + r * 13, 7.3, { fill: r % 3 === 0 && c % 2 ? '#ddd2c2' : '#f1ebe1', stroke: '#c9bba6', 'stroke-width': 0.7 }));
-      return out;
-    }
-    case 'marble': {
-      const out = [box('#f4f1ec')];
-      for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) out.push(hexagon(x + 8 + c * 16 + (r % 2) * 8, y + 8 + r * 15, 8.6, { fill: (r + c) % 4 ? '#f6f3ee' : '#e9e5df', stroke: '#d8d2c8', 'stroke-width': 0.7 }));
-      out.push(svg('path', { d: `M${x},${y + h * 0.6} C${x + w * 0.3},${y + h * 0.4} ${x + w * 0.6},${y + h * 0.9} ${x + w},${y + h * 0.5}`, fill: 'none', stroke: '#b7b3ad', 'stroke-width': 1.5, opacity: 0.7 }));
-      return out;
-    }
-    case 'granite':
-      return [box('#e8d6c8'), ...speckle(x, y, w, h, [['#e3a99a', 4], ['#f2ece4', 3], ['#a9a7a6', 3], ['#2f2c2c', 1.2]], 9, s)];
-    case 'diorite':
-      return [box('#bdbab4'), ...speckle(x, y, w, h, [['#efebe5', 5], ['#2f2c2c', 4], ['#8e8c88', 1]], 8, s)];
-    case 'gabbro':
-      return [box('#3e3c3c'), ...speckle(x, y, w, h, [['#2a2828', 5], ['#7d7f84', 3], ['#3b4a36', 1]], 8, s)];
-    case 'rhyolite':
-      return [box('#d9b3a8'), ...speckle(x, y, w, h, [['#c99e93', 3], ['#eadbd3', 1], ['#f5f0ea', 0.4]], 2.4, s)];
-    case 'andesite':
-      return [box('#8c8a86'), ...speckle(x, y, w, h, [['#7b7975', 3], ['#a3a19c', 2], ['#eeeae4', 0.5]], 2.4, s)];
-    case 'basalt':
-      return [box('#34343a'), ...speckle(x, y, w, h, [['#2a2a2f', 3], ['#4a4a52', 2], ['#6c6f78', 0.4]], 2.2, s)];
-    case 'greenschist':
-      return [box('#5f7a5b'), ...speckle(x, y, w, h, [['#7d9a74', 3], ['#4c6648', 2], ['#c8c19a', 0.6]], 4, s, 2.8)];
-    case 'amphibolite':
-      return [box('#2f3a33'), ...speckle(x, y, w, h, [['#1f2723', 4], ['#e9e4d8', 2], ['#3f5047', 2]], 5, s, 2.4)];
-    case 'blueschist':
-      return [box('#4f6687'), ...speckle(x, y, w, h, [['#3c5274', 3], ['#7e94b3', 2], ['#8a3a44', 0.3]], 4, s, 2.8)];
-    case 'melt': {
-      const rng = makeRng(s);
-      return [box('#e0662f'), svg('rect', { x, y, width: w, height: h * 0.5, fill: '#f29a3d', opacity: 0.6 }),
-        ...Array.from({ length: 10 }, () => svg('rect', { x: x + 4 + rng() * (w - 12), y: y + 4 + rng() * (h - 12), width: 4 + rng() * 5, height: 2 + rng() * 3, fill: '#5b2a1b', opacity: 0.7, transform: '' }))];
-    }
-  }
-}
 
 // ---- Conditions: one rock, any depth and temperature --------------------------------------
 
@@ -169,7 +49,7 @@ const PARENTS: Record<Parent, ParentRock> = {
     solidus: 680, liquidus: 900, cold: true,
     steps: [
       [-Infinity, { name: 'Shale', family: 'sedimentary', tex: 'layers', says: 'mud pressed and dried into rock that splits along its beds' }],
-      [200, meta('Slate', 'slate', 'the clay recrystallises into tiny aligned flakes, and the rock splits into thin sheets')],
+      [200, meta('Slate', 'slate', 'the clay recrystallizes into tiny aligned flakes, and the rock splits into thin sheets')],
       [350, meta('Phyllite', 'phyllite', 'the flakes grow big enough to give a silky sheen')],
       [450, meta('Schist', 'schist', 'glittering mica, with garnets growing in it')],
       [620, meta('Gneiss', 'gneiss', 'the minerals sort into pale and dark bands')],
@@ -247,14 +127,16 @@ const KM_MAX = 40;
 const CX0 = 40;
 const CX1 = 268;
 const CY0 = 30;
-const CY1 = 222;
+const CY1 = 246;
 const TX = (t: number) => CX0 + (t / T_MAX) * (CX1 - CX0);
 const KY = (km: number) => CY0 + (km / KM_MAX) * (CY1 - CY0);
 
 const PICKS: { value: Parent; label: string }[] = (Object.keys(PARENTS) as Parent[]).map((k) => ({ value: k, label: PARENTS[k].label }));
 
+// What it is for: predicting what heat and depth make of a rock, and seeing
+// that granite and mudstone start to melt long before basalt does.
 export const conditionsFigure = figure(['migmatite'], (_ctx, t) => {
-  const art = sheet(W, 236, '#fbf1dc', '#efdcc0');
+  const art = sheet(W, 262, ...LOOK.paper, LOOK.grain);
   const f = frame({ drawing: art.node, lines: 4 });
   const g = svg('g');
   art.svg.append(g);
@@ -276,7 +158,7 @@ export const conditionsFigure = figure(['migmatite'], (_ctx, t) => {
     }
     if (p.cold) out.push(svg('polygon', { points: `${TX(200)},${KY(20)} ${TX(400)},${KY(KM_MAX)} ${TX(200)},${KY(KM_MAX)}`, fill: '#6f8fb3', opacity: 0.45 }));
     // Each band's name, written along it where the usual-warming line does not cross: at the foot of the cool bands, the head of the hot ones.
-    const tag = (a: number, b: number, text: string, foot: boolean, color: string = COL.ink) => {
+    const tag = (a: number, b: number, text: string, foot: boolean, color: string = INK) => {
       if (TX(b) - TX(a) < 14) return;
       const xx = (TX(a) + TX(b)) / 2 + (foot ? 4 : -4);
       const yy = foot ? KY(KM_MAX) - 5 : KY(0) + 6;
@@ -289,10 +171,10 @@ export const conditionsFigure = figure(['migmatite'], (_ctx, t) => {
     if (p.solidus !== undefined) {
       tag(p.solidus, p.liquidus!, 'part melts', false, '#7a3110');
       tag(p.liquidus!, T_MAX, 'all melt', false, '#6e1f12');
-    } else out.push(words(TX(1190), KY(3), 'never melts here', { as: 'note', anchor: 'end', edge: 'none', color: COL.ink }));
+    } else out.push(words(TX(1190), KY(3), 'never melts here', { as: 'note', anchor: 'end', edge: 'none', color: INK }));
     return out;
   };
-  const plain = { as: 'note', edge: 'none', color: COL.ink } as const;
+  const plain = { as: 'note', edge: 'none', color: INK } as const;
   const usual = Math.atan2(KY(KM_MAX) - KY(0), TX(15 + 25 * KM_MAX) - TX(15)) * (180 / Math.PI);
   const usualName = () => {
     const [x, y] = [TX(400) + 7, KY(15.4) - 5];
@@ -301,13 +183,13 @@ export const conditionsFigure = figure(['migmatite'], (_ctx, t) => {
     return tx;
   };
   const axes = () => [
-    line(TX(0), KY(0), TX(T_MAX), KY(0), COL.ink, 1),
-    line(TX(0), KY(0), TX(0), KY(KM_MAX), COL.ink, 1),
+    line(TX(0), KY(0), TX(T_MAX), KY(0), INK, 1.2),
+    line(TX(0), KY(0), TX(0), KY(KM_MAX), INK, 1.2),
     ...[0, 400, 800, 1200].map((tt) => words(TX(tt), KY(0) - 5, tt === 1200 ? '1200 °C' : `${tt}`, { ...plain, anchor: tt === 1200 ? 'end' : 'middle' })),
     ...[10, 20, 30, 40].map((d) => words(TX(0) - 4, KY(d) + 4, `${d}`, { ...plain, anchor: 'end' })),
     words(3, KY(0) - 5, 'km', plain),
     // The usual warming with depth in continental crust.
-    line(TX(15), KY(0), TX(15 + 25 * KM_MAX), KY(KM_MAX), COL.ink, 1, { 'stroke-dasharray': '4 3', opacity: 0.7 }),
+    line(TX(15), KY(0), TX(15 + 25 * KM_MAX), KY(KM_MAX), INK, 1.4, { 'stroke-dasharray': '4 3', opacity: 0.7 }),
     usualName(),
   ];
 
@@ -322,13 +204,13 @@ export const conditionsFigure = figure(['migmatite'], (_ctx, t) => {
     redraw(g,
       ...fields(p),
       ...axes(),
-      svg('path', { d: `M${CX0},${py} H${px} M${px},${CY0} V${py}`, stroke: COL.ink, 'stroke-width': 1, opacity: 0.55, fill: 'none' }),
+      svg('path', { d: `M${CX0},${py} H${px} M${px},${CY0} V${py}`, stroke: INK, 'stroke-width': 1, opacity: 0.55, fill: 'none' }),
       svg('circle', { cx: px, cy: py, r: 8, fill: FAMILY_COL[r.family], stroke: COL.paper, 'stroke-width': 2.5 }),
       words(sx + sw / 2, 18, p.label, { ...plain, anchor: 'middle' }),
       words(sx + sw / 2, 33, 'becomes', { ...plain, anchor: 'middle' }),
       svg('rect', { x: sx - 2, y: sy - 2, width: sw + 4, height: sw + 4, rx: 5, fill: FAMILY_COL[r.family] }),
       ...swatch(r.tex, sx, sy, sw, sw),
-      words(sx + sw / 2, sy + sw + 22, r.name, { anchor: 'middle', edge: 'none', color: COL.ink }),
+      words(sx + sw / 2, sy + sw + 24, r.name, { as: 'title', anchor: 'middle', edge: 'none', color: INK }),
       svg('circle', { cx: sx + 6, cy: sy + sw + 36, r: 4, fill: FAMILY_COL[r.family] }),
       ...(r.family === 'sediment' ? ['loose sediment'] : r.family === 'molten' ? ['melt (igneous', 'when cool)'] : r.family === 'partly molten' ? ['metamorphic', 'and igneous'] : [r.family])
         .map((text, i) => words(sx + 14, sy + sw + 40 + i * 15, text, plain)),
@@ -376,144 +258,5 @@ export const conditionsFigure = figure(['migmatite'], (_ctx, t) => {
       f.readout.textContent = `You guessed ${['granite', 'basalt', 'both at once'][guess]}. Pick each rock in turn and drag the dot across the chart, or use the sliders: the shaded bands move with the rock.`;
     },
   });
-  return f.node;
-});
-
-// ---- The igneous rocks on two axes: how fast they cooled, and what the melt was made of ---------
-
-export const igneousStill = () => {
-  const { node, svg: s } = still(W, 250);
-  const cols = [
-    { head: 'Rich in silica', sub: 'about 70%, pale', fine: 'Rhyolite', coarse: 'Granite', tf: 'rhyolite' as Texture, tc: 'granite' as Texture },
-    { head: 'In between', sub: 'about 60%', fine: 'Andesite', coarse: 'Diorite', tf: 'andesite' as Texture, tc: 'diorite' as Texture },
-    { head: 'Iron, magnesium', sub: 'about 50% silica, dark', fine: 'Basalt', coarse: 'Gabbro', tf: 'basalt' as Texture, tc: 'gabbro' as Texture },
-  ];
-  const x0 = 96;
-  const cw = 100;
-  const sw = 62;
-  const parts: SVGElement[] = [svg('rect', { width: W, height: 250, fill: COL.paper })];
-  cols.forEach((c, i) => {
-    const cx = x0 + i * cw + cw / 2;
-    parts.push(
-      small(cx, 16, c.head, { anchor: 'middle', bold: true }),
-      small(cx, 29, c.sub, { anchor: 'middle', soft: true }),
-      ...swatch(c.tf, cx - sw / 2, 40, sw, sw * 0.7),
-      small(cx, 40 + sw * 0.7 + 13, c.fine, { anchor: 'middle', bold: true }),
-      ...swatch(c.tc, cx - sw / 2, 120, sw, sw * 0.7),
-      small(cx, 120 + sw * 0.7 + 13, c.coarse, { anchor: 'middle', bold: true }),
-    );
-  });
-  parts.push(
-    small(8, 62, 'Cooled fast,', { bold: true }), small(8, 75, 'at the surface:', { soft: true }), small(8, 88, 'fine grains', { soft: true }),
-    small(8, 142, 'Cooled slowly,', { bold: true }), small(8, 155, 'underground:', { soft: true }), small(8, 168, 'coarse crystals', { soft: true }),
-    line(x0, 210, x0 + 3 * cw, 210, COL.ink, 1),
-    small(x0, 224, 'last to crystallise (quartz, potassium feldspar)', { soft: true }),
-    small(x0 + 3 * cw, 238, 'first to crystallise (olivine, pyroxene)', { soft: true, anchor: 'end' }),
-    svg('polygon', { points: `${x0},210 ${x0 + 8},206 ${x0 + 8},214`, fill: COL.ink }),
-    svg('polygon', { points: `${x0 + 3 * cw},210 ${x0 + 3 * cw - 8},206 ${x0 + 3 * cw - 8},214`, fill: COL.ink }),
-  );
-  s.append(...parts);
-  s.setAttribute('aria-label', 'Six igneous rocks in a grid. Across, the melt goes from rich in silica and pale to rich in iron and magnesium and dark. The top row cooled fast at the surface and is fine-grained: rhyolite, andesite, basalt. The bottom row cooled slowly underground and is coarse: granite, diorite, gabbro.');
-  return { node };
-};
-
-// ---- Bowen: the order crystals form as a melt cools -----------------------------------------
-
-interface Crystal {
-  name: string;
-  /** Starts to crystallise at, °C (rough, for a basalt melt cooling slowly). */
-  at: number;
-  /** Until, for one that reacts away into the next. */
-  until?: number;
-  color: string;
-  /** Place in the diagram: left arm, right arm, or the stem below. */
-  x: number;
-  y: number;
-}
-
-const CRYSTALS: Crystal[] = [
-  { name: 'olivine', at: 1250, color: '#7f9a3a', x: 22, y: 50 },
-  { name: 'pyroxene', at: 1150, color: '#3f4a3a', x: 22, y: 82 },
-  { name: 'amphibole', at: 1000, color: '#2b2d2b', x: 22, y: 114 },
-  { name: 'biotite mica', at: 850, color: '#4a3526', x: 22, y: 146 },
-  { name: 'feldspar, calcium-rich', at: 1200, color: '#c9cfd6', x: 132, y: 50 },
-  { name: 'feldspar, sodium-rich', at: 950, color: '#e6e8ea', x: 132, y: 114 },
-  { name: 'potassium feldspar', at: 760, color: '#e3a99a', x: 78, y: 182 },
-  { name: 'white mica', at: 730, color: '#d9d2bd', x: 78, y: 204 },
-  { name: 'quartz', at: 700, color: '#f3f1ec', x: 78, y: 226 },
-];
-
-const T_TOP = 1300;
-const T_END = 650;
-
-/** Share of the starting melt still liquid at a temperature, if each crystal is taken out as it forms. */
-export const meltLeft = (t: number) => Math.max(0, Math.min(1, (t - 690) / (1260 - 690))) ** 0.85;
-/** Silica in what is left of the melt, % by weight: basalt at the start, rhyolite near the end. */
-export const meltSilica = (t: number) => 50 + 25 * (1 - meltLeft(t)) ** 1.25;
-const lavaName = (si: number) => (si < 52 ? 'basalt' : si < 63 ? 'andesite' : si < 68 ? 'dacite' : 'rhyolite');
-
-export const bowenFigure = figure(['quartz'], (_ctx, t) => {
-  const f = frame(W, 236, 4);
-  const g = svg('g');
-  f.svg.append(g);
-  let temp = T_TOP;
-  const paint = () => {
-    const parts: SVGElement[] = [];
-    // Two columns that join: the dark minerals one after another, the feldspar changing as it grows; then the last three.
-    parts.push(
-      line(22, 50, 22, 146, COL.soft, 1.2, { 'stroke-dasharray': '3 3' }),
-      line(132, 50, 132, 114, COL.soft, 1.2, { 'stroke-dasharray': '3 3' }),
-      line(22, 146, 78, 182, COL.soft, 1.2, { 'stroke-dasharray': '3 3' }),
-      line(132, 114, 78, 182, COL.soft, 1.2, { 'stroke-dasharray': '3 3' }),
-      small(12, 26, 'dark minerals', { soft: true, bold: true }),
-      small(122, 26, 'pale feldspar', { soft: true, bold: true }),
-      small(12, 38, 'hottest first, at the top', { soft: true }),
-    );
-    for (const c of CRYSTALS) {
-      const on = temp <= c.at;
-      parts.push(
-        svg('circle', { cx: c.x, cy: c.y, r: 7, fill: on ? c.color : COL.paper, stroke: on ? COL.ink : COL.grid, 'stroke-width': 1.2 }),
-        small(c.x + 12, c.y + 4, c.name, { bold: on, soft: !on }),
-      );
-    }
-    // The magma chamber: melt on top, crystals settled at the bottom in the order they formed.
-    const bx = 292;
-    const by = 40;
-    const bw = 92;
-    const bh = 158;
-    const left = meltLeft(temp);
-    const meltH = bh * left;
-    parts.push(svg('rect', { x: bx, y: by, width: bw, height: bh, rx: 6, fill: '#efe6d6', stroke: COL.soft }));
-    let y = by + bh;
-    const formed = [...CRYSTALS].sort((a, b) => b.at - a.at).filter((c) => temp <= c.at);
-    const solid = bh - meltH;
-    // Each crystal's share of the pile: in proportion to the span it has been growing.
-    const spans = formed.map((c) => c.at - Math.max(temp, T_END));
-    const sum = spans.reduce((s, v) => s + v, 0) || 1;
-    formed.forEach((c, i) => {
-      const h = (solid * spans[i]) / sum;
-      y -= h;
-      parts.push(svg('rect', { x: bx + 1, y, width: bw - 2, height: h, fill: c.color, opacity: 0.95 }));
-    });
-    const si = meltSilica(temp);
-    if (meltH > 0.5) parts.push(svg('rect', { x: bx + 1, y: by + 1, width: bw - 2, height: meltH - 1, rx: 5, fill: si < 60 ? '#d9541f' : si < 68 ? '#e98a3c' : '#f2b766', opacity: 0.9 }));
-    parts.push(
-      small(bx + bw / 2, by - 8, 'magma chamber', { anchor: 'middle', soft: true }),
-      small(bx + bw / 2, by + bh + 14, `melt left: ${Math.round(left * 100)}%`, { anchor: 'middle', bold: true }),
-      small(bx + bw / 2, by + bh + 27, left > 0.02 ? `silica in melt: ${Math.round(si)}%` : 'all solid', { anchor: 'middle', soft: true }),
-    );
-    redraw(g, ...parts);
-    const newest = formed[formed.length - 1];
-    f.readout.textContent = temp >= T_TOP - 1
-      ? 'A basalt melt, all liquid, at 1300 °C. Cool it, and suppose each crystal sinks to the floor of the chamber as it forms.'
-      : left <= 0.02
-        ? `${temp} °C: all solid. Quartz came last. Run the ladder the other way and heat a rock: quartz, feldspar and mica melt first, so the first melt of any crust is granite-like.`
-        : `${temp} °C: ${newest ? `${newest.name} is crystallising` : 'no crystals yet'}. The crystals take out iron and magnesium, so the ${Math.round(left * 100)}% still liquid has ${Math.round(si)}% silica; erupted now, it would make ${lavaName(si)}.`;
-    if (temp <= 700 && t.goal === 'quartz') t.done();
-  };
-  const ts = slider('Temperature', T_END, T_TOP, 10, T_TOP, (v) => `${v} °C`, (v) => { temp = v; paint(); }, 'heat');
-  ts.input.style.direction = 'rtl';
-  f.controls.append(ts.node);
-  paint();
   return f.node;
 });

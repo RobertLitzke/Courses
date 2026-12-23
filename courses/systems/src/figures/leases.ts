@@ -1,99 +1,11 @@
 // Lesson 15, leases: a hot key's herd with leases off and on, the stale-set
-// race, and invalidation across regions. Also the message-timeline figure
-// that lessons 17, 20 and 21 use (seqFigure).
+// race, and invalidation across regions. The herd is drawn in leases-herd.ts.
 
-import { svg } from 'didactics/dom';
-import { label, line, small, redraw } from 'didactics/draw';
-import type { FigureContext } from 'didactics/figure';
-import { sequenceView, type Lane, type Mark, type Message } from 'sysdiagram/sequence';
-import { SEQUENCE } from './diagram';
-import { axes, COL, figure, frame, guessFirst, legend, pick, player, slider, toggles, type Frame, type Player, type Slider, type Task } from './kit';
+import type { Lane, Mark, Message } from 'sysdiagram/sequence';
+import { msg, seqFigure, type Script } from './sequence-art';
 
-// ---------------------------------------------------------------------------
-// A message timeline played by a time slider, with a line of story for each
-// moment. The script is worked out again whenever the reader's choices change.
-
-export interface Script {
-  lanes: Lane[];
-  messages: Message[];
-  marks: Mark[];
-  /** The time at the bottom of the drawing. */
-  tMax: number;
-  /** What the readout says from each moment on (the first from 0). */
-  story: { at: number; text: string }[];
-}
-
-/** The story line in force at `now`. */
-export function narration(story: Script['story'], now: number): string {
-  let out = story[0]?.text ?? '';
-  for (const s of story) if (s.at <= now) out = s.text;
-  return out;
-}
-
-export interface SeqFigure {
-  f: Frame;
-  time: Slider;
-  play: Player;
-  /** Work the script out again (after a choice changed) and redraw. */
-  redo: () => void;
-  now: () => number;
-  script: () => Script;
-}
-
-export interface SeqOptions {
-  w: number;
-  h: number;
-  lines?: number;
-  script: () => Script;
-  /** Seconds for Play to run from top to bottom. Default 12. */
-  seconds?: number;
-  /** Called after every redraw. */
-  onTime?: (now: number, s: Script) => void;
-  /** The time slider's words. Default "Time". */
-  timeLabel?: string;
-  unit?: string;
-}
-
-/** A message timeline with a time slider and a Play button; the readout tells the story. */
-export function seqFigure(ctx: FigureContext, o: SeqOptions): SeqFigure {
-  const f = frame(o.w, o.h, o.lines ?? 3);
-  const layer = svg('g');
-  f.svg.append(layer);
-  let s = o.script();
-  let now = 0;
-  let view = sequenceView(layer, { x: 4, y: 2, w: o.w - 8, h: o.h - 6, lanes: s.lanes, tMax: s.tMax, colors: SEQUENCE });
-  const build = () => {
-    layer.replaceChildren();
-    view = sequenceView(layer, { x: 4, y: 2, w: o.w - 8, h: o.h - 6, lanes: s.lanes, tMax: s.tMax, colors: SEQUENCE });
-  };
-  const paint = () => {
-    view.draw(s.messages, s.marks, now);
-    f.readout.textContent = narration(s.story, now);
-    o.onTime?.(now, s);
-  };
-  const unit = o.unit ?? 'ms';
-  const time = slider(o.timeLabel ?? 'Time', 0, s.tMax, 1, 0, (v) => `${Math.round(v)} ${unit}`, (v) => {
-    now = v;
-    paint();
-  }, 'clock');
-  const play = player(time, ctx, { seconds: o.seconds ?? 12 });
-  f.controls.append(play.node, time.node);
-  paint();
-  return {
-    f, time, play,
-    redo: () => {
-      s = o.script();
-      build();
-      paint();
-    },
-    now: () => now,
-    script: () => s,
-  };
-}
-
-/** A message from `from` to `to`, leaving at `send` and taking `ms`. */
-export const msg = (from: string, to: string, send: number, ms: number, text: string, color: string = COL.ink, lost = false): Message =>
-  ({ from, to, send, arrive: send + ms, label: text, color, lost });
+export { narration } from './sequence-art';
+import { COL, figure, pick, toggles } from './kit';
 
 // ---------------------------------------------------------------------------
 // The herd: a hot key expires, and every web server that reads it misses at
@@ -187,8 +99,8 @@ export function herd(o: HerdOptions): HerdRun {
   return { inflight, queries, refilledAt, peak, eventually };
 }
 
-const sec = (ms: number) => (ms >= 1000 ? `${(ms / 1000).toPrecision(2)} s` : `${Math.round(ms)} ms`);
-const many = (n: number) => Math.round(n).toLocaleString('en-US');
+export const sec = (ms: number) => (ms >= 1000 ? `${(ms / 1000).toPrecision(2)} s` : `${Math.round(ms)} ms`);
+export const many = (n: number) => Math.round(n).toLocaleString('en-US');
 
 /** The readout for one run. */
 export function herdText(r: HerdRun, leases: boolean): string {
@@ -197,101 +109,6 @@ export function herdText(r: HerdRun, leases: boolean): string {
     ? `The key is back after ${sec(r.refilledAt)}`
     : `After 2 s the key is still missing; the first query finishes only after ${Number.isFinite(r.eventually) ? sec(r.eventually) : 'more than two minutes'}`;
   return `Leases off: every reader that misses queries the database. ${back}; ${many(r.queries)} queries for one value, up to ${many(r.peak)} at once.`;
-}
-
-function herdFigure(ctx: FigureContext, t: Task) {
-  const W = 540;
-  const H = 320;
-  const f = frame(W, H, 4);
-  const g = svg('g');
-  f.svg.append(g);
-  let reads = 20000;
-  let leases = false;
-  let now = 0;
-  let runs = { off: herd({ reads, leases: false }), on: herd({ reads, leases: true }) };
-  const ax = axes({
-    x: 60, y: 168, w: 450, h: 112, xmin: 0, xmax: 2000, ymin: 0.5, ymax: 100000, ylog: true,
-    xticks: [0, 500, 1000, 1500, 2000], yticks: [1, 10, 100, 1000, 10000, 100000],
-    xfmt: (v) => (v ? `${v / 1000} s` : '0'), yfmt: (v) => (v >= 1000 ? `${v / 1000}k` : String(v)),
-    xlabel: 'time since the key expired', ylabel: 'queries in the database at once', ink: COL.ink, grid: COL.grid,
-  });
-  const webs = [32, 58, 84, 110, 136];
-  const box = (x: number, y: number, w: number, h: number, stroke: string, fill: string, dash = '') =>
-    svg('rect', { x, y, width: w, height: h, rx: 4, fill, stroke, 'stroke-width': 1.5, ...(dash ? { 'stroke-dasharray': dash } : {}) });
-  let open = () => false;
-  const paint = () => {
-    const r = leases ? runs.on : runs.off;
-    const i = Math.min(r.inflight.length - 1, Math.round(now));
-    const inDb = r.inflight[i];
-    const missing = now < r.refilledAt;
-    const parts: SVGElement[] = [];
-    parts.push(small(20, 18, `Web servers: ${many(reads)} reads a second of one key`, { fill: COL.soft }));
-    for (const y of webs) parts.push(box(20, y - 10, 70, 20, COL.ink, COL.paper), small(55, y + 4, 'web', { anchor: 'middle' }));
-    // The cache.
-    parts.push(box(235, 50, 92, 64, COL.cache, COL.paper, '5 2'), label(281, 70, 'memcache', { anchor: 'middle', fill: COL.cache }));
-    parts.push(small(281, 92, missing ? 'hot key: missing' : 'hot key: held', { anchor: 'middle', fill: missing ? COL.error : COL.cache, bold: true }));
-    if (leases && missing && now >= 1) parts.push(small(281, 106, 'lease given to 1', { anchor: 'middle', fill: COL.clock }));
-    // The database.
-    parts.push(svg('path', { d: 'M420,52 a40,7 0 0 0 80,0 a40,7 0 0 0 -80,0 v54 a40,7 0 0 0 80,0 v-54', fill: COL.paper, stroke: COL.ink, 'stroke-width': 1.5 }));
-    parts.push(label(460, 80, 'database', { anchor: 'middle' }));
-    const load = Math.min(1, Math.log10(1 + inDb) / 5);
-    parts.push(svg('rect', { x: 424, y: 96, width: 72 * load, height: 5, fill: COL.busy }));
-    parts.push(small(460, 132, `${many(inDb)} queries at once`, { anchor: 'middle', fill: inDb > 100 ? COL.error : COL.soft }));
-    // Reads to the cache, always; misses on to the database while the key is missing.
-    for (const y of webs) parts.push(line(92, y, 233, 82, COL.grid, 1));
-    parts.push(line(329, 82, 418, 80, COL.grid, 1));
-    const phase = (now / 40) % 1;
-    for (let j = 0; j < webs.length; j++) {
-      const f2 = (phase + j * 0.2) % 1;
-      parts.push(svg('circle', { cx: 92 + (233 - 92) * f2, cy: webs[j] + (82 - webs[j]) * f2, r: 3, fill: COL.request }));
-    }
-    if (missing && now > 0) {
-      const dots = leases ? 1 : Math.min(9, Math.max(1, Math.round(Math.log10(1 + inDb) * 2)));
-      for (let j = 0; j < dots; j++) {
-        const f2 = (phase + j / dots) % 1;
-        parts.push(svg('circle', { cx: 329 + 89 * f2, cy: 82 - 2 * f2, r: 3, fill: COL.request }));
-      }
-    }
-    // The chart: both runs, this one bold.
-    const series = (run: HerdRun) => run.inflight.map((v, ms) => [ms, Math.max(1, v)] as [number, number]).filter((_, ms) => ms % 5 === 0);
-    parts.push(...ax.parts);
-    if (!open()) {
-      redraw(g, ...parts, small(285, 230, 'Lock in a guess to see the run.', { anchor: 'middle', fill: COL.soft }));
-      return;
-    }
-    parts.push(ax.path(series(runs.off), COL.error, leases ? 1.2 : 2.4, leases ? { opacity: 0.45 } : {}));
-    parts.push(ax.path(series(runs.on), COL.answer, leases ? 2.4 : 1.2, leases ? {} : { opacity: 0.45 }));
-    parts.push(line(ax.X(now), 168, ax.X(now), 280, COL.clock, 1.2, { 'stroke-dasharray': '3 3' }));
-    parts.push(...legend(300, 160, [{ text: 'leases off', color: COL.error }, { text: 'leases on', color: COL.answer }]));
-    redraw(g, ...parts);
-    f.readout.textContent = herdText(r, leases);
-    if (t.goal === 'calm' && leases && now >= 1900) t.done();
-  };
-  const rate = slider('Reads a second', { min: 1000, max: 50000, scale: 'log', step: 100, value: reads, color: 'request', show: (v) => many(v), onInput: (v) => {
-    reads = v;
-    runs = { off: herd({ reads, leases: false }), on: herd({ reads, leases: true }) };
-    paint();
-  } });
-  const time = slider('Time', 0, 2000, 5, 0, (v) => sec(v), (v) => {
-    now = v;
-    paint();
-  }, 'clock');
-  const play = player(time, ctx, { seconds: 10 });
-  const mode = pick(['Leases off', 'Leases on'], 0, (i) => {
-    leases = i === 1;
-    paint();
-  });
-  f.controls.append(mode.node, play.node, time.node, rate.node);
-  paint();
-  open = guessFirst(t, f, {
-    ask: 'The key is read 20,000 times a second; refilling it takes a 50 ms query; the database runs 100 queries at full speed. With no leases, how long is the key missing?',
-    options: ['About 50 ms', 'About half a second', 'Tens of seconds'],
-    answer: 2,
-    sliders: [time, rate],
-    hidden: [mode.node],
-    after: () => paint(),
-  });
-  return f.node;
 }
 
 // ---------------------------------------------------------------------------
@@ -326,8 +143,8 @@ export function staleSetScript(leases: boolean): Script {
   ];
   if (leases) {
     marks.push({ lane: 'C', at: 9, text: 'lease 7', color: COL.clock });
-    marks.push({ lane: 'C', at: 52, text: 'lease 7 void', color: COL.clock });
-    marks.push({ lane: 'C', at: 72, text: 'k empty', color: COL.answer });
+    marks.push({ lane: 'C', at: 52, text: 'lease 7 void', drop: 10, color: COL.clock });
+    marks.push({ lane: 'C', at: 72, text: 'k empty', drop: 10, color: COL.answer });
   } else {
     marks.push({ lane: 'C', at: 72, text: 'k = v1: stale', color: COL.error });
   }
@@ -366,10 +183,10 @@ export function regionOutcome(o: RegionOptions): { userSees: 'v1' | 'v2'; cacheE
 
 export function regionScript(o: RegionOptions): Script {
   const lanes: Lane[] = [
-    { id: 'W', label: 'Web (Europe)' },
-    { id: 'C', label: 'Cache (Europe)' },
-    { id: 'R', label: 'Replica (Europe)' },
-    { id: 'P', label: 'Primary (US)' },
+    { id: 'W', label: 'Web\nEurope' },
+    { id: 'C', label: 'Cache\nEurope' },
+    { id: 'R', label: 'Replica\nEurope' },
+    { id: 'P', label: 'Primary\nUS' },
   ];
   const R = COL.request;
   const Wr = COL.write;
@@ -389,18 +206,18 @@ export function regionScript(o: RegionOptions): Script {
     messages.push(msg('C', 'W', 116, 8, 'miss, marker', COL.clock));
     messages.push(msg('W', 'P', 130, far, 'SELECT k', R));
     messages.push(msg('P', 'W', 170, far, 'k = v2', COL.answer));
-    marks.push({ lane: 'W', at: 210, text: 'user sees v2', color: COL.answer });
+    marks.push({ lane: 'W', at: 210, text: 'user sees v2', drop: 10, color: COL.answer });
   } else {
     messages.push(msg('C', 'W', 116, 8, 'miss', COL.soft));
     messages.push(msg('W', 'R', 130, 10, 'SELECT k', R));
     messages.push(msg('R', 'W', 140, 10, 'k = v1', COL.error));
     messages.push(msg('W', 'C', 166, 8, 'set k = v1', Wr));
-    marks.push({ lane: 'W', at: 157, text: 'user sees v1', color: COL.error });
+    marks.push({ lane: 'W', at: 157, text: 'user sees v1', drop: 10, color: COL.error });
     marks.push({ lane: 'C', at: 174, text: 'k = v1', color: COL.error });
   }
   if (o.fromLog) {
     messages.push(msg('R', 'C', 204, 10, 'delete k (log)', Wr));
-    marks.push({ lane: 'C', at: 214, text: 'k empty', color: COL.answer });
+    marks.push({ lane: 'C', at: 214, text: 'k empty', drop: 10, color: COL.answer });
   }
   const end = regionOutcome(o);
   const story = [
@@ -426,12 +243,10 @@ export function regionScript(o: RegionOptions): Script {
 }
 
 export const FIGS = {
-  'leases-herd': figure(['calm'], (ctx, t) => herdFigure(ctx, t)),
-
   'leases-stale': figure(['fixed'], (ctx, t) => {
     let leases = false;
     const s = seqFigure(ctx, {
-      w: 540, h: 300, lines: 3, seconds: 12,
+      h: 362, lines: 4, seconds: 10,
       script: () => staleSetScript(leases),
       onTime: (now) => {
         if (t.goal === 'fixed' && leases && now >= 98) t.done();
@@ -448,7 +263,7 @@ export const FIGS = {
   'leases-regions': figure(['fixed'], (ctx, t) => {
     const o: RegionOptions = { fromLog: false, marker: false };
     const s = seqFigure(ctx, {
-      w: 540, h: 380, lines: 4, seconds: 14,
+      h: 420, lines: 5, seconds: 11,
       script: () => regionScript(o),
       onTime: (now) => {
         if (t.goal === 'fixed' && o.fromLog && o.marker && now >= 220) t.done();

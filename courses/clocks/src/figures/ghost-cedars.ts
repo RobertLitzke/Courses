@@ -3,8 +3,9 @@
 // sets, after a guess at the January case.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, slider, tint, wrapped } from './kit';
+import { redraw } from 'didactics/draw';
+import { COL, figure, guessFirst, slider } from './kit';
+import { INK, inked, LOOK } from './look';
 
 const W = 400;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -37,13 +38,29 @@ export function lastRing(t: number): { year: number; state: RingState } {
 const dateName = (t: number) => `${MONTHS[t % 12]} ${FIRST_YEAR + Math.floor(t / 12)}`;
 
 export const lastRingFigure = figure(['seasons'], (_ctx, t) => {
-  const f = frame(W, 210, 3);
+  const f = LOOK.frame(W, 262, 4);
   const g = svg('g');
-  f.svg.append(g);
   let at = 12; // January 1700
   let sawGrowing = false;
   let sawDormant = false;
-  const RING = 70; // a full ring's width in drawing units
+  const RING = 66; // a full ring's width in drawing units
+  const [top, h] = [40, 104];
+  const [early, late] = ['#ead9ac', '#8d5f35'];
+  const green = LOOK.deep(COL.cambium);
+  const month = (i: number) => 14 + i * 31;
+  // The year of the cambium, under the wood: what it is making, month by month.
+  f.svg.append(
+    svg('rect', { x: month(0), y: 206, width: 372, height: 13, fill: '#ffffff', opacity: 0.5 }),
+    svg('rect', { x: month(SEASON.start), y: 206, width: 31 * (SEASON.lateFrom - SEASON.start), height: 13, fill: early }), svg('rect', { x: month(SEASON.lateFrom), y: 206, width: 31 * (SEASON.end - SEASON.lateFrom), height: 13, fill: late }),
+    svg('rect', { x: month(0), y: 206, width: 372, height: 13, fill: 'none', stroke: INK, 'stroke-width': 1 }),
+    LOOK.soft(month(0), 199, 'cambium rests'), LOOK.ink(month(3), 199, 'early wood', { color: green }), LOOK.ink(month(6), 199, 'late wood', { color: green }), LOOK.soft(386, 199, 'rests', { anchor: 'end' }), g);
+  /** A run of wood `w` wide: rows of cells, wide and thin-walled early, small and thick late. */
+  const wood = (x: number, w: number, kind: 'early' | 'late') => {
+    const [step, wall, color] = kind === 'early' ? [6.8, 0.9, '#b89454'] : [2.9, 1.5, '#5c3817'];
+    let d = '';
+    for (let k = step; k < w - 0.2; k += step) d += `M${(x + k).toFixed(1)},${top}v${h}`;
+    return [svg('rect', { x, y: top, width: w, height: h, fill: kind === 'early' ? early : late }), svg('path', { d: d || 'M0,0', stroke: color, 'stroke-width': wall, opacity: 0.75 })];
+  };
   const paint = () => {
     // Older rings, complete; then 1699 and 1700 as far as they got.
     const rings: { year: number; early: number; late: number }[] = [1696, 1697, 1698].map((year) => ({ year, early: 1, late: 1 }));
@@ -56,39 +73,34 @@ export const lastRingFigure = figure(['seasons'], (_ctx, t) => {
     }
     const parts: SVGElement[] = [];
     let x = 14;
-    const top = 30;
-    const h = 96;
     for (const r of rings) {
-      const ew = RING * 0.62 * r.early;
-      const lw = RING * 0.38 * r.late;
-      parts.push(svg('rect', { x, y: top, width: ew, height: h, fill: COL.early }));
-      x += ew;
-      if (lw > 0) parts.push(svg('rect', { x, y: top, width: lw, height: h, fill: COL.late }));
-      x += lw;
-      parts.push(small(x - (ew + lw) / 2, top + h + 16, String(r.year), { anchor: 'middle', soft: r.year < 1699, bold: r.year >= 1699 }));
+      const [ew, lw] = [RING * 0.62 * r.early, RING * 0.38 * r.late];
+      parts.push(...wood(x, ew, 'early'), ...(lw > 0 ? wood(x + ew, lw, 'late') : []));
+      const mid = x + (ew + lw) / 2;
+      x += ew + lw;
+      parts.push(LOOK.soft(Math.max(mid, 14), top + h + 17, String(r.year), { anchor: 'middle', ...(r.year >= 1699 ? { as: 'name', color: INK } : {}) }));
     }
     if (!open()) {
-      parts.push(svg('rect', { x, y: top, width: RING, height: h, fill: tint(COL.ink, 0.08) }), label(x + RING / 2, top + h / 2 + 6, '?', { anchor: 'middle', bold: true, soft: true }));
+      parts.push(svg('rect', { x, y: top, width: RING, height: h, fill: '#ffffff', opacity: 0.5 }), LOOK.ink(x + RING / 2, top + h / 2 + 10, '?', { anchor: 'middle', as: 'figure', color: green }));
       x += RING;
     }
-    parts.push(svg('rect', { x, y: top - 6, width: 18, height: h + 12, fill: COL.bark, rx: 3 }));
-    parts.push(small(x + 9, top - 12, 'bark', { anchor: 'middle', fill: COL.bark }));
     const last = lastRing(at);
     const said: Record<RingState, string> = {
       none: '',
-      early: `early wood only: the tree stopped growing in early summer ${last.year}.`,
-      late: `early wood and part of the late wood: it stopped in late summer ${last.year}.`,
-      complete: `complete, with its full band of late wood: it stopped while the cambium rested, between autumn ${last.year} and spring ${last.year + 1}.`,
+      early: `early wood only. The tree stopped growing in early summer ${last.year}.`,
+      late: `early wood and part of the late wood. It stopped in late summer ${last.year}.`,
+      complete: `complete, with its full band of late wood. It stopped while the cambium rested, between autumn ${last.year} and spring ${last.year + 1}.`,
     };
-    redraw(g,
-      svg('rect', { x: 12, y: top - 2, width: x - 10, height: h + 4, fill: 'none', stroke: tint(COL.ink, 0.3) }),
-      ...parts,
-      line(14, 168, 386, 168, tint(COL.ink, 0.2), 1),
-      ...MONTHS.map((mo, i) => small(14 + i * 31 + 15, 184, mo, { anchor: 'middle', fill: i >= SEASON.start && i < SEASON.end ? (i < SEASON.lateFrom ? COL.wood : COL.late) : COL.soft, bold: i === at % 12 })),
-      svg('rect', { x: 14 + SEASON.start * 31, y: 162, width: (SEASON.end - SEASON.start) * 31, height: 6, fill: tint(COL.cambium, 0.5) }),
-      ...wrapped(14 + SEASON.start * 31, 158, 'cambium at work', 30, { fill: COL.cambium }),
-      label(14, 204, open() ? `Growth stops: ${dateName(at)}` : 'Killed: 26 January 1700', { bold: true }),
-    );
+    parts.push(
+      inked([[14, top], [80, top + 0.6], [x, top]], INK, 1.4), inked([[14, top + h], [80, top + h - 0.6], [x, top + h]], INK, 1.4),
+      svg('rect', { x, y: top - 3, width: 4, height: h + 6, fill: COL.cambium }),
+      svg('path', { d: `M${x + 4},${top - 5}h15q5,14 0,26t0,26t0,26t0,${h - 68}h-15Z`, fill: COL.bark }), LOOK.ink(x + 26, top + 14, 'bark'),
+      LOOK.ink(14, 24, open() ? `Growth stops: ${dateName(at)}` : 'Killed: 26 January 1700', { as: 'title' }),
+      ...MONTHS.map((mo, i) => LOOK.soft(month(i) + 15.5, 235, mo, { anchor: 'middle', ...(i === at % 12 ? { as: 'name', color: LOOK.deep(COL.quake) } : {}) })),
+      svg('path', { d: `M${month(at % 12) + 15.5},203v19`, stroke: LOOK.deep(COL.quake), 'stroke-width': 3 }));
+    if (!open()) parts.push(LOOK.soft(14, 254, 'The strip shows what the cambium makes, month by month.'));
+    else parts.push(LOOK.soft(14, 254, `The red mark is where the year ${FIRST_YEAR + Math.floor(at / 12)} stopped for this tree.`));
+    redraw(g, ...parts);
     if (!open()) return;
     f.readout.textContent = `Last ring under the bark: ${last.year}, ${said[last.state]}`;
     if (last.state === 'early' || last.state === 'late') sawGrowing = true;

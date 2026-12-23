@@ -1,4 +1,4 @@
-// The colours that always mean the same thing, in every figure and in the
+// The colors that always mean the same thing, in every figure and in the
 // text ([[words|key]]), and the figure kit with them filled in.
 
 import { courseKit } from 'didactics/kit';
@@ -36,7 +36,7 @@ export const COL = {
 } as const;
 export type ColorKey = keyof typeof COL;
 
-/** The slider coloured by a palette key, prose with the palette filled in, and tint for a translucent fill (didactics/kit). */
+/** The slider colored by a palette key, prose with the palette filled in, and tint for a translucent fill (didactics/kit). */
 export const { slider, prose, tint } = courseKit(COL);
 
 /** A number to `d` significant figures, without a run of zeros after the point. */

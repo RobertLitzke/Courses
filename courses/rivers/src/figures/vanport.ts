@@ -3,79 +3,14 @@
 // together or taller raise the flood against them (live, guess first).
 
 import { svg } from 'didactics/dom';
-import { arrow, label, line, redraw, small, still, type P } from 'didactics/draw';
-import { COL, big, figure, frame, guessFirst, player, slider, tint, type FigureFactory } from './kit';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, big, figure, guessFirst, player, slider, type FigureFactory } from './kit';
+import { INK, LOOK, type Pt } from './look';
+import { box, DASH, patch, rule, run, soil } from './pieces';
+import { bowlStill } from './vanport-bowl';
 
 const W = 400;
-const pts = (p: readonly P[]) => p.map((q) => q.join(',')).join(' ');
-
-// ---- The bowl (still) -----------------------------------------------------------------------------------
-
-export const bowlStill = () => {
-  const s = still(W, 300);
-  const parts: SVGElement[] = [];
-  // Plan, north up. The Columbia along the top, the Slough along the bottom.
-  parts.push(
-    svg('rect', { x: 0, y: 0, width: W, height: 172, fill: tint(COL.land, 0.18) }),
-    svg('path', { d: 'M0,10 C120,4 260,18 400,8 L400,42 C260,50 120,36 0,44 Z', fill: tint(COL.water, 0.6) }),
-    label(200, 30, 'Columbia River', { anchor: 'middle', bold: true, fill: COL.salt }),
-    arrow(330, 24, 290, 25, COL.flow, 1.4),
-    svg('path', { d: 'M0,150 C100,142 200,158 400,146 L400,154 C200,166 100,150 0,158 Z', fill: tint(COL.water, 0.6) }),
-    small(330, 168, 'Columbia Slough', { anchor: 'middle', fill: COL.salt }),
-    // The flooded lowland west of the town, already water by late May.
-    svg('path', { d: 'M0,60 L82,58 L76,140 L0,142 Z', fill: tint(COL.water, 0.35) }),
-    small(38, 70, 'flooded', { anchor: 'middle', fill: COL.salt }),
-    small(38, 81, 'lowland', { anchor: 'middle', fill: COL.salt }),
-  );
-  // The town: rows of apartment blocks in the bowl.
-  for (let r = 0; r < 5; r++) for (let c = 0; c < 9; c++) {
-    parts.push(svg('rect', { x: 112 + c * 22, y: 62 + r * 12, width: 15, height: 6, fill: COL.land, opacity: 0.75 }));
-  }
-  parts.push(
-    label(210, 130, 'Vanport', { anchor: 'middle', bold: true }),
-    // The embankments: river dike to the north, road fill to the east, railway fill to the west.
-    line(84, 52, 330, 52, COL.works, 5),
-    small(207, 49 - 1, 'river dike', { anchor: 'middle', fill: COL.works }),
-    line(330, 52, 330, 140, COL.works, 5),
-    small(338, 98, 'road fill', { fill: COL.works }),
-    line(92, 52, 86, 140, COL.works, 5),
-    small(6, 126, 'railway', { fill: COL.works, bold: true }),
-    small(6, 137, 'embankment', { fill: COL.works, bold: true }),
-    line(86, 140, 330, 140, COL.works, 3),
-    // The break.
-    svg('path', { d: 'M82,100 l12,8 M94,100 l-12,8', stroke: COL.bad, 'stroke-width': 2.4 }),
-    small(78, 100, 'broke, 4.17 pm', { anchor: 'end', fill: COL.bad, bold: true }),
-    arrow(60, 110, 106, 108, COL.flow, 1.6),
-    // North arrow.
-    line(380, 120, 380, 96, COL.ink, 1), small(380, 92, 'N', { anchor: 'middle', bold: true }),
-    small(200, 186, 'Plan, not to scale: a town on low ground with an embankment on every side.', { anchor: 'middle', soft: true }),
-  );
-  // Section through the town on 30 May 1948, north to the right.
-  const gy = 262; // the town's streets
-  parts.push(
-    label(8, 206, 'Section, south to north', { bold: true }),
-    svg('rect', { x: 0, y: gy, width: W, height: 300 - gy, fill: tint(COL.land, 0.45) }),
-    svg('polygon', { points: pts([[248, gy], [268, 214], [282, 214], [302, gy]]), fill: COL.works }),
-    small(275, 208, 'dike', { anchor: 'middle', fill: COL.works }),
-    svg('polygon', { points: pts([[288, 226], [W, 226], [W, gy + 18], [302, gy + 18], [302, gy]]), fill: tint(COL.water, 0.6) }),
-    line(288, 226, W, 226, COL.water, 1.6),
-    small(354, 240, 'river in flood', { anchor: 'middle', fill: COL.salt }),
-  );
-  parts.push(line(30, 226, 288, 226, COL.water, 1, { 'stroke-dasharray': '4 3' }), small(34, 222, 'the river\'s level in flood', { fill: COL.salt }));
-  for (let c = 0; c < 4; c++) {
-    const x = 40 + c * 34;
-    parts.push(svg('rect', { x, y: gy - 16, width: 24, height: 16, fill: COL.paper, stroke: COL.ink, 'stroke-width': 0.8 }), svg('polygon', { points: pts([[x - 2, gy - 16], [x + 12, gy - 24], [x + 26, gy - 16]]), fill: COL.land }));
-  }
-  parts.push(
-    line(238, 226, 238, gy, COL.flow, 1),
-    line(234, 226, 242, 226, COL.flow, 1), line(234, gy, 242, gy, COL.flow, 1),
-    small(232, 246, 'river above', { anchor: 'end', fill: COL.flow }),
-    small(232, 256, 'the streets', { anchor: 'end', fill: COL.flow }),
-    small(128, 286, 'apartment blocks, two storeys', { anchor: 'middle', soft: true }),
-  );
-  s.svg.append(...parts);
-  return { node: s.node };
-};
 
 // ---- What a levee does to the flood (live) -------------------------------------------------------------
 
@@ -138,64 +73,60 @@ export const TOWN = -2;
 export const FLOOD_1948 = 28600;
 export const FLOOD_1894 = 35000;
 
+// What it is for: work out that levees close to the bank leave the same flood
+// less room, so it stands higher against them. The chart runs over every
+// distance at the flow and height that are set.
 export const leveeFigure = figure(['squeeze'], (ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 288, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
+  const [blue, works, red] = [COL.water, COL.works, COL.bad].map(deep);
   let q = 8000;
   let spacing = 2000;
   let height = 10;
   let narrow = false;
   let wide = false;
-  // Drawing: x across the valley (metres, 0 at the channel's middle), y height (metres).
+  // Drawing: x across the valley (meters, 0 at the channel's middle), y height (meters).
   const half = 5200;
-  const X = (m: number) => 200 + (m / half) * 196;
-  const Y = (m: number) => 150 - m * 7;
+  const X = (m: number) => 200 + (m / half) * 200;
+  const Y = (m: number) => 116 - m * 4.6;
+  const chart = axes(LOOK, { x: 40, y: 206, w: 340, h: 50, across: { from: 0, to: 3000, marks: [[100, '100 m'], [1000, '1 km'], [2000, '2 km'], [3000, '3 km']] }, up: { from: 0, to: 17, marks: [[0, '0'], [8, '8'], [16, '16 m']] } });
   const paint = () => {
     const fl = leveeFlood(q, spacing, height);
     const c = CHANNEL;
     const bank = c.width / 2;
-    const parts: SVGElement[] = [];
-    // Ground: the floodplain at 0, the channel cut 10 m into it, the town's low ground behind the left levee.
     const lx = bank + spacing;
-    const ground: P[] = [
-      [X(-half), Y(TOWN)], [X(-lx - 300), Y(TOWN)], [X(-lx - 120), Y(0)], [X(-bank), Y(0)], [X(-bank + 120), Y(-c.depth)],
-      [X(bank - 120), Y(-c.depth)], [X(bank), Y(0)], [X(half), Y(0)], [X(half), 214], [X(-half), 214],
-    ];
     const level = fl.stage;
-    // Water: inside the levees up to the stage; behind them too if overtopped (or everywhere with no levees).
-    const wetFrom = height <= 0 || fl.overtopped ? -half : -lx;
-    const wetTo = height <= 0 || fl.overtopped ? half : lx;
-    parts.push(
-      svg('rect', { x: X(wetFrom), y: Y(level), width: X(wetTo) - X(wetFrom), height: Math.max(0, 214 - Y(level)), fill: tint(COL.water, 0.55) }),
-      svg('polygon', { points: pts(ground), fill: tint(COL.land, 0.9) }),
-      line(X(wetFrom), Y(level), X(wetTo), Y(level), COL.water, 1.6),
+    const all = height <= 0 || fl.overtopped;
+    const [from, to] = all ? [-half, half] : [-lx, lx];
+    // Ground: the floodplain at 0, the channel cut into it, the town's low ground behind the left levee.
+    const ground: Pt[] = [[-half, TOWN], [-lx - 300, TOWN], [-lx - 120, 0], [-bank, 0], [-bank + 120, -c.depth], [bank - 120, -c.depth], [bank, 0], [half, 0]].map(([x, z]) => [X(x), Y(z)]);
+    const groundAt = (x: number) => { for (let i = 1; i < ground.length; i++) { const [a, b] = [ground[i - 1], ground[i]]; if (x <= b[0]) return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0] || 1); } return Y(0); };
+    const steps = [level, 0, -5].filter((z, i) => !i || z < level);
+    const seen: Pt[] = [];
+    for (let m = 100; m <= 3000; m += 100) seen.push([m, Math.max(0, stageFor(q, m))]);
+    const held = Math.max(0, stageFor(q, spacing));
+    redraw(g,
+      // The flood in flat steps, then the ground cut out of it.
+      ...steps.map((z) => box(X(from), Y(z), X(to) - X(from), 172 - Y(z), COL.water, { opacity: 0.28 })),
+      ...soil(groundAt, 0, W, 176, { every: 7 }),
+      rule(X(all ? from : Math.max(from, level < 0 ? -bank : from)), Y(level), X(all ? to : Math.min(to, level < 0 ? bank : to)), Y(level), blue, 2.4),
+      ...[0, 1, 2, 3].map((i) => { const x = X(-half + 200 + i * 230); return svg('path', { d: `M${x},${Y(TOWN)}v-9l5,-5l5,5v9z`, fill: '#ffffff', stroke: INK.ink, 'stroke-width': 1.1 }); }),
+      ink(X(-half) + 6, Y(TOWN) + 27, 'town'), soft(X(0), Y(-c.depth) - 26, 'river', { anchor: 'middle', color: INK.ink }),
+      ...(height > 0 ? [-1, 1].map((side) => { const x = X(side * lx); return patch([[x - 9, Y(0)], [x - 3, Y(height)], [x + 3, Y(height)], [x + 9, Y(0)]], COL.works, 1, { stroke: '#ffffff', 'stroke-width': 0.8 }); }) : []),
+      ...(height > 0 ? [ink(X(lx) + (spacing > 1500 ? -12 : 12), Y(height) + (height > 12 ? 18 : 4), 'levee', { anchor: spacing > 1500 ? 'end' : 'start', color: works, edge: LOOK.paper[0] })] : []),
+      ...(fl.open > -c.depth + 0.5 ? [rule(0, Y(fl.open), W, Y(fl.open), INK.ink, 1.1, { ...DASH, opacity: 0.75 }), soft(394, Y(fl.open) - 5, 'with no levees', { anchor: 'end', edge: LOOK.paper[0] })] : []),
+      run([[8, Y(12)], [16, Y(12)], [12, Y(12)], [12, Y(2)], [8, Y(2)], [16, Y(2)]], INK.ink, 1.2), soft(20, Y(7) + 4, '10 m', { edge: LOOK.paper[0] }),
+      ink(392, 21, `${big(q)} m³/s`, { as: 'title', anchor: 'end' }), soft(392, 37, q >= FLOOD_1894 - 500 ? 'about the 1894 flood' : q >= FLOOD_1948 - 500 ? 'about the 1948 flood' : '', { anchor: 'end' }),
+      ...(fl.overtopped ? [ink(X(-lx), Y(height) - 9, 'over the top', { anchor: 'middle', color: red, edge: LOOK.paper[0] })] : []),
+      ink(12, 197, 'How high this flood stands, by how far back the levees are'),
+      ...chart.ground,
+      ...(open() ? [
+        ...(height > 0 ? [chart.curve([[0, height], [3000, height]], works, 1.4, '5 3'), ink(chart.X(3000) - 3, chart.Y(height) + (height > 12 ? 13 : -4), 'top of the levee', { anchor: 'end', color: works, edge: LOOK.paper[0] })] : []),
+        chart.curve(seen, blue), chart.dot(spacing, held, fl.overtopped ? red : blue, 5),
+      ] : [soft(chart.X(1500), chart.Y(7), 'drawn after your guess', { anchor: 'middle' })]),
     );
-    // Houses behind the left levee.
-    for (let i = 0; i < 4; i++) {
-      const x = X(-half + 260 + i * 210);
-      parts.push(svg('rect', { x, y: Y(TOWN) - 12, width: 9, height: 12, fill: COL.paper, stroke: COL.ink, 'stroke-width': 0.7 }));
-    }
-    parts.push(small(X(-half + 120), Y(TOWN) + 14, 'town', { soft: true }));
-    // Levees.
-    if (height > 0) {
-      for (const side of [-1, 1]) {
-        const x = side * lx;
-        parts.push(svg('polygon', { points: pts([[X(x) - 9, Y(0)], [X(x) - 3, Y(height)], [X(x) + 3, Y(height)], [X(x) + 9, Y(0)]]), fill: COL.works }));
-      }
-    }
-    // The open-floodplain stage for comparison: a dashed line.
-    parts.push(
-      line(X(-half), Y(fl.open), X(half), Y(fl.open), COL.water, 1, { 'stroke-dasharray': '4 3' }),
-      small(X(half) - 2, Y(fl.open) - 3, 'no levees', { anchor: 'end', fill: COL.water }),
-      // Scale bar for height.
-      line(10, Y(0), 10, Y(10), COL.soft, 1), line(6, Y(0), 14, Y(0), COL.soft, 1), line(6, Y(10), 14, Y(10), COL.soft, 1),
-      small(16, Y(5) + 3, '10 m', { soft: true }),
-      label(390, 16, `${big(q)} m³/s`, { anchor: 'end', bold: true }),
-      small(390, 28, q >= FLOOD_1894 - 500 ? 'about the 1894 flood' : q >= FLOOD_1948 - 500 ? 'about the 1948 flood' : '', { anchor: 'end', soft: true }),
-    );
-    if (fl.overtopped) parts.push(small(X(-lx), Y(height) - 6, 'over the top', { anchor: 'middle', fill: COL.bad, bold: true }));
-    redraw(g, ...parts);
     if (!open()) return;
     const above = level - TOWN;
     f.readout.textContent = height <= 0

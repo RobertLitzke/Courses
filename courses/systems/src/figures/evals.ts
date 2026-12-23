@@ -4,9 +4,11 @@
 // the split of frames, drives and places between training and evaluation.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { COL, figure, frame, guessFirst, named, pick, slider, tint } from './kit';
+import { key, panel } from './board-art';
+import { COL, figure, guessFirst, named, pick, slider, tint, type ColorKey } from './kit';
+import { deep, LOOK, TONE } from './look';
 
 // ---------------------------------------------------------------------------
 // Slices, noise and the gate.
@@ -56,7 +58,7 @@ const pct = (v: number) => (v < 0.01 ? `${(v * 100).toFixed(1)}%` : `${Math.roun
 const count = (n: number) => Math.round(n).toLocaleString('en-US');
 
 const SAY: Record<Verdict, string> = { worse: 'clearly worse', unclear: "can't tell", fine: 'no worse than 1 point' };
-const HUE: Record<Verdict, string> = { worse: COL.error, unclear: COL.soft, fine: COL.good };
+const HUE: Record<Verdict, ColorKey> = { worse: 'error', unclear: 'soft', fine: 'good' };
 
 // ---------------------------------------------------------------------------
 // Splitting by frame, drive or place.
@@ -112,17 +114,13 @@ export function splitScore(test: boolean[][]): SplitScore {
 
 export const FIGS = {
   'evals-slices': figure(['caught'], (_ctx, t) => {
-    const W = 600;
-    const H = 214;
-    const f = frame(W, H, 3);
+    const f = LOOK.frame(400, 256, 4);
     const g = svg('g');
     f.svg.append(g);
-    f.readout.style.whiteSpace = 'pre-line';
     const o = { share: 0.01, n: 200, change: -0.03, paired: true };
     let open = false;
-    // The number line: −8 to +4 points.
-    const X0 = 250;
-    const X1 = W - 20;
+    // The number line, −8 to +4 points.
+    const [X0, X1, top, floor] = [18, 382, 36, 216];
     const X = (v: number) => X0 + ((Math.max(-0.08, Math.min(0.04, v)) + 0.08) / 0.12) * (X1 - X0);
     const paint = () => {
       const all = overallChange(o.share, o.change);
@@ -130,26 +128,26 @@ export const FIGS = {
         { name: `Most driving, ${pct(1 - o.share)} of it`, sub: `${count(COMMON_N)} examples`, change: COMMON_GAIN, n: COMMON_N },
         { name: `Cyclists at night, ${pct(o.share)} of it`, sub: `${count(o.n)} examples`, change: o.change, n: o.n },
       ];
-      const parts: SVGElement[] = [];
-      parts.push(label(14, 22, `Overall, weighted to real driving: ${all >= 0 ? '+' : '−'}${Math.abs(all * 100).toFixed(2)} points, so the new model ${all > 0 ? 'looks better' : 'looks worse'}`, { bold: true, fill: all > 0 ? COL.good : COL.error }));
-      parts.push(line(14, 36, W - 14, 36, COL.grid, 1));
+      const parts: SVGElement[] = [panel(X0, top, X1 - X0, floor - top)];
       for (const v of [-0.08, -0.06, -0.04, -0.02, 0, 0.02, 0.04]) {
-        parts.push(line(X(v), 50, X(v), 170, v === 0 ? COL.ink : COL.grid, v === 0 ? 1.2 : 1), small(X(v), 186, `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v * 100)}`, { anchor: 'middle', soft: true }));
+        parts.push(line(X(v), top, X(v), floor, TONE.ink, v === 0 ? 1.6 : 0.8, { opacity: v === 0 ? 0.8 : 0.18 }), LOOK.soft(X(v), floor + 17, `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v * 100)}`, { anchor: 'middle' }));
       }
-      parts.push(line(X(-MARGIN), 50, X(-MARGIN), 170, COL.error, 1, { 'stroke-dasharray': '4 3', opacity: 0.6 }));
-      parts.push(small(X(-MARGIN) - 3, 60, 'allowed: 1 point worse', { anchor: 'end', fill: COL.error }));
-      parts.push(small(X1, 204, 'change in accuracy, points (95% interval)', { anchor: 'end', soft: true }));
+      // Worse than the margin: where a protected slice may not be.
+      parts.push(svg('rect', { x: X0, y: top, width: X(-MARGIN) - X0, height: floor - top, fill: COL.error, opacity: 0.07 }), line(X(-MARGIN), top - 6, X(-MARGIN), floor, COL.error, 1.3, { 'stroke-dasharray': '5 4' }),
+        LOOK.ink(X(-MARGIN) - 6, 28, 'allowed: 1 point worse', { anchor: 'end', color: deep('error') }), LOOK.soft(X(0) + 4, 28, 'better, points'), LOOK.soft(X1, 252, 'change in accuracy, points, with its 95% interval', { anchor: 'end' }));
       const verdicts: Verdict[] = [];
+      const mark = (y: number, change: number, half: number, hue: ColorKey, name: string, sub: string, say: string) => parts.push(
+        LOOK.ink(X0 + 8, y, name, { edge: '#f0f5f9' }), LOOK.soft(X0 + 8, y + 14, sub, { edge: '#f0f5f9' }), LOOK.ink(X1 - 6, y, say, { anchor: 'end', color: deep(hue), edge: '#f0f5f9' }),
+        ...(half ? [svg('rect', { x: X(change - half), y: y + 21, width: Math.max(2, X(change + half) - X(change - half)), height: 13, fill: tint(COL[hue], 0.34), stroke: COL[hue], 'stroke-width': 1.3 })] : []),
+        svg('circle', { cx: X(change), cy: y + 27.5, r: 5, fill: COL[hue], stroke: '#ffffff', 'stroke-width': 1.4 }));
       rows.forEach((r, i) => {
-        const y = 92 + i * 50;
         const half = halfWidth(r.n, r.change, o.paired);
         const v = verdictOf(r.change, half);
         verdicts.push(v);
-        const hue = HUE[v];
-        parts.push(label(14, y, r.name, { size: 'note', bold: true }), small(14, y + 14, `${r.sub}, ${SAY[v]}`, { fill: hue }));
-        parts.push(svg('rect', { x: X(r.change - half), y: y - 8, width: Math.max(2, X(r.change + half) - X(r.change - half)), height: 14, rx: 7, fill: tint(hue, 0.35), stroke: hue }));
-        parts.push(svg('circle', { cx: X(r.change), cy: y - 1, r: 4, fill: hue }));
+        const hidden = i === 1 && !open;
+        mark(top + 18 + i * 60, r.change, hidden ? 0 : half, hidden ? 'soft' : HUE[v], r.name, r.sub, hidden ? 'what does the gate see?' : SAY[v]);
       });
+      mark(top + 138, all, 0, all > 0 ? 'good' : 'error', 'Overall, weighted to real driving', `${all >= 0 ? '+' : '−'}${Math.abs(all * 100).toFixed(2)} points`, all > 0 ? 'looks better' : 'looks worse');
       redraw(g, ...parts);
       const slice = verdicts[1];
       const gate = slice === 'worse' ? 'The gate blocks the release: a protected slice is clearly worse.' : slice === 'unclear' ? "The gate can't see this slice: its interval is wider than any change that matters." : 'The gate passes the release: every protected slice is no worse than the margin.';
@@ -157,7 +155,7 @@ export const FIGS = {
         `Overall ${all >= 0 ? '+' : '−'}${Math.abs(all * 100).toFixed(2)} points; most driving ${pts(COMMON_GAIN)}; cyclists at night ${pts(o.change)}.`,
         gate,
         o.paired ? 'Paired: both models scored on the same examples.' : 'Separate scores: each model\'s noise counted on its own.',
-      ].join('\n');
+      ].join(' ');
       if (open && all > 0 && o.change <= -0.02 && slice === 'worse' && o.share <= 0.02) t.done();
     };
     const share = slider('Slice share of real driving', { min: 0.005, max: 0.2, scale: 'log', value: o.share, show: pct, onInput: (v) => { o.share = v; paint(); }, color: 'request' });
@@ -178,35 +176,35 @@ export const FIGS = {
   }),
 
   'evals-split': figure(['split'], (_ctx, t) => {
-    const W = 560;
-    const H = 230;
-    const f = frame(W, H, 2);
+    const f = LOOK.frame(400, 292, 4);
     const g = svg('g');
     f.svg.append(g);
     let split: Split = 'frame';
     const paint = () => {
       const test = heldOut(split);
       const s = splitScore(test);
-      const parts: SVGElement[] = [];
-      const cw = 22;
-      const ch = 16;
-      const x0 = 96;
-      parts.push(label(14, 16, 'Ten drives, a frame a second (16 shown each)', { size: 'note', bold: true }));
+      const [x0, cw, ch] = [118, 16.9, 17.4];
+      const parts: SVGElement[] = [LOOK.ink(12, 20, 'Ten drives'), LOOK.soft(388, 20, 'one square a frame, a second apart', { anchor: 'end' })];
       test.forEach((row, d) => {
-        const y = 26 + d * (ch + 2);
-        parts.push(small(14, y + 12, `Drive ${d + 1}, place ${placeOf(d)}`));
-        row.forEach((held, i) => {
-          parts.push(svg('rect', { x: x0 + i * cw, y, width: cw - 3, height: ch, rx: 2, fill: held ? COL.request : tint(COL.data, 0.3) }));
-        });
+        const y = 28 + d * ch;
+        parts.push(LOOK.soft(12, y + 12, `Drive ${d + 1}, place ${placeOf(d)}`));
+        row.forEach((held, i) => parts.push(svg('rect', { x: x0 + i * cw, y, width: cw - 2.4, height: ch - 3, fill: held ? COL.request : '#c3bcdd' })));
       });
-      const ky = 26 + DRIVES * (ch + 2) + 10;
-      parts.push(svg('rect', { x: x0, y: ky - 9, width: 12, height: 12, fill: tint(COL.data, 0.3) }), small(x0 + 16, ky + 1, 'trains the model'));
-      parts.push(svg('rect', { x: x0 + 130, y: ky - 9, width: 12, height: 12, fill: COL.request }), small(x0 + 146, ky + 1, 'held out to evaluate it'));
+      parts.push(...key(12, 222, 'trains the model', '#c3bcdd'), ...key(142, 222, 'held out to evaluate it', COL.request));
+      // The score this split reports, against the score on streets it has never seen.
+      const X = (v: number) => 30 + ((v - 0.84) / 0.14) * 340;
+      const y = 262;
+      const close = s.measured - s.truth < 0.02;
+      parts.push(line(30, y, 370, y, TONE.ink, 1.3), ...[0.84, 0.88, 0.92, 0.96].flatMap((v) => [line(X(v), y, X(v), y + 5, TONE.ink, 1.3), LOOK.soft(X(v), y + 19, `${Math.round(v * 100)}%`, { anchor: 'middle' })]));
+      if (!close) parts.push(line(X(s.truth), y, X(s.measured), y, COL.error, 5, { opacity: 0.45 }));
+      parts.push(
+        svg('circle', { cx: X(s.truth), cy: y, r: 6, fill: COL.good, stroke: '#ffffff', 'stroke-width': 1.4 }), LOOK.ink(X(s.truth) + (close ? 12 : -10), y - 12, close ? 'on new streets, and as measured: 86%' : 'on new streets', { color: deep('good'), anchor: close ? 'start' : 'middle' }),
+        ...(close ? [svg('circle', { cx: X(s.measured), cy: y, r: 9, fill: 'none', stroke: COL.request, 'stroke-width': 2.6 })] : [svg('circle', { cx: X(s.measured), cy: y, r: 6, fill: COL.request, stroke: '#ffffff', 'stroke-width': 1.4 }), LOOK.ink(X(s.measured) < 250 ? X(s.measured) - 12 : Math.min(388, X(s.measured) + 40), y - 12, `measured: ${(s.measured * 100).toFixed(1)}%`, { color: deep('request'), anchor: X(s.measured) < 250 ? 'start' : 'end' })]));
       redraw(g, ...parts);
       f.readout.textContent = [
         `Measured on the held-out frames: ${(s.measured * 100).toFixed(1)}%. On drives through places it has never seen: ${(s.truth * 100).toFixed(0)}%.`,
         split === 'frame' ? `${Math.round(s.twins * 100)}% of held-out frames have the frame one second before or after them in training.` : split === 'drive' ? 'No frame has a twin in training, but every held-out place was also driven in training.' : 'Nothing held out shares a drive or a place with training, so the score is what a new street would see.',
-      ].join('\n');
+      ].join(' ');
       if (split === 'place') t.done();
     };
     const by = named(pick(['By frame', 'By drive', 'By place'], 0, (i) => { split = (['frame', 'drive', 'place'] as const)[i]; paint(); }), 'Hold out:');

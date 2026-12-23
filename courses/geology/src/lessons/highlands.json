@@ -58,7 +58,7 @@
         {
           "type": "interactive_diagram",
           "id": "magma-ocean",
-          "caption": "A column through the Moon's magma ocean, from the surface to its floor. Minerals form in the order and amounts estimated for the lunar ocean, simplified; each crystal sinks or floats by its density against the melt's.",
+          "caption": "A column through the Moon's magma ocean, from the surface to its floor. Minerals form in the order and amounts estimated for the lunar ocean, simplified; each crystal sinks or floats by its density against the melt's. The scale at the right compares those densities.",
           "task": "Cool the ocean until a white crust forms at the real melt density",
           "goal": "crust",
           "aspect_ratio": 1.82

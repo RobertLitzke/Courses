@@ -3,8 +3,12 @@
 // half Moon, where a small error in an angle is a large error in a distance.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, polyline, redraw, small, type P } from 'didactics/draw';
-import { big, COL, figure, frame, guessFirst, sig, slider } from './kit';
+import { line, redraw, type P } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { pathOf } from '../../../../models/diagram-art/src/lines';
+import { tip, wedge } from './atlas';
+import { big, COL, figure, guessFirst, sig, slider } from './kit';
+import { BRASS, edge, INKS, LOOK, orb, sunHalo } from './look';
 
 const W = 400;
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -19,57 +23,60 @@ export const roundAngle = (km: number, around: number) => (360 * km) / around;
 
 // ---- Measuring the Earth --------------------------------------------------------------
 
+// What it is for: working out that one shadow angle fixes the size of the Earth,
+// because the angle at the stick is the angle between the cities at the center.
 export const shadowFigure = figure(['matched'], (_ctx, t) => {
-  const f = frame(W, 250, 3);
+  const H = 306;
+  const f = LOOK.frame(W, H, 6);
   const g = svg('g');
-  f.svg.append(g);
+  /** The whole Earth, small, with the cities' share of it. */
+  const [ex, ey, er] = [112, 238, 50];
+  f.svg.append(
+    svg('path', { d: Array.from({ length: 14 }, (_, i) => `M${24 + i * 27},34V${H}`).join(''), stroke: COL.light, 'stroke-width': 1, opacity: 0.55 }),
+    ...Array.from({ length: 14 }, (_, i) => tip(24 + i * 27, 46, 90, COL.light, 4.5)),
+    LOOK.ink(14, 22, 'Sunlight at noon, in parallel rays', { as: 'title' }), g,
+  );
   let around = 20000;
   const paint = () => {
     const a = roundAngle(APART, around);
     const th = rad(a);
     // Syene at the top of the circle; the arc to Alexandria is drawn about 250 units long.
     const R = 125 / Math.sin(th / 2);
-    const sy: P = [80, 70];
+    const sy: P = [78, 110];
     const c: P = [sy[0], sy[1] + R];
     const at = (u: number): P => [c[0] + R * Math.sin(u), c[1] - R * Math.cos(u)];
     const al = at(th);
     const arc: P[] = [];
-    for (let k = -8; k <= 48; k++) arc.push(at((k / 40) * th));
-    const stick = 30;
-    const out = (p: P, u: number, len: number): P => [p[0] + len * Math.sin(u), p[1] - len * Math.cos(u)];
-    const alTop = out(al, th, stick);
+    for (let k = -14; k <= 56; k++) arc.push(at((k / 40) * th));
+    const stick = 56;
+    const top: P = [al[0] + stick * Math.sin(th), al[1] - stick * Math.cos(th)];
     // The shadow: where the Sun's (vertical) ray past the stick's top meets the ground, along the tangent.
-    const shadowLen = stick * Math.tan(th);
-    const shadowEnd: P = [al[0] + shadowLen * Math.cos(th), al[1] + shadowLen * Math.sin(th)];
-    const parts: SVGElement[] = [svg('rect', { width: W, height: 250, fill: COL.paper })];
-    for (let x = 30; x <= 390; x += 26) parts.push(line(x, 0, x, 250, COL.light, 1, { opacity: 0.35 }));
-    parts.push(
-      small(392, 14, 'Sunlight, in parallel rays', { anchor: 'end', fill: COL.light, bold: true }),
-      polyline(arc, COL.earth, 3),
+    const long = stick * Math.tan(th);
+    const end: P = [al[0] + long * Math.cos(th), al[1] + long * Math.sin(th)];
+    redraw(g,
+      svg('path', { d: `${pathOf(arc)}L420,${H}L-20,${H}Z`, fill: '#c3d6e6' }),
+      svg('path', { d: pathOf(arc), fill: 'none', stroke: COL.earth, 'stroke-width': 3 }),
+      line(sy[0], sy[1], sy[0], sy[1] - stick, INKS.ink, 4),
+      LOOK.ink(sy[0], sy[1] + 22, 'Syene', { anchor: 'middle' }), LOOK.soft(sy[0], sy[1] + 37, 'no shadow', { anchor: 'middle' }),
+      line(al[0], al[1], end[0], end[1], INKS.ink, 6, { opacity: 0.6 }),
+      wedge(top[0], top[1], 42, 180, 180 + a, COL.light, 0.75),
+      line(al[0], al[1], top[0], top[1], INKS.ink, 4),
+      line(top[0], top[1], end[0], end[1], BRASS, 1.8),
+      LOOK.ink(Math.min(al[0], 340), al[1] + 24, 'Alexandria', { anchor: 'middle' }),
+      LOOK.ink(Math.min(al[0], 340), al[1] + 40, `shadow at ${sig(a, 2)}°`, { anchor: 'middle', color: BRASS }),
+      LOOK.soft(Math.min(al[0], 340), al[1] + 55, `measured: ${ALEX_ANGLE}°`, { anchor: 'middle' }),
+      LOOK.ink((sy[0] + al[0]) / 2, sy[1] - 16, `${big(APART)} km apart`, { anchor: 'middle', edge: LOOK.paper[0] }),
+      // The same angle at the center of the whole Earth.
+      svg('circle', { cx: ex, cy: ey, r: er, fill: '#e4edf5', stroke: COL.earth, 'stroke-width': 1.8 }),
+      wedge(ex, ey, er, 0, a, COL.light, 0.75),
+      svg('circle', { cx: ex, cy: ey, r: 2.6, fill: INKS.ink }),
+      LOOK.ink(ex + er + 14, ey - 8, `${sig(a, 2)}° at the center, too:`),
+      LOOK.ink(ex + er + 14, ey + 8, `1/${sig(360 / a, 2)} of the way round`),
+      LOOK.soft(ex + er + 14, ey + 24, `${big(around)} km in all`),
     );
-    // Lines to the centre, when the centre is near enough to draw.
-    if (c[1] < 600) {
-      parts.push(
-        line(sy[0], sy[1], c[0], c[1], COL.soft, 1, { 'stroke-dasharray': '4 4' }),
-        line(al[0], al[1], c[0], c[1], COL.soft, 1, { 'stroke-dasharray': '4 4' }),
-      );
-      if (c[1] < 240) parts.push(small(c[0] + 6, c[1] - 6, `${sig(a, 2)}° at the centre`, { soft: true }), svg('circle', { cx: c[0], cy: c[1], r: 2.5, fill: COL.soft }));
-    }
-    parts.push(
-      line(sy[0], sy[1], sy[0], sy[1] - stick, COL.ink, 3),
-      note(sy[0], sy[1] + 18, 'Syene', { anchor: 'middle', bold: true }),
-      small(sy[0], sy[1] + 30, 'no shadow', { anchor: 'middle', soft: true }),
-      line(al[0], al[1], alTop[0], alTop[1], COL.ink, 3),
-      line(alTop[0], alTop[1], shadowEnd[0], shadowEnd[1], COL.light, 1.5, { 'stroke-dasharray': '3 2' }),
-      line(al[0], al[1], shadowEnd[0], shadowEnd[1], COL.ink, 5, { opacity: 0.55 }),
-      note(Math.min(al[0], 370), al[1] + 20, 'Alexandria', { anchor: 'middle', bold: true }),
-      small(Math.min(al[0], 370), al[1] + 32, `shadow at ${sig(a, 2)}°`, { anchor: 'middle', soft: true }),
-      small((sy[0] + al[0]) / 2, Math.min(sy[1], al[1]) - 40, `${big(APART)} km apart`, { anchor: 'middle' }),
-    );
-    redraw(g, ...parts);
     const close = Math.abs(a - ALEX_ANGLE) < 0.2;
     f.readout.textContent = close
-      ? `An Earth ${big(around)} km round puts Alexandria ${sig(a, 2)}° around the curve from Syene, a fiftieth of a circle, and the stick's shadow leans ${sig(a, 2)}°, as measured. Eratosthenes's answer, 250,000 stadia, is within a few per cent of this if a stadion was about 160 m.`
+      ? `An Earth ${big(around)} km round puts Alexandria ${sig(a, 2)}° around the curve from Syene, a fiftieth of a circle, and the stick's shadow leans ${sig(a, 2)}°, as measured. Eratosthenes's answer, 250,000 stadia, is within a few percent of this if a stadion was about 160 m.`
       : `On an Earth ${big(around)} km round, ${big(APART)} km of ground is ${sig(a, 2)}° of the circle, so the Sun's parallel rays meet the Alexandria stick ${sig(a, 2)}° off its length. The measured shadow was ${ALEX_ANGLE}°: ${a > ALEX_ANGLE ? 'make the Earth bigger' : 'make the Earth smaller'}.`;
     if (close && t.goal === 'matched') t.done();
   };
@@ -95,58 +102,49 @@ export const flatAngle = (km: number, h: number) => deg(Math.atan(km / h));
 /** The angle measured at a place: the real Earth is round, about 40,000 km. */
 export const measured = (km: number) => roundAngle(km, 40000);
 
+// What it is for: working out that two shadows can't tell a round Earth from a
+// flat one with a near Sun, and that a third, farther north, can.
 export const flatFigure = figure(['ruled-out'], (_ctx, t) => {
-  const f = frame(W, 250, 3);
+  const H = 292;
+  const f = LOOK.frame(W, H, 5);
   const g = svg('g');
-  f.svg.append(g);
+  const gy = 246;
+  /** The scene: 1 unit is 40 km both ways, so the slants are true. */
+  const gx = (km: number) => 28 + km / 40;
+  const c = axes(LOOK, { x: 222, y: 58, w: 154, h: 188, across: { from: 0, to: 5000, marks: [0, 2500, [5000, '5,000']], name: 'km north of Syene' }, up: { from: 0, to: 45, marks: [0, [15, '15°'], [30, '30°'], [45, '45°']] } });
+  f.svg.append(
+    svg('clipPath', { id: 'flat-scene' }, svg('rect', { x: 0, y: 34, width: 182, height: gy - 34 })),
+    svg('clipPath', { id: 'flat-chart' }, svg('rect', { x: 222, y: 54, width: 154, height: 192 })),
+    LOOK.ink(14, 24, 'Flat Earth, near Sun', { as: 'title' }), LOOK.ink(206, 24, 'Noon shadow angle', { as: 'title' }),
+    line(206, 38, 226, 38, INKS.ink, 2.4), LOOK.soft(231, 42, 'measured'), line(296, 38, 316, 38, LOOK.deep(COL.model), 2.4, { 'stroke-dasharray': '5 3' }), LOOK.soft(321, 42, 'flat Earth'),
+    svg('rect', { x: 14, y: gy, width: 168, height: 5, fill: COL.earth }),
+    LOOK.soft(gx(0), gy + 20, 'Syene', { anchor: 'middle' }),
+    ...c.ground, g,
+  );
   let h = 2000;
   let third = 800;
   let fitted = false;
   const paint = () => {
-    const parts: SVGElement[] = [svg('rect', { width: W, height: 250, fill: COL.paper })];
-    // The scene: 1 unit = 40 km.
-    const gx = (km: number) => 24 + km / 40;
-    const gy = 222;
-    const sunY = Math.max(16, gy - h / 40);
-    parts.push(
-      line(14, gy, 150, gy, COL.earth, 3),
-      svg('circle', { cx: gx(0), cy: sunY, r: 8, fill: COL.sun }),
-      small(gx(0) + 12, sunY + 4, h / 40 > gy - 16 ? `Sun ${big(h)} km up (off the top)` : `Sun ${big(h)} km up`, { fill: COL.sun, bold: true }),
-      small(14, gy + 16, 'Flat Earth, near Sun', { bold: true }),
+    const rose = LOOK.deep(COL.model);
+    const sunY = gy - h / 40;
+    const seen = sunY > 46;
+    const stick = (km: number, color: string) => [
+      line(gx(0), sunY, gx(km) + (km / h) * 14, gy, COL.light, 1.8, { 'clip-path': 'url(#flat-scene)' }),
+      line(gx(km), gy, gx(km), gy - 14, color, 4),
+    ];
+    const kms = Array.from({ length: 101 }, (_, i) => i * 50);
+    redraw(g,
+      ...stick(0, INKS.ink), ...stick(APART, INKS.ink), ...stick(third, rose),
+      ...(seen
+        ? [sunHalo(gx(0), sunY, 8), svg('circle', { cx: gx(0), cy: sunY, r: 8, fill: COL.sun, stroke: INKS.ink, 'stroke-width': 0.8 }), LOOK.ink(gx(0) + 20, sunY - 4, `Sun, ${big(h)} km up`, { edge: LOOK.paper[0] })]
+        : [tip(gx(0), 38, -90, COL.sun, 9), LOOK.ink(gx(0) + 14, 50, `Sun, ${big(h)} km up`, { edge: LOOK.paper[0] }), LOOK.soft(gx(0) + 14, 65, 'off the top', { edge: LOOK.paper[0] })]),
+      LOOK.soft(third > 1500 ? gx(third) : gx(third) + 14, third > 1500 ? gy + 20 : gy + 20, 'third stick', { anchor: third > 1500 ? 'middle' : 'start', color: rose }),
+      svg('g', { 'clip-path': 'url(#flat-chart)' }, c.curve(kms.map((km) => [km, measured(km)]), INKS.ink), c.curve(kms.map((km) => [km, flatAngle(km, h)]), rose, 2.4, '6 4')),
+      line(c.X(third), c.Y(measured(third)), c.X(third), c.Y(Math.min(45, flatAngle(third, h))), rose, 1.8),
+      c.dot(APART, ALEX_ANGLE, INKS.ink), c.dot(third, measured(third), INKS.ink),
+      ...(flatAngle(third, h) <= 45 ? [svg('circle', { cx: c.X(third), cy: c.Y(flatAngle(third, h)), r: 5, fill: '#ffffff', stroke: rose, 'stroke-width': 2 })] : []),
+      LOOK.soft(c.X(APART) + 8, c.Y(ALEX_ANGLE) + 15, 'Alexandria', { edge: LOOK.paper[0] }),
     );
-    const stickAt = (km: number, color: string) => {
-      const x = gx(km);
-      parts.push(line(gx(0), sunY, x, gy - 10, COL.light, 1, { opacity: 0.8 }), line(x, gy, x, gy - 10, color, 3));
-    };
-    stickAt(0, COL.ink);
-    stickAt(APART, COL.ink);
-    stickAt(third, COL.model);
-    // The chart: shadow angle against distance north of Syene.
-    const cx = (km: number) => 196 + (km / 5000) * 190;
-    const cy = (a: number) => 214 - (a / 45) * 180;
-    parts.push(
-      line(196, 214, 386, 214, COL.ink, 1), line(196, 214, 196, 30, COL.ink, 1),
-      small(291, 236, 'km north of Syene', { anchor: 'middle' }),
-      small(200, 26, 'Noon shadow angle', { bold: true }),
-      ...[0, 15, 30, 45].map((a) => small(192, cy(a) + 4, `${a}°`, { anchor: 'end', soft: true })),
-      ...[0, 2500, 5000].map((km) => small(cx(km), 226, big(km), { anchor: 'middle', soft: true })),
-    );
-    const roundLine: P[] = [];
-    const flatLine: P[] = [];
-    for (let km = 0; km <= 5000; km += 50) {
-      if (measured(km) <= 46) roundLine.push([cx(km), cy(measured(km))]);
-      if (flatAngle(km, h) <= 46) flatLine.push([cx(km), cy(flatAngle(km, h))]);
-    }
-    parts.push(
-      polyline(roundLine, COL.seen, 2),
-      polyline(flatLine, COL.model, 2, { 'stroke-dasharray': '5 3' }),
-      small(cx(3600), cy(measured(3600)) - 6, 'measured', { anchor: 'end' }),
-      small(cx(4400), Math.max(44, cy(flatAngle(4400, h)) + 14), 'flat, near Sun', { anchor: 'middle', fill: COL.model }),
-      svg('circle', { cx: cx(APART), cy: cy(ALEX_ANGLE), r: 4, fill: COL.seen }),
-      svg('circle', { cx: cx(third), cy: cy(measured(third)), r: 4, fill: COL.seen }),
-      svg('circle', { cx: cx(third), cy: cy(flatAngle(third, h)), r: 4, fill: 'none', stroke: COL.model, 'stroke-width': 2 }),
-    );
-    redraw(g, ...parts);
     const alex = flatAngle(APART, h);
     fitted = Math.abs(alex - ALEX_ANGLE) < 0.3;
     const place = PLACES.reduce((b, p) => (Math.abs(p.km - third) < Math.abs(b.km - third) ? p : b));
@@ -183,37 +181,48 @@ export const flatFigure = figure(['ruled-out'], (_ctx, t) => {
 /** How many times farther the Sun is than the Moon, if the angle between them at half Moon is `a` degrees. */
 export const sunFarther = (a: number) => 1 / Math.cos(rad(a));
 
+// What it is for: working out why this angle is so hard to use: near 90° the
+// two lines of sight are almost parallel, and a hair's difference sends the
+// Sun twenty times farther.
 export const halfMoonFigure = figure(['true-angle'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const H = 274;
+  const f = LOOK.frame(W, H, 6);
   const g = svg('g');
-  f.svg.append(g);
+  const [x, my, ey] = [48, 72, 130];
+  /** The scale: Moon distances along the foot. */
+  const at = (n: number) => 14 + (n / 600) * 372;
+  f.svg.append(
+    LOOK.ink(14, 24, 'At half Moon, the angles as they are', { as: 'title' }),
+    line(x, my, x, ey, INKS.ink, 1.8),
+    svg('path', { d: `M${x},${my + 14}h14v-14`, fill: 'none', stroke: INKS.soft, 'stroke-width': 1.2 }),
+    LOOK.ink(14, 178, 'So the Sun is this far off'),
+    edge(14, 386, 208, 31), ...[0, 100, 200, 300, 400, 500, 600].map((n) => LOOK.soft(at(n), 231, String(n), { anchor: n === 0 ? 'start' : n === 600 ? 'end' : 'middle' })),
+    LOOK.soft(386, 248, 'times as far as the Moon', { anchor: 'end' }),
+    line(at(19), 204, at(19), 216, LOOK.deep(COL.planet), 2.4), LOOK.soft(at(19) - 4, 248, 'Aristarchus: 19', { color: LOOK.deep(COL.planet) }), svg('path', { d: `M${at(19)},217V237`, stroke: LOOK.deep(COL.planet), 'stroke-width': 1 }),
+    g, LOOK.soft(14, 266, 'The Earth, the Moon and the Sun are drawn too large.'),
+  );
   let a = 87;
   const paint = () => {
     const n = sunFarther(a);
-    const e: P = [40, 180];
-    const m: P = [40, 60];
-    // The Sun's distance from the Moon, squeezed: 1 to 1000 Moon distances over the width.
-    const sx = 40 + (Math.log10(n) / 3) * 330;
-    const s: P = [Math.max(80, sx), 60];
-    const parts: SVGElement[] = [svg('rect', { width: W, height: 220, fill: COL.paper })];
-    parts.push(
-      line(e[0], e[1], m[0], m[1], COL.ink, 1.5),
-      line(m[0], m[1], s[0], s[1], COL.light, 1.5),
-      line(e[0], e[1], s[0], s[1], COL.ink, 1.5, { 'stroke-dasharray': '5 3' }),
-      polyline([[m[0], m[1] + 12], [m[0] + 12, m[1] + 12], [m[0] + 12, m[1]]], COL.soft, 1),
-      svg('circle', { cx: e[0], cy: e[1], r: 9, fill: COL.earth }),
-      note(e[0] + 14, e[1] + 18, 'Earth', { bold: true }),
-      // The half Moon: lit on the side facing the Sun.
-      svg('circle', { cx: m[0], cy: m[1], r: 8, fill: '#3a3a44' }),
-      svg('path', { d: `M${m[0]},${m[1] - 8} A8,8 0 0 1 ${m[0]},${m[1] + 8} Z`, fill: '#f2efe6' }),
-      note(m[0] - 4, m[1] - 16, 'half Moon', { bold: true }),
-      svg('circle', { cx: s[0], cy: s[1], r: 14, fill: COL.sun }),
-      note(s[0], s[1] - 22, 'Sun', { anchor: 'middle', bold: true }),
-      small(m[0] + 18, m[1] + 26, 'a right angle at the Moon', { soft: true }),
-      label(e[0] + 26, e[1] - 30, `${a.toFixed(2)}°`, { bold: true }),
-      small(200, 210, 'Not to scale: the Sun’s distance is squeezed so it fits.', { anchor: 'middle', soft: true }),
+    // True angles: where the Earth's line of sight meets the Moon's, if that is on the page.
+    const sx = x + (ey - my) * Math.tan(rad(a));
+    const near = sx < 372;
+    const right = near ? sx : 392;
+    const ry = ey - (right - x) / Math.tan(rad(a));
+    const m = at(Math.min(600, n));
+    redraw(g,
+      wedge(x, ey, 34, 0, a, COL.light, 0.4),
+      line(x, my, right, my, BRASS, 1.8),
+      line(x, ey, right, ry, BRASS, 1.8, { 'stroke-dasharray': '7 4' }),
+      ...(near ? [sunHalo(sx, my, 10), svg('circle', { cx: sx, cy: my, r: 10, fill: COL.sun, stroke: INKS.ink, 'stroke-width': 0.8 }), LOOK.ink(sx, my - 18, 'Sun', { anchor: 'middle' })]
+        : [tip(396, my, 0, BRASS), tip(396, ry, -(90 - a), BRASS), LOOK.ink(388, my - 10, 'to the Sun, off the page', { anchor: 'end' })]),
+      orb(x, my, 9, '#d9d6cd', 90), LOOK.ink(x + 16, my - 10, 'half Moon'),
+      orb(x, ey, 10, COL.earth, 60), LOOK.ink(x, ey + 26, 'Earth', { anchor: 'middle' }),
+      LOOK.ink(x + 50, ey + 24, `${a.toFixed(2)}°`, { as: 'title', edge: LOOK.paper[0] }),
+      svg('rect', { x: 14, y: 199, width: m - 14, height: 6, fill: COL.sun }),
+      tip(m, 199, 90, INKS.ink, 7),
+      LOOK.ink(386, 178, `${n < 100 ? sig(n, 2) : big(n)} times`, { as: 'title', anchor: 'end', color: BRASS }),
     );
-    redraw(g, ...parts);
     f.readout.textContent = `If the angle at Earth between the half Moon and the Sun is ${a.toFixed(2)}°, the Sun is ${n < 100 ? sig(n, 2) : big(n)} times as far away as the Moon, and since the two look the same size in the sky, ${n < 100 ? sig(n, 2) : big(n)} times as wide.${a >= 89.8 ? ' This is the true angle.' : a <= 87.05 && a >= 86.95 ? ' This is what Aristarchus measured.' : ''}`;
     if (a >= 89.8 && t.goal === 'true-angle') t.done();
   };

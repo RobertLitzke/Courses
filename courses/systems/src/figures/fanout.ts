@@ -4,10 +4,11 @@
 // runs out and a clock that steps back.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, named, pick, player, slider, tint, toggles } from './kit';
-
-const W = 420;
+import { line, redraw } from 'didactics/draw';
+import { COL, figure, guessFirst, named, pick, player, slider, tint, toggles, type ColorKey } from './kit';
+import { block } from 'sysdiagram/block';
+import { DIAGRAM } from './diagram';
+import { deep, LOOK, machine, packet, TONE } from './look';
 
 // ---------------------------------------------------------------- the numbers
 
@@ -126,67 +127,63 @@ export function snowflakeRun(rate: number, stepBack: boolean): Tick[] {
 
 // ---------------------------------------------------------------- figures
 
+/** Where the work happens: the author's machine, the lists kept, and the reader's. Orange is a write, blue a read. */
+function fanoutSketch(d: Design): SVGElement[] {
+  const [A, L, R] = [50, 200, 350];
+  const out: SVGElement[] = [LOOK.ink(12, 20, d, { as: 'title' })];
+  const host = (x: number, y: number, name: string) => [machine({ x: x - 20, y: y - 13, w: 40, h: 26, deep: 9 }), LOOK.ink(x, y + 29, name, { anchor: 'middle' })];
+  const list = (y: number, col: 'cache' | 'data') => {
+    const b = block('store', 54, 13, 0, DIAGRAM, col === 'cache' ? DIAGRAM.fill!.cache : DIAGRAM.fill!.store).node;
+    b.setAttribute('transform', `translate(${L} ${y})`);
+    return b;
+  };
+  /** A square road, and a mark on its last stretch. */
+  const road = (x0: number, y0: number, x1: number, y1: number, turn: number, col: 'write' | 'request') => [
+    svg('path', { d: `M${x0},${y0} H${turn} V${y1} H${x1}`, fill: 'none', stroke: COL[col], 'stroke-width': 1.5 }), packet((turn + x1) / 2 + 4, y1, col, 1)];
+  const hybrid = d === 'Hybrid';
+  const ys = hybrid ? [38, 62, 86, 128] : [40, 68, 96, 124];
+  if (d !== 'Fan-out on read') {
+    const mine = hybrid ? ys.slice(0, 3) : ys;
+    mine.forEach((y) => out.push(...road(A + 22, 62, L - 30, y, 108, 'write'), list(y, 'cache')));
+    out.push(...host(A, 62, 'an author'), ...road(L + 30, 62, R - 24, hybrid ? 62 : 82, 284, 'request'));
+  } else {
+    ys.forEach((y) => out.push(list(y, 'data'), ...road(L + 30, y, R - 24, 82, 292, 'request').slice(0, 1), packet(258, y, 'request', 1)));
+    out.push(...host(A, 68, 'an author'), ...road(A + 22, 68, L - 30, 68, 108, 'write'));
+  }
+  if (hybrid) out.push(list(128, 'data'), ...host(A, 119, 'a big account'), ...road(A + 22, 128, L - 30, 128, 108, 'write'), ...road(L + 30, 128, R - 24, 72, 300, 'request').slice(0, 1), packet(258, 128, 'request', 1));
+  out.push(...host(R, hybrid ? 66 : 82, 'a reader'));
+  out.push(LOOK.soft(L, 164, hybrid ? 'timelines above, a big account\u2019s own list below' : d === 'Fan-out on write' ? 'one timeline for each of 200 followers' : 'one list for each of 200 accounts followed', { anchor: 'middle' }));
+  return out;
+}
+
 export const FIGS = {
   'fanout-cost': figure(['hybrid'], (ctx, t) => {
     void ctx;
-    const H = 270;
-    const f = frame(W, H, 3);
+    const f = LOOK.frame(400, 332, 4);
     const g = svg('g');
     f.svg.append(g);
     let design = 0;
     let biggest = 10_000;
     let guessed = false;
-    const sketch = (d: Design): SVGElement[] => {
-      // A tiny picture of where the work happens.
-      const out: SVGElement[] = [];
-      const y0 = 26;
-      const box = (x: number, y: number, w: number, text: string, col: string) => {
-        out.push(svg('rect', { x, y, width: w, height: 18, rx: 3, fill: tint(col, 0.15), stroke: col }), small(x + w / 2, y + 13, text, { anchor: 'middle', fill: col }));
-      };
-      if (d !== 'Fan-out on read') {
-        box(8, y0 + 18, 56, 'tweet', COL.write);
-        for (let i = 0; i < 4; i++) {
-          out.push(line(64, y0 + 27, 104, y0 + 4 + i * 16, COL.write, 1));
-          out.push(svg('rect', { x: 106, y: y0 - 2 + i * 16, width: 44, height: 12, rx: 2, fill: tint(COL.cache, 0.2), stroke: COL.cache }));
-        }
-        out.push(small(128, y0 + 72, 'timelines', { anchor: 'middle', soft: true }));
-      }
-      if (d !== 'Fan-out on write') {
-        const x = d === 'Hybrid' ? 230 : 120;
-        box(x + 104, y0 + 18, 60, 'reader', COL.request);
-        const n = d === 'Hybrid' ? 2 : 4;
-        for (let i = 0; i < n; i++) {
-          out.push(line(x + 50, y0 + 4 + i * 16, x + 104, y0 + 27, COL.request, 1));
-          out.push(svg('rect', { x, y: y0 - 2 + i * 16, width: 48, height: 12, rx: 2, fill: tint(COL.data, 0.2), stroke: COL.data }));
-        }
-        out.push(small(x + 24, y0 + 72, d === 'Hybrid' ? 'big accounts' : 'followed accounts', { anchor: 'middle', soft: true }));
-        if (d === 'Hybrid') out.push(line(150, y0 + 4, x + 104, y0 + 27, COL.request, 1, { 'stroke-dasharray': '3 3' }));
-      }
-      out.push(label(8, 14, d, { bold: true }));
-      return out;
-    };
     const paint = () => {
       const d = DESIGNS[design];
       const L = fanoutLoad(d, biggest);
-      const parts = sketch(d);
+      const parts = fanoutSketch(d);
       // Log bars, 1 to 10^9.
-      const bx = 150;
-      const bw = 160;
-      const at = (v: number) => (v <= 1 ? 0 : (Math.log10(v) / 9) * bw);
-      const rows: [string, number, string, string][] = [
+      const [bx, bw] = [158, 150];
+      const X = (v: number) => bx + (v <= 1 ? 0 : (Math.log10(v) / 9) * bw);
+      const rows: [string, number, string, ColorKey][] = [
         ['Inserts a second', L.inserts, short(L.inserts), 'write'],
-        ['Lists read per timeline', L.listsPerRead, short(L.listsPerRead), 'request'],
-        ['Operations a second', L.total, short(L.total), L.total > 10_000_000 ? 'bad' : 'busy'],
-        ['Biggest account\u2019s tweet', L.bigInserts, L.bigInserts ? short(L.bigInserts) : 'none', L.bigDelay > 60 ? 'bad' : 'write'],
+        ['Lists for each read', L.listsPerRead, short(L.listsPerRead), 'request'],
+        ['Operations a second', L.total, short(L.total), L.total > 10_000_000 ? 'error' : 'busy'],
+        ['Biggest account\u2019s tweet', L.bigInserts, L.bigInserts ? short(L.bigInserts) : 'none', L.bigDelay > 60 ? 'error' : 'write'],
       ];
+      parts.push(svg('rect', { x: bx, y: 176, width: bw, height: 124, fill: '#ffffff', opacity: 0.4 }));
+      for (const [v, s] of [[1, '1'], [1e3, '1,000'], [1e6, '1 million'], [1e9, '1 billion']] as const) parts.push(line(X(v), 176, X(v), 300, TONE.ink, 0.8, { opacity: 0.22 }), LOOK.soft(X(v), 316, s, { anchor: 'middle' }));
       rows.forEach(([name, v, text, col], i) => {
-        const y = 128 + i * 30;
-        parts.push(small(8, y + 11, name));
-        parts.push(svg('rect', { x: bx, y: y + 1, width: bw, height: 14, fill: COL.paper, stroke: COL.grid }));
-        parts.push(svg('rect', { x: bx, y: y + 1, width: Math.max(1, at(v)), height: 14, fill: COL[col as keyof typeof COL] }));
-        parts.push(small(bx + bw + 6, y + 11, text, { bold: true }));
+        const y = 181 + i * 30;
+        parts.push(LOOK.ink(12, y + 14, name, { as: i === 2 ? 'name' : 'note' }), svg('rect', { x: bx, y, width: Math.max(2, X(v) - bx), height: 20, fill: COL[col] }), LOOK.ink(bx + bw + 8, y + 14, text, { color: deep(col) }));
       });
-      parts.push(small(bx, 254, '1', { soft: true, anchor: 'middle' }), small(bx + bw / 3, 254, '1,000', { soft: true, anchor: 'middle' }), small(bx + (2 * bw) / 3, 254, '1 million', { soft: true, anchor: 'middle' }), small(bx + bw, 254, '1 billion', { soft: true, anchor: 'middle' }));
       redraw(g, ...parts);
       if (!guessed) return;
       let text = `${d}: ${short(L.total)} operations a second for 5,000 tweets and 300,000 timeline reads. `;
@@ -217,50 +214,48 @@ export const FIGS = {
   }),
 
   'fanout-snowflake': figure(['back'], (ctx, t) => {
-    const H = 250;
-    const f = frame(W, H, 3);
+    const f = LOOK.frame(400, 308, 4);
     const g = svg('g');
     f.svg.append(g);
     let rate = 1000;
     let stepBack = false;
     let now = 0;
     let run = snowflakeRun(rate, stepBack);
+    const [cx, cw, floor, tall] = [30, 17.6, 262, 134];
+    const Y = (n: number) => floor - (Math.min(n, 8000) / 8000) * tall;
     const paint = () => {
-      const parts: SVGElement[] = [];
       const shown = run.slice(0, Math.floor(now) + 1);
       const lastWith = [...shown].reverse().find((x) => x.ids.length);
-      // The bits of the latest ID.
-      const bitW = 6.2;
-      const y0 = 22;
-      const field = (x0: number, bits: number, col: string, title: string, value: string) => {
-        parts.push(svg('rect', { x: x0, y: y0, width: bits * bitW, height: 20, fill: tint(col, 0.25), stroke: col }));
-        parts.push(small(x0 + 3, y0 + 14, `${bits} bits`, { fill: col, bold: true }));
-        parts.push(small(x0, y0 + 34, title, { soft: true }), small(x0, y0 + 47, value, { bold: true }));
-      };
-      parts.push(svg('rect', { x: 8, y: y0, width: bitW, height: 20, fill: COL.paper, stroke: COL.soft }));
       const id = lastWith ? lastWith.ids[lastWith.ids.length - 1] : null;
       const p = id ? snowflakeParts(id) : null;
-      field(8 + bitW, 41, COL.clock, 'ms since 4 Nov 2010', p ? `${(p.ms - TWEPOCH).toString()}` : '');
-      field(8 + bitW * 42, 10, COL.soft, 'machine', p ? `${p.machine}` : '');
-      field(8 + bitW * 52, 12, COL.request, 'sequence', p ? `${p.seq}` : '');
-      parts.push(label(8, 12, id ? `Latest ID: ${id.toString()}` : 'Latest ID: none yet', { bold: true }));
-      // A column per real millisecond.
-      const cx = 30;
-      const cw = 18;
-      const top = 100;
-      const ch = 110;
-      const max = 8000;
-      const yOf = (n: number) => top + ch - (Math.min(n, max) / max) * ch;
-      parts.push(line(cx - 4, yOf(SEQ_MAX), cx + RUN_MS * cw, yOf(SEQ_MAX), COL.soft, 1, { 'stroke-dasharray': '3 3' }), small(cx + RUN_MS * cw + 2, yOf(SEQ_MAX) + 4, '4,096', { soft: true }));
+      const parts: SVGElement[] = [LOOK.ink(12, 20, `Latest ID: ${id ?? 'none yet'}`, { as: 'title' })];
+      // The bits of the latest ID, each as wide as the next.
+      const bit = 5.85;
+      const field = (from: number, bits: number, col: ColorKey, title: string, value: string) => {
+        const x = 12 + from * bit;
+        parts.push(svg('rect', { x, y: 30, width: bits * bit, height: 24, fill: tint(COL[col], 0.24), stroke: COL[col], 'stroke-width': 1.3 }),
+          LOOK.ink(x + 6, 46.5, `${bits} bits`, { color: deep(col) }), LOOK.soft(x + 1, 70, title), LOOK.ink(x + 1, 85, value, { color: deep(col) }));
+      };
+      parts.push(svg('rect', { x: 12, y: 30, width: bit, height: 24, fill: '#f7fafc', stroke: TONE.soft, 'stroke-width': 1.3 }));
+      field(1, 41, 'clock', 'ms since 4 Nov 2010', p ? `${p.ms - TWEPOCH}` : '');
+      field(42, 10, 'leader', 'machine', p ? `${p.machine}` : '');
+      field(52, 12, 'request', 'sequence', p ? `${p.seq}` : '');
+      // A column for each real millisecond.
+      const right = cx + RUN_MS * cw;
+      parts.push(LOOK.ink(12, 116, 'IDs in each millisecond'), svg('rect', { x: cx - 4, y: floor - tall, width: right - cx + 4, height: tall, fill: '#ffffff', opacity: 0.4 }), line(cx - 4, floor, right, floor, TONE.ink, 1.3));
       for (const k of shown) {
         const x = cx + k.real * cw;
-        const issued = k.issued;
-        if (issued) parts.push(svg('rect', { x, y: yOf(issued), width: cw - 3, height: top + ch - yOf(issued), fill: COL.answer }));
-        if (k.waiting) parts.push(svg('rect', { x, y: yOf(issued + k.waiting), width: cw - 3, height: yOf(issued) - yOf(issued + k.waiting), fill: COL.busy }));
-        if (k.refused) parts.push(svg('rect', { x, y: yOf(k.refused), width: cw - 3, height: top + ch - yOf(k.refused), fill: COL.error }));
-        parts.push(small(x + (cw - 3) / 2, top + ch + 12, `${k.clock}`, { anchor: 'middle', fill: k.clock !== k.real ? COL.error : undefined, soft: k.clock === k.real }));
+        const bar = (from: number, to: number, col: ColorKey) => parts.push(svg('rect', { x, y: Y(to), width: cw - 3, height: Y(from) - Y(to), fill: COL[col] }));
+        if (k.issued) bar(0, k.issued, 'answer');
+        if (k.waiting) bar(k.issued, k.issued + k.waiting, 'busy');
+        if (k.refused) {
+          bar(0, k.refused, 'error');
+          const [m, y] = [x + (cw - 3) / 2, Math.min(floor - 7, Y(k.refused) + 9)];
+          parts.push(svg('path', { d: `M${m - 4},${y - 4} l8,8 m0,-8 l-8,8`, stroke: '#ffffff', 'stroke-width': 1.8 }));
+        }
+        parts.push(LOOK.soft(x + (cw - 3) / 2, floor + 17, `${k.clock}`, { anchor: 'middle', ...(k.clock !== k.real ? { color: deep('error'), as: 'name' as const } : {}) }));
       }
-      parts.push(small(cx - 4, top + ch + 26, 'the machine’s clock, ms', { soft: true }));
+      parts.push(line(cx - 4, Y(SEQ_MAX), right, Y(SEQ_MAX), TONE.ink, 1.3, { 'stroke-dasharray': '5 4' }), LOOK.ink(right, Y(SEQ_MAX) - 6, 'most in one ms: 4,096', { anchor: 'end', edge: '#e9f0f5' }), LOOK.soft(right, floor + 34, 'the machine’s clock, ms', { anchor: 'end' }));
       redraw(g, ...parts);
       const k = shown[shown.length - 1];
       const issued = k.issued;

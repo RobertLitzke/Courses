@@ -2,8 +2,11 @@
 // up a food chain, beside what Woodwell's team measured on Long Island.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { big, COL, figure, frame, guessFirst, legend, sig, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { block, deep, key, rule, spot } from './chart';
+import { big, COL, figure, guessFirst, sig, slider } from './kit';
+import { LOOK } from './look';
+import { shape, type ShapeName } from './shapes';
 
 const W = 400;
 
@@ -25,35 +28,53 @@ export function chainPpm(kept: number, eaten: number): number[] {
 }
 
 const MIN = -5;
-const MAX = 3;
+const MAX = 4;
+const BODY: readonly (readonly [ShapeName, number, string] | null)[] = [null, ['flea', 13, COL.plant], ['fish', 15, COL.sea], ['fish', 24, COL.sea], ['bird', 25, COL.predator]];
 
+/**
+ * What the reader should be able to work out: a poison the body keeps is
+ * multiplied by the food eaten at every step, so three equal steps on this
+ * scale take it past what an eggshell can stand. Rows run from the water up
+ * to the bird; the steps the guess asks about are blank until it is made.
+ */
 export const magnifyFigure = figure(['breaks'], (_ctx, t) => {
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 282, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let kept = 0.9;
   let eaten = 10;
-  const x0 = 112;
-  const w = 270;
+  const x0 = 134;
+  const w = 236;
+  const foot = 222;
   const X = (v: number) => x0 + ((Math.log10(Math.max(v, 10 ** MIN)) - MIN) / (MAX - MIN)) * w;
   const paint = () => {
     const ppm = chainPpm(kept, eaten);
-    const rows = ppm.map((v, i) => {
-      const y = 30 + i * 34;
-      return [
-        small(x0 - 6, y + 14, STEPS[i], { anchor: 'end', bold: i === STEPS.length - 1 }),
-        svg('rect', { x: x0, y, width: Math.max(1, X(v) - x0), height: 20, fill: i === 0 ? COL.water : i === 1 ? COL.plant : i < 4 ? COL.sea : COL.predator, opacity: 0.85, rx: 2 }),
-        svg('circle', { cx: X(WOODWELL[i]), cy: y + 10, r: 3.4, fill: COL.ink, stroke: '#fbf8ef', 'stroke-width': 0.8 }),
-      ];
-    }).flat();
     redraw(g,
-      svg('rect', { x: X(THIN), y: 22, width: x0 + w - X(THIN), height: 176, fill: COL.heat, opacity: 0.08 }),
-      small(x0 + w, 18, 'eggshells thin (roughly)', { anchor: 'end', fill: COL.heat }),
-      ...[-4, -2, 0, 2].map((p) => [line(X(10 ** p), 198, X(10 ** p), 202, COL.ink, 1), small(X(10 ** p), 212, p < 0 ? String(10 ** p).replace(/^0/, '') : big(10 ** p), { anchor: 'middle', soft: true })]).flat(),
-      line(x0, 198, x0 + w, 198, COL.ink, 1.2),
-      small(x0 + w, 224, 'parts per million (each step 100 times the last)', { anchor: 'end' }),
-      ...rows,
-      ...legend(8, 232, [{ text: 'measured', color: COL.ink, dot: true }]),
+      block(x0, 26, w, foot - 26, '#ffffff', { opacity: 0.4 }),
+      block(X(THIN), 26, x0 + w - X(THIN), foot - 26, COL.heat, { opacity: 0.12 }),
+      soft(x0 + w, 18, 'eggshells thin, roughly', { anchor: 'end', color: deep(COL.heat) }),
+      ...[-4, -2, 0, 2, 4].flatMap((p) => [rule(X(10 ** p), 26, X(10 ** p), foot + 4, LOOK.color.ink, 0.8), soft(X(10 ** p), foot + 18, p < 0 ? String(10 ** p).replace(/^0/, '') : big(10 ** p), { anchor: 'middle' })]).map((e) => { if (e.tagName === 'line') e.setAttribute('opacity', '0.25'); return e; }),
+      rule(x0, foot, x0 + w, foot, LOOK.color.ink, 1.3),
+      soft(x0 + w, foot + 34, 'parts per million of DDT', { anchor: 'end' }),
+      // From the bird at the top down to the water it all came from.
+      ...ppm.flatMap((v, i) => {
+        const y = 182 - i * 37;
+        const body = BODY[i];
+        const color = i === 0 ? COL.water : body![2];
+        const shown = i < 2 || open();
+        const inside = X(v) - x0 > 60;
+        return [
+          ...(body ? [shape(body[0], 14, y + 14 + (body[0] === 'bird' ? 7 : 0), body[1], body[2])] : [spot(14, y + 14, 5, COL.water)]),
+          ink(30, y + 18, STEPS[i]),
+          ...(shown ? [
+            block(x0, y + 4, Math.max(1.5, X(v) - x0), 21, color, { rx: 2, opacity: 0.88 }),
+            spot(X(WOODWELL[i]), y + 14.5, 4.4, COL.data, { stroke: '#ffffff', 'stroke-width': 1.4 }),
+            ink(inside ? x0 + 7 : X(WOODWELL[i]) + 9, y + 19, v < 0.001 ? '.00005' : sig(v), inside ? { color: LOOK.color.cream } : {}),
+          ] : [ink(x0 + 8, y + 19, '?')]),
+        ];
+      }),
+      ...key(8, 274, [{ text: 'measured, 1967', color: COL.data, as: 'dot' }, { text: 'model', color: COL.sea, as: 'patch' }]),
     );
     if (!open()) return;
     const bird = ppm[ppm.length - 1];

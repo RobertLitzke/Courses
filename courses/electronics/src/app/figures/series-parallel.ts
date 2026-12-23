@@ -3,6 +3,7 @@
 // stacked and side by side, and a broken wire to find.
 
 import { el, svg } from 'didactics/dom';
+import { redraw } from 'didactics/draw';
 import { e12, type Part } from 'circuit-kit/parts';
 import { solve } from 'circuit-kit/solve';
 import { OPEN, wire } from '../circuit/build';
@@ -11,13 +12,14 @@ import { amps, ohms, volts } from '../circuit/units';
 import { hunt } from './bench';
 import { startRng } from 'didactics/figure';
 import { guess, shuffled, stars, type GuessOptions } from './guess';
-import { figure, frame, slider } from './kit';
+import { COL, figure, slider } from './kit';
+import { deep, INK, LOOK } from './look';
 
 // ---------------------------------------------------------------------------
 // A second bulb beside the first.
 
 export const parallelBulbsFigure = figure(['reveal'], (ctx, t) => {
-  const f = frame(400, 240, 4);
+  const f = LOOK.frame(400, 236, 5);
   const bat = { id: 'bat', kind: 'source' as const, a: 'top', b: 'gnd', volts: 9, ohms: 0.3 };
   const A = { id: 'A', kind: 'lamp' as const, a: 'a-in', b: 'a-out', ohms: 30, rated: 9 };
   const B = { id: 'B', kind: 'lamp' as const, a: 'b-in', b: 'b-out', ohms: 30, rated: 9 };
@@ -45,7 +47,8 @@ export const parallelBulbsFigure = figure(['reveal'], (ctx, t) => {
       paint();
     },
   });
-  f.svg.append(sch.node);
+  const live = svg('g');
+  f.svg.append(sch.node, live);
 
   const paint = () => {
     const s = solve(parts);
@@ -55,6 +58,9 @@ export const parallelBulbsFigure = figure(['reveal'], (ctx, t) => {
       return;
     }
     const battery = Math.abs(s.i.bat);
+    redraw(live,
+      LOOK.ink(125, 26, amps(battery), { anchor: 'middle' }), LOOK.soft(125, 61, 'from the battery', { anchor: 'middle' }),
+      LOOK.ink(226, 141, amps(s.i.A)), LOOK.ink(346, 141, amps(s.i.B)));
     f.readout.textContent = sw.closed
       ? `${q.reply()} Each bulb has the whole battery across it and takes ${amps(s.i.A)}. The battery now gives ${amps(battery)}, twice as much, because adding a parallel branch draws extra current from the battery while leaving the first bulb's current unchanged.`
       : `With the switch open, A takes ${amps(s.i.A)} and so does the battery. Close it again and watch the battery's wire.`;
@@ -84,7 +90,7 @@ export const parallelBulbsFigure = figure(['reveal'], (ctx, t) => {
 // Currents add at a junction: three branches, and a total to hit.
 
 export const junctionFigure = figure(['target'], (ctx, t) => {
-  const f = frame(400, 230, 4);
+  const f = LOOK.frame(400, 292, 4);
   const values = e12(100, 4700);
   const bat = { id: 'bat', kind: 'source' as const, a: 'top', b: 'gnd', volts: 9 };
   const rs = [
@@ -92,15 +98,15 @@ export const junctionFigure = figure(['target'], (ctx, t) => {
     { id: 'r2', kind: 'resistor' as const, a: 'n2', b: 'm2', ohms: 2200 },
     { id: 'r3', kind: 'resistor' as const, a: 'n3', b: 'm3', ohms: 4700 },
   ];
-  const xs = [150, 250, 350];
+  const xs = [126, 222, 318];
   // The rails: a run of wire along the top and bottom between each branch, so each carries the branches beyond it.
   const feed = wire('feed', 'top', 'T0');
   const back = wire('back', 'B0', 'gnd');
   const rails: Part[] = [bat, feed, back];
   const railPlaces: Placement[] = [
-    { part: bat, path: [[50, 95], [50, 155]], tag: '9 V', tagSide: 'left' },
-    { part: feed, path: [[50, 95], [50, 40], [xs[0], 40]] },
-    { part: back, path: [[xs[0], 205], [50, 205], [50, 155]] },
+    { part: bat, path: [[40, 95], [40, 155]], tag: '9 V', tagSide: 'left' },
+    { part: feed, path: [[40, 95], [40, 40], [xs[0], 40]] },
+    { part: back, path: [[xs[0], 205], [40, 205], [40, 155]] },
   ];
   rs.forEach((r, k) => {
     const x = xs[k];
@@ -119,8 +125,11 @@ export const junctionFigure = figure(['target'], (ctx, t) => {
       railPlaces.push({ part: top, path: [[xs[k - 1], 40], [x, 40]] }, { part: bot, path: [[x, 205], [xs[k - 1], 205]] });
     }
   });
-  const sch = schematic(ctx, railPlaces, { topVolts: 9, typicalAmps: 0.01, grounds: [[50, 205]] });
-  f.svg.append(sch.node);
+  const sch = schematic(ctx, railPlaces, { topVolts: 9, typicalAmps: 0.01, grounds: [[40, 205]] });
+  // The three branch currents, end to end, against the total to aim for.
+  const BAR = { x: 40, y: 244, h: 20, per: 330 / 0.045 } as const;
+  const live = svg('g');
+  f.svg.append(sch.node, live);
   const earned = el('div');
   let done = false;
 
@@ -130,6 +139,25 @@ export const junctionFigure = figure(['target'], (ctx, t) => {
     const total = Math.abs(s.i.bat);
     const each = rs.map((r) => s.i[r.id]);
     const off = (total - 0.03) / 0.03;
+    let along = BAR.x;
+    const end = BAR.x + 0.045 * BAR.per;
+    const aim = BAR.x + 0.03 * BAR.per;
+    redraw(live,
+      LOOK.ink(83, 26, amps(total), { anchor: 'middle' }),
+      ...each.map((i, k) => LOOK.ink(xs[k] + 20, 141, amps(i))),
+      ...each.flatMap((i, k) => {
+        const from = along;
+        const wide = Math.min(end - from, i * BAR.per);
+        along += wide;
+        return wide <= 0 ? [] : [
+          svg('rect', { x: from, y: BAR.y, width: wide, height: BAR.h, fill: COL.current, 'fill-opacity': [1, 0.7, 0.42][k], stroke: INK, 'stroke-width': 1.3 }),
+          ...(wide > 22 ? [LOOK.ink(from + wide / 2, BAR.y + 14.5, `R${k + 1}`, { anchor: 'middle' })] : []),
+        ];
+      }),
+      ...(total > 0.045 ? [svg('path', { d: `M${end},${BAR.y - 2} l13,${BAR.h / 2 + 2} l-13,${BAR.h / 2 + 2} Z`, fill: COL.current, stroke: INK, 'stroke-width': 1.3 })] : []),
+      svg('path', { d: `M${aim},${BAR.y - 7} v${BAR.h + 14}`, stroke: deep('good'), 'stroke-width': 2, 'stroke-dasharray': '4 3' }),
+      LOOK.ink(aim, BAR.y + 40, '30 mA to aim for', { anchor: 'middle', color: deep('good') }),
+      LOOK.soft(BAR.x, BAR.y + 40, 'added up'));
     f.readout.textContent =
       `Into the junction: ${amps(total)}. Out of it: ${each.map((i) => amps(i)).join(' + ')}. ` +
       (Math.abs(off) < 0.05 ? 'Current is within 5% of 30 mA.' : `Set the resistors so the battery gives 30 mA in all.`);
@@ -156,7 +184,7 @@ export const junctionFigure = figure(['target'], (ctx, t) => {
 // Rank three bulbs: A in line with B and C side by side. Then take C out.
 
 export const rankingFigure = figure(['rank'], (ctx, t) => {
-  const f = frame(400, 240, 4);
+  const f = LOOK.frame(400, 236, 4);
   const bat = { id: 'bat', kind: 'source' as const, a: 'top', b: 'gnd', volts: 9 };
   const A = { id: 'A', kind: 'lamp' as const, a: 'a-in', b: 'j', ohms: 20 };
   const B = { id: 'B', kind: 'lamp' as const, a: 'b-in', b: 'b-out', ohms: 20 };
@@ -171,22 +199,27 @@ export const rankingFigure = figure(['rank'], (ctx, t) => {
   let stage = 0;
   const sch = schematic(ctx, [
     { part: bat, path: [[40, 95], [40, 155]], tag: '9 V', tagSide: 'left' },
-    { part: w1, path: [[40, 95], [40, 40], [90, 40]] },
-    { part: A, path: [[90, 40], [200, 40]], tag: 'A', tagSide: 'left' },
-    { part: wb1, path: [[200, 40], [250, 40], [250, 85]] },
-    { part: B, path: [[250, 85], [250, 165]], tag: 'B', tagSide: 'left' },
-    { part: wb2, path: [[250, 165], [250, 205]] },
-    { part: sw, path: [[250, 40], [350, 40], [350, 85]] },
-    { part: C, path: [[350, 85], [350, 165]], tag: 'C', tagSide: 'left' },
-    { part: wc2, path: [[350, 165], [350, 205], [250, 205]] },
-    { part: w2, path: [[250, 205], [40, 205], [40, 155]] },
+    { part: w1, path: [[40, 95], [40, 40], [74, 40]] },
+    { part: A, path: [[74, 40], [180, 40]], tag: 'A', tagSide: 'left' },
+    { part: wb1, path: [[180, 40], [212, 40], [212, 85]] },
+    { part: B, path: [[212, 85], [212, 165]], tag: 'B', tagSide: 'left' },
+    { part: wb2, path: [[212, 165], [212, 205]] },
+    { part: sw, path: [[212, 40], [318, 40], [318, 85]] },
+    { part: C, path: [[318, 85], [318, 165]], tag: 'C', tagSide: 'left' },
+    { part: wc2, path: [[318, 165], [318, 205], [212, 205]] },
+    { part: w2, path: [[212, 205], [40, 205], [40, 155]] },
   ], { topVolts: 9, typicalAmps: 0.2, grounds: [[40, 205]] });
-  f.svg.append(sch.node);
+  const live = svg('g');
+  f.svg.append(sch.node, live);
   sch.cover({ colour: true, dots: true, glow: true });
 
   const paint = () => {
     const s = solve(parts);
     sch.show(s);
+    const was = stage === 2;
+    if (stage) redraw(live,
+      LOOK.ink(127, 74, amps(s.i.A), { anchor: 'middle' }), LOOK.ink(238, 145, amps(s.i.B)), LOOK.ink(344, 145, was ? 'none' : amps(s.i.C)),
+      ...(was ? [LOOK.soft(127, 90, 'was 300 mA', { anchor: 'middle' }), LOOK.soft(238, 161, 'was 150 mA')] : []));
     if (stage === 0) f.readout.textContent = 'All three bulbs are identical. All of the battery\'s current goes through A, and then splits equally between B and C. Rank them, brightest first.';
     else if (stage === 1)
       f.readout.textContent = `${first.reply()} A takes ${amps(s.i.A)}, which splits into ${amps(s.i.B)} through B and ${amps(s.i.C)} through C. Now the switch will take bulb C out.`;
@@ -240,9 +273,10 @@ export const rankingFigure = figure(['rank'], (ctx, t) => {
 type Arrangement = 'series' | 'parallel' | 'mismatched';
 
 export const cellsFigure = figure(['all'], (ctx, t) => {
-  const f = frame(400, 230, 4);
+  const f = LOOK.frame(400, 226, 5);
   const holder = svg('g');
-  f.svg.append(holder);
+  const live = svg('g');
+  f.svg.append(holder, live);
   const tried = new Set<Arrangement>();
   let mode: Arrangement = 'series';
   const lamp = { id: 'lamp', kind: 'lamp' as const, a: 'l-in', b: 'l-out', ohms: 10, rated: 3 };
@@ -258,9 +292,9 @@ export const cellsFigure = figure(['all'], (ctx, t) => {
         places: [
           { part: c1, path: [[70, 45], [70, 115]], tag: '1.5 V', tagSide: 'left' },
           { part: c2, path: [[70, 115], [70, 185]], tag: '1.5 V', tagSide: 'left' },
-          { part: w1, path: [[70, 45], [70, 25], [300, 25], [300, 75]] },
-          { part: lamp, path: [[300, 75], [300, 155]], tag: 'Lamp', tagSide: 'left' },
-          { part: w2, path: [[300, 155], [300, 205], [70, 205], [70, 185]] },
+          { part: w1, path: [[70, 45], [70, 25], [312, 25], [312, 75]] },
+          { part: lamp, path: [[312, 75], [312, 155]], tag: 'Lamp', tagSide: 'left' },
+          { part: w2, path: [[312, 155], [312, 205], [70, 205], [70, 185]] },
         ],
       };
     }
@@ -273,15 +307,15 @@ export const cellsFigure = figure(['all'], (ctx, t) => {
       parts: [c1, c2, lamp, ...ws],
       places: [
         { part: c1, path: [[70, 80], [70, 150]], tag: '1.5 V', tagSide: 'left' },
-        { part: c2, path: [[170, 80], [170, 150]], tag: flat ? 'flat' : '1.5 V', tagSide: 'left' },
-        { part: a1, path: [[70, 80], [70, 40], [170, 40]] },
-        { part: a2, path: [[170, 80], [170, 40]] },
-        { part: w1, path: [[170, 40], [300, 40], [300, 75]] },
-        { part: lamp, path: [[300, 75], [300, 155]], tag: 'Lamp', tagSide: 'left' },
-        { part: w2, path: [[300, 155], [300, 200], [170, 200]] },
-        { part: b1, path: [[70, 150], [70, 200], [170, 200]] },
-        { part: b2, path: [[170, 150], [170, 200]] },
-        { part: b3, path: [[170, 200], [170, 200]] },
+        { part: c2, path: [[190, 80], [190, 150]], tag: flat ? '1.15 V, flat' : '1.5 V', tagSide: 'left' },
+        { part: a1, path: [[70, 80], [70, 40], [190, 40]] },
+        { part: a2, path: [[190, 80], [190, 40]] },
+        { part: w1, path: [[190, 40], [312, 40], [312, 75]] },
+        { part: lamp, path: [[312, 75], [312, 155]], tag: 'Lamp', tagSide: 'left' },
+        { part: w2, path: [[312, 155], [312, 200], [190, 200]] },
+        { part: b1, path: [[70, 150], [70, 200], [190, 200]] },
+        { part: b2, path: [[190, 150], [190, 200]] },
+        { part: b3, path: [[190, 200], [190, 200]] },
       ],
     };
   };
@@ -303,6 +337,11 @@ export const cellsFigure = figure(['all'], (ctx, t) => {
     const v = s.v['l-in'] - s.v['l-out'];
     const c1 = -s.i.c1;
     const c2 = -s.i.c2;
+    const gives = (i: number) => (i < 0 ? `takes ${amps(-i)}` : `gives ${amps(i)}`);
+    redraw(live,
+      LOOK.ink(338, 137, volts(v), { color: deep('voltage') }), LOOK.ink(338, 153, amps(s.i.lamp)),
+      ...(mode === 'series' ? [LOOK.ink(90, 101, gives(c1)), LOOK.ink(90, 171, gives(c2))]
+        : [LOOK.ink(90, 136, gives(c1)), LOOK.ink(210, 136, gives(c2), { color: c2 < 0 ? deep('power') : INK })]));
     f.readout.textContent =
       mode === 'series'
         ? `Stacked + to -, the cells' voltages add: ${volts(v)} appears across the lamp, and the same ${amps(s.i.lamp)} flows through both cells.`
@@ -345,7 +384,7 @@ export const brokenWireFigure = figure(['find'], (ctx, t) => {
     ],
     schematic: { topVolts: 9, typicalAmps: 0.3, grounds: [[50, 205]] },
     size: [400, 240],
-    face: [300, 12],
+    face: [292, 10],
     brief: 'Both bulbs should light. Bulb B is dark.',
     culprit: 'wb2',
     found: 'Found it: the wire under bulb B is broken. With no current flowing in that branch nothing drops any voltage, so the whole 9 V appears across the break, and 0 V across the bulb.',

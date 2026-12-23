@@ -3,50 +3,38 @@
 // trees killed by each advance and forest returning after each retreat.
 
 import { svg } from 'didactics/dom';
-import { arrow, label, line, redraw, small, still } from 'didactics/draw';
-import { COL, figure, frame, player, slider, tint, wrapped } from './kit';
+import { redraw } from 'didactics/draw';
+import { stage, type Stage } from '../../../../models/diagram-art/src/stage';
+import { COL, figure, frame as plainFrame, player, slider } from './kit';
+import { INK, LOOK } from './look';
+import { groundY, H, paintValley, placeX, W } from './valley-art';
 
-
-const W = 400;
 
 // ---- Three kinds of wood (still) ----------------------------------------------------------------------
 
-const stump = (x: number, y: number, bark: boolean, worn = false) => {
-  const parts: SVGElement[] = [
-    svg('rect', { x: x - 9, y: y - 22, width: 18, height: 22, fill: COL.wood, rx: worn ? 5 : 1 }),
-  ];
-  if (bark) parts.push(svg('rect', { x: x - 11, y: y - 22, width: 3, height: 22, fill: COL.bark }), svg('rect', { x: x + 8, y: y - 22, width: 3, height: 22, fill: COL.bark }));
-  return parts;
-};
-
 export const boundsStill = () => {
-  const s = still(W, 290);
-  const X = (yr: number) => 150 + ((yr - 1580) / 60) * 230;
-  const rows: { y: number; title: string; sub: string; ring: number; kind: 'exact' | 'later'; say: string; draw: SVGElement[] }[] = [
-    {
-      y: 52, title: 'Stump rooted where it grew', sub: 'bark still on', ring: 1600, kind: 'exact', say: 'Last ring 1600: the ice reached it after the 1600 growing season.',
-      draw: [...stump(40, 56, true), line(28, 56, 18, 64, COL.wood, 2), line(52, 56, 62, 64, COL.wood, 2), line(40, 56, 40, 66, COL.wood, 2)],
-    },
-    {
-      y: 140, title: 'Log carried in a moraine', sub: 'bark still on', ring: 1612, kind: 'later', say: 'Last ring 1612: the ice got here in 1612 or later.',
-      draw: [svg('rect', { x: 14, y: 130, width: 56, height: 14, fill: COL.wood, rx: 6 }), svg('rect', { x: 14, y: 128, width: 56, height: 3, fill: COL.bark }), svg('rect', { x: 14, y: 143, width: 56, height: 3, fill: COL.bark })],
-    },
-    {
-      y: 228, title: 'Log with worn outer rings', sub: 'ground by the ice', ring: 1590, kind: 'later', say: 'Last ring 1590: the tree died in 1590 or later.',
-      draw: [svg('path', { d: 'M14 220 l6 -3 l8 2 l8 -3 l9 3 l8 -2 l11 2 v14 l-9 2 l-8 -3 l-10 2 l-8 -2 l-8 2 l-7 -2 z', fill: COL.wood })],
-    },
-  ];
-  const parts: SVGElement[] = [];
-  for (const r of rows) {
-    parts.push(...r.draw);
-    parts.push(small(14, r.y - 30, r.title, { bold: true }), small(14, r.y + 28, r.sub, { soft: true }));
-    parts.push(...wrapped(150, r.y + 42, r.say, 44, { fill: r.kind === 'exact' ? COL.ink : COL.truth }));
-    parts.push(line(150, r.y + 10, 380, r.y + 10, tint(COL.ink, 0.35), 1));
-    for (const yr of [1580, 1600, 1620, 1640]) parts.push(small(X(yr), r.y + 24, String(yr), { anchor: 'middle', soft: true }));
-    parts.push(svg('circle', { cx: X(r.ring), cy: r.y + 10, r: 4.5, fill: COL.ink }));
-    if (r.kind === 'later') parts.push(arrow(X(r.ring) + 6, r.y + 10, X(r.ring) + 60, r.y + 10, COL.truth, 2.5));
-  }
-  s.svg.append(...parts);
+  const s = LOOK.still(W, 330);
+  const X = (yr: number) => 138 + ((yr - 1580) / 60) * 238;
+  const [wood, blue] = ['#b98f5c', LOOK.deep(COL.truth)];
+  const cutEnd = (x: number, y: number, rx: number, ry: number) => [svg('ellipse', { cx: x, cy: y, rx, ry, fill: '#e6cf9e', stroke: INK, 'stroke-width': 1.3 }), ...[0.66, 0.34].map((k) => svg('ellipse', { cx: x, cy: y, rx: rx * k, ry: ry * k, fill: 'none', stroke: COL.late, 'stroke-width': 1 }))];
+  const stump = [
+    svg('path', { d: 'M46,86q2,18 -4,26q-12,4 -20,14q18,-4 28,-6q6,8 8,16q4,-9 8,-16q14,2 30,8q-10,-12 -24,-16q-5,-8 -2,-26Z', fill: COL.bark, stroke: INK, 'stroke-width': 1.3 }),
+    ...cutEnd(58, 86, 12.5, 5)];
+  const log = [svg('path', { d: 'M22,178h70a7,14 0 0 1 0,28h-70Z', fill: COL.bark, stroke: INK, 'stroke-width': 1.3 }), svg('path', { d: 'M30,186h44M40,197h48M66,190h22', stroke: '#8d715a', 'stroke-width': 1.4 }), ...cutEnd(22, 192, 7, 14)];
+  const worn = [svg('path', { d: 'M22,268l12,-4l14,3l12,-4l14,4l18,1q6,9 0,20l-14,2l-13,-3l-14,3l-12,-3l-17,1Z', fill: wood, stroke: INK, 'stroke-width': 1.3 }), svg('path', { d: 'M32,272l40,1M38,282l46,-1', stroke: '#8d6a3c', 'stroke-width': 1.2 }), ...cutEnd(22, 278, 6, 10)];
+  const row = (y: number, title: string, sub: string, ring: number, say: string, exact: boolean) => [
+    LOOK.ink(14, y - 40, title, { as: 'title' }), LOOK.soft(X(1580), y - 22, sub),
+    svg('path', { d: `M${X(1580)},${y}H${X(1640)}`, stroke: INK, 'stroke-width': 1.2, opacity: 0.6 }),
+    ...(exact ? [svg('rect', { x: X(ring) + 2, y: y - 10, width: 8, height: 20, fill: blue })]
+      : [svg('rect', { x: X(ring), y: y - 7, width: X(1640) - X(ring) - 8, height: 14, fill: COL.truth, opacity: 0.28 }), svg('path', { d: `M${X(ring)},${y}H${X(1640) - 6}m-9,-6l10,6l-10,6`, fill: 'none', stroke: blue, 'stroke-width': 2.4 })]),
+    svg('circle', { cx: X(ring), cy: y, r: 5, fill: INK, stroke: '#fff', 'stroke-width': 1.4 }), LOOK.soft(X(ring) - 9, y - 6, String(ring), { anchor: 'end', as: 'name', color: INK }),
+    LOOK.ink(X(1580), y + 23, say, { color: blue })];
+  s.svg.append(
+    ...stump, ...row(104, 'Stump rooted where it grew', 'bark still on', 1600, 'ice came the next winter or spring', true),
+    ...log, ...row(194, 'Log carried in a moraine', 'bark still on', 1612, 'ice came in 1612 or later', false),
+    ...worn, ...row(280, 'Log with its outer rings worn off', 'ground by the ice', 1590, 'the tree died in 1590 or later', false),
+    LOOK.ink(14, 22, 'Black dot: the last ring.'), LOOK.ink(160, 22, 'Blue: when it could have been.', { color: blue }),
+    ...[1580, 1600, 1620, 1640].map((yr) => LOOK.soft(X(yr) - (yr === 1640 ? 4 : 0), 324, String(yr), { anchor: 'middle' })));
   return { node: s.node };
 };
 
@@ -112,54 +100,44 @@ export function valley(year: number): TreeState[] {
 }
 
 export const forefieldFigure = figure(['played'], (ctx, t) => {
-  const f = frame(W, 250, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let year = START;
-  const X = (km: number) => 380 - km * 100;
-  const ground = (km: number) => 150 + km * 14;
+  const art: Stage = stage(W, H, (c) => paintValley(c, art, { front: front(year), trees: valley(year), year }));
+  const f = plainFrame({ drawing: art.node, lines: 4 });
+  const g = svg('g');
+  // How far down the valley the front stood, all the way through: where it crosses a spot going down, a tree dies there.
+  const [x0, x1, top, foot] = [46, 388, 262, 322];
+  const TX = (y: number) => x0 + ((y - START) / (END - START)) * (x1 - x0);
+  const TY = (km: number) => top + (km / 3.6) * (foot - top);
+  const run = (to: number) => { let d = ''; for (let y = START; y <= to; y += 5) d += `${d ? 'L' : 'M'}${TX(y).toFixed(1)},${TY(front(y)).toFixed(1)}`; return `${d}L${TX(to).toFixed(1)},${TY(front(to)).toFixed(1)}`; };
+  const pale = LOOK.color.pale;
+  const ice = '#a9dcf5';
+  art.svg.append(
+    LOOK.cream(12, 254, 'Ice front, km down the valley'),
+    ...[0, 1, 2, 3].flatMap((km) => [svg('path', { d: `M${x0},${TY(km)}H${x1}`, stroke: pale, 'stroke-width': 0.8, opacity: 0.3 }), LOOK.pale(x0 - 6, TY(km) + 4, `${km}`, { anchor: 'end' })]),
+    ...[1300, 1500, 1700, 1900].map((y) => LOOK.pale(TX(y), 340, `${y}`, { anchor: 'middle' })), LOOK.pale(x1, 340, 'today', { anchor: 'end' }),
+    svg('path', { d: run(END), fill: 'none', stroke: ice, 'stroke-width': 1.2, 'stroke-dasharray': '2 3', opacity: 0.8 }), g);
   const paint = () => {
     const fr = front(year);
-    const trees = valley(year);
-    const iceTop = (km: number) => ground(km) - Math.max(0, (fr - km) * 30 + 8) ;
-    const icePts: string[] = [];
-    for (let km = 0; km <= fr; km += 0.05) icePts.push(`${X(km)},${iceTop(km)}`);
-    icePts.push(`${X(fr)},${ground(fr)}`, `${X(0)},${ground(0)}`);
-    const parts: SVGElement[] = [
-      svg('path', { d: `M${X(0)} ${ground(0)} L${X(3.8)} ${ground(3.8)} L${X(3.8)} 240 L${X(0)} 240 Z`, fill: tint(COL.rock, 0.4) }),
-      line(X(0), ground(0), X(3.8), ground(3.8), COL.rock, 2),
-      svg('polygon', { points: [`${X(0)},${ground(0) - 60}`, ...icePts].join(' '), fill: tint(COL.ice, 0.85), stroke: COL.ice }),
-    ];
-    for (const tr of trees) {
-      const x = X(tr.at);
-      const y = ground(tr.at);
-      if (fr > tr.at) continue;
-      if (tr.killed !== undefined) {
-        parts.push(svg('rect', { x: x - 3, y: y - 7, width: 6, height: 7, fill: COL.dead }));
-        parts.push(small(x, y + 20 + (SPOTS.indexOf(tr.at) % 2) * 12, String(tr.killed), { anchor: 'middle', fill: COL.dead, bold: true }));
-      }
-      if (tr.state === 'tree') {
-        const age = year - (tr.rooted ?? year);
-        const h = Math.min(26, 6 + age * 0.25);
-        const tx = tr.killed !== undefined ? x + 6 : x;
-        parts.push(svg('polygon', { points: `${tx - h * 0.3},${y} ${tx + h * 0.3},${y} ${tx},${y - h}`, fill: COL.leaf }));
-      }
-    }
-    const stumps = trees.filter((tr) => tr.killed !== undefined && front(year) <= tr.at);
-    redraw(g,
-      ...parts,
-      small(X(0), 20, 'up-valley', { anchor: 'end', soft: true }),
-      small(14, 20, 'down-valley', { soft: true }),
-      ...wrapped(14, 36, 'Grey: stumps out of the ice, with kill dates', 30, { fill: COL.dead }),
-      label(14, 246, `${Math.round(year)}`, { bold: true }),
-      label(386, 246, `front ${fr.toFixed(1)} km below today’s`, { anchor: 'end', soft: true }),
-    );
+    const stumps = valley(year).filter((tr) => tr.killed !== undefined && fr <= tr.at);
+    art.paint();
     const y = Math.round(year);
+    redraw(g,
+      LOOK.cream(12, 30, `${y}`, { as: 'figure' }), LOOK.pale(12, 47, `front ${fr.toFixed(1)} km below today’s`),
+      LOOK.pale(388, 18, 'up the valley', { anchor: 'end' }),
+      svg('path', { d: `${run(year)}V${top}H${x0}Z`, fill: ice, 'fill-opacity': 0.22 }), svg('path', { d: run(year), fill: 'none', stroke: ice, 'stroke-width': 2.4 }),
+      // Each stump out of the ice: its date under it, and the same date on the chart.
+      ...stumps.flatMap((tr) => {
+        const [x, gy] = [placeX(tr.at), groundY(tr.at)];
+        const row = SPOTS.indexOf(tr.at) % 3;
+        return [svg('path', { d: `M${x},${gy + 3}V${gy + 9 + row * 13}`, stroke: '#ffe0a8', 'stroke-width': 1, opacity: 0.6 }), LOOK.cream(x, gy + 19 + row * 13, String(tr.killed), { anchor: 'middle', color: '#ffe0a8', edge: '#2c2433' }),
+          svg('circle', { cx: TX(tr.killed!), cy: TY(tr.at), r: 3, fill: '#ffe0a8', stroke: '#2c2433', 'stroke-width': 1 })];
+      }),
+      svg('circle', { cx: TX(year), cy: TY(fr), r: 4.6, fill: '#ffffff', stroke: '#2c2433', 'stroke-width': 1.4 }));
     f.readout.textContent = y >= END
-      ? `Today. The stumps the melting ice has uncovered were killed by the advances of the ${[...new Set(stumps.map((s) => `${Math.floor((s.killed ?? 0) / 100)}00s`))].sort().join(', the ')}, each overrun in the year its kill date says.`
+      ? 'Today. The melting ice has uncovered stumps of many ages. Each stands where the ice front was in the year it died, so within one advance the older dates lie higher up the valley.'
       : fr > front(y - 5)
         ? `${y}: the glacier is advancing, overrunning the forest at its front. The trees it kills stay hidden under the ice.`
-        : `${y}: the glacier is ${fr < front(y - 5) ? 'shrinking back' : 'holding still'}. Bare ground waits about ${DELAY} years before seedlings take root.`;
+        : `${y}: the glacier is ${fr < front(y - 5) ? 'shrinking back' : 'holding still'}. ${stumps.length ? 'Stumps come out of the ice with their dates. ' : ''}Bare ground waits about ${DELAY} years before seedlings take root.`;
     if (y >= END) t.done();
   };
   const ys = slider('Year', START, END, 1, year, (v) => String(Math.round(v)), (v) => { year = v; paint(); }, 'ice');

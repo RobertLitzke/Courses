@@ -2,9 +2,11 @@
 // it passes to the chicks.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng, type Rng } from 'didactics/rng';
-import { axes, button, COL, figure, frame, guessFirst, slider, toggles } from './kit';
+import { block, chart, deep, key, path, spot } from './chart';
+import { button, COL, figure, guessFirst, slider, toggles } from './kit';
+import { LOOK } from './look';
 
 const W = 400;
 
@@ -37,17 +39,35 @@ export function breed(parents: readonly number[], h2: number, n: number, rng: Rn
 
 type Stage = 'before' | 'after' | 'chicks';
 
+/** A finch's head from the side, its beak `depth` mm deep, drawn 2.2 units to a millimeter. */
+const finch = (x: number, y: number, depth: number, color: string): SVGElement[] => {
+  const d = depth * 1.1;
+  return [
+    path(`M${x - 24},${y + 15} Q${x - 22},${y - 13} ${x - 4},${y - 13} Q${x + 7},${y - 13} ${x + 9},${y - d * 0.55} L${x + 9},${y + d * 0.75} Q${x + 3},${y + 11} ${x + 5},${y + 15} Z`, color),
+    path(`M${x + 8},${y - d} Q${x + 24},${y - d * 0.55} ${x + 30},${y + 3} Q${x + 18},${y + d} ${x + 8},${y + d} Z`, '#57503f'),
+    path(`M${x + 8},${y + 2} L${x + 29},${y + 3}`, 'none', { stroke: LOOK.paper[0], 'stroke-width': 1 }),
+    spot(x + 1, y - 5, 1.8, LOOK.paper[0]),
+  ];
+};
+
+/**
+ * What the reader should be able to work out: the average moved because the
+ * shallow beaks died, not because any beak grew, and it stays moved only if
+ * chicks take after their parents. So the flock from before stays behind as
+ * a pale shape, and the three averages are kept in a row.
+ */
 export const droughtFigure = figure(['shift'], (_ctx, t) => {
-  const f = frame(W, 250, 3);
+  const f = LOOK.frame(W, 292, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let rng = makeRng(1977);
   let birds = Array.from({ length: BIRDS }, () => normal(rng, START_MEAN, SD));
   let before = birds.slice();
   let stage: Stage = 'before';
   let inherited = true;
   const history: { what: string; mean: number }[] = [{ what: 'before', mean: mean(birds) }];
-  const ax = axes({ x: 40, y: 24, w: 340, h: 150, xmin: 7, xmax: 12, ymin: 0, ymax: 250, xticks: [7, 8, 9, 10, 11, 12], yticks: [0, 125, 250], xlabel: 'beak depth, mm', ylabel: 'finches', ink: COL.ink, grid: COL.grid });
+  const ax = chart({ x: 38, y: 48, w: 348, h: 122, across: { from: 7, to: 12, marks: [7, 8, 9, 10, 11, 12] }, up: { from: 0, to: 150, marks: [0, 75, 150] } });
   const bins = (xs: readonly number[]) => {
     const out = new Array(25).fill(0);
     for (const x of xs) {
@@ -60,23 +80,30 @@ export const droughtFigure = figure(['shift'], (_ctx, t) => {
     const now = bins(birds);
     const ghost = bins(before);
     const scale = birds.length < 400 ? 4 : 1;
-    const bars: SVGElement[] = [];
-    now.forEach((c, k) => {
-      const x = ax.X(7 + k * 0.2);
-      const w = ax.X(7.2) - ax.X(7) - 1;
-      bars.push(svg('rect', { x, y: ax.Y(Math.min(250, ghost[k])), width: w, height: 174 - ax.Y(Math.min(250, ghost[k])), fill: COL.grid }));
-      bars.push(svg('rect', { x, y: ax.Y(Math.min(250, c * scale)), width: w, height: 174 - ax.Y(Math.min(250, c * scale)), fill: stage === 'chicks' ? COL.births : COL.prey, opacity: 0.85 }));
-    });
+    const wide = ax.X(7.2) - ax.X(7) - 1.4;
+    const bar = (k: number, n: number, color: string, extra = {}) => {
+      const top = ax.Y(Math.min(150, n));
+      return block(ax.X(7 + k * 0.2) + 0.7, top, wide, 170 - top, color, extra);
+    };
+    const tone = stage === 'chicks' ? COL.births : COL.prey;
     const m = mean(birds);
     redraw(g,
-      ...ax.parts,
-      ...bars,
-      line(ax.X(START_MEAN), 24, ax.X(START_MEAN), 174, COL.soft, 1.2, { 'stroke-dasharray': '3 3' }),
-      line(ax.X(m), 24, ax.X(m), 174, COL.heat, 2),
-      label(ax.X(m) + 4, 36, `mean ${m.toFixed(2)} mm`, { fill: COL.heat, bold: true }),
-      small(380, 234, scale > 1 ? 'Coloured bars ×4, to show the few.' : '', { anchor: 'end', soft: true }),
-      ...history.map((h, i) => note(40 + i * 86, 214, `${h.what}: ${h.mean.toFixed(2)}`, { fill: i === history.length - 1 ? COL.ink : COL.soft })),
-      small(40, 234, 'Grey: the population before the drought.', { soft: true }),
+      ink(8, 18, stage === 'before' ? `${birds.length.toLocaleString('en-US')} finches` : stage === 'after' ? `${birds.length} of ${BIRDS.toLocaleString('en-US')} alive` : `${birds.length.toLocaleString('en-US')} chicks`),
+      soft(392, 18, scale > 1 ? 'bars drawn 4 times too tall' : 'finches at each beak depth', { anchor: 'end' }),
+      ...ax.ground,
+      ...(stage === 'before' ? [] : ghost.map((c, k) => bar(k, c, LOOK.color.soft, { opacity: 0.24 }))),
+      ...now.map((c, k) => bar(k, c * scale, tone, { opacity: stage === 'before' ? 0.9 : 0.8 })),
+      ax.moment(START_MEAN, LOOK.color.soft),
+      ...(stage === 'before' ? [] : [ax.moment(m, LOOK.color.ink, '')]),
+      ink(ax.X(m) + (stage === 'before' ? 0 : 6), 41, `average ${m.toFixed(2)} mm`, { anchor: stage === 'before' ? 'middle' : 'start' }),
+      soft(212, 206, 'beak depth, mm', { anchor: 'middle' }),
+      ...finch(50, 218, 8, COL.prey), ...finch(344, 218, 11, COL.prey),
+      soft(84, 224, '8 mm'), soft(312, 224, '11 mm', { anchor: 'end' }),
+      ...history.flatMap((h, i) => {
+        const last = i === history.length - 1;
+        return [(last ? ink : soft)(8 + i * 134, 262, `${h.what}: ${h.mean.toFixed(2)} mm`, last ? { color: deep(tone) } : {})];
+      }),
+      ...(stage === 'before' ? [] : key(8, 284, [{ text: 'the flock before', color: '#bcc4b2', as: 'patch' }, { text: stage === 'after' ? 'survivors' : 'their chicks', color: tone, as: 'patch' }])),
     );
     if (!open()) return;
     f.readout.textContent = stage === 'before'
@@ -129,23 +156,40 @@ export const droughtFigure = figure(['shift'], (_ctx, t) => {
 
 // ---- Parents and chicks --------------------------------------------------------------
 
+/**
+ * What the reader should be able to work out: a chick can only gain what its
+ * parents pass on, so with a flat line a deep-beaked pair raises average
+ * chicks and selection leaves no mark. One pair, 1 mm deeper than average, is
+ * followed across to its chick.
+ */
 export const heritFigure = figure(['none'], (_ctx, t) => {
-  const f = frame(W, 250, 3);
+  const f = LOOK.frame(W, 290, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let h2 = 0.8;
   const pairs = (() => {
     const rng = makeRng(83);
     return Array.from({ length: 90 }, () => ({ mid: normal(rng, START_MEAN, SD * 0.75), noise: normal(rng, 0, 1) }));
   })();
+  const ax = chart({ x: 40, y: 30, w: 236, h: 212, across: { from: 7.5, to: 11.5, marks: [8, 9, 10, 11], name: 'parents’ average beak depth, mm' }, up: { from: 7.5, to: 11.5, marks: [8, 9, 10, 11], name: 'Chick’s beak depth, mm' } });
   const paint = () => {
-    const ax = axes({ x: 50, y: 20, w: 300, h: 180, xmin: 7.5, xmax: 11.5, ymin: 7.5, ymax: 11.5, xticks: [8, 9, 10, 11], yticks: [8, 9, 10, 11], xlabel: 'parents’ average beak depth, mm', ylabel: 'chick’s beak depth, mm', ink: COL.ink, grid: COL.grid });
-    const pts = pairs.map((p) => [p.mid, START_MEAN + h2 * (p.mid - START_MEAN) + p.noise * SD * 0.6 * Math.sqrt(1 - h2 * h2 / 2)] as const);
+    const chick = (mid: number) => START_MEAN + h2 * (mid - START_MEAN);
+    const pts = pairs.map((p) => [p.mid, chick(p.mid) + p.noise * SD * 0.6 * Math.sqrt(1 - h2 * h2 / 2)] as const);
+    const [px, py] = [START_MEAN + 1, chick(START_MEAN + 1)];
     redraw(g,
-      ...ax.parts,
-      ...ax.dots(pts, COL.prey, 2.6),
-      ax.path([[7.5, START_MEAN + h2 * (7.5 - START_MEAN)], [11.5, START_MEAN + h2 * (11.5 - START_MEAN)]], COL.heat, 2.2),
-      small(ax.X(11.5), ax.Y(START_MEAN + h2 * 2.1) - 6, `slope ${h2.toFixed(2)}`, { anchor: 'end', fill: COL.heat }),
+      ...ax.ground,
+      ax.level(START_MEAN, LOOK.color.soft), ax.moment(START_MEAN, LOOK.color.soft),
+      ...pts.filter(([x, y]) => x > 7.5 && x < 11.5 && y > 7.5 && y < 11.5).map(([x, y]) => spot(ax.X(x), ax.Y(y), 3.2, COL.prey, { opacity: 0.7 })),
+      ax.curve([[7.5, chick(7.5)], [11.5, chick(11.5)]], COL.heat),
+      ax.curve([[px, 7.5], [px, py]], LOOK.color.ink, 1.3), ax.curve([[px, py], [11.5, py]], LOOK.color.ink, 1.3), ax.dot(px, py, COL.heat, 5),
+      ink(288, 58, `slope ${h2.toFixed(2)}`, { color: deep(COL.heat) }),
+      soft(288, 74, 'the heritability'),
+      ...finch(312, 118, py, COL.births),
+      ink(288, 156, 'Parents 1 mm'), ink(288, 171, 'over average'),
+      soft(288, 187, 'raise chicks'), ink(288, 203, `${h2.toFixed(2)} mm over`, { color: deep(COL.births) }),
+      soft(288, 219, 'on average'),
+      soft(44, ax.Y(START_MEAN) - 5, 'average', { edge: LOOK.paper[0] }),
     );
     f.readout.textContent = h2 === 0
       ? 'Heritability 0: chicks of deep-beaked parents are no deeper than any others. Selection on the parents would change nothing in the next generation.'

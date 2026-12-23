@@ -358,5 +358,117 @@
     "notes": [
       "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
     ]
+  },
+  {
+    "lesson": "tickets",
+    "added": "2026-12-23",
+    "what": "two captions only: 'Clients, an optional waiting room' and 'Two buyers request seat 14C'",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "replay",
+    "added": "2026-12-23",
+    "what": "one caption only: 'A puck steered by recorded inputs'",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "rollout",
+    "added": "2026-12-23",
+    "what": "one caption and its task only: 'A release with a defect across a fleet of a million devices' (the figure no longer asks for a guess)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "datasets",
+    "added": "2026-12-23",
+    "what": "one caption only: 'Twelve daily versions of the map'",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "changes",
+    "added": "2026-12-23",
+    "what": "one caption only: 'A day of proposed map changes'",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "dynamo",
+    "added": "2026-12-23",
+    "what": "one caption only: 'Servers placed on a hash ring'",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "streams",
+    "added": "2026-12-23",
+    "what": "one caption only: 'Five minutes of synthetic clicks' (one sentence added)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "chaos",
+    "added": "2026-12-23",
+    "what": "one caption only: 'An API server's thread pool and two services it calls' (one sentence added)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "spanner",
+    "added": "2026-12-23",
+    "what": "one caption only: 'Two-phase commit between a coordinator and two shards' (12 seconds became ten)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "tiles",
+    "added": "2026-12-23",
+    "what": "one caption only: 'The tiles at each zoom' (each line on the scale is a thousand times the one below, where it said ten)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "routing",
+    "added": "2026-12-23",
+    "what": "one caption only: 'A small road network of 160 junctions' (dark lines became wide lines)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "limiter",
+    "added": "2026-12-23",
+    "what": "one caption only: 'Two tenants, a balancer, two gateways and an API' (what each color of mark means)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "search",
+    "added": "2026-12-23",
+    "what": "one caption only: 'Twelve of a day's queries that start with s, in a trie' (one square for each letter)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "nearby",
+    "added": "2026-12-23",
+    "what": "one caption only: '400 drivers on a 20 km square' (the blue point became the green circle)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
   }
 ]

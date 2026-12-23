@@ -2,9 +2,13 @@
 // without an annual grass that fills the gaps between shrubs with fuel.
 
 import { svg } from 'didactics/dom';
-import { redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { axes, COL, figure, frame, guessFirst, legend, toggles } from './kit';
+import { chart, deep, rule } from './chart';
+import { flame } from './fires';
+import { COL, figure, guessFirst, toggles } from './kit';
+import { LOOK } from './look';
+import { shape } from './shapes';
 
 const W = 400;
 export const YEARS = 100;
@@ -40,21 +44,43 @@ export function steppe(cheat: boolean): { sage: number[]; cheat: number[]; fires
   return out;
 }
 
+const SAGE = '#74836a';
+const CHEAT = '#cf9a35';
+
+/**
+ * What the reader should be able to work out: the grass carries fire, fire
+ * clears the sagebrush, and the cleared ground goes to the grass. The strip
+ * is one patch of ground at four-year steps over the same line of years as
+ * the chart, so a run of fires and a loss of sagebrush are seen together.
+ */
 export const cheatFigure = figure(['loop'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 284, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let cheat = false;
+  const a = chart({ x: 36, y: 126, w: 350, h: 116, across: { from: 0, to: YEARS, marks: [0, 25, 50, 75, 100], name: 'years' }, up: { from: 0, to: 100, marks: [0, 50, 100], name: 'Cover of the ground, %' } });
+  const FLOOR = 88;
   const paint = () => {
     const run = steppe(cheat);
-    const a = axes({ x: 40, y: 22, w: 346, h: 148, xmin: 0, xmax: YEARS, ymin: 0, ymax: 100, xticks: [0, 25, 50, 75, 100], yticks: [0, 50, 100], xlabel: 'years', ylabel: 'cover of the ground, %', ink: COL.ink, grid: COL.grid });
+    const line = (v: number[]) => v.map((x, i) => [i, x * 100] as const);
+    const steps = Array.from({ length: 25 }, (_, i) => i * 4 + 2);
     redraw(g,
-      ...a.parts,
-      ...run.fires.map((y) => svg('path', { d: `M ${a.X(y)} ${a.Y(100) + 2} l -3 8 l 6 0 z`, fill: COL.heat })),
-      a.path(run.sage.map((v, i) => [i, v * 100] as [number, number]), '#7d8a6a', 2.2),
-      cheat ? a.path(run.cheat.map((v, i) => [i, v * 100] as [number, number]), COL.sun, 2) : null,
-      ...legend(40, 212, [{ text: 'sagebrush', color: '#7d8a6a' }, { text: 'cheatgrass', color: COL.sun }, { text: 'a fire', color: COL.heat, dot: true }]),
-      small(392, 212, 'A model', { anchor: 'end', soft: true }),
+      ink(8, 18, `${run.fires.length} fires in a century`),
+      soft(392, 18, 'one patch, every four years', { anchor: 'end' }),
+      ...run.fires.map((y) => flame(a.X(y), FLOOR + 1, 34, COL.heat)),
+      ...steps.flatMap((y) => [
+        ...(run.cheat[y] > 0.04 ? [shape('grass', a.X(y) - 5, FLOOR, 8 + 11 * run.cheat[y], CHEAT), shape('grass', a.X(y) + 5, FLOOR, 7 + 10 * run.cheat[y], CHEAT, { flip: true })] : []),
+        shape('bush', a.X(y), FLOOR, 5 + 42 * run.sage[y], SAGE),
+      ]),
+      rule(28, FLOOR, 392, FLOOR, COL.soil, 2.4),
+      ...a.ground,
+      ...run.fires.map((y) => a.moment(y, COL.heat, '2 3')),
+      ...a.ridge(line(run.sage), SAGE, { fill: 0.6 }),
+      ...(cheat ? [...a.ridge(line(run.cheat), CHEAT, { fill: 0.35 })] : []),
+      shape('bush', 16, 276, 15, SAGE), soft(28, 276, 'sagebrush', { color: deep(SAGE) }),
+      shape('grass', 116, 276, 16, CHEAT), soft(128, 276, 'cheatgrass', { color: deep(CHEAT) }),
+      flame(214, 277, 17, COL.heat), soft(226, 276, 'fire'),
     );
     if (!open()) return;
     const n = run.fires.length;

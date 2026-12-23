@@ -3,8 +3,12 @@
 // Mercury's turning orbit, with the Vulcan that was never there.
 
 import { svg } from 'didactics/dom';
-import { line, note, polyline, redraw, small, type P } from 'didactics/draw';
-import { COL, dial, figure, frame, guessFirst, sig, slider } from './kit';
+import { line, redraw, type P } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { pathOf } from '../../../../models/diagram-art/src/lines';
+import { sky, tip } from './atlas';
+import { COL, dial, figure, guessFirst, sig, slider } from './kit';
+import { GOLD, INKS, LOOK, orb, sunHalo } from './look';
 
 const W = 400;
 const TAU = Math.PI * 2;
@@ -112,57 +116,52 @@ const AMP = Math.max(...SEEN.map(Math.abs));
 /** How far two curves are apart, as a share of the observed swing. */
 export const misfit = (model: number[]) => Math.sqrt(model.reduce((s, v, i) => s + (v - SEEN[i]) ** 2, 0) / model.length) / AMP;
 
+// What it is for: working out where an unseen planet must be, and how heavy, from
+// when its pull turned Uranus's drift round and how big the drift grew.
 export const uranusFigure = figure(['found'], (_ctx, t) => {
-  const f = frame(W, 260, 3);
+  const H = 258;
+  const f = LOOK.frame(W, H, 6);
   const g = svg('g');
-  f.svg.append(g);
+  const rose = LOOK.deep(COL.model);
+  // The orbits, from above, in 1846.
+  const [cx, cy, k] = [98, 128, 2.08];
+  const pos = (au: number, a: number): P => [cx + au * k * Math.cos(rad(a)), cy - au * k * Math.sin(rad(a))];
+  const u = pos(AU_U, (uranusAt(FOUND_YEAR) * 180) / Math.PI);
+  const top = Math.ceil((AMP * 1.5) / 10) * 10;
+  const c = axes(LOOK, { x: 236, y: 62, w: 148, h: 142, across: { from: START, to: END, marks: [[1781, '1781'], [1821, '1821'], [1846, '1846']] }, up: { from: -top, to: top, marks: [[-top, `−${top}″`], [0, '0'], [top, `+${top}″`]] } });
+  f.svg.append(
+    LOOK.ink(14, 24, '1846, from above', { as: 'title' }), LOOK.ink(206, 24, 'Uranus’s drift', { as: 'title' }), LOOK.soft(206, 41, '+ ahead of the tables, − behind'),
+    ...[AU_U, AU_N].map((r) => svg('circle', { cx, cy, r: r * k, fill: 'none', stroke: COL.orbit, 'stroke-width': 1.2, ...(r === AU_N ? { 'stroke-dasharray': '4 4' } : {}) })),
+    ...[0, 90, 180, 270].map((a) => { const [x, y] = pos(AU_N + 7.4, a); return LOOK.soft(x, y + 4, `${a}°`, { anchor: 'middle' }); }),
+    tip(cx - 3, cy + AU_U * k, 0, COL.orbit), sunHalo(cx, cy, 6), svg('circle', { cx, cy, r: 6, fill: COL.sun, stroke: INKS.ink, 'stroke-width': 0.8 }),
+    ...c.ground, svg('path', { d: `M236,${c.Y(0)}h148M${c.X(1821)},62v142`, stroke: INKS.ink, 'stroke-width': 0.9, opacity: 0.6 }),
+    LOOK.soft(c.X(1821) - 5, 199, 'tables made', { anchor: 'end' }),
+    c.curve(SEEN.map((s, i) => [START + i, s]), INKS.ink, 2.6),
+    line(206, 238, 224, 238, INKS.ink, 2.6), LOOK.soft(229, 242, 'observed'), line(292, 238, 310, 238, rose, 2.4, { 'stroke-dasharray': '5 3' }), LOOK.soft(315, 242, 'your planet'),
+    LOOK.soft(14, 242, '3,600″ (seconds) = 1°'), g,
+  );
   let mass = 17;
   let at = 200;
+  let found = false;
   const paint = () => {
     const model = residuals(mass, at);
-    const parts: SVGElement[] = [svg('rect', { width: W, height: 260, fill: COL.paper })];
-    // The orbits, from above, in 1846.
-    const c: P = [70, 80];
-    const k = 2;
-    const pos = (au: number, a: number): P => [c[0] + au * k * Math.cos(rad(a)), c[1] - au * k * Math.sin(rad(a))];
-    const u = pos(AU_U, (uranusAt(FOUND_YEAR) * 180) / Math.PI);
     const h = pos(AU_N, at);
     const real = pos(AU_N, NEPTUNE_AT);
-    parts.push(
-      svg('circle', { cx: c[0], cy: c[1], r: AU_U * k, fill: 'none', stroke: COL.orbit }),
-      svg('circle', { cx: c[0], cy: c[1], r: AU_N * k, fill: 'none', stroke: COL.orbit, 'stroke-dasharray': '3 3' }),
-      svg('circle', { cx: c[0], cy: c[1], r: 4, fill: COL.sun }),
-      svg('circle', { cx: u[0], cy: u[1], r: 4, fill: COL.earth }),
-      svg('circle', { cx: h[0], cy: h[1], r: 3 + mass / 8, fill: COL.model, opacity: 0.85 }),
-      small(u[0] + 6, u[1] + 4, 'Uranus', { fill: COL.earth, bold: true }),
-      small(10, 160, 'In 1846, from above', { soft: true }),
+    const way = Math.atan2(h[1] - u[1], h[0] - u[0]);
+    const end: P = [u[0] + Math.cos(way) * 25, u[1] + Math.sin(way) * 25];
+    redraw(g,
+      ...(mass > 0 ? [line(u[0], u[1], end[0], end[1], rose, 2), tip(end[0], end[1], (way * 180) / Math.PI, rose, 5)] : []),
+      orb(u[0], u[1], 7, COL.earth, 0),
+      LOOK.ink(cx, u[1] < cy ? cy + 26 : cy - 16, 'Uranus', { anchor: 'middle', color: LOOK.deep(COL.earth), edge: LOOK.paper[0] }),
+      orb(h[0], h[1], 4.5 + mass / 9, COL.model, 0),
+      ...(t.restored || found ? [svg('circle', { cx: real[0], cy: real[1], r: 13, fill: 'none', stroke: LOOK.deep(COL.good), 'stroke-width': 2 })] : []),
+      c.curve(model.map((s, i) => [START + i, Math.max(-top * 1.06, Math.min(top * 1.06, s))]), rose, 2.4, '5 3'),
     );
-    if (t.restored || doneNow) parts.push(svg('circle', { cx: real[0], cy: real[1], r: 6, fill: 'none', stroke: COL.good, 'stroke-width': 2 }));
-    // The chart: Uranus ahead (+) or behind (−) of its path alone.
-    const x0 = 150;
-    const x1 = 378;
-    const cx = (yr: number) => x0 + ((yr - START) / (END - START)) * (x1 - x0);
-    const top = Math.ceil((AMP * 1.5) / 10) * 10;
-    const cy = (s: number) => 95 - (s / top) * 75;
-    parts.push(
-      line(x0, cy(0), x1, cy(0), COL.ink, 1),
-      line(x0, 20, x0, 170, COL.ink, 1),
-      small(x0 + 4, 16, 'Uranus ahead of (+) or behind (−) the 1821 tables', { bold: true }),
-      line(cx(1821), 20, cx(1821), 170, COL.grid, 1),
-      small(cx(1821) - 3, 168, 'tables made', { anchor: 'end', soft: true }),
-      small(x0 - 4, cy(top) + 4, `+${top}″`, { anchor: 'end', soft: true }),
-      small(x0 - 4, cy(-top) + 4, `−${top}″`, { anchor: 'end', soft: true }),
-      ...[1781, 1800, 1821, 1846].map((yr) => small(cx(yr), 186, String(yr), { anchor: 'middle', soft: true })),
-      polyline(SEEN.map((s, i) => [cx(START + i), cy(s)] as P), COL.seen, 2.5),
-      polyline(model.map((s, i) => [cx(START + i), cy(s)] as P), COL.model, 2, { 'stroke-dasharray': '5 3' }),
-      small(x1, 204, 'solid: observed   dashed: your planet', { anchor: 'end', soft: true }),
-      note(200, 236, '″ = seconds of arc; 60″ is a minute of arc, 3,600″ a degree', { anchor: 'middle', soft: true }),
-    );
-    redraw(g, ...parts);
     const miss = misfit(model);
     let off = Math.abs(at - NEPTUNE_AT) % 360;
     if (off > 180) off = 360 - off;
     const fits = miss < 0.15 && off < 10;
+    if (fits && !found) { found = true; paint(); return; }
     f.readout.textContent = fits
       ? `That fits. A planet of about ${Math.round(mass)} Earth masses, in that direction. On 23 September 1846 Johann Galle pointed the Berlin telescope there and found Neptune within a degree of Le Verrier’s spot (circled).`
       : mass < 1
@@ -170,10 +169,8 @@ export const uranusFigure = figure(['found'], (_ctx, t) => {
         : miss < 0.4
           ? `Close: the wander has the right shape. Fine-tune the direction and the mass.`
           : `By 1846 your planet leaves Uranus ${sig(Math.abs(model[model.length - 1]), 2)}″ ${model[model.length - 1] > 0 ? 'ahead of' : 'behind'} the tables; the observations put it ${sig(Math.abs(SEEN[SEEN.length - 1]), 2)}″ behind, and the timing of the drift must match too. Move the planet around its orbit, and change its mass.`;
-    if (fits) doneNow = true;
-    if (fits && t.goal === 'found') t.done();
+        if (fits && t.goal === 'found') t.done();
   };
-  let doneNow = false;
   // The dial turns the way the orbit view does: 0° on the right, angles growing anticlockwise.
   const sa = dial('Unseen planet’s direction in 1846', { value: at, start: 90, clockwise: false, labels: ['0°', '90°', '180°', '270°'], show: (v) => `${Math.round(v)}°`, onInput: (v) => { at = v; paint(); }, color: 'model' });
   const sm = slider('Its mass', 0, 40, 0.5, mass, (v) => `${sig(v, 2)} Earths`, (v) => { mass = v; paint(); }, 'model');
@@ -194,32 +191,39 @@ export const uranusFigure = figure(['found'], (_ctx, t) => {
 
 // ---- Mercury's turning orbit: a still ---------------------------------------------------------
 
+// What it is for: seeing what "the orbit turns" means: its nearest point to the
+// Sun creeps round, and a planet inside was the obvious thing to blame.
 export const mercuryStill = () => {
-  const s = svg('svg', { viewBox: `0 0 ${W} 210`, class: 'fig-svg', role: 'img' });
-  const c: P = [200, 105];
-  const parts: SVGElement[] = [svg('rect', { width: W, height: 210, fill: COL.paper })];
-  const e = 0.45;
-  const a = 70;
+  const H = 282;
+  const s = LOOK.still(W, H, LOOK.dusk);
+  const [cx, cy, e, a] = [196, 138, 0.45, 84];
+  const TURN = 14;
+  const at = (u: number, turn: number): P => {
+    const r = (a * (1 - e * e)) / (1 + e * Math.cos(u));
+    return [cx + r * Math.cos(u + turn), cy - r * Math.sin(u + turn)];
+  };
+  const brick = LOOK.lit(COL.planet);
+  s.svg.append(sky(W, H, 12, 20), LOOK.cream(14, 24, 'Mercury’s orbit, lap after lap', { as: 'title' }));
   for (let k = 0; k < 5; k++) {
-    const turn = rad(k * 14);
-    const pts: P[] = [];
-    for (let s2 = 0; s2 <= 90; s2++) {
-      const u = (s2 / 90) * TAU;
-      const r = (a * (1 - e * e)) / (1 + e * Math.cos(u));
-      pts.push([c[0] + r * Math.cos(u + turn), c[1] - r * Math.sin(u + turn)]);
-    }
-    parts.push(polyline(pts, COL.planet, 1.3, { opacity: 0.35 + k * 0.15 }));
+    const pts = Array.from({ length: 97 }, (_, i) => at((i / 96) * TAU, rad(k * TURN)));
+    const near = at(0, rad(k * TURN));
+    s.svg.append(
+      svg('path', { d: pathOf(pts, true), fill: 'none', stroke: brick, 'stroke-width': k === 4 ? 2 : 1.3, opacity: 0.35 + k * 0.16 }),
+      line(cx, cy, near[0], near[1], GOLD, 0.9, { 'stroke-dasharray': '3 3', opacity: 0.4 + k * 0.15 }),
+      svg('circle', { cx: near[0], cy: near[1], r: 3.6, fill: GOLD, stroke: LOOK.dusk[0], 'stroke-width': 1 }),
+    );
   }
-  parts.push(
-    svg('circle', { cx: c[0], cy: c[1], r: 18, fill: 'none', stroke: COL.soft, 'stroke-dasharray': '3 3' }),
-    svg('circle', { cx: c[0] + 13, cy: c[1] - 13, r: 3, fill: 'none', stroke: COL.soft }),
-    small(c[0] + 20, c[1] - 22, 'Vulcan?', { soft: true }),
-    svg('circle', { cx: c[0], cy: c[1], r: 7, fill: COL.sun }),
-    note(200, 200, 'Mercury’s orbit turns a little each time round (hugely exaggerated here).', { anchor: 'middle' }),
+  const far = at(0.5, rad(4 * TURN));
+  const round = (r: number, d: number): P => [cx + r * Math.cos(rad(d)), cy - r * Math.sin(rad(d))];
+  s.svg.append(
+    svg('path', { d: pathOf(Array.from({ length: 31 }, (_, i) => round(60, i * 2))), fill: 'none', stroke: GOLD, 'stroke-width': 2 }), tip(...round(60, 63), -153, GOLD, 6),
+    LOOK.cream(272, 118, 'its nearest point', { color: GOLD }), LOOK.cream(272, 133, 'to the Sun creeps', { color: GOLD }), LOOK.cream(272, 148, 'round', { color: GOLD }),
+    svg('circle', { cx, cy, r: 24, fill: 'none', stroke: INKS.pale, 'stroke-width': 1.3, 'stroke-dasharray': '3 4' }),
+    svg('circle', { cx: cx - 17, cy: cy + 17, r: 4, fill: LOOK.dusk[0], stroke: INKS.pale, 'stroke-width': 1.3, 'stroke-dasharray': '2 2' }),
+    svg('path', { d: `M${cx - 13},${cy + 22}L252,214`, stroke: INKS.cream, 'stroke-width': 1.1, opacity: 0.7 }), LOOK.cream(258, 218, 'Vulcan?', { edge: LOOK.dusk[0] }),
+    sunHalo(cx, cy, 8), svg('circle', { cx, cy, r: 8, fill: COL.sun }),
+    orb(far[0], far[1], 7, COL.planet, 200), LOOK.cream(far[0] + 4, far[1] - 13, 'Mercury', { anchor: 'middle' }),
+    LOOK.pale(14, H - 12, 'The turning and the stretch are both hugely exaggerated.'),
   );
-  s.append(...parts);
-  const node = document.createElement('div');
-  node.className = 'fig-body fig-still';
-  node.append(s);
-  return { node };
+  return { node: s.node };
 };

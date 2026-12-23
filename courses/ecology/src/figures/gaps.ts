@@ -2,9 +2,12 @@
 // against Clements's tidy communities, and a strip of forest grown gap by gap.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { axes, COL, figure, frame, guessFirst, legend, pick, player, slider, toggles } from './kit';
+import { apart, block, chart, deep, rule, spot } from './chart';
+import { COL, figure, guessFirst, pick, player, slider, toggles } from './kit';
+import { LOOK } from './look';
+import { shape, type ShapeName } from './shapes';
 
 const W = 400;
 
@@ -28,26 +31,49 @@ const ZONES = [
 
 export const abundance = (i: number, m: number) => Math.exp(-0.5 * ((m - SLOPE[i].peak) / SLOPE[i].spread) ** 2);
 
+/**
+ * What the reader should be able to work out: if the forest were made of
+ * communities, several trees would start and stop at the same height. In the
+ * counts no two do, so each name stands over its own peak. The other view
+ * draws what the communities idea predicts for the same trees and slope.
+ */
 export const whittakerFigure = figure(['compare'], (_ctx, t) => {
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 274, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let view = 0;
   const seen = new Set<number>();
+  const a = chart({ x: 20, y: 84, w: 358, h: 140, across: { from: 500, to: 2000, marks: [500, 1000, 1500, 2000], name: 'height above sea level, m' }, up: { from: 0, to: 1.08, marks: [] } });
+  const ms = Array.from({ length: 61 }, (_, i) => 500 + i * 25);
   const paint = () => {
-    const a = axes({ x: 30, y: 26, w: 360, h: 150, xmin: 500, xmax: 2000, ymin: 0, ymax: 1.1, xticks: [500, 1000, 1500, 2000], yticks: [], xlabel: 'height above sea level, m', ylabel: 'share of the trees', ink: COL.ink, grid: COL.grid });
-    const ms = Array.from({ length: 61 }, (_, i) => 500 + i * 25);
-    const curves = view === 0
-      ? SLOPE.map((s, i) => a.path(ms.map((m) => [m, abundance(i, m)]), s.color, 2.2))
-      : ZONES.map((z) => [
-        svg('rect', { x: a.X(z.from), y: a.Y(1), width: a.X(z.to) - a.X(z.from) - 2, height: a.Y(0) - a.Y(1), fill: COL.plant, opacity: 0.12, stroke: COL.plant, 'stroke-width': 1.5 }),
-        label((a.X(z.from) + a.X(z.to)) / 2, a.Y(1) + 16, z.name, { anchor: 'middle', bold: true, size: 'small' }),
-        ...z.has.map((k, j) => small((a.X(z.from) + a.X(z.to)) / 2, a.Y(1) + 34 + j * 14, SLOPE[k].name, { anchor: 'middle', fill: SLOPE[k].color })),
-      ]).flat();
+    const counts = SLOPE.flatMap((s, i) => {
+      const x = a.X(s.peak);
+      const y = [70, 54, 70, 54, 38, 70, 54][i];
+      const end = i === 1 || i === 3;
+      return [
+        ...a.ridge(ms.map((m) => [m, abundance(i, m)] as const), s.color, { fill: 0.28 }),
+        rule(x, y + 4, x, a.Y(1) - 2, s.color, 1.3),
+        spot(x, a.Y(1), 3, s.color),
+        ink(x + (end ? 4 : 0), y, s.name, { anchor: end ? 'end' : 'middle', color: deep(s.color), edge: LOOK.paper[0] }),
+      ];
+    });
+    const zones = ZONES.flatMap((z) => {
+      const [x0, x1] = [a.X(z.from) + 1.5, a.X(z.to) - 1.5];
+      const mid = (x0 + x1) / 2;
+      return [
+        ...z.has.map((k, j) => {
+          const top = a.Y(1) + j * 9;
+          return block(x0 + j * 3, top, x1 - x0 - j * 6, 224 - top, SLOPE[k].color, { opacity: 0.34 });
+        }),
+        ...z.has.map((k, j) => ink(mid, a.Y(1) + 62 + j * 17, SLOPE[k].name, { anchor: 'middle', color: deep(SLOPE[k].color), edge: LOOK.paper[0] })),
+        rule(x0, a.Y(1), x0, 224, LOOK.color.ink, 1.3), rule(x1, a.Y(1), x1, 224, LOOK.color.ink, 1.3), rule(x0, a.Y(1), x1, a.Y(1), LOOK.color.ink, 1.3),
+        ink(mid, z.from === 1050 ? 56 : 74, z.name, { anchor: 'middle' }),
+      ];
+    });
     redraw(g,
-      ...a.parts,
-      ...curves,
-      ...(view === 0 ? legend(30, 212, SLOPE.slice(0, 4).map((s) => ({ text: s.name, color: s.color }))).concat(legend(30, 228, SLOPE.slice(4).map((s) => ({ text: s.name, color: s.color })))) : []),
+      soft(14, 18, view ? 'If each group belonged together' : 'How common each tree is, against its own peak'),
+      ...a.ground, ...(view ? zones : counts),
     );
     seen.add(view);
     f.readout.textContent = view === 0
@@ -112,48 +138,57 @@ export function grow(o: Forest): { sp: number; age: number }[][] {
 
 export const counts = (row: { sp: number }[]) => TREES.map((_, s) => row.filter((p) => p.sp === s).length);
 
+const CROWNS: readonly ShapeName[] = ['birch', 'broadleaf', 'broadleaf'];
+
+/**
+ * What the reader should be able to work out: which tree fills a gap depends
+ * on the light in it, so wide storm gaps go to birch and single ones to the
+ * trees that stand shade. The strip is the forest in the chosen year, one tree
+ * to a plot; the storm's stretch stays bracketed while it fills.
+ */
 export const gapsFigure = figure(['storm'], (ctx, t) => {
-  const f = frame(W, 262, 3);
+  const f = LOOK.frame(W, 288, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   const o: Forest = { seed: 1, equal: false };
   let year = 0;
   let run = grow(o);
+  const FLOOR = 92;
+  const place = (i: number) => 12 + i * 9.65;
+  // Crowded trees grow narrow: a crown is little wider than its plot.
+  const tree = (x: number, p: { sp: number; age: number }) => {
+    const tall = Math.max(7, Math.min(1, p.age / 60) * 78 * TREES[p.sp].tall);
+    const wide = Math.min(tall, p.sp ? 15 + tall * 0.05 : 21);
+    return shape(CROWNS[p.sp], x, FLOOR, wide, TREES[p.sp].color, { tall: tall / wide });
+  };
   const paint = () => {
-    const row = run[Math.round(year)];
-    const strip = row.map((p, i) => {
-      const x = 12 + i * 9.4;
-      const h = Math.min(1, p.age / 60) * 70 * TREES[p.sp].tall + 3;
-      return [
-        line(x + 4, 96, x + 4, 96 - h * 0.4, COL.soil, 1.4),
-        svg('ellipse', { cx: x + 4, cy: 96 - h * 0.65, rx: 4.4, ry: Math.max(2, h * 0.32), fill: TREES[p.sp].color, opacity: 0.9 }),
-      ];
-    }).flat();
-    const a = axes({ x: 36, y: 128, w: 350, h: 92, xmin: 0, xmax: YEARS, ymin: 0, ymax: PLOTS, xticks: [0, 100, 200, 300, 400], yticks: [0, 20, 40], xlabel: 'years', ylabel: 'plots held', ink: COL.ink, grid: COL.grid });
-    const series = TREES.map((_, s) => run.slice(0, Math.round(year) + 1).filter((_, k) => k % 4 === 0).map((r, k) => [k * 4, counts(r)[s]] as [number, number]));
-    const storm = STORMS.find(([y]) => year >= y && year < y + 60);
+    const y = Math.round(year);
+    const row = run[y];
+    const a = chart({ x: 32, y: 152, w: 300, h: 96, across: { from: 0, to: YEARS, marks: [0, 100, 200, 300, 400], name: 'years' }, up: { from: 0, to: PLOTS, marks: [0, 20, 40], name: 'Plots each tree holds, of 40' } });
+    const past = run.slice(0, y + 1).filter((_, k) => k % 4 === 0 || k === y);
+    const c = counts(row);
+    const ends = apart(c.map((v) => a.Y(v) + 4));
+    const storm = STORMS.find(([at]) => y >= at && y < at + 60);
     redraw(g,
-      line(8, 97, 392, 97, COL.soil, 2),
-      ...strip,
-      ...STORMS.filter(([y]) => y <= year).map(([y]) => line(a.X(y), a.Y(PLOTS), a.X(y), a.Y(0), COL.heat, 1, { 'stroke-dasharray': '3 3' })),
-      storm ? svg('rect', { x: 12 + storm[1] * 9.4 - 1, y: 102, width: storm[2] * 9.4, height: 5, fill: COL.heat }) : null,
-      storm ? small(12 + storm[1] * 9.4, 117, `storm, year ${storm[0]}`, { fill: COL.heat }) : null,
-      ...a.parts,
-      ...series.map((s, k) => a.path(s, TREES[k].color, 2)),
-      ...legend(36, 256, TREES.map((tr) => ({ text: tr.name, color: tr.color }))),
-      small(392, 256, 'A model', { anchor: 'end', soft: true }),
+      ...row.map((p, i) => tree(place(i) + 4.8, p)),
+      rule(4, FLOOR, 396, FLOOR, COL.soil, 2.4),
+      ...(storm ? [block(place(storm[1]), FLOOR + 5, storm[2] * 9.65, 4, COL.heat, { rx: 2 }), ink(storm[1] > 15 ? 392 : place(storm[1]), FLOOR + 24, `flattened by the storm of year ${storm[0]}`, { anchor: storm[1] > 15 ? 'end' : 'start', color: deep(COL.heat) })] : [soft(12, FLOOR + 24, 'one tree to a plot')]),
+      ...a.ground,
+      ...STORMS.filter(([at]) => at <= y).map(([at]) => a.moment(at, COL.heat)),
+      ...TREES.flatMap((tr, s) => a.ridge(past.map((r, k) => [Math.min(k * 4, y), counts(r)[s]] as const), tr.color, { fill: 0.22 })),
+      ...TREES.flatMap((tr, s) => [a.dot(y, c[s], tr.color, 3.6), shape(CROWNS[s], 344, ends[s] + 1, 13, tr.color), ink(354, ends[s], tr.name.toLowerCase(), { color: deep(tr.color) })]),
     );
     if (!open()) return;
-    const c = counts(row);
     const inStorm = storm ? row.slice(storm[1], storm[1] + storm[2]) : [];
     const birchInStorm = inStorm.filter((p) => p.sp === 0).length;
     f.readout.textContent = storm && year - storm[0] < 50
-      ? `Year ${Math.round(year)}: in the ${storm[2]} plots the storm flattened, ${birchInStorm} are birch. ${o.equal ? 'With every species alike in shade, the gap fills by the luck of the seed.' : 'Full sun favours the pioneer; in the shade around it, single gaps go to beech and maple.'}`
+      ? `Year ${Math.round(year)}: in the ${storm[2]} plots the storm flattened, ${birchInStorm} are birch. ${o.equal ? 'With every species alike in shade, the gap fills by the luck of the seed.' : 'Full sun favors the pioneer; in the shade around it, single gaps go to beech and maple.'}`
       : `Year ${Math.round(year)}: ${c[0]} birch, ${c[1]} maple, ${c[2]} beech. ${o.equal ? 'No species has an edge in shade, so the mixture drifts at random.' : 'Single trees die and their gaps go mostly to shade-tolerant beech and maple waiting beneath.'}`;
     if (year >= 230) t.done();
   };
   const ys = slider('Year', 0, YEARS, 1, 0, (v) => String(v), (v) => { year = v; paint(); }, 'model');
-  const play = player(ys, ctx, { seconds: 16 });
+  const play = player(ys, ctx, { seconds: 13 });
   const seed = slider('Birch seed raining in', 0.2, 3, 0.1, 1, (v) => `${v.toFixed(1)}×`, (v) => { o.seed = v; run = grow(o); paint(); }, 'plant');
   const sw = toggles(['All equally shade-tolerant'], [false], (on) => { o.equal = on[0]; run = grow(o); paint(); });
   f.controls.append(play.node, ys.node, seed.node, sw.node);

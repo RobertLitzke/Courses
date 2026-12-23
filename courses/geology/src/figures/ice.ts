@@ -3,8 +3,11 @@
 // against melting; it leaves a moraine and its boulders at its farthest reach.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, type P } from 'didactics/draw';
-import { COL, figure, frame, slider } from './kit';
+import { line, redraw, type P } from 'didactics/draw';
+import { blend } from '../../../../models/diagram-art/src/tone';
+import { COL, figure, slider } from './kit';
+import { bed as wash, INK, LOOK } from './look';
+import { arrow, FILL, said } from './pieces';
 
 const W = 400;
 
@@ -54,48 +57,74 @@ export function glacierLength(cooling: number, snow: number): number {
   return len;
 }
 
+const ACROSS = LOOK.deep(COL.water);
+let clips = 0;
+
+// What it is for: working out that a glacier grows until the melt below the
+// snowline balances the snow above it. So the ice is drawn in two shades that
+// meet at the line, one that gains and one that loses.
 export const glacierFigure = figure(['jura'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const H = 250;
+  const f = LOOK.frame(W, H, 4);
+  f.svg.setAttribute('aria-label', 'A long section of the Rhône valley from the Alps on the left to the Jura on the right. The glacier runs down from its source; a dashed line across it marks the height above which snow gathers and below which ice melts. A ridge of rock with a boulder marks the farthest it has reached.');
+  const id = `gl${++clips}`;
+  const [high, low] = [svg('rect', { width: W, height: 0 }), svg('rect', { width: W, height: H })];
   const g = svg('g');
-  f.svg.append(g);
+  f.svg.append(svg('defs', {}, svg('clipPath', { id: `${id}a` }, high), svg('clipPath', { id: `${id}b` }, low)), g);
   let cooling = 0;
   let snow = 1;
   let farthest = 0;
-  const X = (km: number) => 12 + (km / 240) * 380;
-  const Z = (m: number) => 196 - (m / 4200) * 176;
+  const X = (km: number) => 4 + (km / 240) * 392;
+  const Z = (m: number) => 206 - (m / 5500) * 170;
+  const RED = LOOK.deep(COL.heat);
   const paint = () => {
     const len = glacierLength(cooling, snow);
     farthest = Math.max(farthest, len);
     const ela = elaFor(cooling, snow);
-    const bed: P[] = [];
+    const zl = Z(ela);
+    high.setAttribute('height', zl.toFixed(1));
+    low.setAttribute('y', zl.toFixed(1));
+    const ground: P[] = [];
     const ice: P[] = [];
-    for (let x = 0; x <= 240; x += 1) bed.push([X(x), Z(bedAt(x))]);
+    for (let x = -2; x <= 242; x += 1) ground.push([X(x), Z(bedAt(Math.max(0, Math.min(240, x))))]);
     for (let x = 0; x <= len; x += 1) ice.push([X(x), Z(bedAt(x) + thickness(x, len))]);
     ice.push([X(len), Z(bedAt(len))]);
-    const iceBase = bed.filter(([x]) => x <= X(len)).reverse();
+    const shape = said([...ice, ...ground.filter(([x]) => x >= X(0) && x <= X(len)).reverse()]);
+    // Where the ice stands above the line, and where below, as far as arrows need to know.
+    const top = (km: number) => Z(bedAt(km) + thickness(km, len));
+    const above = Array.from({ length: 24 }, (_, k) => 4 + k * 10).filter((km) => km < len - 3 && top(km) < zl - 3);
+    const below = Array.from({ length: 24 }, (_, k) => 4 + k * 10).filter((km) => km < len - 3 && top(km) > zl + 3);
+    const every = <T,>(list: T[], n: number) => list.filter((_, i) => i % Math.max(1, Math.ceil(list.length / n)) === 0);
     const parts: SVGElement[] = [
-      svg('rect', { width: W, height: 220, fill: '#eef2f4' }),
-      svg('polygon', { points: [...ice, ...iceBase].map((p) => p.join(',')).join(' '), fill: '#cfe3ef', stroke: '#8bb2c9', 'stroke-width': 1 }),
-      svg('polygon', { points: `${X(0)},${Z(0)} ${bed.map((p) => p.join(',')).join(' ')} ${X(240)},${Z(0)}`, fill: '#a99683' }),
-      svg('rect', { x: X(130), y: Z(372), width: X(150) - X(130), height: 3, fill: COL.water, opacity: len > 140 ? 0 : 0.8 }),
-      line(0, Z(ela), W, Z(ela), COL.heat, 1, { 'stroke-dasharray': '5 3' }),
-      small(W - 4, Z(ela) - 4, `snowline ${Math.round(ela).toLocaleString('en')} m`, { anchor: 'end', fill: COL.heat, bold: true }),
+      svg('polygon', { points: shape, fill: blend(COL.water, '#e3f0f7', 0.45), 'clip-path': `url(#${id}a)` }),
+      svg('polygon', { points: shape, fill: FILL.ice, 'clip-path': `url(#${id}b)` }),
+      svg('polyline', { points: said(ice), fill: 'none', stroke: FILL.iceEdge, 'stroke-width': 1.8 }),
+      wash(ground, [[X(-2), H], [X(242), H]], '#ab9880', 4),
+      svg('polyline', { points: said(ground), fill: 'none', stroke: INK, 'stroke-width': 1.4 }),
+      ...(len > 140 ? [] : [svg('rect', { x: X(130), y: Z(372) - 1, width: X(150) - X(130), height: 4, fill: COL.water })]),
+      line(0, zl, W, zl, '#fffaf0', 3.4), line(0, zl, W, zl, RED, 1.8, { 'stroke-dasharray': '6 4' }),
+      LOOK.ink(W - 10, zl - 7, `snowline ${Math.round(ela).toLocaleString('en-US')} m`, { anchor: 'end', color: RED, edge: LOOK.paper[0] }),
+      ...every(above, 4).map((km) => arrow(X(km), top(km) - 19, X(km), top(km) - 3, ACROSS, 2.4)),
+      ...every(below, 6).map((km) => arrow(X(km), top(km) + 13, X(km), top(km) - 3, RED, 2.4)),
     ];
     // The moraine at the farthest the ice has reached, with a boulder from the Alps on it.
     const mx = X(farthest);
     const mz = Z(bedAt(farthest));
     parts.push(
-      svg('path', { d: `M${mx - 7},${mz} Q${mx},${mz - 9} ${mx + 7},${mz} Z`, fill: '#7d6b5a' }),
-      svg('polygon', { points: `${mx - 3},${mz - 6} ${mx - 1},${mz - 12} ${mx + 4},${mz - 11} ${mx + 5},${mz - 6}`, fill: '#d8d2c8', stroke: COL.ink, 'stroke-width': 0.6 }),
+      svg('path', { d: `M${mx - 11},${mz + 1} Q${mx},${mz - 13} ${mx + 11},${mz + 1} Z`, fill: '#6b5a49', stroke: '#fffaf0', 'stroke-width': 0.8 }),
+      svg('polygon', { points: `${mx - 5},${mz - 6} ${mx - 3},${mz - 15} ${mx + 4},${mz - 14} ${mx + 7},${mz - 6}`, fill: '#efe9dd', stroke: INK, 'stroke-width': 1.2 }),
     );
+    // Names on one line under the section, each with a tick to its place, so none sits on a slope.
     for (const [km, name] of PLACES) {
-      const y = Z(bedAt(km)) + 12;
-      parts.push(small(X(km), Math.min(214, y), name, { anchor: km < 10 ? undefined : 'middle', soft: true, halo: '#a99683' }));
+      const x = X(km);
+      const y = km === 105 || km === 200 ? 245 : 229;
+      parts.push(line(x, Z(bedAt(km)) + 2, x, y - 12, INK, 0.8, { opacity: 0.6 }), LOOK.ink(km < 10 ? 6 : km === 222 ? 390 : x, y, km < 10 ? 'source' : name, { anchor: km < 10 ? 'start' : km === 222 ? 'end' : 'middle' }));
     }
-    parts.push(label(10, 16, `${cooling === 0 ? 'Today’s climate' : `${Math.abs(cooling).toFixed(1)} °C ${cooling < 0 ? 'colder' : 'warmer'}`}, ${snow === 1 ? 'today’s snowfall' : `snowfall ×${snow.toFixed(2)}`}`, { size: 'note', bold: true, soft: true }));
+    parts.push(LOOK.ink(12, 22, `${Math.round(len)} km long`, { as: 'title' }),
+      arrow(166, 10, 166, 24, ACROSS, 2.4), LOOK.soft(175, 22, 'snow gathers', { color: ACROSS }), arrow(276, 24, 276, 10, RED, 2.4), LOOK.soft(285, 22, 'ice melts', { color: RED }));
     redraw(g, ...parts);
     const at = PLACES.filter(([km]) => km <= len + 3).pop()?.[1] ?? 'its source';
-    f.readout.textContent = `The glacier is ${Math.round(len)} km long, reaching about as far as ${at === 'Rhône glacier' ? 'it does today' : at}. Above the snowline more snow falls each year than melts; below it, the ice melts faster than snow falls. It grows until the two balance.${farthest >= JURA_KM ? ' Its moraine and boulders now sit on the Jura, 200 km from the Alps.' : ''}`;
+    f.readout.textContent = `The glacier is ${Math.round(len)} km long, reaching about as far as ${at === 'Rhône glacier' ? 'it does today' : at === 'Jura' ? 'the Jura' : at}. Above the snowline more snow falls each year than melts; below it, the ice melts faster than snow falls. It grows until the two balance.${farthest >= JURA_KM ? ' Its moraine and boulders now sit on the Jura, 200 km from the Alps.' : ''}`;
     if (len >= JURA_KM && t.goal === 'jura') t.done();
   };
   const cs = slider('Climate', -10, 3, 0.1, 0, (v) => (v === 0 ? 'today' : `${Math.abs(v).toFixed(1)} °C ${v < 0 ? 'colder' : 'warmer'}`), (v) => { cooling = v; paint(); }, 'water');

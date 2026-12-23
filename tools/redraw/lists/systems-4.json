@@ -1,0 +1,319 @@
+{
+ "title": "Systems at Scale, part 4",
+ "intro": "The last ten lessons: designs for tickets, vehicles and updates, and the data and map pipelines.",
+ "items": [
+  {
+   "course": "systems",
+   "lesson": "tickets",
+   "id": "tickets-estimate",
+   "title": "Fourteen million people, two million seats",
+   "purpose": "Work out from two counts how fast seats must sell, and that the crowd refreshing its pages is the real load.",
+   "now": "The working is set as five clear lines at a readable size, and a row of people shows how many want each seat.",
+   "states": [
+    "click('About 140');click('Lock it in')",
+    "click('About 1,400');click('Lock it in');set(0,5e7);set(1,1e6)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "tickets",
+   "id": "tickets-room",
+   "title": "A crowd at the door",
+   "purpose": "Work out why a crowd past what the service can do stops the sale, and why the same crowd let in at a steady rate does not.",
+   "now": "Every fan waiting is a light: a crush at the door where most have already given up, or a line in a yard that moves up as people are let in. The old boxes gave only counts.",
+   "states": [
+    "await wait(9000)",
+    "set(0,600);await wait(9000)",
+    "click('Through a waiting room');set(0,600);await wait(9000)"
+   ],
+   "marquee": true
+  },
+  {
+   "course": "systems",
+   "lesson": "tickets",
+   "id": "tickets-race",
+   "title": "Two buyers, one seat",
+   "purpose": "Work out why reading and then writing sells a seat twice, and why one conditional write cannot.",
+   "now": "The timeline has readable words, and messages move as larger marks with a trail.",
+   "states": [
+    "set(0,100)",
+    "click('Conditional write');set(0,100)",
+    "click('A hold runs out');set(0,100)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "sensors",
+   "id": "sensors-estimate",
+   "title": "More than the link can carry",
+   "purpose": "Work out how many days of link time one day of recording takes.",
+   "now": "A picture now shows one day of recording cut into the pieces a link can move in a day; it stays blank until the guess is in.",
+   "states": [
+    "click('About ten weeks');click('Lock it in')"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "sensors",
+   "id": "sensors-chunks",
+   "title": "A dropped upload, twice",
+   "purpose": "Work out why chunks named by their hash make a dropped link cost almost nothing.",
+   "now": "The two tries are drawn larger, and the second one shows which pieces were already there.",
+   "states": [
+    "set(0,0.8)",
+    "click('Chunks named by hash');set(0,0.6);set(1,0.3)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "sensors",
+   "id": "sensors-bench",
+   "title": "What to keep, how to move it, where to store it",
+   "purpose": "Work out which choices stop data piling up on the vehicles and keep the monthly bill down.",
+   "now": "What cannot be moved is now a pile of squares to count, and the monthly bill is drawn against the $3 million budget; both were only words before.",
+   "states": [
+    "click('Depot links');set(0,300)",
+    "click('Depot links');set(0,300);click('Cold after 30 days')",
+    "click('Shipped drives')"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "sensors",
+   "id": "sensors-find",
+   "title": "Finding a scene without opening every log",
+   "purpose": "Work out how much reading a catalogue saves, and that each added tag saves more.",
+   "now": "Segments that are read light up and the rest stay dark, and a bar shows how much of the year had to be read.",
+   "states": [
+    "click('night');click('cyclist')",
+    "click('night');click('cyclist');click('Ask the catalogue')"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "replay",
+   "id": "replay-drift",
+   "title": "The same run, replayed three ways",
+   "purpose": "Work out what a replay must hold fixed: the inputs, the seed and the build, down to the rounding.",
+   "now": "The replay is green while it follows the recording and red from the tic where it leaves it.",
+   "states": [
+    "click('Somewhere else entirely');click('Lock it in')",
+    "click('Somewhere else entirely');click('Lock it in');click('An unrecorded random draw')",
+    "click('Somewhere else entirely');click('Lock it in');click('New build, 32-bit rounding')"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "replay",
+   "id": "replay-estimate",
+   "title": "A million scenarios in a night",
+   "purpose": "Work out how long a million short simulations take on a cluster, and how many alarms are chance.",
+   "now": "The run is now drawn as a bar against the length of one night, after the guess.",
+   "states": [
+    "click('About an hour');click('Lock it in')",
+    "click('About a day');click('Lock it in');set(1,900)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "replay",
+   "id": "replay-scheduler",
+   "title": "Who decides and who works",
+   "purpose": "See that workers pull tasks from the store under a lease, and the scheduler only decides what is due.",
+   "now": "The parts are machines joined by square roads, and the task row and the order of tasks have readable words.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "replay",
+   "id": "replay-bench",
+   "title": "Fitting a run into the night",
+   "purpose": "Work out how cheap, interruptible cores can finish by morning if tasks are short or saved often.",
+   "now": "The same chart of one night, larger and with the finish time written on its line.",
+   "states": [
+    "click('Batch, preemptible')",
+    "click('Batch, preemptible');click('Every 5 minutes');set(0,600)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "rollout",
+   "id": "rollout-stages",
+   "title": "A bad update in a city of screens",
+   "purpose": "Work out why stages with a check between them limit the damage, and why a rare defect slips past a small first stage.",
+   "now": "A million devices are ten thousand lights, so you can watch a stage go out and count what broke. The chart of hours stays underneath, and the guess is gone so you can play at once.",
+   "states": [
+    "click('Stages behind a health gate');await wait(8500)",
+    "set(0,430);click('Stages behind a health gate');await wait(8500)",
+    "set(0,60);click('Stages behind a health gate');await wait(8500)"
+   ],
+   "marquee": true
+  },
+  {
+   "course": "systems",
+   "lesson": "rollout",
+   "id": "rollout-ab",
+   "title": "Two slots and a way back",
+   "purpose": "Work out why writing to a spare slot means no update can leave a device dead.",
+   "now": "The device is drawn as one case with its two stores, the bootloader and a screen, so what starts and what fails is seen in one place.",
+   "states": [
+    "set(0,60)",
+    "click('A/B slots');click(\"An update that won't boot\");set(0,70)",
+    "click('A/B slots');click(\"An update that won't boot\");set(0,100)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "rollout",
+   "id": "rollout-sign",
+   "title": "Who signs what",
+   "purpose": "See which key signs which file, what each one stops, and the order a device checks them.",
+   "now": "The four signers and the four checks were two separate halves; they are now one ladder in the order the device reads them.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "rollout",
+   "id": "rollout-fleet",
+   "title": "Two million cars, once a month",
+   "purpose": "Work out how deltas, Wi-Fi and a spread offer cut the cost of a release, and what they cost in days.",
+   "now": "The two networks are roads whose width is the data they carry, and a new chart shows the fleet moving to the release against the three-week target.",
+   "states": [
+    "click('Delta from what the car has');click('Wi-Fi first, cellular after 14 days');set(0,3);set(1,7)",
+    "click('Wi-Fi first, cellular after 14 days')"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "labels",
+   "id": "labels-record",
+   "title": "A label with a history",
+   "purpose": "See that a label is worked out from a list of events, and that no event is ever edited.",
+   "now": "The table was six narrow columns; each event is now a card with its label large at the right.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "labels",
+   "id": "labels-bench",
+   "title": "Where wrong labels come from",
+   "purpose": "Work out which errors more labelers can catch, which they cannot, and why only a random audit measures them.",
+   "now": "The line of work is drawn as roads whose width is the share of items on each, and the 3% target now crosses the error bars.",
+   "states": [
+    "click('2');set(1,0.05);click('Gold and a random audit')",
+    "set(0,0.86)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "evals",
+   "id": "evals-slices",
+   "title": "Better overall, worse for some",
+   "purpose": "Work out how many examples a gate needs to see a rare group getting worse while the total improves.",
+   "now": "The overall change now stands on the same scale as the two groups. The rare group hides its interval until the guess is in; before, the picture showed the answer.",
+   "states": [
+    "click(\"Can't tell from 200 examples\");click('Lock it in')",
+    "click(\"Can't tell from 200 examples\");click('Lock it in');set(1,500)"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "evals",
+   "id": "evals-split",
+   "title": "What the model has already seen",
+   "purpose": "Work out why holding out single frames makes a score look better than it is.",
+   "now": "A scale under the ten drives now shows the measured score against the score on new streets, so the gap can be seen closing.",
+   "states": [
+    "click('By drive')",
+    "click('By place')"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "validation",
+   "id": "validation-wap",
+   "title": "Write, audit, publish",
+   "purpose": "See that readers only ever get a version that has passed its checks.",
+   "now": "The same steps as machines and roads, with the pass and the fail going separate ways.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "validation",
+   "id": "validation-bench",
+   "title": "A month of builds, five surprises",
+   "purpose": "Work out which checks catch which faults, and how to stay quiet about ordinary noise.",
+   "now": "Each fault has its own month-long strip, and the slow drift is drawn growing until the night a check catches it.",
+   "states": [
+    "click('Control totals');click('Schema and ranges')",
+    "click('Control totals');click('Schema and ranges');click('Volume against last week');click('Distribution against a fixed reference')",
+    "click('Control totals');click('Schema and ranges');click('Volume against last week');click('Distribution against a fixed reference');set(0,3);click('Declared in advance')"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "datasets",
+   "id": "datasets-conflate",
+   "title": "Three records, one café",
+   "purpose": "See how three records become one place that keeps its ID and says where each fact came from.",
+   "now": "The same records in a top-to-bottom order, with readable words and the source written beside each fact.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "datasets",
+   "id": "datasets-manifest",
+   "title": "A version is a list",
+   "purpose": "See that a version is a list of files, published by moving one pointer, and that it records what built it.",
+   "now": "The pointer, the files and the lineage are roads you can follow, and the manifest is opened up at a readable size below.",
+   "states": []
+  },
+  {
+   "course": "systems",
+   "lesson": "datasets",
+   "id": "datasets-bench",
+   "title": "Finding a bug that loses records",
+   "purpose": "Work out why rebuilding one region a day catches a bug that a daily update job never notices.",
+   "now": "Each day now shows the map itself, four regions that redden as records go wrong and clear when rebuilt.",
+   "states": [
+    "click('Incremental + rolling rebuild')",
+    "click('Full rebuild daily');click('Fresh IDs')"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "changes",
+   "id": "changes-triage",
+   "title": "Ten thousand changes a day",
+   "purpose": "Work out how confidence, reviewers and a second pair of eyes trade waiting time against wrong data on screens.",
+   "now": "A review office at night has a window for each reviewer and a line outside for each day of the week. A new bar shows which kind of change let the wrong data through.",
+   "states": [
+    "set(0,0.75)",
+    "set(0,0.75);click('Two reviewers');set(1,20)",
+    "set(1,5)"
+   ],
+   "marquee": true
+  },
+  {
+   "course": "systems",
+   "lesson": "features",
+   "id": "features-pit",
+   "title": "What did serving know at 12:30?",
+   "purpose": "Work out why training must use the value that was available at the time, not the value for that time.",
+   "now": "The gap between what training got and what serving had is drawn as a step on the chart.",
+   "states": [
+    "click('As of event time')",
+    "click('As of availability time')"
+   ]
+  },
+  {
+   "course": "systems",
+   "lesson": "features",
+   "id": "features-stores",
+   "title": "One definition, two stores",
+   "purpose": "See that one definition feeds both the history for training and the latest value for serving.",
+   "now": "The two paths run side by side down the page, and the dashed crossings no longer pass through words.",
+   "states": []
+  }
+ ]
+}

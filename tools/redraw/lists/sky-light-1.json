@@ -1,0 +1,157 @@
+{
+ "title": "Light in the sky",
+ "intro": "A bridge between Clouds and Astronomy, in their two looks. Charts sit on Clouds' pale blue to peach, daytime skies are painted in its gouache, and the night, space and light in the dark take Astronomy's deep blue.",
+ "items": [
+  {
+   "course": "sky-light",
+   "lesson": "blue",
+   "id": "particles",
+   "title": "Particles in a beam",
+   "purpose": "Work out that blue goes sideways because the particles are tiny next to a wavelength, and that bigger ones send every color alike.",
+   "now": "Two bars now compare how strongly blue and red are scattered, and the beam changes color along its way, so the two panes of color have a cause you can see.",
+   "states": [
+    "click('It turns white');click('Lock it in');set(0,560)",
+    "click('It turns white');click('Lock it in');set(0,1000)"
+   ]
+  },
+  {
+   "course": "sky-light",
+   "lesson": "blue",
+   "id": "sky-mix",
+   "title": "Why not violet?",
+   "purpose": "Work out that the sky does send violet, the most of all, but the eye hardly registers it.",
+   "now": "Same two charts. The eye's chart now keeps one scale, so the extra violet shows there as the small bump it is, and a dashed line marks the real amount.",
+   "states": [
+    "set(0,4)"
+   ]
+  },
+  {
+   "course": "sky-light",
+   "lesson": "sunset",
+   "id": "path",
+   "title": "The long way through the air",
+   "purpose": "Work out that a low Sun is red because its light takes a long way through air that scatters out blue.",
+   "now": "The ray changes color as it crosses the air, the air it crosses is counted on the drawing, and each bar names its wavelength. The readout no longer calls the Sun white in thick smoke.",
+   "states": [
+    "set(0,0)",
+    "set(0,8);set(1,800)"
+   ]
+  },
+  {
+   "course": "sky-light",
+   "lesson": "sunset",
+   "id": "afterglow",
+   "title": "Clouds after sunset",
+   "marquee": true,
+   "purpose": "Work out that the Earth's shadow climbs past the clouds one floor at a time, so the clouds still glowing are the high ones.",
+   "now": "The scene is painted, on a true height scale: each cloud looks like its kind, reddens from below, and goes gray as the edge of the shadow passes it.",
+   "states": [
+    "set(0,8)",
+    "set(0,15)",
+    "set(0,24)"
+   ]
+  },
+  {
+   "course": "sky-light",
+   "lesson": "sunset",
+   "id": "flash",
+   "title": "The green flash",
+   "purpose": "Work out that green sets last because its image is lifted higher than red, and blue never shows because the air has scattered it away.",
+   "now": "Each colored image is named on the drawing, and where they overlap their colors add up. Play now runs at the true rate, as the caption says.",
+   "states": [
+    "set(0,-1)",
+    "set(0,0.6)",
+    "click('Air scatters the blue');set(0,1)",
+    "click('Mirage layer');set(0,0.4)"
+   ]
+  },
+  {
+   "course": "sky-light",
+   "lesson": "sunset",
+   "id": "eclipse",
+   "title": "The red Moon of an eclipse",
+   "purpose": "See how sunlight bent through the Earth's air reaches the Moon inside the shadow, and why it is red.",
+   "now": "The light turns red where it passes through the air. A small second view shows what the Moon sees: a black Earth in a red ring, as the text describes.",
+   "states": []
+  },
+  {
+   "course": "sky-light",
+   "lesson": "rainbow",
+   "id": "drop",
+   "title": "Inside one drop",
+   "purpose": "Work out that no ray leaves farther than 42° out and a crowd of them leaves close to it, which is the bow.",
+   "now": "The angle on the chart is now marked on the drop as well, and the words no longer run off the edge.",
+   "states": [
+    "set(0,0.86)",
+    "click('Two reflections')"
+   ]
+  },
+  {
+   "course": "sky-light",
+   "lesson": "rainbow",
+   "id": "bow-height",
+   "title": "How high the bow stands",
+   "purpose": "Work out that the bow is a circle of fixed size around the point opposite the Sun, so a higher Sun pushes it below the ground.",
+   "now": "The view goes on below the horizon, on one scale of degrees, so you can see the point opposite the Sun and the rest of each circle.",
+   "states": [
+    "click('Nowhere: it is below the horizon');click('Lock it in');set(0,20)",
+    "click('Nowhere: it is below the horizon');click('Lock it in');set(0,48)"
+   ]
+  },
+  {
+   "course": "sky-light",
+   "lesson": "halos",
+   "id": "crystal-sky",
+   "title": "The whole sky of halos",
+   "purpose": "Work out which halos show from two things: whether the crystals tumble or lie flat, and how high the Sun is.",
+   "now": "Every ring and arc has its name beside it on the sky. Before, the names were only in the text box.",
+   "states": [
+    "set(0,30)",
+    "set(0,45)",
+    "set(0,56)",
+    "set(0,65)",
+    "set(0,70);set(1,10)"
+   ]
+  },
+  {
+   "course": "sky-light",
+   "lesson": "halos",
+   "id": "plate",
+   "title": "One flat plate, three paths",
+   "purpose": "See which pair of faces makes each halo, and which way each one sends the light.",
+   "now": "The old drawing bent the light the wrong way for both arcs. The angles are now worked out from the ice, and red and blue part.",
+   "states": []
+  },
+  {
+   "course": "sky-light",
+   "lesson": "halos",
+   "id": "rings",
+   "title": "Two rings around the Moon",
+   "purpose": "Tell a corona from a 22° halo by its size and by which side is red.",
+   "now": "Same two rings at the same true scale, with the sizes marked on them and the darker sky inside the halo.",
+   "states": []
+  },
+  {
+   "course": "sky-light",
+   "lesson": "twinkle",
+   "id": "patches",
+   "title": "Starlight on the ground",
+   "purpose": "See how a flat wave, bent a little in a layer high up, lands as bright and dim patches.",
+   "now": "The wave is drawn as well as the rays: flat above the layer, crumpled below it. It is on the night ground, so the bright patches look bright.",
+   "states": []
+  },
+  {
+   "course": "sky-light",
+   "lesson": "twinkle",
+   "id": "twinkle",
+   "title": "Star and planet through an opening",
+   "purpose": "Work out why a point flickers and a disk holds steady: the disk lays many shifted patterns over the eye at once.",
+   "now": "The pattern is smooth and the chart is full from the start. How much each one flickers is written under the chart. It moves while you play and then rests.",
+   "states": [
+    "set(0,3)",
+    "set(0,30)",
+    "set(0,30);set(1,900)"
+   ]
+  }
+ ]
+}

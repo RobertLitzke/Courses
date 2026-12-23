@@ -58,6 +58,9 @@ Laying one out (400 wide):
   note what a node did. A label or a mark's words that land on another line
   move with `at` and `side`. The course works out the messages (Raft, two-phase
   commit, a quorum read); this only draws them.
+  Messages in flight are drawn by `traffic`, with trails. A lane's label and a
+  mark may take a second line after `\n`; a mark's `drop` moves its words down,
+  and a message's `wide` sets its line's width.
 - `ring.ts`: `Ring` (consistent hashing with virtual nodes: `owner`,
   `replicas`, `shares`), `moved` and `modulo` to compare how many keys move.
 - `queueing.ts`: M/M/1 and M/M/c times, Erlang C, Little's law, and the

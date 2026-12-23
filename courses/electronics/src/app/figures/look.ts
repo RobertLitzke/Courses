@@ -5,7 +5,7 @@
 // 3. Material: the trace. A line that carries something is a ribbon of color between two darker edges
 //    (`trace` in SVG, `copper` on a canvas), and the point being measured is a ringed solder pad (`pad`).
 // 4. Voltage is the ribbon's color, ground blue through plum to orange (`volt`); on the dark ground a higher
-//    voltage also glows more. Current is yellow light moving along it, faster for more. Never swap the two.
+//    voltage also glows more. Current is yellow marks moving along it (circuit/current.ts), twice as fast for twice as much. Never swap the two.
 // 5. Lines: 3 for a wire or a curve, 2 for a symbol's own ink, 1.4 for axes, 0.7 for the grid. Dashes are a guess or a reading.
 // 6. Schematics keep standard symbols, square corners and level wires. Round pads at wires only where three meet.
 //    On a board, traces turn at 45 degrees.
@@ -16,7 +16,7 @@
 
 import { svg } from 'didactics/dom';
 import { look } from '../../../../../models/diagram-art/src/look';
-import { fade, glow, mix, sweep } from '../../../../../models/diagram-art/src/paint';
+import { fade, mix } from '../../../../../models/diagram-art/src/paint';
 import type { Ctx } from '../../../../../models/diagram-art/src/stage';
 import type { Dress } from '../circuit/schematic';
 import { COL, type ColorKey } from './kit';
@@ -86,23 +86,5 @@ export function copper(c: Ctx, pts: Points, color: string, lit: number, width = 
   run('#0b2a20', width + 2);
   run(color, width);
   run(fade('#fff2dc', 0.16 + 0.24 * lit), 1.2, -width / 2 + 1.4);
-  c.restore();
-}
-
-/** Current on a copper trace: a bead of yellow light with a short tail, at `x`, `y`, heading along `dx`, `dy`. Shorten `tail` just past a corner. */
-export function bead(c: Ctx, x: number, y: number, dx: number, dy: number, tail = 7): void {
-  c.save();
-  c.globalCompositeOperation = 'lighter';
-  glow(c, x, y, 11, '#ffc83c', 0.7);
-  c.globalCompositeOperation = 'source-over';
-  c.lineCap = 'round';
-  c.strokeStyle = fade('#ffe07a', 0.6);
-  c.lineWidth = 3;
-  sweep(c, [[x - dx * tail, y - dy * tail], [x, y]]);
-  c.stroke();
-  c.fillStyle = '#fff6cf';
-  c.beginPath();
-  c.arc(x, y, 2.7, 0, 7);
-  c.fill();
   c.restore();
 }

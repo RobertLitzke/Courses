@@ -1,145 +1,91 @@
-// Figures for a winter basin under fog: the cold pool a run of calm nights
-// builds and the wind that clears it, which fog a surface and the air over it
-// make, rime on a fence, and what falls through a warm layer aloft onto a cold
-// one at the ground.
+// Figures for winter fog and ice: which fog a surface and the air over it
+// make, rime and hoar frost on a fence, and what falls through a warm layer
+// aloft onto a cold one at the ground. The cold pool is in cold-pool.ts.
 
 import { el, svg } from 'didactics/dom';
-import { fallThrough, fogKind, meltShare, poolDay, stirDepth, type Fall, type FogKind } from '../../core/winter-fog';
-import { arrow, crystal, label, line, note, points, polyline, redraw, small, still, type P } from './draw';
-import { COL, choices, deg, figure, frame, height, lock, lockIn, slider, tint, type FigureFactory } from './kit';
-
-const WATER = '#9cc3dc';
-
-// ---- The cold pool --------------------------------------------------------------------------
-
-const POOL_GUESSES = ['A sunny afternoon', 'An even colder, clearer night', 'A strong wind from a passing storm'] as const;
-const POOL_RIGHT = 2;
-
-export const coldPoolFigure = figure(['scour'], (ctx, t) => {
-  const W = 400;
-  const H = 240;
-  const f = frame(W, H, 3);
-  const floor = 214;
-  const yOf = (m: number) => floor - m * 0.17;
-  // The basin floor is flat for 120 px in the middle; the slopes climb to ridges 1,000 m up.
-  const groundM = (x: number) => 1000 * Math.min(1, Math.max(0, (Math.abs(x - 200) - 60) / 140) ** 1.5);
-  const terrain: P[] = [];
-  for (let x = 0; x <= W; x += 5) terrain.push([x, yOf(groundM(x))]);
-  const g = svg('g');
-  f.svg.append(svg('rect', { x: 0, y: 0, width: W, height: H, fill: COL.sky }), g);
-  let nights = 10;
-  let wind = 0;
-  const paint = () => {
-    const day = poolDay(nights, wind);
-    const top = yOf(day.depthM);
-    const stir = Math.min(day.depthM, stirDepth(wind));
-    redraw(g,
-      svg('circle', { cx: 350, cy: 30, r: 13, fill: COL.sun }),
-      // The cold pool: grey cloud along its top when it is grey all day, clear but cold when it burns off.
-      day.scoured ? null : svg('rect', { x: 0, y: top, width: W, height: floor - top, fill: day.grey ? tint(COL.cold, 0.35) : tint(COL.cold, 0.2) }),
-      day.grey ? svg('rect', { x: 0, y: top, width: W, height: Math.min(floor - top, 46), fill: COL.cloudShade, opacity: 0.9 }) : null,
-      day.grey ? svg('rect', { x: 0, y: top + 46, width: W, height: Math.max(0, floor - top - 46), fill: COL.fog, opacity: 0.55 }) : null,
-      day.scoured ? null : line(0, top, W, top, COL.warmInk, 1.5, { 'stroke-dasharray': '5 3' }),
-      wind > 0 && !day.scoured ? svg('rect', { x: 0, y: yOf(stir), width: W, height: floor - yOf(stir), fill: 'none', stroke: COL.ink, 'stroke-dasharray': '2 3' }) : null,
-      svg('polygon', { points: points([...terrain, [W, H], [0, H]]), fill: COL.field }),
-      // A farm on the basin floor.
-      svg('rect', { x: 186, y: floor - 12, width: 16, height: 12, fill: '#f6e7c8', stroke: COL.ink }),
-      svg('polygon', { points: points([[183, floor - 12], [194, floor - 20], [205, floor - 12]]), fill: COL.red }),
-      day.scoured ? null : small(W / 2, top - 5, `the lid, ${height(day.depthM, ctx.save.units)} up: milder air above`, { anchor: 'middle', fill: COL.warmInk, bold: true, halo: COL.sky }),
-      small(W - 8, 64, `on the ridge: ${deg(day.ridgeC)}, sunny`, { anchor: 'end', bold: true, fill: COL.sunInk }),
-      label(212, floor - 3, deg(day.floorC), { bold: true, fill: day.grey ? COL.coldInk : COL.ink, halo: day.grey ? COL.stratus : COL.sky }),
-      ...(wind > 0 ? [arrow(14, 26, 14 + 24 + wind * 1.4, 26, COL.ink, 1.5 + wind / 20), small(14, 18, `wind ${wind} km/h`, { bold: true })] : []),
-    );
-    if (asking) {
-      f.readout.textContent = `Ten calm, clear nights under a high. The basin is full of grey, ${height(day.depthM, ctx.save.units)} deep, ${deg(day.floorC)} at noon, while the ridges above are in sunshine at ${deg(day.ridgeC)}. What will clear it?`;
-      return;
-    }
-    const verdict = pick.picked() < 0 || !day.scoured || nights < 5 ? '' : pick.picked() === POOL_RIGHT ? 'As you guessed. ' : 'Not what you guessed. ';
-    if (verdict) pick.mark(POOL_RIGHT);
-    const nightsSaid = nights === 1 ? 'One calm night' : `${nights} calm nights`;
-    f.readout.textContent = verdict + (day.scoured
-      ? `The wind stirs the air ${height(stirDepth(wind), ctx.save.units)} deep, deeper than the cold pool: the cold air is mixed up into the mild air above, and the basin clears.`
-      : day.burnsOff
-        ? `${nightsSaid}: a shallow pool and a thin fog by morning. Even January’s weak sun heats through that by early afternoon.`
-        : `${nightsSaid}: cold air ${height(day.depthM, ctx.save.units)} deep under the lid, with grey cloud along its top. The weak January sun cannot heat through it, so the basin stays cold all day, and colder nights only feed it.${wind > 0 ? ` A ${wind} km/h wind stirs only the bottom ${height(stir, ctx.save.units)}.` : ''}`);
-    if (t.goal === 'scour' && nights >= 5 && day.scoured) t.done();
-  };
-  let asking = t.goal === 'scour';
-  const nightsS = slider('Calm nights in a row', 1, 14, 1, nights, (v) => (v === 1 ? '1 night' : `${v} nights`), (v) => { nights = v; paint(); }, 'ice');
-  const windS = slider('Wind', 0, 50, 1, wind, (v) => (v === 0 ? 'calm' : `${v} km/h`), (v) => { wind = v; paint(); }, 'ink');
-  const pick = choices(POOL_GUESSES, () => (markIt.disabled = false));
-  const markIt = lockIn('Try them', () => {
-    asking = false;
-    t.keep(pick.picked());
-    pick.freeze(true);
-    markIt.hidden = true;
-    lock([nightsS, windS], false);
-    paint();
-  });
-  markIt.disabled = true;
-  if (asking) f.controls.append(el('div.fig-guess', {}, pick.node, markIt));
-  f.controls.append(nightsS.node, windS.node);
-  lock([nightsS, windS], asking);
-  if (asking && typeof t.kept === 'number' && POOL_GUESSES[t.kept]) {
-    pick.pick(t.kept);
-    markIt.click();
-  }
-  paint();
-  return f.node;
-});
+import { line } from 'didactics/draw';
+import { fallThrough, fogKind, meltShare, type Fall, type FogKind } from '../../core/winter-fog';
+import { axes } from '../../../../../models/diagram-art/src/axes';
+import { smooth } from '../../../../../models/diagram-art/src/lines';
+import { ask } from './ask';
+import { redraw } from './draw';
+import { SEA } from './hurricane-art';
+import { snow } from './ice-rain';
+import { COL, choices, deg, figure, height, slider, type FigureFactory } from './kit';
+import { along, sheetCloud } from './layer-art';
+import { INK, LOOK, NIGHT, bands, blend, type Pt } from './look';
+import { gust } from './storm-art';
 
 // ---- Which fog --------------------------------------------------------------------------------
+// What the reader should work out: what counts is the surface against the
+// air's dew point. Colder than it, the air fogs from below; much warmer and
+// wet, the surface steams; and the wind sets how deep.
 
 const FOG_SAY: Record<FogKind, string> = {
   none: '',
-  shallow: 'Still air: only the air touching the cold surface chills to its dew point. Dew or frost, and a fog a few metres deep, like Lesson 1’s night fog.',
-  advection: 'A breeze carries the damp air over the colder surface and stirs the chill up through a deep layer: advection fog, tens to hundreds of metres deep. Sea fog on a cold coast, or fog over melting snow.',
-  stratus: 'A strong wind stirs the chilled air so high that the cloud lifts off the surface: a low grey deck of stratus, not fog.',
-  steam: 'Water much warmer than the air evaporates into air too cold to hold the vapour, and it condenses at once, like breath on a cold morning: steam fog.',
+  shallow: 'Still air: only the air touching the cold surface chills to its dew point. Dew or frost, and a fog a few meters deep, like Lesson 1’s night fog.',
+  advection: 'A breeze carries the damp air over the colder surface and stirs the chill up through a deep layer: advection fog, tens to hundreds of meters deep. Sea fog on a cold coast, or fog over melting snow.',
+  stratus: 'A strong wind stirs the chilled air so high that the cloud lifts off the surface: a low gray deck of stratus, not fog.',
+  steam: 'Water much warmer than the air evaporates into air too cold to hold the vapor, and it condenses at once, like breath on a cold morning: steam fog.',
 };
 
 export const fogMakerFigure = figure(['steam'], (_ctx, t) => {
-  const W = 400;
-  const H = 200;
-  const f = frame(W, H, 3);
-  const surfaceY = 168;
+  const [W, H, Y] = [400, 216, 182];
+  const f = LOOK.frame(W, H, 4);
   const g = svg('g');
-  f.svg.append(g);
+  f.svg.append(bands(W, Y), g);
   let surfaceC = 4;
   let airC = 10;
   let wind = 0;
   let water = 0;
   let sawChill = false;
+  const tOf = (c: number) => 156 - ((c + 16) / 36) * 126;
   const paint = () => {
     const kind = fogKind(surfaceC, airC, wind, water === 1);
     if (kind === 'advection') sawChill = true;
     const freezing = kind !== 'none' && kind !== 'steam' && surfaceC < 0;
-    const wisps: SVGElement[] = [];
-    if (kind === 'steam') {
-      for (let i = 0; i < 9; i++) {
-        const x = 30 + i * 42 + (wind > 0 ? 0 : 0);
-        const pts: P[] = [];
-        for (let k = 0; k <= 10; k++) pts.push([x + Math.sin(k * 0.9 + i) * 6 + k * wind * 0.5, surfaceY - k * 7]);
-        wisps.push(polyline(pts, '#ffffff', 5, { opacity: 0.85 }));
-      }
+    const parts: SVGElement[] = [];
+    const veil = (y0: number, y1: number, strong: number) => {
+      const b = blend([0, 0, 0, 1], [[0, '#ffffff', 0], [0.25, '#fbf6fa', strong], [1, '#e9e0ee', 1]]);
+      parts.push(b.node, svg('path', { d: `${smooth(along(-4, 290, (x) => y0 + Math.sin(x / 23) * Math.min(5, (y1 - y0) / 5), 12))}L290,${y1}L-4,${y1}Z`, fill: b.fill }));
+    };
+    if (kind === 'shallow') veil(Y - 26, Y, 0.95);
+    if (kind === 'advection') veil(Y - 116, Y, 0.92);
+    if (kind === 'stratus') parts.push(sheetCloud(along(-6, 292, (x) => 74 - 5 * Math.abs(Math.sin(x / 21)), 7), along(-6, 292, () => 116), 0.6));
+    if (kind === 'steam') for (let i = 0; i < 8; i++) {
+      const tall = 76 + ((i * 29) % 34);
+      const curl = Array.from({ length: 9 }, (_, k): Pt => [20 + i * 35 + Math.sin(k * 0.95 + i) * (3 + k) + k * wind * 0.35, Y + 2 - (k * tall) / 8]);
+      const thin = blend([0, 1, 0, 0], [[0, '#ffffff', 0.98], [0.6, '#fdf8fb', 0.8], [1, '#ffffff', 0]]);
+      parts.push(thin.node, svg('path', { d: smooth([...curl.map(([x, y], k) => [x - 8 + k * 0.6, y] as const), ...curl.map(([x, y], k) => [x + 8 - k * 0.6, y] as const).reverse()], true), fill: thin.fill }));
     }
+    const name = kind === 'none' ? 'no fog' : freezing ? `freezing ${kind === 'stratus' ? 'stratus' : 'fog'}` : kind === 'stratus' ? 'stratus, not fog' : kind === 'steam' ? 'steam fog' : 'fog';
+    const dew = airC - 1;
     redraw(g,
-      svg('rect', { x: 0, y: 0, width: W, height: surfaceY, fill: COL.sky }),
-      kind === 'shallow' ? svg('rect', { x: 0, y: surfaceY - 16, width: W, height: 16, fill: COL.fog, opacity: 0.95 }) : null,
-      kind === 'advection' ? svg('rect', { x: 0, y: surfaceY - 110, width: W, height: 110, fill: COL.fog, opacity: 0.95 }) : null,
-      kind === 'stratus' ? svg('rect', { x: 0, y: 40, width: W, height: 60, fill: COL.stratus }) : null,
-      ...wisps,
-      svg('rect', { x: 0, y: surfaceY, width: W, height: H - surfaceY, fill: water ? WATER : COL.field }),
-      small(10, surfaceY + 20, `${water ? 'water' : 'ground'}: ${deg(surfaceC)}`, { bold: true, fill: '#fff' }),
-      small(W - 10, 22, `damp air: ${deg(airC)}, dew point ${deg(airC - 1)}`, { anchor: 'end', bold: true }),
-      ...(wind > 0 ? [arrow(14, 40, 14 + 24 + wind * 1.4, 40, COL.ink, 1.5 + wind / 20), small(14, 32, `wind ${wind} km/h`, { bold: true })] : [small(14, 32, 'still air', { bold: true })]),
-      kind === 'none' ? null : note(W / 2, kind === 'stratus' ? 76 : surfaceY - (kind === 'advection' ? 56 : kind === 'shallow' ? 24 : 80), freezing ? `freezing ${kind === 'stratus' ? 'stratus' : 'fog'}` : kind === 'stratus' ? 'stratus' : kind === 'steam' ? 'steam fog' : 'fog', { anchor: 'middle', bold: true, fill: COL.ink }),
+      ...parts,
+      svg('rect', { x: 0, y: Y, width: W, height: H - Y, fill: water ? SEA.deep : COL.ground }),
+      LOOK.cream(12, Y + 22, `${water ? 'water' : 'ground'} ${deg(surfaceC)}`, { as: 'title' }),
+      LOOK.ink(12, 24, name, { as: 'title' }),
+      wind ? gust(12, 44, 40 + wind * 2.4, 44, INK.ink, 5 + wind / 14) : LOOK.soft(12, 46, 'still air'),
+      ...(wind ? [LOOK.ink(48 + wind * 2.4 + 14, 48, `${wind} km/h`)] : []),
+      // The three temperatures on one scale.
+      svg('rect', { x: 292, y: 0, width: 108, height: Y, fill: '#ffffff', opacity: 0.55 }), line(308, tOf(20), 308, tOf(-16), INK.ink, 1.3),
+      ...[-10, 0, 10, 20].map((c) => line(304, tOf(c), 308, tOf(c), INK.ink, 1.1)),
+      ...(() => {
+        const marks = [{ y: tOf(airC) - 2, c: airC, s: 'air', col: LOOK.deep(COL.parcel) }, { y: tOf(dew) + 2, c: dew, s: 'dew point', col: LOOK.deep(COL.dew) }, { y: tOf(surfaceC), c: surfaceC, s: 'surface', col: LOOK.deep(COL.blue) }];
+        // Words keep apart; each has a line to its place on the scale.
+        const sorted = [...marks].sort((a, b) => a.y - b.y).map((m) => ({ ...m, at: m.y }));
+        for (let i = 1; i < 3; i++) sorted[i].at = Math.max(sorted[i].at, sorted[i - 1].at + 30);
+        const over = Math.max(0, sorted[2].at + 20 - Y);
+        for (let i = 2, floor = Y - 20; i >= 0; i--, floor -= 30) if (over) sorted[i].at = Math.min(sorted[i].at, floor);
+        const under = Math.max(0, 14 - sorted[0].at);
+        return sorted.flatMap((m) => [line(309, tOf(m.c), 324, m.at + under, m.col, 1.2), svg('circle', { cx: 308, cy: tOf(m.c), r: 4, fill: m.col, stroke: '#ffffff', 'stroke-width': 1.2 }), LOOK.ink(327, m.at + under + 1, m.s, { color: m.col }), LOOK.ink(327, m.at + under + 15, deg(m.c), { color: m.col })]);
+      })(),
     );
     let say = FOG_SAY[kind];
     if (kind === 'none') {
       if (!water && surfaceC - airC >= 8) say = 'Ground much warmer than the air. Over water this would steam, but dry ground has no water to give it.';
       else if (water && surfaceC - airC >= 8) say = 'The water steams, but the wind tears the steam away as fast as it forms.';
-      else say = `The surface is no colder than the air’s dew point, ${deg(airC - 1)}, so nothing chills the air to saturation: no fog.`;
+      else say = `The surface is no colder than the air’s dew point, ${deg(dew)}, so nothing chills the air to saturation: no fog.`;
     }
     if (freezing) say += ' Below freezing: its droplets stay liquid until they touch something, and coat it in rime.';
     f.readout.textContent = say;
@@ -156,45 +102,48 @@ export const fogMakerFigure = figure(['steam'], (_ctx, t) => {
 });
 
 // ---- Rime and frost ------------------------------------------------------------------------------
+// What the reader should work out: which one is on the fence, from its shape.
+// Rime grows on one side, toward the wind; hoar frost grows all round.
 
 export const rimeDiagram: FigureFactory = () => {
-  const W = 400;
-  const H = 190;
-  const d = still(W, H);
-  const feathers: SVGElement[] = [];
-  // Rime: feathers of ice on the windward side of a fence wire, growing into the wind.
-  for (let i = 0; i < 14; i++) {
-    const x = 30 + i * 11;
-    const len = 20 + (i % 3) * 7;
-    const tip = 96 + ((i % 5) - 2) * 7;
-    feathers.push(svg('polygon', { points: points([[x, 91], [x - len, tip], [x, 101]]), fill: '#ffffff', stroke: '#c9cfdd', 'stroke-width': 0.8 }));
-  }
-  const frost: SVGElement[] = [];
-  for (let i = 0; i < 8; i++) frost.push(crystal(240 + i * 19, 96 + (i % 2 ? -9 : 9), 6));
+  const [W, H, FOOT] = [400, 296, 212];
+  const d = LOOK.still(W, H, ['#d5d3e4', '#ece3ea']);
+  const night = blend([0, 0, 0, 1], [[0, LOOK.dusk[0]], [1, '#4b3a72']]);
+  const wood = blend([0, 0, 1, 0], [[0, '#6b4f55'], [0.6, '#8f6a5f'], [1, '#c09077']]);
+  const [A, B, HALF] = [136, 300, 9];
+  const post = (x: number) => svg('path', { d: `M${x - HALF},${FOOT}V52Q${x},44 ${x + HALF},52V${FOOT}Z`, fill: wood.fill });
+  const feathers = Array.from({ length: 17 }, (_, i) => {
+    const y = 56 + i * 9.2;
+    const long = 34 + ((i * 7) % 5) * 5;
+    const rise = ((i * 3) % 5) - 2;
+    const barb = [0.35, 0.6, 0.82].map((k) => `M${A - HALF - long * k},${y + rise * k}l-9,-6M${A - HALF - long * k},${y + rise * k}l-9,6`).join('');
+    return svg('g', {}, svg('path', { d: `M${A - HALF + 1},${y - 5}Q${A - HALF - long * 0.6},${y - 6} ${A - HALF - long},${y + rise}Q${A - HALF - long * 0.6},${y + 6} ${A - HALF + 1},${y + 5}Z`, fill: '#ffffff', stroke: '#a9b9da', 'stroke-width': 0.9 }), svg('path', { d: barb, stroke: '#ffffff', 'stroke-width': 2, 'stroke-linecap': 'round' }));
+  });
+  const rng = (i: number) => ((i * 9301 + 49297) % 233280) / 233280;
+  const drops = Array.from({ length: 26 }, (_, i) => svg('circle', { cx: (8 + rng(i * 17) * 74).toFixed(1), cy: (54 + rng(i * 31 + 5) * 150).toFixed(1), r: 2.6, fill: '#8fa9d8', stroke: '#ffffff', 'stroke-width': 0.8 }));
+  const frost = [
+    ...Array.from({ length: 9 }, (_, i) => [snow(B - HALF - 8, 62 + i * 17, 9, '#eef5ff', 1.7), snow(B + HALF + 8, 70 + i * 17, 9, '#eef5ff', 1.7)]).flat(),
+    ...Array.from({ length: 5 }, (_, i) => snow(B + (i % 2 ? 4 : -4), 66 + i * 32, 7, '#ffffff', 1.5)), snow(B, 40, 10, '#eef5ff', 1.8),
+  ];
   d.svg.append(
-    svg('rect', { x: 0, y: 0, width: 200, height: H, fill: COL.stratus }),
-    svg('rect', { x: 200, y: 0, width: 200, height: H, fill: '#2f3a63' }),
-    ...[0, 1, 2, 3, 4].map((i) => svg('circle', { cx: 230 + i * 37, cy: 20 + (i % 2) * 14, r: 1.4, fill: '#fff' })),
-    line(10, 96, 190, 96, COL.ink, 2),
-    ...feathers,
-    arrow(120, 40, 60, 40, COL.ink, 2),
-    small(124, 44, 'wind and fog', { bold: true }),
-    line(210, 96, 390, 96, '#e9e3f3', 2),
-    ...frost,
-    note(100, 150, 'Rime', { anchor: 'middle', bold: true }),
-    small(100, 168, 'fog droplets freeze where they hit:', { anchor: 'middle' }),
-    small(100, 182, 'feathers grow into the wind', { anchor: 'middle' }),
-    note(300, 150, 'Hoar frost', { anchor: 'middle', bold: true, fill: '#fff' }),
-    small(300, 168, 'vapour turns straight to ice on a', { anchor: 'middle', fill: '#fff' }),
-    small(300, 182, 'clear, still night: crystals all round', { anchor: 'middle', fill: '#fff' }),
+    night.node, wood.node, svg('rect', { x: 200, y: 0, width: 200, height: H, fill: night.fill }),
+    ...([[222, 30], [252, 58], [366, 34], [384, 88], [346, 66], [228, 104]] as const).map(([x, y]) => svg('circle', { cx: x, cy: y, r: 1.4, fill: '#ffffff' })),
+    ...drops, ...[78, 124, 170].map((y) => gust(10, y, 76, y, INK.soft, 6)),
+    post(A), ...feathers, post(B), ...frost,
+    svg('rect', { x: 0, y: FOOT, width: 200, height: 5, fill: '#8a7f9c' }), svg('rect', { x: 200, y: FOOT, width: 200, height: 5, fill: '#241c4c' }),
+    LOOK.ink(12, 28, 'fog blown by the wind'), LOOK.cream(388, 20, 'clear, still night', { anchor: 'end' }),
+    LOOK.ink(100, 240, 'Rime', { as: 'title', anchor: 'middle' }), LOOK.ink(100, 258, 'fog droplets freeze', { anchor: 'middle' }), LOOK.ink(100, 273, 'where they hit: feathers', { anchor: 'middle' }), LOOK.ink(100, 288, 'grow toward the wind', { anchor: 'middle' }),
+    LOOK.cream(300, 240, 'Hoar frost', { as: 'title', anchor: 'middle' }), LOOK.cream(300, 258, 'vapor turns straight', { anchor: 'middle' }), LOOK.cream(300, 273, 'to ice: crystals', { anchor: 'middle' }), LOOK.cream(300, 288, 'on every side', { anchor: 'middle' }),
   );
   return { node: d.node };
 };
 
 // ---- Through a warm layer ------------------------------------------------------------------
+// What the reader should work out: what lands depends on two layers, whether
+// the warm one melts the flake through, and whether the cold one under it is
+// deep enough to freeze the drop again.
 
 const FALL_GUESSES = ['Snow: it is below freezing at the ground', 'Rain that freezes on whatever it touches', 'Ordinary rain'] as const;
-const FALL_RIGHT = 1;
 
 const FALL_SAY: Record<Fall, string> = {
   snow: 'No air above freezing anywhere: the snow falls as snow all the way down.',
@@ -205,80 +154,69 @@ const FALL_SAY: Record<Fall, string> = {
 };
 
 export const iceLayersFigure = figure(['pellets'], (ctx, t) => {
-  const W = 400;
-  const H = 240;
-  const f = frame(W, H, 3);
-  const xOf = (c: number) => 150 + c * 14;
-  const yOf = (m: number) => 220 - m * 0.065;
+  const [W, H, FLOOR, PX] = [400, 272, 236, 322];
+  const f = LOOK.frame(W, H, 5);
+  const metric = ctx.save.units === 'metric';
+  const a = axes(LOOK, {
+    x: 50, y: 28, w: 216, h: FLOOR - 28,
+    across: { from: -11, to: 9, marks: [[-10, '−10°'], [-5, '−5°'], [0, '0°'], [5, '5°']] },
+    up: { from: 0, to: 3000, marks: metric ? [[1000, '1 km'], [2000, '2 km'], [3000, '3 km']] : [[914.4, '3k ft'], [1828.8, '6k ft'], [2743.2, '9k ft']], name: 'temperature, °C, by height' },
+  });
+  const Y = a.Y;
+  const under = svg('g');
   const g = svg('g');
-  f.svg.append(
-    svg('rect', { x: 0, y: 0, width: W, height: 220, fill: COL.air }),
-    svg('rect', { x: 0, y: 220, width: W, height: H - 220, fill: COL.field }),
-    g,
-    line(xOf(0), yOf(3000), xOf(0), 220, COL.ink, 1, { 'stroke-dasharray': '4 3' }),
-    small(xOf(0) + 4, yOf(3000) + 10, '0 °C', { bold: true }),
-    ...[-8, -4, 4, 8].map((c) => small(xOf(c), 234, deg(c), { anchor: 'middle', fill: '#fff' })),
-  );
+  f.svg.append(bands(W, FLOOR), under, ...a.ground, g);
   let warm = 4;
   let cold = 400;
+  const drop = (y: number, color: string) => svg('path', { d: `M${PX},${y - 10}q8,10 0,15q-8,-5 0,-15Z`, fill: color, stroke: INK.ink, 'stroke-width': 1 });
+  const soft = (y: number, melt: number) => [svg('ellipse', { cx: PX, cy: y, rx: 7 + 4 * melt, ry: 6 + 2 * melt, fill: '#8fb8ea', opacity: 0.35 + melt * 0.5 }), snow(PX, y, 9 - melt * 3, LOOK.deep(COL.ice), 1.8)];
   const paint = () => {
-    const coldM = cold;
-    const prof: P[] = [];
-    const nose = coldM + 600;
-    const pts: [number, number][] = coldM >= 50 ? [[0, -4], [coldM, Math.min(0, warm)]] : [[0, warm]];
-    pts.push([nose, warm], [nose + 600, warm - 4], [3000, warm - 4 - 6.5 * Math.max(0, 3000 - nose - 600) / 1000]);
-    for (const [m, c] of pts) prof.push([xOf(c), yOf(m)]);
-    const fall = fallThrough(warm, coldM);
+    // Up from the ground: cold air, the warm nose, and colder again to the cloud.
+    const nose = cold + 600;
+    const prof: Pt[] = [...(cold >= 50 ? [[-4, 0], [Math.min(0, warm), cold]] as Pt[] : [[warm, 0]] as Pt[]), [warm, nose], [warm - 4, nose + 600], [Math.max(-11, warm - 4 - 0.0065 * (2400 - nose)), Math.min(3000, nose + 600 + (warm + 7) / 0.0065)]];
+    const fall = fallThrough(warm, cold);
     const melt = meltShare(warm);
-    const px = 330;
-    const midWarm = yOf(nose);
-    const atGround: SVGElement = fall === 'snow' || fall === 'wet snow'
-      ? crystal(px, 206, 6)
-      : fall === 'sleet'
-        ? svg('circle', { cx: px, cy: 208, r: 4, fill: '#ffffff', stroke: COL.ice, 'stroke-width': 1.5 })
-        : svg('ellipse', { cx: px, cy: 208, rx: 3, ry: 4.5, fill: fall === 'freezing rain' ? COL.ice : COL.rain });
+    const back = nose + 600 * (warm / 4);
+    const asking = q.asking();
+    const mid = Y(nose);
+    const [red, blue] = [LOOK.deep(COL.warm), LOOK.deep(COL.blue)];
+    redraw(under,
+      warm > 0 ? svg('rect', { x: 50, y: Y(back), width: W - 50, height: Y(cold) - Y(back), fill: COL.warm, opacity: 0.22 }) : null,
+      cold >= 50 ? svg('rect', { x: 50, y: Y(cold), width: W - 50, height: FLOOR - Y(cold), fill: COL.cold, opacity: 0.45 }) : null,
+    );
+    const low = (mid + 12 + FLOOR - 24) / 2;
     redraw(g,
-      warm > 0 ? svg('polygon', { points: points([[xOf(0), yOf(coldM)], ...prof.filter(([x]) => x > xOf(0)), [xOf(0), yOf(nose + 600 * (warm / (warm + 4)))]]), fill: tint(COL.warm, 0.35) }) : null,
-      coldM >= 50 ? svg('rect', { x: 0, y: yOf(coldM), width: W, height: 220 - yOf(coldM), fill: tint(COL.cold, 0.25) }) : null,
-      polyline(prof, COL.env, 2.5),
-      coldM >= 50 ? small(160, yOf(coldM) + 14, `below freezing, ${height(coldM, ctx.save.units)} deep`, { fill: COL.coldInk, bold: true }) : null,
-      small(8, midWarm - 4, warm > 0 ? `warm layer, up to ${deg(warm)}` : `never above freezing (${deg(warm)})`, { fill: warm > 0 ? COL.warmInk : COL.coldInk, bold: true }),
-      crystal(px, yOf(2700), 7),
-      melt > 0 ? (melt >= 1 ? svg('ellipse', { cx: px, cy: midWarm, rx: 3, ry: 4.5, fill: COL.rain }) : crystal(px, midWarm, 5)) : crystal(px, midWarm, 6),
-      line(px, yOf(2700) + 12, px, midWarm - 10, COL.soft, 1, { 'stroke-dasharray': '2 3' }),
-      line(px, midWarm + 10, px, 196, COL.soft, 1, { 'stroke-dasharray': '2 3' }),
-      asking ? small(px + 12, 212, '?', { bold: true }) : small(px - 10, 212, fall, { anchor: 'end', bold: true, fill: COL.ink, halo: tint(COL.cold, 0.25) }),
-      asking ? null : atGround,
+      line(a.X(0), 28, a.X(0), FLOOR, INK.ink, 1.3, { 'stroke-dasharray': '5 4' }), LOOK.ink(a.X(0) + 5, 42, 'freezing'),
+      warm > 0 ? a.between([[0, cold], [0, back]], [...(cold >= 50 ? [] : [[warm, 0]] as Pt[]), ...(cold >= 50 ? [[0, cold]] as Pt[] : []), [warm, nose], [0, back]], COL.warm, 0.6) : null,
+      a.curve(prof, COL.env, 2.5),
+      LOOK.ink(56, mid + 4, warm > 0 ? `up to ${deg(warm)}` : 'never above', { color: warm > 0 ? red : blue }), LOOK.ink(56, mid - 11, warm > 0 ? 'warm layer,' : '', { color: red }), ...(warm > 0 ? [] : [LOOK.ink(56, mid + 19, 'freezing', { color: blue })]),
+      cold >= 50 ? LOOK.ink(a.X(0) + 6, FLOOR - 7, `cold, ${height(cold, ctx.save.units)}`, { color: blue }) : null,
+      line(PX, 40, PX, FLOOR - 26, INK.soft, 1.1, { 'stroke-dasharray': '2 4' }),
+      snow(PX, 42, 10, LOOK.deep(COL.ice), 1.9), LOOK.ink(390, 24, 'snow falls', { anchor: 'end' }),
+      ...(melt >= 1 ? [drop(mid + 2, COL.rain)] : melt > 0 ? soft(mid, melt) : [snow(PX, mid, 10, LOOK.deep(COL.ice), 1.9)]),
+      ...(asking ? [LOOK.ink(PX, FLOOR - 8, '?', { as: 'figure', anchor: 'middle' })] : [
+        LOOK.ink(PX + 14, mid + 4, melt >= 1 ? 'melted' : melt > 0 ? 'softened' : '', { color: red }),
+        ...(cold >= 300 && fall === 'sleet' ? [svg('circle', { cx: PX, cy: low, r: 5.5, fill: '#b7d3f5', stroke: INK.ink, 'stroke-width': 1 })] : []),
+        ...(fall === 'snow' || fall === 'wet snow' ? (fall === 'wet snow' ? soft(FLOOR - 13, melt) : [snow(PX, FLOOR - 13, 10, LOOK.deep(COL.ice), 1.9)])
+          : fall === 'sleet' ? [-15, 0, 14].map((o, i) => svg('circle', { cx: PX + o, cy: FLOOR - (i === 1 ? 13 : 6), r: 5.5, fill: '#f4f9ff', stroke: LOOK.deep(COL.ice), 'stroke-width': 1.8 }))
+            : [drop(FLOOR - 12, COL.rain)]),
+      ]),
+      svg('rect', { x: 278, y: FLOOR, width: 122, height: H - FLOOR, fill: COL.ground }),
+      ...(!asking && fall === 'freezing rain' ? [svg('rect', { x: 278, y: FLOOR - 3, width: 122, height: 5, fill: '#cfe6ff', stroke: '#ffffff', 'stroke-width': 1 })] : []),
+      asking ? null : LOOK.cream(339, FLOOR + 22, fall, { as: 'title', anchor: 'middle', color: NIGHT.ice }),
     );
     if (asking) {
       f.readout.textContent = `Snow falls from a cloud 3 km up. On the way down it meets a warm layer up to ${deg(4)}, then cold air ${height(400, ctx.save.units)} deep at the ground, at ${deg(-4)}. What lands?`;
       return;
     }
-    const verdict = pick.picked() < 0 || fall !== 'freezing rain' ? '' : pick.picked() === FALL_RIGHT ? 'As you guessed. ' : 'Not what you guessed. ';
-    if (verdict) pick.mark(FALL_RIGHT);
-    f.readout.textContent = verdict + FALL_SAY[fall];
+    const said = q.picked() < 0 || fall !== 'freezing rain' ? '' : q.mark() ? 'As you guessed. ' : 'Not what you guessed. ';
+    f.readout.textContent = said + FALL_SAY[fall];
     if (t.goal === 'pellets' && fall === 'sleet') t.done();
   };
-  let asking = t.goal === 'pellets';
   const warmS = slider('Warmest air aloft', -3, 6, 0.5, warm, deg, (v) => { warm = v; paint(); }, 'parcel');
   const coldS = slider('Freezing layer at the ground', 0, 1500, 50, cold, (v) => (v === 0 ? 'none' : height(v, ctx.save.units)), (v) => { cold = v; paint(); }, 'ice');
-  const pick = choices(FALL_GUESSES, () => (markIt.disabled = false));
-  const markIt = lockIn('Let it fall', () => {
-    asking = false;
-    t.keep(pick.picked());
-    pick.freeze(true);
-    markIt.hidden = true;
-    lock([warmS, coldS], false);
-    paint();
-  });
-  markIt.disabled = true;
-  if (asking) f.controls.append(el('div.fig-guess', {}, pick.node, markIt));
-  f.controls.append(warmS.node, coldS.node);
-  lock([warmS, coldS], asking);
-  if (asking && typeof t.kept === 'number' && FALL_GUESSES[t.kept]) {
-    pick.pick(t.kept);
-    markIt.click();
-  }
+  const q = ask(t, f.controls, { goal: 'pellets', options: FALL_GUESSES, right: 1, button: 'Let it fall', sliders: [warmS, coldS], go: () => paint() });
+  q.begin();
   paint();
   return f.node;
 });

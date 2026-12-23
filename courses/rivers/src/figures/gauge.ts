@@ -1,153 +1,129 @@
 // Branch F2, Measuring a creek: the speed of the water down through its depth
 // (why an orange's speed is more than the average), a creek's discharge built
 // panel by panel from the reader's depths and timing, a gauge's rating curve,
-// and a storm going by a small creek and a big river.
+// and a storm going by a small creek and a big river. The numbers are in
+// gauge-model.ts.
 
 import { svg } from 'didactics/dom';
-import { arrow, line, redraw, small, still } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, pick, player, slider, tint, toggles, type FigureFactory } from './kit';
+import { arrow, redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, guessFirst, pick, player, slider, toggles, type FigureFactory } from './kit';
+import { INK, LOOK, type Pt } from './look';
+import { box, key, patch, rule, run, soil } from './pieces';
+import { BASINS, CFS, HOURS, hydrograph, LOGD, MEASURED, MEASURED_AFTER, PANEL, peakHour, profileMean, profileSpeed, rainAt, rate, RIVER, section, SHIFTED, stageFor, STATIONS, SUMMER_CM, SUMMER_S, WIDTH, type Rating } from './gauge-model';
 
-/** Cubic feet a second in one cubic metre a second. */
-export const CFS = 35.315;
+export * from './gauge-model';
 
+const W = 400;
+const { ink, soft, deep } = LOOK;
+const [blue, orange, rain] = [COL.water, COL.flow, COL.rain].map(deep);
+const EDGE = { edge: LOOK.paper[0] };
+const SAND = '#e2d6bb';
 const cfs = (m3: number) => {
   const v = m3 * CFS;
   return v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(v >= 10 ? 0 : 1);
 };
+/** Straight runs between points, read as heights: x to y. */
+const between = (pts: readonly Pt[]) => (x: number) => {
+  const i = Math.max(1, pts.findIndex((p) => p[0] >= x));
+  const [[x0, y0], [x1, y1]] = [pts[i - 1], pts[i]];
+  return y0 + ((y1 - y0) * (Math.min(x, x1) - x0)) / (x1 - x0 || 1);
+};
 
 // ---------------------------------------------------------------------------
-// 1. Speed down through the depth: the log profile over a rough bed.
-
-/** ln(depth / roughness length) for the model bed: set so the average is 0.8 of the surface speed. */
-const LOGD = 5;
-
-/** Speed at height `z` above the bed, as a fraction of the depth (0 to 1), relative to the surface speed. */
-export const profileSpeed = (z: number) => Math.max(0, (LOGD + Math.log(Math.max(z, Math.exp(-LOGD)))) / LOGD);
-
-/** The average of the profile over the whole depth, relative to the surface speed. */
-export function profileMean(n = 2000): number {
-  let s = 0;
-  for (let i = 0; i < n; i++) s += profileSpeed((i + 0.5) / n);
-  return s / n;
-}
+// 1. What it is for: see why a float reads fast. The arrows shorten toward the
+// bed, and the average is the speed six-tenths of the way down.
 
 function profileStill() {
-  const s = still(400, 210);
-  const top = 46;
-  const bed = 186;
-  const x0 = 70;
-  const span = 250;
+  const s = LOOK.still(W, 246);
+  const [top, bed, x0, span] = [52, 200, 78, 250];
   const Y = (z: number) => bed - z * (bed - top);
   const mean = profileMean();
-  const pts = Array.from({ length: 41 }, (_, i) => i / 40).map((z) => [x0 + span * profileSpeed(z), Y(z)] as [number, number]);
+  const xm = x0 + span * mean;
   const zMean = Math.exp(LOGD * (mean - 1));
+  const shape = Array.from({ length: 61 }, (_, i): Pt => [x0 + span * profileSpeed(i / 60), Y(i / 60)]);
+  const stones = Array.from({ length: 24 }, (_, i) => svg('ellipse', { cx: 8 + i * 17, cy: bed + 3 + ((i * 7) % 3), rx: 9 + ((i * 5) % 4), ry: 5 + ((i * 3) % 3), fill: '#c9bb98', stroke: INK.ink, 'stroke-width': 0.9 }));
   s.svg.append(
-    svg('rect', { x: 20, y: top, width: 360, height: bed - top, fill: tint(COL.water, 0.18) }),
-    svg('rect', { x: 20, y: bed, width: 360, height: 18, fill: tint(COL.sediment, 0.6) }),
-    line(20, top, 380, top, COL.water, 2),
-    line(x0, top, x0, bed, COL.ink, 1),
-    ...[0.95, 0.75, 0.55, 0.35, 0.18, 0.07].map((z) => arrow(x0, Y(z), x0 + span * profileSpeed(z), Y(z), COL.flow, 1.8)),
-    svg('polyline', { points: pts.map((p) => p.join(',')).join(' '), fill: 'none', stroke: COL.flow, 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }),
-    line(x0 + span * mean, top, x0 + span * mean, bed, COL.ink, 1.2, { 'stroke-dasharray': '5 3' }),
-    small(x0 + span * mean - 4, bed - 6, 'average', { anchor: 'end', bold: true }),
-    small(x0 + span * mean + 4, bed - 6, `${mean.toFixed(2)} of the surface`, { soft: true }),
-    line(x0 - 6, Y(zMean), x0 + span * mean, Y(zMean), COL.ink, 0.8, { 'stroke-dasharray': '2 2' }),
-    small(x0 - 8, Y(zMean) + 4, '0.6 down', { anchor: 'end', soft: true }),
+    ...[0, 1, 2].map((i) => box(0, top + i * 49, W, bed - top - i * 49 + 6, COL.water, { opacity: 0.18 })),
+    box(0, bed, W, 46, SAND), ...stones,
+    patch([[x0, top], ...shape.slice().reverse(), [x0, bed]], COL.flow, 0.18), run(shape, orange, 2.4), rule(x0, top, x0, bed, INK.ink, 1.2),
+    ...[0.97, 0.78, 0.59, 0.4, 0.21, 0.07].map((z) => arrow(x0, Y(z), x0 + span * profileSpeed(z) - 1, Y(z), orange, z === 0.4 ? 3.4 : 2.2)),
+    rule(0, top, W, top, blue, 2.4),
+    rule(xm, top, xm, bed, INK.ink, 1.4, { 'stroke-dasharray': '5 3' }), rule(64, Y(zMean), x0, Y(zMean), INK.ink, 1.2),
+    ink(10, Y(zMean) - 10, '0.6 of'), ink(10, Y(zMean) + 4, 'the way'), ink(10, Y(zMean) + 18, 'down'),
+    ink(xm + 10, 156, 'the average:'), ink(xm + 10, 171, `${mean.toFixed(1)} of the`), ink(xm + 10, 186, 'surface speed'),
     // The orange, riding low: most of it under the surface.
-    svg('circle', { cx: x0 + span + 26, cy: top + 5, r: 10, fill: tint(COL.flow, 0.35), stroke: COL.ink, 'stroke-width': 1 }),
-    small(x0 + span + 26, top - 12, 'orange', { anchor: 'middle', bold: true }),
-    small(x0 + 4, top - 8, 'surface: fastest', { fill: COL.flow }),
-    small(x0 + 4, bed + 13, 'bed: friction holds the water back', { fill: COL.ink }),
-    small(24, top + 14, 'depth', { soft: true }),
+    svg('circle', { cx: 354, cy: top + 5, r: 11, fill: '#f2a35c', stroke: INK.ink, 'stroke-width': 1.3 }), rule(343, top, 365, top, blue, 1.4),
+    ink(354, 30, 'orange', { anchor: 'middle', as: 'title' }), ink(x0, 40, 'the surface runs fastest', { color: orange }),
+    ink(12, 234, 'bed: friction holds the water back'),
   );
   return { node: s.node };
 }
 
 // ---------------------------------------------------------------------------
-// 2. A creek's discharge, panel by panel (the midsection method). Six points
-// half a metre apart across a 3 m creek; the speed at each grows with its
-// depth (as d^(2/3), Manning's rule), scaled so the deepest point's average
-// speed is 0.8 of the orange's.
-
-export const WIDTH = 3;
-export const PANEL = 0.5;
-export const STATIONS = [0.25, 0.75, 1.25, 1.75, 2.25, 2.75];
-/** A summer measurement, cm: shallow at the banks, deepest just right of the middle. */
-export const SUMMER_CM = [6, 16, 30, 34, 20, 8];
-/** The orange's time over 10 m in summer, s. */
-export const SUMMER_S = 25;
-
-export interface Section { q: number[]; v: number[]; area: number; total: number; quick: number; middle: number }
-
-/** Discharge through each panel (m³/s) from depths `d` (m) at the stations and the orange's surface speed (m/s). */
-export function section(d: readonly number[], surface: number): Section {
-  const dmax = Math.max(...d, 1e-6);
-  const v = d.map((x) => 0.8 * surface * Math.pow(x / dmax, 2 / 3));
-  const q = d.map((x, i) => PANEL * x * v[i]);
-  const total = q.reduce((a, b) => a + b, 0);
-  const area = d.reduce((a, b) => a + PANEL * b, 0);
-  const meanDepth = area / WIDTH;
-  return { q, v, area, total, quick: 0.8 * surface * WIDTH * meanDepth, middle: total ? (q[2] + q[3]) / total : 0 };
-}
+// 2. What it is for: add a creek up panel by panel and see that the deep middle
+// carries most of it. Tap a point to change its depth.
 
 const sectionFig = figure(['storm'], (_ctx, t) => {
-  const W = 400;
-  const f = frame(W, 210, 4);
+  const f = LOOK.frame(W, 268, 5);
   const g = svg('g');
   f.svg.append(g);
   const depths = SUMMER_CM.slice();
-  let rise = 0;
-  let time = SUMMER_S;
-  let at = 3;
+  let [rise, time, at] = [0, SUMMER_S, 3];
   const summer = section(SUMMER_CM.map((c) => c / 100), 10 / SUMMER_S).total;
   const X = (m: number) => 40 + (m / WIDTH) * 320;
-  const surf = 70;
-  const per = 120; // px per metre of depth
+  const wide = X(PANEL) - X(0);
+  const [surf, per] = [104, 130]; // the summer surface, and units to a meter of depth
   const paint = () => {
     const d = depths.map((c) => (c + rise) / 100);
     const sec = section(d, 10 / time);
     const level = surf - (rise / 100) * per;
-    const bedPts: [number, number][] = [[X(0), level], ...STATIONS.map((s, i) => [X(s), surf + (depths[i] / 100) * per] as [number, number]), [X(WIDTH), level]];
-    const bed = `M ${X(0) - 20} ${level - 10} L ${bedPts.map((p) => p.join(' ')).join(' L ')} L ${X(WIDTH) + 20} ${level - 10} L ${X(WIDTH) + 20} 200 L ${X(0) - 20} 200 Z`;
+    const bedAt = between([[X(0), surf], ...STATIONS.map((s, i): Pt => [X(s), surf + (depths[i] / 100) * per]), [X(WIDTH), surf]]);
+    // Banks steeper than the bed, so a higher creek stays between them.
+    const ground = (x: number) => (x < X(0) ? surf - Math.min(62, (X(0) - x) * 5) : x > X(WIDTH) ? surf - Math.min(62, (x - X(WIDTH)) * 5) : bedAt(x));
     const top = Math.max(...sec.q);
-    const parts: SVGElement[] = [];
-    STATIONS.forEach((s, i) => {
-      const x = X(s - PANEL / 2);
-      const h = d[i] * per;
-      parts.push(svg('rect', { x, y: level, width: X(PANEL) - X(0), height: h, fill: tint(COL.water, 0.15 + 0.6 * (top ? sec.q[i] / top : 0)), stroke: COL.water, 'stroke-width': 0.6 }));
-      parts.push(small(X(s), level - 6, `${Math.round((100 * sec.q[i]) / (sec.total || 1))}%`, { anchor: 'middle', bold: i === 2 || i === 3 }));
-      parts.push(line(X(s), level, X(s), level + h, i === at ? COL.ink : tint(COL.ink, 0.4), i === at ? 2.2 : 1));
-      parts.push(small(X(s), Math.min(198, level + h + 12), String(i + 1), { anchor: 'middle', bold: i === at, soft: i !== at }));
-    });
+    const share = (i: number) => (100 * sec.q[i]) / (sec.total || 1);
     redraw(g,
-      ...parts,
-      svg('path', { d: bed, fill: tint(COL.sediment, 0.55), stroke: COL.sediment, 'stroke-width': 1.2 }),
-      line(X(0), level, X(WIDTH), level, COL.water, 2),
-      line(X(1), 22, X(2), 22, COL.ink, 1.2),
-      line(X(1), 18, X(1), 26, COL.ink, 1.2),
-      line(X(2), 18, X(2), 26, COL.ink, 1.2),
-      small(X(1.5), 15, 'middle third', { anchor: 'middle', soft: true }),
-      small(X(0), 15, '3 m across', { soft: true }),
+      ink(12, 21, `${sec.total.toFixed(2)} m³/s`, { as: 'title' }), soft(100, 21, `${cfs(sec.total)} cubic feet a second`),
+      soft(388, 21, '3 m across', { anchor: 'end' }),
+      box(X(0) - 14, level, X(WIDTH) - X(0) + 28, 268 - level, COL.water, { opacity: 0.16 }),
+      ...STATIONS.map((s, i) => box(X(s - PANEL / 2), level, wide, d[i] * per, COL.water, { opacity: 0.12 + 0.75 * (top ? sec.q[i] / top : 0) })),
+      ...soil(ground, 0, W, 268, { fill: SAND, every: 6 }),
+      rule(X(0) - (rise / 100) * per / 5, level, X(WIDTH) + (rise / 100) * per / 5, level, blue, 2.4),
+      ...STATIONS.flatMap((s, i) => [
+        ...(i ? [rule(X(s - PANEL / 2), level, X(s - PANEL / 2), bedAt(X(s - PANEL / 2)), '#ffffff', 1.4)] : []),
+        rule(X(s), level, X(s), bedAt(X(s)), INK.ink, i === at ? 3 : 1.1),
+        ink(X(s), level - 8, `${Math.round(share(i))}%`, { anchor: 'middle', color: blue, ...(i === 2 || i === 3 ? { as: 'title' as const } : {}), ...EDGE }),
+        svg('circle', { cx: X(s), cy: 234, r: 11, fill: i === at ? INK.ink : '#ffffff', stroke: INK.ink, 'stroke-width': 1.2 }),
+        ink(X(s), 238, String(i + 1), { anchor: 'middle', ...(i === at ? { color: '#ffffff' } : {}) }),
+      ]),
+      run([[X(1), 194], [X(1), 200], [X(2), 200], [X(2), 194]], INK.ink, 1.3), ink(X(1.5), 214, 'middle third', { anchor: 'middle', edge: SAND }),
+      soft(200, 261, 'tap a point to set its depth', { anchor: 'middle' }),
+      ...STATIONS.map((s, i) => {
+        const hit = box(X(s - PANEL / 2), 40, wide, 204, '#000000', { 'fill-opacity': 0, role: 'button', tabindex: 0, 'aria-label': `Point ${i + 1}, ${depths[i]} cm`, 'aria-pressed': String(i === at), style: 'cursor:pointer' });
+        hit.addEventListener('click', () => choose(i));
+        hit.addEventListener('keydown', (e) => { if (e instanceof KeyboardEvent && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(i); } });
+        return hit;
+      }),
     );
     if (!open()) return;
     const times = summer ? sec.total / summer : 0;
-    f.readout.textContent = `Panel by panel: ${sec.area.toFixed(2)} m² of water, ${sec.total.toFixed(2)} m³/s (${Math.round(sec.total * 1000)} litres a second, ${cfs(sec.total)} cfs). `
+    f.readout.textContent = `Panel by panel: ${sec.area.toFixed(2)} m² of water, ${sec.total.toFixed(2)} m³/s (${Math.round(sec.total * 1000)} liters a second, ${cfs(sec.total)} cfs). `
       + `The middle third carries ${Math.round(sec.middle * 100)}%. `
       + `The quick rule, 0.8 × speed × width × mean depth, gives ${sec.quick.toFixed(2)} m³/s. `
       + (times > 1.05 ? `That is ${times.toFixed(1)} times the summer flow.` : '');
     if (rise >= 20 && time <= 8) t.done();
   };
-  const dep = slider('Depth here', 0, 60, 1, depths[at], (v) => `${v} cm`, (v) => { depths[at] = v; paint(); }, 'water');
-  const chips = pick(STATIONS.map((_, i) => `Point ${i + 1}`), at, (i) => { at = i; dep.set(depths[i]); });
+  const dep = slider('Depth at the point', 0, 60, 1, depths[at], (v) => `${v} cm`, (v) => { depths[at] = v; paint(); }, 'water');
+  const choose = (i: number) => { if (!open()) return; at = i; dep.set(depths[i]); };
   const up = slider('Water higher by', 0, 40, 1, 0, (v) => `${v} cm`, (v) => { rise = v; paint(); }, 'water');
   const tm = slider('Orange over 10 m', 4, 60, 0.5, time, (v) => `${v} s`, (v) => { time = v; paint(); }, 'flow');
-  f.controls.append(chips.node, dep.node, up.node, tm.node);
+  f.controls.append(dep.node, up.node, tm.node);
   const open = guessFirst(t, f, {
     ask: 'In this creek, what share of the water goes through the middle third of its width?',
     options: ['About a third', 'About half', 'About two thirds'],
     answer: 2,
     sliders: [dep, up, tm],
-    buttons: chips.buttons,
     after: () => paint(),
   });
   paint();
@@ -155,69 +131,50 @@ const sectionFig = figure(['storm'], (_ctx, t) => {
 });
 
 // ---------------------------------------------------------------------------
-// 3. A rating curve: discharge from stage, Q = C (h − e)^b, where e is the
-// stage at which the water stops flowing over the gravel bar below the gauge.
-
-export interface Rating { C: number; e: number; b: number }
-
-/** A model river gauge, about the size of a big Puget Sound river. */
-export const RIVER: Rating = { C: 120, e: 2, b: 1.9 };
-/** The same gauge after a flood has built up the gravel bar that controls it. */
-export const SHIFTED: Rating = { C: 120, e: 2.6, b: 1.9 };
-/** A model city creek. */
-export const CREEK: Rating = { C: 5, e: 0.5, b: 2.5 };
-
-/** Discharge in cfs at stage `h` ft. */
-export const rate = (r: Rating, h: number) => (h <= r.e ? 0 : r.C * Math.pow(h - r.e, r.b));
-/** Stage in ft for a discharge in cfs. */
-export const stageFor = (r: Rating, q: number) => r.e + Math.pow(Math.max(0, q) / r.C, 1 / r.b);
-
-/** Field measurements, as a hydrographer's visits would leave them: stage ft, cfs. */
-export const MEASURED: readonly [number, number][] = [[3.1, 140], [3.7, 330], [4.4, 610], [5.2, 1180], [6.6, 2150], [7.9, 3510], [9.8, 6200], [12.4, 10800], [15.8, 17900]];
-export const MEASURED_AFTER: readonly [number, number][] = [[4.0, 240], [6.1, 1400], [8.3, 3300]];
+// 3. What it is for: turn a height of water into a flow with a curve measured
+// by hand, and see the curve go wrong when a flood moves the gravel.
 
 const ratingFig = figure(['rating'], (_ctx, t) => {
-  const W = 400;
-  const f = frame(W, 290, 3);
+  const f = LOOK.frame(W, 344, 4);
   const g = svg('g');
   f.svg.append(g);
-  let h = 4;
-  let shifted = false;
-  let high = false;
-  let sawShift = false;
-  const ax = axes({ x: 50, y: 112, w: 330, h: 140, xmin: 2, xmax: 20, ymin: 0, ymax: 30000, xticks: [2, 5, 8, 11, 14, 17, 20], yticks: [0, 10000, 20000, 30000], yfmt: (v) => (v ? `${v / 1000}k` : '0'), xlabel: 'stage, ft', ylabel: 'discharge, cfs', ink: COL.ink, grid: COL.grid });
-  const curveOf = (r: Rating) => Array.from({ length: 181 }, (_, i) => 2 + i * 0.1).map((s) => [s, rate(r, s)] as [number, number]);
-  const sy = (ft: number) => 92 - ft * 3.6;
+  let [h, shifted, high, sawShift] = [4, false, false, false];
+  const a = axes(LOOK, {
+    x: 52, y: 146, w: 326, h: 156,
+    across: { from: 2, to: 20, marks: [2, 5, 8, 11, 14, 17, 20], name: 'stage, feet' },
+    up: { from: 0, to: 30000, marks: [0, 10000, 20000, 30000] },
+  });
+  const curveOf = (r: Rating) => Array.from({ length: 181 }, (_, i): Pt => [2 + i * 0.1, Math.min(30000, rate(r, 2 + i * 0.1))]);
+  // The channel at the gauge: a bed, banks and a floodplain, m across and ft up.
+  const chan = between([[-20, 22], [0, 22], [28, 21], [40, 14], [52, 2.6], [60, 2], [86, 2.4], [96, 14], [108, 15], [136, 16], [160, 16]]);
+  const M = 2.75;
+  const sy = (ft: number) => 104 - ft * 3.6;
   const paint = () => {
     const r = shifted ? SHIFTED : RIVER;
     const q = rate(r, h);
-    // The channel at the gauge: a bed, banks and a floodplain.
-    const chan: [number, number][] = [[0, 22], [28, 21], [40, 14], [52, 2.6], [60, 2], [86, 2.4], [96, 14], [108, 15], [136, 16]];
-    const cx = (m: number) => 40 + m * 2.4;
-    const ground = `M ${cx(0)} ${sy(-1)} ` + chan.map(([m, ft]) => `L ${cx(m)} ${sy(ft)}`).join(' ') + ` L ${cx(136)} ${sy(-1)} Z`;
+    const old = rate(RIVER, h);
     redraw(g,
-      svg('rect', { x: cx(0), y: sy(h), width: cx(136) - cx(0), height: sy(-1) - sy(h), fill: tint(COL.water, 0.5) }),
-      svg('path', { d: ground, fill: tint(COL.sediment, 0.7), stroke: COL.sediment, 'stroke-width': 1 }),
-      line(cx(0), sy(h), cx(136), sy(h), COL.water, 1.8),
-      small(cx(136), sy(h) - 4, `stage ${h.toFixed(1)} ft`, { anchor: 'end', bold: true, fill: COL.water }),
-      small(cx(0), 12, 'The channel at the gauge', { soft: true }),
-      ...ax.parts,
-      ax.path(curveOf(RIVER), COL.model, shifted ? 1.2 : 2.2, shifted ? { 'stroke-dasharray': '4 3' } : {}),
-      ...(shifted ? [ax.path(curveOf(SHIFTED), COL.model, 2.2)] : []),
-      ...ax.dots(MEASURED.slice(), COL.data, 3),
-      ...(shifted ? ax.dots(MEASURED_AFTER.slice(), COL.flow, 3.5) : []),
-      line(ax.X(h), ax.Y(0), ax.X(h), ax.Y(Math.min(q, 30000)), COL.water, 1, { 'stroke-dasharray': '2 2' }),
-      svg('circle', { cx: ax.X(h), cy: ax.Y(Math.min(q, 30000)), r: 4.5, fill: COL.water }),
-      small(58, 126, 'dots: measured by hand', { soft: true }),
-      shifted ? small(58, 140, 'orange dots: measured after the flood', { fill: COL.flow }) : null,
+      ...[h, h - 5, h - 10].filter((z) => z > 2).map((z) => box(56, sy(z), W, 112 - sy(z), COL.water, { opacity: 0.28 })),
+      ...soil((x) => sy(chan(x / M - 4)), 0, W, 116, { fill: SAND, every: 6 }),
+      // Only where the ground is under it.
+      rule(...((): [number, number, number, number] => { let [l, e] = [200, 200]; while (l > 0 && chan(l / M - 4) < h) l--; while (e < W && chan(e / M - 4) < h) e++; return [l, sy(h), e, sy(h)]; })(), blue, 2.4),
+      ink(12, 18, 'At the gauge'), ink(388, 18, `stage ${h.toFixed(1)} ft`, { as: 'title', anchor: 'end', color: blue }),
+      ink(12, 136, 'Discharge, cubic feet a second'),
+      ...a.ground,
+      ...(shifted ? [a.curve(curveOf(RIVER), INK.soft, 1.6, '5 3'), a.curve(curveOf(SHIFTED), INK.ink, 2.6)] : [a.curve(curveOf(RIVER), INK.ink, 2.6)]),
+      ...MEASURED.map(([s, v]) => a.dot(s, v, INK.ink, 3.8)), ...(shifted ? MEASURED_AFTER.map(([s, v]) => a.dot(s, v, orange, 4.6)) : []),
+      ...(open() ? [rule(a.X(h), a.Y(0), a.X(h), a.Y(Math.min(q, 30000)), blue, 1.4), rule(a.X(2), a.Y(Math.min(q, 30000)), a.X(h), a.Y(Math.min(q, 30000)), blue, 1.4), a.dot(h, Math.min(q, 30000), blue, 5.6)] : []),
+      svg('circle', { cx: 66, cy: 160, r: 3.8, fill: INK.ink }), soft(76, 164, 'measured by hand'),
+      ...(shifted ? [svg('circle', { cx: 66, cy: 178, r: 4.4, fill: orange }), soft(76, 182, 'measured after the flood'), ...key(58, 200, 'the old curve', INK.soft, { dash: true })] : []),
     );
     if (!open()) return;
     if (h >= 8) high = true;
     if (shifted) sawShift = true;
-    const old = rate(RIVER, h);
     f.readout.textContent = `Stage ${h.toFixed(1)} ft: ${Math.round(q).toLocaleString('en-US')} cfs (${Math.round(q / CFS)} m³/s). `
       + (shifted
-        ? `With the gravel bar built up, the old curve would say ${Math.round(old).toLocaleString('en-US')} cfs, ${Math.round((old / q - 1) * 100)}% too much, until a hydrographer measures again.`
+        ? q > 0
+          ? `With the gravel bar built up, the old curve would say ${Math.round(old).toLocaleString('en-US')} cfs, ${Math.round((old / q - 1) * 100)}% too much, until a hydrographer measures again.`
+          : `The built-up gravel now holds the water back below ${SHIFTED.e} ft, but the old curve would still say ${Math.round(old)} cfs.`
         : `That is ${(q / rate(RIVER, 4)).toFixed(1)} times the flow at 4 ft. Each dot is a day a hydrographer measured the flow by hand.`);
     if (high && sawShift) t.done();
   };
@@ -237,53 +194,16 @@ const ratingFig = figure(['rating'], (_ctx, t) => {
 });
 
 // ---------------------------------------------------------------------------
-// 4. A storm going by: rain over three days, and the flow at a gauge on a
-// small city creek and on a big river. Each basin is a cascade of linear
-// reservoirs (Nash's unit hydrograph): the water from the far parts of a big
-// basin takes many hours to arrive.
-
-export interface Basin { name: string; /** km² */ area: number; /** share of rain that runs off */ runoff: number; /** reservoirs */ n: number; /** hours each */ k: number; /** cfs between storms */ base: number; rating: Rating }
-
-export const BASINS: readonly Basin[] = [
-  { name: 'City creek', area: 30, runoff: 0.12, n: 2, k: 0.7, base: 6, rating: CREEK },
-  { name: 'Big river', area: 1500, runoff: 0.5, n: 3, k: 5, base: 1200, rating: RIVER },
-];
-
-/** Hours on the chart: 00:00 Monday to 00:00 Thursday. */
-export const HOURS = 72;
-/** Rain over the basin, mm an hour, at hour `h`: a front on Monday night, then the heaviest rain on Tuesday evening. */
-export const rainAt = (h: number) => 6 * Math.exp(-(((h - 44) / 6) ** 2)) + 2.5 * Math.exp(-(((h - 33) / 3) ** 2));
-
-/** Flow at the gauge in cfs, hour by hour from 0 to HOURS. */
-export function hydrograph(b: Basin, step = 0.25): number[] {
-  const n = Math.round(HOURS / step) + 1;
-  // Nash kernel: t^(n-1) e^(-t/k) / (k^n (n-1)!), in 1/h.
-  const fact = [1, 1, 2, 6, 24][b.n - 1];
-  const kern = Array.from({ length: n }, (_, i) => {
-    const tt = i * step;
-    return (Math.pow(tt, b.n - 1) * Math.exp(-tt / b.k)) / (Math.pow(b.k, b.n) * fact);
-  });
-  const rain = Array.from({ length: n }, (_, i) => rainAt(i * step));
-  return Array.from({ length: n }, (_, i) => {
-    let s = 0;
-    for (let j = 0; j <= i; j++) s += rain[j] * kern[i - j] * step;
-    // mm/h over km² → m³/s: × 1000 / 3600.
-    return b.base + (b.runoff * s * b.area * 1000) / 3600 * CFS;
-  });
-}
-
-/** The hour of the peak flow. */
-export function peakHour(b: Basin): number {
-  const q = hydrograph(b);
-  return (q.indexOf(Math.max(...q)) * HOURS) / (q.length - 1);
-}
+// 4. What it is for: read how long a basin takes to answer the rain. The gap
+// between the heaviest rain and the peak is drawn once the peak has passed.
 
 const DAYNAMES = ['Mon', 'Tue', 'Wed', 'Thu'];
 const when = (h: number) => `${DAYNAMES[Math.min(3, Math.floor(h / 24))]} ${String(Math.floor(h % 24)).padStart(2, '0')}:${String(Math.round((h % 1) * 60) % 60).padStart(2, '0')}`;
+/** The hour of the heaviest rain. */
+const WETTEST = 44;
 
 const stormFig = figure(['storm'], (ctx, t) => {
-  const W = 400;
-  const f = frame(W, 250, 3);
+  const f = LOOK.frame(W, 312, 3);
   const g = svg('g');
   f.svg.append(g);
   let which = 1;
@@ -291,35 +211,38 @@ const stormFig = figure(['storm'], (ctx, t) => {
   const ended = new Set<number>();
   const series = BASINS.map((b) => hydrograph(b));
   const peaks = BASINS.map((b) => peakHour(b));
-  const rainAx = axes({ x: 46, y: 18, w: 334, h: 46, xmin: 0, xmax: HOURS, ymin: 0, ymax: 7, xticks: [], yticks: [0, 6], ylabel: 'rain, mm an hour', ink: COL.ink, grid: COL.grid });
+  const across = { from: 0, to: HOURS };
+  const wet = axes(LOOK, { x: 52, y: 30, w: 326, h: 66, across: { ...across, marks: [] }, up: { from: 0, to: 7, marks: [0, 3, 6] } });
   const paint = () => {
     const b = BASINS[which];
     const q = series[which];
     const top = Math.max(...q) * 1.15;
-    const nice = top > 5000 ? Math.ceil(top / 10000) * 10000 : top > 100 ? Math.ceil(top / 100) * 100 : Math.ceil(top / 10) * 10;
-    const ax = axes({ x: 46, y: 96, w: 334, h: 118, xmin: 0, xmax: HOURS, ymin: 0, ymax: nice, xticks: [0, 24, 48, 72], xfmt: (v) => DAYNAMES[v / 24], yticks: [0, nice / 2, nice], yfmt: (v) => (v >= 1000 ? `${v / 1000}k` : String(v)), ylabel: 'discharge at the gauge, cfs', ink: COL.ink, grid: COL.grid });
+    const unit = top > 5000 ? 10000 : top > 100 ? 100 : 10;
+    const nice = Math.ceil(top / unit) * unit;
+    const a = axes(LOOK, { x: 52, y: 136, w: 326, h: 146, across: { ...across, marks: DAYNAMES.map((d, i) => [i * 24, d] as const) }, up: { from: 0, to: nice, marks: [0, nice / 2, nice] } });
     const step = HOURS / (q.length - 1);
-    const upto = Math.floor(now / step);
-    const bars: SVGElement[] = [];
-    for (let h = 0; h < HOURS; h += 1) {
-      const r = rainAt(h + 0.5);
-      bars.push(svg('rect', { x: rainAx.X(h), y: rainAx.Y(r), width: rainAx.X(1) - rainAx.X(0) - 0.4, height: rainAx.Y(0) - rainAx.Y(r), fill: h < now ? COL.rain : tint(COL.rain, 0.3) }));
-    }
-    const qNow = q[Math.min(upto, q.length - 1)];
+    const upto = Math.min(q.length - 1, Math.floor(now / step));
+    const line = q.slice(0, upto + 1).map((v, i): Pt => [i * step, v]);
+    const peak = peaks[which];
+    const passed = now >= peak;
+    const w = wet.X(1) - wet.X(0) - 0.8;
     redraw(g,
-      ...rainAx.parts,
-      ...bars,
-      ...ax.parts,
-      ax.path(q.slice(0, upto + 1).map((v, i) => [i * step, v]), COL.water, 2.2),
-      line(ax.X(now), rainAx.Y(7), ax.X(now), ax.Y(0), COL.ink, 1),
-      svg('circle', { cx: ax.X(now), cy: ax.Y(qNow), r: 4, fill: COL.water }),
-      small(380, 246, b.name + ' (model)', { anchor: 'end', bold: true }),
+      ink(12, 20, 'Rain, millimeters an hour', { color: rain }),
+      ...wet.ground,
+      ...Array.from({ length: HOURS }, (_, h) => box(wet.X(h) + 0.4, wet.Y(rainAt(h + 0.5)), w, wet.Y(0) - wet.Y(rainAt(h + 0.5)), rain, { opacity: h < now ? 0.95 : 0.28 })),
+      ink(12, 126, `${b.name} (model), cubic feet a second`, { color: blue }),
+      ...a.ground, a.between(line, line.map(([h]): Pt => [h, 0]), COL.water, 0.3), a.curve(line, blue, 2.8),
+      ...(open() && passed ? [
+        rule(a.X(WETTEST), wet.Y(6.4), a.X(WETTEST), a.Y(nice) + 14, INK.ink, 1.2, { 'stroke-dasharray': '3 3' }), rule(a.X(peak), a.Y(nice) + 14, a.X(peak), a.Y(q[Math.round(peak / step)]), INK.ink, 1.2, { 'stroke-dasharray': '3 3' }),
+        run([[a.X(WETTEST), a.Y(nice) + 14], [a.X(peak), a.Y(nice) + 14]], INK.ink, 2.4),
+        ink(a.X(WETTEST) - 6, a.Y(nice) + 18, `${Math.round(peak - WETTEST)} hours`, { anchor: 'end', as: 'title', ...EDGE }), soft(a.X(WETTEST) - 6, a.Y(nice) + 34, 'heaviest rain to peak', { anchor: 'end', ...EDGE }),
+      ] : []),
+      rule(a.X(now), wet.Y(7), a.X(now), a.Y(0), INK.ink, 1.1), a.dot(now, q[upto], blue, 5.4),
     );
     if (!open()) return;
-    const rising = q[Math.min(upto + 2, q.length - 1)] > qNow;
-    const passed = now >= peaks[which];
-    f.readout.textContent = `${when(now)}. Rain ${rainAt(now).toFixed(1)} mm an hour. ${b.name}: ${Math.round(qNow).toLocaleString('en-US')} cfs, stage ${stageFor(b.rating, qNow).toFixed(1)} ft, ${rising ? 'rising' : 'falling'}. `
-      + (passed ? `It peaked at ${when(peaks[which])}, ${Math.round(peaks[which] - 44)} hours after the heaviest rain.` : '');
+    const rising = q[Math.min(upto + 2, q.length - 1)] > q[upto];
+    f.readout.textContent = `${when(now)}. Rain ${rainAt(now).toFixed(1)} mm an hour. ${b.name}: ${Math.round(q[upto]).toLocaleString('en-US')} cfs, stage ${stageFor(b.rating, q[upto]).toFixed(1)} ft, ${rising ? 'rising' : 'falling'}. `
+      + (passed ? `It peaked at ${when(peak)}, ${Math.round(peak - WETTEST)} hours after the heaviest rain.` : '');
     if (now >= HOURS - 0.5) ended.add(which);
     if (ended.has(1) && ended.has(0)) t.done();
   };

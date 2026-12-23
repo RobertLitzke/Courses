@@ -2,81 +2,87 @@
 //
 // 'scales' (still): a glucose unit, the straight chain, chains packed into a
 // microfibril with crystalline and disordered stretches, microfibrils wound
-// in a wall, and the cotton fibre.
+// in a wall, and the cotton fiber.
 //
-// 'chains': a strand of cellulose chains pulled until it fails. The fibre's
+// 'chains': a strand of cellulose chains pulled until it fails. The fiber's
 // chains are drawn long (cotton), medium (lyocell) or short (viscose), with
 // its crystalline share as straight packed blocks and the rest as loose,
 // wavy stretches. Wet, water gets into the loose stretches and swells them.
-// The load is given as a breaking length: how long a fibre could hang under
+// The load is given as a breaking length: how long a fiber could hang under
 // its own weight before it breaks, in km, about the same number as its
 // strength in cN/tex. Typical values: cotton about 30 km dry, a little more
 // wet; viscose about 22 dry, 11 wet; lyocell about 38 dry, 32 wet.
 // Goal 'wet': viscose broken dry and wet, and cotton broken wet.
 
 import { svg } from 'didactics/dom';
-import { arrow, hexagon, label, line, polyline, redraw, still } from 'didactics/draw';
-import { COL, choices, figure, frame, slider, tint } from './kit';
+import { hexagon, redraw, type P } from 'didactics/draw';
+import { COL, choices, figure, slider } from './kit';
+import { LOOK, NIGHT, strand, tug } from './look';
+
+/** Cellulose as it reads on the indigo ground. */
+const CHAIN = '#5cc0cc';
+const pathOf = (pts: readonly P[]) => `M${pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L')}`;
 
 // ---- Scales -------------------------------------------------------------------
 
+/** What the reader should work out: a fiber is chains inside strands inside walls, and how far apart those sizes are. Each row is a piece of the one below it, magnified. */
 export function scalesStill() {
-  const W = 480;
-  const H = 240;
-  const s = still(W, H);
-  const parts: SVGElement[] = [];
-  const cap = (x: number, t1: string, t2: string) => parts.push(label(x, 196, t1, { size: 'small', anchor: 'middle', bold: true }), label(x, 210, t2, { size: 'small', anchor: 'middle', soft: true }));
-  // 1. The chain: glucose rings, every other one turned over (marked by a dot above or below).
-  const c1 = 60;
-  for (let i = 0; i < 4; i++) {
-    const y = 40 + i * 34;
-    parts.push(hexagon(c1, y, 13, { fill: tint(COL.sugar, 0.35), stroke: COL.sugar, 'stroke-width': 1.5 }, 0));
-    parts.push(svg('circle', { cx: c1 + (i % 2 ? -17 : 17), cy: y, r: 3, fill: COL.cellulose }));
-    if (i < 3) parts.push(line(c1, y + 13, c1, y + 21, COL.ink, 1.5));
-  }
-  cap(c1, 'glucose chain', 'each unit turned over');
-  parts.push(arrow(92, 95, 112, 95, COL.soft, 1.5));
-  // 2. A microfibril: straight packed chains, with a loose disordered stretch.
-  const x2 = 120;
-  for (let i = 0; i < 6; i++) {
-    const y = 60 + i * 12;
-    parts.push(line(x2, y, x2 + 34, y, COL.cellulose, 2));
-    const wav: [number, number][] = [];
-    for (let k = 0; k <= 10; k++) wav.push([x2 + 34 + k * 2.6, y + Math.sin(k * 1.4 + i) * 3.5]);
-    parts.push(polyline(wav, COL.cellulose, 1.6));
-    parts.push(line(x2 + 60, y, x2 + 92, y, COL.cellulose, 2));
-  }
-  parts.push(svg('rect', { x: x2 - 3, y: 54, width: 40, height: 72, rx: 3, fill: tint(COL.cellulose, 0.12), stroke: 'none' }),
-    svg('rect', { x: x2 + 57, y: 54, width: 38, height: 72, rx: 3, fill: tint(COL.cellulose, 0.12), stroke: 'none' }),
-    label(x2 + 17, 148, 'crystal', { size: 'small', anchor: 'middle', soft: true }),
-    label(x2 + 47, 148, 'loose', { size: 'small', anchor: 'middle', soft: true }));
-  cap(x2 + 46, 'microfibril', 'about 3 nm wide');
-  parts.push(arrow(222, 95, 242, 95, COL.soft, 1.5));
-  // 3. The wall: microfibrils wound round a cell.
-  const x3 = 255;
-  parts.push(svg('rect', { x: x3, y: 40, width: 90, height: 110, rx: 30, fill: tint(COL.fibre, 0.3), stroke: COL.fibre, 'stroke-width': 1.5 }));
-  for (let k = -6; k < 10; k++) {
-    const xa = x3 + k * 12;
-    const a = Math.max(x3 + 6, xa);
-    const b = Math.min(x3 + 84, xa + 50);
-    if (b <= a) continue;
-    parts.push(line(a, 146 - ((a - xa) / 50) * 102, b, 146 - ((b - xa) / 50) * 102, COL.cellulose, 1.2));
-  }
-  cap(x3 + 45, 'cell wall', 'strands wound at an angle');
-  parts.push(arrow(352, 95, 372, 95, COL.soft, 1.5));
-  // 4. The fibre: a twisted ribbon.
-  const x4 = 382;
-  const top: [number, number][] = [];
-  const bot: [number, number][] = [];
-  for (let k = 0; k <= 40; k++) {
-    const y = 30 + k * 3.4;
-    const w = 6 + 12 * Math.abs(Math.cos(k * 0.32));
-    top.push([x4 + 38 - w, y]);
-    bot.push([x4 + 38 + w, y]);
-  }
-  parts.push(svg('path', { d: `M${top.map((p) => p.join(' ')).join(' L')} L${bot.reverse().map((p) => p.join(' ')).join(' L')} Z`, fill: COL.fibre }));
-  cap(x4 + 38, 'cotton fibre', 'about 15 microns wide');
-  s.svg.append(...parts);
+  const [W, H] = [400, 404];
+  const s = LOOK.still(W, H, LOOK.dusk);
+  const { cream, pale } = LOOK;
+  const [L, R] = [14, 216];
+  const rows = [48, 144, 244, 346];
+  const says = (i: number, name: string, ...more: string[]) => [cream(236, rows[i] - 14, name, { as: 'title' }), ...more.map((m, k) => pale(236, rows[i] + 4 + k * 15, m))];
+  // A wedge from the small piece picked out in a row up to the whole of the row above.
+  const zoom = (i: number, x: number, y: number, r: number, top: number) => [
+    svg('path', { d: `M${x - r},${y} L${L},${top} H${R} L${x + r},${y} Z`, fill: LOOK.color.cream, opacity: 0.07 }),
+    svg('path', { d: `M${x - r},${y} L${L},${top} M${x + r},${y} L${R},${top}`, stroke: LOOK.color.cream, 'stroke-width': 1, opacity: 0.5, 'stroke-dasharray': '3 3' }),
+    svg('circle', { cx: x, cy: rows[i], r, fill: 'none', stroke: LOOK.color.cream, 'stroke-width': 1.6 }),
+  ];
+  // 1. The chain: glucose rings, every other one turned over (its side arm up, then down).
+  const chain = Array.from({ length: 6 }, (_, i) => {
+    const [x, y] = [L + 18 + i * 33, rows[0]];
+    const side = i % 2 ? 1 : -1;
+    return svg('g', {},
+      svg('path', { d: `M${x - 26},${y} h10`, stroke: LOOK.color.cream, 'stroke-width': 2 }),
+      svg('path', { d: `M${x + 6},${y + side * 11} l5,${side * 11}`, stroke: CHAIN, 'stroke-width': 2.2 }), svg('circle', { cx: x + 12, cy: y + side * 24, r: 4, fill: CHAIN }),
+      hexagon(x, y, 15, { fill: COL.sugar, stroke: NIGHT, 'stroke-width': 1.6 }, 0),
+      svg('path', { d: `M${x - 8},${y - side * 5} l4,${-side * 5} h7`, fill: 'none', stroke: '#ffe3ac', 'stroke-width': 1.6, 'stroke-linecap': 'round' }));
+  });
+  // 2. A microfibril: straight packed chains, with a loose stretch between two crystals.
+  const fibril = Array.from({ length: 6 }, (_, i) => {
+    const y = rows[1] - 25 + i * 10;
+    const pts: P[] = Array.from({ length: 102 }, (_, k): P => {
+      const x = L + k * 2;
+      const loose = Math.max(0, Math.min(1, (x - 84) / 10, (146 - x) / 10));
+      return [x, y + Math.sin(k * 0.62 + i * 1.7) * 3.6 * loose];
+    });
+    return strand(pathOf(pts), 3.2, CHAIN);
+  });
+  // 3. The wall: microfibrils wound round the cell, some 25 degrees off its length.
+  const wall = [L, rows[2] - 30, R - L, 60] as const;
+  const wound = Array.from({ length: 22 }, (_, k) => strand(`M${L - 120 + k * 16},${rows[2] + 32} l128,-64`, 4.4, CHAIN));
+  // 4. The whole fiber: a flat ribbon that twists.
+  const edge = (sign: number): P[] => Array.from({ length: 68 }, (_, k): P => [L + k * 3, rows[3] + sign * (4 + 13 * Math.abs(Math.cos(k * 0.19)))]);
+  s.svg.append(
+    ...zoom(1, 40, rows[1] - 9, 9, 82), ...zoom(2, 118, rows[2] - 9, 9, rows[1] + 34), ...zoom(3, 92, rows[3] - 10, 10, rows[2] + 32),
+    ...chain,
+    ...[[L - 4, 68], [146, 74]].map(([x, w]) => svg('rect', { x, y: rows[1] - 32, width: w, height: 64, rx: 5, fill: CHAIN, opacity: 0.16 })),
+    ...fibril,
+    svg('clipPath', { id: 'pc-wall' }, svg('rect', { x: wall[0], y: wall[1], width: wall[2], height: wall[3], rx: 14 })),
+    svg('rect', { x: wall[0], y: wall[1], width: wall[2], height: wall[3], rx: 14, fill: '#9c7a30' }),
+    svg('g', { 'clip-path': 'url(#pc-wall)' }, ...wound),
+    svg('rect', { x: wall[0], y: wall[1], width: wall[2], height: wall[3], rx: 14, fill: 'none', stroke: NIGHT, 'stroke-width': 1.6 }),
+    svg('path', { d: `${pathOf(edge(-1))}${pathOf(edge(1).reverse()).replace('M', 'L')}Z`, fill: '#e3c274', stroke: NIGHT, 'stroke-width': 1.4 }),
+    ...[0, 1, 2, 3].map((k) => svg('path', { d: `M${L + 14 + k * 50},${rows[3] + 9} q12,-4 20,-17`, fill: 'none', stroke: '#8d6d28', 'stroke-width': 1.6 })),
+    // The rings again, over the art.
+    ...[[40, 1, 9], [118, 2, 9], [92, 3, 10]].map(([x, i, r]) => svg('circle', { cx: x, cy: rows[i], r, fill: 'none', stroke: '#ffffff', 'stroke-width': 1.8 })),
+    ...says(0, 'Cellulose chain', 'glucose units, each', 'turned over'),
+    ...says(1, 'Microfibril', 'chains side by side,', 'about 3 nm wide'),
+    pale(47, rows[1] + 46, 'crystal', { anchor: 'middle' }), pale(114, rows[1] + 46, 'loose', { anchor: 'middle' }), pale(183, rows[1] + 46, 'crystal', { anchor: 'middle' }),
+    ...says(2, 'Cell wall', 'strands wound at', 'an angle'),
+    ...says(3, 'Cotton fiber', 'one dried cell,', 'about 15 microns wide'),
+  );
   return { node: s.node };
 }
 
@@ -88,13 +94,15 @@ export const FIBRES = [
   { name: 'Lyocell', chain: 0.4, crystal: 0.55, dry: 38, wet: 32 },
 ] as const;
 
-/** A fibre's breaking length in km, about its strength in cN/tex. */
+/** A fiber's breaking length in km, about its strength in cN/tex. */
 export const breakingKm = (i: number, wet: boolean) => (wet ? FIBRES[i].wet : FIBRES[i].dry);
 
+/** What the reader should work out: water loosens the tangled stretches, so a fiber that is mostly tangle and short chains loses half its strength, and cotton does not. Each break is kept on the scale below, to compare. */
 export const chainsFigure = figure(['wet'], (_ctx, t) => {
-  const W = 480;
-  const H = 210;
-  const f = frame(W, H, 3);
+  const W = 400;
+  const H = 262;
+  const f = LOOK.frame(W, H, 5, LOOK.dusk);
+  const { cream, pale, lit } = LOOK;
   const g = svg('g');
   f.svg.append(g);
   let fib = 0;
@@ -108,8 +116,8 @@ export const chainsFigure = figure(['wet'], (_ctx, t) => {
     const isBroken = pull >= strength;
     const taut = Math.min(1, pull / strength);
     const parts: SVGElement[] = [];
-    const x0 = 30;
-    const x1 = 428;
+    const x0 = 32;
+    const x1 = 356;
     const span = x1 - x0;
     // Crystalline blocks and loose stretches alternate along the strand.
     const blocks = 4;
@@ -117,16 +125,16 @@ export const chainsFigure = figure(['wet'], (_ctx, t) => {
     const cw = unit * F.crystal;
     const swell = wet ? 1.35 : 1;
     const rows = 7;
-    const gap = isBroken ? 18 : 0;
+    const gap = isBroken ? 13 : 0;
     // Where it fails: the middle loose stretch.
     const failAt = x0 + 2 * unit - (unit - cw) / 2;
     for (let b = 0; b < blocks; b++) {
       const bx = x0 + b * unit;
       const shift = isBroken && bx > failAt ? gap : 0;
-      parts.push(svg('rect', { x: bx + shift, y: 34, width: cw, height: rows * 14 + 4, rx: 3, fill: tint(COL.cellulose, 0.12) }));
+      parts.push(svg('rect', { x: bx + shift, y: 34, width: cw, height: rows * 14 + 2, rx: 5, fill: CHAIN, opacity: 0.17 }));
     }
     for (let r = 0; r < rows; r++) {
-      const y0 = 40 + r * 14;
+      const y0 = 42 + r * 14;
       // Chain ends: short chains end often, staggered from row to row.
       const len = F.chain * span;
       const offset = ((r * 0.37) % 1) * len;
@@ -135,7 +143,7 @@ export const chainsFigure = figure(['wet'], (_ctx, t) => {
         const z = Math.min(x1, start + len - 2);
         if (z <= a) continue;
         const pts: [number, number][] = [];
-        for (let x = a; x <= z; x += 3) {
+        for (let x = a; x <= z; x += 2.5) {
           const inBlock = ((x - x0) % unit) < cw;
           const amp = inBlock ? 0 : 3.2 * swell * (1 - taut * 0.85);
           const dy = (inBlock ? 0 : (swell - 1) * 10 * (r - 3) / 3) + Math.sin(x * 0.45 + r) * amp;
@@ -146,10 +154,10 @@ export const chainsFigure = figure(['wet'], (_ctx, t) => {
         if (isBroken && a < failAt && z > failAt) {
           const left = pts.filter((p) => p[0] < failAt);
           const right = pts.filter((p) => p[0] > failAt + gap);
-          if (left.length > 1) parts.push(polyline(left, COL.cellulose, 1.8));
-          if (right.length > 1) parts.push(polyline(right, COL.cellulose, 1.8));
-        } else if (pts.length > 1) parts.push(polyline(pts, COL.cellulose, 1.8));
-        if (F.chain < 0.9) parts.push(svg('circle', { cx: pts[pts.length - 1][0], cy: pts[pts.length - 1][1], r: 1.8, fill: COL.ink }));
+          if (left.length > 1) parts.push(strand(pathOf(left), 2.8, CHAIN));
+          if (right.length > 1) parts.push(strand(pathOf(right), 2.8, CHAIN));
+        } else if (pts.length > 1) parts.push(strand(pathOf(pts), 2.8, CHAIN));
+        if (F.chain < 0.9) parts.push(svg('circle', { cx: pts[pts.length - 1][0], cy: pts[pts.length - 1][1], r: 3.2, fill: LOOK.color.cream, stroke: NIGHT, 'stroke-width': 1 }));
       }
     }
     // Water in the loose stretches.
@@ -159,23 +167,37 @@ export const chainsFigure = figure(['wet'], (_ctx, t) => {
         for (let k = 0; k < 10; k++) {
           const x = bx + 4 + ((k * 37) % Math.max(6, unit - cw - 8));
           const y = 38 + ((k * 23) % (rows * 14));
-          parts.push(svg('circle', { cx: isBroken && x > failAt ? x + gap : x, cy: y, r: 2.2, fill: tint(COL.water, 0.75) }));
+          parts.push(svg('circle', { cx: isBroken && x > failAt ? x + gap : x, cy: y, r: 3.4, fill: '#8fcbee', stroke: NIGHT, 'stroke-width': 0.9 }));
         }
       }
     }
-    parts.push(arrow(x0 - 4, 84, x0 - 24, 84, COL.ink, 2), arrow(x1 + 4 + gap, 84, x1 + 22 + gap, 84, COL.ink, 2));
-    parts.push(label(20, 160, `${F.name}, ${wet ? 'wet' : 'dry'}: pulled with ${pull} km of its own weight`, { bold: true }),
-      label(20, 178, `Breaks at about ${strength} km`, { size: 'small', soft: true }),
-      label(20, 196, isBroken ? 'Broken' : 'Holding', { size: 'small', bold: true, fill: isBroken ? COL.bad : COL.good }));
+    if (isBroken) broken.add(`${F.name}/${wet ? 'wet' : 'dry'}`);
+    // The scale: the pull so far, and every break made, dry above wet for each fiber.
+    const X = (km: number) => 76 + (km / 45) * 300;
+    parts.push(
+      tug(x0 - 6, 84, -1, COL.you, 10), tug(x1 + 6 + gap, 84, 1, COL.you, 10),
+      cream(12, 22, `${F.name}, ${wet ? 'wet' : 'dry'}`, { as: 'title' }),
+      cream(388, 22, isBroken ? `Broken at ${strength} km` : `Holding ${pull} km of its own weight`, { anchor: 'end', color: isBroken ? lit(COL.bad) : lit(COL.good) }),
+      pale(12, 152, 'shaded: crystal'), pale(388, 152, F.chain < 0.9 ? 'dot: the end of a chain' : 'chains longer than this strand', { anchor: 'end' }),
+      svg('rect', { x: X(0), y: 162, width: 300, height: 66, fill: '#000000', opacity: 0.18 }),
+      ...[0, 10, 20, 30, 40].flatMap((v) => [svg('path', { d: `M${X(v)},162 v70`, stroke: LOOK.color.cream, 'stroke-width': 0.8, opacity: 0.2 }), pale(X(v), 245, String(v), { anchor: 'middle' })]),
+      ...FIBRES.flatMap((b, i) => {
+        const y = 165 + i * 21;
+        return [(i === fib ? cream : pale)(70, y + 13, b.name.toLowerCase(), { anchor: 'end' }), ...(['dry', 'wet'] as const).filter((k) => broken.has(`${b.name}/${k}`)).map((k) => svg('rect', { x: X(0), y: k === 'dry' ? y : y + 9.5, width: X(b[k]) - X(0), height: 8, fill: k === 'dry' ? COL.fibre : '#5a9fd0', stroke: NIGHT, 'stroke-width': 0.8 }))];
+      }),
+      svg('path', { d: `M${X(pull)},230 V158`, stroke: COL.you, 'stroke-width': 2.4 }), svg('path', { d: `M${X(pull)},162 l-5.5,-8 h11z`, fill: COL.you }),
+      svg('rect', { x: 12, y: 249, width: 11, height: 8, fill: COL.fibre }), pale(27, 258, 'dry'), svg('rect', { x: 54, y: 249, width: 11, height: 8, fill: '#5a9fd0' }), pale(69, 258, 'wet, where it broke'),
+      pale(388, 258, 'km of its own weight', { anchor: 'end' }),
+    );
     redraw(g, ...parts);
     f.readout.textContent = isBroken
       ? F.chain < 0.9
         ? `The strand has failed in a loose stretch. ${F.name}'s chains are short, so many of them end there, and they slid past each other${wet ? ', with water pushing them apart and breaking the hydrogen bonds between them' : ''}.`
-        : `The strand has failed. Cotton's chains are long and most of the fibre is crystal, so the chains had to break, not slip.${wet ? ' Water swelled its loose stretches but the crystals carried the load, so wet cotton is as strong as dry.' : ''}`
+        : `The strand has failed. Cotton's chains are long and most of the fiber is crystal, so the chains had to break, not slip.${wet ? ' Water swelled its loose stretches but the crystals carried the load, so wet cotton is as strong as dry.' : ''}`
       : pull === 0
         ? `${F.name}: about ${Math.round(F.crystal * 100)}% of it crystalline, its chains ${F.chain >= 0.9 ? 'thousands of glucose units long' : 'a few hundred units long'}.${wet ? ' Water has soaked into the loose stretches and swollen them.' : ''}`
         : 'As the pull grows, the loose stretches straighten and take up the slack, then the load passes to the crystals and the chains that run through them.';
-    if (isBroken) broken.add(`${F.name}/${wet ? 'wet' : 'dry'}`);
+    
     if (broken.has('Viscose/dry') && broken.has('Viscose/wet') && broken.has('Cotton/wet')) t.done();
   };
 

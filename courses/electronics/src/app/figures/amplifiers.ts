@@ -16,7 +16,7 @@ import { oneOf, shuffle } from 'didactics/rng';
 import { startRng } from 'didactics/figure';
 import { COL, figure, slider } from './kit';
 import { ladder } from './ladder';
-import { deep, LOOK, VELLUM } from './look';
+import { deep, LOOK } from './look';
 import { capture, sample, scope } from './scope';
 
 /** The input beside the output it is compared with. */
@@ -87,7 +87,7 @@ const R2S = e12(2200, 47000);
 export const biasFigure = figure(['centre'], (ctx, t) => {
   const f = LOOK.frame(400, 204, 5);
   const amp = commonEmitter(false);
-  const sch = schematic(ctx, amp.places, { topVolts: 9, typicalAmps: 0.001, grounds: amp.grounds, dress: VELLUM });
+  const sch = schematic(ctx, amp.places, { topVolts: 9, typicalAmps: 0.001, grounds: amp.grounds });
   const tags = svg('g');
   const column = ladder({ x: 34, y: 34, h: 146, top: 9, marks: [0, 3, 6, 9], name: 'collector' });
   f.svg.append(sch.node, column.node, tags);
@@ -125,7 +125,7 @@ const WINDOW_AMP = 0.003;
 export const gainFigure = figure(['clip'], (ctx, t) => {
   const f = LOOK.frame(400, 330, 4);
   const amp = commonEmitter(true);
-  const sch = schematic(ctx, amp.places, { topVolts: 9, typicalAmps: 0.001, grounds: amp.grounds, dress: VELLUM });
+  const sch = schematic(ctx, amp.places, { topVolts: 9, typicalAmps: 0.001, grounds: amp.grounds });
   const scr = scope({ x: 4, y: 204, w: 386, h: 122, vmin: -5, vmax: 5, window: WINDOW_AMP });
   f.svg.append(sch.node, scr.node, LOOK.ink(344, 62, 'out', { color: deep('voltage') }));
   let guessed = false;
@@ -221,7 +221,7 @@ export const followerFigure = figure(['both'], (ctx, t) => {
   const load = { id: 'load', kind: 'resistor' as const, a: 'out', b: 'm', ohms: 1000 };
   let buffered = false;
   const holder = svg('g');
-  let sch = schematic(ctx, [], { topVolts: 9, typicalAmps: 0.001, dress: VELLUM });
+  let sch = schematic(ctx, [], { topVolts: 9, typicalAmps: 0.001 });
   const build = () => {
     const places: Placement[] = [
       { part: sig, path: [[50, 80], [50, 140]], tag: 'Pickup', tagSide: 'left' },
@@ -234,7 +234,7 @@ export const followerFigure = figure(['both'], (ctx, t) => {
       ] as Placement[]),
       { part: load, path: [[300, 120], [300, 170]], tag: '1 kΩ load', tagSide: 'right' },
     ];
-    sch = schematic(ctx, places, { topVolts: 9, typicalAmps: 0.001, dress: VELLUM, grounds: [[50, 140], ...(buffered ? [[180, 160]] as [number, number][] : [])] });
+    sch = schematic(ctx, places, { topVolts: 9, typicalAmps: 0.001, grounds: [[50, 140], ...(buffered ? [[180, 160]] as [number, number][] : [])] });
     holder.replaceChildren(sch.node, ...(buffered ? [LOOK.soft(186, 24, '+9 V')] : []), LOOK.soft(300, 187, 'to 4.5 V', { anchor: 'middle' }));
   };
   const scr = scope({ x: 4, y: 198, w: 386, h: 112, vmin: 2, vmax: 6, window: WINDOW_FOL });
@@ -282,7 +282,7 @@ export const opampGainFigure = figure(['ten'], (ctx, t) => {
     { part: op, at: [190, 62], leads: { minus: [[152, 48], [120, 48]], out: [[230, 62], [330, 62]] } },
     { part: rf, path: [[330, 62], [330, 20], [120, 20], [120, 48]], tag: 'Rf', tagSide: 'right' },
     { part: rg, path: [[120, 48], [66, 48]] },
-  ], { topVolts: 9, typicalAmps: 0.0005, grounds: [], dress: VELLUM });
+  ], { topVolts: 9, typicalAmps: 0.0005, grounds: [] });
   const scr = scope({ x: 4, y: 180, w: 386, h: 120, vmin: 0, vmax: 9, window: WINDOW_OP });
   f.svg.append(sch.node, scr.node, LOOK.soft(40, 158, 'on 4.5 V', { anchor: 'middle' }), LOOK.ink(8, 30, 'Rg 1 kΩ'), LOOK.soft(62, 52, 'to 4.5 V', { anchor: 'end' }), LOOK.ink(340, 66, 'out', { color: deep('voltage') }), LOOK.soft(196, 112, 'runs on 0 to 9 V', { anchor: 'middle' }));
   const earned = el('div');

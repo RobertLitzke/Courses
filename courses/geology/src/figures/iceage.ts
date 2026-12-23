@@ -287,13 +287,13 @@ export const rhoneMapFigure = figure(['played'], (ctx, t) => {
     const ka = START - pos;
     const cooling = alpsCooling(ka);
     const len = lengthFor(cooling);
-    if (ka >= START - 0.5) farthest = 0;
-    farthest = Math.max(farthest, len);
+    farthest = 0;
+    for (let k = START; k >= ka; k--) farthest = Math.max(farthest, lengthFor(alpsCooling(k)));
     if (pos >= START && t.goal === 'played') t.done();
     const at = RHONE_PLACES.filter(([km]) => km <= len + 3).pop()?.[1];
     f.readout.textContent = `${ka < 0.5 ? 'Today' : `${Math.round(ka)},000 years ago`}: the Alps about ${Math.abs(cooling).toFixed(0)} °C colder than today, and the snowline near ${Math.round(elaFor(cooling, 1) / 100) * 100} m. The Rhône glacier is about ${Math.round(len)} km long${at ? `, reaching ${at}` : ''}.${farthest >= JURA_KM ? ' At its greatest it reached the Jura and left its boulders there.' : ''}`;
     if (!relief || !view || !along || !lakes || !shade || !ramp) return;
-    const key = Math.round(len);
+    const key = Math.round(len) + 1000 * Math.round(farthest);
     if (key === painted) return;
     painted = key;
     const a = along;
@@ -316,11 +316,19 @@ export const rhoneMapFigure = figure(['played'], (ctx, t) => {
     });
     // The Jura and the ice front, drawn over the ice so they show at every size of glacier.
     const [fx, fy] = view.xy(...frontAt(len));
+    // Once the ice has drawn back, the boulders stay where it reached farthest.
+    const [ex, ey] = view.xy(...frontAt(farthest));
+    const [bx, by] = [Math.max(14, Math.min(view.w - 14, ex)), Math.max(14, Math.min(view.h - 14, ey))];
+    const left = farthest > len + 25;
     redraw(marks,
+      ...(left ? [
+        svg('path', { d: `M${bx - 11},${by + 5}l3,-11 9,-4 9,6 2,9Z`, fill: '#efe9dd', stroke: '#2b2118', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }),
+        LOOK.ink(bx + 16, by + 6, 'boulders left here', { edge: '#fffaf0' })] : []),
       ...mapLabels(view, [{ lon: 6.35, lat: 46.72, text: 'Jura', area: true, color: JURA }], ICE_FRONT),
       svg('circle', { cx: fx, cy: fy, r: 5, fill: ICE_FRONT, stroke: '#fff', 'stroke-width': 1.5 }),
       svg('circle', { cx: fx, cy: fy, r: 10, fill: 'none', stroke: ICE_FRONT, 'stroke-width': 1.5, 'stroke-opacity': 0.6 }),
     );
+    for (const n of view.svg.querySelectorAll('text')) n.style.fontSize = `${(13 * view.w) / 390}px`;
   };
   const ts = slider('Time', 0, START, 1, 0, (v) => (v >= START ? 'today' : `${START - v},000 years ago`), (v) => { pos = v; paint(); }, 'water');
   f.controls.append(player(ts, ctx, { seconds: 20 }).node, ts.node);

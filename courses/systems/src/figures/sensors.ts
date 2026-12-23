@@ -4,11 +4,13 @@
 // and finding scenes in a catalogue instead of scanning the logs.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { count } from 'sysdiagram/numbers';
-import { COL, figure, frame, named, pick, slider, tint, toggles } from './kit';
-import { drawBoard, estimateFigure, type BoardBox, type BoardWire } from './limiter';
+import { board, panel, type Spot, type Way } from './board-art';
+import { estimateFigure } from './estimate-art';
+import { COL, figure, named, pick, slider, toggles } from './kit';
+import { deep, LIT, LOOK, TONE } from './look';
 
 // ---------------------------------------------------------------------------
 // The estimate.
@@ -139,12 +141,13 @@ export const YEAR_KEPT = 146 * PB;
 export const SCAN_BYTES_PER_S = 1 * TB;
 
 const money = (n: number) => `$${count(n)}`;
+/** How wide a road is drawn for the bytes a day it carries: by powers of ten, from 1 TB to 10 PB. */
 const weight = (bytes: number) => Math.max(0.05, Math.min(1, (Math.log10(Math.max(bytes, 1)) - 12) / 4));
 
 export const FIGS = {
   'sensors-estimate': estimateFigure({
     inputs: [
-      { key: 'vehicles', label: 'Vehicles', min: 10, max: 10_000, value: 1000, log: true, show: (v) => count(v), color: 'request' },
+      { key: 'vehicles', label: 'Vehicles', min: 10, max: 10_000, value: 1000, log: true, show: (v) => count(Number(v.toPrecision(2))), color: 'request' },
       { key: 'tb', label: 'Recorded an hour', min: 0.1, max: 4, step: 0.1, value: 1, show: (v) => `${v.toFixed(1)} TB`, color: 'data' },
       { key: 'link', label: 'Depot link', min: 1, max: 100, value: 10, log: true, show: (v) => `${Math.round(v)} Gb/s`, color: 'request' },
     ],
@@ -161,6 +164,23 @@ export const FIGS = {
     ask: '1,000 vehicles each record 1 TB an hour for 8 hours a day. Over one 10 Gb/s link, how long does it take to move one day\'s recording?',
     options: ['About an hour', 'About a day', 'About ten weeks', 'About five years'],
     answer: 2,
+    // One day's recording against one day of the link, block for block. Blank until the guess is in.
+    picture: {
+      h: 74,
+      draw: (v, open) => {
+        const s = fleetSize(v.vehicles, v.tb, 8, v.link);
+        const days = s.linkDays;
+        const [cols, step] = [32, 8.4];
+        const n = Math.min(150, Math.ceil(days));
+        return [
+          LOOK.ink(12, 20, 'One day of recording'), LOOK.soft(388, 20, 'one square: what the link moves in a day', { anchor: 'end' }),
+          ...(open
+            ? [...Array.from({ length: n }, (_, i) => svg('rect', { x: 12 + (i % cols) * step, y: 27 + Math.floor(i / cols) * step, width: 7 * Math.min(1, days - i), height: 7, fill: i ? COL.data : COL.request })),
+              LOOK.ink(294, 40, days > 150 ? `${count(days)} squares,` : `${days < 10 ? days.toFixed(1) : Math.round(days)} squares`, { color: deep('data') }), ...(days > 150 ? [LOOK.soft(294, 54, '150 shown')] : [])]
+            : [svg('rect', { x: 12, y: 27, width: 268, height: 24, fill: 'none', stroke: TONE.soft, 'stroke-width': 1, 'stroke-dasharray': '4 3' }), LOOK.soft(146, 43, 'how many?', { anchor: 'middle' })]),
+        ];
+      },
+    },
     after: (v) => {
       const s = fleetSize(v.vehicles, v.tb, 8, v.link);
       return `${sayBytes(s.daily)} a day against ${sayBytes(s.linkDaily)} a day through the link: ${count(s.linkDays)} days of upload for each day of driving.`;
@@ -168,36 +188,53 @@ export const FIGS = {
   }),
 
   'sensors-bench': figure(['keeps'], (_ctx, t) => {
-    const W = 600;
-    const H = 230;
-    const f = frame(W, H, 3);
+    const f = LOOK.frame(400, 308, 4);
     const g = svg('g');
     f.svg.append(g);
-    f.readout.style.whiteSpace = 'pre-line';
     const o: PlanChoices = { keep: 1, path: 'cell', tiered: false };
+    /** The bill's axis: powers of ten from $10,000 to $1 billion a month. */
+    const [x0, x1] = [98, 384];
+    const X = (v: number) => x0 + (Math.log10(Math.max(1e4, Math.min(1e9, v)) / 1e4) / 5) * (x1 - x0);
     const paint = () => {
       const p = plan(o);
+      const moved = Math.min(p.kept, p.capacity);
       const pathName = { cell: 'Cellular', depot: 'Depot links', drives: 'Shipped drives' }[o.path];
-      const boxes: BoardBox[] = [
-        { id: 'fleet', x: 60, y: 110, label: '1,000 vehicles', sub: `keep ${Math.round(o.keep * 100)}% on board`, shape: 'pill', color: 'request', w: 108 },
-        { id: 'path', x: 225, y: 110, label: pathName, sub: `${sayBytes(p.capacity)} a day`, color: p.backlog > 0 ? 'error' : 'request', w: 104 },
-        { id: 'ingest', x: 380, y: 110, label: 'Ingest', sub: 'checks, catalogue', color: 'write', w: 96 },
-        { id: 'hot', x: 530, y: 55, label: 'Hot store', sub: o.tiered ? 'last 30 days, 3 copies' : 'everything, 3 copies', shape: 'store', color: 'data', w: 120 },
-        { id: 'cold', x: 530, y: 170, label: 'Cold store', sub: 'erasure coded', shape: 'store', color: 'data', faded: !o.tiered, w: 120 },
+      const spots: Spot[] = [
+        { id: 'fleet', kind: 'client', x: 62, y: 40, name: '1,000 vehicles', sub: `keep ${Math.round(o.keep * 100)}%` },
+        { id: 'path', kind: 'lb', x: 192, y: 40, name: pathName, sub: `can move ${sayBytes(p.capacity)} a day`, tone: p.backlog > 0 ? 'error' : undefined },
+        { id: 'ingest', kind: 'server', x: 324, y: 40, name: 'Ingest', sub: 'checks, catalogue', windows: [1, 1, 1] },
+        { id: 'hot', kind: 'store', x: 322, y: 124, w: 54, h: 32, made: 'data', name: 'Hot store', sub: o.tiered ? 'last 30 days, 3 copies' : 'everything, 3 copies' },
+        { id: 'cold', kind: 'store', x: 168, y: 124, w: 54, h: 32, made: 'data', name: 'Cold store', sub: 'erasure coded', faded: !o.tiered },
       ];
-      const wires: BoardWire[] = [
-        { from: 'fleet', to: 'path', text: `${sayBytes(p.kept)}/day`, weight: weight(p.kept), color: 'data' },
-        { from: 'path', to: 'ingest', text: `${sayBytes(Math.min(p.kept, p.capacity))}/day`, weight: weight(Math.min(p.kept, p.capacity)), color: 'request' },
-        { from: 'ingest', to: 'hot', weight: 0.3, color: 'write' },
-        { from: 'hot', to: 'cold', text: 'after 30 days', weight: 0.2, color: 'data', faded: !o.tiered, lift: -30 },
+      const ways: Way[] = [
+        { from: 'fleet', to: 'path', text: sayBytes(p.kept), at: [126, 22], weight: weight(p.kept), color: 'data' },
+        { from: 'path', to: 'ingest', text: sayBytes(moved), at: [256, 22], weight: weight(moved), color: 'request' },
+        { from: 'ingest', to: 'hot', via: [[388, 40], [388, 124]], weight: 0.12, color: 'write' },
+        { from: 'hot', to: 'cold', text: 'after 30 days', at: [245, 114], weight: 0.12, color: 'data', faded: !o.tiered },
       ];
-      drawBoard(g, boxes, wires);
+      // What can't be moved stays on the vehicles: one square is 200 TB a day.
+      const left = Math.ceil(p.backlog / 2e14);
+      const more: SVGElement[] = [
+        ...Array.from({ length: left }, (_, i) => svg('rect', { x: 12 + (i % 10) * 8.6, y: 98 + Math.floor(i / 10) * 8.6, width: 6.8, height: 6.8, fill: COL.busy, stroke: '#ffffff', 'stroke-width': 0.8 })),
+        ...(left ? [LOOK.ink(12, 146, `${sayBytes(p.backlog)} a day`, { color: deep('error') }), LOOK.soft(12, 160, 'left on board')] : [LOOK.ink(12, 116, 'Nothing left', { color: deep('good') }), LOOK.soft(12, 130, 'on board')]),
+      ];
+      // The monthly bill, against the budget.
+      const total = p.storeMonth + p.moveMonth;
+      more.push(LOOK.ink(12, 194, 'The bill a month, after a year'), panel(x0, 202, x1 - x0, 76));
+      for (const v of [1e4, 1e5, 1e6, 1e7, 1e8, 1e9]) more.push(line(X(v), 202, X(v), 278, TONE.ink, 0.8, { opacity: 0.18 }), LOOK.soft(X(v), 293, v === 1e4 ? '$10k' : v === 1e5 ? '$100k' : v === 1e9 ? '$1B' : `$${v / 1e6}M`, { anchor: v === 1e9 ? 'end' : 'middle' }));
+      more.push(line(X(3e6), 198, X(3e6), 278, TONE.ink, 1.3, { 'stroke-dasharray': '5 4' }), LOOK.ink(X(3e6), 194, 'under $3M', { anchor: 'middle' }));
+      ([['Storage', p.storeMonth, 'data'], ['Moving it', p.moveMonth, 'request'], ['Both', total, total < 3e6 ? 'good' : 'error']] as const).forEach(([name, v, hue], i) => {
+        const y = 206 + i * 24;
+        const inside = X(v) > 318;
+        more.push(LOOK.ink(x0 - 8, y + 13, name, { anchor: 'end' }), svg('rect', { x: x0, y, width: X(v) - x0, height: 17, fill: COL[hue] }),
+          LOOK.ink(X(v) + (inside ? -6 : 6), y + 13, money(v), { anchor: inside ? 'end' : 'start', color: inside ? '#ffffff' : deep(hue), edge: inside ? 'none' : '#eef3f7' }));
+      });
+      board(g, spots, ways, ...more);
       f.readout.textContent = [
         p.backlog > 0 ? `${sayBytes(p.backlog)} a day can't be moved and piles up on the vehicles.` : `Everything kept is moved: ${sayBytes(p.kept)} a day, in the datacentre about ${p.delayHours < 1 ? 'minutes' : `${p.delayHours} hours`} later.`,
-        `After a year, ${sayBytes(p.yearBytes)} stored: about ${money(p.storeMonth)} a month for storage.`,
-        `Moving it costs about ${money(p.moveMonth)} a month.`,
-      ].join('\n');
-      if (p.backlog === 0 && o.tiered && p.storeMonth + p.moveMonth < 3e6) t.done();
+        `After a year, ${sayBytes(p.yearBytes)} stored: about ${money(p.storeMonth)} a month, plus ${money(p.moveMonth)} for moving it.`,
+      ].join(' ');
+      if (p.backlog === 0 && o.tiered && total < 3e6) t.done();
     };
     const keep = slider('Kept after triage on board', { min: 0.01, max: 1, scale: 'log', step: 0.01, value: o.keep, show: (v) => `${Math.round(v * 100)}%`, onInput: (v) => { o.keep = v; paint(); }, color: 'data' });
     const path = named(pick(['Cellular', 'Depot links', 'Shipped drives'], 0, (i) => { o.path = (['cell', 'depot', 'drives'] as const)[i]; paint(); }), 'Bulk path:');
@@ -208,9 +245,7 @@ export const FIGS = {
   }),
 
   'sensors-chunks': figure(['resumed'], (_ctx, t) => {
-    const W = 560;
-    const H = 150;
-    const f = frame(W, H, 2);
+    const f = LOOK.frame(400, 226, 3);
     const g = svg('g');
     f.svg.append(g);
     let chunked = false;
@@ -219,40 +254,37 @@ export const FIGS = {
     let moved = false;
     const N = 64;
     const SIZE = 256;
+    const cw = 372 / N;
     const paint = () => {
       const c = uploadCost(chunked, SIZE, drop, shared);
-      const parts: SVGElement[] = [];
-      const cw = (W - 28) / N;
-      parts.push(label(14, 18, `A ${SIZE} GB log, ${N} pieces shown (each stands for many 4 MB chunks)`, { size: 'note', bold: true }));
+      const parts: SVGElement[] = [LOOK.ink(14, 20, `A ${SIZE} GB log in ${N} pieces`), LOOK.soft(386, 20, 'each is many 4 MB chunks', { anchor: 'end' })];
       const dropAt = Math.round(drop * N);
       const rng = makeRng(9);
       const have = Array.from({ length: N }, () => rng() < shared);
+      const none = '#d3dee8';
       for (let i = 0; i < N; i++) {
         const x = 14 + i * cw;
-        // First attempt: up to the drop.
-        let first: string = COL.soft;
-        let second: string = COL.soft;
-        if (chunked) {
-          if (have[i]) first = second = COL.cache;
-          else if (i < dropAt) first = second = COL.answer;
-          else second = COL.answer;
-        } else {
-          if (i < dropAt) {
-            first = COL.busy;
-            second = COL.answer;
-          } else second = COL.answer;
-        }
-        parts.push(svg('rect', { x: x + 0.5, y: 32, width: cw - 1, height: 22, fill: first === COL.soft ? tint(COL.soft, 0.15) : tint(first, 0.6) }));
-        parts.push(svg('rect', { x: x + 0.5, y: 74, width: cw - 1, height: 22, fill: second === COL.soft ? tint(COL.soft, 0.15) : tint(second, 0.6) }));
+        const kept = chunked && have[i];
+        const first = kept ? COL.cache : i < dropAt ? (chunked ? COL.answer : COL.busy) : none;
+        // The second try: chunks send only what the store still lacks.
+        const again = chunked && !kept && i < dropAt;
+        const second = kept ? COL.cache : COL.answer;
+        parts.push(svg('rect', { x, y: 50, width: cw - 1, height: 28, fill: first }), svg('rect', { x, y: 112, width: cw - 1, height: 28, fill: second, 'fill-opacity': again || kept ? 0.36 : 1 }));
       }
       const dx = 14 + dropAt * cw;
-      parts.push(svg('line', { x1: dx, y1: 26, x2: dx, y2: 58, stroke: COL.error, 'stroke-width': 2 }), small(dx + 3, 66, 'link drops', { fill: COL.error }));
-      parts.push(small(14, 28, 'First try', { soft: true }), small(14, 70, chunked ? 'After reconnecting: "which of these hashes do you lack?"' : 'After reconnecting: from the start', { soft: true }));
-      const key: [string, string][] = chunked ? [['sent once', COL.answer], ['already stored, skipped', COL.cache]] : [['sent, then lost and sent again', COL.busy], ['sent', COL.answer]];
-      key.forEach(([text, col], i) => {
-        parts.push(svg('rect', { x: 14 + i * 200, y: 112, width: 12, height: 12, fill: tint(col, 0.6) }), small(32 + i * 200, 122, text));
-      });
-      parts.push(label(W - 14, 140, `${Math.round(c.sent)} GB sent for a ${SIZE} GB log`, { anchor: 'end', bold: true, fill: c.wasted > 1 ? COL.error : COL.answer }));
+      const late = drop > 0.72;
+      parts.push(
+        LOOK.ink(14, 44, 'First try'),
+        line(dx, 44, dx, 90, COL.error, 2.6), svg('path', { d: `M${dx - 5},85l10,10m0,-10l-10,10`, stroke: COL.error, 'stroke-width': 2.6 }),
+        LOOK.ink(dx + (late ? -10 : 10), 94, 'link drops', { color: deep('error'), anchor: late ? 'end' : 'start' }),
+        ...[LOOK.ink(14, 158, chunked ? 'Second try asks: "which of these hashes do you lack?"' : 'Second try: from the start')]);
+      const words: [string, string, number][] = chunked ? [['sent once', COL.answer, 1], ['there from the first try', COL.answer, 0.36], ['already stored', COL.cache, 0.36]] : [['sent, lost, sent again', COL.busy, 1], ['sent', COL.answer, 1]];
+      let x = 14;
+      for (const [say, col, a] of words) {
+        parts.push(svg('rect', { x, y: 170, width: 11, height: 11, fill: col, 'fill-opacity': a }), LOOK.soft(x + 16, 180, say));
+        x += 30 + say.length * 6.3;
+      }
+      parts.push(LOOK.ink(14, 212, `${Math.round(c.sent)} GB sent for a ${SIZE} GB log`, { as: 'title', color: deep(c.wasted > 1 ? 'error' : 'good') }));
       redraw(g, ...parts);
       f.readout.textContent = chunked
         ? `Sent ${Math.round(c.sent)} GB: only the chunks the store lacked${c.skipped ? `, skipping ${Math.round(c.skipped)} GB it already had` : ''}. A drop costs one chunk.`
@@ -268,9 +300,8 @@ export const FIGS = {
   }),
 
   'sensors-find': figure(['found'], (_ctx, t) => {
-    const W = 560;
-    const H = 250;
-    const f = frame(W, H, 2);
+    // At night: a segment read is lit, and one never opened stays dark.
+    const f = LOOK.frame(400, 282, 3, LOOK.dusk);
     const g = svg('g');
     f.svg.append(g);
     const segs = sampleSegments();
@@ -278,26 +309,27 @@ export const FIGS = {
     let indexed = false;
     const paint = () => {
       const share = matchShare(on);
-      const parts: SVGElement[] = [];
-      parts.push(label(14, 18, 'A year of kept segments (400 shown, each a sample of many)', { size: 'note', bold: true }));
-      const cols = 40;
-      const cs = 13.2;
+      const parts: SVGElement[] = [LOOK.cream(14, 20, 'A year of kept driving'), LOOK.pale(386, 20, '400 segments of many', { anchor: 'end' })];
+      const cols = 32;
+      const cs = 372 / cols;
+      let shown = 0;
       segs.forEach((tags, i) => {
         const hit = on.length > 0 && on.every((x) => tags.includes(x));
+        if (hit) shown++;
         const read = !indexed || hit;
-        const x = 14 + (i % cols) * cs;
-        const y = 28 + Math.floor(i / cols) * cs;
-        parts.push(svg('rect', { x, y, width: cs - 1.5, height: cs - 1.5, rx: 1.5, fill: hit ? COL.answer : read ? tint(COL.busy, 0.45) : tint(COL.soft, 0.15) }));
+        parts.push(svg('rect', { x: (14 + (i % cols) * cs).toFixed(1), y: (30 + Math.floor(i / cols) * cs).toFixed(1), width: cs - 1.8, height: cs - 1.8, fill: hit ? LIT.answer : read ? LIT.busy : '#43567a', 'fill-opacity': hit ? 1 : read ? 0.5 : 0.42 }));
       });
-      const shown = on.length ? segs.filter((tags) => on.every((x) => tags.includes(x))).length : 0;
       const readBytes = indexed ? YEAR_KEPT * (on.length ? share : 1) : YEAR_KEPT;
       const secs = readBytes / SCAN_BYTES_PER_S;
-      const hours = (share * FLEET * 8 * 365);
-      parts.push(svg('rect', { x: 14, y: 166, width: 10, height: 10, fill: COL.answer }), small(28, 175, 'matches'));
-      parts.push(svg('rect', { x: 100, y: 166, width: 10, height: 10, fill: tint(COL.busy, 0.45) }), small(114, 175, 'read to find them'));
-      parts.push(svg('rect', { x: 230, y: 166, width: 10, height: 10, fill: tint(COL.soft, 0.15) }), small(244, 175, 'never touched'));
-      parts.push(label(14, 202, on.length ? `${shown} of 400 shown match; about ${count(hours)} hours of driving in a year` : 'Choose what to look for.', { size: 'note', bold: true }));
-      parts.push(label(14, 226, `${indexed ? 'Ask the catalogue, then read the matches' : 'Scan every log'}: ${sayBytes(readBytes)} read, about ${secs > 86_400 ? `${(secs / 86_400).toFixed(1)} days` : secs > 3600 ? `${(secs / 3600).toFixed(1)} hours` : `${Math.max(1, Math.round(secs / 60))} minutes`} at 1 TB/s`, { size: 'note', fill: indexed ? COL.answer : COL.busy }));
+      const hours = share * FLEET * 8 * 365;
+      const time = secs > 86_400 ? `${(secs / 86_400).toFixed(1)} days` : secs > 3600 ? `${(secs / 3600).toFixed(1)} hours` : `${Math.max(1, Math.round(secs / 60))} minutes`;
+      ([[14, LIT.answer, 1, 'matches'], [92, LIT.busy, 0.5, 'read to find them'], [224, '#43567a', 0.6, 'never touched']] as const).forEach(([x, col, a, say]) => parts.push(svg('rect', { x, y: 187, width: 11, height: 11, fill: col, 'fill-opacity': a }), LOOK.pale(x + 16, 197, say)));
+      parts.push(
+        LOOK.cream(14, 224, on.length ? `${shown} of the 400 match: about ${count(hours)} hours of driving in a year` : 'Choose what to look for.'),
+        // The time to read it, as a length: all of it is the whole bar.
+        svg('rect', { x: 14, y: 234, width: 372, height: 12, fill: '#0f182b' }),
+        svg('rect', { x: 14, y: 234, width: Math.max(1.5, (372 * readBytes) / YEAR_KEPT), height: 12, fill: indexed ? LIT.answer : LIT.busy }),
+        LOOK.cream(14, 266, `${sayBytes(readBytes)} read, about ${time} at 1 TB a second`, { color: indexed ? LIT.answer : LIT.busy }));
       redraw(g, ...parts);
       f.readout.textContent = indexed
         ? 'The catalogue answers from its own small tables in milliseconds; only matching segments are read from the store.'

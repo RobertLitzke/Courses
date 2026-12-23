@@ -5,11 +5,13 @@
 // lows against daylight. The tide model behind them is inequality-model.ts.
 
 import { svg } from 'didactics/dom';
-import { label, line, small, still, type P } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
 import { daylight, yearOfLows } from './inequality-model';
 import { tiltFigure } from './inequality-tilt';
 import { beatFigure, machineFigure, sumFigure } from './inequality-waves';
-import { COL, tint, type FigureFactory } from './kit';
+import { COL, type FigureFactory } from './kit';
+import { INK, LOOK, type Pt } from './look';
+import { key } from './pieces';
 
 export * from './inequality-model';
 export { beatFigure, machineFigure, sumFigure, SUM_DAYS, SUM_FROM } from './inequality-waves';
@@ -18,39 +20,39 @@ export { tiltFigure } from './inequality-tilt';
 const W = 400;
 
 // ---- A year of lowest lows (still) -----------------------------------------------------------
+// What it is for: see that Seattle's lowest tides come at midday in spring and
+// summer and at midnight in winter, against the hours of daylight.
 
 export const yearStill = () => {
-  const s = still(W, 286);
-  const x0 = 50;
-  const w = 340;
-  const y0 = 22;
-  const h = 210;
-  const X = (d: number) => x0 + (d / 365) * w;
-  const Y = (hr: number) => y0 + h - (hr / 24) * h;
-  const days = yearOfLows();
-  const band: P[] = [];
-  for (let d = 0; d <= 365; d += 5) band.push([X(d), Y(daylight(d)[1])]);
-  for (let d = 365; d >= 0; d -= 5) band.push([X(d), Y(daylight(d)[0])]);
+  const s = LOOK.still(W, 312);
+  const { ink, soft, deep } = LOOK;
+  const sea = deep(COL.salt);
   const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
-  const parts: SVGElement[] = [
-    svg('rect', { x: x0, y: y0, width: w, height: h, fill: tint(COL.salt, 0.12) }),
-    svg('path', { d: `M${band.map((p) => p.map((v) => v.toFixed(1)).join(',')).join('L')}Z`, fill: tint(COL.sun, 0.3) }),
-    ...[0, 6, 12, 18, 24].map((hr) => small(x0 - 4, Y(hr) + 3, hr === 0 || hr === 24 ? 'midnight' : hr === 12 ? 'noon' : `${hr}:00`, { anchor: 'end', soft: true })),
-    ...[0, 12].map((hr) => line(x0, Y(hr), x0 + w, Y(hr), COL.grid, 1)),
-    ...months.map((m, i) => small(X(i * 30.4 + 15), y0 + h + 13, m, { anchor: 'middle', soft: true })),
-    ...days.map((d) => d.height < 0
-      ? svg('circle', { cx: X(d.day + 0.5), cy: Y(d.hour), r: 1.6 + Math.min(3, -d.height * 4), fill: COL.salt })
-      : svg('circle', { cx: X(d.day + 0.5), cy: Y(d.hour), r: 1.2, fill: COL.soft, opacity: 0.6 })),
-    label(x0, 14, "Each day's lowest low at Seattle, by time of day", { bold: true }),
-    svg('circle', { cx: x0 + 4, cy: 262, r: 4, fill: COL.salt }),
-    small(x0 + 12, 265, 'minus tide (below the tables\' zero)'),
-    svg('circle', { cx: x0 + 4, cy: 278, r: 1.4, fill: COL.soft }),
-    small(x0 + 12, 281, 'other days'),
-    svg('rect', { x: x0 + 196, y: 257, width: 12, height: 9, fill: tint(COL.sun, 0.45) }),
-    small(x0 + 212, 265, 'daylight'),
-    small(x0 + 196, 281, 'sun time: noon = Sun highest', { soft: true }),
-  ];
-  s.svg.append(...parts);
+  const a = axes(LOOK, {
+    x: 68, y: 34, w: 318, h: 212,
+    across: { from: 0, to: 365, marks: months.map((m, i) => [i * 30.4 + 15.2, m] as const) },
+    up: { from: 0, to: 24, marks: [[0, 'midnight'], [6, '6 am'], [12, 'noon'], [18, '6 pm'], [24, 'midnight']] },
+  });
+  const [set, rise]: [Pt[], Pt[]] = [[], []];
+  for (let d = 0; d <= 365; d += 5) {
+    const [r, e] = daylight(d);
+    rise.push([d, r]);
+    set.push([d, e]);
+  }
+  const days = yearOfLows();
+  s.svg.append(
+    ink(12, 21, "Each day's lowest low at Seattle", { as: 'title' }),
+    a.ground[0],
+    a.between(set, rise, COL.sun, 0.26),
+    a.curve(set, deep(COL.sun), 0.8), a.curve(rise, deep(COL.sun), 0.8),
+    ...a.ground.slice(1),
+    ...days.filter((d) => d.height >= 0).map((d) => svg('circle', { cx: a.X(d.day + 0.5).toFixed(1), cy: a.Y(d.hour).toFixed(1), r: 1.4, fill: INK.soft, opacity: 0.6 })),
+    ...days.filter((d) => d.height < 0).map((d) => svg('circle', { cx: a.X(d.day + 0.5).toFixed(1), cy: a.Y(d.hour).toFixed(1), r: (1.8 + Math.min(3, -d.height * 4)).toFixed(1), fill: sea, stroke: '#ffffff', 'stroke-width': 0.5 })),
+    svg('circle', { cx: 22, cy: 280, r: 4.4, fill: sea }), soft(33, 284, "minus tide, below the tables' zero"),
+    svg('circle', { cx: 22, cy: 299, r: 1.6, fill: INK.soft }), soft(33, 303, 'other days'),
+    ...key(264, 284, 'daylight', '#f1d391', { stroke: deep(COL.sun) }),
+    soft(268, 303, 'noon: Sun highest'),
+  );
   return { node: s.node };
 };
 

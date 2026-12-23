@@ -1,0 +1,94 @@
+{
+  "title": "The rot under the forest",
+  "items": [
+    {
+      "course": "forest-floor",
+      "lesson": "two-rots",
+      "id": "post",
+      "title": "Where a post rots through",
+      "purpose": "Work out that rot needs water and air together, and that the two overlap only near the soil line.",
+      "now": "The post thinned where it rots, beside curves of water, air and rot on the same depth scale.",
+      "states": [
+        "click('Just at the soil line');click('Lock it in');await wait(300);",
+        "click('Just at the soil line');click('Lock it in');await wait(300);click('Sandy');",
+        "click('Just at the soil line');click('Lock it in');await wait(300);click('Clay');set(0,30);"
+      ]
+    },
+    {
+      "course": "forest-floor",
+      "lesson": "two-rots",
+      "id": "rots-still",
+      "title": "Three rots",
+      "purpose": "Tell the three rots apart by what each leaves: pale strings, brown cubes, or a soft skin on sound wood.",
+      "now": "Three broken pieces of wood: pale strings, brown cubes, and sound wood in a soft, pitted skin.",
+      "states": []
+    },
+    {
+      "course": "forest-floor",
+      "lesson": "heap",
+      "id": "grower",
+      "title": "How a mushroom farm makes compost",
+      "purpose": "Follow the heat down through four stages and see who works at each temperature.",
+      "now": "One line of temperature stepping down through four stages, with who works at each.",
+      "states": []
+    },
+    {
+      "course": "forest-floor",
+      "lesson": "heap",
+      "id": "heap",
+      "title": "Who can stand the heat",
+      "marquee": true,
+      "purpose": "Work out that fungi are shut out of the hot core and work in the cooler shell, moving inward as the heap cools.",
+      "now": "A heap cut in half that glows as it heats, with threads and bacteria drawn only where they can work, over the core's temperature by day.",
+      "states": [
+        "set(0,4);",
+        "set(0,14);click('Turn the heap');set(0,17);",
+        "set(0,14);click('Turn the heap');set(0,45);"
+      ]
+    },
+    {
+      "course": "forest-floor",
+      "lesson": "mulch",
+      "id": "interface",
+      "title": "Threads between mulch and soil",
+      "purpose": "See how chips lying on top can take nitrogen out of the soil: fungal threads run from one to the other and carry both ways.",
+      "now": "Threads crossing from chips into the top of the soil, with beads of nitrogen going up and carbon going down.",
+      "states": []
+    },
+    {
+      "course": "forest-floor",
+      "lesson": "mulch",
+      "id": "borrow",
+      "title": "Where the nitrogen goes short",
+      "purpose": "Work out that chips on top rob only the top 2 cm and chips dug in rob the whole root zone, and that both pay it back.",
+      "now": "A bed whose blue dots are the nitrogen left in each layer, two plants that pale, and a scale from taking to giving back.",
+      "states": [
+        "click('In the top centimeter or two of soil');click('Lock it in');await wait(300);",
+        "click('In the top centimeter or two of soil');click('Lock it in');await wait(300);click('Dug in');set(0,6);",
+        "click('In the top centimeter or two of soil');click('Lock it in');await wait(300);click('Straw');click('Dug in');set(0,30);"
+      ]
+    },
+    {
+      "course": "forest-floor",
+      "lesson": "humus",
+      "id": "island",
+      "title": "Old carbon comes from below",
+      "purpose": "See that the deeper and older the layer, the more of its carbon came from roots and their fungi, not from fallen needles.",
+      "now": "The forest floor in section, needles in the top and threads below, with a bar of sources for each layer.",
+      "states": []
+    },
+    {
+      "course": "forest-floor",
+      "lesson": "humus",
+      "id": "fate",
+      "title": "A kilogram of carbon",
+      "purpose": "Work out where the carbon goes over 50 years: food microbes eat fast leaves more bound to the soil's minerals than wood that lingers.",
+      "now": "Shares over 50 years, a column for the year chosen, and a strip that keeps every input tried.",
+      "states": [
+        "click('The leaves');click('Lock it in');await wait(300);",
+        "click('The leaves');click('Lock it in');await wait(300);click('Wood chips');set(1,25);",
+        "click('The leaves');click('Lock it in');await wait(300);click('Roots');set(0,60);set(1,50);"
+      ]
+    }
+  ]
+}

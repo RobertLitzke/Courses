@@ -1,0 +1,359 @@
+{
+  "title": "Geology, part 3",
+  "intro": "Twenty-eight figures of the geology course, redrawn on its pale limestone ground, with its painted scenes for the volcano, the atoll, the Moon’s craters and the dry falls.",
+  "items": [
+    {
+      "course": "geology",
+      "lesson": "steno",
+      "id": "order",
+      "title": "The order of a cliff",
+      "purpose": "Work out the order of six events from what lies on what and what cuts what.",
+      "now": "The cliff is drawn as real beds cut by the fault and the dike, and each event named in order is outlined and numbered on it.",
+      "states": [
+        "click('Layer A settles'); click('Layer B settles'); click('Layer C settles'); click('A crack (fault) shifts A, B and C')",
+        "click('Layer A settles'); click('Layer B settles'); click('Layer C settles'); click('A crack (fault) shifts A, B and C'); click('The top is worn level, and layer D settles on it'); click('Melted rock fills a crack (dike) through everything')"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "drift",
+      "id": "fit",
+      "title": "Closing the Atlantic",
+      "purpose": "See that the edges of the shelves fit much better than the coastlines, so the shelf edge is the true edge of a continent.",
+      "now": "A globe in the course’s ground, with a strip that keeps the size of the gap for both outlines so they can be compared.",
+      "states": [
+        "click('The shelf edges'); click('Lock it in'); set(0,100)",
+        "click('The shelf edges'); click('Lock it in'); click('Shelf edges'); set(0,55)",
+        "click('The shelf edges'); click('Lock it in'); click('Shelf edges'); set(0,100)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "drift",
+      "id": "gondwana",
+      "title": "What matches across the join",
+      "purpose": "See that fossils and old rocks which stop at one coast go on across the other once the two continents are fitted.",
+      "now": "The two continents are joined on the globe, with only the fossils and the old rocks colored.",
+      "states": []
+    },
+    {
+      "course": "geology",
+      "lesson": "drift",
+      "id": "gondwana-ice",
+      "title": "The ice of Gondwana",
+      "purpose": "Work out that scratches which make no sense today point out from one center when the continents are put back.",
+      "now": "The dashed lines run back from each arrow, and the words give how far apart their ends lie.",
+      "states": [
+        "click('Spread out from one centre'); click('Lock it in'); set(0,0)",
+        "click('Spread out from one centre'); click('Lock it in'); set(0,150)",
+        "click('Spread out from one centre'); click('Lock it in'); set(0,300)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "dunes",
+      "id": "sorting",
+      "title": "Sorted by speed",
+      "purpose": "Work out that a flow keeps the small grains moving and drops the large ones, so its speed picks what the bed is made of, and that wind can only move sand and dust.",
+      "now": "The bed is drawn from the grains that settle, under a water or air column with each grain rolling, carried or lying still.",
+      "states": [
+        "set(0,0.15)",
+        "set(0,2)",
+        "click('Wind'); set(1,15)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "dunes",
+      "id": "dune",
+      "title": "A dune on the march",
+      "purpose": "Work out that sloping beds dip downwind, because each one was a slip face.",
+      "now": "The old beds come first with the question; the dune then builds the same slope as it moves.",
+      "states": [
+        "click('From the left'); click('Lock it in'); set(0,50)",
+        "click('From the left'); click('Lock it in'); set(0,100)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "epicentre",
+      "id": "waves",
+      "title": "P and S waves",
+      "purpose": "See that a P wave moves rock along its path and an S wave across it.",
+      "now": "One strip of rock for each wave, with arrows for the way the rock moves.",
+      "states": []
+    },
+    {
+      "course": "geology",
+      "lesson": "epicentre",
+      "id": "epicentre",
+      "title": "Finding a quake",
+      "purpose": "Work out where a quake was from the gap between P and S at three stations, because the gap is a distance.",
+      "now": "Map and three records side by side, with your spot in red on both.",
+      "states": [
+        "set(0,60); set(1,60)",
+        "click('Distance circles')",
+        "click('Distance circles'); set(0,190); set(1,130)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "explode",
+      "id": "conduit",
+      "title": "Up the conduit",
+      "marquee": true,
+      "purpose": "Work out that magma explodes when it is both sticky and full of water: bubbles grow as the pressure falls, and in sticky melt they cannot get out.",
+      "now": "A painted volcano cut down to its magma. Bubbles stream up and swell, and it ends in a fountain, a dome or a tower of ash. The guess is gone, so it is a playground.",
+      "states": [
+        "set(2,60)",
+        "set(2,100)",
+        "set(0,50); set(2,100)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "explode",
+      "id": "column",
+      "title": "Plume or collapse",
+      "purpose": "Work out that the column stands only while the gas leaves faster than its width demands.",
+      "now": "The plume or the collapse stands over one scale with the speed of the gas and the speed the vent needs.",
+      "states": [
+        "click('It falls back and pours down the mountain'); click('Lock it in'); ",
+        "click('It falls back and pours down the mountain'); click('Lock it in'); set(1,500)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "deception",
+      "id": "accrete",
+      "title": "What a trench keeps",
+      "purpose": "Work out that a trench keeps thick light rock whole and only scrapings of ordinary seafloor.",
+      "now": "Each rider meets the trench, and a strip below keeps what the continent gained from each one.",
+      "states": [
+        "click('Only the island arc'); click('Lock it in'); set(1,85)",
+        "click('Only the island arc'); click('Lock it in'); click('Seamount'); set(1,85)",
+        "click('Only the island arc'); click('Lock it in'); click('Seafloor and chert'); set(1,90); click('Seamount'); set(1,90); click('Island arc'); set(1,100)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "weigh",
+      "id": "plumb",
+      "title": "Weighing the Earth with a hill",
+      "purpose": "Work out the density of the Earth from how far a hill of known density pulls a plumb line aside.",
+      "now": "The hill and its two leaning lines, with the pulls as arrows.",
+      "states": [
+        "set(0,2.5)",
+        "set(0,4.5)",
+        "set(0,8)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "weigh",
+      "id": "layers",
+      "title": "A two-layer Earth",
+      "purpose": "Work out that two measured numbers together call for a dense core about half the radius of the Earth.",
+      "now": "The Earth cut in half beside two scales, each with the band that the measurements allow.",
+      "states": [
+        "click('Packed at the centre'); click('Lock it in'); ",
+        "click('Packed at the centre'); click('Lock it in'); set(0,0.55); set(1,11)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "moho",
+      "id": "moho",
+      "title": "Mohorovičić’s overtaking waves",
+      "purpose": "Work out the depth of a boundary from the distance at which waves that take the fast road below it overtake the direct ones.",
+      "now": "The two routes stand over their arrival times, with the crossover marked.",
+      "states": [
+        "click('Farther from the quake'); click('Lock it in'); ",
+        "click('Farther from the quake'); click('Lock it in'); set(0,54)",
+        "click('Farther from the quake'); click('Lock it in'); set(0,70)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "boreholes",
+      "id": "drill",
+      "title": "How hot rock stops a drill",
+      "purpose": "Work out that the depth of a hole is set by how fast the rock warms and how much heat the drill can stand.",
+      "now": "The hole and the graph share one depth scale. KTB is hidden until the guess is made.",
+      "states": [
+        "click('Shallower'); click('Lock it in'); ",
+        "click('Shallower'); click('Lock it in'); set(0,28); set(1,265)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "stripes",
+      "id": "ridge",
+      "title": "A ridge as a tape recorder",
+      "purpose": "Work out how fast a ridge spreads by stretching the known flips of the field until they match a ship’s survey.",
+      "now": "The ship’s record, the striped floor and the flips through time are lined up and share one dark and pale key.",
+      "states": [
+        "set(0,2)",
+        "set(1,6)",
+        "set(1,2.9)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "stripes",
+      "id": "opening",
+      "title": "The South Atlantic opens",
+      "purpose": "See that new ocean floor is made at the middle and carried off both ways, so its age runs in matching bands.",
+      "now": "The ocean floor is colored by age between the two continents, with the key below.",
+      "states": [
+        "set(0,18)",
+        "set(0,80)",
+        "set(0,150)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "craters",
+      "id": "impact",
+      "title": "Why craters are round",
+      "marquee": true,
+      "purpose": "Work out that a fast impact is an explosion, so its crater is round however low it came in, unless it grazes.",
+      "now": "A painted Moon: the path from the side over the crater from above, with a flash and rays thrown out at each hit. The guess is gone, so it is a playground.",
+      "states": [
+        "set(1,45)",
+        "set(1,8)",
+        "set(0,-0.7); set(1,20)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "erratics",
+      "id": "glacier",
+      "title": "A glacier in balance",
+      "purpose": "Work out that a glacier grows until melt below the snowline balances snow above it, and that 10 °C colder takes the ice to the Jura.",
+      "now": "The ice is split at the snowline into the part that gains and the part that melts.",
+      "states": [
+        "set(0,-5)",
+        "set(0,-10)",
+        "set(0,-10); set(0,0)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "erratics",
+      "id": "rhone-ice",
+      "title": "The Rhône glacier on the map",
+      "purpose": "See the ice front travel down the valley to the Jura and back, and that it left its boulders there.",
+      "now": "Larger names on the map, and the boulders stay marked where the ice reached farthest.",
+      "states": [
+        "set(0,60)",
+        "set(0,100)",
+        "set(0,120)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "hotspot",
+      "id": "plume",
+      "title": "Speed of a plate",
+      "purpose": "Work out the speed of the Pacific plate from the ages and distances of its islands.",
+      "now": "The chain from above over its graph of age and distance, with fewer names and one color for your speed.",
+      "states": [
+        "click('About 10 cm a year'); click('Lock it in'); ",
+        "click('About 10 cm a year'); click('Lock it in'); set(0,9)",
+        "click('About 10 cm a year'); click('Lock it in'); set(0,16)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "hotspot",
+      "id": "island-drift",
+      "title": "Islands carried off the plume",
+      "purpose": "See each island grow over the plume, then move off northwest and sink.",
+      "now": "The islands are in relief on a blue sea, with the plume and the plate’s motion marked.",
+      "states": [
+        "set(0,200)",
+        "set(0,400)",
+        "set(0,550)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "hotspot",
+      "id": "atoll",
+      "title": "How an atoll is left",
+      "marquee": true,
+      "purpose": "Work out that a reef which grows as fast as its island sinks is left as a ring when the rock has gone.",
+      "now": "A painted island cut through the middle, with the reef as a ring on the sea behind and two bars for sinking and growing. The guess is gone, so it is a playground.",
+      "states": [
+        "set(0,0.5); set(1,2)",
+        "set(0,0.5); set(1,12)",
+        "set(0,0.05); set(1,12)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "orphan",
+      "id": "marsh",
+      "title": "A marsh that keeps sinking",
+      "purpose": "Work out that each buried soil capped by sand and mud is one earthquake that dropped the coast.",
+      "now": "The buried soils stack up with their years, under dead or living cedars.",
+      "states": [
+        "click('It drops into the reach of the tides'); click('Lock it in'); set(0,570)",
+        "click('It drops into the reach of the tides'); click('Lock it in'); set(0,2000)",
+        "click('It drops into the reach of the tides'); click('Lock it in'); set(0,3500)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "orphan",
+      "id": "orphan-tsunami",
+      "title": "The orphan tsunami",
+      "purpose": "Work out that a wave from Cascadia takes about ten hours to reach Japan, long after anything there could be felt.",
+      "now": "The wave front crosses a quiet map and leaves a line every two hours.",
+      "states": [
+        "set(0,4)",
+        "set(0,10.5)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "hills",
+      "id": "puget-lobe",
+      "title": "The Puget lobe",
+      "purpose": "See that ice about a kilometer thick covered Seattle, came and went within a few thousand years, and stopped near Olympia.",
+      "now": "Bluer ice, a marked front with a name, and the thickness written over Seattle.",
+      "states": [
+        "set(0,45)",
+        "set(0,69)",
+        "set(0,90)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "bretz",
+      "id": "spillover",
+      "title": "A flood too big for its valley",
+      "purpose": "Work out that a flood spills into the next valley only when it stands higher than the divide between them, and that no ordinary river comes near that.",
+      "now": "Five valleys with the height of each divide, and the depth of the Mississippi’s record flood kept as a dashed line.",
+      "states": [
+        "click('No, it would stay in its valley'); click('Lock it in'); ",
+        "click('No, it would stay in its valley'); click('Lock it in'); set(0,1000)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "bretz",
+      "id": "cataract",
+      "title": "A waterfall that moves upstream",
+      "marquee": true,
+      "purpose": "Work out that deep water tears basalt out of the lip, so the falls walk upstream and leave a canyon.",
+      "now": "The painted falls, with the sky brought to the course’s blue dusk.",
+      "states": [
+        "set(1,10)",
+        "set(0,95); set(1,30)",
+        "set(0,5); set(1,20)"
+      ]
+    }
+  ]
+}

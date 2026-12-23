@@ -2,8 +2,13 @@
 // grown short of one element, and Liebig's barrel.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, pick, wrapped } from './kit';
+import { redraw, type P } from 'didactics/draw';
+import { words } from '../../../../models/diagram-art/src/type';
+import { pea } from './crops';
+import { COL, figure, guessFirst, pick } from './kit';
+import { INK, inked, LOOK } from './look';
+import { blade, broken, leaf, lines, ribbon, shape, stem } from './plate';
+import { boxy, many } from './tree';
 
 const W = 400;
 
@@ -23,45 +28,56 @@ const POTS: { id: Pot; name: string }[] = [
   { id: 'nitrate', name: '+ nitrate fertiliser' },
 ];
 
-function plantIn(x: number, ground: number, growth: number, crop: Crop, nodules: boolean): SVGElement[] {
-  const h = 20 + growth * 110;
-  const green = growth > 0.5 ? COL.leaf : '#b8c46a';
+/** Peas or oats standing at (x, y), with their roots below. */
+function plantIn(x: number, y: number, growth: number, crop: Crop, nodules: boolean): SVGElement[] {
+  const h = 26 + growth * 104;
+  const green = growth > 0.5 ? COL.leaf : '#c3bd4e';
   const out: SVGElement[] = [];
+  const deep = 26 + growth * 34;
+  const roots = [-1, -0.45, 0.1, 0.6, 1].map((k, i): P[] => [[x, y], [x + k * 10, y + deep * 0.4], [x + k * 25, y + deep * (1 - Math.abs(k) * 0.3 + (i % 2) * 0.08)]]);
+  out.push(...many(roots.map((r) => ribbon(r, 3.2, 1)), '#efe0b4', 1, 0.9));
+  if (nodules) for (const [dx, dy] of [[-5, 10], [6, 15], [-14, 24], [15, 27], [2, 30], [-8, 38], [20, 40], [-20, 35], [7, 46]]) out.push(svg('circle', { cx: x + dx, cy: y + dy * 0.86, r: 4, fill: '#e58a9c', stroke: '#7a2f42', 'stroke-width': 1.1 }));
   if (crop === 'oats') {
-    for (const dx of [-6, 0, 6]) out.push(svg('path', { d: `M${x + dx},${ground} q${dx},${-h * 0.5} ${dx * 2.5},${-h}`, stroke: green, 'stroke-width': 3, fill: 'none' }));
-  } else {
-    out.push(line(x, ground, x, ground - h, green, 2.5));
-    for (let k = 0.25; k < 1; k += 0.22) {
-      out.push(svg('ellipse', { cx: x - 8, cy: ground - h * k, rx: 7, ry: 4, fill: green }), svg('ellipse', { cx: x + 8, cy: ground - h * k - 3, rx: 7, ry: 4, fill: green }));
+    const stalks = growth > 0.5 ? [-12, -4, 5, 13] : [-5, 5];
+    for (const dx of stalks) {
+      const top: P = [x + dx * 1.7, y - h * (1 - Math.abs(dx) * 0.012)];
+      out.push(...stem([[x + dx * 0.4, y], [x + dx * 0.9, y - h * 0.5], top], 3, 1.6, green, 0.75, 1), ...many([blade(x + dx * 0.6, y - h * 0.28, h * 0.42, 5, -90 + dx * 4.5, 0.4)], green, 0.6, 0.9));
+      // Drooping spikelets.
+      if (growth > 0.5) out.push(...many([0, 1, 2, 3, 4].map((i) => blade(top[0] + (i % 2 ? 3 : -3), top[1] + i * 6, 10, 4.4, i % 2 ? 62 : 118, 0.4)), '#d8c56a', 0.75, 0.9));
     }
+    return out;
   }
-  // Roots below the sand line, with pink nodules where the bacteria live.
-  for (const dx of [-12, 0, 12]) out.push(svg('path', { d: `M${x},${ground} q${dx * 0.5},12 ${dx},${22 + growth * 10}`, stroke: '#d9c49a', 'stroke-width': 1.5, fill: 'none' }));
-  if (nodules) for (const [dx, dy] of [[-8, 14], [5, 18], [10, 26], [-4, 26]]) out.push(svg('circle', { cx: x + dx, cy: ground + dy, r: 2.8, fill: '#e08a9a', stroke: '#a24a5a', 'stroke-width': 0.6 }));
+  out.push(...pea(x, y, h, { green, grown: growth > 0.5 }));
   return out;
 }
 
+/** What the reader should work out: soil wash feeds peas but not oats, and the peas it feeds are the ones with nodules, so something living there gets them nitrogen from the air. */
 export const potsFigure = figure(['nodules'], (_ctx, t) => {
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 306, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let crop: Crop = 'peas';
   const seen = new Set<Crop>();
   const paint = () => {
     const shown = open();
-    const ground = 150;
-    const parts: SVGElement[] = [];
-    POTS.forEach((p, i) => {
-      const x = 70 + i * 130;
-      const r = shown ? pot(crop, p.id) : { growth: 0.12, nodules: false };
-      parts.push(
-        svg('path', { d: `M${x - 40},${ground - 6} L${x - 32},${ground + 44} L${x + 32},${ground + 44} L${x + 40},${ground - 6} Z`, fill: '#b7653a', opacity: 0.85 }),
-        svg('rect', { x: x - 38, y: ground - 6, width: 76, height: 10, fill: '#e8dcb5' }),
-        ...plantIn(x, ground, r.growth, crop, r.nodules),
-        ...wrapped(x - 56, 212, p.name, 22, { soft: true, size: 'small' }),
-      );
-    });
-    redraw(g, label(14, 22, crop === 'peas' ? 'Peas' : 'Oats', { bold: true }), small(60, 22, shown ? 'after eight weeks' : 'sown', { soft: true }), ...parts);
+    const top = 180;
+    redraw(g,
+      words(12, 25, crop === 'peas' ? 'Peas' : 'Oats', { as: 'title', color: INK, edge: 'none' }), soft(388, 25, shown ? 'after eight weeks' : 'just sprouted', { anchor: 'end' }),
+      ...POTS.flatMap((p, i) => {
+        const x = 68 + i * 132;
+        const r = shown ? pot(crop, p.id) : { growth: 0, nodules: false };
+        return [
+          // Each pot is cut open to show its roots in the sand.
+          ...shape(boxy([x - 48, top - 6], [x + 48, top - 6], [x + 37, top + 74], [x - 37, top + 74]), '#c06a3c', 0.62, 1.6),
+          svg('path', { d: `M${x - 40},${top + 2} H${x + 40} L${x + 31},${top + 67} H${x - 31} Z`, fill: '#efe4c0', stroke: INK, 'stroke-width': 1 }),
+          ...plantIn(x, top + 3, r.growth, crop, r.nodules),
+          ...(r.nodules ? [ink(x, top + 63, 'nodules', { anchor: 'middle', color: '#8c2f48', edge: '#efe4c0' })] : []),
+          ink(x, 272, ['No nitrogen', '+ soil wash', '+ nitrate'][i], { anchor: 'middle', ...(i ? { color: deep(i === 1 ? COL.soil : COL.nitrogen) } : {}) }),
+          soft(x, 288, ['sterile sand', 'a spoonful, no nitrogen', 'fertilizer'][i], { anchor: 'middle' }),
+        ];
+      }),
+    );
     if (!shown) return;
     seen.add(crop);
     f.readout.textContent = crop === 'peas'
@@ -97,53 +113,67 @@ const SIGNS: Record<Missing, { name: string; says: string }> = {
   N: { name: 'No nitrogen', says: 'Small, and the oldest leaves turn yellow all over: the plant strips their nitrogen to build new ones.' },
   P: { name: 'No phosphorus', says: 'Stunted and dark, the older leaves tinged purple.' },
   K: { name: 'No potassium', says: 'Older leaves scorched brown along their edges.' },
-  Mg: { name: 'No magnesium', says: 'Older leaves yellow between green veins: magnesium sits at the centre of every chlorophyll molecule.' },
+  Mg: { name: 'No magnesium', says: 'Older leaves yellow between green veins: magnesium sits at the center of every chlorophyll molecule.' },
   Fe: { name: 'No iron', says: 'The youngest leaves yellow between green veins. Iron can’t be moved out of old leaves, so the new ones go short.' },
   Ca: { name: 'No calcium', says: 'The growing tip is stunted and dies back; the old leaves look fine. Calcium can’t be moved either.' },
 };
 
+/** A leaf with its shortage showing: color, veins, a scorched edge. */
+function sign(missing: Missing, age: number): { fill: string; vein: string; edge: string } {
+  let [fill, vein, edge] = [COL.leaf as string, INK, ''];
+  if (missing === 'N' && age > 0.4) fill = age > 0.75 ? '#ecd23c' : '#bcc452';
+  if (missing === 'P') fill = age > 0.5 ? '#6d4585' : '#2b5a2c';
+  if (missing === 'K' && age > 0.5) edge = '#8a4a1c';
+  if (missing === 'Mg' && age > 0.5) [fill, vein] = ['#ecd23c', '#2f7a33'];
+  if (missing === 'Fe' && age < 0.4) [fill, vein] = ['#f2e06a', '#2f7a33'];
+  if (missing === 'Ca' && age < 0.2) fill = '#8a6d4c';
+  return { fill, vein, edge };
+}
+
+/** What the reader should work out: some shortages show on the oldest leaves and some on the youngest, which tells whether the plant can move that element about. */
 export const knopFigure = figure(['mobile'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 312, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let missing: Missing = 'None';
   const seen = new Set<Missing>();
   const paint = () => {
-    const small_ = missing === 'N' || missing === 'P' ? 0.75 : 1;
-    const cx = 100;
-    const ground = 200;
-    const h = 170 * small_;
-    const leaves: SVGElement[] = [];
-    const n = 7;
-    for (let i = 0; i < n; i++) {
+    const [cx, base, full] = [112, 226, 186];
+    const h = full * (missing === 'N' || missing === 'P' ? 0.75 : 1);
+    const n = 8;
+    const leaves = Array.from({ length: n }, (_, i) => {
       const age = 1 - i / (n - 1); // 1 = oldest, at the bottom
-      const y = ground - 20 - (i / (n - 1)) * (h - 30);
+      const y = base - 16 - (i / (n - 1)) * (h - 26);
       const side = i % 2 ? 1 : -1;
-      const len = 26 + age * 12;
-      let fill: string = COL.leaf;
-      let vein: string = '#2f5a24';
-      let edge = 'none';
-      if (missing === 'N' && age > 0.4) fill = age > 0.75 ? '#e2cf5a' : '#b8c46a';
-      if (missing === 'P') fill = age > 0.5 ? '#5a3f6e' : '#2f5a2a';
-      if (missing === 'K' && age > 0.5) edge = '#8a5a2a';
-      if (missing === 'Mg' && age > 0.5) { fill = '#e2cf5a'; vein = COL.leaf; }
-      if (missing === 'Fe' && age < 0.4) { fill = '#eadc7a'; vein = COL.leaf; }
-      if (missing === 'Ca' && age < 0.2) fill = '#8a6d4c';
-      const tipX = cx + side * len;
-      leaves.push(
-        svg('path', { d: `M${cx},${y} Q${cx + side * len * 0.5},${y - 14} ${tipX},${y - 4} Q${cx + side * len * 0.5},${y + 8} ${cx},${y} Z`, fill, stroke: edge, 'stroke-width': edge === 'none' ? 0 : 3 }),
-        line(cx, y, tipX, y - 4, vein, 1),
-      );
-    }
+      const len = (34 + age * 24) * (missing === 'Ca' && age < 0.2 ? 0.5 : 1);
+      const wide = len * 0.44;
+      const look = sign(missing, age);
+      const deg = side > 0 ? -16 : 196;
+      const pts = blade(cx, y, len, wide, deg, 0.46);
+      const a = (deg * Math.PI) / 180;
+      const on = (s: number, k: number) => `${(cx + Math.cos(a) * s * len - Math.sin(a) * k * wide).toFixed(1)},${(y + Math.sin(a) * s * len + Math.cos(a) * k * wide).toFixed(1)}`;
+      const veins = [0.2, 0.38, 0.56, 0.72].flatMap((s) => [-1, 1].map((k) => `M${on(s, 0)} L${on(s + 0.12, k * 0.32)}`)).join(' ');
+      return [
+        ...shape(pts, look.fill, 0.75, 1.3), svg('path', { d: `M${on(0, 0)} L${on(0.94, 0)} ${veins}`, stroke: look.vein, 'stroke-width': look.vein === INK ? 0.9 : 2.2, opacity: look.vein === INK ? 0.65 : 1, fill: 'none' }),
+        ...(look.edge ? [inked(pts.slice(3, -3), look.edge, 5)] : []),
+      ];
+    }).flat();
+    const where = missing === 'None' ? null : MOBILE.has(missing) ? 'old' : 'young';
     redraw(g,
-      line(30, ground, 170, ground, COL.soil, 2),
-      line(cx, ground, cx, ground - h, missing === 'Ca' ? '#8a6d4c' : COL.leaf, 3),
+      // The healthy height, for comparison.
+      svg('path', { d: `M34,${base - full} H154`, stroke: INK, 'stroke-width': 1, 'stroke-dasharray': '4 4', opacity: 0.6 }), ...(h < full ? [soft(96, base - full - 5, 'height when fully fed', { anchor: 'middle' })] : []),
+      // Roots hang in a jar of water with minerals in it.
+      svg('path', { d: `M76,${base + 6} V${base + 62} Q76,${base + 76} 90,${base + 76} H134 Q148,${base + 76} 148,${base + 62} V${base + 6}`, fill: COL.water, 'fill-opacity': 0.26, stroke: INK, 'stroke-width': 1.7 }),
+      ...many([-24, -12, 0, 11, 23].map((dx, i) => ribbon([[cx, base], [cx + dx * 0.5, base + 26], [cx + dx, base + 50 + (i % 2) * 14]], 2.8, 1)), '#efe0b4', 1, 0.9),
+      ...shape(boxy([70, base - 3], [154, base - 3], [152, base + 9], [72, base + 9]), COL.wood, 0.7, 1.4),
+      ...stem([[cx, base], [cx + 1, base - h * 0.5], [cx, base - h + 6]], 5, 3, missing === 'Ca' ? '#9a8a4c' : COL.leaf, 0.75),
       ...leaves,
-      small(cx, ground - h - 6, missing === 'Ca' ? 'dead tip' : 'youngest', { anchor: 'middle', soft: true }),
-      small(cx + 60, ground - 8, 'oldest', { soft: true }),
-      label(200, 40, SIGNS[missing].name, { bold: true }),
-      ...wrapped(200, 60, SIGNS[missing].says, 30, { soft: true }),
-      ...wrapped(200, 170, 'Grown in water with every mineral but one, as Sachs and Knop did around 1860. A sketch of the classic signs.', 32, { soft: true, size: 'small' }),
+      ...leaf(cx, base - h + 12, missing === 'Ca' ? 9 : 20, missing === 'Ca' ? 5 : 9, -90, { color: sign(missing, 0).fill, alpha: 0.75 }),
+      (where === 'young' ? ink : soft)(cx + 50, base - h + 5, missing === 'Ca' ? 'dead tip' : 'youngest', where === 'young' ? { color: deep(COL.bad) } : {}),
+      (where === 'old' ? ink : soft)(166, base - 4, 'oldest', where === 'old' ? { color: deep(COL.bad) } : {}),
+      words(224, 60, SIGNS[missing].name, { as: 'title', color: INK, edge: 'none' }), ...lines(224, 80, broken(SIGNS[missing].says, 25), soft),
+      ...lines(224, 236, ['Grown in water with every', 'mineral but one, as Sachs', 'and Knop did around 1860.', 'A sketch of the signs.'], soft),
     );
     if (missing !== 'None') seen.add(missing);
     f.readout.textContent = missing === 'None'
@@ -161,39 +191,38 @@ export const knopFigure = figure(['mobile'], (_ctx, t) => {
 
 // ---- Liebig's barrel -------------------------------------------------------------------------------------
 
+/** What the reader should work out: growth is held to the level of whatever is scarcest, and more of anything else runs out over it. */
 export const barrelStill = () => {
-  const s = still(W, 220);
-  const staves = [
-    { name: 'H₂O', h: 0.9 },
-    { name: 'light', h: 0.95 },
-    { name: 'P', h: 0.8 },
-    { name: 'N', h: 0.45 },
-    { name: 'K', h: 0.85 },
-    { name: 'Ca', h: 0.9 },
-    { name: 'Mg', h: 0.75 },
-    { name: 'S', h: 0.88 },
-  ];
-  const x0 = 40;
-  const bottom = 196;
-  const tall = 150;
-  const level = bottom - tall * Math.min(...staves.map((v) => v.h));
-  const out: SVGElement[] = [
-    svg('rect', { width: W, height: 220, fill: COL.paper }),
-  ];
-  staves.forEach((v, i) => {
-    const x = x0 + i * 22;
-    out.push(
-      svg('rect', { x, y: bottom - tall * v.h, width: 20, height: tall * v.h, fill: v.name === 'N' ? '#c98a5a' : '#b8925e', stroke: '#6b4f2e', 'stroke-width': 1 }),
-      small(x + 10, bottom - tall * v.h - 5, v.name, { anchor: 'middle', bold: v.name === 'N' }),
-    );
-  });
-  out.push(
-    svg('rect', { x: x0, y: level, width: staves.length * 22 - 2, height: bottom - level, fill: COL.water, opacity: 0.45 }),
-    small(x0 + 4, bottom - 8, 'growth', { fill: '#ffffff', bold: true }),
-    svg('path', { d: `M${x0 + 3 * 22 + 20},${level} q8,4 10,16`, stroke: COL.water, 'stroke-width': 2, fill: 'none' }),
-    label(240, 60, 'Liebig’s barrel', { bold: true }),
-    ...wrapped(240, 80, 'The barrel holds only as much as its shortest stave allows. Growth is set by whatever is scarcest, here nitrogen. Raising any other stave does nothing.', 26, { soft: true }),
+  const s = LOOK.still(W, 262);
+  const { ink, soft, deep } = LOOK;
+  const staves = [['H₂O', 0.9], ['light', 0.95], ['P', 0.8], ['N', 0.45], ['K', 0.85], ['Ca', 0.9], ['Mg', 0.75], ['S', 0.88]] as const;
+  const [cx, bottom, tall, R] = [124, 226, 176, 106];
+  // Eight staves round the front of a barrel, narrower toward its sides.
+  const edge = (i: number) => cx - Math.cos((i / 8) * Math.PI) * R;
+  const bulge = (x: number, y: number) => { const k = (bottom - y) / tall; return cx + (x - cx) * (0.86 + 0.14 * Math.sin(Math.PI * Math.min(1, k))); };
+  const floor = (x: number) => bottom + 12 * Math.sqrt(Math.max(0, 1 - ((x - cx) / R) ** 2));
+  const level = bottom - tall * 0.45;
+  const side = (x: number, y0: number, y1: number): P[] => Array.from({ length: 5 }, (_, i) => { const y = y0 + ((y1 - y0) * i) / 4; return [bulge(x, y), y]; });
+  const hoop = (y: number) => inked(Array.from({ length: 13 }, (_, i): P => { const x = cx - R + (i * R) / 6; return [bulge(x, y), y + 12 * Math.sqrt(Math.max(0, 1 - ((x - cx) / R) ** 2))]; }), '#4d5a55', 7);
+  s.svg.append(
+    ...staves.flatMap(([, h], i) => {
+      const [a, b] = [edge(i) + 0.6, edge(i + 1) - 0.6];
+      const top = bottom - tall * h;
+      const pts = [...side(a, floor(a), top), ...side(b, floor(b), top).reverse()];
+      return shape([pts[0], ...pts.slice(0, 5), pts[4], pts[5], ...pts.slice(5), pts[9]], i === 3 ? '#c98246' : COL.wood, i === 3 ? 0.85 : 0.5, 1.4);
+    }),
+    // What the barrel holds, seen through the staves.
+    svg('path', { d: `M${bulge(cx - R, level)},${level} H${bulge(cx + R, level)} ${side(cx + R, level, floor(cx + R)).map((p) => `L${p}`).join(' ')} Q${cx},${bottom + 26} ${bulge(cx - R, bottom)},${bottom} Z`, fill: COL.water, opacity: 0.42 }),
+    svg('path', { d: `M${bulge(cx - R, level)},${level} H${bulge(cx + R, level)}`, stroke: deep(COL.water), 'stroke-width': 2.6 }),
+    hoop(bottom - tall * 0.1), hoop(bottom - tall * 0.33),
+    // Water spilling over the short stave.
+    svg('path', { d: `M${edge(3) + 7},${level} q2,3 1,18 q-1,16 1,30 q1,10 -3,22 h22 q-4,-12 -2,-26 q2,-14 0,-28 q-1,-12 2,-16 Z`, fill: '#8cc4e2', stroke: deep(COL.water), 'stroke-width': 1.3 }),
+    ...staves.map(([name, h], i) => { const [a, b] = [bulge(edge(i), bottom - tall * h), bulge(edge(i + 1), bottom - tall * h)]; const x = (a + b) / 2 + [-9, 3, 0, 0, 0, 0, 0, 5][i]; return (i === 3 ? ink : soft)(x, bottom - tall * h - 7, name, { anchor: 'middle', ...(i === 3 ? { color: deep(COL.nitrogen) } : {}) }); }),
+    ink(cx + 40, level + 24, 'growth', { anchor: 'middle', edge: '#c4ccb4', color: deep(COL.water) }),
+    words(252, 44, 'Liebig’s barrel', { as: 'title', color: INK, edge: 'none' }),
+    ...lines(252, 68, ['The barrel holds only as', 'much as its shortest', 'stave lets it.'], soft),
+    ...lines(252, 126, ['Growth is set by what', 'is scarcest, here'], soft), ink(252, 156, 'nitrogen', { color: deep(COL.nitrogen) }), soft(308, 156, '(N).'),
+    ...lines(252, 184, ['Making any other stave', 'longer does nothing.'], soft),
   );
-  s.svg.append(...out);
   return { node: s.node };
 };

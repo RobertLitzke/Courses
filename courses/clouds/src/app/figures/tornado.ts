@@ -1,107 +1,173 @@
 // Figures for tornadoes: a roll of air laid on its side by the wind changing
-// with height, and stood up by a storm's updraft; a spinning column squeezed
-// thinner and spinning faster, like a skater pulling in her arms; a supercell
-// from the side with its wall cloud; its hook on the radar; and the scale
-// tornadoes are rated on by the damage they do.
+// with height, and taken up by a storm's updraft; a supercell from the side
+// with its wall cloud; its hook on the radar; and the scale tornadoes are
+// rated on by the damage they do. The squeezed column is in skater.ts.
 
-import { el, svg } from 'didactics/dom';
-import { arrow, label, line, note, points, polyline, radarImage, radarKey, redraw, small, still, type P } from './draw';
-import { COL, choices, figure, frame, lock, lockIn, slider, tint, type FigureFactory } from './kit';
+import { svg } from 'didactics/dom';
+import { line } from 'didactics/draw';
+import { stir } from '../../../../../models/diagram-art/src/stage';
+import { radarImage, redraw } from './draw';
+import { COL, figure, slider, tint, type FigureFactory } from './kit';
+import { INK, LOOK, NIGHT, bands, blend, heap, wind, type Pt } from './look';
+import { radarScale } from './radar-art';
+import { anvil, bend, dusklight, earth, flow, gust, rainfall, tower } from './storm-art';
 
-const FIELD = '#a39150';
-
-/** A circular arrow of radius r round (cx, cy), anticlockwise on the page when `dir` is 1. */
-function spinArrow(cx: number, cy: number, r: number, dir: 1 | -1, color: string, width = 2, ry = r): SVGElement[] {
-  const pts: P[] = [];
-  for (let i = 0; i <= 30; i++) {
-    const a = (dir === 1 ? -1 : 1) * (0.2 + (i / 30) * 1.6 * Math.PI);
-    pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * ry]);
-  }
-  const [x1, y1] = pts[pts.length - 1];
-  const [x0, y0] = pts[pts.length - 3];
-  const a = Math.atan2(y1 - y0, x1 - x0);
-  const tip = (da: number): P => [x1 - Math.cos(a + da) * 7, y1 - Math.sin(a + da) * 7];
-  return [polyline(pts, color, width), svg('polygon', { points: points([[x1, y1], tip(0.5), tip(-0.5)]), fill: color })];
+/** An arrow most of the way round an ellipse; `dir` 1 runs clockwise on the page. `from` is where it starts, radians. */
+export function whirl(cx: number, cy: number, rx: number, ry: number, dir: 1 | -1, color: string, wide = 5, from = 0, edge = '#ffffff'): SVGElement {
+  const pts = Array.from({ length: 41 }, (_, i): Pt => { const a = from + (dir * i * 1.62 * Math.PI) / 40; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
+  return svg('path', { d: wind(pts, wide, 2.4), fill: color, stroke: edge, 'stroke-width': 1, 'stroke-opacity': 0.75 });
 }
 
 // ---- The roll stood on end ------------------------------------------------------
+// What the reader should work out: the updraft turns only if the roll lies
+// along the air flowing in, and that takes a wind that turns with height.
 
-export const shearRollFigure = figure(['spin'], (_ctx, t) => {
-  const W = 400;
-  const H = 240;
-  const f = frame(W, H, 4);
+export const shearRollFigure = figure(['spin'], (ctx, t) => {
+  const [W, H, GROUND, MID] = [400, 290, 218, 158];
+  const f = LOOK.frame(W, H, 4);
   let shear = 10;
   let turn = 0;
+  let run = 0;
   const g = svg('g');
+  const spin = svg('g');
+  const [violet, orange] = [LOOK.deep(COL.env), LOOK.deep(COL.parcel)];
   f.svg.append(
-    svg('rect', { x: 0, y: 0, width: 190, height: H, fill: COL.sky }),
-    svg('rect', { x: 0, y: 200, width: 190, height: 40, fill: FIELD }),
-    svg('rect', { x: 200, y: 0, width: 200, height: H, fill: '#eef0e6' }),
-    note(6, 16, 'From the side', { bold: true }),
-    note(206, 16, 'From above', { bold: true }),
-    g,
+    bands(W, GROUND), svg('rect', { x: 0, y: GROUND, width: MID, height: H - GROUND, fill: COL.ground }),
+    svg('rect', { x: MID, y: 0, width: W - MID, height: H, fill: '#efe3e4' }), line(MID, 0, MID, H, '#ffffff', 2),
+    LOOK.ink(12, 24, 'from the side', { as: 'title' }), LOOK.ink(MID + 12, 24, 'from above', { as: 'title' }), g, spin,
   );
-  const paint = () => {
-    const streamwise = Math.sin((turn * Math.PI) / 180);
-    const across = Math.cos((turn * Math.PI) / 180);
-    const spin = shear * streamwise;
-    const roll = Math.min(1, shear / 50);
-    // From the side: wind faster with height, and the roll it makes.
-    const side = [0, 1, 2].map((k) => {
-      const y = 190 - k * 60;
-      const len = 14 + (k * shear) / 2;
-      return arrow(16, y, 16 + len, y, COL.ink, 1.6);
-    });
-    const rollSide = shear > 0 ? spinArrow(110, 150, 26, -1, COL.env, 1.5 + roll * 2.5) : [];
-    // From above: the updraft, the inflow, the roll lying under it, and the spin the updraft takes up.
-    const cx = 300;
-    const cy = 130;
-    const a = (turn * Math.PI) / 180;
-    const rx = Math.cos(a) * 70;
-    const ry = Math.sin(a) * 70;
-    const parts: SVGElement[] = [
-      svg('circle', { cx, cy, r: 30, fill: tint(COL.parcel, 0.2), stroke: COL.parcel, 'stroke-width': 1.5 }),
-      small(cx, cy + 46, 'the updraft', { anchor: 'middle', fill: COL.warmInk, bold: true }),
-      arrow(cx, 226, cx, 170, COL.ink, 2),
-      small(cx + 6, 222, 'warm air flowing in', { soft: true }),
-    ];
-    if (shear > 0) {
-      parts.push(line(cx - rx, cy + ry, cx + rx, cy - ry, COL.env, 4 + roll * 6, { opacity: 0.35, 'stroke-linecap': 'round' }));
-      parts.push(small(cx + rx * 0.9 + 4, cy - ry * 0.9 - 8, 'the roll', rx > 30 ? { fill: COL.env, anchor: 'end' } : { fill: COL.env }));
-      if (across > 0.25) {
-        // Lifted across its length, the roll arches up: a pair of opposite spins on the updraft's flanks.
-        const k = across * roll;
-        parts.push(...spinArrow(cx - 46, cy, 10, 1, COL.env, 1 + k * 2.5), ...spinArrow(cx + 46, cy, 10, -1, COL.env, 1 + k * 2.5));
-      }
-      if (streamwise > 0.25) parts.push(...spinArrow(cx, cy, 20, 1, COL.red, 1 + streamwise * roll * 3.5));
-    }
-    redraw(g, ...side, ...rollSide,
-      small(16, 64, shear ? 'faster up here' : 'the same at all heights', { soft: true }),
-      ...(shear > 0 ? [small(110, 196, 'a roll of spinning air', { anchor: 'middle', fill: COL.env, bold: true })] : []),
-      ...parts,
+  const [CX, CY] = [268, 134];
+  /** The arrows that go round, at the angle they have got to. */
+  const turning = () => {
+    const strong = Math.min(1, shear / 50);
+    const [along, across] = [Math.sin((turn * Math.PI) / 180), Math.cos((turn * Math.PI) / 180)];
+    if (!shear) return redraw(spin);
+    redraw(spin,
+      whirl(104, 160, 27, 27, 1, COL.env, 3 + strong * 5, run * (1 + shear / 14)),
+      ...(across > 0.25 ? [whirl(CX - 44, CY, 14, 14, -1, COL.env, 2.6 + across * strong * 3.4, -run * 5), whirl(CX + 44, CY, 14, 14, 1, COL.env, 2.6 + across * strong * 3.4, Math.PI + run * 5)] : []),
+      ...(along > 0.25 ? [whirl(CX, CY, 25, 25, -1, COL.red, 3 + along * strong * 5, -run * (2 + along * shear / 14))] : []),
     );
-    const what = shear === 0
+  };
+  const motion = stir(f.node, ctx, (dt) => { run += dt; turning(); }, 3);
+  const paint = () => {
+    const a = (turn * Math.PI) / 180;
+    const [along, strong] = [Math.sin(a), Math.min(1, shear / 50)];
+    // The roll lies square to the way the wind changes with height.
+    const [rx, ry] = [Math.cos(a) * 74, Math.sin(a) * 74];
+    const o: Pt = [352, 86];
+    const high = 14 + shear * 0.42;
+    redraw(g,
+      ...[0, 1, 2].map((k) => gust(12, 200 - k * 56, 34 + (k * shear) / 1.6, 200 - k * 56, INK.ink, 5)),
+      LOOK.soft(12, 72, shear ? 'faster higher up' : 'the same all the way up'),
+      ...(shear ? [LOOK.cream(12, GROUND + 19, 'the wind rolls the air', { color: NIGHT.env }), LOOK.pale(12, GROUND + 35, 'like a pencil under'), LOOK.pale(12, GROUND + 50, 'a hand')] : [LOOK.cream(12, GROUND + 19, 'nothing rolls the air')]),
+      // From above: the roll under the updraft, and the warm air flowing in from the south.
+      ...(shear ? [line(CX - rx, CY - ry, CX + rx, CY + ry, COL.env, 9 + strong * 8, { opacity: 0.34, 'stroke-linecap': 'round' })] : []),
+      svg('circle', { cx: CX, cy: CY, r: 34, fill: tint(COL.parcel, 0.3), stroke: COL.parcel, 'stroke-width': 2 }),
+      LOOK.ink(CX + 26, CY + 84, 'the updraft', { color: orange }),
+      gust(CX, 266, CX, 184, COL.parcel, 7),
+      LOOK.ink(CX + 14, 262, 'warm air flows in', { color: orange }),
+      ...(shear ? [LOOK.ink(turn > 60 ? CX - 14 : 172, turn > 60 ? CY + 68 : CY + (turn ? 62 : 40), 'the roll', { color: violet, anchor: turn > 60 ? 'end' : 'start' })] : []),
+      // Which way the wind blows, low and high.
+      gust(o[0], o[1], o[0] + Math.sin(a) * high, o[1] - Math.cos(a) * high, COL.env, 8),
+      gust(o[0], o[1], o[0], o[1] - 24, INK.ink, 3.4),
+      svg('circle', { cx: o[0], cy: o[1], r: 2.6, fill: INK.ink }),
+      LOOK.ink(352, 104, 'wind low', { anchor: 'middle' }), LOOK.ink(352, 119, 'and high', { anchor: 'middle', color: violet }),
+    );
+    turning();
+    f.readout.textContent = shear === 0
       ? 'The wind is the same at every height: nothing rolls the air over, and nothing spins.'
-      : streamwise < 0.25
+      : along < 0.25
         ? 'The roll lies across the warm inflow. The updraft lifts it in an arch, and its two legs spin opposite ways on either side of the updraft. The storm tends to split in two.'
-        : streamwise > 0.9
+        : along > 0.9
           ? 'The wind turns as it climbs, so the roll lies along the warm inflow, and the updraft swallows it end on. Now the whole updraft spins, anticlockwise: a mesocyclone.'
           : 'The roll lies partly along the inflow: the updraft takes up some of its spin, and begins to turn.';
-    f.readout.textContent = what;
-    if (t.goal === 'spin' && spin >= 30) t.done();
+    if (t.goal === 'spin' && shear * along >= 30) t.done();
   };
   f.controls.append(
-    slider('Wind change near the ground', 0, 60, 5, shear, (v) => `${v} km/h`, (v) => { shear = v; paint(); }, 'ink').node,
-    slider('How far the wind turns with height', 0, 90, 15, turn, (v) => `${v}°`, (v) => { turn = v; paint(); }, 'env').node,
+    slider('Wind change near the ground', 0, 60, 5, shear, (v) => `${v} km/h`, (v) => { shear = v; paint(); motion.wake(); }, 'ink').node,
+    slider('How far the wind turns with height', 0, 90, 15, turn, (v) => `${v}°`, (v) => { turn = v; paint(); motion.wake(); }, 'env').node,
   );
   paint();
   return f.node;
 });
 
-// ---- The skater -----------------------------------------------------------------
+// ---- A supercell from the side ------------------------------------------------------
+// What the reader should work out: where to look. Rain falls at the front, the
+// warm air goes in at the back, and the tornado hangs under that rain-free part.
 
-/** The spin of a column squeezed from 2 km across, where it turns at 5 m/s, to `m` across: the speed at its edge, m/s. */
-export const squeezed = (m: number) => (5 * 2000) / m;
+export const supercellDiagram: FigureFactory = () => {
+  const [W, H, GROUND, BASE] = [400, 318, 268, 200];
+  const d = LOOK.still(W, H, LOOK.dusk);
+  const dark = blend([0, 0, 1, 1], [[0, '#a693c6'], [1, '#5b4a86']]);
+  const funnel = blend([0, 0, 1, 0], [[0, '#7a6a9c'], [0.6, '#b9a9cf'], [1, '#e3d3e0']]);
+  d.svg.append(
+    ...dusklight(W, GROUND), dark.node, funnel.node,
+    rainfall(238, 326, BASE - 4, GROUND, { color: NIGHT.rain, step: 6, slant: -5 }),
+    rainfall(292, 352, 96, GROUND, { color: NIGHT.rain, step: 9, slant: -10, opacity: 0.35 }),
+    tower(158, BASE, 134, 74, 34, 6), heap(256, BASE, 74, 60, 11),
+    heap(196, 74, 30, 26, 4),
+    anvil(194, 66, 96, 398, 58, 26),
+    // The wall cloud, and the tornado under it.
+    svg('path', { d: `M96,${BASE - 3}C110,${BASE + 4} 168,${BASE + 4} 184,${BASE - 3}C178,${BASE + 10} 168,${BASE + 20} 158,${BASE + 20}H116C108,${BASE + 18} 100,${BASE + 8} 96,${BASE - 3}Z`, fill: dark.fill }),
+    svg('path', { d: `M126,${BASE + 18}C130,${BASE + 34} 124,${BASE + 50} 128,${GROUND}H135C135,${BASE + 50} 146,${BASE + 34} 150,${BASE + 18}Z`, fill: funnel.fill }),
+    svg('ellipse', { cx: 131, cy: GROUND, rx: 17, ry: 5, fill: '#8a6a86' }),
+    earth(W, GROUND, H),
+    flow(bend([8, GROUND - 12], [96, GROUND - 14], [142, BASE - 10], 22), NIGHT.parcel, 7, INK.ink), gust(150, BASE - 16, 176, 100, NIGHT.parcel, 9, INK.ink),
+    whirl(163, 150, 40, 12, -1, COL.env, 6, -0.2, INK.cream),
+    flow(bend([52, 112], [66, 158], [92, BASE + 24]), COL.ice, 6, INK.cream),
+    LOOK.cream(8, 96, 'cold air sinks'), LOOK.pale(8, 111, 'at the back', { edge: LOOK.dusk[0] }),
+    LOOK.cream(8, GROUND - 47, 'warm,', { color: NIGHT.parcel }), LOOK.cream(8, GROUND - 32, 'damp air in', { color: NIGHT.parcel }),
+    LOOK.ink(212, 140, 'the updraft', { edge: '#f1dfe8' }), LOOK.ink(212, 155, 'turns', { edge: '#f1dfe8' }),
+    LOOK.cream(192, BASE + 21, 'wall cloud', { edge: LOOK.dusk[1] }), line(188, BASE + 16, 166, BASE + 12, INK.cream, 1.2),
+    LOOK.cream(131, GROUND + 17, 'tornado', { anchor: 'middle' }), LOOK.cream(282, GROUND + 17, 'rain and hail', { anchor: 'middle', color: NIGHT.rain }),
+    LOOK.pale(12, H - 10, 'back of the storm'), LOOK.pale(388, H - 10, 'front', { anchor: 'end' }),
+    gust(196, H - 14, 262, H - 14, INK.cream, 5, INK.ink), LOOK.cream(190, H - 10, 'it moves', { anchor: 'end' }),
+    LOOK.cream(196, 28, 'top pushed up by the updraft', { anchor: 'middle' }), LOOK.cream(388, 50, 'anvil', { anchor: 'end' }),
+  );
+  return { node: d.node };
+};
+
+// ---- The hook on the radar ---------------------------------------------------------
+// What the reader should work out: the clear notch inside the hook is the
+// updraft, so the danger is at the hook's tip and not in the heaviest rain.
+
+export const hookEchoDiagram: FigureFactory = () => {
+  const [W, H, MAPH] = [400, 300, 246];
+  const d = LOOK.still(W, H, LOOK.dusk);
+  const [cx, cy] = [254, 104];
+  const [hx, hy] = [cx - 50, cy + 50];
+  // The storm's echo: a broad blob of rain to the northeast, and a hook of rain wrapped round the rotating updraft at its southwest corner.
+  const dbz = (x: number, y: number) => {
+    const [dx, dy] = [(x - cx) / 84, (y - cy) / 55];
+    const body = 62 - 30 * (dx * dx + dy * dy);
+    const r = Math.hypot(x - hx, y - hy);
+    const ang = Math.atan2(y - hy, x - hx);
+    const onArc = ang > -0.6 && ang < 2.6 ? Math.exp(-(((r - 30) / 10) ** 2)) : 0;
+    const notch = Math.exp(-((r / 18) ** 2));
+    return Math.max(body - 40 * notch, 56 * onArc - 60 * notch);
+  };
+  const note = (x: number, y: number, name: string, sub: string[], at: Pt, color: string = INK.cream) => [
+    svg('path', { d: `M${at.join(',')}L${x + 2},${y - 5}`, stroke: INK.cream, 'stroke-width': 1.3 }), svg('circle', { cx: at[0], cy: at[1], r: 2.8, fill: INK.cream }),
+    LOOK.cream(x, y, name, { anchor: 'end', color }), ...sub.map((s, i) => LOOK.pale(x, y + 15 + i * 15, s, { anchor: 'end' })),
+  ];
+  d.svg.append(
+    svg('rect', { x: 0, y: 0, width: W, height: MAPH, fill: '#1d1744', opacity: 0.5 }),
+    ...[60, 120, 180].map((r) => svg('circle', { cx: hx, cy: hy, r, fill: 'none', stroke: INK.pale, 'stroke-width': 0.8, opacity: 0.22 })),
+    radarImage(40, 10, 360, 232, 4, dbz),
+    whirl(hx, hy, 13, 13, -1, '#ffffff', 4, 0.3, INK.ink),
+    ...note(140, 128, 'the updraft,', ['turning, rain-free:', 'any tornado here'], [hx - 10, hy - 6]),
+    ...note(140, 204, 'the hook', ['rain wrapped round', 'the updraft'], [hx - 4, hy + 32]),
+    LOOK.ink(cx + 26, cy - 4, 'heavy rain', { anchor: 'middle', color: '#ffffff', edge: '#4a0c18' }), LOOK.ink(cx + 26, cy + 12, 'and hail', { anchor: 'middle', color: '#ffffff', edge: '#4a0c18' }),
+    gust(374, 236, 374, 206, INK.cream, 4, INK.ink), LOOK.cream(374, 196, 'N', { anchor: 'middle' }),
+    svg('rect', { x: 0, y: MAPH, width: W, height: H - MAPH, fill: COL.ground }),
+    radarScale(14, MAPH + 21, 372),
+  );
+  return { node: d.node };
+};
+
+// ---- Rated by the damage -------------------------------------------------------------
+// What the reader should work out: the rating is read off the wreckage, and
+// the wind is only what engineers reckon could have done it.
 
 /** The Enhanced Fujita scale: estimated gust speeds, m/s, from the damage. */
 export const EF: [string, number, string][] = [
@@ -109,7 +175,7 @@ export const EF: [string, number, string][] = [
   ['EF1', 38, 'roofs peeled, mobile homes overturned'],
   ['EF2', 50, 'roofs off, big trees snapped'],
   ['EF3', 61, 'walls down, trains overturned'],
-  ['EF4', 75, 'houses levelled'],
+  ['EF4', 75, 'houses leveled'],
   ['EF5', 90, 'houses swept off their foundations'],
 ];
 export function efRating(ms: number): string | null {
@@ -118,161 +184,29 @@ export function efRating(ms: number): string | null {
   return out;
 }
 
-const SKATE_GUESSES = ['Spins at the same speed', 'Spins twice as fast', 'Spins four times as fast'] as const;
-const SKATE_RIGHT = 1;
-
-export const skaterFigure = figure(['tornado'], (_ctx, t) => {
-  const W = 400;
-  const H = 220;
-  const f = frame(W, H, 3);
-  let width = 2000;
-  const g = svg('g');
-  f.svg.append(svg('rect', { x: 0, y: 0, width: W, height: H, fill: COL.sky }), svg('rect', { x: 0, y: 196, width: W, height: 24, fill: FIELD }), g);
-  const paint = () => {
-    const v = squeezed(width);
-    const px = 14 + (Math.log(width / 100) / Math.log(20)) * 110;
-    const rating = efRating(v);
-    // The column from the side: from the cloud base down to the ground, as wide as it is.
-    const base = 40;
-    const funnel = svg('path', { d: `M${160 - px},${base} C${160 - px * 0.7},${110} ${160 - px * 0.6},${170} ${160 - px * 0.55},196 L${160 + px * 0.55},196 C${160 + px * 0.6},${170} ${160 + px * 0.7},${110} ${160 + px},${base} Z`, fill: tint(COL.cloudShade, 0.6), stroke: COL.soft, 'stroke-width': 1 });
-    const rings = [70, 120, 170].flatMap((y) => spinArrow(160, y, px * (0.75 - (y - 70) / 900), 1, COL.red, 1 + Math.min(4, v / 25), 6));
-    redraw(g,
-      svg('rect', { x: 0, y: 20, width: 320, height: 22, fill: '#8e8aa3' }),
-      funnel,
-      ...rings,
-      note(310, 80, `${Math.round(width).toLocaleString()} m across`, { bold: true }),
-      note(310, 100, `${Math.round(v)} m/s`, { bold: true, fill: COL.red }),
-      note(310, 116, `(${Math.round(v * 3.6)} km/h)`, { soft: true }),
-      note(310, 140, rating ? `${rating}-strength` : 'a breeze', { bold: true }),
-    );
-    if (asking) {
-      f.readout.textContent = 'A spinning column under the storm, 2 km across, turning slowly: 5 m/s at its edge. The updraft stretches it upward, and squeezes it to half as wide. It…';
-      return;
-    }
-    const verdict = pick.picked() < 0 || width !== 1000 ? '' : pick.picked() === SKATE_RIGHT ? 'As you guessed. ' : 'Not what you guessed. ';
-    if (verdict) pick.mark(SKATE_RIGHT);
-    f.readout.textContent = `${verdict}Half as wide, twice as fast: a column squeezed thin keeps its spin, like a skater pulling in her arms. ${width <= 200 ? `At ${Math.round(width)} m across, the edge is moving at ${Math.round(v)} m/s: a tornado, ${rating ? `with ${rating} winds` : ''}. Near the ground, friction drags some of that back.` : `At ${Math.round(width).toLocaleString()} m across, ${Math.round(v)} m/s.`}`;
-    if (t.goal === 'tornado' && !asking && v >= 50) t.done();
-  };
-  let asking = t.goal === 'tornado';
-  const widthS = slider('Width of the spinning column', 100, 2000, 50, width, (v) => `${v.toLocaleString()} m`, (v) => { width = v; paint(); }, 'env');
-  const pick = choices(SKATE_GUESSES, () => (markIt.disabled = false));
-  const markIt = lockIn('Squeeze it', () => {
-    asking = false;
-    t.keep(pick.picked());
-    pick.freeze(true);
-    markIt.hidden = true;
-    lock([widthS], false);
-    width = 1000;
-    widthS.set(1000);
-    paint();
-  });
-  markIt.disabled = true;
-  if (asking) f.controls.append(el('div.fig-guess', {}, pick.node, markIt));
-  f.controls.append(widthS.node);
-  lock([widthS], asking);
-  if (asking && typeof t.kept === 'number' && SKATE_GUESSES[t.kept]) {
-    pick.pick(t.kept);
-    markIt.click();
-  }
-  paint();
-  return f.node;
-});
-
-// ---- A supercell from the side ------------------------------------------------------
-
-export const supercellDiagram: FigureFactory = () => {
-  const W = 400;
-  const H = 260;
-  const d = still(W, H);
-  const ground = 236;
-  const base = 176;
-  d.svg.append(
-    svg('rect', { x: 0, y: 0, width: W, height: ground, fill: COL.sky }),
-    svg('rect', { x: 0, y: ground, width: W, height: H - ground, fill: FIELD }),
-    // The anvil, blown off downwind (east, to the right), and the overshooting top.
-    svg('path', { d: `M110,44 Q230,20 396,34 L396,52 Q250,46 150,64 Z`, fill: '#f4f2f8', stroke: COL.cloudShade }),
-    svg('path', { d: `M80,${base} C70,120 100,50 150,40 C160,22 190,22 196,40 C240,52 260,120 270,${base} Z`, fill: '#ffffff', stroke: COL.cloudShade }),
-    // Rain and hail under the forward part.
-    ...Array.from({ length: 12 }, (_, i) => line(214 + i * 6, base + 2, 210 + i * 6, ground - 2, COL.rain, 1.4)),
-    // The wall cloud and the tornado under the rain-free base.
-    svg('path', { d: `M100,${base} L150,${base} L146,${base + 16} L104,${base + 16} Z`, fill: '#cfcadb', stroke: COL.cloudShade }),
-    svg('path', { d: `M122,${base + 16} C124,${base + 30} 120,${base + 46} 124,${ground} L130,${ground} C130,${base + 46} 132,${base + 30} 130,${base + 16} Z`, fill: '#8e8aa3' }),
-    arrow(20, ground - 10, 92, ground - 24, COL.parcel, 2.5),
-    small(8, ground - 30, 'warm, damp air in', { fill: COL.warmInk, bold: true }),
-    arrow(126, 120, 126, 60, COL.parcel, 3),
-    ...[1].map(() => svg('ellipse', { cx: 126, cy: 110, rx: 24, ry: 7, fill: 'none', stroke: COL.red, 'stroke-width': 2 })),
-    small(152, 108, 'rotating updraft', { fill: COL.red, bold: true, halo: '#fff' }),
-    arrow(72, 100, 92, base - 6, COL.cold, 2),
-    small(8, 92, 'rear downdraft', { fill: COL.coldInk, bold: true }),
-    small(126, base + 12, 'wall cloud', { anchor: 'middle', bold: true }),
-    small(127, ground + 16, 'tornado', { fill: '#fff', bold: true, anchor: 'middle' }),
-    small(244, ground + 16, 'rain and hail', { fill: '#fff', bold: true, anchor: 'middle' }),
-    small(176, 30, 'overshooting top', { anchor: 'middle', soft: true }),
-    small(300, 26, 'anvil', { soft: true }),
-    arrow(330, 90, 390, 90, COL.ink, 1.6),
-    small(330, 84, 'storm moves', { soft: true }),
-  );
-  return { node: d.node };
-};
-
-// ---- The hook on the radar ---------------------------------------------------------
-
-export const hookEchoDiagram: FigureFactory = () => {
-  const W = 400;
-  const H = 250;
-  const d = still(W, H);
-  const cx = 210;
-  const cy = 120;
-  // The storm's echo: a broad blob of rain to the north-east, and a hook of rain wrapped round the rotating updraft at its south-west corner.
-  const dbz = (x: number, y: number) => {
-    const dx = (x - cx) / 80;
-    const dy = (y - cy) / 55;
-    const body = 62 - 30 * (dx * dx + dy * dy);
-    // The hook: an arc round a point south-west of the core.
-    const hx = cx - 50;
-    const hy = cy + 46;
-    const r = Math.hypot(x - hx, y - hy);
-    const ang = Math.atan2(y - hy, x - hx);
-    const onArc = ang > -0.6 && ang < 2.6 ? Math.exp(-(((r - 30) / 10) ** 2)) : 0;
-    const notch = Math.exp(-((r / 18) ** 2));
-    return Math.max(body - 40 * notch, 56 * onArc - 60 * notch);
-  };
-  d.svg.append(
-    svg('rect', { x: 0, y: 0, width: W, height: H, fill: '#2a2547' }),
-    radarImage(20, 10, 360, 200, 4, dbz),
-    svg('circle', { cx: cx - 50, cy: cy + 46, r: 7, fill: 'none', stroke: '#fff', 'stroke-width': 2 }),
-    small(cx - 62, cy + 80, 'the hook: rain wrapped', { halo: '#2a2547', fill: '#fff', anchor: 'end', bold: true }),
-    small(cx - 62, cy + 92, 'round the rotating updraft', { halo: '#2a2547', fill: '#fff', anchor: 'end', bold: true }),
-    small(cx - 38, cy + 50, 'tornado here', { halo: '#2a2547', fill: '#fff' }),
-    small(cx + 70, cy - 64, 'heavy rain and hail', { halo: '#2a2547', fill: '#fff' }),
-    radarKey(30, 228, 340),
-  );
-  return { node: d.node };
-};
-
-// ---- Rated by the damage -------------------------------------------------------------
-
 export const efScaleDiagram: FigureFactory = () => {
-  const W = 400;
-  const H = 210;
-  const d = still(W, H);
-  const barX = 112;
-  const barW = (ms: number) => ms * 1.3;
+  const [W, H] = [400, 300];
+  const d = LOOK.still(W, H);
+  const x0 = 64;
+  const X = (ms: number) => x0 + (ms / 115) * 324;
   d.svg.append(
-    svg('rect', { x: 0, y: 0, width: W, height: H, fill: COL.paper }),
+    bands(W, H), LOOK.ink(12, 24, 'Strongest gust, km/h, judged from the damage', { as: 'title' }),
+    line(x0, 36, x0, H - 34, INK.ink, 1.3),
     ...EF.flatMap(([name, from, damage], i) => {
-      const y = 14 + i * 30;
-      const to = EF[i + 1]?.[1] ?? 120;
+      const y = 42 + i * 36;
+      const to = EF[i + 1]?.[1];
+      const color = ['#f6cdbd', '#efa88f', '#e6876c', '#d9654c', '#bf4532', '#96291f'][i];
+      const kmh = `${Math.round(from * 3.6)}${to ? `–${Math.round(to * 3.6) - 1}` : '+'}`;
       return [
-        label(42, y + 14, name, { anchor: 'end', bold: true }),
-        small(50, y + 14, `${Math.round(from * 3.6)}${EF[i + 1] ? `–${Math.round(to * 3.6) - 1}` : '+'}`, { bold: true }),
-        svg('rect', { x: barX, y, width: barW(from), height: 20, rx: 3, fill: tint(COL.red, 0.25 + i * 0.13) }),
-        small(barX + barW(from) + 4, y + 14, damage, { soft: true }),
+        LOOK.ink(x0 - 10, y + 19, name, { as: 'title', anchor: 'end' }),
+        svg('rect', { x: x0, y, width: X(from) - x0, height: 14, fill: color }),
+        // The stretch of speeds that gets this rating.
+        svg('rect', { x: X(from), y, width: X(to ?? 108) - X(from), height: 14, fill: color, opacity: 0.45 }),
+        LOOK.ink(X(to ?? 108) + (i === 5 ? -6 : 7), y + 12, kmh, i === 5 ? { anchor: 'end' } : {}),
+        LOOK.soft(x0 + 6, y + 28, damage, { color: INK.ink }),
       ];
     }),
-    note(4, H - 6, 'Gusts in km/h, estimated from the damage, never measured.', { soft: true }),
+    LOOK.soft(12, H - 12, 'Estimated from the wreckage, never measured.'),
   );
   return { node: d.node };
 };
-

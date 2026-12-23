@@ -82,7 +82,7 @@
         {
           "type": "interactive_diagram",
           "id": "orphan-tsunami",
-          "caption": "The North Pacific, with a tsunami spreading from the Cascadia margin. The travel times come from the depth of the ocean.",
+          "caption": "The North Pacific, with a tsunami spreading from the Cascadia margin. The travel times come from the depth of the ocean; a white line marks every 2 hours.",
           "task": "Play the hours until the wave reaches Japan",
           "goal": "crossed",
           "aspect_ratio": 1.2

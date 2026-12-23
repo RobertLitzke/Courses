@@ -3,12 +3,14 @@
 // renewed at neap tides; a salt wedge in a river mouth; the drain at the locks.
 
 import { svg } from 'didactics/dom';
-import { arrow, line, redraw, small, still, type P } from 'didactics/draw';
+import { arrow, redraw } from 'didactics/draw';
 import { length } from 'didactics/units';
 import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
 import { boundary, H as ART_H, paintSound, SEA, settles, W as ART_W, Y } from './estuary-art';
-import { COL, figure, frame, player, slider, tint, wrapped } from './kit';
-import { INK, LOOK, NIGHT } from './look';
+import { locksStill, slicksStill } from './estuary-stills';
+import { figure, frame, player, slider } from './kit';
+import { hachures, INK, LOOK, NIGHT, type Pt } from './look';
+import { box, rule, run, soil } from './pieces';
 
 // ---- Salt and density ----------------------------------------------------------------------
 
@@ -239,44 +241,50 @@ export function wedgeLength(q: number): number {
   return Math.max(0, Math.min(WEDGE.reach, L));
 }
 
+// What it is for: work out that the river and the salt push against each other
+// along the bed, so a low river lets the salt run miles up the channel.
 export const wedgeFigure = figure(['pushed'], (ctx, t) => {
   const units = ctx.save.units;
-  const f = frame(W, 212, 2);
+  const H = 214;
+  const f = LOOK.frame(W, H, 2, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
+  const { cream, pale } = LOOK;
+  const edge = { edge: '#0c3a49' };
   let q = 40;
   let sawFar = false;
   let sawNear = false;
-  const x0 = 30;
-  const xw = 360;
+  const [x0, xw, top, bed] = [34, 352, 46, 150];
   const X = (m: number) => x0 + (m / 14000) * xw;
-  const top = 50;
-  const bed = 150;
+  // The bed: flat to 12 km, then rising to the river.
+  const floor = (x: number) => bed - Math.max(0, (x - X(12000)) / (W - X(12000))) * 74;
+  const start = wedgeLength(q);
   const paint = () => {
     const L = wedgeLength(q);
     const F = froude(q);
     const mouthTop = top + (bed - top) * Math.min(0.85, F ** (2 / 3) + 0.15);
-    const iface: P[] = [];
-    for (let k = 0; k <= 40; k++) {
-      const m = (L * k) / 40;
-      const frac = L > 0 ? (1 - m / L) ** 0.45 : 0;
-      iface.push([X(m), bed - (bed - mouthTop) * frac]);
-    }
-    const wedge = `M${X(0)},${bed} ` + iface.map((p) => `L${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ') + ` L${X(L)},${bed} Z`;
-    const aw = 1.5 + Math.log10(q) * 1.5;
+    const iface: Pt[] = [];
+    for (let k = 0; k <= 40; k++) iface.push([X((L * k) / 40), bed - (bed - mouthTop) * (1 - k / 40) ** 0.45]);
+    const river: Pt[] = [[x0, top], [W, top]];
+    const long = 20 + Math.log10(q) * 26;
     redraw(g,
-      svg('rect', { x: 0, y: top, width: x0, height: bed - top + 10, fill: tint(COL.salt, 0.5) }),
-      svg('rect', { x: x0, y: top, width: xw, height: bed - top, fill: tint(COL.water, 0.35) }),
-      svg('path', { d: wedge, fill: tint(COL.salt, 0.7) }),
-      svg('path', { d: `M${x0},${bed} L${X(12000)},${bed} L${X(14000)},${top + 30} L${X(14000)},${bed + 20} L${x0},${bed + 20} Z`, fill: COL.rock }),
-      line(0, top, W, top, COL.salt, 1.5),
-      small(10, top - 8, 'the Sound', { bold: true, fill: COL.salt }),
-      small(X(14000) - 8, top - 8, 'river', { bold: true, fill: COL.water, anchor: 'end' }),
-      arrow(X(11000), top + 12, X(11000) - 30 - aw * 8, top + 12, COL.flow, aw),
-      small(X(11000) - 34 - aw * 8, top + 16, `${Math.round(q)} m³/s`, { anchor: 'end', fill: COL.flow, bold: true }),
-      ...(L > 1500 ? [small((X(0) + X(L)) / 2, bed - 8, 'salt wedge', { anchor: 'middle', bold: true, fill: COL.paper })] : []),
-      ...(L > 0 ? [line(X(L), bed + 2, X(L), bed + 22, COL.paper, 2), small(Math.max(X(L), x0 + 20), bed + 34, `toe, ${length(L, units)}`, { anchor: 'middle', bold: true, fill: COL.salt, halo: COL.paper })] : []),
-      ...[0, 4000, 8000, 12000].map((m) => small(X(m), 206, m ? length(m, units) : 'mouth', { anchor: 'middle', soft: true })),
+      // The river on top in fresh blue, the Sound and its wedge under it in the darker salt.
+      svg('path', { d: `M${x0},${top}H${W}V${floor(W)}L${X(12000)},${bed}H${x0}Z`, fill: NIGHT.water, opacity: 0.42 }),
+      svg('path', { d: `M${x0},${top + 34}H${W}V${floor(W)}L${X(12000)},${bed}H${x0}Z`, fill: NIGHT.water, opacity: 0.12 }),
+      box(0, top, x0, bed - top, '#1f7c84'), ...(L > 0 ? [box(0, mouthTop, x0 + 0.5, bed - mouthTop, '#0f6470'), run([[0, mouthTop], [x0, mouthTop]], NIGHT.salt, 2.4)] : []),
+      ...(L > 0 ? [svg('path', { d: `M${x0},${bed}L${iface.map((p) => p.map((v) => v.toFixed(1)).join(',')).join('L')}L${X(L)},${bed}Z`, fill: '#0f6470' }), run([...iface, [X(L), bed]], NIGHT.salt, 2.4)] : []),
+      ...soil((x) => Math.min(bed, floor(x)), 0, W, H, { fill: '#33545a' }).slice(0, 1),
+      hachures(floor, 4, W - 4, { color: INK.pale, every: 7, long: 9 }),
+      run([[0, bed], [X(12000), bed], [W, floor(W)]], INK.cream, 1.2),
+      run(river, '#e3f4f2', 1.6), rule(0, top, x0, top, '#e3f4f2', 1.6),
+      cream(8, top - 10, 'the Sound', { color: NIGHT.salt }), cream(392, top - 10, 'river', { anchor: 'end', color: NIGHT.water }),
+      arrow(376, top + 16, 376 - long, top + 16, NIGHT.flow, 1.6 + Math.log10(q) * 0.7),
+      cream(376 - long - 7, top + 20, `${Math.round(q)} m³/s`, { anchor: 'end', color: NIGHT.flow, ...edge }),
+      ...(L > 2600 ? [cream((X(0) + X(L * 0.8)) / 2, bed - 12, 'salt wedge', { anchor: 'middle' })] : []),
+      ...(L > 0 && Math.abs(L - start) > 300 ? [rule(X(start), bed - 24, X(start), bed + 9, INK.pale, 1.2, { 'stroke-dasharray': '3 3' }), pale(X(start) - 5, bed - 12, 'at 40 m³/s', { anchor: 'end', ...edge })] : []),
+      ...(L > 0 ? [svg('path', { d: `M${X(L)},${bed + 3}l-5,9h10z`, fill: NIGHT.salt }), cream(Math.min(330, Math.max(X(L), x0 + 42)), bed + 27, `toe, ${length(L, units)} up`, { anchor: 'middle', color: NIGHT.salt, edge: '#33545a' })] : [cream(x0 + 4, bed + 27, 'no salt in the channel', { color: NIGHT.salt, edge: '#33545a' })]),
+      rule(x0, 188, X(12000), 188, INK.pale, 0.8),
+      ...[0, 4000, 8000, 12000].flatMap((m) => [rule(X(m), 188, X(m), 193, INK.pale, 1), pale(X(m), 206, m ? length(m, units) : 'mouth', { anchor: 'middle' })]),
     );
     if (L >= 6000) sawFar = true;
     if (L <= 1000) sawNear = true;
@@ -290,82 +298,6 @@ export const wedgeFigure = figure(['pushed'], (ctx, t) => {
   paint();
   return f.node;
 });
-
-// ---- The drain at the locks (still) -------------------------------------------------------------
-
-export const locksStill = () => {
-  const s = still(W, 210);
-  const lake = 50;
-  const sound = 80;
-  const bed = 150;
-  const pipeY = bed + 26;
-  const pipe = `M308,${bed + 14} L308,${pipeY} L80,${pipeY} L80,${bed}`;
-  s.svg.append(
-    svg('rect', { x: 0, y: sound, width: 150, height: bed - sound, fill: tint(COL.salt, 0.5) }),
-    svg('rect', { x: 150, y: 30, width: 70, height: bed - 30 + 10, fill: COL.works, opacity: 0.85 }),
-    svg('rect', { x: 162, y: lake, width: 46, height: bed - lake, fill: tint(COL.salt, 0.45) }),
-    svg('rect', { x: 220, y: lake, width: 180, height: bed - lake, fill: tint(COL.water, 0.35) }),
-    svg('path', { d: `M220,${bed} L220,${bed - 12} C250,${bed - 12} 270,${bed - 5} 300,${bed - 3} L300,${bed} Z`, fill: tint(COL.salt, 0.7) }),
-    svg('rect', { x: 0, y: bed, width: W, height: 60, fill: COL.rock }),
-    svg('path', { d: pipe, fill: 'none', stroke: COL.works, 'stroke-width': 9, 'stroke-linejoin': 'round' }),
-    svg('path', { d: pipe, fill: 'none', stroke: tint(COL.salt, 0.9), 'stroke-width': 4, 'stroke-linejoin': 'round' }),
-    svg('rect', { x: 298, y: bed, width: 20, height: 14, fill: tint(COL.salt, 0.8), stroke: COL.works, 'stroke-width': 2 }),
-    arrow(140, pipeY, 100, pipeY, COL.paper, 2),
-    line(0, sound, 150, sound, COL.salt, 1.5),
-    line(220, lake, W, lake, COL.water, 1.5),
-    small(10, sound - 8, 'Salmon Bay, the Sound', { bold: true, fill: COL.salt }),
-    small(185, 24, 'the large lock', { anchor: 'middle', bold: true, fill: COL.works }),
-    small(W - 12, lake - 8, 'ship canal, toward Lake Union', { anchor: 'end', bold: true, fill: COL.water }),
-    ...wrapped(232, bed - 52, 'salt water let out with each opening slides along the bottom', 34, { fill: COL.salt }),
-    small(324, bed + 12, 'drain', { bold: true, fill: COL.paper }),
-    small(200, pipeY + 20, 'salt water returned below the locks', { anchor: 'middle', bold: true, fill: COL.paper }),
-  );
-  return { node: s.node };
-};
-
-// ---- Internal waves and slicks (still) --------------------------------------------------------
-
-export const slicksStill = () => {
-  const s = still(W, 190);
-  const sea = 40;
-  const mid = 110;
-  const wave = (x: number) => mid + 22 * Math.sin(((x - 20) / 180) * 2 * Math.PI);
-  const pts: P[] = [];
-  for (let x = 0; x <= W; x += 4) pts.push([x, wave(x)]);
-  const iface = pts.map((p) => p.join(',')).join(' ');
-  // Slicks sit where the surface water converges: just ahead of each trough, for a wave travelling right.
-  const slickAt = [110, 290];
-  const parts: SVGElement[] = [
-    svg('rect', { x: 0, y: sea, width: W, height: 150, fill: tint(COL.salt, 0.5) }),
-    svg('polygon', { points: `0,${sea} ${iface} ${W},${sea}`, fill: tint(COL.water, 0.4) }),
-    svg('polyline', { points: iface, fill: 'none', stroke: COL.salt, 'stroke-width': 2 }),
-    line(0, sea, W, sea, COL.salt, 1.5),
-  ];
-  // Ripples everywhere except over the slicks.
-  for (let x = 8; x < W; x += 12) {
-    if (slickAt.some((c) => Math.abs(x - c) < 24)) continue;
-    parts.push(svg('path', { d: `M${x},${sea} q3,-4 6,0`, fill: 'none', stroke: COL.salt, 'stroke-width': 1.2 }));
-  }
-  for (const c of slickAt) {
-    parts.push(
-      svg('rect', { x: c - 24, y: sea - 3, width: 48, height: 4, rx: 2, fill: COL.paper, stroke: COL.soft, 'stroke-width': 0.8 }),
-      arrow(c - 52, sea + 9, c - 28, sea + 9, COL.flow, 1.5),
-      arrow(c + 52, sea + 9, c + 28, sea + 9, COL.flow, 1.5),
-      small(c, sea - 10, 'slick', { anchor: 'middle', bold: true }),
-    );
-  }
-  parts.push(
-    small(W - 12, 16, 'ripples elsewhere', { anchor: 'end', soft: true }),
-    small(10, 16, 'surface water squeezed together under each slick', { fill: COL.flow }),
-    small(10, sea + 26, 'fresher layer', { bold: true, fill: COL.salt }),
-    small(10, 176, 'salty layer', { bold: true, fill: COL.paper }),
-    small(W - 12, wave(W - 12) + 22, 'internal wave on the boundary', { anchor: 'end', bold: true, fill: COL.paper }),
-    arrow(300, 160, 360, 160, COL.ink, 1.5),
-    small(296, 164, 'travels', { anchor: 'end', fill: COL.paper }),
-  );
-  s.svg.append(...parts);
-  return { node: s.node };
-};
 
 export const figures = {
   'estuary-sill': sillFigure,

@@ -2,8 +2,9 @@
 // the Earth goes round the Sun, by an angle that shrinks with distance.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, sig, slider } from './kit';
+import { line, redraw } from 'didactics/draw';
+import { sky, tip, wedge } from './atlas';
+import { COL, figure, guessFirst, sig, slider } from './kit';
 import { BRASS, edge, GOLD, INKS, LOOK, orb, plate, starMark, sunHalo } from './look';
 
 const W = 400;
@@ -119,51 +120,53 @@ export const BRADLEY = 20.5;
 /** The telescope's tilt, arcseconds, if light is `ratio` times as fast as the Earth. */
 export const tilt = (ratio: number) => (Math.atan(1 / ratio) * 180 * 3600) / Math.PI;
 
+// What it is for: working out light's speed from a tilt: the faster light is
+// than the Earth, the less a telescope must lean to keep the light in its tube.
 export const aberrationFigure = figure(['speed'], (_ctx, t) => {
-  const H = 260;
-  const f = frame(W, H, 3);
+  const H = 290;
+  const f = LOOK.frame(W, H, 7, LOOK.dusk);
   const g = svg('g');
-  f.svg.append(g);
+  const [x, top, L] = [112, 56, 156];
+  const [cx, cy, PER] = [302, 140, 2.2];
+  f.svg.append(
+    sky(W, H, 7, 16), svg('clipPath', { id: 'tube-room' }, svg('rect', { x: 0, y: 34, width: 204, height: H - 34 })),
+    LOOK.cream(14, 24, 'A telescope, carried right', { as: 'title' }), LOOK.cream(386, 24, 'A star’s year', { as: 'title', anchor: 'end' }),
+    line(14, 226, 190, 226, LOOK.lit(COL.earth), 3),
+    line(14, 246, 60, 246, INKS.cream, 1.6), tip(66, 246, 0, INKS.cream), LOOK.cream(74, 250, 'the Earth moves'),
+    svg('circle', { cx, cy, r: BRADLEY * PER, fill: 'none', stroke: INKS.cream, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }),
+    line(286, 246, 304, 246, INKS.cream, 1.4, { 'stroke-dasharray': '5 4' }), LOOK.cream(310, 250, 'Bradley’s'), LOOK.pale(386, 266, `radius ${BRADLEY}″`, { anchor: 'end' }), g,
+  );
   /** log10 of light's speed over the Earth's. */
   let lg = 0.3;
   const paint = () => {
     const ratio = 10 ** lg;
     const arcsec = tilt(ratio);
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.sky })];
-    // Strobe: the telescope at three moments as it moves right, and one packet of light falling straight down through it.
-    const L = 150;
-    const top = 50;
-    const bottom = top + L;
-    const drift = L / ratio; // how far the Earth moves while light falls the tube's length
-    const xl = 150; // where the light falls
-    for (let k = 0; k <= 2; k++) {
-      const moved = (drift * k) / 2;
-      const op = k === 2 ? 1 : 0.35;
-      // The tube at this moment, its top leaning forward into the motion; the light on its axis.
-      parts.push(svg('line', { x1: xl + moved, y1: top, x2: xl - drift + moved, y2: bottom, stroke: '#cfd6ea', 'stroke-width': 12, 'stroke-linecap': 'round', opacity: op * 0.5 }));
-      parts.push(svg('circle', { cx: xl, cy: top + (L * k) / 2, r: 4, fill: COL.light, opacity: op }));
-    }
-    const x0 = xl - drift;
-    parts.push(
-      line(x0 + drift, 20, x0 + drift, bottom + 20, COL.light, 1, { 'stroke-dasharray': '2 4' }),
-      small(xl - 6, 30, 'starlight falls straight down', { fill: COL.light, anchor: 'end' }),
-      svg('path', { d: `M${x0 + drift + 30},${bottom + 26}h50l-6,-4m6,4l-6,4`, fill: 'none', stroke: '#fff', 'stroke-width': 1.5 }),
-      small(x0 + drift + 30, bottom + 42, 'the Earth moves', { fill: '#fff' }),
+    const say = arcsec >= 3600 ? `${(arcsec / 3600).toFixed(1)}°` : `${arcsec >= 100 ? Math.round(arcsec).toLocaleString('en-US') : arcsec.toFixed(1)}″`;
+    // The telescope at three moments as it moves right, and one packet of light falling straight down through it.
+    const drift = L / ratio;
+    const lean = (tilt(ratio) / 3600 * Math.PI) / 180;
+    const [wx, wy] = [9 * Math.cos(lean), 9 * Math.sin(lean)];
+    const tube = (k: number) => {
+      const [tx, bx] = [x + (drift * k) / 2, x - drift + (drift * k) / 2];
+      const on = k === 2;
+      return [
+        svg('path', { d: `M${tx - wx},${top - wy}L${bx - wx},${top + L - wy}L${bx + wx},${top + L + wy}L${tx + wx},${top + wy}`, fill: INKS.pale, 'fill-opacity': on ? 0.2 : 0.06, stroke: INKS.cream, 'stroke-width': on ? 1.8 : 1, opacity: on ? 1 : 0.5 }),
+        svg('ellipse', { cx: tx, cy: top, rx: 9, ry: 2.6, transform: `rotate(${(lean * 180) / Math.PI} ${tx} ${top})`, fill: 'none', stroke: INKS.cream, 'stroke-width': on ? 1.8 : 1, opacity: on ? 1 : 0.5 }),
+      ];
+    };
+    const light = [0, 1, 2].flatMap((k) => [10, 6].map((r) => svg('circle', { cx: x, cy: top + (L * k) / 2, r, fill: GOLD, opacity: r === 6 ? (k === 2 ? 1 : 0.65) : 0.2 })));
+    const r = Math.min(76, arcsec * PER);
+    const off = arcsec * PER > 76;
+    redraw(g,
+      svg('g', { 'clip-path': 'url(#tube-room)' },
+        ...[0, 1, 2].flatMap(tube), line(x, 36, x, top + L + 14, GOLD, 1.4, { 'stroke-dasharray': '3 4' }),
+        ...(arcsec > 3600 ? [wedge(x, top + L, 60, 0, (lean * 180) / Math.PI, GOLD, 0.35)] : []), ...light),
+      LOOK.cream(14, 52, 'starlight', { color: GOLD }), LOOK.cream(14, 67, 'falls', { color: GOLD }),
+      LOOK.cream(14, 274, `it must lean ${say}`, { color: GOLD }),
+      svg('circle', { cx, cy, r, fill: GOLD, 'fill-opacity': 0.08, stroke: GOLD, 'stroke-width': off ? 1.4 : 2.4, ...(off ? { opacity: 0.6 } : {}) }),
+      svg('circle', { cx, cy, r: 2.6, fill: INKS.cream }),
+      LOOK.cream(cx, 47, off ? `radius ${say}, off the scale` : `radius ${say}`, { anchor: 'middle', color: GOLD }),
     );
-    // The star's little yearly circle, to scale in arcseconds, against Bradley's.
-    const ccx = 320;
-    const ccy = 120;
-    const PER = 2.2; // px per arcsecond
-    const r = Math.min(70, arcsec * PER);
-    parts.push(
-      svg('circle', { cx: ccx, cy: ccy, r: BRADLEY * PER, fill: 'none', stroke: '#fff', 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0.7 }),
-      svg('circle', { cx: ccx, cy: ccy, r, fill: 'none', stroke: COL.light, 'stroke-width': 2 }),
-      svg('circle', { cx: ccx, cy: ccy, r: 2, fill: '#fff' }),
-      ...(arcsec * PER > 70 ? [small(ccx, ccy - 76, `radius ${arcsec >= 3600 ? `${(arcsec / 3600).toFixed(1)}°` : `${Math.round(arcsec)}″`}: off the scale`, { anchor: 'middle', fill: COL.light })] : []),
-      small(ccx, ccy + 88, `dashed: Bradley’s, radius ${BRADLEY}″`, { anchor: 'middle', fill: '#fff' }),
-      small(ccx, 18, 'A star’s path over a year', { anchor: 'middle', fill: '#fff', bold: true }),
-    );
-    redraw(g, ...parts);
     const kms = ratio * EARTH_KMS;
     const near = Math.abs(arcsec - BRADLEY) < 0.6;
     const fmt = (v: number) => (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1));

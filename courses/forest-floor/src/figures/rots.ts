@@ -3,8 +3,10 @@
 // side with what each leaves.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small, still } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, pick, slider, wrapped } from './kit';
+import { redraw } from 'didactics/draw';
+import { mix, wander } from '../../../../models/diagram-art/src/paint';
+import { COL, figure, guessFirst, pick, slider } from './kit';
+import { EARTH, grit, LOOK, torn } from './look';
 
 const W = 400;
 
@@ -36,7 +38,7 @@ export function oxygen(z: number, soil: number, table: number): number {
 
 /**
  * How fast the post rots at `z` cm, 0 to 1. Wood-rotting fungi need the wood
- * wetter than about 25 to 30% of its dry weight (the fibre saturation point)
+ * wetter than about 25 to 30% of its dry weight (the fiber saturation point)
  * and air to breathe.
  */
 export function rotRate(z: number, soil: number, table: number): number {
@@ -56,52 +58,67 @@ export function worst(soil: number, table: number): number {
   return at;
 }
 
+/** What the reader should work out: rot needs water and air together, and the two overlap only near the soil line. The post is thinned by how fast each part rots, so it rots through where both are found. */
 export const postFigure = figure(['line'], (_ctx, t) => {
-  const f = frame(W, 250, 3);
-  const g = svg('g');
-  f.svg.append(g);
+  const [H, ground, PX] = [292, 116, 2]; // PX: drawing units per cm
+  const f = LOOK.frame(W, H, 4);
+  const { ink, soft, deep } = LOOK;
   let soil = 1;
   let table = 120;
   const tried = new Set<number>();
-  const top = 20;
-  const ground = 110;
-  const px = 2; // drawing units per cm
-  const Y = (z: number) => ground - z * px;
+  const Y = (z: number) => ground - z * PX;
+  const [zTop, zFoot] = [40, -80];
+  // One face of soil for each kind, drawn once: sand as stones, clay as flecks.
+  const faces = [[1, 0.1], [0.4, 0.5], [0.06, 1.1]].map(([sand, fine], i) => svg('g', {},
+    svg('path', { d: torn(-6, ground + 4, 168, H - ground + 8, 9, 2.5), fill: EARTH.dark, opacity: 0.5 }),
+    svg('path', { d: torn(-6, ground, 166, H - ground + 8, 9, 2.5), fill: [EARTH.pale, EARTH.mid, '#8d6047'][i] }),
+    grit(0, ground, 158, H - ground, sand, fine, 21 + i)));
+  const g = svg('g');
+  f.svg.append(...faces, g);
+  const [X0, WP] = [212, 150];
+  const depths = (from: number, to: number) => Array.from({ length: Math.round((from - to) / 1) + 1 }, (_, i) => from - i);
+  const wave = wander(4, 9);
+
   const paint = () => {
-    // Until the reader has guessed, the post is drawn plain.
+    // Until the reader has guessed, the post is drawn whole and the lines are left out.
     const shown = open();
-    const parts: SVGElement[] = [];
-    // Soil, with the water table below it.
-    parts.push(svg('rect', { x: 0, y: ground, width: W, height: 250 - ground, fill: COL.soil, opacity: 0.45 }));
-    const wt = Math.min(250, Y(-table));
-    if (wt < 250) parts.push(svg('rect', { x: 0, y: wt, width: W, height: 250 - wt, fill: COL.water, opacity: 0.35 }), small(390, wt + 14, 'water table', { anchor: 'end', fill: COL.water, bold: true }));
-    parts.push(line(0, ground, W, ground, COL.ink, 1.5), small(390, ground - 5, 'soil line', { anchor: 'end', soft: true }));
-    // The post, each 2 cm slice shaded by how fast it rots.
-    for (let z = (ground - top) / px; z > -(250 - ground) / px; z -= 2) {
-      const r = shown ? rotRate(z, soil, table) : 0;
-      const c = (a: number, b: number) => Math.round(a + (b - a) * r);
-      parts.push(svg('rect', { x: 70, y: Y(z), width: 34, height: 2 * px + 0.4, fill: `rgb(${c(196, 96)}, ${c(160, 58)}, ${c(112, 30)})` }));
-    }
-    parts.push(svg('rect', { x: 70, y: top, width: 34, height: 230, fill: 'none', stroke: COL.ink, 'stroke-width': 1 }));
-    // Profiles beside it: water in the wood and air in the soil.
-    const X0 = 150;
-    const Wp = 110;
-    const prof = (fn: (z: number) => number, col: string) => {
-      const pts: string[] = [];
-      for (let z = (ground - top) / px; z > -(250 - ground) / px; z -= 1) pts.push(`${X0 + Wp * fn(z)},${Y(z)}`);
-      return svg('polyline', { points: pts.join(' '), fill: 'none', stroke: col, 'stroke-width': 2 });
+    faces.forEach((n, i) => n.setAttribute('display', i === soil ? '' : 'none'));
+    const rate = (z: number) => rotRate(z, soil, table);
+    // The post, eaten away in proportion to how fast it rots there.
+    const half = (z: number, side: number) => 20 * (1 - (shown ? 0.74 * rate(z) : 0)) + (shown ? wave(z * 2 + side * 300) * 2.2 * rate(z) : 0);
+    const zs = depths(zTop, zFoot);
+    const [cx, wt] = [82, Y(-table)];
+    const outline = `M${zs.map((z) => `${(cx - half(z, 0)).toFixed(1)},${Y(z)}`).join('L')}L${[...zs].reverse().map((z) => `${(cx + half(z, 1)).toFixed(1)},${Y(z)}`).join('L')}Z`;
+    const curve = (fn: (z: number) => number, color: string, fill = 0) => {
+      const pts = zs.map((z) => `${(X0 + WP * Math.min(1, fn(z))).toFixed(1)},${Y(z)}`).join('L');
+      return svg('g', {}, ...(fill ? [svg('path', { d: `M${X0},${Y(zTop)}L${pts}L${X0},${Y(zFoot)}Z`, fill: color, opacity: fill })] : []), svg('path', { d: `M${pts}`, fill: 'none', stroke: color, 'stroke-width': 2.8, 'stroke-linejoin': 'round' }));
     };
-    if (shown) parts.push(
-      line(X0, top, X0, 250, COL.grid, 1),
-      prof((z) => Math.min(1, moisture(z, soil) / 0.8), COL.water),
-      prof((z) => oxygen(z, soil, table), COL.carbon),
-      prof((z) => rotRate(z, soil, table), COL.cap),
-      small(X0, 12, 'water in the wood', { fill: COL.water, bold: true }),
-      small(X0 + 125, 12, 'air in the soil', { fill: COL.carbon, bold: true }),
-      small(X0 + 125, 40, 'how fast it rots', { fill: COL.cap, bold: true }),
-      ...wrapped(290, 64, `${SOILS[soil].name} soil. Darker wood rots faster.`, 18, { soft: true }),
+    redraw(g,
+      ...(wt < H ? [
+        svg('path', { d: `M0,${wt}H160V${H}H0Z`, fill: COL.water, opacity: 0.5 }), svg('path', { d: `M0,${wt}H400`, stroke: deep(COL.water), 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }),
+      ] : []),
+      ...(shown ? [svg('rect', { x: cx - 20, y: Y(zTop), width: 40, height: (zTop - zFoot) * PX, fill: 'none', stroke: COL.ink, 'stroke-width': 1.1, 'stroke-dasharray': '3 3' })] : []),
+      svg('path', { d: outline, fill: '#d2a468', stroke: '#4a2f1b', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }),
+      // Its grain, and the rotten wood dark along it.
+      ...[-0.5, 0, 0.5].map((k) => svg('path', { d: `M${zs.map((z) => `${(cx + k * half(z, 0)).toFixed(1)},${Y(z)}`).join('L')}`, fill: 'none', stroke: '#8a5f34', 'stroke-width': 1, opacity: 0.6 })),
+      ...(shown ? depths(zTop, zFoot + 2).filter((z) => z % 2 === 0 && rate(z) > 0.04).map((z) => svg('rect', { x: cx - half(z, 0) + 0.7, y: Y(z), width: half(z, 0) + half(z, 1) - 1.4, height: 2 * PX + 0.4, fill: mix('#7a4522', '#40210f', rate(z)), opacity: (0.85 * rate(z)).toFixed(2) })) : []),
+      // Heights and depths, shared by the post and the lines.
+      ...[40, 20, 0, -20, -40, -60, -80].flatMap((z) => [
+        svg('path', { d: `M${X0},${Y(z)}H${X0 + WP}`, stroke: COL.ink, 'stroke-width': z ? 0.8 : 1.6, opacity: z ? 0.16 : 0.8 }),
+        soft(X0 - 6, Y(z) + 4, z ? `${Math.abs(z)} cm` : 'soil line', { anchor: 'end' }),
+      ]),
+      ...(shown ? [
+        curve(rate, COL.cap, 0.55),
+        curve((z) => moisture(z, soil) / 0.8, COL.water),
+        curve((z) => oxygen(z, soil, table), '#7d8472'),
+        ink(X0, 18, 'water in the wood', { color: deep(COL.water) }),
+        ink(X0 + WP, 18, 'air', { anchor: 'middle', color: '#5b6152' }),
+        ...(rate(-6) > 0.25 ? [ink(X0 + 8, Y(-7), 'rot', { color: '#4a2412' })] : []),
+      ] : []),
+      ...(wt < H ? [ink(396, wt + 15, 'water table', { anchor: 'end', color: deep(COL.water), edge: LOOK.paper[1] })] : []),
+      ink(12, 18, SOILS[soil].name + ' soil'),
+      ...(shown ? [soft(85, 18, 'dashed: when new')] : []),
     );
-    redraw(g, ...parts);
     if (!shown) return;
     tried.add(soil);
     const w = worst(soil, table);
@@ -130,30 +147,54 @@ export const postFigure = figure(['line'], (_ctx, t) => {
 
 /** What each rot leaves, for the still and the text. */
 export const ROTS = [
-  { name: 'White rot', who: 'club fungi, mostly on broadleaf wood', left: 'pale, stringy fibres, then almost nothing', fill: '#e9dcbc' },
+  { name: 'White rot', who: 'club fungi, mostly on broadleaf wood', left: 'pale, stringy fibers, then almost nothing', fill: '#e9dcbc' },
   { name: 'Brown rot', who: 'club fungi, mostly on conifer wood', left: 'brown cubes of altered lignin that last', fill: '#8a5a32' },
   { name: 'Soft rot', who: 'sac fungi, in wood too wet or treated for the others', left: 'a soft skin over sound wood', fill: '#b79a72' },
 ] as const;
 
+/** What the reader should see: the three rots told apart by what each leaves. A piece of wood for each, broken open. */
 export const rotsStill = () => {
-  const s = still(W, 244);
-  const parts: SVGElement[] = [];
-  ROTS.forEach((r, i) => {
-    const x = 16 + i * 130;
-    parts.push(svg('rect', { x, y: 20, width: 110, height: 90, rx: 4, fill: r.fill, stroke: COL.ink, 'stroke-width': 1 }));
-    if (i === 0) for (let k = 0; k < 9; k++) parts.push(line(x + 8 + k * 11, 26, x + 6 + k * 11 + (k % 2) * 4, 104, '#fffaf0', 1.6, { opacity: 0.9 }));
-    if (i === 1) {
-      for (let k = 1; k < 5; k++) parts.push(line(x + k * 22, 20, x + k * 22 + 2, 110, '#3a2618', 2));
-      for (let k = 1; k < 4; k++) parts.push(line(x, 20 + k * 22, x + 110, 22 + k * 22, '#3a2618', 2));
-    }
-    if (i === 2) {
-      parts.push(svg('rect', { x: x + 14, y: 34, width: 82, height: 62, fill: '#c9a878', stroke: 'none' }));
-      for (let k = 0; k < 14; k++) parts.push(svg('ellipse', { cx: x + 22 + (k % 7) * 11, cy: 50 + Math.floor(k / 7) * 26, rx: 2.4, ry: 6, fill: '#6b4a2e', opacity: 0.6 }));
-    }
-    parts.push(small(x + 55, 128, r.name, { anchor: 'middle', bold: true }));
-    parts.push(...wrapped(x, 146, r.who, 22, { soft: true }));
-    parts.push(...wrapped(x, 186, `Leaves: ${r.left}`, 22));
+  const [row, H] = [94, 296];
+  const s = LOOK.still(W, H, LOOK.dusk);
+  const { cream, pale } = LOOK;
+  const [w, h] = [128, 74];
+  // White rot: the wood comes apart in pale strings.
+  const strings = () => {
+    const wob = wander(5, 8);
+    return Array.from({ length: 15 }, (_, k) => {
+      const y = 4 + k * 4.7;
+      const [a, b] = [wob(k * 40) * 9, wob(k * 40 + 600) * 14];
+      const d = `M${8 + a},${y} C${40},${y + wob(k * 17) * 5} ${80},${y + wob(k * 23 + 90) * 7} ${w - 12 + b},${y + wob(k * 31) * 5}`;
+      return svg('g', { fill: 'none', 'stroke-linecap': 'round' }, svg('path', { d, stroke: '#8d7a55', 'stroke-width': 4.6 }), svg('path', { d, stroke: k % 3 ? '#ecdfbe' : '#fffaf0', 'stroke-width': 3 }));
+    });
+  };
+  // Brown rot: cubes, cracked apart along and across the grain.
+  const cubes = () => Array.from({ length: 15 }, (_, k) => {
+    const [i, j] = [k % 5, Math.floor(k / 5)];
+    const jig = wander(12, 5);
+    const [x, y] = [3 + i * 25 + jig(k * 9) * 1.6 + (i === 4 && j === 0 ? 5 : 0), 2 + j * 24 + jig(k * 13 + 50) * 1.6 - (i === 4 && j === 0 ? 3 : 0)];
+    return svg('g', { transform: `rotate(${(jig(k * 7) * 4).toFixed(1)} ${x + 11} ${y + 11})` },
+      svg('path', { d: `M${x},${y + 4}l4,-4h18l-3,4z`, fill: '#b67a45' }), svg('path', { d: `M${x + 19},${y + 4}l3,-4v17l-3,4z`, fill: '#4d2c16' }),
+      svg('rect', { x, y: y + 4, width: 19, height: 17, fill: '#87532b' }), svg('path', { d: `M${x + 2},${y + 10}h14M${x + 4},${y + 15}h13`, stroke: '#5c3517', 'stroke-width': 1 }));
   });
-  s.svg.append(...parts);
+  // Soft rot: sound wood inside a dark, pitted skin.
+  const skin = () => [
+    svg('path', { d: torn(0, 0, w, h, 31, 2.4), fill: '#6d6052' }),
+    ...Array.from({ length: 46 }, (_, k) => { const p = k / 46; const [x, y] = p < 0.33 ? [6 + p * 3 * 116, 6] : p < 0.5 ? [w - 7, 8 + (p - 0.33) * 350] : p < 0.83 ? [w - 8 - (p - 0.5) * 350, h - 6] : [7, h - 8 - (p - 0.83) * 340]; return svg('ellipse', { cx: x, cy: y + (k % 2) * 2, rx: 2.6, ry: 1.3, fill: '#2f241d' }); }),
+    svg('path', { d: torn(13, 13, w - 26, h - 26, 33, 1.6), fill: '#d2a468' }),
+    ...[0, 1, 2, 3].map((k) => svg('path', { d: `M18,${22 + k * 10}C50,${19 + k * 10} 80,${26 + k * 10} ${w - 18},${22 + k * 10}`, stroke: '#a06f3c', 'stroke-width': 1.1, fill: 'none' })),
+  ];
+  const lines = [
+    [['club fungi, mostly on', 'broadleaf wood'], ['leaves pale, stringy fibers,', 'then almost nothing']],
+    [['club fungi, mostly on', 'conifer wood'], ['leaves brown cubes of', 'altered lignin that last']],
+    [['sac fungi, in wood too wet', 'or treated for the others'], ['leaves a soft skin over', 'sound wood']],
+  ];
+  [strings, cubes, skin].forEach((draw, i) => {
+    const y = 14 + i * row;
+    s.svg.append(svg('g', { transform: `translate(14 ${y})` }, ...draw()),
+      cream(162, y + 14, ROTS[i].name, { as: 'title' }),
+      ...lines[i][0].map((l, k) => pale(162, y + 31 + k * 14, l)),
+      ...lines[i][1].map((l, k) => cream(162, y + 61 + k * 14, l, { color: ['#fff3d0', '#eab582', '#e3cfa6'][i] })));
+  });
   return { node: s.node };
 };

@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { abSteps, behindMoreThan, fleetPlan, FLEET, rollout } from '../src/figures/rollout';
-import { click, context, guess, setSlider } from './helpers';
+import { click, context, setSlider } from './helpers';
 
 describe('rollout: stages', () => {
   it('all at once, a defect breaks its whole share of the fleet', () => {
@@ -69,7 +69,6 @@ describe('rollout: the figures', () => {
     let done = false;
     const h = FIGURES['rollout-stages'](context(), 'subtle');
     h.done!.then(() => (done = true));
-    guess(h.node, 'About 2,000');
     click(h.node, 'Stages behind a health gate');
     await Promise.resolve();
     expect(done).toBe(false);

@@ -8,6 +8,7 @@
 import type { FigureFactory, Options } from 'didactics/figure';
 import { el } from 'didactics/dom';
 import { photoById, photoNode } from '../photos';
+import { LOOK } from './look';
 
 const isText = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
 
@@ -30,9 +31,10 @@ const words = (text: string): (string | HTMLElement)[] =>
 export const bioStill: FigureFactory = Object.assign(
   (_ctx: unknown, _goal?: string, o?: Options) => {
     const lines = (o?.lines as string[] | undefined) ?? [];
+    const card = { style: `background:linear-gradient(${LOOK.paper.join(',')});color:${LOOK.color.ink}` };
     return {
       node: el('div.fig-body.fig-still', {},
-        el('div.bio', {},
+        el('div.bio', card,
           el('div.bio-head', {},
             el('div.bio-face', {}, photoNode(String(o?.photo), { aspect: 0.84 })),
             el('div.bio-title', {},

@@ -120,7 +120,7 @@
         {
           "type": "interactive_diagram",
           "id": "duwamish-channel",
-          "caption": "A model of the lower Duwamish, from Elliott Bay to about Tukwila, as a winding river in 1900 and as the dredged waterway: the plan above, and the bed along the valley below. Dark blue is sea water, lighter blue river water, and the dashed line marks how far the salt reaches. The chips switch channel; the slider sets the river's flow. Depths and widths are rounded, and the tide is held at its middle height.",
+          "caption": "A model of the lower Duwamish, from Elliott Bay to about Tukwila, as a winding river in 1900 and as the dredged waterway: the plan above, and the bed along the valley below. Dark blue is sea water, lighter blue river water, and the small arrow marks how far the salt reaches; after your guess, a dashed line marks how far it reaches in the other channel. The chips switch channel; the slider sets the river's flow. Depths and widths are rounded, and the tide is held at its middle height.",
           "task": "Guess how far the salt reaches, then look at both channels with the flow at 20 m³/s (700 ft³/s) or less",
           "goal": "compare",
           "aspect_ratio": 1.56

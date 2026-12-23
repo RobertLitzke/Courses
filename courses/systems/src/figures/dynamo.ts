@@ -4,11 +4,12 @@
 // quorum with hinted handoff; and two replicas comparing Merkle trees.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
-import { Ring, spot } from 'sysdiagram/ring';
-import { sequenceView, type Lane, type Mark, type Message } from 'sysdiagram/sequence';
-import { SEQUENCE } from './diagram';
-import { COL, figure, frame, named, player, slider, tint, toggles } from './kit';
+import { line } from 'didactics/draw';
+import { Ring } from 'sysdiagram/ring';
+import type { Lane, Mark, Message } from 'sysdiagram/sequence';
+import { COL, figure, named, slider, tint, toggles } from './kit';
+import { deep, LOOK, TONE } from './look';
+import { seqFigure } from './sequence-art';
 
 export const NODES = 'ABCDEFGHIJ'.split('');
 
@@ -41,9 +42,6 @@ export function heirs(servers: number, vnodes: number, gone: string): Map<string
   return out;
 }
 
-const W = 420;
-const RING_H = 300;
-const Q_H = 400;
 /** When B comes back, in the runs where it is down. */
 const BACK = 420;
 
@@ -109,7 +107,7 @@ export function quorumRun(o: QuorumSetup): QuorumRun {
     if (sloppy) {
       m('A', 'D', 20, 50, 'v2 for B', COL.write);
       has.D = 50;
-      marks.push({ lane: 'D', at: 50, text: 'hint', color: COL.write });
+      marks.push({ lane: 'D', at: 50, text: 'hint', side: 'left', color: COL.write });
       m('D', 'A', 50, 80, undefined, COL.answer);
       acks.push(80);
     }
@@ -149,12 +147,12 @@ export function quorumRun(o: QuorumSetup): QuorumRun {
   const readDone = readAt + 20;
   m('D', 'client', readAt, readDone, readValue, readValue === 'v2' ? COL.answer : COL.error);
   const stale = writeOk && readValue === 'v1';
-  marks.push({ lane: 'client', at: readDone, text: stale ? 'stale' : `read ${readValue}`, color: stale ? COL.error : COL.answer });
+  marks.push({ lane: 'client', at: readDone, text: stale ? 'stale' : `read ${readValue}`, drop: 10, color: stale ? COL.error : COL.answer });
   let tMax = Math.max(readDone + 20, 560);
   if (bDown) {
     marks.push({ lane: 'B', at: BACK, text: 'back', color: COL.answer });
     if (sloppy) {
-      m('D', 'B', BACK + 10, BACK + 50, 'handed off', COL.write);
+      messages.push({ from: 'D', to: 'B', send: BACK + 10, arrive: BACK + 50, label: 'handed off', at: 0.68, color: COL.write });
       marks.push({ lane: 'B', at: BACK + 50, text: 'v2', color: COL.write });
     }
     tMax = Math.max(tMax, BACK + 80);
@@ -184,152 +182,65 @@ export function merkle(diff: number): { a: string[][]; b: string[][] } {
 }
 
 export const FIGS = {
-  'dynamo-ring': figure(['even'], (_ctx, t) => {
-    const f = frame(W, RING_H, 3);
-    const g = svg('g');
-    f.svg.append(g);
-    let servers = 6;
-    let vnodes = 1;
-    let goneC = false;
-    const key = 17;
-    const paint = () => {
-      const all = NODES.slice(0, servers);
-      const live = all.filter((n) => !(goneC && n === 'C'));
-      const ring = new Ring(live, vnodes);
-      const sh = ring.shares();
-      const cx = 140;
-      const cy = 150;
-      const R = 112;
-      const parts: SVGElement[] = [];
-      const at = (p: number, r = R): [number, number] => [cx + r * Math.sin(p * 2 * Math.PI), cy - r * Math.cos(p * 2 * Math.PI)];
-      parts.push(svg('circle', { cx, cy, r: R, fill: 'none', stroke: COL.grid, 'stroke-width': 6 }));
-      // C's arcs, from the point before each of its points.
-      const pts = ring.points;
-      pts.forEach((p, i) => {
-        const prev = i === 0 ? pts[pts.length - 1].at - 1 : pts[i - 1].at;
-        if (p.node !== 'C') return;
-        const a0 = prev;
-        const a1 = p.at;
-        const large = a1 - a0 > 0.5 ? 1 : 0;
-        const [x0, y0] = at(a0);
-        const [x1, y1] = at(a1);
-        parts.push(svg('path', { d: `M${x0},${y0} A${R},${R} 0 ${large} 1 ${x1},${y1}`, fill: 'none', stroke: COL.data, 'stroke-width': 6 }));
-      });
-      for (const p of pts) {
-        const [x0, y0] = at(p.at, R - 7);
-        const [x1, y1] = at(p.at, R + 7);
-        parts.push(line(x0, y0, x1, y1, p.node === 'C' ? COL.data : COL.ink, p.node === 'C' ? 2 : 1.2));
-        if (vnodes <= 4) {
-          const [lx, ly] = at(p.at, R + 17);
-          parts.push(small(lx, ly + 3, p.node, { anchor: 'middle', bold: p.node === 'C', fill: p.node === 'C' ? COL.data : undefined }));
-        }
-      }
-      // One key and its preference list: walk clockwise from the key.
-      const prefs = ring.replicas(key, 3);
-      const [kx, ky] = at(spot(`k${key}`), R - 22);
-      const [kx2, ky2] = at(spot(`k${key}`), R);
-      parts.push(line(kx, ky, kx2, ky2, COL.request, 1.5), svg('circle', { cx: kx2, cy: ky2, r: 4, fill: COL.request }), small(kx, ky + (ky < cy ? 10 : -4), 'key 17', { anchor: 'middle', fill: COL.request, bold: true }));
-      redraw(g, ...parts);
-      // Bars: each server's share.
-      const bx = 280;
-      const parts2: SVGElement[] = [small(bx, 22, 'Share of keys', { soft: true })];
-      const mean = 1 / live.length;
-      all.forEach((n, i) => {
-        const y = 32 + i * 24;
-        const s = sh.get(n) ?? 0;
-        const wpx = Math.min(120, s * 240);
-        parts2.push(small(bx, y + 11, n, { bold: n === 'C', fill: n === 'C' ? COL.data : undefined }));
-        if (goneC && n === 'C') parts2.push(small(bx + 12, y + 11, 'taken out', { fill: COL.error }));
-        else parts2.push(svg('rect', { x: bx + 12, y: y + 2, width: wpx, height: 12, rx: 2, fill: s > mean * 1.3 ? COL.busy : tint(COL.busy, 0.45) }));
-      });
-      parts2.push(line(bx + 12 + mean * 240, 28, bx + 12 + mean * 240, 32 + all.length * 24, COL.soft, 1, { 'stroke-dasharray': '3 3' }), small(bx + 12 + mean * 240, 40 + all.length * 24, 'fair share', { anchor: 'middle', soft: true }));
-      parts2.push(small(bx, 268, `Key 17 is stored on`, { soft: true }), label(bx, 284, prefs.join(', '), { bold: true, fill: COL.request }));
-      for (const p of parts2) g.append(p);
-      const ratio = Math.max(...live.map((n) => sh.get(n) ?? 0)) * live.length;
-      let text = `${live.length} servers, ${vnodes} point${vnodes === 1 ? '' : 's'} each: the busiest holds ${ratio.toFixed(2)} times its fair share.`;
-      if (goneC) {
-        const hs = heirs(servers, vnodes, 'C');
-        text += ` C's keys went to ${hs.size} server${hs.size === 1 ? '' : 's'}.`;
-      } else text += ' The arcs C owns are drawn thick.';
-      f.readout.textContent = text;
-      if (t.goal === 'even' && ratio <= 1.3 && live.length >= 5) t.done();
-    };
-    const s1 = slider('Servers', 4, 10, 1, servers, (v) => `${v}`, (v) => { servers = v; paint(); }, 'data');
-    const s2 = slider('Points per server', { steps: [1, 2, 4, 8, 16, 32, 64, 128], value: vnodes, show: (v) => `${v}`, onInput: (v) => { vnodes = v; paint(); }, color: 'data' });
-    const chips = named(toggles(['Take out C'], [false], (on) => { goneC = on[0]; paint(); }), 'Failure:');
-    f.controls.append(chips.node, s1.node, s2.node);
-    paint();
-    return f.node;
-  }),
-
   'dynamo-quorum': figure(['quorum'], (ctx, t) => {
-    const f = frame(W, Q_H, 3);
-    const g = svg('g');
-    f.svg.append(g);
     let set: QuorumSetup = { R: 1, W: 2, bDown: false, sloppy: false };
     let run = quorumRun(set);
-    let now = 0;
     let sawStale = false;
-    let view = sequenceView(g, { x: 0, y: 0, w: W, h: Q_H, lanes: run.lanes, tMax: run.tMax, colors: SEQUENCE });
-    const rebuild = () => {
-      run = quorumRun(set);
-      g.replaceChildren();
-      view = sequenceView(g, { x: 0, y: 0, w: W, h: Q_H, lanes: run.lanes, tMax: run.tMax, colors: SEQUENCE });
-      time.input.max = String(run.tMax);
-      show();
-    };
-    const show = () => {
-      view.draw(run.messages, run.marks, now);
+    const say = (now: number) => {
       const sum = set.R + set.W;
       const rule = `N = 3, R = ${set.R}, W = ${set.W}: R + W = ${sum}, ${sum > 3 ? 'more than N, so every read set meets every write set' : 'not more than N, so a read can miss every replica the write reached'}.`;
-      let what = '';
-      if (now >= run.readDone) what = !run.writeOk ? ' The write was refused: not enough replicas were up.' : run.stale ? ' This read returned v1 after v2 was acknowledged: a stale read.' : ' This read returned v2.';
-      else if (now >= run.writeDone + 20) what = run.writeOk ? ` The write was acknowledged at ${run.writeDone} ms.` : ' The write was refused.';
-      f.readout.textContent = rule + what;
-      if (now >= run.readDone && run.stale) sawStale = true;
-      if (t.goal === 'quorum' && sawStale && now >= run.readDone && sum > 3 && run.writeOk && !run.stale) t.done();
+      if (now >= run.readDone) return rule + (!run.writeOk ? ' The write was refused: not enough replicas were up.' : run.stale ? ' This read returned v1 after v2 was acknowledged: a stale read.' : ' This read returned v2.');
+      if (now >= run.writeDone + 20) return rule + (run.writeOk ? ` The write was acknowledged at ${run.writeDone} ms.` : ' The write was refused.');
+      return rule;
     };
-    const time = slider('Time', 0, 560, 2, 0, (v) => `${Math.round(v)} ms`, (v) => { now = v; show(); }, 'clock');
-    const r = slider('R, replies a read waits for', 1, 3, 1, set.R, (v) => `${v}`, (v) => { set = { ...set, R: v }; rebuild(); }, 'request');
-    const w = slider('W, acks a write waits for', 1, 3, 1, set.W, (v) => `${v}`, (v) => { set = { ...set, W: v }; rebuild(); }, 'write');
-    const chips = named(toggles(['B is down', 'Sloppy quorum'], [false, false], (on) => { set = { ...set, bDown: on[0], sloppy: on[1] }; rebuild(); }), 'With:');
-    f.controls.append(r.node, w.node, chips.node, player(time, ctx, { seconds: 10 }).node, time.node);
-    show();
-    return f.node;
+    const s = seqFigure(ctx, {
+      h: 380, lines: 4, seconds: 10,
+      script: () => {
+        run = quorumRun(set);
+        return { ...run, story: [0, run.writeDone + 20, run.readDone].map((at) => ({ at, text: say(at) })) };
+      },
+      onTime: (now) => {
+        if (now < run.readDone) return;
+        if (run.stale) sawStale = true;
+        else if (t.goal === 'quorum' && sawStale && set.R + set.W > 3 && run.writeOk) t.done();
+      },
+    });
+    const r = slider('R, replies a read waits for', 1, 3, 1, set.R, (v) => `${v}`, (v) => { set = { ...set, R: v }; s.redo(); }, 'request');
+    const w = slider('W, acks a write waits for', 1, 3, 1, set.W, (v) => `${v}`, (v) => { set = { ...set, W: v }; s.redo(); }, 'write');
+    const chips = named(toggles(['B is down', 'Sloppy quorum'], [false, false], (on) => { set = { ...set, bDown: on[0], sloppy: on[1] }; s.redo(); }), 'With:');
+    s.f.controls.prepend(r.node, w.node, chips.node);
+    return s.f.node;
   }),
 
   'dynamo-merkle': () => {
-    const w = 420;
-    const h = 240;
-    const s = still(w, h);
+    const s = LOOK.still(400, 304);
     const { a, b } = merkle(5);
-    const parts: SVGElement[] = [];
+    const TW = 188;
     const tree = (levels: string[][], x0: number, title: string, other: string[][]) => {
-      parts.push(label(x0 + 100, 14, title, { bold: true, anchor: 'middle' }));
+      const links: SVGElement[] = [];
+      const boxes: SVGElement[] = [LOOK.ink(x0 + TW / 2, 22, title, { anchor: 'middle', as: 'title' })];
       levels.forEach((lv, d) => {
-        const y = 30 + d * 44;
-        const span = 200 / lv.length;
-        lv.forEach((hsh, i) => {
+        const y = 48 + d * 48;
+        const span = TW / lv.length;
+        lv.forEach((hash, i) => {
           const x = x0 + span * (i + 0.5);
-          const differ = other[d][i] !== hsh;
+          const differ = other[d][i] !== hash;
           if (d > 0) {
-            const px = x0 + (200 / levels[d - 1].length) * (Math.floor(i / 2) + 0.5);
-            parts.push(line(px, y - 30, x, y - 8, differ ? COL.error : COL.grid, differ ? 1.6 : 1));
+            const px = x0 + (TW / levels[d - 1].length) * (Math.floor(i / 2) + 0.5);
+            links.push(line(px, y - 37, x, y - 11, differ ? COL.error : tint(TONE.ink, 0.35), differ ? 2.4 : 1));
           }
-          const bw = Math.min(42, span - 3);
-          parts.push(svg('rect', { x: x - bw / 2, y: y - 8, width: bw, height: 16, rx: 2, fill: differ ? tint(COL.error, 0.15) : COL.paper, stroke: differ ? COL.error : COL.soft }));
-          parts.push(small(x, y + 4, d === 3 ? hsh.slice(0, 2) : hsh, { anchor: 'middle', fill: differ ? COL.error : COL.soft }));
+          const w = Math.min(42, span - 2.5);
+          boxes.push(
+            svg('rect', { x: x - w / 2, y: y - 11, width: w, height: 22, fill: differ ? '#f7dcd7' : '#f7fafc', stroke: differ ? COL.error : tint(TONE.ink, 0.5), 'stroke-width': differ ? 1.8 : 1.1 }),
+            LOOK.soft(x, y + 4.5, d === 3 ? hash.slice(0, 2) : hash, { anchor: 'middle', as: differ ? 'name' : 'note', color: differ ? deep('error') : TONE.soft }));
         });
       });
-      parts.push(small(x0 + 100, 190, 'leaves: hashes of 8 key ranges', { anchor: 'middle', soft: true }));
+      return [...links, ...boxes, LOOK.soft(x0 + TW / 2, 223, 'hashes of 8 key ranges', { anchor: 'middle' })];
     };
-    tree(a, 4, 'Replica A', b);
-    tree(b, 216, 'Replica B', a);
-    parts.push(
-      small(4, 214, 'The roots differ, so compare their children, and follow the one that differs down.', { soft: true }),
-      small(4, 228, 'Three levels find the one range of eight to send; a million ranges would take twenty.', { soft: true }),
-    );
-    redraw(s.svg, ...parts);
+    s.svg.append(
+      ...tree(a, 8, 'Replica A', b), ...tree(b, 204, 'Replica B', a),
+      LOOK.ink(12, 250, 'The roots differ, so compare their children, and follow'), LOOK.ink(12, 265, 'the one that differs down.'),
+      LOOK.soft(12, 282, 'Three levels find the one range of eight to send;'), LOOK.soft(12, 296, 'a million ranges would take twenty.'));
     return { node: s.node };
   },
 };

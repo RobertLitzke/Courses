@@ -67,7 +67,6 @@ describe('figures', () => {
     expect(bandAfter(kelp, 0.5, 2).cover).toBe(1);
     expect(bandAfter(kelp, 2, 6).cover).toBe(0);
     const lift = FIGURES.lift(context(), 'both');
-    guess(lift.node, 'Barnacles');
     setSlider(lift.node, 0, 0.5);
     setSlider(lift.node, 1, 6);
     expect(lift.node.textContent).toMatch(/spread back/);
@@ -101,7 +100,7 @@ describe('figures', () => {
     const fig = FIGURES.cycle(context(), 'drown');
     setSlider(fig.node, 0, 10);
     setSlider(fig.node, 2, 0.01);
-    expect(fig.node.textContent).toMatch(/never became marsh/);
+    expect(fig.node.textContent).toMatch(/never came back/);
     await expect(fig.done).resolves.toBeUndefined();
   });
 });

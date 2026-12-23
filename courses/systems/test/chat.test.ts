@@ -80,13 +80,14 @@ describe('chat: the figures', () => {
 
   it('send: done when the offline case is played to the end', async () => {
     let done = false;
+    // The slider runs in the case's own milliseconds, and stops at its end.
     const h = FIGURES['chat-send'](context(), 'offline');
     h.done!.then(() => (done = true));
-    setSlider(h.node, 0, 600);
+    setSlider(h.node, 0, 5000);
     await Promise.resolve();
     expect(done).toBe(false);
     click(h.node, 'Bob offline');
-    setSlider(h.node, 0, 600);
+    setSlider(h.node, 0, 5000);
     await Promise.resolve();
     expect(done).toBe(true);
   });

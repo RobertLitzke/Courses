@@ -2,8 +2,12 @@
 // of stamens, and then by family, and the two sortings disagree.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, pick } from './kit';
+import { redraw } from 'didactics/draw';
+import { glide } from '../../../../models/diagram-art/src/sheet';
+import { words } from '../../../../models/diagram-art/src/type';
+import { figure, guessFirst, pick } from './kit';
+import { INK, LOOK } from './look';
+import { petals, shape } from './plate';
 
 const W = 400;
 
@@ -28,55 +32,68 @@ export function sortBy(key: 'cls' | 'family'): [string, Bloom[]][] {
   return [...m];
 }
 
-function bloom(b: Bloom, x: number, y: number): SVGElement[] {
-  const out: SVGElement[] = [];
+/** A flower about (0, 0), 42 or so across, with its stamens to count. */
+function bloom(b: Bloom): SVGElement[] {
   if (b.petals === 0) {
-    // A two-lipped mint flower.
-    out.push(
-      svg('ellipse', { cx: x, cy: y - 5, rx: 5, ry: 7, fill: b.color }),
-      svg('ellipse', { cx: x, cy: y + 6, rx: 9, ry: 4.5, fill: b.color }),
-    );
-  } else {
-    for (let k = 0; k < b.petals; k++) {
-      const a = (k / b.petals) * Math.PI * 2 - Math.PI / 2;
-      const px = x + Math.cos(a) * 8;
-      const py = y + Math.sin(a) * 8;
-      out.push(svg('ellipse', { cx: px, cy: py, rx: 7, ry: 4.2, fill: b.color, stroke: COL.soft, 'stroke-width': 0.4, transform: `rotate(${(a * 180) / Math.PI} ${px} ${py})` }));
-    }
+    // A mint's flower from the side: a hood, a lip, and two stamens reaching out from under the hood.
+    return [
+      ...shape([[-20, 6], [-14, -3], [-6, -17], [7, -18], [9, -11], [-1, -7], [2, 1], [12, 8], [5, 15], [-7, 9], [-17, 12]], b.color, 0.6, 1.4),
+      ...[[13, -11], [16, -3]].flatMap(([x, y]) => [svg('path', { d: `M-3,-3 Q6,${y - 4} ${x},${y}`, stroke: INK, 'stroke-width': 1.2, fill: 'none' }), svg('ellipse', { cx: x, cy: y, rx: 3, ry: 2.2, fill: '#f0c330', stroke: INK, 'stroke-width': 0.9 })]),
+    ];
   }
-  const n = Math.min(b.stamens, 14);
-  for (let k = 0; k < n; k++) {
-    const a = (k / n) * Math.PI * 2 + 0.3;
-    const r = b.stamens >= 20 ? 6 : 5;
-    out.push(line(x, y, x + Math.cos(a) * r, y + Math.sin(a) * r, '#a8922e', 0.8), svg('circle', { cx: x + Math.cos(a) * r, cy: y + Math.sin(a) * r, r: 1.3, fill: '#a8922e' }));
-  }
-  return out;
+  const [len, wide] = b.petals === 4 ? [17, 14] : b.petals === 5 ? [19, 19] : [20, 11];
+  const many = b.stamens >= 20;
+  return [
+    ...petals(0, 0, b.petals, len, wide, b.color, { from: 2, alpha: 0.7, w: 1.2, full: b.petals === 6 ? 0.5 : 0.62 }),
+    ...Array.from({ length: b.stamens }, (_, k) => {
+      const a = many ? k * 2.4 : (k / b.stamens) * Math.PI * 2 - Math.PI / 2 + Math.PI / b.petals;
+      const r = many ? 4.5 + (k / 20) * 6.5 : 9;
+      const [x, y] = [Math.cos(a) * r, Math.sin(a) * r];
+      return [svg('path', { d: `M0,0 L${x.toFixed(1)},${y.toFixed(1)}`, stroke: INK, 'stroke-width': many ? 0.6 : 1.1 }), svg('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: many ? 1.7 : 2.7, fill: '#e2a81c', stroke: INK, 'stroke-width': many ? 0.6 : 0.9 })];
+    }).flat(),
+    svg('circle', { cx: 0, cy: 0, r: 2.4, fill: '#7fae5c', stroke: INK, 'stroke-width': 0.9 }),
+  ];
 }
 
+/** What the reader should work out: counting one feature puts strangers together and splits a family, because relatives share many features and not always the count. */
 export const sortFigure = figure(['both'], (_ctx, t) => {
-  const f = frame(W, 250, 3);
-  const g = svg('g');
-  f.svg.append(g);
+  const f = LOOK.frame(W, 356, 3);
+  const { ink, soft } = LOOK;
+  const [rows, blooms] = [svg('g'), svg('g')];
+  f.svg.append(rows, blooms);
   let by: 'cls' | 'family' = 'cls';
   let sawFamily = false;
+  /** Where each flower stands in a sorting. */
+  const spots = (key: 'cls' | 'family') => {
+    const groups = sortBy(key);
+    const h = 324 / groups.length;
+    return { h, groups, at: new Map(groups.flatMap(([, list], i) => list.map((b, j) => [b.name, [164 + j * 88, 30 + i * h + h / 2 - 9] as const] as const))) };
+  };
+  const drawn = new Map(BLOOMS.map((b) => {
+    const node = svg('g', {}, ...bloom(b), soft(0, 33, b.name, { anchor: 'middle' }));
+    blooms.append(node);
+    return [b.name, node] as const;
+  }));
+  let from = spots('cls').at;
+  const move = glide((k) => {
+    const to = spots(by).at;
+    for (const [name, node] of drawn) {
+      const [a, b] = [from.get(name)!, to.get(name)!];
+      node.setAttribute('transform', `translate(${(a[0] + (b[0] - a[0]) * k).toFixed(2)} ${(a[1] + (b[1] - a[1]) * k).toFixed(2)})`);
+    }
+    if (k === 1) from = to;
+  }, 0.7);
   const paint = () => {
     const shown = open();
-    const groups = sortBy(shown ? by : 'cls');
-    const parts: SVGElement[] = [];
-    const rowH = Math.min(46, 226 / groups.length);
-    groups.forEach(([name, list], i) => {
-      const y = 24 + i * rowH + rowH / 2;
-      parts.push(svg('rect', { x: 6, y: y - rowH / 2 + 2, width: 388, height: rowH - 4, rx: 6, fill: COL.grid, opacity: 0.35 }));
-      parts.push(small(14, y + 4, name, { bold: true }));
-      list.forEach((b, j) => {
-        const x = 150 + j * 82;
-        parts.push(...bloom(b, x, y - 4), small(x, y + 16, b.name, { anchor: 'middle', soft: true }));
-      });
-    });
-    redraw(g,
-      label(10, 16, by === 'cls' || !open() ? 'Linnaeus’s classes, by stamens' : 'Families', { bold: true }),
-      ...parts,
+    const { h, groups } = spots(by);
+    redraw(rows,
+      words(12, 21, by === 'cls' ? 'Linnaeus’s classes, by stamens' : 'Families', { as: 'title', color: INK, edge: 'none' }),
+      ...groups.flatMap(([name], i) => [
+        svg('rect', { x: 6, y: 30 + i * h + 2, width: 388, height: h - 4, rx: 7, fill: '#ffffff', opacity: 0.42 }),
+        ...name.split(' ').reduce<string[]>((out, w) => { if (out.length && `${out[out.length - 1]} ${w}`.length <= 13) out[out.length - 1] += ` ${w}`; else out.push(w); return out; }, []).map((w, k) => ink(14, 30 + i * h + h / 2 + k * 15 - 1, w)),
+      ]),
     );
+    move();
     if (!shown) return;
     if (by === 'family') sawFamily = true;
     f.readout.textContent = by === 'cls'

@@ -3,10 +3,14 @@
 // the trapped sediment washed down and salmon moved back upstream.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, legend, player, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { stage } from '../../../../models/diagram-art/src/stage';
+import { words } from '../../../../models/diagram-art/src/type';
+import { chart, rule } from './chart';
+import { bed, H, km2x, paintRiver, W } from './elwha-art';
+import { COL, figure, frame, player, slider } from './kit';
+import { LIT, LOOK } from './look';
 
-const W = 400;
 export const KM = 65;
 
 export interface Dam { name: string; km: number; height: number; start: number; gone: number; sediment: number }
@@ -41,51 +45,59 @@ export const delta = (year: number) => {
   return out * 4;
 };
 
+const SILT = '#d9b98a';
+const SALMON = '#f0a090';
+
+/**
+ * A marquee and a playground. What the reader should be able to work out: the
+ * dams held back two things, fish below and sediment above, and each barrier
+ * that goes lets the salmon jump upstream while the sediment comes down to
+ * build the beach. The river is drawn from the sea to the mountains, and the
+ * chart keeps both runs beside the years the dams stood.
+ */
 export const elwhaFigure = figure(['reach'], (ctx, t) => {
-  const f = frame(W, 220, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let year = 2010;
-  const X = (km: number) => 40 + (km / KM) * 346;
-  const ground = (km: number) => 6 + km * 9 + (km > 30 ? (km - 30) * 6 : 0);
-  const Y = (m: number) => 170 - (m / 900) * 140;
+  const scene = () => ({
+    dams: DAMS.map((d) => ({ km: d.km, height: d.height, left: damLeft(d, year), silt: sedimentLeft(d, year) / d.sediment })),
+    reach: reach(year), beach: delta(year), muddy: Math.max(0, Math.min(1, (year - 2011.6) * 3, (2016.6 - year) / 2.4)),
+  });
+  const art = stage(W, H, (c) => paintRiver(c, art, scene()), 0.45);
+  const f = frame({ drawing: art.node, lines: 5 });
+  const g = svg('g');
+  art.svg.append(g);
+  const { cream, pale } = LOOK;
+  const a = chart({ x: 40, y: 262, w: 300, h: 60, dusk: true, across: { from: 2010, to: 2020, marks: [2010, 2012, 2014, 2016, 2018, 2020].map((y) => [y, String(y)] as const) }, up: { from: 0, to: 20, marks: [0, 20] } });
   const paint = () => {
-    const profile = Array.from({ length: KM + 1 }, (_, km) => `${X(km).toFixed(1)},${Y(ground(km)).toFixed(1)}`).join(' ');
+    art.paint();
     const r = reach(year);
-    const fish = Array.from({ length: 14 }, (_, i) => (r * (i + 0.5)) / 14);
+    const dark = { edge: 'none', color: COL.ink };
+    const steps = Math.max(1, Math.round((year - 2010) * 10));
+    const past = Array.from({ length: steps + 1 }, (_, i) => 2010 + ((year - 2010) * i) / steps);
+    const [rx, ry] = [km2x(r), bed(r)];
     redraw(g,
-      svg('rect', { x: 14, y: Y(0) - 2, width: X(0) - 14 + Math.min(20, delta(year) / 4), height: 6, fill: '#d9c99a' }),
-      svg('rect', { x: 4, y: Y(0), width: X(0) - 4, height: 30, fill: COL.sea, opacity: 0.45 }),
-      small(10, Y(0) + 26, 'Strait', { soft: true }),
-      svg('polygon', { points: `${X(0)},${Y(0) + 30} ${profile} ${X(KM)},${Y(0) + 30}`, fill: '#d8ccb0' }),
-      svg('polyline', { points: profile, fill: 'none', stroke: COL.water, 'stroke-width': 2.4 }),
-      ...DAMS.map((d) => {
-        // Heights drawn three times too tall, so the dams show.
-        const h = damLeft(d, year) * 3;
-        const base = Y(ground(d.km));
-        const sed = (sedimentLeft(d, year) / d.sediment) * d.height * 3 * 0.7;
-        const up = (rise: number) => X(d.km + rise / 9);
-        return [
-          h > 0 ? svg('polygon', { points: `${X(d.km)},${base} ${X(d.km)},${Y(ground(d.km) + h)} ${up(h)},${Y(ground(d.km) + h)}`, fill: COL.water, opacity: 0.45 }) : null,
-          sed > 0 ? svg('polygon', { points: `${X(d.km)},${base} ${X(d.km)},${Y(ground(d.km) + sed)} ${up(sed)},${Y(ground(d.km) + sed)}`, fill: COL.soil, opacity: 0.85 }) : null,
-          h > 0 ? svg('rect', { x: X(d.km) - 2, y: Y(ground(d.km) + h), width: 4, height: base - Y(ground(d.km) + h), fill: COL.ink }) : null,
-          small(X(d.km), Y(ground(d.km) + d.height * 3) - 6, d.name, { anchor: 'middle', soft: true }),
-        ];
-      }).flat(),
-      ...fish.map((km) => svg('ellipse', { cx: X(km), cy: Y(ground(km)) - 5, rx: 3.6, ry: 1.6, fill: COL.rose })),
-      line(X(r), Y(ground(r)) - 14, X(r), Y(ground(r)) + 2, COL.rose, 1.2),
-      small(X(r) + 4, Y(ground(r)) + 14, `salmon reach km ${Math.round(r)}`, { fill: COL.rose }),
-      small(X(KM), Y(ground(KM)) - 6, 'Olympic Mountains', { anchor: 'end', soft: true }),
-      ...legend(40, 212, [{ text: 'river', color: COL.water }, { text: 'trapped sediment', color: COL.soil }, { text: 'salmon', color: COL.rose, dot: true }]),
-      small(392, 212, 'A model, not to scale', { anchor: 'end', soft: true }),
+      words(12, 32, String(Math.floor(year + 0.001)), { as: 'figure', ...dark }),
+      words(12, 50, `salmon to km ${Math.round(r)}`, dark),
+      words(392, 20, 'Olympic Mountains', { anchor: 'end', ...dark }),
+      words(6, 190, 'Strait', dark),
+      ...DAMS.map((d, i) => words(km2x(d.km) + (i ? -6 : 0), bed(d.km) - d.height * 0.46 - (i ? 8 : 12), damLeft(d, year) > 0 ? d.name : `${d.name.replace(' Dam', '')}, gone`, { anchor: i ? 'end' : 'middle', edge: 'rgba(20,32,28,.75)' })),
+      rule(rx, ry - 19, rx, ry - 3, SALMON, 2), svg('path', { d: `M${rx},${ry - 20} l10,4 l-10,4z`, fill: SALMON }),
+      cream(40, 252, 'Sediment behind the dams, million m³', { color: SILT }),
+      pale(346, a.Y(20) + 4, 'km 65', { color: SALMON }), pale(346, a.Y(0) + 4, 'the sea', { color: SALMON }),
+      cream(346, 252, 'Salmon', { color: SALMON }),
+      ...a.ground,
+      ...DAMS.map((d) => a.moment(d.gone, LIT.pale)),
+      ...a.ridge(past.map((y) => [y, DAMS.reduce((s, d) => s + sedimentLeft(d, y), 0)] as const), SILT, { fill: 0.45 }),
+      a.curve(past.map((y) => [y, (reach(y) / KM) * 20] as const), SALMON, 2, '6 3'),
+      a.dot(year, (r / KM) * 20, SALMON),
+      ...DAMS.filter((d) => year >= d.gone).map((d) => pale(a.X(d.gone) + 5, 274, d.name.split(' ')[0] + ' gone')),
     );
     const trapped = DAMS.reduce((s, d) => s + sedimentLeft(d, year), 0);
-    const y = Math.floor(year);
+    const y = Math.floor(year + 0.001);
     f.readout.textContent = `${y}: ${DAMS.filter((d) => damLeft(d, year) > 0).map((d) => d.name).join(' and ') || 'No dams'}${DAMS.some((d) => damLeft(d, year) > 0) ? ' standing' : ' left'}. About ${Math.round(trapped)} million m³ of sediment still behind them; about ${Math.round(delta(year))} hectares of new beach and delta at the mouth. Salmon reach ${Math.round(r)} km up the river.`;
     if (year >= 2016) t.done();
   };
-  const ys = slider('Year', 2010, 2020, 0.1, 2010, (v) => String(Math.floor(v)), (v) => { year = v; paint(); }, 'model');
-  const play = player(ys, ctx, { seconds: 10 });
+  const ys = slider('Year', 2010, 2020, 0.1, 2010, (v) => String(Math.floor(v + 0.001)), (v) => { year = v; paint(); }, 'model');
+  const play = player(ys, ctx, { seconds: 9 });
   f.controls.append(play.node, ys.node);
   paint();
   return f.node;

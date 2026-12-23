@@ -3,50 +3,46 @@
 // year an earthquake first shows, against a dry year that every tree shares.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
+import { redraw, type P } from 'didactics/draw';
 import { makeRng, type Rng } from 'didactics/rng';
-import { COL, figure, frame, pick, slider, startRng, tint, wrapped } from './kit';
+import { COL, figure, pick, slider, startRng } from './kit';
+import { INK, inked, LOOK, through } from './look';
 
 const W = 400;
 
 // ---- A tilted trunk (still) ---------------------------------------------------------------------------
 
 export const tiltStill = () => {
-  const s = still(W, 262);
-  const cx = 120;
-  const cy = 146;
-  const parts: SVGElement[] = [];
-  // Rings from the outside in: the outer ones (after the tilt) are pushed up,
-  // because the wide compression wood is added on the lower side.
-  const before = 9;
-  const after = 7;
-  const rings: { r: number; dy: number; tilted: boolean }[] = [];
-  let r = 4;
-  for (let i = 0; i < before; i++) { r += 6; rings.push({ r, dy: 0, tilted: false }); }
-  let dy = 0;
-  for (let i = 0; i < after; i++) { r += 7; dy += 4.2; rings.push({ r, dy, tilted: true }); }
+  const s = LOOK.still(W, 300);
+  const [cx, pith] = [122, 104];
+  const [even, lopsided] = [8, 7];
+  // Each ring's outer edge. After the tilt a ring is thin on the upper side and
+  // wide on the lower, so its circle is larger and sits lower than the last.
+  const rings: { r: number; y: number; tilted: boolean }[] = [];
+  let [r, y] = [4, pith];
+  for (let i = 0; i < even; i++) rings.push({ r: r += 6, y, tilted: false });
+  for (let i = 0; i < lopsided; i++) rings.push({ r: r += 7.8, y: y += 5.2, tilted: true });
+  const round = (cy: number, radius: number, seed: number): P[] => Array.from({ length: 48 }, (_, i) => {
+    const a = (i / 48) * Math.PI * 2;
+    const k = 1 + 0.008 * Math.sin(a * 3 + seed) + 0.006 * Math.sin(a * 5 + 1);
+    return [cx + Math.cos(a) * radius * k, cy + Math.sin(a) * radius * k];
+  });
   const outer = rings[rings.length - 1];
-  parts.push(svg('circle', { cx, cy: cy - outer.dy, r: outer.r + 6, fill: COL.bark }));
+  const red = '#b5653f';
+  s.svg.append(svg('path', { d: through(round(outer.y, outer.r + 8, 1), true), fill: '#6d543f' }), inked(round(outer.y, outer.r + 8, 1), INK, 2.4, true));
   for (let i = rings.length - 1; i >= 0; i--) {
     const g = rings[i];
-    const ccy = cy - g.dy;
-    // Late wood at the outer edge of each ring; in the tilted years it is
-    // the broad reddish compression wood on the lower side.
-    parts.push(svg('circle', { cx, cy: ccy, r: g.r, fill: g.tilted ? '#b5653f' : COL.late }));
-    const inner = i > 0 ? rings[i - 1] : { r: 4, dy: 0 };
-    parts.push(svg('circle', { cx, cy: ccy - (g.tilted ? 2.4 : 0), r: g.r - (g.tilted ? 2.2 : 1.6), fill: COL.early }));
-    if (i === 0) parts.push(svg('circle', { cx, cy, r: inner.r, fill: COL.early }));
+    s.svg.append(svg('path', { d: through(round(g.y, g.r, 1), true), fill: g.tilted ? red : COL.late }),
+      // The pale wood inside it, up against the ring's upper side: what is left below is compression wood.
+      svg('path', { d: through(round(g.y - (g.tilted ? 3.6 : 0), g.r - (g.tilted ? 4.6 : 1.5), 1), true), fill: COL.early }));
   }
-  parts.push(svg('circle', { cx, cy, r: 2.5, fill: '#4a3420' }));
-  // The pith sits low in the slice: the wood above it is thin, below it thick.
-  parts.push(
-    line(cx, cy, 236, 60, COL.soft, 0.8), small(240, 64, 'Pith: the first year’s centre'),
-    line(cx + 30, cy + 30, 236, 112, COL.soft, 0.8), small(240, 116, 'Even rings: the years', { fill: COL.wood }), small(240, 130, 'before the tilt', { fill: COL.wood }),
-    line(cx + 20, cy + 85, 236, 176, COL.soft, 0.8), small(240, 180, 'Wide compression wood', { fill: '#b5653f', bold: true }), small(240, 194, 'on the lower side, from', { fill: '#b5653f' }), small(240, 208, 'the year of the tilt on', { fill: '#b5653f' }),
-    line(cx, cy - 60, 236, 22, COL.soft, 0.8), small(240, 26, 'Upper side: thin rings', { soft: true }),
-    small(14, 254, 'The trunk leans down the page: its lower side is at the bottom.', { soft: true }),
-  );
-  s.svg.append(...parts);
+  const tiltRing = rings[even - 1];
+  s.svg.append(svg('circle', { cx, cy: pith, r: 2.6, fill: '#4a3420' }), svg('circle', { cx, cy: tiltRing.y, r: tiltRing.r + 0.6, fill: 'none', stroke: INK, 'stroke-width': 1.8, 'stroke-dasharray': '4 3' }),
+    ...LOOK.tag([cx + 28, 34], [252, 32], 'Upper side', ['thin rings']),
+    ...LOOK.tag([cx, pith], [252, 80], 'Pith', ['the first year’s center']),
+    ...LOOK.tag([cx + 40, pith + 33], [252, 128], 'Dashed: the tilt', ['8 even rings before it,', '7 lopsided ones since']),
+    ...LOOK.tag([cx + 44, 212], [252, 200], 'Lower side', ['wide bands of dense,', 'reddish wood that push', 'the trunk back upright'], { color: LOOK.deep(red) }),
+    LOOK.soft(14, 290, 'The trunk leans toward the bottom of the page.'));
   return { node: s.node };
 };
 
@@ -108,49 +104,47 @@ export function witnessCase(rng: Rng): WitnessCase {
 
 export const LESSON_SEED = 1812;
 
+/** A pine beside its name: `on` for the one being cored. */
+const pine = (x: number, y: number, on: boolean) => svg('g', { opacity: on ? 1 : 0.55 },
+  svg('path', { d: `M${x - 2},${y}v-8h4v8Z`, fill: COL.bark }),
+  svg('path', { d: `M${x},${y - 34}l9,14h-4l7,12h-24l7,-12h-4Z`, fill: COL.leaf, stroke: INK, 'stroke-width': on ? 1.4 : 0 }));
+
 export const witnessFigure = figure(['found'], (_ctx, t) => {
   const c = witnessCase(t.card ? startRng(t) : makeRng(LESSON_SEED));
-  const f = frame(W, 250, 3);
+  const f = LOOK.frame(W, 290, 4);
   const g = svg('g');
-  f.svg.append(g);
   let at = 0;
   let year = FIRST + 1;
   const seen = new Set<number>([0]);
-  const X = (y: number) => 30 + ((y - FIRST) / (LAST - FIRST + 1)) * 356;
-  const bw = 356 / (LAST - FIRST + 1);
-  // Where each tree stands on the strip map: the fault runs down the middle.
-  const spotX = (d: number) => ({ 0: 200, 15: 238, 40: 278, 300: 322, 1500: 364 })[d] ?? 200;
-  const bars = (ws: number[], base: number, h: number, color: string, low: string) =>
-    ws.map((w, i) => svg('rect', { x: X(FIRST + i), y: base - Math.min(1.5, w) * h, width: bw - 0.7, height: Math.min(1.5, w) * h, fill: w < 0.45 ? low : color }));
+  const [left, wide] = [14, 372];
+  const bw = wide / (LAST - FIRST + 1);
+  const X = (y: number) => left + (y - FIRST) * bw;
+  // Where each tree stands on the strip map: the fault runs up through the first.
+  const spots = [60, 138, 208, 284, 358];
+  const red = LOOK.deep(COL.quake);
+  const [masterFoot, coreFoot, tall] = [136, 226, 34];
+  const top = (w: number) => Math.min(1.5, w) * tall;
+  const bars = (ws: readonly number[], base: number, color: string) => ws.map((w, i) => svg('rect', { x: X(FIRST + i) + 0.5, y: base - top(w), width: bw - 1, height: top(w), fill: w < 0.45 ? INK : color }));
+  f.svg.append(
+    svg('path', { d: `M14,52H386`, stroke: COL.rock, 'stroke-width': 5 }), svg('path', { d: 'M56,58l7,-9l-8,-8l9,-10l-6,-9l5,-10', fill: 'none', stroke: red, 'stroke-width': 2.2 }), LOOK.ink(50, 24, 'fault', { anchor: 'end', color: red }),
+    LOOK.ink(left, 92 - 6, 'Master series: trees across the region'), ...bars(c.master, masterFoot, '#b59a72'), svg('path', { d: `M${left},${masterFoot}h${wide}`, stroke: INK, 'stroke-width': 1.2 }), g,
+    svg('path', { d: `M${left},${coreFoot}h${wide}`, stroke: INK, 'stroke-width': 1.2 }),
+    ...[1800, 1810, 1820, 1830, 1840].map((y) => LOOK.soft(X(y) + bw / 2 + (y === 1800 ? 8 : y === 1840 ? -6 : 0), coreFoot + 16, String(y), { anchor: 'middle' })),
+    LOOK.soft(left, 266, 'Black: a very thin ring. Line: the master series again.'), LOOK.soft(left, 281, 'A model: made-up widths, one tree at each distance.'));
   const paint = () => {
     const tree = c.trees[at];
-    const treeMarks = c.trees.map((tr, i) => {
-      const x = spotX(tr.distance);
-      const dot = svg('circle', { cx: x, cy: 26, r: i === at ? 8 : 6, fill: i === at ? COL.leaf : tint(COL.leaf, 0.55), stroke: i === at ? COL.ink : 'none', 'stroke-width': 1.2 });
-      return i ? svg('g', {}, dot, small(x, 44, tr.name, { anchor: 'middle', soft: i !== at, bold: i === at })) : dot;
-    });
+    const step = c.master.map((w, i) => `${i ? 'L' : 'M'}${X(FIRST + i).toFixed(1)},${(coreFoot - top(w)).toFixed(1)}h${bw.toFixed(1)}`).join('');
     redraw(g,
-      svg('rect', { x: 14, y: 14, width: 372, height: 32, fill: tint(COL.rock, 0.18) }),
-      line(200, 12, 200, 48, COL.quake, 2.2, { 'stroke-dasharray': '5 3' }),
-      small(196, 58, 'fault', { anchor: 'end', fill: COL.quake }),
-      ...treeMarks,
-      small(14, 76, 'Master series: trees across the region', { soft: true }),
-      ...bars(c.master, 108, 22, COL.wood, COL.ink),
-      line(30, 108, 386, 108, COL.ink, 0.8),
-      small(14, 128, `Core from the tree ${tree.distance === 0 ? 'on the fault' : `${tree.name} from the fault`}`, { bold: true }),
-      ...bars(tree.rings, 162, 22, COL.late, COL.ink),
-      line(30, 162, 386, 162, COL.ink, 0.8),
-      ...[1800, 1810, 1820, 1830, 1840].map((y) => small(X(y) + bw / 2, 178, String(y), { anchor: 'middle', soft: true })),
-      line(X(year), 70, X(year), 166, COL.ink, 1.2, { 'stroke-dasharray': '3 2' }),
-      svg('rect', { x: X(year), y: 70, width: bw, height: 96, fill: tint(COL.ink, 0.12) }),
-      ...wrapped(14, 198, 'Very thin rings drawn in black. A model: made-up widths, one tree at each distance.', 64, { soft: true }),
-      label(14, 238, `Damage first shows in the ${year} ring`, { bold: true }),
-    );
+      ...c.trees.flatMap((tr, i) => [pine(spots[i], 51, i === at), LOOK.soft(spots[i] + (i ? 0 : 4), 68, i ? tr.name : 'on the fault', { anchor: 'middle', ...(i === at ? { as: 'name', color: INK } : {}) })]),
+      LOOK.ink(left, 170, `Core from the tree ${tree.distance === 0 ? 'on the fault' : `${tree.name} from the fault`}`),
+      ...bars(tree.rings, coreFoot, COL.late), svg('path', { d: step, fill: 'none', stroke: INK, 'stroke-width': 1, opacity: 0.6 }),
+      svg('rect', { x: X(year) - 0.5, y: 92, width: bw + 1, height: coreFoot - 92, fill: COL.quake, 'fill-opacity': 0.2, stroke: red, 'stroke-width': 1.4 }),
+      svg('path', { d: `M${X(year) + bw / 2},${coreFoot + 3}l-5,8h10Z`, fill: red }));
     const near = [...seen].some((i) => c.trees[i].distance <= 20);
     const far = [...seen].some((i) => c.trees[i].distance >= 300);
     let say: string;
     if (year === c.drought) say = `${year} is thin in every core and in the master: a dry summer across the whole region, not damage to the trees on the fault.`;
-    else if (year === c.quake && near && far) say = `Right. The trees on the fault have a normal ${year - 1} ring and then a run of thin rings from ${year}, while the trees far off grow on. The ground broke in the winter between the ${year - 1} and ${year} growing seasons.`;
+    else if (year === c.quake && near && far) say = `Right. The trees on the fault go thin from ${year} for years, while the trees far off grow on. The ground broke in the winter between the ${year - 1} and ${year} growing seasons.`;
     else if (year === c.quake) say = `The trees on the fault go thin from ${year}. ${near ? 'Core a tree well away from the fault' : 'Core a tree on the fault'} to be sure it is not the weather.`;
     else say = 'Core trees near and far from the fault, then set the first ring that shows damage only in the trees on the fault.';
     f.readout.textContent = say;

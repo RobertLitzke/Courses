@@ -3,48 +3,50 @@
 // itself. Newton's cannon is in cannon.ts.
 
 import { svg } from 'didactics/dom';
-import { line, note, polyline, redraw, small, type P } from 'didactics/draw';
-import { COL, figure, frame, sig, slider } from './kit';
+import { line, redraw, type P } from 'didactics/draw';
+import { pathOf } from '../../../../models/diagram-art/src/lines';
+import { bar, sky, tip } from './atlas';
+import { COL, figure, sig, slider } from './kit';
+import { GOLD, INKS, LOOK, orb, sunHalo } from './look';
 
 const W = 400;
 
 // ---- The Moon falls: a still ----------------------------------------------------------------
 
+// What it is for: working out how the pull weakens: 60 times as far out, the
+// Moon falls 3,600 times less than an apple does.
 export const moonDropStill = () => {
-  const s = svg('svg', { viewBox: `0 0 ${W} 200`, class: 'fig-svg', role: 'img' });
-  const e: P = [70, 150];
-  const R = 300;
-  const arc: P[] = [];
-  for (let k = -14; k <= 14; k++) {
-    const u = -Math.PI / 2 + (k / 100) * 2;
-    arc.push([e[0] + R * Math.cos(u) * 0.92 + 230, e[1] + R * Math.sin(u) * 0.36 + 60]);
-  }
-  const m: P = [300, 54];
-  s.append(
-    svg('rect', { width: W, height: 200, fill: COL.paper }),
-    svg('circle', { cx: e[0], cy: e[1], r: 22, fill: COL.earth }),
-    note(e[0], e[1] + 38, 'Earth', { anchor: 'middle', bold: true }),
-    // The apple near the ground.
-    svg('circle', { cx: e[0] + 30, cy: e[1] - 40, r: 4, fill: COL.planet }),
-    line(e[0] + 30, e[1] - 34, e[0] + 30, e[1] - 26, COL.planet, 1.5),
-    small(e[0] + 38, e[1] - 38, 'apple: 4.9 m', { fill: COL.planet, bold: true }),
-    small(e[0] + 38, e[1] - 26, 'in the first second', { soft: true }),
-    line(m[0] - 130, m[1] - 2, m[0] + 90, m[1] + 2, COL.soft, 1.2, { 'stroke-dasharray': '5 4' }),
-    small(m[0] + 92, m[1] - 4, 'straight on', { soft: true, anchor: 'end' }),
-    svg('path', { d: `M${m[0] - 130},${m[1] + 4} Q${m[0]},${m[1] - 2} ${m[0] + 90},${m[1] + 30}`, fill: 'none', stroke: COL.moon, 'stroke-width': 2 }),
-    svg('circle', { cx: m[0] - 40, cy: m[1] + 1, r: 9, fill: COL.moon }),
-    note(m[0] - 40, m[1] - 14, 'Moon', { anchor: 'middle', bold: true }),
-    line(m[0] + 70, m[1] + 2, m[0] + 70, m[1] + 24, COL.planet, 2),
-    small(m[0] + 66, m[1] + 40, 'falls 1.4 mm in a second', { anchor: 'end', fill: COL.planet, bold: true }),
-    small(m[0] + 66, m[1] + 52, '(drawn hugely larger)', { anchor: 'end', soft: true }),
-    line(e[0], e[1], m[0] - 40, m[1] + 1, COL.ink, 1, { 'stroke-dasharray': '2 3' }),
-    small(176, 118, '60 Earth radii', { soft: true }),
-    note(200, 190, '60 × 60 = 3,600, and 4.9 m ÷ 3,600 ≈ 1.4 mm', { anchor: 'middle', bold: true }),
+  const H = 330;
+  const s = LOOK.still(W, H, LOOK.dusk);
+  const [cx, cy, R] = [128, 236, 168];
+  const on = (u: number): P => [cx + R * Math.sin(u), cy - R * Math.cos(u)];
+  const go = 0.86;
+  const [ex, ey] = on(go);
+  const arc = (from: number, to: number) => pathOf(Array.from({ length: 41 }, (_, i) => on(from + ((to - from) * i) / 40)));
+  const brick = LOOK.lit(COL.planet);
+  s.svg.append(
+    sky(W, H, 9, 18),
+    LOOK.cream(14, 24, 'How far each falls in its first second', { as: 'title' }),
+    svg('path', { d: arc(-0.75, 1.25), fill: 'none', stroke: LOOK.lit(COL.orbit), 'stroke-width': 1.2 }),
+    svg('path', { d: arc(0, go), fill: 'none', stroke: INKS.cream, 'stroke-width': 2.2 }),
+    line(cx, cy - R, ex, cy - R, INKS.cream, 1.6, { 'stroke-dasharray': '6 4' }),
+    LOOK.cream(ex + 8, cy - R - 2, 'straight on,'), LOOK.pale(ex + 8, cy - R + 13, 'about 1 km'),
+    line(ex, cy - R, ex, ey - 6, GOLD, 2.4), tip(ex, ey, 90, GOLD, 7),
+    LOOK.cream(ex + 9, cy - R + 42, 'falls 1.4 mm', { color: GOLD }), LOOK.pale(ex + 9, cy - R + 57, 'drawn hugely larger'),
+    line(cx, cy - 26, cx, cy - R + 14, INKS.pale, 1.2, { 'stroke-dasharray': '2 4' }),
+    LOOK.cream(cx + 9, cy - 86, '60 Earth radii from', { edge: LOOK.dusk[0] }), LOOK.cream(cx + 9, cy - 70, 'the Earth’s center', { edge: LOOK.dusk[0] }),
+    orb(cx, cy - R, 12, '#b9b5ab', -60), LOOK.cream(cx - 18, cy - R - 10, 'Moon', { anchor: 'end' }),
+    orb(cx, cy, 24, COL.earth, -60), LOOK.cream(cx - 32, cy + 5, 'Earth', { anchor: 'end' }),
+    // The apple, beside the ground it falls to.
+    line(cx + 46, cy - 24, cx + 46, cy + 12, GOLD, 2.4), tip(cx + 46, cy + 17, 90, GOLD, 7),
+    svg('circle', { cx: cx + 46, cy: cy - 30, r: 6, fill: brick, stroke: INKS.cream, 'stroke-width': 0.8 }),
+    svg('path', { d: `M${cx + 46},${cy - 36}q1,-5 5,-6`, fill: 'none', stroke: INKS.cream, 'stroke-width': 1.3 }),
+    LOOK.cream(cx + 60, cy - 16, 'an apple falls 4.9 m', { color: GOLD }), LOOK.pale(cx + 60, cy - 1, '1 Earth radius from the center'),
+    svg('rect', { x: 14, y: 276, width: 372, height: 42, fill: '#000000', opacity: 0.25 }),
+    LOOK.cream(200, 293, '60 times as far, and 60 × 60 = 3,600 times less:', { anchor: 'middle' }),
+    LOOK.cream(200, 310, '4.9 m ÷ 3,600 ≈ 1.4 mm', { anchor: 'middle', color: GOLD }),
   );
-  const node = document.createElement('div');
-  node.className = 'fig-body fig-still';
-  node.append(s);
-  return { node };
+  return { node: s.node };
 };
 
 // ---- Why the inverse square -----------------------------------------------------------------
@@ -83,29 +85,41 @@ export function orbit(n: number): { path: P[]; turn: number | null; fate: 'close
   return { path, turn: d, fate: Math.abs(d) < 1.5 ? 'closed' : 'turns' };
 }
 
+/** Where along its path a planet is farthest out: the start, and the top of each later swing. */
+const farPoints = (path: readonly P[]): P[] => path.filter((p, i) => i === 0 || (i > 1 && i < path.length - 1 && Math.hypot(...p) >= Math.hypot(...path[i - 1]) && Math.hypot(...p) > Math.hypot(...path[i + 1])));
+
+// What it is for: working out that an orbit that closes on itself singles out
+// the inverse square: under any other law its far point swings round.
 export const lawFigure = figure(['closed'], (_ctx, t) => {
-  const f = frame(W, 240, 3);
+  const f = LOOK.frame(W, 278, 4);
   const g = svg('g');
-  f.svg.append(g);
+  const [cx, cy, k] = [142, 154, 112];
+  f.svg.append(
+    LOOK.ink(14, 24, 'A planet let go sideways', { as: 'title' }),
+    svg('circle', { cx, cy, r: k, fill: '#ffffff', 'fill-opacity': 0.35, stroke: COL.orbit, 'stroke-width': 1 }),
+    g, sunHalo(cx, cy, 8), svg('circle', { cx, cy, r: 8, fill: COL.sun, stroke: INKS.ink, 'stroke-width': 0.8 }),
+    LOOK.ink(274, 62, 'The pull here'), bar(274, 69, 112, 14, 1, INKS.soft),
+    LOOK.ink(274, 106, 'twice as far out'),
+    svg('circle', { cx: 281, cy: 214, r: 4.4, fill: COL.light, stroke: INKS.ink, 'stroke-width': 1 }), LOOK.soft(292, 218, 'farthest points'),
+    LOOK.soft(292, 233, 'of each lap'),
+  );
   let n = 2;
   let tried = false;
   const paint = () => {
     const o = orbit(n);
-    const c: P = [200, 120];
-    const k = 95;
-    const parts: SVGElement[] = [
-      svg('rect', { width: W, height: 240, fill: COL.paper }),
-      polyline(o.path.map(([x, y]) => [c[0] + x * k, c[1] - y * k] as P), COL.planet, 1.4),
-      svg('circle', { cx: c[0], cy: c[1], r: 7, fill: COL.sun }),
-      svg('circle', { cx: c[0] + k, cy: c[1], r: 3.5, fill: COL.ink }),
-      small(c[0] + k + 6, c[1] + 4, 'start', { soft: true }),
-    ];
-    redraw(g, ...parts);
+    const put = ([x, y]: P): P => [cx + x * k, cy - y * k];
+    redraw(g,
+      svg('path', { d: pathOf(o.path.map(put)), fill: 'none', stroke: LOOK.deep(COL.planet), 'stroke-width': 1.8, 'stroke-linejoin': 'round' }),
+      ...farPoints(o.path).map(put).map(([x, y]) => svg('circle', { cx: x, cy: y, r: 4.4, fill: COL.light, stroke: INKS.ink, 'stroke-width': 1 })),
+      LOOK.soft(cx + k + 9, cy + 4, 'start'),
+      bar(274, 113, 112, 14, 1 / 2 ** n, LOOK.deep(COL.planet)),
+      LOOK.ink(274, 143, `${sig(2 ** n, 2)} times weaker`, { color: LOOK.deep(COL.planet) }),
+    );
     const how = Math.abs(n - 2) < 0.03 ? 'the inverse square: twice as far, a quarter the pull' : `twice as far, ${sig(2 ** n, 2)} times weaker`;
     f.readout.textContent = o.fate === 'closed'
       ? `Pull falling off as 1/r${n === 2 ? '²' : `^${n.toFixed(1)}`} (${how}). The planet retraces the same ellipse every time round.`
       : o.fate === 'in'
-        ? `Pull falling off as 1/r^${n.toFixed(1)} (${how}). Close in, the pull grows so fast that the planet spirals into the centre.`
+        ? `Pull falling off as 1/r^${n.toFixed(1)} (${how}). Close in, the pull grows so fast that the planet spirals into the center.`
         : o.fate === 'out'
           ? `Pull falling off as 1/r^${n.toFixed(1)}: the planet drifts away.`
           : `Pull falling off as 1/r^${n.toFixed(1)} (${how}). The orbit never closes: its far point swings ${sig(Math.abs(o.turn ?? 0), 2)}° ${(o.turn ?? 0) > 0 ? 'forward' : 'back'} each time round, tracing a rosette.`;

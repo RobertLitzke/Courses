@@ -5,10 +5,12 @@
 // sequence view only draws them.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { sequenceView, type Lane, type Mark, type Message } from 'sysdiagram/sequence';
 import { SEQUENCE } from './diagram';
-import { COL, figure, frame, guessFirst, named, player, slider, tint, toggles, type Task } from './kit';
+import { COL, figure, guessFirst, named, player, slider, tint, toggles, type Task } from './kit';
+import { deep, LOOK, TONE } from './look';
+import { seqFigure } from './sequence-art';
 
 export interface Entry {
   term: number;
@@ -85,7 +87,7 @@ export function raft(sc: RaftScenario): RaftRun {
   const history: Record<string, Snapshot[]> = Object.fromEntries(SERVERS.map((s) => [s, []]));
   const snap = (n: Node, t: number) => history[n.id].push({ t, log: n.log.map((e) => ({ ...e })), commit: n.commit, role: n.role, term: n.term });
   for (const n of nodes.values()) snap(n, 0);
-  marks.push({ lane: 'S1', at: 0, text: 'leader, term 1', color: COL.leader });
+  marks.push({ lane: 'S1', at: 0, text: 'leader, term 1', drop: -5, color: COL.leader });
 
   const queue: { t: number; seq: number; to: string; from: string; msg: Msg }[] = [];
   let seq = 0;
@@ -106,7 +108,7 @@ export function raft(sc: RaftScenario): RaftRun {
     const lost = cut(from, to, t) || down(to, t + DELAY);
     // Replies to empty heartbeats are left out of the drawing, and a broadcast is labelled once.
     const quiet = msg.kind === 'appended' && msg.ok && !ackOfEntries.has(`${from}>${to}@${t}`);
-    if (!quiet) messages.push({ from, to, send: t, arrive: t + DELAY, label: label && (neighbour(from, to) || msg.kind === 'appended') ? label : undefined, color: colour(msg), lost });
+    if (!quiet) messages.push({ from, to, send: t, arrive: t + DELAY, label: label && (neighbour(from, to) || msg.kind === 'appended') ? label : undefined, color: colour(msg), lost, ...(msg.kind === 'append' && !msg.entries.length ? { wide: 1.1 } : {}) });
     if (!lost) queue.push({ t: t + DELAY, seq: seq++, to, from, msg });
   };
   const ackOfEntries = new Set<string>();
@@ -130,7 +132,7 @@ export function raft(sc: RaftScenario): RaftRun {
     n.voted = null;
     n.role = 'follower';
     n.deadline = t + TIMEOUT[n.id];
-    if (wasLeader) marks.push({ lane: n.id, at: t, text: `steps down, term ${term}`, color: COL.leader });
+    if (wasLeader) marks.push({ lane: n.id, at: t, text: `steps down,\nterm ${term}`, side: 'left', color: COL.leader });
   };
   const advanceCommit = (n: Node, t: number) => {
     for (let i = lastIndex(n); i > n.commit; i--) {
@@ -138,7 +140,7 @@ export function raft(sc: RaftScenario): RaftRun {
       if (holders >= majority && n.log[i - 1].term === n.term) {
         for (let k = n.commit + 1; k <= i; k++) {
           const cmd = n.log[k - 1].cmd;
-          if (!announced.has(cmd)) marks.push({ lane: n.id, at: t, text: `${cmd} committed`, color: COL.answer });
+          if (!announced.has(cmd)) marks.push({ lane: n.id, at: t, text: `${cmd} committed`, drop: 9, color: COL.answer });
           announced.add(cmd);
         }
         n.commit = i;
@@ -166,7 +168,7 @@ export function raft(sc: RaftScenario): RaftRun {
           n.voted = n.id;
           n.votes = new Set([n.id]);
           n.deadline = now + TIMEOUT[n.id];
-          marks.push({ lane: n.id, at: now, text: `candidate, term ${n.term}`, color: COL.leader });
+          marks.push({ lane: n.id, at: now, text: `candidate, term ${n.term}`, drop: -6, color: COL.leader });
           snap(n, now);
           for (const p of SERVERS) if (p !== n.id) send(n.id, p, { kind: 'vote?', term: n.term, from: n.id, lastIndex: lastIndex(n), lastTerm: lastTerm(n) }, now);
         },
@@ -218,7 +220,11 @@ export function raft(sc: RaftScenario): RaftRun {
             n.next[p] = lastIndex(n) + 1;
             n.match[p] = 0;
           }
-          marks.push({ lane: n.id, at: t, text: `leader, term ${n.term}`, color: COL.leader });
+          marks.push({
+            lane: n.id, at: t, color: COL.leader,
+            // Beside a split, the left of S3 is full of crosses.
+            ...(sc.split ? { text: `leader, term ${n.term}`, drop: 20 } : { text: `leader,\nterm ${n.term}`, side: 'left', drop: 0 }),
+          });
           snap(n, t);
           heartbeat(n, t);
         }
@@ -289,49 +295,41 @@ export function committedAt(run: RaftRun, t: number): string[] {
   return best ? best.log.slice(0, best.commit).map((e) => e.cmd) : [];
 }
 
-const W = 420;
+const [W, SEQ_H, RAFT_H] = [400, 352, 470];
 
 /** The timeline and the logs under it, drawn for a run up to `now`. */
 function raftDrawing(f: { svg: SVGSVGElement }, run: RaftRun) {
-  const seqH = 360;
-  const g = svg('g');
-  const over = svg('g');
-  const logs = svg('g');
+  const [g, over, logs] = [svg('g'), svg('g'), svg('g')];
   f.svg.append(g, over, logs);
-  const view = sequenceView(g, { x: 0, y: 0, w: W, h: seqH, lanes: run.lanes, tMax: run.tMax, colors: SEQUENCE });
+  const view = sequenceView(g, { x: 0, y: 2, w: W, h: SEQ_H, lanes: run.lanes, tMax: run.tMax, colors: SEQUENCE });
   return (now: number) => {
     view.draw(run.messages, run.marks.filter((m) => m.at <= now), now);
     const parts: SVGElement[] = [];
     if (run.split && now >= run.split.from) {
       const x = (view.laneX('S2') + view.laneX('S3')) / 2;
-      const y1 = view.timeY(run.split.from);
-      const y2 = view.timeY(Math.min(now, run.split.to));
-      parts.push(line(x, y1, x, y2, COL.error, 2, { 'stroke-dasharray': '6 4' }), small(x + 3, y1 - 3, 'network split', { fill: COL.error }));
-      if (now >= run.split.to) parts.push(small(x + 3, view.timeY(run.split.to) + 10, 'healed', { fill: COL.answer }));
+      const [y1, y2] = [view.timeY(run.split.from), view.timeY(Math.min(now, run.split.to))];
+      parts.push(line(x, y1, x, y2, COL.error, 2.4, { 'stroke-dasharray': '7 5' }), LOOK.ink(x + 6, y1 - 5, 'network split', { color: deep('error'), edge: SEQUENCE.paper }));
+      if (now >= run.split.to) parts.push(LOOK.ink(x + 6, y2 + 13, 'healed', { color: deep('answer'), edge: SEQUENCE.paper }));
     }
     redraw(over, ...parts);
     // Each server's log at `now`: committed entries solid, others outlined.
-    const lp: SVGElement[] = [];
-    const y0 = seqH + 14;
-    lp.push(small(4, y0, 'Logs now (term and command; solid = committed):', { soft: true }));
+    const y0 = SEQ_H + 20;
+    const lp: SVGElement[] = [LOOK.ink(10, y0, 'Logs now'), LOOK.soft(74, y0, 'term and command; solid is committed')];
     SERVERS.forEach((id, r) => {
       const s = logAt(run, id, now);
-      const y = y0 + 8 + r * 18;
-      lp.push(small(4, y + 11, id, { bold: true, fill: s.role === 'leader' ? COL.leader : undefined }));
+      const y = y0 + 7 + r * 17.5;
+      const role = s.role === 'leader' ? deep('leader') : s.role === 'down' ? deep('error') : TONE.soft;
+      lp.push(LOOK.ink(10, y + 12, id, s.role === 'leader' ? { color: role } : {}));
       s.log.forEach((e, i) => {
-        const x = 26 + i * 64;
         const done = i < s.commit;
-        lp.push(svg('rect', { x, y, width: 60, height: 15, rx: 2, fill: done ? tint(COL.data, 0.3) : COL.paper, stroke: done ? COL.data : COL.write, 'stroke-dasharray': done ? '' : '3 2' }));
-        lp.push(small(x + 4, y + 11, `t${e.term}  ${e.cmd}`));
+        lp.push(svg('rect', { x: 34 + i * 66, y, width: 62, height: 15.5, fill: done ? tint(COL.data, 0.34) : '#ffffff', stroke: done ? COL.data : COL.write, 'stroke-width': 1.3, ...(done ? {} : { 'stroke-dasharray': '4 3' }) }));
+        lp.push(LOOK.soft(40 + i * 66, y + 12, `t${e.term}  ${e.cmd}`, { color: TONE.ink }));
       });
-      const roleText = s.role === 'down' ? 'crashed' : `${s.role}, term ${s.term}`;
-      lp.push(small(W - 4, y + 11, roleText, { anchor: 'end', fill: s.role === 'down' ? COL.error : s.role === 'leader' ? COL.leader : COL.soft }));
+      lp.push(LOOK.soft(W - 10, y + 12, s.role === 'down' ? 'crashed' : `${s.role}, term ${s.term}`, { anchor: 'end', color: role, as: s.role === 'leader' ? 'name' : 'note' }));
     });
     redraw(logs, ...lp);
   };
 }
-
-const RAFT_H = 470;
 
 function describe(run: RaftRun, now: number): string {
   const leaders = SERVERS.map((id) => ({ id, s: logAt(run, id, now) })).filter((x) => x.s.role === 'leader');
@@ -340,25 +338,28 @@ function describe(run: RaftRun, now: number): string {
   return `At ${Math.round(now)} ms. ${who}. Committed by a majority: ${committed.join(', ')}.`;
 }
 
+/** The moment both runs open at: x=1 committed, S1 leading, and the trouble about to start. */
+const OPENS = 326;
+
 export const FIGS = {
   'chubby-raft': figure(['elected'], (ctx, t) => {
     const run = raft(LEADER_DIES);
-    const f = frame(W, RAFT_H, 2);
+    const f = LOOK.frame(W, RAFT_H, 2);
     const paint = raftDrawing(f, run);
     const show = (now: number) => {
       paint(now);
       f.readout.textContent = describe(run, now);
       if (t.goal === 'elected' && now >= run.tMax) t.done();
     };
-    const time = slider('Time', 0, run.tMax, 2, 0, (v) => `${Math.round(v)} ms`, show, 'clock');
-    f.controls.append(player(time, ctx, { seconds: 16 }).node, time.node);
-    show(0);
+    const time = slider('Time', 0, run.tMax, 0.5, OPENS, (v) => `${Math.round(v)} ms`, show, 'clock');
+    f.controls.append(player(time, ctx, { seconds: 14 }).node, time.node);
+    show(OPENS);
     return f.node;
   }),
 
   'chubby-split': figure(['split'], (ctx, t: Task) => {
     const run = raft(SPLIT);
-    const f = frame(W, RAFT_H, 3);
+    const f = LOOK.frame(W, RAFT_H, 3);
     const paint = raftDrawing(f, run);
     let open = false;
     const show = (now: number) => {
@@ -366,8 +367,8 @@ export const FIGS = {
       if (open) f.readout.textContent = describe(run, now) + (now >= 440 && now < 1240 ? ' S1 has x=2, but only S2 has a copy: 2 of 5.' : '');
       if (t.goal === 'split' && open && now >= run.tMax) t.done();
     };
-    const time = slider('Time', 0, run.tMax, 2, 0, (v) => `${Math.round(v)} ms`, show, 'clock');
-    f.controls.append(player(time, ctx, { seconds: 18 }).node, time.node);
+    const time = slider('Time', 0, run.tMax, 0.5, OPENS, (v) => `${Math.round(v)} ms`, show, 'clock');
+    f.controls.append(player(time, ctx, { seconds: 15 }).node, time.node);
     guessFirst(t, f, {
       ask: 'The network splits S1, the leader, and S2 away from S3, S4 and S5. One client writes x=2 to S1; later another writes x=3 to the other side. Once the network heals, which write is in every log?',
       options: ['x=2, sent to the leader', 'x=3, on the side of three', 'Both, one after the other'],
@@ -379,29 +380,19 @@ export const FIGS = {
         show(time.value());
       },
     });
-    show(0);
+    show(OPENS);
     return f.node;
   }),
 
   'chubby-fencing': figure(['fenced'], (ctx, t) => {
-    const f = frame(W, 330, 3);
-    const g = svg('g');
-    f.svg.append(g);
     let fencing = false;
-    let run = fencingRun(fencing);
-    const view = sequenceView(g, { x: 0, y: 0, w: W, h: 330, lanes: run.lanes, tMax: run.tMax, colors: SEQUENCE });
-    let now = 0;
-    const show = () => {
-      view.draw(run.messages, run.marks, now);
-      const step = [...run.story].reverse().find((s) => s.at <= now);
-      f.readout.textContent = step ? step.text : 'Client 1 asks the lock service for the lock on the file.';
-      if (t.goal === 'fenced' && fencing && now >= run.tMax - 10) t.done();
-    };
-    const time = slider('Time', 0, 340, 2, 0, (v) => `${Math.round(v)} ms`, (v) => { now = v; show(); }, 'clock');
-    const chips = named(toggles(['Fencing tokens'], [fencing], (on) => { fencing = on[0]; run = fencingRun(fencing); show(); }), 'With:');
-    f.controls.append(chips.node, player(time, ctx, { seconds: 14 }).node, time.node);
-    show();
-    return f.node;
+    const s = seqFigure(ctx, {
+      h: 372, seconds: 12,
+      script: () => fencingRun(fencing),
+      onTime: (now, run) => { if (t.goal === 'fenced' && fencing && now >= run.tMax - 10) t.done(); },
+    });
+    s.f.controls.prepend(named(toggles(['Fencing tokens'], [fencing], (on) => { fencing = on[0]; s.redo(); }), 'With:').node);
+    return s.f.node;
   }),
 };
 
@@ -439,16 +430,17 @@ export function fencingRun(fencing: boolean): FencingRun {
     msg('lock', 'c2', 150, fencing ? 'yes, token 34' : 'yes', COL.clock),
     msg('c2', 'disk', 175, fencing ? 'write, 34' : 'write', COL.write),
     msg('disk', 'c2', 200, 'ok', COL.answer),
-    msg('c1', 'disk', 265, fencing ? 'write, 33' : 'write', COL.write),
+    { ...msg('c1', 'disk', 265, fencing ? 'write, 33' : 'write', COL.write), at: 0.84 },
     msg('disk', 'c1', 290, fencing ? 'refused: 33 < 34' : 'ok', fencing ? COL.error : COL.answer),
   ];
   const marks: Mark[] = [
     { lane: 'c1', at: 45, text: 'GC pause', color: COL.error },
-    { lane: 'lock', at: 140, text: 'lease of client 1 ran out', color: COL.clock },
-    { lane: 'c1', at: 255, text: 'wakes, thinks it holds the lock', color: COL.ink },
-    fencing ? { lane: 'c2', at: 283, text: 'its data kept', color: COL.answer } : { lane: 'c2', at: 283, text: 'its data overwritten', color: COL.error },
+    { lane: 'lock', at: 140, text: 'client 1\'s\nlease ran out', side: 'left', color: COL.clock },
+    { lane: 'c1', at: 255, text: 'wakes, still thinks it holds the lock', drop: -6, color: COL.ink },
+    fencing ? { lane: 'c2', at: 312, text: 'its data kept', color: COL.answer } : { lane: 'c2', at: 312, text: 'its data overwritten', color: COL.error },
   ];
   const story = [
+    { at: 0, text: 'Client 1 asks the lock service for the lock on the file.' },
     { at: 38, text: `Client 1 holds the lock${fencing ? ' with token 33' : ''} and a lease of 100 ms. It must renew the lease before it runs out.` },
     { at: 45, text: 'Client 1 stops for a long garbage-collection pause. It is not dead, and it does not know time is passing.' },
     { at: 140, text: 'The lease ran out without a renewal, so the lock service treats client 1 as gone and frees the lock.' },

@@ -164,7 +164,7 @@
         {
           "type": "interactive_diagram",
           "id": "moon-mix",
-          "caption": "Build a Moon from a mixture of the impactor and Earth's mantle. The impactor's oxygen differs from Earth's by the amount you set (Mars's differs by about 0.3 parts per thousand); the green band is what the Apollo samples measure. The small share of the impactor mixed into the Earth itself is ignored.",
+          "caption": "Build a Moon from a mixture of the impactor and Earth's mantle. The impactor's oxygen differs from Earth's by the amount you set (Mars's differs by about 0.3 parts per thousand); the green band is what the Apollo samples measure, drawn again six times wider on the lower scale. The small share of the impactor mixed into the Earth itself is ignored.",
           "task": "Find a Moon that matches the samples with a Mars-like impactor",
           "goal": "mars-like",
           "aspect_ratio": 2

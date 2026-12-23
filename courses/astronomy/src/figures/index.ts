@@ -9,13 +9,15 @@ import { asset } from '../asset';
 import { photoById } from '../photos';
 import { checkFigure } from './check';
 import { clustersFigure, sunLifeStill } from './clusters';
-import { glowFigure, starColoursStill } from './colour';
+import { starColoursStill } from './colour';
+import { glowFigure } from './glow';
 import { cannonFigure } from './cannon';
 import { lawFigure, moonDropStill } from './falling';
 import { hrFigure, sameColourStill } from './hr';
 import { classesStill, linesFigure } from './hydrogen';
 import { COL } from './kit';
-import { ellipseFigure, retrogradeFigure, squeezeFigure } from './loops';
+import { ellipseFigure, squeezeFigure } from './loops';
+import { retrogradeFigure } from './retrograde';
 import { mercuryStill, uranusFigure } from './neptune';
 import { aberrationFigure, parallaxFigure } from './parallax';
 import { photoFigure } from './photo';
@@ -38,7 +40,8 @@ import { convergeFigure } from './beginning';
 import { muonRainFigure } from './muon-rain';
 import { lightClockFigure, lightConeStill } from './muons';
 import { benchFigure, sunLinesFigure } from './spectra';
-import { fuelFigure, thermostatFigure } from './sunshine';
+import { fuelFigure } from './sunshine';
+import { thermostatFigure } from './thermostat';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...charts({ palette: COL, asset }),

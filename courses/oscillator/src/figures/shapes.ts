@@ -1,13 +1,18 @@
 // Lesson 2, Square, saw and their harmonics: one 555 with R1 + 2 R2 held
 // fixed (so the note stays put), the share between R1 and R2 on a slider, and
 // both of its waves, the output and the capacitor, with their harmonics.
+//
+// For: seeing that the share between R1 and R2 sets how long the output stays
+// high and how fast the capacitor drops, and that this decides the harmonics.
+// The wave being listened to burns bright, the other faint.
 
 import { el, svg } from 'didactics/dom';
-import { redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { RATE, speaker } from '../audio';
 import { cycle, levels, ohms, R1_MIN, render, sizes, spectrum, timing, type Astable, type Tap } from '../circuit';
 import { noteWords } from './timer';
-import { bars, COL, figure, frame, pick, repeat, scope, slider } from './kit';
+import { bars, figure, names, pick, repeat, scope, slider } from './kit';
+import { LIT, LOOK } from './look';
 
 const W = 400;
 /** The capacitor, and R1 + 2 R2, chosen for A 220. */
@@ -29,7 +34,7 @@ type TiltOptions = {
 }
 
 export const tiltFigure = figure<TiltOptions>(['ramp', 'thirds', 'match'], (ctx, t, o) => {
-  const f = frame(W, 250, 3);
+  const f = LOOK.frame(W, 278, 4, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
   const target = o?.target;
@@ -42,13 +47,14 @@ export const tiltFigure = figure<TiltOptions>(['ramp', 'thirds', 'match'], (ctx,
     const outS = sizes(spectrum(cycle(a, 'out', 2048), 12));
     const capS = sizes(spectrum(cycle(a, 'cap', 2048), 12));
     redraw(g,
-      ...scope(40, 16, 330, 110, [
-        { v: repeat(cycle(a, 'out', 600), 3), color: COL.out, width: tap === 'out' ? 2.4 : 1.2 },
-        { v: repeat(cycle(a, 'cap', 600), 3), color: COL.cap, width: tap === 'cap' ? 2.6 : 1.4 },
-      ], { levels: [hi, lo] }),
-      ...bars(40, 168, 150, 50, [{ sizes: outS, color: COL.out }], { label: 'output, pin 3' }),
-      ...bars(220, 168, 150, 50, [{ sizes: capS, color: COL.cap }], { label: 'capacitor' }),
-      small(205, 246, 'harmonic', { anchor: 'middle', fill: COL.soft }),
+      ...scope(38, 14, 322, 122, [
+        { v: repeat(cycle(a, 'out', 600), 3), color: LIT.out, width: tap === 'out' ? 2.6 : 1.6, faint: tap !== 'out' },
+        { v: repeat(cycle(a, 'cap', 600), 3), color: LIT.cap, width: tap === 'cap' ? 2.8 : 1.8, faint: tap !== 'cap' },
+      ], { levels: [hi, lo], dusk: true }),
+      ...names(38, 154, [{ text: 'capacitor', color: LIT.cap }, { text: 'output, pin 3', color: LIT.out }], true),
+      LOOK.pale(360, 154, 'three cycles', { anchor: 'end' }),
+      ...bars(16, 194, 174, 60, outS, LIT.out, { label: 'Output: harmonics', dusk: true }),
+      ...bars(210, 194, 174, 60, capS, LIT.cap, { label: 'Capacitor: harmonics', dusk: true }),
     );
     const width = tm.width;
     const gap = missing(width);

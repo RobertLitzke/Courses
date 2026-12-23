@@ -5,10 +5,14 @@
 // planet (many points, each casting its own shifted copy of the pattern).
 
 import { svg } from 'didactics/dom';
-import { line, polyline, redraw, small, still } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import type { P } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { animate, COL, figure, frame, slider } from './kit';
+import { glowLine, glowStroke, pathOf, smooth } from '../../../../models/diagram-art/src/lines';
+import { ramp, trace } from '../../../../models/diagram-art/src/paint';
+import { stage, stir, type Ctx } from '../../../../models/diagram-art/src/stage';
+import { COL, figure, frame, slider } from './kit';
+import { INK, LIGHT, LOOK, WARM } from './look';
 
 /** How far the pattern shifts on the ground per arcsecond of direction, in cm: from a layer about 8 km up. */
 export const CM_PER_ARCSEC = 8e5 * (Math.PI / 180 / 3600);
@@ -57,63 +61,94 @@ export function flicker(size: number, aperture: number): number {
 
 const describe = (fl: number) => (fl > 0.3 ? 'flickers hard' : fl > 0.12 ? 'flickers a little' : 'holds steady');
 
+// What the reader should work out: a star's light comes from one point, so an
+// eye smaller than a patch flickers with it; a planet's disk lays many shifted
+// patterns over the eye at once, and they even out.
 export const twinkleFigure = figure(['steady'], (ctx, t) => {
-  const f = frame(400, 290, 3);
-  const g = svg('g');
-  const cells = svg('g');
-  f.svg.append(cells, g);
+  const [W, H] = [400, 296];
+  const [PXY, SIDE, CM] = [[12, 34], 184, 40]; // the patch of ground shown: 40 by 40 cm
+  const [TX, TW, TY, TH] = [212, 176, 34, 184];
+  /** The chart shows this many readings, one every so many cm of drift. */
+  const [N, STEP] = [120, 1];
   let size = 0;
   let aperture = 0.7;
   let drift = 0;
-  const trace: [number, number][] = [];
-  // The patch of ground shown: 40 by 40 cm, in 1 cm cells.
-  const CELL = 1;
-  const N = 40;
-  const PX = 4.5;
-  const rects = Array.from({ length: N * N }, (_, k) => svg('rect', { x: 10 + (k % N) * PX, y: 20 + Math.floor(k / N) * PX, width: PX, height: PX }));
-  cells.append(svg('rect', { x: 10, y: 20, width: N * PX, height: N * PX, fill: COL.night }), ...rects);
-  const tx = 215;
-  const tw = 175;
+  const seen = new Map<number, readonly [number, number]>();
+  const reading = (k: number) => {
+    let v = seen.get(k);
+    if (!v) seen.set(k, (v = [collected(0, aperture, k * STEP), collected(size, aperture, k * STEP)]));
+    if (seen.size > 400) for (const old of seen.keys()) if (old < k - N - 5) seen.delete(old);
+    return v;
+  };
+  const art = stage(W, H, draw, 0.42);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const live = svg('g');
+  art.svg.append(live);
+  // The pattern is worked out on a coarse grid and drawn up smoothly.
+  const GRID = 46;
+  const small = document.createElement('canvas');
+  small.width = small.height = GRID;
+  const Y = (v: number) => TY + TH - (Math.min(2.4, v) / 2.4) * TH;
+
+  function draw(c: Ctx): void {
+    c.fillStyle = ramp(c, 0, 0, W * 0.3, H, [[0, LOOK.dusk[0]], [1, LOOK.dusk[1]]]);
+    c.fillRect(0, 0, W, H);
+    const sc = small.getContext('2d');
+    if (sc) {
+      const im = sc.createImageData(GRID, GRID);
+      for (let k = 0; k < GRID * GRID; k++) {
+        const [x, y] = [((k % GRID) / (GRID - 1) - 0.5) * CM, (Math.floor(k / GRID) / (GRID - 1) - 0.5) * CM];
+        const v = Math.min(1, (pattern(x, y, drift) / 2.2) ** 1.4);
+        im.data.set([14 + 241 * v, 22 + 214 * v, 58 + 128 * v, 255], k * 4);
+      }
+      sc.putImageData(im, 0, 0);
+      c.imageSmoothingEnabled = true;
+      c.imageSmoothingQuality = 'high';
+      c.drawImage(small, PXY[0], PXY[1], SIDE, SIDE);
+    }
+    c.fillStyle = 'rgba(0,0,0,0.25)';
+    c.fillRect(TX, TY, TW, TH);
+    c.save();
+    c.beginPath(); c.rect(TX, TY, TW, TH); c.clip();
+    c.strokeStyle = 'rgba(180,192,222,0.6)'; c.lineWidth = 1; c.setLineDash([5, 4]);
+    trace(c, [[TX, Y(1)], [TX + TW, Y(1)]]); c.stroke(); c.setLineDash([]);
+    const first = Math.floor(drift / STEP);
+    const slip = drift / STEP - first;
+    const run = (i: 0 | 1) => Array.from({ length: N + 2 }, (_, j) => [TX + ((j - slip) / N) * TW, Y(reading(first - N + j)[i])] as const);
+    trace(c, run(0)); glowStroke(c, COL.star, 1.4, size > 0 ? 0.62 : 1);
+    if (size > 0) { trace(c, run(1)); glowStroke(c, COL.planet, 2.2); }
+    c.restore();
+  }
+
+  const width = () => (aperture < 1 ? `${(aperture * 10).toFixed(0)} mm` : `${aperture.toFixed(0)} cm`);
   const paint = () => {
-    rects.forEach((r, k) => {
-      const v = pattern(((k % N) - N / 2) * CELL, (Math.floor(k / N) - N / 2) * CELL, drift);
-      r.setAttribute('fill', `rgba(255, 242, 192, ${Math.min(1, (v / 2.2) ** 1.5)})`);
-    });
-    const cx = 10 + (N * PX) / 2;
-    const cy = 20 + (N * PX) / 2;
-    const cm = PX / CELL;
-    const y = (v: number) => 260 - Math.min(2.4, v) * 90;
-    const pts = (i: 0 | 1): P[] => trace.map((v, j) => [tx + (j / 120) * tw, y(v[i])]);
-    const fs = flicker(0, aperture);
-    const fp = flicker(size, aperture);
-    redraw(
-      g,
-      svg('rect', { x: 10, y: 20, width: N * PX, height: N * PX, fill: 'none', stroke: COL.soft }),
-      svg('circle', { cx, cy, r: Math.max(1.5, (aperture / 2) * cm), fill: 'none', stroke: COL.you, 'stroke-width': 2 }),
-      size > 0 ? svg('circle', { cx, cy, r: (size / 2) * CM_PER_ARCSEC * cm + (aperture / 2) * cm, fill: 'none', stroke: COL.planet, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }) : null,
-      small(10, 14, 'Starlight on the ground, 40 cm across'),
-      small(10, 214, 'orange: the opening', { fill: COL.you }),
-      size > 0 ? small(10, 228, 'dashed: where the planet\'s patterns spread', { fill: COL.planet }) : null,
-      svg('rect', { x: tx, y: 20, width: tw, height: 240, fill: COL.night }),
-      small(tx, 14, 'Light collected, over time'),
-      line(tx, y(1), tx + tw, y(1), '#3a4363', 1),
-      trace.length > 1 ? polyline(pts(0), COL.star, 1.5) : null,
-      trace.length > 1 && size > 0 ? polyline(pts(1), COL.planet, 2) : null,
-      small(tx + 4, 34, 'star', { fill: COL.star }),
-      size > 0 ? small(tx + 4, 48, `${size}″ disc`, { fill: COL.planet }) : null,
+    const [cx, cy, cm] = [PXY[0] + SIDE / 2, PXY[1] + SIDE / 2, SIDE / CM];
+    const reach = size * CM_PER_ARCSEC + aperture;
+    const [fs, fp] = [flicker(0, aperture), flicker(size, aperture)];
+    const hole = Math.max(3.4, (aperture / 2) * cm);
+    const inside = (reach / 2) * cm < SIDE / 2 - 2;
+    redraw(live,
+      svg('rect', { x: PXY[0], y: PXY[1], width: SIDE, height: SIDE, fill: 'none', stroke: INK.pale, 'stroke-width': 1 }),
+      ...(size > 0 && inside ? [svg('circle', { cx, cy, r: (reach / 2) * cm, fill: 'none', stroke: '#1a1030', 'stroke-width': 4, opacity: 0.6 }), svg('circle', { cx, cy, r: (reach / 2) * cm, fill: 'none', stroke: COL.planet, 'stroke-width': 2, 'stroke-dasharray': '6 4' })] : []),
+      svg('circle', { cx, cy, r: hole, fill: 'none', stroke: '#1a1030', 'stroke-width': 5, opacity: 0.8 }), svg('circle', { cx, cy, r: hole, fill: 'none', stroke: WARM, 'stroke-width': 2.4 }),
+      LOOK.cream(PXY[0], 24, 'Starlight on the ground'), LOOK.cream(TX, 24, 'Light the opening gets'),
+      svg('path', { d: `M${PXY[0]},${PXY[1] + SIDE + 9} h${SIDE} m0,-4 v8 m${-SIDE},-8 v8`, stroke: INK.pale, 'stroke-width': 1.3 }),
+      LOOK.pale(PXY[0] + SIDE / 2, PXY[1] + SIDE + 25, '40 cm', { anchor: 'middle' }),
+      LOOK.cream(PXY[0], 262, `ring: the opening, ${width()}`, { color: WARM }),
+      ...(size > 0 ? [LOOK.cream(PXY[0], 280, inside ? `dashed: spread, ${reach.toFixed(0)} cm` : `planet's spread: ${reach < 100 ? `${reach.toFixed(0)} cm` : `${(reach / 100).toFixed(1)} m`}`, { color: LOOK.lit(COL.planet) })] : []),
+      LOOK.pale(TX, PXY[1] + SIDE + 17, 'dashed: average'), LOOK.pale(TX + TW, PXY[1] + SIDE + 17, 'time', { anchor: 'end' }),
+      LOOK.cream(TX, 262, `the star: ±${Math.round(fs * 100)}%`, { color: COL.star }),
+      ...(size > 0 ? [LOOK.cream(TX, 280, `a ${size}″ planet: ±${Math.round(fp * 100)}%`, { color: LOOK.lit(COL.planet) })] : []),
     );
-    f.readout.textContent = `Through an opening ${aperture < 1 ? `${(aperture * 10).toFixed(0)} mm` : `${aperture.toFixed(0)} cm`} wide, the star ${describe(fs)} (±${Math.round(fs * 100)}%)${size > 0 ? `, and a planet ${size} arcseconds across ${describe(fp)} (±${Math.round(fp * 100)}%)` : ''}. The pattern is shown 50 times slower than it moves.`;
+    f.readout.textContent = `Through an opening ${width()} wide, the star ${describe(fs)} (±${Math.round(fs * 100)}%)${size > 0 ? `, and a planet ${size} arcseconds across ${describe(fp)} (±${Math.round(fp * 100)}%)` : ''}. The pattern is shown about 50 times slower than it moves.`;
+    art.paint();
     if (t.goal === 'steady' && size > 0 && aperture < 1 && fp < 0.12) t.done();
   };
-  animate(f.node, ctx, (dt) => {
-    drift += dt * 50;
-    trace.push([collected(0, aperture, drift), collected(size, aperture, drift)]);
-    if (trace.length > 121) trace.shift();
-    paint();
-  });
+  const wind = stir(f.node, ctx, (dt) => { drift += dt * 50; art.flow(); }, 7);
+  const change = () => { seen.clear(); paint(); wind.wake(); };
   f.controls.append(
-    slider('Planet\'s width', { min: 0, max: 40, step: 1, value: size, show: (v) => (v === 0 ? 'none' : `${v}″`), onInput: (v) => { size = v; trace.length = 0; paint(); }, color: 'planet' }).node,
-    slider('Opening', { min: 0.7, max: 30, scale: 'log', value: aperture, show: (v) => (v < 1 ? `${(v * 10).toFixed(0)} mm, an eye` : `${v.toFixed(0)} cm`), onInput: (v) => { aperture = v; trace.length = 0; paint(); }, color: 'you' }).node,
+    slider('Planet\'s width', { min: 0, max: 40, step: 1, value: size, show: (v) => (v === 0 ? 'none' : `${v}″`), onInput: (v) => { size = v; change(); }, color: 'planet' }).node,
+    slider('Opening', { min: 0.7, max: 30, scale: 'log', value: aperture, show: (v) => (v < 1 ? `${(v * 10).toFixed(0)} mm, an eye` : `${v.toFixed(0)} cm`), onInput: (v) => { aperture = v; change(); }, color: 'you' }).node,
   );
   paint();
   return f.node;
@@ -121,25 +156,30 @@ export const twinkleFigure = figure(['steady'], (ctx, t) => {
 
 /** A flat wave of starlight crossing a turbulent layer and landing as uneven patches. */
 export function patchesStill() {
-  const st = still(400, 270);
-  const LAYER = 80;
-  const GROUND = 220;
-  const xs = Array.from({ length: 33 }, (_, k) => 8 + k * 12);
-  const bend = (x: number) => 0.09 * Math.sin(x / 22) + 0.05 * Math.sin(x / 9 + 1.3);
-  const lands = xs.map((x) => x + (GROUND - LAYER) * bend(x));
-  const bright = Array.from({ length: 40 }, (_, k) => {
-    const a = k * 10;
-    return lands.filter((l) => l >= a && l < a + 10).length;
+  const [W, H, LAYER, GROUND] = [400, 292, 92, 232];
+  const st = LOOK.still(W, H, LOOK.dusk);
+  const xs = Array.from({ length: 45 }, (_, k) => -20 + k * 10);
+  const tilt = (x: number) => 0.09 * Math.sin(x / 22) + 0.05 * Math.sin(x / 9 + 1.3);
+  const lands = xs.map((x) => x + (GROUND - LAYER) * tilt(x));
+  const strip = Array.from({ length: 80 }, (_, k) => {
+    const a = k * 5 + 2.5;
+    return lands.reduce((sum, l) => sum + Math.exp(-(((l - a) / 7) ** 2)), 0);
   });
+  // Wavefronts: level above the layer, crumpled below it (each point as far on as its ray has got).
+  const front = (y: number) => Array.from({ length: 41 }, (_, k): P => { const x = k * 10; const crumple = 22 * 0.09 * (Math.cos(x / 22) - 0.3) + 9 * 0.05 * Math.cos(x / 9 + 1.3); return [x, y + crumple * 3]; });
   st.svg.append(
-    svg('rect', { x: 0, y: LAYER - 14, width: 400, height: 28, fill: COL.air, opacity: 0.8 }),
-    ...Array.from({ length: 14 }, (_, k) => svg('ellipse', { cx: 14 + k * 29, cy: LAYER + ((k * 7) % 9) - 4, rx: 12, ry: 7, fill: k % 2 ? '#e9b3a0' : '#a9c4e3', opacity: 0.7 })),
-    small(392, LAYER - 18, 'turbulent layer, 5 to 10 km up', { anchor: 'end' }),
-    ...xs.map((x, k) => polyline([[x, 6], [x, LAYER], [lands[k], GROUND]], COL.ray, 1)),
-    ...bright.map((b, k) => svg('rect', { x: k * 10, y: GROUND, width: 10, height: 24, fill: COL.star, opacity: Math.min(1, b / 3) })),
-    svg('rect', { x: 0, y: GROUND, width: 400, height: 24, fill: 'none', stroke: COL.soft }),
-    small(8, 18, 'starlight arriving as a flat wave'),
-    small(8, GROUND + 40, 'on the ground: brighter where rays crowd together, dimmer where they spread'),
+    ...xs.map((x, k) => svg('path', { d: pathOf([[x, 0], [x, LAYER], [lands[k], GROUND]]), fill: 'none', stroke: LIGHT, 'stroke-width': 1, opacity: 0.55 })),
+    ...[38, 54, 70].map((y) => svg('path', { d: `M0,${y} H${W}`, stroke: INK.cream, 'stroke-width': 1.8, opacity: 0.85 })),
+    svg('rect', { x: 0, y: LAYER - 15, width: W, height: 30, fill: '#6f86c6', opacity: 0.5 }),
+    ...Array.from({ length: 14 }, (_, k) => svg('ellipse', { cx: 14 + k * 29, cy: LAYER + ((k * 7) % 9) - 4, rx: 13, ry: 8, fill: k % 2 ? '#e8907a' : '#9cc4f0', opacity: 0.75 })),
+    ...[124, 140].map((y) => svg('path', { d: smooth(front(y)), fill: 'none', stroke: INK.cream, 'stroke-width': 1.8, opacity: 0.85 })),
+    svg('rect', { x: 0, y: GROUND, width: W, height: 26, fill: '#070b22' }),
+    ...strip.map((b, k) => svg('rect', { x: k * 5, y: GROUND, width: 5.3, height: 26, fill: '#ffe9ae', opacity: Math.min(1, (b / 3.1) ** 1.8).toFixed(2) })),
+    glowLine(`M0,${GROUND} H${W}`, INK.cream, 1, 0.6),
+    LOOK.cream(10, 22, 'starlight arrives as a flat wave', { edge: LOOK.dusk[0] }),
+    LOOK.cream(W - 10, 176, 'turbulent layer, 5 to 10 km up:', { anchor: 'end', edge: LOOK.dusk[0] }),
+    LOOK.pale(W - 10, 192, 'warm and cool pockets bend it a little', { anchor: 'end', edge: LOOK.dusk[0], color: INK.cream }),
+    LOOK.cream(10, 280, 'on the ground: bright where rays crowd together'),
   );
   return { node: st.node };
 }

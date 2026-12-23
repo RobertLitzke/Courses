@@ -4,11 +4,13 @@
 // choices with their load, delay and cost.
 
 import { svg } from 'didactics/dom';
-import { sequenceView, type Lane, type Mark, type Message } from 'sysdiagram/sequence';
+import type { Lane, Mark, Message } from 'sysdiagram/sequence';
 import { count } from 'sysdiagram/numbers';
-import { SEQUENCE } from './diagram';
-import { COL, figure, frame, named, pick, player, slider } from './kit';
-import { drawBoard, estimateFigure, type BoardBox, type BoardWire } from './limiter';
+import { board } from './board-art';
+import { estimateFigure } from './estimate-art';
+import { COL, figure, named, pick, slider } from './kit';
+import { deep, LOOK } from './look';
+import { seqFigure, type Script } from './sequence-art';
 
 // ---------------------------------------------------------------------------
 // The estimate.
@@ -194,6 +196,48 @@ const perSec = (n: number) => `${compact(n)}/s`;
 const money = (n: number) => `$${count(n)}`;
 const weight = (n: number) => Math.max(0, Math.min(1, (Math.log10(Math.max(n, 1)) - 4) / 4));
 
+/** What the readout says as each case is played: the moment it starts (ms; -1 for the end) and the words. */
+const STORY: Record<ChatCase, [number, string][]> = {
+  online: [
+    [0, 'Alice\'s phone sends the message with its own id, c7.'],
+    [60, 'The chat service gives it the next number, 42, and stores it.'],
+    [130, 'Only once it is stored does Alice see one tick. The same message goes on to Bob.'],
+    [235, 'Bob\'s phone says it has 42.'],
+    [-1, 'One tick when the message was stored, two when Bob\'s phone had it, and "read" when he opened it.'],
+  ],
+  offline: [
+    [0, 'Alice\'s phone sends the message with its own id, c7. Bob\'s phone is asleep.'],
+    [60, 'The chat service numbers it 42 and stores it, so Alice gets her tick.'],
+    [160, 'Bob is not connected. The push service wakes his phone.'],
+    [320, 'The phone connects and says which number it had last: 41.'],
+    [-1, 'The message waited in the store. A push woke Bob\'s phone, which asked for everything after 41, the last number it had.'],
+  ],
+  lost: [
+    [0, 'Alice\'s phone sends the message with its own id, c7.'],
+    [60, 'The chat service numbers it 42 and stores it. The reply to Alice is lost on the way.'],
+    [250, 'No reply came, so the phone sends c7 again. Bob already has it.'],
+    [320, 'The chat service knows c7, and answers with the number it gave before.'],
+    [-1, 'Alice\'s phone sent c7 twice. The chat service knew c7 already and gave it the same number, so Bob sees it once.'],
+  ],
+};
+
+/** Lanes are close together here, so some messages say less, or say it nearer one end. */
+const WORDS: Record<string, Partial<Message>> = {
+  'append 42': { label: 'write' },
+  'c7 again': { label: 'c7' },
+  'have up to 41': { label: 'had 41' },
+  'read > 41': { label: 'after 41' },
+  notify: { at: 0.7 },
+};
+const PLACES: Record<string, Partial<Mark>> = {
+  'seq 42': { side: 'left', drop: 11 },
+  'no reply: send c7 again': { drop: -7 },
+  'Bob not connected': { drop: -7 },
+};
+
+/** Two figures, as an estimate is spoken. */
+const round = (n: number) => count(Number(n.toPrecision(2)));
+
 export const FIGS = {
   'chat-estimate': estimateFigure({
     inputs: [
@@ -205,8 +249,8 @@ export const FIGS = {
       const s = chatSize(v.users, v.per, 2, CHAT_ONLINE, v['per server'], 100);
       return [
         { label: 'Messages a day', say: count(s.perDay), how: `${count(v.users)} users × ${v.per} messages`, color: 'request' },
-        { label: 'Messages a second, on average', say: `${count(s.mean)} a second`, how: `${count(s.perDay)} ÷ 86,400 seconds in a day`, color: 'request' },
-        { label: 'At the evening peak', say: `${count(s.peak)} a second`, how: 'about twice the average', color: 'busy' },
+        { label: 'Messages a second, on average', say: `${round(s.mean)} a second`, how: `${count(s.perDay)} ÷ 86,400 seconds in a day`, color: 'request' },
+        { label: 'At the evening peak', say: `${round(s.peak)} a second`, how: 'about twice the average', color: 'busy' },
         { label: 'Phones connected at the peak', say: count(s.online), how: `30% of ${count(v.users)} users online at once`, color: 'request' },
         { label: 'Servers just to hold the connections', say: count(s.gateways), how: `${count(s.online)} ÷ ${count(v['per server'])} a server`, color: 'cost' },
         { label: 'Message text stored a year', say: bytesSay(s.yearBytes), how: `${count(s.perDay)} a day × 365 × about 100 bytes`, color: 'data' },
@@ -217,74 +261,61 @@ export const FIGS = {
     answer: 2,
     after: (v) => {
       const s = chatSize(v.users, v.per, 2, CHAT_ONLINE, v['per server'], 100);
-      return `${count(s.peak)} messages a second at the peak, ${count(s.online)} phones holding connections, and ${count(s.gateways)} servers to hold them at ${count(v['per server'])} each.`;
+      return `${round(s.peak)} messages a second at the peak, ${count(s.online)} phones holding connections, and ${count(s.gateways)} servers to hold them at ${count(v['per server'])} each.`;
     },
   }),
 
   'chat-send': figure(['offline'], (ctx, t) => {
-    const W = 600;
-    const H = 400;
-    const f = frame(W, H, 2);
-    let which = 0;
-    let tl = chatTimeline(CHAT_CASES[which]);
-    let view = sequenceView(f.svg, { x: 6, y: 4, w: W - 12, h: H - 8, lanes: CHAT_LANES, tMax: 600, colors: SEQUENCE });
-    let now = 0;
-    const say = () => {
-      const c = CHAT_CASES[which];
-      const end = now >= tl.tMax - 1;
-      if (!end) return 'Press Play, or move the time slider, to follow the message.';
-      if (c === 'online') return 'Alice saw one tick when the message was stored, two when Bob\'s phone had it, and "read" when he opened it.';
-      if (c === 'offline') return 'The message waited in the store. A push woke Bob\'s phone, which asked for everything after 41, the last number it had.';
-      return 'Alice\'s phone sent c7 twice. The chat service knew c7 already and gave it the same number, so Bob sees it once.';
+    let which: ChatCase = 'online';
+    // The push service has a lane only in the case that uses it.
+    const script = (): Script => {
+      const tl = chatTimeline(which);
+      const lanes = CHAT_LANES.filter((l) => l.id !== 'push' || which === 'offline').map((l) => ({ ...l, label: l.label.replace(' ', '\n') }));
+      return {
+        lanes,
+        messages: tl.messages.map((m) => ({ ...m, ...(WORDS[m.label ?? ''] ?? {}), ...(m.from === 'bob' && m.label === 'got 42' ? { label: '' } : {}) })),
+        marks: tl.marks.map((m) => ({ ...m, ...(PLACES[m.text] ?? {}) })), tMax: tl.tMax,
+        story: STORY[which].map(([at, text]) => ({ at: at < 0 ? tl.tMax - 1 : at, text })),
+      };
     };
-    const paint = () => {
-      view.draw(tl.messages, tl.marks, now);
-      f.readout.textContent = say();
-      if (CHAT_CASES[which] === 'offline' && now >= tl.tMax - 1) t.done();
-    };
-    const time = slider('Time', 0, 600, 5, 0, (v) => `${v} ms`, (v) => { now = (v / 600) * tl.tMax; paint(); }, 'clock');
-    const play = player(time, ctx, { seconds: 10 });
+    const s = seqFigure(ctx, {
+      h: 440, lines: 3, seconds: 18, script,
+      onTime: (now, r) => { if (which === 'offline' && now >= r.tMax - 1) t.done(); },
+    });
     const cases = named(pick(CHAT_CASE_NAMES, 0, (i) => {
-      which = i;
-      tl = chatTimeline(CHAT_CASES[i]);
-      f.svg.replaceChildren();
-      view = sequenceView(f.svg, { x: 6, y: 4, w: W - 12, h: H - 8, lanes: CHAT_LANES, tMax: tl.tMax, colors: SEQUENCE });
-      time.set(0);
+      s.play.pause();
+      s.time.set(0);
+      which = CHAT_CASES[i];
+      s.redo();
+      s.play.play();
     }), 'Case:');
-    f.svg.replaceChildren();
-    view = sequenceView(f.svg, { x: 6, y: 4, w: W - 12, h: H - 8, lanes: CHAT_LANES, tMax: tl.tMax, colors: SEQUENCE });
-    f.controls.append(cases.node, play.node, time.node);
-    paint();
-    return f.node;
+    s.f.controls.prepend(cases.node);
+    return s.f.node;
   }),
 
   'chat-bench': figure(['held'], (_ctx, t) => {
-    const W = 600;
-    const H = 230;
-    const f = frame(W, H, 4);
+    const f = LOOK.frame(400, 250, 5);
     const g = svg('g');
     f.svg.append(g);
     const o: ChatChoices = { poll: 5, perServer: 100_000, groupSize: 20, copyPerMember: true };
     const paint = () => {
       const L = chatLoad(o);
-      const boxes: BoardBox[] = [
-        { id: 'phones', x: 50, y: 110, label: 'Phones', sub: `${count(CHAT_USERS * CHAT_ONLINE)} online`, shape: 'pill', color: 'request', w: 96 },
-        { id: 'gw', x: 215, y: 110, label: 'Gateways', sub: `${count(L.servers)} servers`, stack: true, color: 'busy', w: 96 },
-        { id: 'chat', x: 375, y: 110, label: 'Chat service', sub: 'numbers, fans out', color: 'leader', w: 100 },
-        { id: 'store', x: 530, y: 50, label: 'Message store', sub: `${perSec(L.storeWrites)} rows`, shape: 'store', color: 'data', w: 104 },
-        { id: 'push', x: 530, y: 180, label: 'Push service', sub: 'phones asleep', color: 'request', w: 104 },
-      ];
-      const wires: BoardWire[] = [
-        { from: 'phones', to: 'gw', text: perSec(L.gatewayIn), weight: weight(L.gatewayIn), color: o.poll ? 'busy' : 'request' },
-        { from: 'gw', to: 'chat', text: perSec(CHAT_PEAK_MSGS), weight: weight(CHAT_PEAK_MSGS), color: 'request' },
-        { from: 'chat', to: 'store', text: perSec(L.storeWrites), weight: weight(L.storeWrites), color: 'write', lift: 14 },
-        { from: 'chat', to: 'push', text: 'when offline', weight: 0.1, color: 'request', lift: 10 },
-      ];
-      drawBoard(g, boxes, wires);
+      board(g, [
+        { id: 'phones', kind: 'client', x: 42, y: 128, name: 'Phones', sub: [count(CHAT_USERS * CHAT_ONLINE), 'online'] },
+        { id: 'gw', kind: 'server', x: 158, y: 128, name: 'Gateways', sub: `${count(L.servers)} servers`, tone: L.servers > 1000 ? 'busy' : undefined, stack: true },
+        { id: 'chat', kind: 'server', x: 268, y: 128, name: 'Chat service', sub: ['numbers each', 'message'], made: 'leader' },
+        { id: 'store', kind: 'store', x: 346, y: 52, name: 'Message store', sub: [compact(L.storeWrites), 'rows a second'], words: 'below', made: 'data' },
+        { id: 'push', kind: 'server', x: 352, y: 188, name: 'Push service', sub: 'wakes phones' },
+      ], [
+        { from: 'phones', to: 'gw', color: o.poll ? 'busy' : 'request', weight: weight(L.gatewayIn), text: perSec(L.gatewayIn), at: [98, 110] },
+        { from: 'gw', to: 'chat', color: 'request', weight: weight(CHAT_PEAK_MSGS), text: perSec(CHAT_PEAK_MSGS), at: [223, 105] },
+        { from: 'chat', to: 'store', color: 'write', weight: weight(L.storeWrites), via: [[268, 52]] },
+        { from: 'chat', to: 'push', color: 'request', weight: 0.05, via: [[318, 128], [318, 188]], dashed: true },
+      ], LOOK.ink(12, 22, 'Alice to Bob'), LOOK.ink(12, 48, o.poll ? `${o.poll / 2} seconds` : '0.1 seconds', { as: 'figure', color: deep(o.poll ? 'busy' : 'answer') }), LOOK.soft(12, 65, o.poll ? 'on average, waiting for a poll' : 'down the open connection'));
       f.readout.textContent = [
-        `Alice to Bob: ${o.poll ? `${o.poll / 2} s on average` : 'about 0.1 s'}. Gateways take ${count(L.gatewayIn)} requests a second.`,
-        `${count(L.servers)} gateway servers, about ${money(L.costMonth)} a month. Store: ${count(L.storeWrites)} rows a second.`,
-        `One gateway dies: ${count(L.dropped)} phones reconnect; over 30 s with jitter, ${count(L.dropped / 30)} a second.`,
+        `Gateways take ${count(L.gatewayIn)} requests a second.`,
+        `${count(L.servers)} gateway servers cost about ${money(L.costMonth)} a month.`,
+        `If one gateway dies, ${count(L.dropped)} phones reconnect: spread over 30 seconds, ${round(L.dropped / 30)} a second.`,
       ].join('\n');
       if (o.poll === 0 && !o.copyPerMember) t.done();
     };

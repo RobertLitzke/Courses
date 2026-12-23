@@ -5,8 +5,10 @@
 // (2002): the deeper the surface, the more mud it gets. A model.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, slider } from './kit';
+import { LOOK, mudscape } from './look';
 import { BEFORE, LOW_MARSH, HIGH_MARSH, zoneOf } from './sunk';
 
 const W = 400;
@@ -45,34 +47,36 @@ export function marshReturns(z: readonly number[], from: number): number | null 
 }
 
 export const cycleFigure = figure(['drown'], (_ctx, t) => {
-  const f = frame(W, 240, 3);
-  const g = svg('g');
-  f.svg.append(g);
+  const f = LOOK.frame(W, 292, 4);
   const o: CycleOptions = { sea: 1, land: 2, mud: 0.02 };
-  const a = axes({ x: 46, y: 14, w: 334, h: 186, xmin: 0, xmax: SPAN, ymin: -2.2, ymax: 0.6, xticks: [0, 250, 500, 750, 1000], yticks: [-2, -1.5, -1, -0.5, 0, 0.5], xlabel: 'years', ylabel: 'm against the highest tides' });
+  const first0 = cycle(o);
+  const [low, high] = [-2.6, 0.6];
+  const a = axes(LOOK, { x: 44, y: 38, w: 334, h: 208, across: { from: 0, to: SPAN, marks: [0, 250, 500, 750, 1000], name: 'years' }, up: { from: low, to: high, marks: [0.5, 0, -0.5, -1, -1.5, -2, -2.5], name: 'Meters against the highest tides' } });
+  const blue = LOOK.deep(COL.sea);
+  const red = LOOK.deep(COL.sank);
+  const band = (lo: number, hi: number, fill: string, op: number) => svg('rect', { x: a.X(0), y: a.Y(hi), width: a.X(SPAN) - a.X(0), height: a.Y(lo) - a.Y(hi), fill, 'fill-opacity': op });
+  const g = svg('g');
+  f.svg.append(...a.ground, band(0, high, COL.forest, 0.16), band(LOW_MARSH, HIGH_MARSH, COL.marsh, 0.22), band(HIGH_MARSH, 0, COL.marsh, 0.42), svg('path', { d: `M${a.X(0)},${a.Y(0)}H${a.X(SPAN)}`, stroke: blue, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }), LOOK.soft(386, 30, 'dashed: highest tides', { anchor: 'end', color: blue }), g,
+    ...([['meadow and forest', 0.38, COL.forest, '#c5d2c0'], ['marsh', -0.4, COL.marsh, '#cfdfb8'], ['bare tideflat', -1.02, COL.mud, '#dfd9c4']] as const).map(([s, z, c, edge]) => LOOK.soft(382, a.Y(z) + 4, s, { anchor: 'end', color: LOOK.deep(c), edge })));
   const paint = () => {
     const z = cycle(o);
-    const band = (lo: number, hi: number, fill: string, op: number) => svg('rect', { x: a.X(0), y: a.Y(hi), width: a.X(SPAN) - a.X(0), height: a.Y(lo) - a.Y(hi), fill, opacity: op });
+    const pts = z.map((v, i) => [i, Math.max(low, Math.min(high, v))] as const);
+    const moved = o.sea !== 1 || o.land !== 2 || o.mud !== 0.02;
+    const back = [marshReturns(z, 0), marshReturns(z, GAP)];
     redraw(g,
-      band(-2.2, LOW_MARSH, COL.mud, 0.18),
-      band(LOW_MARSH, HIGH_MARSH, COL.marsh, 0.18),
-      band(HIGH_MARSH, 0, COL.marsh, 0.36),
-      band(0, 0.6, COL.forest, 0.14),
-      ...a.parts,
-      line(a.X(0), a.Y(0), a.X(SPAN), a.Y(0), COL.sea, 1.2, { 'stroke-dasharray': '5 3' }),
-      small(a.X(SPAN) - 2, a.Y(0.3), 'meadow and forest', { anchor: 'end', soft: true }),
-      small(a.X(SPAN) - 2, a.Y(-0.5) + 4, 'marsh', { anchor: 'end', soft: true }),
-      small(a.X(SPAN) - 2, a.Y(-1.9), 'bare tideflat', { anchor: 'end', soft: true }),
-      ...[0, GAP].map((y) => small(a.X(y) + 3, a.Y(0.5), 'earthquake', { soft: true })),
-      a.path(z.map((v, i) => [i, v] as [number, number]), COL.mud, 2.2),
-    );
-    const first = marshReturns(z, 0);
-    const second = marshReturns(z, GAP);
+      ...mudscape(a, pts, low, LOW_MARSH, HIGH_MARSH),
+      ...(moved ? [a.curve(first0.map((v, i) => [i, Math.max(low, v)] as const), LOOK.color.soft, 1.5, '3 4')] : []),
+      ...[0, GAP].flatMap((y, i) => {
+        const x = a.X(y);
+        const n = back[i];
+        return [svg('path', { d: `M${x},${a.Y(high)}V${a.Y(low)}`, stroke: red, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }), LOOK.ink(x + 6, a.Y(-1.92), 'earthquake', { color: red, edge: '#d5c8ad' }), LOOK.soft(x + 6, a.Y(-1.92) + 15, `drops ${DROP.toFixed(0)} m`, { edge: '#d5c8ad' }),
+          LOOK.ink(x + 6, a.Y(-1.92) + 32, n === null ? 'marsh never back' : n === 0 ? 'marsh survives' : `marsh back in ${n} years`, { color: n === null ? red : LOOK.color.ink, edge: '#d5c8ad' })];
+      }),
+      ...(moved ? [LOOK.soft(a.X(0) + 4, 288, 'dotted: where it began, sea 1, land 2, mud 20', {})] : []));
     const end = z[SPAN];
-    const said = (n: number | null, which: string) => (n === null ? `after the ${which} earthquake the flat never became marsh again before the next` : `after the ${which}, marsh returned in ${n} years`);
-    f.readout.textContent = `Sea rising ${o.sea.toFixed(1)} mm a year, land ${o.land.toFixed(1)} mm. ${said(first, 'first')[0].toUpperCase()}${said(first, 'first').slice(1)}; ${said(second, 'second')}. ` +
-      `After a thousand years the surface is ${Math.abs(end).toFixed(2)} m ${end < 0 ? 'below' : 'above'} the highest tides: ${end >= 0 ? 'meadow' : zoneOf(end)}.`;
-    if ((first === null || second === null) && t.goal === 'drown') t.done();
+    const say = (n: number | null) => (n === null ? 'never came back before the next' : n === 0 ? 'was never lost' : `came back in ${n} years`);
+    f.readout.textContent = `Against the land, the sea ${o.sea > o.land ? `gains ${(o.sea - o.land).toFixed(1)}` : o.sea < o.land ? `loses ${(o.land - o.sea).toFixed(1)}` : 'gains 0.0'} mm a year. After the first earthquake marsh ${say(back[0])}; after the second it ${back[1] === null ? 'never came back' : say(back[1])}. After a thousand years the surface is ${Math.abs(end).toFixed(2)} m ${end < 0 ? 'below' : 'above'} the highest tides: ${end >= 0 ? 'meadow' : zoneOf(end)}.`;
+    if ((back[0] === null || back[1] === null) && t.goal === 'drown') t.done();
   };
   f.controls.append(
     slider('Sea-level rise', 0, 12, 0.5, o.sea, (v) => `${v.toFixed(1)} mm/yr`, (v) => { o.sea = v; paint(); }, 'sea').node,

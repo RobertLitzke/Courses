@@ -2,11 +2,13 @@
 // gauge, and the heavy water that rains out first as air climbs a range.
 
 import { svg } from 'didactics/dom';
-import { arrow, line, note, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { segmented } from 'didactics/ui';
-import { COL, figure, frame, guessFirst, slider, tint } from './kit';
-
-const W = 400;
+import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
+import { PACE } from '../../../../models/diagram-art/src/traffic';
+import { air, drops, GROUND, H, land, paintRange, PEAK, UP, W } from './heavy-art';
+import { COL, figure, frame, guessFirst, slider } from './kit';
+import { LOOK, slab, wind } from './look';
 
 // ---- Caliche: how deep the soil's carbonate sits -------------------------------
 
@@ -28,54 +30,66 @@ export function depthFromRain(p: number): number | null {
   return Math.max(0, d);
 }
 
-/** The bands of a soil profile, coloured by what has happened to it. */
+/** How deep the figure's column and chart go, cm, and how far the chart's rain runs, mm. */
+const DEEP = 150;
+const WET = 1400;
+
 export const calicheFigure = figure(['matched'], (_ctx, t) => {
-  const f = frame(W, 230, 3);
-  const g = svg('g');
-  f.svg.append(g);
+  const f = LOOK.frame(W, 278, 4);
   let rain = 300;
   let open = false;
-  const top = 40;
-  const scale = 1.2; // drawing units per cm
+  const [top, per] = [48, 1.24]; // drawing units per cm
+  const Y = (cm: number) => top + cm * per;
+  const X = (mm: number) => 226 + (mm / WET) * 162;
+  const [x, w] = [46, 128];
+  const g = svg('g');
+  const ink = LOOK.color.ink;
+  f.svg.append(
+    ...[0, 50, 100, 150].flatMap((cm) => [LOOK.soft(40, Y(cm) + 4, `${cm}`, { anchor: 'end' }), svg('line', { x1: x, y1: Y(cm), x2: 388, y2: Y(cm), stroke: ink, 'stroke-width': 0.8, opacity: 0.2 })]),
+    LOOK.soft(8, 264, 'cm down'), g);
   const paint = () => {
     const d = depthFromRain(rain);
+    const blue = LOOK.deep(COL.water);
     const parts: SVGElement[] = [
-      // Sky and rain.
-      note(20, 22, `${Math.round(rain)} mm of rain a year`, { bold: true, fill: COL.water }),
-      // The soil column.
-      svg('rect', { x: 80, y: top, width: 150, height: 180, fill: tint(COL.soil, 0.35) }),
-      svg('rect', { x: 80, y: top, width: 150, height: 14, fill: tint(COL.plant, 0.5) }),
-      small(76, top + 10, 'surface', { anchor: 'end', soft: true }),
+      LOOK.ink(x, 20, `${Math.round(rain).toLocaleString('en-US')} mm of rain a year`, { color: blue, as: 'title' }),
+      slab(x, Y(0), w, DEEP * per, d === null ? '#b0603c' : '#c49672', 4), slab(x, Y(0), w, 15, '#6f5238', 9),
+      ...Array.from({ length: 26 }, (_, i) => svg('path', { d: `M${x + 3 + i * 4.9},${Y(0) + 1}l${(i % 3) - 1},${-5 - (i % 4)}`, stroke: LOOK.deep(COL.plant), 'stroke-width': 1.5 })),
     ];
-    for (const cm of [0, 50, 100, 150]) {
-      parts.push(line(230, top + cm * scale, 236, top + cm * scale, COL.ink, 1), small(240, top + cm * scale + 3, `${cm} cm`, { soft: true }));
+    // Water soaking in, to where it stops: as many streams as there is rain.
+    const wet = d === null ? DEEP + 6 : d;
+    const n = Math.max(2, Math.round(rain / 160));
+    for (let i = 0; i < n; i++) {
+      const px = x + (w * (i + 0.5)) / n;
+      parts.push(svg('path', { d: wind([0, 1, 2, 3, 4, 5].map((k) => [px + Math.sin(k * 1.4 + i) * 1.6, Y(0) + 8 + (k / 5) * Math.max(8, wet * per - 24)] as const), 4.4, 2.2), fill: '#2f7aa8' }));
     }
-    // Water soaking in: arrows down to where it stops.
-    const wet = d === null ? 150 : d;
-    for (const x of [110, 155, 200]) parts.push(arrow(x, top + 18, x, top + Math.max(24, wet * scale - 4), COL.water, 1.6));
-    if (d === null) {
+    // The spread of the fit, about 150 mm of rain either way, as depth.
+    const spread = (mm: number): [number, number] => [depthFromRain(Math.max(150, mm - 150)) ?? DEEP, Math.min(DEEP, depthFromRain(mm + 150) ?? DEEP)];
+    if (d !== null) {
+      const [lo, hi] = spread(rain);
       parts.push(
-        svg('rect', { x: 80, y: top + 14, width: 150, height: 166, fill: tint(COL.warm, 0.25) }),
-        note(155, top + 120, 'no carbonate layer:', { anchor: 'middle', bold: true }),
-        small(155, top + 134, 'rain washes it out of the soil', { anchor: 'middle' }),
-      );
-    } else {
-      const y = top + d * scale;
-      // The error band: about ±150 mm of rain, as depth.
-      const lo = depthFromRain(Math.max(150, rain - 150)) ?? 0;
-      const hi = depthFromRain(rain + 150) ?? 160;
+        svg('rect', { x, y: Y(lo), width: w, height: Math.max(2, Y(hi) - Y(lo)), fill: '#fffaf0', opacity: 0.3 }),
+        slab(x, Y(d) - 6, w, 12, '#fdf8ea', 12),
+        ...Array.from({ length: 13 }, (_, i) => svg('circle', { cx: x + 6 + i * 9.8, cy: Y(d) + ((i * 5) % 9) - 4, r: 2.4 + (i % 3) * 0.7, fill: '#ffffff', stroke: '#cbbf9f', 'stroke-width': 0.7 })),
+        LOOK.ink(x + w / 2, Y(d) + 24, `carbonate at ${Math.round(d)} cm`, { anchor: 'middle', edge: '#f4e6d2' }));
+    } else parts.push(svg('rect', { x: x + 6, y: Y(92), width: w - 12, height: 38, fill: LOOK.paper[0], opacity: 0.92 }), LOOK.ink(x + w / 2, Y(92) + 16, 'no carbonate:', { anchor: 'middle' }), LOOK.soft(x + w / 2, Y(92) + 31, 'rain washes it out', { anchor: 'middle' }));
+    // The gauge itself, on the same scale of depth: shown once the guess is in.
+    parts.push(svg('rect', { x: X(0), y: Y(0), width: X(WET) - X(0), height: DEEP * per, fill: '#ffffff', opacity: 0.4 }), LOOK.ink(X(0), 40, 'Layer’s depth by rain'));
+    if (open) {
+      const mm = Array.from({ length: 27 }, (_, i) => 150 + i * 25);
+      const line = (pts: (readonly [number, number])[]) => pts.map(([a, b]) => `${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(' ');
       parts.push(
-        svg('rect', { x: 80, y: top + lo * scale, width: 150, height: Math.max(2, (Math.min(hi, 150) - lo) * scale), fill: tint(COL.lime, 0.45) }),
-        svg('rect', { x: 80, y: y - 6, width: 150, height: 12, fill: COL.lime, stroke: '#b9ae93' }),
-        note(250, y + 4, `carbonate at ${Math.round(d)} cm`, { bold: true }),
-        small(250, y + 17, 'pale band: the fit\'s spread', { soft: true }),
-      );
-    }
+        svg('polygon', { points: line([...mm.map((v) => [v, spread(v)[0]] as const), ...mm.map((v) => [v, spread(v)[1]] as const).reverse()]), fill: '#c8a97a', opacity: 0.45 }),
+        svg('polyline', { points: line(mm.map((v) => [v, depthFromRain(v) ?? DEEP] as const)), fill: 'none', stroke: ink, 'stroke-width': 2.4 }),
+        svg('rect', { x: X(900), y: Y(0), width: X(WET) - X(900), height: DEEP * per, fill: '#b0603c', opacity: 0.28 }), LOOK.soft(X(1150), Y(66), 'none', { anchor: 'middle' }), LOOK.soft(X(1150), Y(66) + 14, 'left', { anchor: 'middle' }),
+        svg('line', { x1: x, y1: Y(40), x2: X(WET), y2: Y(40), stroke: LOOK.deep(COL.soil), 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }), LOOK.ink(X(WET), Y(40) - 6, 'John Day: 40 cm', { anchor: 'end', color: LOOK.deep(COL.soil), edge: '#f4e6d2' }),
+        ...(d === null ? [] : [svg('path', { d: `M${X(rain)},${Y(DEEP)}V${Y(d)}`, stroke: blue, 'stroke-width': 1.4 }), svg('circle', { cx: X(rain), cy: Y(d), r: 5, fill: blue, stroke: '#fff', 'stroke-width': 1.4 })]));
+    } else parts.push(LOOK.ink(X(WET / 2), Y(84), '?', { as: 'figure', anchor: 'middle', color: LOOK.deep(COL.soil) }));
+    parts.push(...([[0, '0'], [500, '500'], [1000, '1,000 mm']] as const).flatMap(([v, s]) => [svg('line', { x1: X(v), y1: Y(DEEP), x2: X(v), y2: Y(DEEP) + 5, stroke: ink, 'stroke-width': 1.2 }), LOOK.soft(X(v), Y(DEEP) + 18, s, { anchor: 'middle' })]));
     redraw(g, ...parts);
     if (!open) return;
     f.readout.textContent = d === null
-      ? 'Above about 900 to 1,000 mm a year, water drains right through the soil and carries the dissolved calcium away. A soil like this, red and deeply weathered with no carbonate, marks a wet climate but cannot say how wet.'
-      : `Water soaks to about ${Math.round(d)} cm before the dry season pulls it back up and out, and the calcium carbonate it carried is left behind at that depth. Wetter years push the layer deeper; drier ones bring it up.`;
+      ? 'Above about 900 to 1,000 mm a year, water drains right through and carries the dissolved calcium away. A deep red soil with no carbonate marks a wet climate, but cannot say how wet.'
+      : `Water soaks to about ${Math.round(d)} cm before the dry season pulls it back up and out, and the calcium carbonate it carried is left there. Wetter years push the layer deeper; drier ones bring it up.`;
     if (open && d !== null && Math.abs(d - 40) < 6 && t.goal === 'matched') t.done();
   };
   const rs = slider('Rain', 150, 1400, 10, rain, (v) => `${Math.round(v)} mm a year`, (v) => { rain = v; paint(); }, 'water');
@@ -151,46 +165,64 @@ export function crossing(height: number, sea = 12): Crossing {
   return { left, windward: rain(vapour0, base), lee: rain(dv, crest) };
 }
 
-export const heavyRainFigure = figure(['tall'], (_ctx, t) => {
-  const f = frame(W, 230, 3);
-  const g = svg('g');
-  f.svg.append(g);
+const per = (v: number) => `${v < -0.05 ? '−' : ''}${Math.abs(v).toFixed(1)}‰`;
+
+export const heavyRainFigure = figure(['tall'], (ctx, t) => {
   let height = 1000;
   let cold = false;
-  const ground = 200;
-  const Hpx = (m: number) => (m / 3500) * 150;
+  let run = 0;
+  let c = crossing(height);
+  const sea = () => (cold ? 7 : 12);
+  /** How far up the climb the air is at a place across the drawing, as meters of height. */
+  const climbed = (x: number) => Math.min(height, x >= PEAK ? height : ((GROUND - land(x, height)) / UP));
+  const art: Stage = stage(W, H, (k) => {
+    paintRange(k, art, {
+      height, run,
+      left: (x) => crossing(climbed(x), sea()).left,
+      heavy: (x) => { const v = crossing(climbed(x), sea()).lee; return Math.max(0, Math.min(1, (v + 12) / 11)); },
+      frost: 500 + (sea() - 5) * 200,
+    });
+    if (height > 560) drops(k, 124, land(136, height) - 3, 40, 7, 11, '#bcd6ff');
+    if (height > 560) drops(k, 292, Math.max(150, air(300, height) + 14), 26, 4, 10, '#e2eeff');
+  });
+  const f = frame({ drawing: art.node, lines: 4 });
+  const flow = stir(art.node, ctx, (dt) => { run += dt * PACE; art.flow(); });
+  // The scale: heavier rain to the left, lighter to the right.
+  const X = (v: number) => 26 + (Math.min(0, v) / -18) * 350;
+  const g = svg('g');
+  art.svg.append(g);
+  const [say, quiet] = [LOOK.cream, LOOK.pale];
+  const plum = '#d3b3ff';
+  const mark = (v: number, up: boolean, name: string, ghost = false) => svg('g', { opacity: ghost ? 0.55 : 1 },
+    svg('path', { d: up ? `M${X(v)},296l-6,-10h12Z` : `M${X(v)},300l-6,10h12Z`, fill: ghost ? 'none' : plum, stroke: plum, 'stroke-width': 1.4 }),
+    ...(name ? [say(X(v) + (up ? -2 : 10), up ? 281 : 312, name, { color: plum })] : []));
   const paint = () => {
-    const c = crossing(height, cold ? 7 : 12);
-    const crest = ground - Hpx(height);
-    const parts: SVGElement[] = [
-      svg('polygon', { points: `20,${ground} 200,${crest} 380,${ground}`, fill: tint(COL.rock, 0.6), stroke: COL.rock }),
-      line(0, ground, W, ground, COL.ink, 1),
-      small(30, ground + 16, 'windward: sea side', { soft: true }),
-      small(370, ground + 16, 'lee', { anchor: 'end', soft: true }),
-      arrow(10, ground - 30, 60, ground - 30, COL.wind, 2),
-    ];
-    // The vapour gauge: a bar of the air's water, emptying as it climbs.
-    parts.push(
-      svg('rect', { x: 300, y: 30, width: 18, height: 70, fill: 'none', stroke: COL.ink }),
-      svg('rect', { x: 300, y: 30 + 70 * (1 - c.left), width: 18, height: 70 * c.left, fill: COL.vapour }),
-      small(309, 114, `${Math.round(c.left * 100)}% of the`, { anchor: 'middle' }),
-      small(309, 125, 'vapour left', { anchor: 'middle' }),
-    );
-    // Rain on each side, marked with its heavy-water value.
-    parts.push(
-      note(80, 60, `windward rain ${c.windward.toFixed(1)}‰`, { anchor: 'middle', fill: COL.heavy, bold: true }),
-      note(250, 150, `lee rain ${c.lee.toFixed(1)}‰`, { anchor: 'middle', fill: COL.heavy, bold: true }),
-      small(80, 74, 'heavy oxygen against sea water', { anchor: 'middle', soft: true }),
-    );
-    for (const x of [70, 90, 110]) parts.push(line(x, 80, x - 4, 92, COL.water, 1.5));
-    redraw(g, ...parts);
+    c = crossing(height, sea());
+    const was = crossing(height, 12);
+    const crest = land(PEAK, height);
+    art.paint();
+    redraw(g,
+      say(12, 24, `${Math.round(height).toLocaleString('en-US')} m range`, { as: 'title' }), quiet(12, 41, 'the air stream is as wide as its vapor'),
+      say(388, 24, `${Math.round(c.left * 100)}% of the vapor left`, { anchor: 'end', color: '#d9ecff' }), quiet(388, 41, 'past the crest', { anchor: 'end' }),
+      say(8, GROUND + 9, 'sea', { edge: '#2d3d74' }),
+      say(94, GROUND + 8, 'windward', { edge: '#3a3156' }), say(366, GROUND + 8, 'lee', { anchor: 'end', edge: '#7c5b70' }),
+      ...(height > 300 ? [svg('circle', { cx: PEAK, cy: crest, r: 2.6, fill: '#fff' })] : []),
+      say(12, 260, 'Heavy oxygen in the rain'), quiet(388, 260, '‰ against seawater', { anchor: 'end' }),
+      svg('line', { x1: X(0), y1: 298, x2: X(-18), y2: 298, stroke: LOOK.color.cream, 'stroke-width': 1.3 }),
+      ...[0, -5, -10, -15].flatMap((v) => [svg('line', { x1: X(v), y1: 294, x2: X(v), y2: 302, stroke: LOOK.color.cream, 'stroke-width': 1.3 }), quiet(X(v), 334, `${v}`.replace('-', '−'), { anchor: 'middle' })]),
+      quiet(388, 334, 'lighter', { anchor: 'end' }),
+      svg('rect', { x: X(c.windward), y: 295, width: Math.max(0, X(c.lee) - X(c.windward)), height: 6, fill: plum, opacity: 0.85 }),
+      ...(cold ? [mark(was.windward, true, '', true), mark(was.lee, false, '', true)] : []),
+      mark(c.windward, true, `windward rain ${per(c.windward)}`), mark(c.lee, false, `lee rain ${per(c.lee)}`));
     const gap = c.windward - c.lee;
-    f.readout.textContent = `A range ${Math.round(height)} m high wrings out ${Math.round((1 - c.left) * 100)}% of the air's water on the climb. The rain left for the lee is ${gap.toFixed(1)} per mil lighter than the first rain on the windward side${cold ? ', and the whole world\'s rain is lighter in the colder climate, on both sides alike' : ''}.`;
+    f.readout.textContent = height < 560
+      ? 'With hardly a hill in the way the air is not lifted to its cloud base, nothing rains out, and the rain is alike on both sides.'
+      : `The climb wrings out ${Math.round((1 - c.left) * 100)}% of the air's vapor, heavy water first. ${cold ? `Lee rain is ${gap.toFixed(1)}‰ lighter than windward. The cold moved both sides together (outlines: as now); the gap hardly changed.` : `The rain left for the lee is ${gap.toFixed(1)}‰ lighter than the first rain on the windward side.`}`;
     if (height >= 2000 && t.goal === 'tall') t.done();
   };
-  const hs = slider('Range height', 0, 3500, 50, height, (v) => `${Math.round(v)} m`, (v) => { height = v; paint(); }, 'rock');
+  const hs = slider('Range height', 0, 3500, 50, height, (v) => `${Math.round(v).toLocaleString('en-US')} m`, (v) => { height = v; paint(); flow.wake(); }, 'rock');
   f.controls.append(
-    segmented([{ value: 'warm', label: 'Climate as now' }, { value: 'cold', label: '5 °C colder' }] as const, 'warm', (v) => { cold = v === 'cold'; paint(); }),
+    segmented([{ value: 'warm', label: 'Climate as now' }, { value: 'cold', label: '5 °C colder' }] as const, 'warm', (v) => { cold = v === 'cold'; paint(); flow.wake(); }),
     hs.node,
   );
   paint();

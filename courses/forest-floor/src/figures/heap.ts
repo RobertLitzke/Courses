@@ -1,12 +1,17 @@
 // Lesson 2, The fungus that cooks for the mushroom: a cross-section of a hot
 // compost heap, its temperature from core to skin day by day, and who can
-// live at each temperature; and a still of a mushroom grower's compost.
+// live at each temperature (the course's marquee, with no guess; its scene is
+// in heap-art.ts); and a still of a mushroom grower's compost.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, still } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, lockIn, slider, wrapped } from './kit';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { mix, ramp } from '../../../../models/diagram-art/src/paint';
+import { stage, stir } from '../../../../models/diagram-art/src/stage';
+import { HEAP, heapScene, HUES, W } from './heap-art';
+import { figure, frame, lockIn, player, slider, wrapped } from './kit';
+import { LOOK, PALE_THREAD } from './look';
 
-const W = 400;
 const AIR = 15;
 
 /** The highest temperature any fungus grows at (°C); the ceiling for every eukaryote is near here. */
@@ -15,7 +20,7 @@ export const FUNGUS_MAX = 60;
 export const MESO_MAX = 45;
 
 /**
- * The core temperature (°C) on `day`, for a balanced heap about a metre
+ * The core temperature (°C) on `day`, for a balanced heap about a meter
  * across turned on the days in `turns`. Each start or turning brings air and
  * a fresh burst of heating, smaller each time as the easy food runs out.
  */
@@ -42,82 +47,82 @@ export function hotCore(core: number): number {
   return Math.sqrt(1 - (FUNGUS_MAX - AIR) / (core - AIR));
 }
 
-const C_HOT = '#c4462f';
-const C_THERMO = '#d9a441';
-const C_MESO = COL.hypha;
+/** How far out from the core the heap is at least `t` degrees. */
+const reach = (t: number, core: number) => (core <= t ? 0 : Math.sqrt(1 - (t - AIR) / (core - AIR)));
 
-export const heapFigure = figure(['turn'], (_ctx, t) => {
-  const f = frame(W, 236, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  let day = 4;
+/** What the reader should work out: heat shuts the fungi out of the core, they work in the cooler shell, and they move back in as the heap cools; a turning starts it again. */
+export const heapFigure = figure(['turn'], (ctx, t) => {
+  const H = 336;
+  let day = 0;
+  let clock = 0;
+  let stirred = 0;
   const turns: number[] = [];
-  const cx = 150;
-  const base = 170;
-  const R = 130;
-  const H = 120;
-  const paint = () => {
-    // Until the reader has guessed, the layers are not coloured by who lives there.
-    const shown = open();
+  const art = stage(W, H, (c) => {
+    art.still(c, 'ground', (s) => {
+      s.fillStyle = ramp(s, 0, 0, 0, H, [[0, LOOK.dusk[0]], [1, LOOK.dusk[1]]]);
+      s.fillRect(0, 0, W, H);
+    });
     const core = coreTemp(day, turns);
-    const parts: SVGElement[] = [];
-    // Rings from the skin inward, each coloured by who can live there.
-    for (let k = 10; k >= 1; k--) {
-      const r = k / 10;
-      const tt = tempAt(r - 0.05, core);
-      const w = workers(tt);
-      const fill = !shown ? COL.soil : !w.thermoFungi && !w.fungi ? C_HOT : w.thermoFungi && !w.fungi ? C_THERMO : C_MESO;
-      parts.push(svg('path', { d: `M${cx - R * r},${base} A${R * r},${H * r} 0 0 1 ${cx + R * r},${base} Z`, fill, opacity: 0.35 + 0.06 * (10 - k), stroke: 'none' }));
-    }
-    parts.push(svg('path', { d: `M${cx - R},${base} A${R},${H} 0 0 1 ${cx + R},${base} Z`, fill: 'none', stroke: COL.ink, 'stroke-width': 1.2 }));
-    parts.push(line(0, base, W, base, COL.ink, 1.2));
-    parts.push(label(cx, base - 18, `${Math.round(core)} °C`, { anchor: 'middle', bold: true }));
-    parts.push(small(cx, base - 4, 'core', { anchor: 'middle', soft: true }));
-    parts.push(small(cx + R * 0.86, base - H * 0.62, `${Math.round(tempAt(0.9, core))} °C`, { anchor: 'middle', bold: true }));
-    // A thermometer trace of the core.
-    const gx = 296;
-    const gw = 96;
-    const gy = 30;
-    const gh = 90;
-    const X = (d: number) => gx + (d / 60) * gw;
-    const Y = (tc: number) => gy + gh - ((tc - 10) / 60) * gh;
-    const pts: string[] = [];
-    for (let d = 0; d <= day; d += 0.5) pts.push(`${X(d)},${Y(coreTemp(d, turns))}`);
-    parts.push(
-      svg('rect', { x: gx, y: gy, width: gw, height: gh, fill: 'none', stroke: COL.grid }),
-      line(gx, Y(FUNGUS_MAX), gx + gw, Y(FUNGUS_MAX), C_HOT, 1, { 'stroke-dasharray': '3 2' }),
-      small(gx, gy - 6, 'core over 60 days'),
-      small(gx + gw, Y(FUNGUS_MAX) - 3, '60 °C', { anchor: 'end', fill: C_HOT }),
-      svg('polyline', { points: pts.join(' '), fill: 'none', stroke: COL.ink, 'stroke-width': 1.6 }),
-      ...turns.map((d) => line(X(d), gy + gh, X(d), gy + gh - 6, COL.ink, 1.5)),
+    heapScene(c, { core, temp: (r) => tempAt(r, core), reach: (x) => reach(x, core), clock, stirred });
+    c.fillStyle = '#23141b';
+    c.fillRect(0, HEAP.base, W, 3);
+  }, LOOK.grain);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const { cream, pale } = LOOK;
+  const plot = axes(LOOK, { x: 48, y: 251, w: 336, h: 60, dusk: true, across: { from: 0, to: 60, marks: [0, 10, 20, 30, 40, 50, 60] }, up: { from: 10, to: 72, marks: [[15, '15 °C'], [45, '45 °C'], [60, '60 °C']] } });
+  const g = svg('g');
+  const tuft = (x: number, color: string) => svg('path', { d: `M${x},226l7,-5l4,1M${x},226l-6,-5M${x},226l5,5l5,-1M${x},226l-5,5`, fill: 'none', stroke: color, 'stroke-width': 1.7, 'stroke-linecap': 'round' });
+  art.svg.append(...plot.ground,
+    svg('rect', { x: 48, y: plot.Y(72), width: 336, height: plot.Y(60) - plot.Y(72), fill: '#e0502e', opacity: 0.45 }),
+    svg('rect', { x: 48, y: plot.Y(60), width: 336, height: plot.Y(45) - plot.Y(60), fill: HUES.warm, opacity: 0.22 }),
+    pale(384, 244, 'temperature of the core, by day', { anchor: 'end' }),
+    svg('circle', { cx: 18, cy: 226, r: 3, fill: HUES.bacteria }), cream(27, 230, 'bacteria'),
+    tuft(104, HUES.warm), cream(120, 230, 'heat-loving fungi', { color: HUES.warm }),
+    tuft(260, HUES.fungi), cream(276, 230, 'ordinary fungi', { color: HUES.fungi }), g);
+
+  const paint = () => {
+    const core = coreTemp(day, turns);
+    const past = turns.filter((d) => d <= day);
+    const edge = 'rgba(38,16,14,0.75)';
+    const line = (x: number, words: string, color: string) => { const k = reach(x, core); return k > 0.2 ? [cream(HEAP.x, HEAP.base - HEAP.high * k - 5, words, { anchor: 'middle', color, edge })] : []; };
+    const run = Array.from({ length: Math.round(day * 4) + 1 }, (_, i) => [i / 4, coreTemp(i / 4, turns)] as const);
+    redraw(g,
+      cream(12, 24, `Day ${day}`, { as: 'title' }),
+      ...(past.length ? [pale(12, 40, `turned ${past.length === 1 ? 'once' : `${past.length} times`}`)] : []),
+      pale(388, 24, `skin ${Math.round(tempAt(0.98, core))} °C`, { anchor: 'end' }),
+      ...line(60, '60 °C', '#ffe9dc'), ...line(45, '45 °C', HUES.warm),
+      cream(HEAP.x, HEAP.base - 8, `core ${Math.round(core)} °C`, { anchor: 'middle', as: 'title', edge }),
+      ...past.map((d) => svg('path', { d: `M${plot.X(d)},${plot.Y(10)}V${plot.Y(72)}`, stroke: LOOK.color.cream, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' })),
+      ...(run.length > 1 ? [plot.curve(run, LOOK.color.cream, 2.6)] : []), plot.dot(day, core, '#ff8a5c'),
     );
-    // Key.
-    const key = (y: number, col: string, text: string) => [svg('rect', { x: 296, y: y - 9, width: 11, height: 11, fill: col, opacity: 0.8 }), small(312, y, text)];
-    parts.push(...key(146, C_HOT, 'bacteria only'), ...key(162, C_THERMO, '+ heat-loving fungi'), ...key(178, C_MESO, '+ ordinary fungi'));
-    parts.push(small(10, 196, `Day ${day}${turns.length ? `, turned ${turns.length} time${turns.length > 1 ? 's' : ''}` : ''}`, { bold: true }));
-    parts.push(...wrapped(10, 212, 'A model of a balanced heap a metre across; air at 15 °C.', 60, { soft: true }));
-    redraw(g, ...parts);
-    if (!shown) return;
+    art.paint();
     const hot = hotCore(core);
-    f.readout.textContent = hot > 0.2
-      ? `The core is above 60 °C, too hot for any fungus. Bacteria and actinomycetes run the inner ${Math.round(hot * 100)}% of the way out; the fungi live in the cooler shell.`
-      : core > MESO_MAX
-        ? 'The core is between 45 and 60 °C. Heat-loving fungi such as Thermomyces grow through it, breaking down hemicellulose and cellulose beside the bacteria.'
-        : 'The heap has cooled below 45 °C. Ordinary fungi grow back in from the shell and start on what is left: cellulose wrapped in lignin. This is the curing stage.';
+    f.readout.textContent = day === 0
+      ? 'A new heap, hardly warmer than the air. Bacteria and ordinary fungi start on the sugars together.'
+      : hot > 0.2
+        ? 'The core is above 60 °C, too hot for any fungus. Bacteria and actinomycetes run the middle; the fungi live in the cooler shell.'
+        : core > MESO_MAX
+          ? 'The core is between 45 and 60 °C. Heat-loving fungi such as Thermomyces grow through it, breaking down hemicellulose and cellulose beside the bacteria.'
+          : day - (past[past.length - 1] ?? 0) < 4
+            ? 'Air has reached the middle and the bacteria are heating it again. Watch the fungi as it warms.'
+            : 'The heap has cooled below 45 °C. Ordinary fungi grow back in from the shell and start on what is left: cellulose wrapped in lignin. This is the curing stage.';
+    turn.disabled = day === 0 || turns.includes(day);
     if (turns.length >= 1 && day >= 40) t.done();
   };
-  const ds = slider('Day', 0, 60, 1, day, (v) => `${v}`, (v) => { day = v; paint(); }, 'food');
-  const turn = lockIn('Turn the heap', () => { if (!turns.includes(day) && day > 0) turns.push(day); paint(); });
-  turn.disabled = false;
-  f.controls.append(ds.node, turn);
-  const open = guessFirst(t, f, {
-    ask: 'Day 4: the core of a hot heap is at 65 °C. Where are the fungi working?',
-    options: ['In the core, where it is hottest', 'In the cooler outer layer', 'Nowhere in the heap yet'],
-    answer: 1,
-    sliders: [ds],
-    hidden: [turn],
-    after: () => paint(),
+  const motion = stir(art.node, ctx, (dt) => {
+    clock += dt;
+    stirred = Math.max(0, stirred - dt * 1.6);
+    art.flow();
+  }, 4);
+  const ds = slider('Day', 0, 60, 1, day, (v) => `${v}`, (v) => { day = v; paint(); motion.wake(); }, 'food');
+  const turn = lockIn('Turn the heap', () => {
+    if (turns.includes(day) || day === 0) return;
+    turns.push(day);
+    stirred = 1;
+    if (!motion.wake()) stirred = 0;
+    paint();
   });
+  f.controls.append(player(ds, ctx, { seconds: 9 }).node, ds.node, turn);
   paint();
   return f.node;
 });
@@ -125,23 +130,41 @@ export const heapFigure = figure(['turn'], (_ctx, t) => {
 // ---- A mushroom grower's compost (still) -------------------------------------------------------------
 
 export const PHASES = [
-  { name: 'Phase I', days: '1 to 3 weeks', temp: 'up to 70 to 80 °C', what: 'Straw, manure and gypsum wetted and turned in long piles; bacteria and actinomycetes run it.', col: C_HOT },
-  { name: 'Phase II', days: 'about a week', temp: 'about 60 °C, then 45 to 50 °C', what: 'Pasteurised in a room, then held warm: ammonia goes and Mycothermus grows through it.', col: C_THERMO },
-  { name: 'Spawn run', days: '2 to 3 weeks', temp: 'about 25 °C', what: 'Agaricus spawn mixed in; its mycelium takes over the compost.', col: C_MESO },
-  { name: 'Cropping', days: '4 to 6 weeks', temp: 'about 18 °C', what: 'Under a peat and lime casing, flushes of button mushrooms.', col: '#a8643a' },
+  { name: 'Phase I', days: '1 to 3 weeks', temp: 'up to 70 to 80 °C', what: 'Straw, manure and gypsum wetted and turned in long piles; bacteria and actinomycetes run it.', col: '#f0683f' },
+  { name: 'Phase II', days: 'about a week', temp: 'about 60 °C, then 45 to 50 °C', what: 'Pasteurized in a room, then held warm: ammonia goes and Mycothermus grows through it.', col: '#f2bd3c' },
+  { name: 'Spawn run', days: '2 to 3 weeks', temp: 'about 25 °C', what: 'Agaricus spawn mixed in; its mycelium takes over the compost.', col: PALE_THREAD },
+  { name: 'Cropping', days: '4 to 6 weeks', temp: 'about 18 °C', what: 'Under a peat and lime casing, flushes of button mushrooms.', col: '#d99a6c' },
 ] as const;
 
+/** What the reader should see: the heat stepping down through the four stages, and who works at each. The stages are drawn equally wide; their days are written under them. */
 export const growerStill = () => {
-  const s = still(W, 228);
-  const parts: SVGElement[] = [];
-  const w = 92;
-  PHASES.forEach((p, i) => {
-    const x = 8 + i * (w + 5);
-    parts.push(svg('rect', { x, y: 10, width: w, height: 26, rx: 3, fill: p.col, opacity: 0.7 }));
-    parts.push(small(x + w / 2, 27, p.name, { anchor: 'middle', bold: true }));
-    parts.push(small(x, 52, p.days, { soft: true }), ...wrapped(x, 66, p.temp, 17, { soft: true }));
-    parts.push(...wrapped(x, 104, p.what, 17));
-  });
-  s.svg.append(...parts);
+  const H = 356;
+  const s = LOOK.still(W, H, LOOK.dusk);
+  const { cream, pale } = LOOK;
+  const [x0, w] = [44, 86];
+  const Y = (t: number) => 152 - t * 1.5;
+  // The path of the temperature, each stage from its left edge.
+  const heat: readonly (readonly [number, number])[][] = [
+    [[0, 20], [0.18, 72], [0.35, 78], [0.5, 66], [0.62, 77], [0.82, 72], [1, 60]],
+    [[0, 60], [0.28, 60], [0.42, 48], [0.85, 47], [1, 25]],
+    [[0, 25], [1, 25]],
+    [[0, 25], [0.14, 18], [1, 18]],
+  ];
+  const lines = heat.map((pts, i) => pts.map(([k, t]) => `${(x0 + (i + k) * w).toFixed(1)},${Y(t).toFixed(1)}`).join('L'));
+  const who = [['bacteria and', 'actinomycetes'], ['Mycothermus'], ['Agaricus', 'threads'], ['Agaricus', 'mushrooms']];
+  s.svg.append(
+    ...[0, 20, 40, 60, 80].flatMap((t) => [svg('path', { d: `M${x0},${Y(t)}H${x0 + 4 * w}`, stroke: LOOK.color.cream, 'stroke-width': t ? 0.8 : 1.4, opacity: t ? 0.2 : 0.9 }), pale(x0 - 5, Y(t) + 4, t === 80 ? '80 °C' : `${t}`, { anchor: 'end' })]),
+    ...PHASES.flatMap((p, i) => [
+      svg('path', { d: `M${lines[i]}L${x0 + (i + 1) * w},${Y(0)}L${x0 + i * w},${Y(0)}Z`, fill: p.col, opacity: 0.35 }),
+      svg('path', { d: `M${lines[i]}`, fill: 'none', stroke: p.col, 'stroke-width': 3.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }),
+      cream(x0 + (i + 0.5) * w, 16, p.name, { anchor: 'middle', color: p.col }),
+      ...who[i].map((l, k) => pale(x0 + (i + 0.5) * w, (i < 2 ? 98 + (i ? 6 : 0) : 86) + k * 14, l, { anchor: 'middle', color: LOOK.color.cream })),
+      ...(i ? [svg('path', { d: `M${x0 + i * w},24V${Y(0)}`, stroke: LOOK.color.cream, 'stroke-width': 0.9, 'stroke-dasharray': '3 4', opacity: 0.6 })] : []),
+    ]),
+    ...PHASES.flatMap((p, i) => {
+      const y = 178 + i * 46;
+      return [svg('rect', { x: 12, y: y - 11, width: 4, height: 39, fill: p.col }), cream(24, y, p.name, { color: mix(p.col, LOOK.color.cream, 0.25) }), pale(100, y, `${p.days}, ${p.temp}`), ...wrapped(24, y + 14, p.what, 58).map((n, k) => pale(24, y + 14 + k * 13, n.textContent ?? '', { color: LOOK.color.cream }))];
+    }),
+  );
   return { node: s.node };
 };

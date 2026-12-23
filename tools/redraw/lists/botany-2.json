@@ -1,0 +1,376 @@
+{
+ "title": "Botany, part 2",
+ "intro": "The second half of Botany's figures in the course's look.",
+ "items": [
+  {
+   "course": "botany",
+   "lesson": "willow",
+   "id": "tub",
+   "title": "The willow in the tub",
+   "purpose": "Work out from two weighings that a tree's solid part cannot have come from the soil.",
+   "now": "The willow and its soil are now weighed on one scale, so two ounces lost can be seen against 164 pounds gained. Taken apart, each piece says where it came from.",
+   "states": [
+    "click('The air'); click('Lock it in'); set(0,3)",
+    "click('The air'); click('Lock it in'); click('Take the willow apart')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "willow",
+   "id": "log",
+   "title": "What dry wood is made of",
+   "purpose": "See that 93 parts in 100 of dry wood came out of the air as carbon dioxide.",
+   "now": "The log itself is divided by weight, with brackets that say which part came from the air and which from water.",
+   "states": []
+  },
+  {
+   "course": "botany",
+   "lesson": "willow",
+   "id": "belljar",
+   "title": "A plant in a sealed jar",
+   "purpose": "Work out that a plant with light, water and soil to spare still stops when its carbon dioxide runs out.",
+   "now": "A second chart shows the plant's gain leveling off as the gas runs out. A dotted line keeps the last run, so sealed and open can be compared.",
+   "states": [
+    "set(0,20)",
+    "set(0,20); click('Seal the jar'); set(0,20)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "green",
+   "id": "engelmann",
+   "title": "Engelmann's bacteria",
+   "purpose": "Work out which colors an alga uses from where bacteria that seek oxygen gather.",
+   "now": "The rainbow now falls on the strand, and a curve under it shows how many bacteria gather at each color. The red clump is the larger, as the lesson says; the old drawing had the blue one larger.",
+   "states": [
+    "click('Under the red and blue light'); click('Lock it in')",
+    "click('Under the red and blue light'); click('Lock it in'); click('Red seaweed')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "green",
+   "id": "leaf",
+   "title": "Light inside a leaf",
+   "purpose": "Work out that a leaf catches most green light only because the light bounces about inside it.",
+   "now": "A painted leaf, lit from above. Each ray dims as its light is used, so green can be seen getting deeper than red or blue, and the share that gets out is given under each.",
+   "marquee": true,
+   "states": [
+    "click('Light bounces inside'); await wait(900)",
+    "click('Light bounces inside'); set(0,8); await wait(900)",
+    "set(0,1)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "green",
+   "id": "autumn",
+   "title": "A maple leaf in autumn",
+   "purpose": "Work out that yellow was in the leaf all along, while red must be made, and needs sun and cool nights.",
+   "now": "The leaf is colored with one wash for each pigment, so green fading off yellow, and red coming in over it, is what the reader sees happen.",
+   "states": [
+    "set(1,1); set(2,4); set(0,8)",
+    "set(1,0.1); set(0,8)",
+    "set(0,3)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "oxygen",
+   "id": "label",
+   "title": "Following heavy oxygen",
+   "purpose": "Work out which input the oxygen gas comes from, by marking one and seeing where the mark turns up.",
+   "now": "The molecules are drawn, and every oxygen atom can be counted: twelve in the water, twelve in the gas. The heavy ones are red.",
+   "states": [
+    "click('In the oxygen gas'); click('Lock it in')",
+    "click('In the oxygen gas'); click('Lock it in'); click('Heavy oxygen in the CO₂')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "oxygen",
+   "id": "lollipop",
+   "title": "Calvin's paper",
+   "purpose": "Work out what carbon dioxide first becomes, by shortening the time until one spot is left.",
+   "now": "Each spot now gives its share of the radioactive carbon, so the change over time can be read as well as seen.",
+   "states": [
+    "set(0,0)",
+    "set(0,4)",
+    "set(0,11)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "cells",
+   "id": "osmosis",
+   "title": "Water through a membrane",
+   "purpose": "Work out why water rises on the sugar side, and why it stops.",
+   "now": "Two arrows at the membrane show how much water crosses each way. They even up as the level stops rising.",
+   "states": [
+    "click('Into the sugar side'); click('Lock it in'); set(0,8)",
+    "click('Into the sugar side'); click('Lock it in'); set(0,60)",
+    "click('Into the sugar side'); click('Lock it in'); click('Let sugar through the membrane'); set(0,60)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "cells",
+   "id": "cell",
+   "title": "A cell in salty water",
+   "purpose": "Work out that water moves toward whichever side has more dissolved in it, pressing the cell tight or shrinking it.",
+   "now": "The dissolved stuff is drawn as dots inside and out, so the reader can compare the two sides. A gauge sets the pressure beside a car tire's.",
+   "states": [
+    "set(0,1)",
+    "set(0,1.5)",
+    "set(0,2)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "xylem",
+   "id": "pump",
+   "title": "A pump and a tree",
+   "purpose": "See that air can push water up only ten meters, so a tree ten times as tall must be pulling it.",
+   "now": "Pump and redwood now stand on one scale, so the gap between 10 and 116 meters can be seen.",
+   "states": []
+  },
+  {
+   "course": "botany",
+   "lesson": "xylem",
+   "id": "column",
+   "title": "The pull in a tree's water",
+   "purpose": "Work out that height, dry air and dry soil each add to the pull on a tree's water, and that past a limit its pipes break.",
+   "now": "The breaking point is marked on the bar of pull, and a close-up shows columns of water snapping. The parts of the pull are named only after the guess, since they gave it away.",
+   "states": [
+    "click('It gets stronger'); click('Lock it in')",
+    "click('It gets stronger'); click('Lock it in'); set(0,110); set(1,1); set(2,0.9)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "cam",
+   "id": "pathways",
+   "title": "Three plants through a hot day",
+   "purpose": "Work out why a cactus gets the most sugar for its water: it opens its pores at night.",
+   "now": "Each plant's pores are now drawn as a curve through the day, one above another on the same hours, so it is plain that the cactus opens when the others shut.",
+   "states": [
+    "click('The cactus'); click('Lock it in'); set(0,13)",
+    "click('The cactus'); click('Lock it in'); set(0,24)",
+    "click('The cactus'); click('Lock it in'); set(0,24); click('Take away rubisco’s mistake')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "phloem",
+   "id": "girdle",
+   "title": "A ring cut round a trunk",
+   "purpose": "Work out from which way water and sugar travel why a ringed tree's roots die before its leaves.",
+   "now": "The trunk is split open, with arrows for water going up the wood and sugar going down the bark. Where the bark is cut, the sugar arrows stop.",
+   "states": [
+    "click('The roots'); click('Lock it in'); set(0,9)",
+    "click('The roots'); click('Lock it in'); set(0,18)",
+    "click('The roots'); click('Lock it in'); click('Wood cut, bark left'); set(0,4)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "phloem",
+   "id": "munch",
+   "title": "Two bulbs and a tube",
+   "purpose": "Work out that sap flows only while one end is more sugary than the other.",
+   "now": "Sap now moves along the tube, more of it for a stronger flow. A bar under each bulb gives its pull on water, and the flow dies as the two bars draw level.",
+   "states": [
+    "set(0,20)",
+    "click('Stop the sink using sugar'); set(0,8)",
+    "click('Stop the sink using sugar'); set(0,40)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "peas",
+   "id": "pots",
+   "title": "Peas and oats in sterile sand",
+   "purpose": "Work out from which pots grow that something in soil feeds peas nitrogen, and that it lives in their nodules.",
+   "now": "The pots are cut open, so the pink nodules can be seen on the roots of the one plant that has them.",
+   "states": [
+    "click('Only the peas'); click('Lock it in')",
+    "click('Only the peas'); click('Lock it in'); click('Oats')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "peas",
+   "id": "barrel",
+   "title": "Liebig's barrel",
+   "purpose": "See that growth is held at the level of whatever is scarcest.",
+   "now": "A real barrel now, with water spilling over its short stave.",
+   "states": []
+  },
+  {
+   "course": "botany",
+   "lesson": "peas",
+   "id": "knop",
+   "title": "One mineral short",
+   "purpose": "Work out from which leaves suffer whether a plant can move a mineral about inside itself.",
+   "now": "The plant stands in its jar of solution, with each sign drawn large enough to see: yellow between veins, scorched edges, a dead tip. A dashed line gives the height of a well-fed plant.",
+   "states": [
+    "click('No N')",
+    "click('No Mg')",
+    "click('No Fe')",
+    "click('No K')",
+    "click('No Ca')",
+    "click('No P')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "look-alikes",
+   "id": "alike",
+   "title": "The deadly look-alikes",
+   "purpose": "Learn the one sign that parts each plant from its deadly likeness, and that out of flower there may be none.",
+   "now": "Five plants redrawn large enough to show the signs: hairs, purple blotches, the chambered base.",
+   "states": []
+  },
+  {
+   "course": "botany",
+   "lesson": "steal",
+   "id": "dodder",
+   "title": "Finding a host by smell",
+   "purpose": "Work out that a seedling sweeping round and leaning toward a smell finds the tomato.",
+   "now": "The seedlings now grow across the ground as the reader watches, and a count under each pot says how many got there.",
+   "states": [
+    "click('Towards the tomato'); click('Lock it in'); await wait(1300)",
+    "click('Towards the tomato'); click('Lock it in'); click('Left: nothing'); await wait(1300)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "foolish",
+   "id": "dwarfs",
+   "title": "Two ways to be short",
+   "purpose": "Work out from one spray that one dwarf lacks the hormone and the other can't answer it.",
+   "now": "Each plant says whether it makes the hormone and whether its cells answer it, and a dashed line keeps its height before the spray.",
+   "states": [
+    "click('Spray with gibberellin'); await wait(1000)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "foolish",
+   "id": "lodging",
+   "title": "Tall wheat in a storm",
+   "purpose": "Work out why more fertilizer gives less grain from tall wheat, and why short straw let farmers use it.",
+   "now": "A chart under the fields draws each wheat's harvest as the reader adds fertilizer, so the tall wheat's harvest can be seen to turn down.",
+   "states": [
+    "click('The semi-dwarf'); click('Lock it in'); set(0,200); set(0,0); set(0,180)",
+    "click('The semi-dwarf'); click('Lock it in')",
+    "click('The semi-dwarf'); click('Lock it in'); click('Summer storm'); set(0,200)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "seeds",
+   "id": "drop",
+   "title": "Three seeds in the wind",
+   "purpose": "Work out that a seed's reach is its time in the air times the wind.",
+   "now": "A painted scene. Each seed is shown large with light through it, then a crowd of them falls and piles up where it lands. The time in the air is now given, since that is the step the sum turns on.",
+   "marquee": true,
+   "states": [
+    "click('Dandelion'); await wait(2100)",
+    "click('Heavy seed'); await wait(2100)",
+    "set(0,12); click('Let them go'); await wait(700)",
+    "set(0,12); await wait(200)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "seeds",
+   "id": "bank",
+   "title": "Seeds waiting for a cue",
+   "purpose": "Work out that each kind of seed answers its own cue, so the kind of disturbance decides what comes up.",
+   "now": "The plants that come up are drawn as themselves, and each disturbance can be seen. What each seed waits for is named only after the guess, since it gave the answer away.",
+   "states": [
+    "click('The ones that need heat'); click('Lock it in'); click('A fire')",
+    "click('The ones that need heat'); click('Lock it in'); click('Plough it')",
+    "click('The ones that need heat'); click('Lock it in'); click('A tree falls')",
+    "click('The ones that need heat'); click('Lock it in')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "seeds",
+   "id": "hedge",
+   "title": "Keeping some seeds back",
+   "purpose": "Work out that sprouting every seed ends the line at the first drought, while holding some back survives it.",
+   "now": "A row of twenty seeds shows how many sprout and how many wait. The run before stays as a dotted line, so two plans can be compared in the same weather.",
+   "states": [
+    "set(0,0.5)",
+    "set(0,0.85)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "menu",
+   "id": "cost",
+   "title": "How much poison pays",
+   "purpose": "Work out why the best plant makes some poison but not all it could.",
+   "now": "A bar splits the plant's growth into what it spent on poison, what was eaten and what is left, and a leaf shows the bites. The curve waits for the guess; it used to show the answer.",
+   "states": [
+    "click('No: too much costs more than it saves'); click('Lock it in')",
+    "click('No: too much costs more than it saves'); click('Lock it in'); set(0,1); click('Defence is free')",
+    "click('No: too much costs more than it saves'); click('Lock it in'); set(0,0.8); click('Caterpillars tolerate it')"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "menu",
+   "id": "escape",
+   "title": "A new poison and its catch",
+   "purpose": "Work out that how many species a new poison leaves depends on how long it takes an eater to beat it.",
+   "now": "The same two trees, drawn bolder, with a butterfly marking when the eater arrives and the count of species beside each.",
+   "states": [
+    "set(0,5)",
+    "set(0,50)",
+    "set(0,60)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "stamens",
+   "id": "sort",
+   "title": "Eight flowers, two sortings",
+   "purpose": "Work out that counting stamens splits real families and joins strangers.",
+   "now": "The flowers are large enough to count their stamens, and they slide to their new rows when the sorting changes.",
+   "states": [
+    "click('The rose family, with apples'); click('Lock it in')",
+    "click('The rose family, with apples'); click('Lock it in'); click('By family'); await wait(900)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "wheat",
+   "id": "fallow",
+   "title": "A crop every year, or every other",
+   "purpose": "Work out why leaving a dry field bare for a year gives more wheat in two years, and why it doesn't where rain is plentiful.",
+   "now": "Two fields under the chart show what each year gives. The lines wait for the guess, since they gave it away.",
+   "states": [
+    "click('More'); click('Lock it in'); set(0,22)",
+    "click('More'); click('Lock it in'); set(0,55)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "giant",
+   "id": "clone",
+   "title": "One tree of many trunks",
+   "purpose": "Work out that the roots outlive their trunks, so a clone lasts only if some of its new shoots escape being eaten.",
+   "now": "A painted grove with the ground cut away, so the one root system under every trunk can be seen. A chart keeps both histories, eaten and fenced. The guess is gone; playing it both ways is the point.",
+   "marquee": true,
+   "states": [
+    "set(0,60)",
+    "set(0,130)",
+    "set(0,150); click('Fence out deer and elk'); set(0,130)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,383 @@
+{
+ "title": "Clouds, part 3",
+ "intro": "Fronts and radar, the Pacific coast, cloud seeding, and fog and heaps, redrawn in the gouache look.",
+ "items": [
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "barometer",
+   "title": "What a barometer weighs",
+   "purpose": "See that the mercury stands where its weight balances the air’s, and that both are read as one height.",
+   "now": "Redrawn with a painted tube and dish, and the air’s weight pressing down beside it. The height is the same one the lesson gives.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "barograph",
+   "title": "How a barograph draws",
+   "purpose": "Follow the pressure from the metal boxes through the lever to the pen, and read a falling line as air getting lighter.",
+   "now": "Redrawn, and corrected: the old lever moved the pen the wrong way, up when the pressure fell. The pivot now sits so the pen falls with it.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "frontPass",
+   "title": "A whole storm goes by",
+   "marquee": true,
+   "purpose": "Tie the sky, the wind and the barometer together by letting one storm pass over a town.",
+   "now": "Now a painted storm that rolls over the town with Play, with the wind, both temperatures and the pressure trace under it. Every reading is kept.",
+   "states": [
+    "set(0,-30)",
+    "set(0,-4)",
+    "set(0,13)",
+    "set(0,24)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "twoFronts",
+   "title": "Warm front and cold front",
+   "purpose": "Compare the two slopes, and see why one brings a day of rain and the other an hour.",
+   "now": "Redrawn with both fronts at one true scale, so the 300 km of rain and the 50 km band can be compared by eye.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "occlusion",
+   "title": "The cold front catches up",
+   "purpose": "See that the warm air has not gone when the fronts meet: it has been lifted off the ground.",
+   "now": "Redrawn as maps with a slice beside each, because the map alone could not show the warm air being lifted.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "buysBallot",
+   "title": "Back to the wind",
+   "purpose": "Find the low from the wind alone.",
+   "now": "Redrawn from above, with the wind on the back, the arm out to the left and the low at the end of it.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "veer",
+   "title": "The wind veers",
+   "purpose": "Read the turning wind and the barometer as one storm passing north of you.",
+   "now": "Redrawn as four stops under the storm’s path. The second wind now comes from the southwest, as the lesson says, and a pressure line runs beneath.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "crossedWinds",
+   "title": "Crossed winds",
+   "purpose": "Tell from the high clouds and the ground wind whether a low is coming or going.",
+   "now": "Redrawn as two views from above. Each now shows where the low is and which way it is moving, which the old drawing left out.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "radarEcho",
+   "title": "What a radar hears",
+   "purpose": "Work out that a radar sees big drops, not clouds, even when both hold the same water.",
+   "now": "Redrawn with a quick pulse that goes out and comes back as strong as its echo, and the reading marked on the color key.",
+   "states": [
+    "set(0,0.62)",
+    "set(0,1);click('Ice')"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "brightBand",
+   "title": "The bright band",
+   "purpose": "Find why the strongest echo comes from melting snow, not from the rain below.",
+   "now": "Redrawn with snow, melting flakes and rain beside the echo at each height, so the bright layer lines up with its cause.",
+   "states": [
+    "set(0,1)",
+    "set(0,0)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "radarMap",
+   "title": "The storm on radar",
+   "purpose": "Tell a warm front from a cold one by the shape of its rain.",
+   "now": "Redrawn on the pale ground with the fronts laid over the echoes and the labels clear of them.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "frontRadar",
+   "title": "How steep is the front?",
+   "purpose": "Work out that a steep front makes a thin, violent line and a gentle one a wide, weak shield.",
+   "now": "Redrawn with a slice over its radar picture. The gentle front is now drawn as a warm front, and the words name the color that is on the map.",
+   "states": [
+    "set(0,0)",
+    "set(0,1)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "front",
+   "id": "stormRadar",
+   "title": "A thunderstorm’s life on radar",
+   "purpose": "See where the rain is as a storm grows, peaks and dies.",
+   "now": "Redrawn with painted storms behind the echoes, so the cloud and what the radar sees are told apart.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "coast",
+   "id": "upwelling",
+   "title": "The wind that chills the sea",
+   "purpose": "Work out why a north wind brings cold water and fog to the shore.",
+   "now": "Redrawn with the colder layers bowing up at the shore and quick marks for the drift. The sea is now read against the dew point on a small scale, and the fog no longer covers the wind.",
+   "states": [
+    "set(0,-20)",
+    "set(0,40)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "coast",
+   "id": "pacificHigh",
+   "title": "The Pacific High and its lid",
+   "purpose": "See that one high both drives the north wind and presses the lid down.",
+   "now": "Redrawn on the real coastline, with a slice beside it showing the sinking air, the lid, the gray deck and the cold sea.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "coast",
+   "id": "marineLayer",
+   "title": "The gray comes and goes",
+   "marquee": true,
+   "purpose": "Work out that the valley’s heat is what pulls the gray inland.",
+   "now": "Now a painted day and night over the coast hills with Play: the gray slides in, the Sun burns it back and the sea breeze runs. All the numbers are kept.",
+   "states": [
+    "set(0,15)",
+    "set(0,15);set(1,20)",
+    "set(0,2);set(1,40)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "coast",
+   "id": "coastSounding",
+   "title": "A bubble off the sea",
+   "purpose": "Work out that a cold sea and warm air aloft keep this coast free of thunder.",
+   "now": "Redrawn, and the answer no longer shows before the guess. Then the bubble’s curve, its fuel and the cloud it makes appear side by side.",
+   "states": [
+    "click('Halfway up the sky');click('Let it rise')",
+    "click('Halfway up the sky');click('Let it rise');set(0,28);set(1,14)",
+    "click('Halfway up the sky');click('Let it rise');set(1,-8)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "seeding",
+   "id": "iceShortage",
+   "title": "Plenty of water, hardly any ice",
+   "purpose": "See how rare a speck that can start ice is, and how fast that changes with cold.",
+   "now": "Redrawn. The bars were not to any scale, so the four temperatures now sit on one where each line is ten times more.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "seeding",
+   "id": "coldBox",
+   "title": "The cold box",
+   "marquee": true,
+   "purpose": "Find out what can and cannot start ice in a supercooled cloud.",
+   "now": "Now a painted freezer lined with black velvet: breath drifts in the lamp’s beam and crystals glint in it as they fall. Same temperatures, same four things to try.",
+   "states": [
+    "set(0,-15);click('A pinch of dust');await wait(2500)",
+    "set(0,-15);click('A sliver of dry ice');await wait(600)",
+    "set(0,-15);click('Silver iodide smoke');await wait(5000)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "seeding",
+   "id": "dryIce",
+   "title": "A pellet’s frozen trail",
+   "purpose": "See that the cold trail, not the pellet, makes the crystals.",
+   "now": "Redrawn on a dark ground, so the crystals, the droplets and the cold trail stand apart.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "seeding",
+   "id": "mountainSeed",
+   "title": "Seeding over mountains",
+   "purpose": "See the two ways in and which water they catch.",
+   "now": "Redrawn with the cloud on the crest, the burner’s smoke climbing into it and the unseeded water crossing to the dry side.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "seeding",
+   "id": "seedLayer",
+   "title": "Too little, just enough, too much",
+   "purpose": "Work out that more dry ice is not better, because the crystals share the water.",
+   "now": "Redrawn with one quick pass of the airplane. The layer then thins, snows out or turns to a veil, over the same two scales.",
+   "states": [
+    "set(0,0);await wait(6000)",
+    "set(0,2);await wait(6000)",
+    "set(1,2);await wait(2000)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "seeding",
+   "id": "seedWindow",
+   "title": "Where seeding can work",
+   "purpose": "Read off which clouds have liquid water and too little ice, and how high that is by season.",
+   "now": "Redrawn the right way up: the old one put the cold, high sky at the bottom. Heights for summer and winter stand at the side.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "seeding",
+   "id": "fogHole",
+   "title": "A hole in the fog",
+   "purpose": "See that cold fog can be snowed out in one place, for a while.",
+   "now": "Redrawn with the fog standing back from the runway and the fine snow falling in the gap.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "seeding",
+   "id": "trial",
+   "title": "Did it work?",
+   "purpose": "See how many winters it takes to tell a small gain from luck, and how picking storms fools you.",
+   "now": "Redrawn with every storm still a dot. The line of text that ran off the edge now fits.",
+   "states": [
+    "set(0,30)",
+    "set(0,30);click('Seeder’s pick');click('Show the true effect')"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "seeding",
+   "id": "seedLines",
+   "title": "Lines on the radar",
+   "purpose": "Tell seeded snow from natural snow by its shape.",
+   "now": "Redrawn with the airplane on its line, the wind, and the three legs named in the order they were flown.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "fog",
+   "id": "kettle",
+   "title": "The clear gap",
+   "purpose": "See that vapor is the clear gap at the spout and the white is droplets.",
+   "now": "Redrawn with a painted kettle on a dark ground, where the white plume and the clear gap both show.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "fog",
+   "id": "jar",
+   "title": "Cooling a jar",
+   "purpose": "Work out that the water stays the same while the room for it shrinks, and where they meet it fogs.",
+   "now": "Redrawn with a glass jar and a clear chart. The guess works as before, and the molecules move at a pace that tells warm from cold.",
+   "states": [
+    "click('Mark where it fogs');set(0,14)",
+    "click('Mark where it fogs');set(0,4)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "fog",
+   "id": "specks",
+   "title": "What a droplet starts on",
+   "purpose": "See why a droplet needs a speck, and how small it is.",
+   "now": "Redrawn, with seven droplets laid across the hair so the size can be counted.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "fog",
+   "id": "night",
+   "title": "A night that ends in fog",
+   "purpose": "Work out which sky, wind and dew point end in fog.",
+   "now": "Redrawn with the valley over the chart. The clock slider is gone, because the whole night now shows at once and leaves three controls.",
+   "states": [
+    "set(0,1);set(1,0)",
+    "set(1,0.9)",
+    "set(0,0.1)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "fog",
+   "id": "fogStratus",
+   "title": "Fog and stratus",
+   "purpose": "See that they are one layer, on the ground or above it.",
+   "now": "Redrawn as two valleys with the same layer, one with a person inside it and one with a person under it.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "fog",
+   "id": "burnOff",
+   "title": "Burning off",
+   "purpose": "Follow the Sun clearing fog from the bottom up.",
+   "now": "Redrawn as three hours of one valley, with the warmed air rising from the ground in the middle one.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "fog",
+   "id": "expand",
+   "title": "Why rising air cools",
+   "purpose": "See that the parcel holds the same molecules in more room, and cools by pushing.",
+   "now": "Redrawn with the same twelve molecules at each height and the air around thinning at the same rate.",
+   "states": []
+  },
+  {
+   "course": "clouds",
+   "lesson": "fog",
+   "id": "parcel",
+   "title": "Lift it to the cloud base",
+   "purpose": "Work out that the two temperatures close in as air rises, and the cloud starts where they meet.",
+   "now": "Redrawn with the bubble swelling as it climbs beside its two curves. The guess, the card and Another morning work as before.",
+   "states": [
+    "click('Mark the cloud base');set(0,1000)",
+    "click('Mark the cloud base');set(0,2400)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "fog",
+   "id": "thermals",
+   "title": "Thermals over a valley",
+   "marquee": true,
+   "purpose": "Work out why heaps form over the ground that warms fastest and share one flat base.",
+   "now": "Now a painted valley of woods, plowed field, lake, town and rock: warm bubbles race up and swell the clouds on one level.",
+   "states": [
+    "set(0,0.9);await wait(5000)",
+    "set(0,0.9);set(1,140);await wait(6000)"
+   ]
+  },
+  {
+   "course": "clouds",
+   "lesson": "fog",
+   "id": "heap",
+   "title": "Inside a fair-weather heap",
+   "purpose": "Trace the air up through the cloud and down around it.",
+   "now": "Redrawn with broad strokes for the air going up in the middle and sinking at the sides.",
+   "states": []
+  }
+ ]
+}

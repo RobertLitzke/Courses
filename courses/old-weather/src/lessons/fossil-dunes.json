@@ -44,7 +44,7 @@
         {
           "type": "interactive_diagram",
           "id": "rose",
-          "caption": "Cross-beds measured across a dune field, gathered into a rose diagram. The black arrow is the average dip direction.",
+          "caption": "Cross-beds measured across a dune field, gathered into a rose diagram. The black arrow is the average dip direction; the dashed line is where the wind was going.",
           "task": "Measure at least 30 cross-beds and compare the average with the wind",
           "goal": "measured",
           "aspect_ratio": 1.74

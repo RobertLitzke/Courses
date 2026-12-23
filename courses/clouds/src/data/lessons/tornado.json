@@ -62,7 +62,7 @@
           "type": "interactive_diagram",
           "id": "skater",
           "caption": "A spinning column under a storm, squeezed thinner. Its edge speed, and the damage that speed would do.",
-          "task": "Guess what squeezing does to the spin, then squeeze it until it is a tornado.",
+          "task": "Squeeze the column until its wind is a tornado’s.",
           "goal": "tornado"
         },
         {

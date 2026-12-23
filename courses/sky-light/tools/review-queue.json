@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "lesson": "blue",
+    "added": "2026-12-23",
+    "what": "the particles figure redrawn: its caption changed",
+    "notes": [
+      "Caption of particles now names the two bars (blue and red scattered) as well as the two panes of color.",
+      "One wrong-guess note in the figure now says side light favors red slightly for particles near one micrometer, as the lesson's own text does."
+    ]
+  },
+  {
+    "lesson": "halos",
+    "added": "2026-12-23",
+    "what": "the plate and crystal-sky figures redrawn: a caption and a task changed",
+    "notes": [
+      "Caption of plate says seen from above and from the side.",
+      "Task of crystal-sky: 'colored' for 'coloured'.",
+      "The plate drawing now says a low Sun, about 22° up, and a high Sun, about 68°, for the two arcs."
+    ]
+  }
+]

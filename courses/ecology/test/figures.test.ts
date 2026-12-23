@@ -166,8 +166,7 @@ describe('figures', () => {
     expect(kelp[2]).toBeGreaterThan(kelp[1] * 4);
     expect(kelp[3]).toBeLessThan(kelp[2] / 4);
     const fig = FIGURES.chain(context(), 'flip');
-    guess(fig.node, 'Less kelp');
-    click(fig.node, '+ orcas');
+    for (const level of ['+ urchins', '+ otters', '+ orcas']) click(fig.node, level);
     expect(fig.node.textContent).toContain('flips every level');
     await expect(fig.done).resolves.toBeUndefined();
   });

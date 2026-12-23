@@ -1,12 +1,14 @@
-// Lesson 8, Sour in the morning: three ways of photosynthesising through a
+// Lesson 8, Sour in the morning: three ways of photosynthesizing through a
 // hot day, and the wreath of cells in a C4 leaf.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, type P } from 'didactics/draw';
+import { redraw, type P } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { COL, figure, frame, guessFirst, player, slider, toggles } from './kit';
-import { bodies, cell, LOOK } from './look';
-import { blade, shape } from './plate';
+import { words } from '../../../../models/diagram-art/src/type';
+import { COL, figure, guessFirst, player, slider, toggles } from './kit';
+import { bodies, cell, INK, LOOK } from './look';
+import { bar, blade, shape, stem } from './plate';
+import { many } from './tree';
 
 const W = 400;
 
@@ -49,39 +51,47 @@ export function day(kind: Kind, upto = 24, mistake = true) {
   return { water, sugar, perWater: water > 0 ? sugar / water : 0 };
 }
 
+/** The three plants, 40 or so high, standing at (x, y). */
+const PORTRAIT: Record<Kind, (x: number, y: number) => SVGElement[]> = {
+  C3: (x, y) => [-9, 0, 9].flatMap((d) => [...stem([[x + d * 0.4, y], [x + d * 0.8, y - 18], [x + d * 1.2, y - 32]], 2, 1.4, '#c9a94a', 0.8, 0.9), ...many([0, 1, 2, 3].flatMap((i) => [-1, 1].map((k) => blade(x + d * 1.2, y - 27 - i * 4, 7, 3.4, -90 + k * 32, 0.45))), '#dcb84e', 0.8, 0.8)]),
+  C4: (x, y) => [...stem([[x, y], [x, y - 24], [x, y - 44]], 4, 2.4, COL.leaf, 0.8, 1), ...many([[-10, -28], [-18, -152], [-27, -30], [-34, -150]].map(([dy, deg]) => blade(x, y + dy, 23, 6, deg, 0.4)), COL.leaf, 0.65, 1), ...many([blade(x + 2, y - 15, 15, 7, -66, 0.5)], '#e6c04a', 0.9, 1)],
+  CAM: (x, y) => [...shape(cell(x, y - 21, 16, 42, 4, 0.5, 0.02), COL.leaf, 0.6, 1.2), ...shape([[x - 7, y - 16], [x - 7, y - 16], [x - 17, y - 17], [x - 18, y - 30], [x - 12, y - 31], [x - 11, y - 23], [x - 7, y - 23], [x - 7, y - 23]], COL.leaf, 0.6, 1.1), ...shape([[x + 7, y - 22], [x + 7, y - 22], [x + 16, y - 23], [x + 17, y - 36], [x + 11, y - 37], [x + 11, y - 29], [x + 7, y - 29], [x + 7, y - 29]], COL.leaf, 0.6, 1.1), svg('path', { d: `M${x - 3},${y - 5} V${y - 37} M${x + 3},${y - 5} V${y - 37}`, stroke: INK, 'stroke-width': 0.7, 'stroke-dasharray': '1 3' })],
+};
+
+/** What the reader should work out: water is lost while pores are open in the heat, so a plant that opens them at night gets most sugar for its water, though little sugar. */
 export const pathwaysFigure = figure(['mistake'], (ctx, t) => {
-  const f = frame(W, 240, 3);
+  const f = LOOK.frame(W, 336, 3);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
   let upto = 0;
   let mistake = true;
+  const [X0, SPAN] = [82, 156];
+  const X = (h: number) => X0 + (h / 24) * SPAN;
   const paint = () => {
     const shown = open();
-    const colX = [40, 160, 280];
-    const parts: (SVGElement | null)[] = [];
-    // A strip of the day for each plant, shaded where its pores are open.
-    KINDS.forEach((k, i) => {
-      const x = colX[i];
-      const tot = day(k, upto, mistake);
-      parts.push(label(x + 40, 20, k === 'C3' ? 'C3: wheat' : k === 'C4' ? 'C4: corn' : 'CAM: cactus', { anchor: 'middle', bold: true }));
-      for (let h = 0; h < 24; h++) {
-        const p = pores(k, h + 0.5);
-        parts.push(svg('rect', { x: x + (h / 24) * 80, y: 30, width: 80 / 24 + 0.3, height: 12, fill: p > 0.02 ? COL.leaf : h >= 6 && h < 18 ? '#efe3b8' : '#b9bcc4', opacity: p > 0.02 ? 0.35 + 0.65 * Math.min(1, p / 0.6) : 1 }));
-      }
-      parts.push(line(x + (upto / 24) * 80, 26, x + (upto / 24) * 80, 46, COL.heat, 1.6), small(x, 54, '0h', { soft: true }), small(x + 40, 54, 'noon', { anchor: 'middle', soft: true }), small(x + 80, 54, '24h', { anchor: 'end', soft: true }));
-      // Water and sugar so far, as two bars.
-      const wH = Math.min(120, tot.water * 9);
-      const sH = Math.min(120, tot.sugar * 9);
-      parts.push(
-        svg('rect', { x: x + 6, y: 190 - wH, width: 28, height: wH, fill: COL.water }),
-        svg('rect', { x: x + 46, y: 190 - sH, width: 28, height: sH, fill: COL.sugar }),
-        small(x + 20, 204, 'water', { anchor: 'middle', fill: COL.water }),
-        small(x + 60, 204, 'sugar', { anchor: 'middle', fill: COL.sugar }),
-        shown && upto >= 24 ? small(x + 40, 224, `${tot.perWater.toFixed(1)} sugar per water`, { anchor: 'middle', bold: true }) : null,
-      );
-    });
-    parts.push(small(40, 74, 'Green: pores open; grey: night. Bars: totals since midnight. A model.', { soft: true }), line(30, 190, 370, 190, COL.ink, 1));
-    redraw(g, ...parts);
+    redraw(g,
+      ink(X0, 18, 'pores open'), soft(X0 + SPAN, 18, 'gray: night', { anchor: 'end' }), ink(256, 18, 'since midnight'),
+      ...KINDS.flatMap((k, i) => {
+        const y = 28 + i * 94;
+        const floor = y + 74;
+        const tot = day(k, upto, mistake);
+        const outline = Array.from({ length: 97 }, (_, j) => `L${X(j / 4).toFixed(1)},${(floor - pores(k, Math.min(23.99, j / 4)) * 92).toFixed(1)}`).join(' ');
+        return [
+          ink(8, y + 12, ['Wheat', 'Corn', 'Cactus'][i]), soft(8, y + 26, k), ...PORTRAIT[k](40, floor + 4),
+          svg('rect', { x: X0, y, width: SPAN, height: 74, fill: '#ffffff', opacity: 0.42 }),
+          ...[[0, 6], [18, 24]].map(([a, b]) => svg('rect', { x: X(a), y, width: X(b) - X(a), height: 74, fill: '#5a6472', opacity: 0.3 })),
+          svg('path', { d: `M${X(0)},${floor} ${outline} L${X(24)},${floor} Z`, fill: COL.leaf, 'fill-opacity': 0.55, stroke: deep(COL.leaf), 'stroke-width': 1.8 }),
+          svg('line', { x1: X0, x2: X0 + SPAN, y1: floor, y2: floor, stroke: INK, 'stroke-width': 1.3 }),
+          svg('path', { d: `M${X(upto)},${y - 2} V${floor + 3}`, stroke: deep(COL.heat), 'stroke-width': 2 }),
+          soft(256, y + 14, 'water lost', { color: deep(COL.water) }), ...bar(256, y + 19, 132, tot.water / 8.4, COL.water, 10),
+          soft(256, y + 45, 'sugar made', { color: deep(COL.sugar) }), ...bar(256, y + 50, 132, tot.sugar / 8.4, COL.sugar, 10),
+          ...(shown && upto >= 24 ? [ink(256, y + 78, `${tot.perWater.toFixed(1)} sugar per water`)] : []),
+        ];
+      }),
+      ...[0, 6, 12, 18, 24].map((h) => soft(X(h), 306, h === 12 ? 'noon' : `${h}`, { anchor: 'middle' })), soft(X(12), 322, 'hour of the day', { anchor: 'middle' }),
+      words(388, 322, `${String(Math.floor(upto)).padStart(2, '0')}:${upto % 1 ? '30' : '00'}`, { as: 'title', color: INK, anchor: 'end', edge: 'none' }),
+    );
     if (!shown) return;
     const c3 = day('C3', 24, mistake);
     const c4 = day('C4', 24, mistake);

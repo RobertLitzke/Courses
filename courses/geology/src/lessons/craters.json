@@ -92,7 +92,7 @@
         {
           "type": "interactive_diagram",
           "id": "impact",
-          "caption": "A stony body 50 m across hits the Moon. Left, its path from the side; right, the crater and its ejecta from above. The shapes follow laboratory experiments in which projectiles were fired into sand and rock at up to 7 km a second (Gault and Wedekind, 1978), simplified; computer models of impacts show the same behaviour at higher speeds.",
+          "caption": "A stony body 50 m across hits the Moon. Above, its path from the side; below, the crater and the rock thrown out of it, from above. The crater is always drawn the same width, so read its size from the scale bar. The shapes follow laboratory experiments in which projectiles were fired into sand and rock at up to 7 km a second (Gault and Wedekind, 1978), simplified; computer models of impacts show the same behavior at higher speeds.",
           "task": "Find an impact below 20° at 10 km/s or faster that still leaves a round crater",
           "goal": "shallow-round",
           "aspect_ratio": 1.74

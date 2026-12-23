@@ -1,0 +1,66 @@
+{
+  "title": "Shores that move",
+  "intro": "A bridge has no look of its own: each figure takes the look of the course its subject comes from.",
+  "items": [
+    {
+      "course": "shores",
+      "lesson": "bands",
+      "id": "ruler",
+      "title": "Two rocks, one lift",
+      "purpose": "Work out why the old barnacle line is measured from the new line, not from the tide: whatever raises one raises both.",
+      "now": "Two painted rocks rise from the tide; brackets give the lift to the new line and to the tide.",
+      "states": [
+        "click('Both the same');click('Lock it in')",
+        "click('Both the same');click('Lock it in');set(0,1.5)",
+        "click('Both the same');click('Lock it in');set(0,3)"
+      ]
+    },
+    {
+      "course": "shores",
+      "lesson": "bands",
+      "id": "rulers",
+      "title": "Rulers of the shore",
+      "purpose": "Compare how finely each living mark fixes the level of the sea, and which part of the tide it covers.",
+      "now": "Seven marks as bars on one height scale, crossed by three tide levels, each with its spread in meters.",
+      "states": []
+    },
+    {
+      "course": "shores",
+      "lesson": "lifted",
+      "id": "lift",
+      "title": "A shore lifted overnight",
+      "marquee": true,
+      "purpose": "Work out why barnacles come back after any lift and kelp only after a small one: drifting young against young that settle beside a parent.",
+      "now": "Marquee: a rocky shore at dusk, bleached where it was lifted, with life returning band by band. No guess.",
+      "states": [
+        "set(1,6)",
+        "set(0,0.5)",
+        "set(0,0.5);set(1,2)"
+      ]
+    },
+    {
+      "course": "shores",
+      "lesson": "sunk",
+      "id": "marsh",
+      "title": "A marsh builds itself back",
+      "purpose": "Predict how long a drowned marsh takes to come back, and find that the mud in the tide decides it.",
+      "now": "The marsh surface climbs through its zones and grows grass; the last run stays as a dotted curve.",
+      "states": [
+        "click('Within about 20 years');click('Lock it in');set(2,60)",
+        "click('Within about 20 years');click('Lock it in');set(2,60);set(1,0.015);set(2,120)"
+      ]
+    },
+    {
+      "course": "shores",
+      "lesson": "next",
+      "id": "cycle",
+      "title": "Two earthquakes and a rising sea",
+      "purpose": "Find what makes a marsh miss its recovery before the next earthquake: a fast sea, slow land or little mud.",
+      "now": "A thousand years of mud and two drops, each marked with how long marsh took to return.",
+      "states": [
+        "set(0,6)",
+        "set(0,10);set(2,0.01)"
+      ]
+    }
+  ]
+}

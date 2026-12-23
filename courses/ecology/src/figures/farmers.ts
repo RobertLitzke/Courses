@@ -2,8 +2,11 @@
 // with leaves, attacked by a weed fungus, defended by bacteria on the ants.
 
 import { svg } from 'didactics/dom';
-import { redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, legend, slider, toggles } from './kit';
+import { redraw } from 'didactics/draw';
+import { block, chart, deep, spot } from './chart';
+import { COL, figure, slider, toggles } from './kit';
+import { LOOK } from './look';
+import { shape } from './shapes';
 
 const W = 400;
 
@@ -41,20 +44,45 @@ export function garden(o: Garden): { crop: number[]; weed: number[] } {
   return { crop: cropOut, weed: weedOut };
 }
 
+const CELLS = 130;
+
+/**
+ * What the reader should be able to work out: the ants' own weeding cannot
+ * hold the weed fungus; the bacteria on them do. The chart runs the four
+ * months and the chamber beside it shows what is left on the last day.
+ */
 export const gardenFigure = figure(['fails'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 248, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   const o: Garden = { leaves: 1, spores: 1, bacteria: true };
+  const CROP = '#9db05c';
+  const a = chart({ x: 36, y: 34, w: 206, h: 150, across: { from: 0, to: DAYS, marks: [0, 30, 60, 90, 120], name: 'days' }, up: { from: 0, to: 100, marks: [0, 50, 100], name: 'Share of the garden, %' } });
   const paint = () => {
     const run = garden(o);
-    const a = axes({ x: 40, y: 20, w: 346, h: 150, xmin: 0, xmax: DAYS, ymin: 0, ymax: 100, xticks: [0, 30, 60, 90, 120], yticks: [0, 50, 100], xlabel: 'days', ylabel: 'share of the garden chamber, %', ink: COL.ink, grid: COL.grid });
+    const line = (v: number[]) => v.map((x, i) => [i, x * 100] as const);
+    const [crops, weeds] = [Math.round(run.crop[DAYS] * CELLS), Math.round(run.weed[DAYS] * CELLS)];
+    const [cx, cy] = [326, 116];
     redraw(g,
-      ...a.parts,
-      a.path(run.crop.map((v, i) => [i, v * 100] as [number, number]), COL.lichen, 2.4),
-      a.path(run.weed.map((v, i) => [i, v * 100] as [number, number]), COL.bad, 2),
-      ...legend(40, 212, [{ text: 'the ants’ fungus', color: COL.lichen }, { text: 'weed fungus', color: COL.bad }]),
-      small(392, 212, 'A model', { anchor: 'end', soft: true }),
+      ...a.ground,
+      ...a.ridge(line(run.crop), CROP, { fill: 0.55 }),
+      ...a.ridge(line(run.weed), COL.bad, { fill: 0.4 }),
+      ink(cx, 26, `The garden, day ${DAYS}`, { anchor: 'middle' }),
+      svg('ellipse', { cx, cy, rx: 67, ry: 72, fill: '#5d4a36' }),
+      svg('ellipse', { cx, cy, rx: 61, ry: 66, fill: '#33291f' }),
+      // Each spot is an equal share of the chamber.
+      ...Array.from({ length: CELLS }, (_, i) => {
+        const k = (i * 37) % CELLS;
+        const [d, w] = [Math.sqrt((k + 0.5) / CELLS) * 0.94, k * 2.39996];
+        const at = [cx + Math.cos(w) * d * 57, cy + Math.sin(w) * d * 62] as const;
+        return i < crops ? spot(...at, 5, i % 3 ? '#c3d190' : '#d8e0ae') : i < crops + weeds ? spot(...at, 5, COL.bad) : null;
+      }),
+      ...[[272, 172, -40], [381, 168, 215], [326, 196, 0]].map(([x, y, turn]) => shape('ant', x, y, 21, o.bacteria ? '#a5673a' : '#4a3a2c', { turn })),
+      ...(o.bacteria ? [[272, 172], [381, 168], [326, 196]].map(([x, y]) => spot(x + 3, y, 2.6, '#f6f2df')) : []),
+      soft(cx, 220, o.bacteria ? 'ants with their bacteria' : 'ants without bacteria', { anchor: 'middle' }),
+      block(8, 230, 13, 11, CROP, { rx: 2 }), soft(26, 240, 'the ants’ fungus', { color: deep(CROP) }),
+      block(140, 230, 13, 11, COL.bad, { rx: 2 }), soft(158, 240, 'weed fungus', { color: deep(COL.bad) }),
     );
     const crop = run.crop[DAYS];
     const weed = run.weed[DAYS];

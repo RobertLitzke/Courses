@@ -3,9 +3,11 @@
 // excitation), not on how much of the element there is.
 
 import { svg } from 'didactics/dom';
-import { line, note, redraw, small } from 'didactics/draw';
-import { big, COL, figure, frame, guessFirst, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { bar } from './atlas';
+import { big, figure, guessFirst, slider } from './kit';
 import { glowColour, planck, wavelengthColour } from './light';
+import { INKS, LOOK } from './look';
 
 const W = 400;
 
@@ -44,7 +46,7 @@ type Family = keyof ReturnType<typeof raw>;
 const FAMILIES: { id: Family; name: string; color: string }[] = [
   { id: 'hydrogen', name: 'Hydrogen', color: '#7a4fc0' },
   { id: 'helium', name: 'Helium', color: '#c98a00' },
-  { id: 'calcium', name: 'Ionised calcium', color: '#3d6fb0' },
+  { id: 'calcium', name: 'Ionized calcium', color: '#3d6fb0' },
   { id: 'iron', name: 'Iron and other metals', color: '#a33a3a' },
   { id: 'tio', name: 'Molecules (titanium oxide)', color: '#5d6b3a' },
 ];
@@ -64,7 +66,7 @@ const PEAKS = (() => {
 /**
  * Each family's strength at `t`, 0 to 1, against its own strongest. A line's
  * darkness grows far more slowly than the number of atoms absorbing it (once
- * the centre is black, only the wings widen), so a thousandth of the atoms
+ * the center is black, only the wings widen), so a thousandth of the atoms
  * still leaves a visible line: strength runs with the logarithm, over four
  * powers of ten.
  */
@@ -96,7 +98,7 @@ const LINE_NM: Record<Family, number[]> = {
 };
 
 /** A spectrum strip for a star at `t`: its glow with each family's lines taken out by their strength. */
-function spectrum(x0: number, x1: number, y: number, h: number, t: number): SVGElement[] {
+function starStrip(x0: number, x1: number, y: number, h: number, t: number): SVGElement[] {
   const s = strengths(t);
   const out: SVGElement[] = [svg('rect', { x: x0, y, width: x1 - x0, height: h, fill: '#000' })];
   let top = 0;
@@ -112,40 +114,44 @@ function spectrum(x0: number, x1: number, y: number, h: number, t: number): SVGE
     for (const [a, b] of [[545, 565], [585, 600], [615, 640], [665, 690]]) if (c > a && c < b) depth = Math.max(depth, s.tio * 0.75 * (1 - (c - a) / (b - a) * 0.6));
     const bright = (0.25 + 0.75 * (planck(c, t) / top) ** 0.5) * (1 - 0.92 * depth);
     const x = x0 + ((nm - lo) / (hi - lo)) * (x1 - x0);
-    out.push(svg('rect', { x, y, width: ((step / (hi - lo)) * (x1 - x0)) + 0.3, height: h, fill: wavelengthColour(c), opacity: Math.max(0, Math.min(1, bright)) }));
+    out.push(svg('rect', { x, y, width: ((step / (hi - lo)) * (x1 - x0)), 'shape-rendering': 'crispEdges', height: h, fill: wavelengthColour(c), opacity: Math.max(0, Math.min(1, bright)) }));
   }
+  out.push(svg('rect', { x: x0, y, width: x1 - x0, height: h, fill: 'none', stroke: INKS.ink, 'stroke-width': 0.8 }));
   return out;
 }
 
+/** A star's disk at `t` kelvin on the chart sheet, on a small night of its own so that a white one shows. */
+const disk = (x: number, y: number, r: number, t: number) => [svg('circle', { cx: x, cy: y, r: r + 4, fill: LOOK.dusk[0] }), svg('circle', { cx: x, cy: y, r, fill: glowColour(t) })];
+
+// What it is for: working out that a line's strength says how hot a star is, not
+// how much of the element is there: heat the star and each family of lines
+// comes and goes while the make-up stays the same.
 export const linesFigure = figure(['peak'], (_ctx, t) => {
-  const f = frame(W, 250, 3);
+  const H = 306;
+  const f = LOOK.frame(W, H, 5);
   const g = svg('g');
-  f.svg.append(g);
+  f.svg.append(
+    LOOK.soft(14, 128, '390 nm, violet'), LOOK.soft(386, 128, 'red, 700 nm', { anchor: 'end' }),
+    LOOK.ink(14, 156, 'How strong each kind of line is', { as: 'title' }),
+    ...FAMILIES.map((fam, i) => LOOK.ink(14, 180 + i * 23, fam.id === 'tio' ? 'Titanium oxide molecules' : fam.name)),
+    LOOK.soft(386, 296, 'full bar: its strongest in any star', { anchor: 'end' }), g,
+  );
   let logT = Math.log10(5772);
   const paint = () => {
     const T = 10 ** logT;
     const s = strengths(T);
-    const parts: SVGElement[] = [svg('rect', { width: W, height: 250, fill: COL.paper })];
-    parts.push(
-      svg('circle', { cx: 34, cy: 40, r: 18, fill: glowColour(T) }),
-      svg('circle', { cx: 34, cy: 40, r: 22, fill: 'none', stroke: COL.sky, 'stroke-width': 6 }),
-      note(64, 36, `Class ${classOf(T)}`, { bold: true }),
-      small(64, 52, `${big(T)} K at the surface`, { soft: true }),
-      ...spectrum(150, 390, 22, 34, T),
-      small(150, 70, '390 nm', { soft: true }),
-      small(390, 70, '700 nm', { anchor: 'end', soft: true }),
+    redraw(g,
+      ...disk(36, 40, 18, T),
+      LOOK.ink(68, 36, `Class ${classOf(T)}`, { as: 'title' }), LOOK.soft(68, 53, `${big(T)} K at the surface`),
+      // Cannon's classes in order, this star's picked out.
+      ...[...'OBAFGKM'].flatMap((c, i) => {
+        const x = 256 + i * 20;
+        const here = c === classOf(T);
+        return [...(here ? [svg('circle', { cx: x, cy: 40, r: 10, fill: INKS.ink })] : []), LOOK.ink(x, 44, c, { anchor: 'middle', color: here ? '#ffffff' : INKS.soft })];
+      }),
+      ...starStrip(14, 386, 72, 40, T),
+      ...FAMILIES.map((fam, i) => bar(190, 169 + i * 23, 196, 14, s[fam.id], fam.color)),
     );
-    FAMILIES.forEach((fam, i) => {
-      const y = 92 + i * 30;
-      const w = 220 * s[fam.id];
-      parts.push(
-        small(10, y + 13, fam.name, { bold: true }),
-        svg('rect', { x: 170, y, width: 220, height: 18, fill: COL.grid }),
-        svg('rect', { x: 170, y, width: Math.max(1, w), height: 18, fill: fam.color }),
-      );
-    });
-    parts.push(line(170, 88, 170, 240, COL.ink, 1), small(390, 244, 'each line’s strength, against its own strongest in any star', { anchor: 'end', soft: true }));
-    redraw(g, ...parts);
     const top = FAMILIES.reduce((b, fam) => (s[fam.id] > s[b.id] ? fam : b));
     f.readout.textContent = T < 4000
       ? `At ${big(T)} K molecules survive, and their broad bands dominate. Hydrogen is still most of the star, but almost none of it is stirred up enough to absorb visible light.`
@@ -174,7 +180,7 @@ export const linesFigure = figure(['peak'], (_ctx, t) => {
 
 /** Cannon's classes, each at a typical temperature: a still of seven spectra. */
 const CLASSES: [string, number, string][] = [
-  ['O', 35000, 'helium, ionised helium'],
+  ['O', 35000, 'helium, ionized helium'],
   ['B', 18000, 'neutral helium'],
   ['A', 9500, 'hydrogen strongest'],
   ['F', 7000, 'hydrogen, calcium'],
@@ -184,20 +190,17 @@ const CLASSES: [string, number, string][] = [
 ];
 
 export const classesStill = () => {
-  const s = svg('svg', { viewBox: `0 0 ${W} 260`, class: 'fig-svg', role: 'img' });
-  s.append(svg('rect', { width: W, height: 260, fill: COL.paper }));
+  const H = 324;
+  const s = LOOK.still(W, H);
+  s.svg.append(LOOK.ink(14, 24, 'Hottest to coolest', { as: 'title' }));
   CLASSES.forEach(([c, t, says], i) => {
-    const y = 12 + i * 34;
-    s.append(
-      svg('circle', { cx: 18, cy: y + 12, r: 9, fill: glowColour(t) }),
-      note(34, y + 10, c, { bold: true }),
-      small(34, y + 24, `${big(t)} K`, { soft: true }),
-      ...spectrum(80, 300, y, 24, t),
-      small(306, y + 16, says, { soft: true }),
+    const y = 38 + i * 41;
+    s.svg.append(
+      ...disk(28, y + 13, 9, t),
+      LOOK.ink(48, y + 10, c, { as: 'title' }), LOOK.soft(48, y + 25, `${big(t)} K`),
+      ...starStrip(114, 386, y, 20, t),
+      LOOK.soft(114, y + 34, says),
     );
   });
-  const node = document.createElement('div');
-  node.className = 'fig-body fig-still';
-  node.append(s);
-  return { node };
+  return { node: s.node };
 };

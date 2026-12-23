@@ -16,7 +16,7 @@ import { amps, volts, watts } from '../circuit/units';
 import { hunt } from './bench';
 import { guess } from './guess';
 import { COL, figure } from './kit';
-import { deep, INK, LOOK, pad, VELLUM } from './look';
+import { deep, INK, LOOK, pad } from './look';
 import { scope } from './scope';
 
 /** A row of chips, one picked, which calls `pick` with the chosen value. */
@@ -50,7 +50,7 @@ export const mosfetSwitchFigure = figure(['logic'], (ctx, t) => {
     { part: pump, path: [[116, 54], [116, 120]], tag: 'Pump', tagSide: 'right' },
     { part: fet, at: [106, 146], leads: { d: [[116, 120]], g: [[80, 146], [30, 146]], s: [[116, 172], [116, 200]] } },
     { part: gate, path: [[30, 146], [30, 200]] },
-  ], { topVolts: 12, typicalAmps: 1, grounds: [[30, 200], [116, 200], [184, 155]], dress: VELLUM });
+  ], { topVolts: 12, typicalAmps: 1, grounds: [[30, 200], [116, 200], [184, 155]] });
   // What the transistor lets through for each gate voltage, from the same solve as the drawing.
   const chart = axes(LOOK, { x: 246, y: 44, w: 138, h: 152,
     up: { from: 0, to: 2.2, marks: [0, 1, 2], name: 'amps it lets through' },
@@ -152,8 +152,8 @@ export const relayFigure = figure(['safe'], (ctx, t) => {
     { part: q, at: [250, 136], leads: { c: [[260, 110]], b: [[224, 136], [160, 136]], e: [[260, 162], [260, 172]] } },
     { part: rb, path: [[160, 136], [70, 136]], tag: '2.2 kΩ', tagSide: 'left' },
     { part: ctl, path: [[70, 136], [70, 180]], tag: 'Control', tagSide: 'right' },
-  ], { topVolts: 12, typicalAmps: 0.1, grounds: [[70, 180], [260, 172], [360, 140]], dress: VELLUM });
-  const diodeDraw = schematic(ctx, [{ part: diode, path: [[260, 110], [215, 110], [215, 40], [260, 40]] }], { topVolts: 12, typicalAmps: 0.1, dress: VELLUM });
+  ], { topVolts: 12, typicalAmps: 0.1, grounds: [[70, 180], [260, 172], [360, 140]] });
+  const diodeDraw = schematic(ctx, [{ part: diode, path: [[260, 110], [215, 110], [215, 40], [260, 40]] }], { topVolts: 12, typicalAmps: 0.1 });
   const scr = scope({ x: 8, y: 218, w: 380, h: 112, vmin: 0, vmax: 400, window: WINDOW_RELAY });
   f.svg.append(sch.node, diodeDraw.node, scr.node, LOOK.ink(388, 212, 'volts on the collector', { anchor: 'end' }), LOOK.soft(46, 212, 'switched off here'),
     svg('path', { d: 'M114.8,216 V313', stroke: INK, 'stroke-width': 1, 'stroke-dasharray': '2 3' }));

@@ -97,7 +97,6 @@ describe('dye plants', () => {
   });
   it('reaches its goal', async () => {
     const h = FIGURES.bomb(context(), 'blue');
-    guess(h.node, 'A clear yellow-green');
     click(h.node, 'Crush and steep');
     click(h.node, 'Beat in air');
     click(h.node, 'Scalded leaf');

@@ -38,7 +38,7 @@ export const COL = {
   cloud: '#eef1f6',
   /** A star, and a planet. */
   star: '#fff2c0',
-  planet: '#e8b070',
+  planet: '#e77f6c',
 } as const;
 export type ColorKey = keyof typeof COL;
 

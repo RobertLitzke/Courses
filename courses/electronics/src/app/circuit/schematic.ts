@@ -1,9 +1,9 @@
 // A live schematic: circuit-kit's parts drawn where a figure places them, with
-// every wire coloured by its voltage and dots moving along it with the
-// current. The colours run from ground's deep blue to the figure's top voltage
+// every wire coloured by its voltage and yellow marks moving along it with the
+// current (current.ts). The colours run from ground's deep blue to the figure's top voltage
 // in orange (COL.ground to COL.voltage), so the eye reads the circuit as a
 // landscape of heights; across a resistor the colour slides from one end's to
-// the other's, and that slide is the voltage dropped. The dots move at a speed
+// the other's, and that slide is the voltage dropped. The marks move at a speed
 // set by the current through each part, in the direction conventional current
 // flows, and stop dead where no current flows.
 //
@@ -12,7 +12,7 @@
 // whenever one changes. A two-terminal part is drawn along a path from its a
 // terminal to its b; a transistor or op-amp sits at a point, with a lead from
 // each of its pins. While the reader is asked to predict something, `cover`
-// greys the colours, stops the dots or puts out the lamps, so the drawing
+// greys the colours, stops the marks or puts out the lamps, so the drawing
 // does not give the answer away; uncovering it is the reveal.
 
 import { svg } from 'didactics/dom';
@@ -20,6 +20,8 @@ import { label, type P } from 'didactics/draw';
 import { terminals, type Part } from 'circuit-kit/parts';
 import type { Solution } from 'circuit-kit/solve';
 import { animate, COL, type FigureContext } from '../figures/kit';
+import { VELLUM } from '../figures/look';
+import { currents, speedOf } from './current';
 
 export type TwoTerminal = Exclude<Part, { kind: 'bjt' | 'mosfet' | 'opamp' }>;
 export type ThreeTerminal = Extract<Part, { kind: 'bjt' | 'mosfet' | 'opamp' }>;
@@ -47,7 +49,7 @@ export interface Mounted {
 
 export type Placement = Placed | Mounted;
 
-/** Another set of inks for the drawing. Without one it is drawn as it always was. */
+/** A drawing's inks (figures/look.ts has them for the light ground, VELLUM). */
 export interface Dress {
   /** The symbols' own lines, and what fills them. */
   ink: string;
@@ -58,15 +60,15 @@ export interface Dress {
   words: (x: number, y: number, text: string, anchor?: 'middle' | 'end') => SVGElement;
 }
 
-/** A symbol's ink and fill. */
+/** A symbol's ink and fill, on its own on a reference page. */
 const PLAIN = { ink: COL.ink as string, paper: COL.paper as string };
 
 export interface SchematicOptions {
-  /** The look to draw in (figures/look.ts has one for the light ground). */
+  /** The look to draw in: VELLUM when left out. */
   dress?: Dress;
   /** The voltage drawn in full orange. */
   topVolts: number;
-  /** The current at which dots move at their normal pace; more is faster, less slower. */
+  /** The current at which marks move at their normal pace: twice as much, twice as fast. */
   typicalAmps: number;
   /** Points to draw a ground symbol at, hanging below. */
   grounds?: P[];
@@ -87,40 +89,17 @@ export interface Schematic {
   show(s: Solution): void;
   /** Hide the colours, the dots or the glow until uncovered with `cover({})`. */
   cover(c: Cover): void;
-  /** Slow the dots down (or speed them up) by a factor, 1 being the normal pace. */
+  /** Slow the marks down (or speed them up) by a factor, 1 being the normal pace. */
   pace(factor: number): void;
   /** Where a node is drawn: the first pin or path end that names it. */
   pointOf(node: string): P | undefined;
 }
 
-/** Pixels between dots, and how fast they go at the typical current, in pixels a second. */
-const SPACING = 16;
-const PACE = 40;
 /** How long a symbol is along its segment. */
 export const BODY = 36;
 const COVERED = '#9aa3ad';
-/**
- * A drawing in a dress has bigger marks, further apart, that point the way the
- * current goes and never outrun the eye (Rob, 23 Dec 2026: small fast dots are
- * not legible).
- */
-const DART = 'M-6,-4.4L7,0L-6,4.4L-3.2,0Z';
-const DART_SPACING = 34;
-const DART_TOP = 95;
 
 let gradients = 0;
-
-function mix(a: string, b: string, t: number): string {
-  const pa = parseInt(a.slice(1), 16);
-  const pb = parseInt(b.slice(1), 16);
-  const ch = (shift: number) => Math.round(((pa >> shift) & 255) * (1 - t) + ((pb >> shift) & 255) * t);
-  return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`;
-}
-
-/** The colour of a voltage, from ground blue up to `top` in orange. Below ground stays blue; above the top stays orange. */
-export function voltColour(v: number, top: number): string {
-  return mix(COL.ground, COL.voltage, Math.max(0, Math.min(1, top > 0 ? v / top : 0)));
-}
 
 /** The light an LED gives, by its model. */
 export function ledColour(part: Part): string | null {
@@ -314,13 +293,44 @@ export function groundSymbol([x, y]: P, pal = PLAIN): SVGElement {
   );
 }
 
-/** One run of dots: along `path`, carrying the current `amps(s)` in the path's direction. */
+/** One run of marks: along `path`, carrying the current `amps(s)` in the path's direction. */
 interface Run {
   path: P[];
-  length: number;
-  dots: SVGElement[];
-  phase: number;
   amps: (s: Solution) => number;
+}
+
+/** Runs that follow one another with nothing joining between them carry one current, so they are drawn as one long run and the marks pass from part to part without a break. */
+export function chained(runs: readonly Run[], grounds: readonly P[] = []): Run[] {
+  const same = (a: P, b: P) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.5;
+  const inside = (p: P, path: P[]) => !same(p, path[0]) && !same(p, path[path.length - 1])
+    && path.slice(1).some((b, k) => {
+      const a = path[k];
+      return Math.abs(Math.hypot(p[0] - a[0], p[1] - a[1]) + Math.hypot(b[0] - p[0], b[1] - p[1]) - Math.hypot(b[0] - a[0], b[1] - a[1])) < 0.01;
+    });
+  const ends = runs.flatMap((r) => [r.path[0], r.path[r.path.length - 1]]);
+  // A run that something joins partway along does not carry one current from end to end.
+  const whole = runs.map((r) => !ends.some((e) => inside(e, r.path)));
+  const free = (p: P) => ends.filter((e) => same(e, p)).length === 2 && !(grounds.length > 1 && grounds.some((g) => same(g, p)));
+  const left = new Set(runs.keys());
+  const out: Run[] = [];
+  for (const k of runs.keys()) {
+    if (!left.delete(k)) continue;
+    let path = runs[k].path;
+    if (whole[k]) {
+      for (const front of [false, true]) {
+        for (;;) {
+          const end = front ? path[0] : path[path.length - 1];
+          const next = free(end) ? [...left].find((j) => whole[j] && (same(runs[j].path[0], end) || same(runs[j].path[runs[j].path.length - 1], end))) : undefined;
+          if (next === undefined) break;
+          left.delete(next);
+          const on = same(runs[next].path[0], end) ? runs[next].path : [...runs[next].path].reverse();
+          path = front ? [...[...on].reverse(), ...path.slice(1)] : [...path, ...on.slice(1)];
+        }
+      }
+    }
+    out.push({ path, amps: runs[k].amps });
+  }
+  return out;
 }
 
 /** Something to recolour on each show: a stroke attribute set from a node's voltage. */
@@ -328,18 +338,18 @@ interface Paint {
   el: SVGElement;
   attr: 'stroke' | 'stop-color';
   node: string;
+  now?: string;
 }
 
 export function schematic(ctx: FigureContext, placed: readonly Placement[], o: SchematicOptions): Schematic {
-  const dress = o.dress;
-  const pal = dress ?? PLAIN;
-  const colour = dress?.volt ?? voltColour;
-  const words = (x: number, y: number, text: string, anchor?: 'middle' | 'end') => (dress ? dress.words(x, y, text, anchor) : label(x, y, text, { anchor, bold: true }));
+  const dress = o.dress ?? VELLUM;
+  const pal = dress;
+  const colour = dress.volt;
+  const words = dress.words;
   const defs = svg('defs');
-  const casings = svg('g', { fill: 'none', stroke: dress?.casing ?? 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-  /** The darker edge under a line, when the drawing has one. */
+  const casings = svg('g', { fill: 'none', stroke: dress.casing, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  /** The darker edge under a line. */
   const edge = (line: SVGElement, into: (e: SVGElement) => void, width = 3.4) => {
-    if (!dress) return;
     const under = line.cloneNode() as SVGElement;
     under.setAttribute('stroke', dress.casing);
     under.setAttribute('stroke-width', String(width + 1.5));
@@ -348,9 +358,9 @@ export function schematic(ctx: FigureContext, placed: readonly Placement[], o: S
   };
   const wires = svg('g', { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
   const bodies = svg('g');
-  const dotLayer = svg('g', { fill: COL.current, stroke: pal.ink, 'stroke-width': dress ? 0.9 : 0.6 });
+  const markLayer = svg('g');
   const labels = svg('g');
-  const node = svg('g', { class: 'schematic' }, defs, ...(dress ? [casings] : []), wires, bodies, dotLayer, labels, ...(o.grounds ?? []).map((p) => groundSymbol(p, pal))) as SVGGElement;
+  const node = svg('g', { class: 'schematic' }, defs, casings, wires, bodies, markLayer, labels, ...(o.grounds ?? []).map((p) => groundSymbol(p, pal))) as SVGGElement;
 
   const paints: Paint[] = [];
   const runs: Run[] = [];
@@ -362,12 +372,7 @@ export function schematic(ctx: FigureContext, placed: readonly Placement[], o: S
   let factor = 1;
 
   const addRun = (path: P[], amps: (s: Solution) => number) => {
-    const length = lengthOf(path);
-    if (length < 1) return;
-    if (dress && length < 18) return;
-    const dots = Array.from({ length: Math.max(1, Math.round(length / (dress ? DART_SPACING : SPACING))) }, () => (dress ? svg('path', { class: 'dot', d: DART, 'stroke-linejoin': 'round', opacity: 0 }) : svg('circle', { r: 2.6, opacity: 0 })));
-    dotLayer.append(...dots);
-    runs.push({ path, length, dots, phase: 0, amps });
+    if (lengthOf(path) >= 1) runs.push({ path, amps });
   };
 
   /** A tap on a path: the node at whichever end is nearer, by how far along the tap is. */
@@ -419,7 +424,7 @@ export function schematic(ctx: FigureContext, placed: readonly Placement[], o: S
       const stopA = svg('stop', { offset: 0 });
       const stopB = svg('stop', { offset: 1 });
       // The symbol is moved and turned into place, so its slide from one voltage to the other runs along its own length.
-      const slide = dress ? { x1: 0, y1: 0, x2: BODY, y2: 0 } : { x1: s0[0], y1: s0[1], x2: s1[0], y2: s1[1] };
+      const slide = { x1: 0, y1: 0, x2: BODY, y2: 0 };
       defs.append(svg('linearGradient', { id, gradientUnits: 'userSpaceOnUse', ...slide }, stopA, stopB));
       paints.push({ el: stopA, attr: 'stop-color', node: part.a }, { el: stopB, attr: 'stop-color', node: part.b });
 
@@ -435,7 +440,7 @@ export function schematic(ctx: FigureContext, placed: readonly Placement[], o: S
       if (!isWire) {
         const drawn = symbol(part, `url(#${id})`, pal);
         // A resistor's symbol is itself the line, so it needs a group to hold its edge.
-        const sym = dress && drawn.tagName !== 'g' ? svg('g', {}, drawn) : drawn;
+        const sym = drawn.tagName !== 'g' ? svg('g', {}, drawn) : drawn;
         sym.querySelectorAll<SVGElement>(`[stroke="url(#${id})"]`).forEach((e) => edge(e, (u) => e.before(u), drawn.tagName === 'g' ? 3.4 : 2.6));
         sym.setAttribute('transform', `translate(${s0[0]} ${s0[1]}) rotate(${angle})`);
         if (part.kind === 'switch') sym.addEventListener('click', () => o.onToggle?.(part.id));
@@ -458,7 +463,13 @@ export function schematic(ctx: FigureContext, placed: readonly Placement[], o: S
           labels.append(words(mx + nx * off, my + ny * off + 4, pl.tag, anchor));
         }
       }
-      addRun(path, (s) => s.i[part.id] ?? 0);
+      const through = (s: Solution) => s.i[part.id] ?? 0;
+      if (part.kind === 'capacitor') {
+        // Nothing crosses the gap: marks run up to one plate and away from the other.
+        const plate = (d: number): P => pointAt([s0, s1], d);
+        addRun([path[0], plate(BODY / 2 - 4)], through);
+        addRun([plate(BODY / 2 + 4), ...path.slice(1)], through);
+      } else addRun(path, through);
     } else {
       const { part, at } = pl;
       const nodes: Record<string, string> = Object.fromEntries(terminals(part));
@@ -489,44 +500,22 @@ export function schematic(ctx: FigureContext, placed: readonly Placement[], o: S
   }
   let last: Solution | null = null;
 
-  const placeDots = (r: Run) => {
-    const n = r.dots.length;
-    const gap = r.length / n;
-    const moving = !covered.dots && last && !last.short && Math.abs(r.amps(last)) > o.typicalAmps * 1e-4;
-    r.dots.forEach((dot, k) => {
-      const at = (((k * gap + r.phase) % r.length) + r.length) % r.length;
-      const [x, y] = pointAt(r.path, at);
-      if (dress) {
-        const [[x0, y0], [x1, y1]] = [pointAt(r.path, Math.max(0, at - 1)), pointAt(r.path, Math.min(r.length, at + 1))];
-        const way = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI + (last && r.amps(last) < 0 ? 180 : 0);
-        dot.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${way.toFixed(0)})`);
-        // It fades in and out at the ends of its stretch instead of popping.
-        dot.setAttribute('opacity', moving ? Math.min(1, Math.min(at, r.length - at) / 7).toFixed(2) : '0');
-        return;
-      }
-      dot.setAttribute('cx', x.toFixed(1));
-      dot.setAttribute('cy', y.toFixed(1));
-      dot.setAttribute('opacity', moving ? '1' : '0');
-    });
-  };
-
-  animate(node, ctx, (dt) => {
-    if (!last || last.short) return;
-    for (const r of runs) {
-      const amps = r.amps(last);
-      // Speed grows with the current, but slowly enough that ten times the current is still watchable.
-      const rel = amps / o.typicalAmps;
-      const speed = factor * Math.sign(rel) * PACE * Math.min(6, Math.abs(rel) < 1 ? Math.abs(rel) : 1 + Math.log(Math.abs(rel)));
-      r.phase = (r.phase + (dress ? Math.max(-DART_TOP, Math.min(DART_TOP, speed)) : speed) * dt) % r.length;
-      placeDots(r);
-    }
+  const chains = chained(runs, o.grounds);
+  const flow = currents(chains.map((r) => r.path), { edge: pal.ink });
+  markLayer.append(flow.node);
+  const moveMarks = (dt: number) => flow.run(dt, (k) => {
+    if (covered.dots || !last || last.short) return 0;
+    const rel = chains[k].amps(last) / o.typicalAmps;
+    return Math.abs(rel) > 1e-4 ? factor * speedOf(rel) : 0;
   });
+
+  animate(node, ctx, moveMarks);
 
   const show = (s: Solution) => {
     last = s;
     for (const pt of paints) {
       const c = s.short ? COL.power : covered.colour ? COVERED : colour(s.v[pt.node] ?? 0, o.topVolts);
-      pt.el.setAttribute(pt.attr, c);
+      if (pt.now !== c) pt.el.setAttribute(pt.attr, (pt.now = c));
     }
     for (const gl of glows) {
       const amount = gl.led ? Math.abs(s.i[gl.part.id]) / 0.02 : Math.max(0, s.p[gl.part.id]) / Math.max(1e-9, o.topVolts * o.typicalAmps);
@@ -534,7 +523,7 @@ export function schematic(ctx: FigureContext, placed: readonly Placement[], o: S
     }
     for (const lv of levers) lv.el.setAttribute('y2', lv.part.closed ? '0' : '-12');
     for (const f of fuses) f.el.setAttribute('d', f.part.blown ? `M0,0 H${BODY / 2 - 4} M${BODY / 2 + 4},0 H${BODY}` : `M0,0 H${BODY}`);
-    for (const r of runs) placeDots(r);
+    moveMarks(0);
   };
 
   return {

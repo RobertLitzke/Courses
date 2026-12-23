@@ -1,12 +1,19 @@
 // Lesson 4, Pitch from a voltage: pin 5 moving the levels, how the 555's
 // pitch follows that voltage against a synth's one volt per octave, and a
-// second, slow 555 driving pin 5 for a siren or a vibrato.
+// second, slow 555 driving pin 5 for a siren or a vibrato (its scene is in
+// siren.ts).
+//
+// For 'cv': working out why a lower voltage gives a higher note. The scope
+// shows the same 12 milliseconds whatever the note, so shorter climbs crowd
+// together, and the pitch curve is kept back until the guess is made.
 
 import { el, svg } from 'didactics/dom';
-import { line, redraw, small, still } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
 import { RATE, speaker } from '../audio';
-import { cents, cycle, hz, levels, ohms, render, sirenCv, sirenPitch, sirenSound, timing, VCC, type Astable, type Siren, type Tap } from '../circuit';
-import { axes, COL, figure, frame, guessFirst, legend, pick, repeat, scope, slider } from './kit';
+import { capAt, cents, hz, levels, outAt, render, sirenCv, sirenPitch, timing, VCC, type Astable, type Siren, type Tap } from '../circuit';
+import { COL, figure, guessFirst, names, scope, slider } from './kit';
+import { LOOK } from './look';
 
 const W = 400;
 
@@ -20,29 +27,33 @@ export const pitchAt = (cv: number) => timing({ ...FAST, cv }).freq;
 export const OWN = (2 / 3) * VCC;
 
 export const cvFigure = figure(['octave'], (ctx, t) => {
-  const f = frame(W, 250, 3);
+  const f = LOOK.frame(W, 302, 4);
   const g = svg('g');
   f.svg.append(g);
   let cv = OWN;
-  const plot = axes({ x: 250, y: 22, w: 130, h: 120, xmin: 1, xmax: 8, ymin: 100, ymax: 1600, ylog: true, xticks: [2, 4, 6, 8], yticks: [100, 200, 400, 800, 1600], xfmt: (v) => `${v} V`, yfmt: (v) => String(v), ink: COL.ink, grid: COL.grid });
+  const plot = axes(LOOK, { x: 48, y: 192, w: 332, h: 70,
+    across: { from: 1, to: 8, marks: [[1, '1 V'], [2, '2 V'], [3, '3 V'], [4, '4 V'], [5, '5 V'], [6, '6 V'], [7, '7 V'], [8, '8 V']], name: 'voltage on pin 5' },
+    up: { from: 100, to: 1600, log: true, marks: [100, 200, 400, 800, [1600, '1600']], name: 'the note, Hz' } });
   const curve: [number, number][] = [];
   for (let v = 1; v <= 8; v += 0.05) curve.push([v, pitchAt(v)]);
+  const ACROSS = 0.012;
   const paint = () => {
     const a: Astable = { ...FAST, cv };
     const tm = timing(a);
     const { hi, lo } = levels(a);
+    const shown = open();
+    const seen = (at: typeof outAt) => Array.from({ length: 900 }, (_, i) => at(a, (i / 899) * ACROSS));
+    const y5 = 14 + 122 - (cv / VCC) * 122;
     redraw(g,
-      ...scope(30, 22, 190, 120, [
-        { v: repeat(cycle(a, 'out', 400), 3), color: COL.out, width: 1.2 },
-        { v: repeat(cycle(a, 'cap', 400), 3), color: COL.cap, width: 2.4 },
-      ], { levels: [hi, lo], time: 'three cycles' }),
-      line(30, 22 + 120 - (cv / VCC) * 120, 220, 22 + 120 - (cv / VCC) * 120, COL.cv, 1.5),
-      small(30, 166, `pin 5 at ${cv.toFixed(2)} V`, { fill: COL.cv, bold: true }),
-      ...plot.parts,
-      plot.path(curve, COL.ink, 1.6),
-      ...plot.dots([[cv, tm.freq]], COL.cv, 4.5),
-      small(250, 166, 'pitch (Hz) against pin 5', { fill: COL.soft }),
-      ...legend(30, 200, [{ text: 'capacitor', color: COL.cap }, { text: 'output, pin 3', color: COL.out }, { text: 'pin 5', color: COL.cv }]),
+      ...scope(48, 14, 306, 122, [
+        { v: seen(outAt), color: COL.out, width: 1.6, faint: true },
+        { v: seen(capAt), color: COL.cap, width: 2.6 },
+      ], { levels: [lo], time: '12 ms across' }),
+      line(48, y5, 354, y5, COL.cv, 2.4),
+      LOOK.ink(358, y5 + 4, `${hi.toFixed(1)} V`, { color: LOOK.deep(COL.cv) }),
+      ...names(12, 153, [{ text: 'capacitor', color: COL.cap }, { text: 'pin 3', color: COL.out }, { text: 'pin 5', color: COL.cv }]),
+      ...plot.ground,
+      ...(shown ? [plot.curve(curve, LOOK.color.ink), plot.curve([[OWN, 100], [OWN, pitchAt(OWN)]], LOOK.color.soft, 1.2, '4 3'), plot.dot(cv, tm.freq, COL.cv, 5.5)] : [LOOK.soft(218, 231, 'Guess first', { anchor: 'middle' })]),
     );
     if (!open()) return;
     const off = cents(tm.freq, pitchAt(OWN));
@@ -62,7 +73,7 @@ export const cvFigure = figure(['octave'], (ctx, t) => {
     why: [
       'With R2 small, almost the whole cycle is filling, and filling gets much quicker, so the note rises further than that.',
       'Halving the levels does not halve the time: the capacitor also fills faster when the levels are far below the battery.',
-      'The capacitor has half as far to climb, and it climbs faster because the levels are now far below the 9 V it is filling towards.',
+      'The capacitor has half as far to climb, and it climbs faster because the levels are now far below the 9 V it is filling toward.',
       'Lower levels mean a shorter climb, so the note goes up.',
     ],
     sliders: [s],
@@ -75,19 +86,19 @@ export const cvFigure = figure(['octave'], (ctx, t) => {
 
 /** Pitch against control voltage: the 555's pin 5, and a synth's one volt per octave, on a pitch axis where each octave is the same height. */
 export const octavesStill = () => {
-  const s = still(W, 230);
-  const ax = axes({ x: 50, y: 16, w: 320, h: 170, xmin: 0, xmax: 8, ymin: 55, ymax: 3520, ylog: true, xticks: [0, 1, 2, 3, 4, 5, 6, 7, 8], yticks: [55, 110, 220, 440, 880, 1760, 3520], xfmt: (v) => `${v} V`, yfmt: (v) => String(v), ink: COL.ink, grid: COL.grid });
+  const s = LOOK.still(W, 258);
+  const ax = axes(LOOK, { x: 46, y: 34, w: 336, h: 172,
+    across: { from: 0, to: 8, marks: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((v) => [v, `${v} V`] as const), name: 'control voltage' },
+    up: { from: 55, to: 3520, log: true, marks: [55, 110, 220, 440, 880, [1760, '1760'], [3520, '3520']], name: 'Hz: each line up is an octave' } });
   const ours: [number, number][] = [];
   for (let v = 1; v <= 8; v += 0.05) ours.push([v, pitchAt(v)]);
-  const voct: [number, number][] = [[0, 55], [6, 55 * 64]];
+  const edge = '#f1f6ea';
   s.svg.append(
-    ...ax.parts,
-    ax.path(voct, COL.cv, 2.4),
-    ax.path(ours, COL.out, 2.4),
-    small(64, 30, 'Hz (each step up is an octave)', { fill: COL.soft }),
-    small(60, 76, 'one volt per octave', { fill: COL.cv, bold: true }),
-    small(232, 172, "the 555's pin 5", { fill: COL.out, bold: true }),
-    small(210, 222, 'control voltage', { anchor: 'middle', fill: COL.soft }),
+    ...ax.ground,
+    ax.curve([[0, 55], [6, 55 * 64]], COL.cv, 3),
+    ax.curve(ours, COL.out, 3),
+    LOOK.ink(ax.X(4.95), ax.Y(1300), 'one volt', { color: LOOK.deep(COL.cv), edge }), LOOK.ink(ax.X(4.95), ax.Y(1300) + 15, 'per octave', { color: LOOK.deep(COL.cv), edge }),
+    LOOK.ink(ax.X(5.4), ax.Y(400), "the 555's pin 5", { color: LOOK.deep(COL.out), edge }),
   );
   return { node: s.node };
 };
@@ -115,63 +126,3 @@ export function swing(s: Siren): { low: number; high: number; semitones: number;
   }
   return { low, high, semitones: 12 * Math.log2(high / low), cvLow, cvHigh };
 }
-
-type SirenOptions = {
-  target?: { from: Tap; r2: number; rm: number; name: string };
-}
-
-export const sirenFigure = figure<SirenOptions>(['both', 'match'], (ctx, t, o) => {
-  const f = frame(W, 250, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  const target = o?.target;
-  let from: Tap = 'out';
-  let r2 = 47e3;
-  let rm = 4.7e3;
-  const tried = new Set<Tap>();
-  const paint = () => {
-    const sr = siren(from, r2, rm);
-    const T = timing(sr.slow).period;
-    const n = 300;
-    const cvs: number[] = [];
-    const pitches: [number, number][] = [];
-    for (let i = 0; i < n; i++) {
-      const tt = (i / (n - 1)) * 2 * T;
-      cvs.push(sirenCv(sr, tt));
-      pitches.push([tt, sirenPitch(sr, tt)]);
-    }
-    const ax = axes({ x: 40, y: 150, w: 330, h: 70, xmin: 0, xmax: 2 * T, ymin: 150, ymax: 1200, ylog: true, yticks: [200, 400, 800], xticks: [], yfmt: (v) => String(v), ink: COL.ink, grid: COL.grid });
-    redraw(g,
-      ...scope(40, 18, 330, 90, [{ v: cvs, color: COL.cv, width: 2.4 }], { label: 'pin 5 of the fast 555', time: `two cycles of the slow 555: ${T.toFixed(2)} s each` }),
-      ...ax.parts,
-      ax.path(pitches, COL.out, 2.2),
-      small(40, 144, 'the note it plays (Hz)', { fill: COL.out, bold: true }),
-    );
-    const sw = swing(sr);
-    tried.add(from);
-    if (target) {
-      const ts = swing(siren(target.from, target.r2, target.rm));
-      const rate = timing(sr.slow).freq / timing(slowAt(target.r2)).freq;
-      const close = from === target.from && rate > 0.75 && rate < 1.33 && Math.abs(sw.semitones - ts.semitones) < Math.max(1, ts.semitones * 0.3);
-      f.readout.textContent = close
-        ? `Matched: the slow 555's ${from === 'out' ? 'output' : 'capacitor'}, ${timing(sr.slow).freq.toFixed(1)} times a second, swinging ${sw.semitones.toFixed(1)} semitones.`
-        : 'Play the target, then yours. Does the note jump or slide? How fast, and how far? Set the source, the rate and the depth to match.';
-      if (close) t.done();
-      speak.update();
-      return;
-    }
-    f.readout.textContent = `Pin 5 swings from ${sw.cvLow.toFixed(1)} to ${sw.cvHigh.toFixed(1)} V, ${timing(sr.slow).freq.toFixed(1)} times a second, and the note from ${hz(sw.low)} to ${hz(sw.high)}: ${sw.semitones.toFixed(1)} semitones.`;
-    if (t.goal === 'both' && tried.size === 2) t.done();
-    speak.update();
-  };
-  const source = pick(["Slow 555's output", "Slow 555's capacitor"], 0, (i) => { from = i ? 'cap' : 'out'; paint(); });
-  const rate = slider('Rate: the slow 555’s R2', { min: 4.7e3, max: 150e3, value: r2, scale: 'log', show: (v) => `${ohms(v)}: ${timing(slowAt(v)).freq.toFixed(1)} a second`, onInput: (v) => { r2 = v; paint(); }, color: 'cv' });
-  const depth = slider('Depth: the resistor into pin 5', { min: 1e3, max: 100e3, value: rm, scale: 'log', show: (v) => ohms(v), onInput: (v) => { rm = v; paint(); }, color: 'cv' });
-  const speak = speaker(() => sirenSound(siren(from, r2, rm), RATE), ctx.closed);
-  const row = el('div.chips', {}, speak.node);
-  if (target) row.prepend(speaker(() => sirenSound(siren(target.from, target.r2, target.rm), RATE), ctx.closed, 'Target').node);
-  f.controls.append(source.node, row, rate.node, depth.node);
-  paint();
-  return f.node;
-});
-

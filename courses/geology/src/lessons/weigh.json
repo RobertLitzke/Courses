@@ -101,7 +101,7 @@
         {
           "type": "interactive_diagram",
           "id": "layers",
-          "caption": "A two-layer Earth: a core and a mantle. Set the core's size and density; the mantle takes whatever density keeps the whole Earth at Cavendish's 5.5. The gauge shows how far from the centre the mass sits.",
+          "caption": "A two-layer Earth: a core and a mantle. Set the core's size and density; the mantle takes whatever density keeps the whole Earth at Cavendish's 5.5. The gauge shows how far from the center the mass sits.",
           "task": "Find a core that fits both the density and the moment of inertia",
           "goal": "core",
           "aspect_ratio": 1.9

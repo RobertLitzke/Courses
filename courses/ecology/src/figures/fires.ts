@@ -171,7 +171,7 @@ export function fireYears(o: Fires): { fuel: number[]; burns: Burn[] } {
 export const CROWN = 25;
 
 /** A tongue of flame, `size` tall, its foot at (x, y). */
-const flame = (x: number, y: number, size: number, color: string) => svg('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(size / 20).toFixed(3)})` },
+export const flame = (x: number, y: number, size: number, color: string) => svg('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(size / 20).toFixed(3)})` },
   path('M0,0 C-9,-1 -9,-9 -4,-13 C-4,-9 -1,-10 -1,-14 C-1,-17 0,-19 2,-21 C2,-14 9,-12 7,-5 C6,-1 4,0 0,0 Z', color),
   path('M0,-1 C-4,-2 -3,-7 0,-10 C1,-7 4,-6 3,-3 C2,-1 1,-1 0,-1 Z', '#f7dc8c'));
 

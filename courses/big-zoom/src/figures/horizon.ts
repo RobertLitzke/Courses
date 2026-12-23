@@ -3,8 +3,10 @@
 // the real change in size over the Moon's elliptical orbit.
 
 import { svg, el } from 'didactics/dom';
-import { line, note, polyline, redraw, small, type P } from 'didactics/draw';
-import { COL, big, figure, frame, sig, slider } from './kit';
+import { redraw, type P } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { big, figure, sig, slider } from './kit';
+import { BODY, BRASS, GOLD, INK, LAND, LOOK, firs, halo, moonFace, nightFill, orb } from './look';
 
 const W = 400;
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -14,46 +16,35 @@ const rad = (d: number) => (d * Math.PI) / 180;
 /** The Moon's radius in the scene, drawing units. */
 const SCENE_R = 14;
 
+// What the reader should find out: whether the same Moon looks bigger to them
+// beside the land than alone in the sky, by matching the two by eye.
 export const illusionFigure = figure(['measured'], (_ctx, t) => {
-  const H = 210;
-  const f = frame(W, H, 3);
+  const [H, GY, X1, X2, Y2] = [256, 206, 104, 300, 96];
+  const f = LOOK.frame(W, H, 5, LOOK.dusk);
   const g = svg('g');
-  f.svg.append(g);
+  const Y1 = GY - 34;
+  f.svg.append(
+    halo(X1, Y1, 60, '#f1c48d', 0.7), moonFace(X1, Y1, SCENE_R, '#ecca98'),
+    firs(0, 198, GY, H, 8),
+    svg('path', { d: `M138,${GY + 3} v-15 l14,-10 14,10 v15Z`, fill: LAND }), svg('rect', { x: 148, y: GY - 9, width: 5, height: 6, fill: '#ffcf83' }),
+    svg('path', { d: `M199,0 V${H}`, stroke: INK.pale, 'stroke-width': 0.8, opacity: 0.6 }),
+    LOOK.cream(X1, 26, 'rising', { as: 'title', anchor: 'middle' }), LOOK.cream(X2, 26, 'high in the sky', { as: 'title', anchor: 'middle' }), g);
   let r = 20;
   let shown = false;
   const paint = () => {
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.sky })];
-    // Left: a Moon low over a ridge of trees and roofs.
-    const gy = 168;
-    const ridge: P[] = [[0, gy]];
-    for (let x = 0; x <= 196; x += 4) ridge.push([x, gy - 6 - 4 * Math.sin(x / 9) - ((x * 7) % 5)]);
-    ridge.push([196, H], [0, H]);
-    parts.push(svg('circle', { cx: 120, cy: gy - 26, r: SCENE_R, fill: '#e9c99a' }));
-    parts.push(svg('path', { d: `M${ridge.map((p) => p.join(',')).join(' L')}Z`, fill: '#07090d' }));
-    for (const [x, h] of [[30, 26], [52, 34], [90, 22], [150, 30], [176, 24]] as const) {
-      parts.push(svg('path', { d: `M${x - 7},${gy - 6} L${x},${gy - 6 - h} L${x + 7},${gy - 6}Z`, fill: '#07090d' }));
-    }
-    parts.push(svg('rect', { x: 66, y: gy - 20, width: 22, height: 14, fill: '#07090d' }), svg('path', { d: `M64,${gy - 20} L77,${gy - 30} L90,${gy - 20}Z`, fill: '#07090d' }));
-    parts.push(line(200, 10, 200, H - 10, COL.skyLine, 1));
-    // Right: a Moon high in empty sky, its size set by the reader.
-    parts.push(svg('circle', { cx: 300, cy: 80, r, fill: '#efece4' }));
-    parts.push(small(100, 18, 'Rising', { anchor: 'middle', fill: COL.star }), small(300, 18, 'High in the sky', { anchor: 'middle', fill: COL.star }));
-    if (shown) {
-      parts.push(
-        svg('circle', { cx: 300, cy: 80, r: SCENE_R, fill: 'none', stroke: COL.frame, 'stroke-width': 1.5, 'stroke-dasharray': '3 2' }),
-        svg('circle', { cx: 120, cy: gy - 26, r: SCENE_R, fill: 'none', stroke: COL.frame, 'stroke-width': 1.5, 'stroke-dasharray': '3 2' }),
-        small(300, 80 + Math.max(r, SCENE_R) + 16, 'amber ring: the true size', { anchor: 'middle', fill: COL.frame }),
-      );
-    }
-    redraw(g, ...parts);
+    const ring = (x: number, y: number) => svg('circle', { cx: x, cy: y, r: SCENE_R + 1, fill: 'none', stroke: '#ffb03d', 'stroke-width': 2.2, 'stroke-dasharray': '5 3' });
+    redraw(g,
+      halo(X2, Y2, 60, '#dfe5f5', 0.4), moonFace(X2, Y2, r, '#efece4'),
+      ...(shown ? [ring(X2, Y2), ring(X1, Y1), LOOK.cream(X2, Y2 + 52, 'dashed ring: the rising', { anchor: 'middle', color: '#ffb03d' }), LOOK.cream(X2, Y2 + 67, 'Moon’s size, on both', { anchor: 'middle', color: '#ffb03d' })] : []),
+    );
     const ratio = r / SCENE_R;
     f.readout.textContent = !shown
       ? 'Make the high Moon on the right look the same size as the rising Moon on the left, judging by eye, then press Measure.'
       : Math.abs(ratio - 1) < 0.04
         ? `You matched them within ${big(Math.abs(ratio - 1) * 100)}%. Most people make the high Moon a little larger than the low one, because the low one looks bigger. Try again on another day; the effect is stronger outdoors.`
         : ratio > 1
-          ? `Your high Moon is ${big((ratio - 1) * 100)}% wider than the rising one. The two are drawn the same size: the horizon made the low Moon look larger to you, the effect the lesson is about.`
-          : `Your high Moon is ${big((1 - ratio) * 100)}% narrower than the rising one, which is drawn the same size. For most people the drawing's effect is small; outdoors it can be 50% or more.`;
+          ? `Your high Moon is ${big((ratio - 1) * 100)}% wider than the rising one. A match by width would be the same size: beside the land the low Moon tends to look larger, the effect the lesson is about.`
+          : `Your high Moon is ${big((1 - ratio) * 100)}% narrower than the rising one. For most people the drawing's effect is small; outdoors it can be 50% or more.`;
   };
   const s = slider('Size of the high Moon', 8, 30, 0.5, r, (v) => `${sig((v / SCENE_R) * 100, 3)}%`, (v) => { r = v; shown = false; paint(); }, 'moon');
   // The readout shows a percentage, which would give the answer away: hide it until measured.
@@ -86,36 +77,41 @@ export const airmass = (h: number) => 1 / (Math.sin(rad(Math.max(h, 0))) + 0.505
 /** Dimming at `h` degrees up compared with overhead, in stops, on a clear night (about 0.2 magnitudes per air mass). */
 export const dimming = (h: number) => (0.2 * (airmass(h) - 1)) / 0.753;
 
+// What the reader should work out: the camera does see something change in a
+// low Moon, but it is shorter, redder and dimmer, not bigger.
 export const squashFigure = figure(['low'], (_ctx, t) => {
-  const H = 210;
-  const f = frame(W, H, 3);
+  const [H, GY, K, CX] = [276, 232, 18.5, 188]; // K: units per degree of height
+  const f = LOOK.frame(W, H, 6, LOOK.dusk);
   const g = svg('g');
+  const R = 4 * K * (MOON_ARCMIN / 60); // drawn 4 times its true size against the scale, so its shape shows
+  f.svg.append(
+    ...[0, 2, 4, 6, 8, 10].flatMap((d) => [svg('path', { d: `M${W},${GY - d * K} h-8`, stroke: INK.cream, 'stroke-width': 1.3 }), LOOK.pale(W - 12, GY - d * K + 4, d === 10 ? '10° up' : `${d}°`, { anchor: 'end' })]),
+    LOOK.cream(12, H - 28, 'dashed: its shape without the air', { color: '#ffb03d' }),
+    LOOK.pale(12, H - 11, 'the Moon drawn 4 times too big for the scale'));
   f.svg.append(g);
+  f.svg.insertBefore(svg('rect', { x: 0, y: GY, width: W, height: H - GY, fill: LAND }), f.svg.firstChild);
   let h = 6;
   const paint = () => {
     const q = squashAt(h);
     const X = airmass(h);
-    // Colour: blue is lost faster than red through the air (per air mass, in magnitudes).
+    // Color: blue is lost faster than red through the air (per air mass, in magnitudes).
     const keep = (k: number) => 10 ** (-0.4 * k * (X - 1));
     const rgb = [keep(0.12), keep(0.2), keep(0.32)];
     const top = Math.max(...rgb);
-    const colour = `rgb(${rgb.map((c) => Math.round(240 * (c / top) ** 0.6)).join(',')})`;
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.sky })];
-    const gy = 180;
-    const k = 14; // px per degree
-    const cy = gy - h * k;
-    const R = 3.6 * k * (MOON_ARCMIN / 60); // the Moon drawn 3.6 times its true size against the scale, so its shape shows
-    parts.push(
-      svg('ellipse', { cx: 200, cy: Math.min(cy, gy - R * q + 2), rx: R, ry: R * q, fill: colour }),
-      svg('circle', { cx: 200, cy: Math.min(cy, gy - R * q + 2), r: R, fill: 'none', stroke: COL.frame, 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0.8 }),
-      svg('rect', { x: 0, y: gy, width: W, height: H - gy, fill: '#07090d' }),
-      line(0, gy, W, gy, COL.skyLine, 1),
-      ...[0, 2, 4, 6, 8, 10].map((d) => small(388, gy - d * k + 3, `${d}°`, { anchor: 'end', fill: COL.star, attrs: { opacity: '0.7' } })),
-      small(12, 18, 'The Moon drawn larger than its scale, so its shape shows', { fill: COL.star, attrs: { opacity: '0.7' } }),
-      small(12, 32, 'amber ring: its shape without the air', { fill: COL.frame }),
+    const color = `#${rgb.map((c) => Math.round(240 * (c / top) ** 0.6).toString(16).padStart(2, '0')).join('')}`;
+    const cy = Math.min(GY - h * K, GY - R * q - 1);
+    const short = big((1 - q) * 100);
+    const [lost, x] = [dimming(h), CX + R + 14];
+    redraw(g,
+      halo(CX, cy, R * 2.1, color, 0.5),
+      svg('g', { transform: `translate(${CX},${cy.toFixed(1)}) scale(1,${q.toFixed(4)})` }, moonFace(0, 0, R, color)),
+      svg('circle', { cx: CX, cy: cy.toFixed(1), r: R, fill: 'none', stroke: '#ffb03d', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }),
+      svg('path', { d: `M0,${GY} H${W - 34}`, stroke: INK.cream, 'stroke-width': 1.3 }),
+      svg('path', { d: `M${x},${(cy - R * q).toFixed(1)} V${(cy + R * q).toFixed(1)} m-4,0 h8 M${x - 4},${(cy - R * q).toFixed(1)} h8`, stroke: INK.cream, 'stroke-width': 1.6 }),
+      LOOK.cream(x + 9, cy, `${short}% shorter`), LOOK.cream(x + 9, cy + 15, 'than wide'),
+      LOOK.cream(12, cy - 3, `${sig(X, 2)} times the air`), LOOK.cream(12, cy + 12, `${sig(lost, 2)} stops dimmer`),
     );
-    redraw(g, ...parts);
-    f.readout.textContent = `With its centre ${sig(h, 2)}° above the horizon, the air lifts the Moon’s lower edge ${sig(refraction(Math.max(0, h - 0.26)), 2)} arcminutes and its upper edge less, so it looks ${big((1 - q) * 100)}% shorter than it is wide. Its light crosses ${sig(X, 2)} times as much air as from overhead, losing about ${sig(dimming(h), 2)} stops, more of the blue than the red.`;
+    f.readout.textContent = `With its center ${sig(h, 2)}° above the horizon, the air lifts the Moon’s lower edge ${sig(refraction(Math.max(0, h - 0.26)), 2)} arcminutes and its upper edge less, so it looks ${short}% shorter than it is wide. Its light crosses ${sig(X, 2)} times as much air as from overhead, losing about ${sig(lost, 2)} stops, more of the blue than the red.`;
     if (h <= 1 && t.goal === 'low') t.done();
   };
   const s = slider('Height of the Moon above the horizon', 0.3, 10, 0.1, h, (v) => `${sig(v, 2)}°`, (v) => { h = v; paint(); }, 'moon');
@@ -146,63 +142,56 @@ export function moonDistance(d: number, e = ECC): number {
 /** The Moon's width at 2000 mm on the P950, pixels, from `km` away. */
 export const moonPixels = (km: number) => ((MOON_KM / km) * 206265) / ARCSEC_PER_PX;
 
+// What the reader should work out: the Moon's width in the frame follows its
+// distance through the month, and the widest day is the nearest one, perigee.
 export const orbitFigure = figure(['perigee'], (_ctx, t) => {
-  const H = 230;
-  const f = frame(W, H, 3);
+  const H = 340;
+  const f = LOOK.frame(W, H, 4);
   const g = svg('g');
-  f.svg.append(g);
+  const far = moonPixels(moonDistance(ANOMALISTIC / 2));
+  // Left: the orbit, drawn far more oval than it is (eccentricity 0.4 instead of 0.055).
+  const [ex, a, cx, cy] = [0.4, 74, 98, 122];
+  const b = a * Math.sqrt(1 - ex * ex);
+  const fx = cx - a * ex; // the Earth at a focus; perigee on the left
+  // Right: the 2000 mm frame (4608 × 3456 pixels) with the Moon in it.
+  const [fw, ox, oy] = [172, 216, 54];
+  const fh = fw * (3456 / 4608);
+  const k = fw / 4608;
+  const sky = nightFill(oy, oy + fh);
+  const plot = axes(LOOK, { x: 52, y: 242, w: 336, h: 56,
+    across: { from: 0, to: ANOMALISTIC, marks: [0, 7, 14, 21], name: 'days after perigee' }, up: { from: 2250, to: 2600, marks: [2300, 2500], name: 'width in the frame, pixels' } });
+  const month: P[] = [];
+  for (let day = 0; day <= ANOMALISTIC; day += 0.25) month.push([day, moonPixels(moonDistance(day))]);
+  f.svg.append(sky.node,
+    LOOK.ink(12, 24, 'the orbit'), LOOK.soft(12, 39, 'drawn far more oval than it is'),
+    svg('ellipse', { cx, cy, rx: a, ry: b, fill: 'none', stroke: INK.ink, 'stroke-width': 1.3 }),
+    LOOK.soft(cx - a - 8, cy + b + 12, 'perigee', {}), svg('path', { d: `M${cx - a + 2},${cy + b} L${cx - a},${cy + 8}`, stroke: INK.soft, 'stroke-width': 1 }),
+    LOOK.soft(cx + a + 12, cy + b + 12, 'apogee', { anchor: 'end' }), svg('path', { d: `M${cx + a - 4},${cy + b} L${cx + a},${cy + 8}`, stroke: INK.soft, 'stroke-width': 1 }),
+    LOOK.ink(ox, 24, 'at 2000 mm on the P950'), LOOK.ink(ox, 39, 'ring: its size at apogee', { color: BRASS }),
+    svg('rect', { x: ox, y: oy, width: fw, height: fh, fill: sky.fill }),
+    ...plot.ground, plot.curve(month, INK.soft, 1.8), plot.curve([[0, far], [ANOMALISTIC, far]], BRASS, 1.3, '5 4'), g,
+    svg('circle', { cx: ox + fw / 2, cy: oy + fh / 2, r: (far * k) / 2, fill: 'none', stroke: '#0a1030', 'stroke-width': 3, opacity: 0.5 }),
+    svg('circle', { cx: ox + fw / 2, cy: oy + fh / 2, r: (far * k) / 2, fill: 'none', stroke: '#ffb03d', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }),
+    svg('rect', { x: ox, y: oy, width: fw, height: fh, fill: 'none', stroke: '#e0922f', 'stroke-width': 2.4 }));
   let d = 10;
-  const small_ = moonPixels(moonDistance(ANOMALISTIC / 2));
   const paint = () => {
     const km = moonDistance(d);
     const px = moonPixels(km);
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.paper })];
-    // Left: the orbit, drawn far more oval than it is (eccentricity 0.4 instead of 0.055).
-    const ex = 0.4;
-    const a = 70;
-    const b = a * Math.sqrt(1 - ex * ex);
-    const cx = 100;
-    const cy = 112;
-    const fx = cx - a * ex; // the Earth at a focus; perigee on the left
     const M = (2 * Math.PI * d) / ANOMALISTIC;
     let E = M;
     for (let i = 0; i < 30; i++) E = M + ex * Math.sin(E);
-    const mx = cx - a * Math.cos(E);
-    const my = cy - b * Math.sin(E);
-    parts.push(
-      svg('ellipse', { cx, cy, rx: a, ry: b, fill: 'none', stroke: COL.orbit, 'stroke-width': 1.5 }),
-      svg('circle', { cx: fx, cy, r: 7, fill: COL.earth }),
-      line(fx, cy, mx, my, COL.soft, 1, { 'stroke-dasharray': '3 3' }),
-      svg('circle', { cx: mx, cy: my, r: 5, fill: COL.moon, stroke: COL.ink, 'stroke-width': 0.8 }),
-      small(cx - a, cy + 22, 'perigee', { anchor: 'middle', soft: true }),
-      small(cx + a, cy + 22, 'apogee', { anchor: 'middle', soft: true }),
-      small(cx, 24, 'The orbit, drawn far more oval', { anchor: 'middle', bold: true }),
-      small(cx, 36, 'than it is', { anchor: 'middle', bold: true }),
+    const [mx, my] = [cx - a * Math.cos(E), cy - b * Math.sin(E)];
+    redraw(g,
+      svg('path', { d: `M${fx},${cy} L${mx.toFixed(1)},${my.toFixed(1)}`, stroke: BRASS, 'stroke-width': 2.4 }),
+      orb(fx, cy, 10, BODY.earth, 320), svg('circle', { cx: mx, cy: my, r: 7, fill: BODY.moon, stroke: INK.ink, 'stroke-width': 1.3 }),
+      LOOK.ink(cx + 6, cy + 24, `${big(km)} km`, { anchor: 'middle', edge: '#dcdee0' }),
+      moonFace(ox + fw / 2, oy + fh / 2, (px * k) / 2),
+      LOOK.ink(ox + fw / 2, oy + fh + 20, `${big(px)} pixels across`, { as: 'title', anchor: 'middle' }),
+      svg('path', { d: `M${plot.X(d).toFixed(1)},${plot.Y(px).toFixed(1)} V298`, stroke: BRASS, 'stroke-width': 1.3 }),
+      plot.dot(d, px, GOLD, 6),
     );
-    // Right: the 2000 mm frame (4608 × 3456 px) with the Moon in it.
-    const fw = 160;
-    const fh = fw * (3456 / 4608);
-    const ox = 220;
-    const oy = 70;
-    const k = fw / 4608;
-    parts.push(
-      svg('rect', { x: ox, y: oy, width: fw, height: fh, fill: COL.sky }),
-      svg('circle', { cx: ox + fw / 2, cy: oy + fh / 2, r: (px * k) / 2, fill: COL.moon }),
-      svg('circle', { cx: ox + fw / 2, cy: oy + fh / 2, r: (small_ * k) / 2, fill: 'none', stroke: COL.frame, 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }),
-      svg('rect', { x: ox, y: oy, width: fw, height: fh, fill: 'none', stroke: COL.frame, 'stroke-width': 2 }),
-      small(ox + fw / 2, oy - 26, 'At 2000 mm on the P950', { anchor: 'middle', bold: true }),
-      small(ox + fw / 2, oy - 12, 'amber ring: the Moon at apogee', { anchor: 'middle', fill: COL.frame }),
-      note(ox + fw / 2, oy + fh + 18, `${big(px)} pixels across`, { anchor: 'middle', bold: true }),
-    );
-    // Below: the width through the month.
-    const gx = (day: number) => 220 + (day / ANOMALISTIC) * 160;
-    const gyv = (p: number) => 222 - ((p - 2250) / 400) * 18;
-    const pts: P[] = [];
-    for (let day = 0; day <= ANOMALISTIC; day += 0.25) pts.push([gx(day), gyv(moonPixels(moonDistance(day)))]);
-    parts.push(polyline(pts, COL.soft, 1.2), svg('circle', { cx: gx(d), cy: gyv(px), r: 2.5, fill: COL.ink }));
-    redraw(g, ...parts);
     const near = d < 0.6 || d > ANOMALISTIC - 0.6;
-    f.readout.textContent = `${sig(d, 2)} days after perigee the Moon is ${big(km)} km away and ${big(px)} pixels wide at 2000 mm, ${big((px / small_ - 1) * 100)}% wider than at apogee. ${near ? 'This is perigee: the largest Moon of the month, which a full Moon here would make a "supermoon".' : ''}`;
+    f.readout.textContent = `${sig(d, 2)} days after perigee the Moon is ${big(km)} km away and ${big(px)} pixels wide at 2000 mm, ${big((px / far - 1) * 100)}% wider than at apogee. ${near ? 'This is perigee: the largest Moon of the month, which a full Moon here would make a "supermoon".' : ''}`;
     if (near && t.goal === 'perigee') t.done();
   };
   const s = slider('Days after perigee', 0, ANOMALISTIC, 0.05, d, (v) => `${sig(v, 3)} d`, (v) => { d = v; paint(); }, 'moon');

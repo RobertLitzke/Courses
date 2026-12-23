@@ -1,0 +1,78 @@
+{
+  "title": "Clocks in living things",
+  "intro": "A bridge has no look of its own: each figure takes the look of the course its subject comes from.",
+  "items": [
+    {
+      "course": "clocks",
+      "lesson": "fault-trees",
+      "id": "tilt",
+      "title": "A tilted trunk",
+      "purpose": "Read the year a trunk was tilted from where its even rings turn lopsided.",
+      "now": "A tilted trunk and its cut face, the wide rings now on the side the lesson says.",
+      "states": []
+    },
+    {
+      "course": "clocks",
+      "lesson": "fault-trees",
+      "id": "witness",
+      "title": "Witness trees",
+      "purpose": "Tell an earthquake from a dry year: the drought thins every core, the earthquake only the trees on the fault, for years.",
+      "now": "A core from the ghost forest slid along the master series, drawn one over the other.",
+      "states": [
+        "set(0,1806)",
+        "click('15 m');set(0,1815)",
+        "click('1.5 km');set(0,1820)",
+        "click('1.5 km');click('On the fault');set(0,1807)"
+      ]
+    },
+    {
+      "course": "clocks",
+      "lesson": "ghost-cedars",
+      "id": "last-ring",
+      "title": "The last ring under the bark",
+      "purpose": "Read the season a tree died from how much of its last ring was made.",
+      "now": "The outermost ring under the bark, seen close, with what it says about the season of death.",
+      "states": [
+        "click('A complete 1699 ring');click('Lock it in')",
+        "click('A complete 1699 ring');click('Lock it in');set(0,17)",
+        "click('A complete 1699 ring');click('Lock it in');set(0,19)"
+      ]
+    },
+    {
+      "course": "clocks",
+      "lesson": "overridden",
+      "id": "bounds",
+      "title": "What a last ring says",
+      "purpose": "Decide how closely a piece of wood dates the ice: a rooted stump with bark gives the year, and the others only an earliest date.",
+      "now": "A stump on a line of years, with the range of years when the ice could have come.",
+      "states": []
+    },
+    {
+      "course": "clocks",
+      "lesson": "overridden",
+      "id": "forefield",
+      "title": "A glacier runs over its forest",
+      "marquee": true,
+      "purpose": "Work out how a retreating glacier comes to uncover stumps of several ages, and what each kill date says about where the ice stood.",
+      "now": "Marquee: a glacier runs over its forest in a dusk valley, with a chart of the ice front and a dot for each stump.",
+      "states": [
+        "set(0,1369)",
+        "set(0,1540)",
+        "set(0,1678)",
+        "set(0,2020)"
+      ]
+    },
+    {
+      "course": "clocks",
+      "lesson": "wrong-clock",
+      "id": "four-clocks",
+      "title": "One moraine, two clocks",
+      "purpose": "Find out which way each correction moves a date, and see that a clock set in the wrong place misses by decades.",
+      "now": "Tree and lichen dates on one line of years; each correction steps the tree’s date back by its own bar.",
+      "states": [
+        "click('Earlier');click('Lock it in')",
+        "click('Earlier');click('Lock it in');click('Cross-date the core');click('Allow for the missed pith');click('Allow for growing to coring height');set(0,14);click('Curve from this valley')"
+      ]
+    }
+  ]
+}

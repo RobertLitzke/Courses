@@ -4,8 +4,10 @@
 // near the source. Guessed first: which cut has the coarser grains.
 
 import { svg } from 'didactics/dom';
-import { label, line, polyline, redraw, small, type P } from 'didactics/draw';
-import { COL, figure, frame, guessFirst, slider, toggles, tint } from './kit';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, guessFirst, slider, toggles } from './kit';
+import { bed, LOOK, slab } from './look';
 
 const W = 400;
 const MAX_KM = 300;
@@ -50,64 +52,60 @@ export function thickest(wind: number, floods: boolean): number {
   return at;
 }
 
+/** The two road cuts the question is about, in km from the source. */
+const CUTS = [20, 150] as const;
+
 export const plumeFigure = figure(['downwind'], (_ctx, t) => {
-  const f = frame(W, 250, 3);
-  const g = svg('g');
-  f.svg.append(g);
+  const f = LOOK.frame(W, 338, 4);
   let wind = 10;
   let floods = true;
   let movedWind = false;
   let sawNoFloods = false;
-  const X0 = 40;
-  const X1 = 380;
-  const BASE = 200;
-  const xOf = (km: number) => X0 + (km / MAX_KM) * (X1 - X0);
+  const ks = Array.from({ length: 101 }, (_, i) => i * 3);
+  const a = axes(LOOK, { x: 52, y: 38, w: 336, h: 76, across: { from: 0, to: MAX_KM, marks: [] }, up: { from: 0, to: 0.04, marks: [[0, '0'], [0.02, '0.02'], [0.04, '0.04']], name: 'Average grain, mm' } });
+  const b = axes(LOOK, { x: 52, y: 166, w: 336, h: 104, across: { from: 0, to: MAX_KM, marks: [[0, '0 km'], [100, '100'], [200, '200'], [300, '300']] }, up: { from: 0, to: 1, marks: [], name: 'How thick the loess is' } });
+  const floor = b.Y(0);
+  const sizes = svg('g');
+  const pile = svg('g', { 'clip-path': 'url(#loess-panel)' });
+  const g = svg('g');
+  f.svg.append(...a.ground, ...b.ground, svg('clipPath', { id: 'loess-panel' }, svg('rect', { x: 52, y: 166, width: 336, height: 105 })), sizes, pile, slab(6, floor, 46, 9, '#cfc79f', 2), LOOK.ink(6, floor - 6, 'source'), LOOK.soft(388, 157, 'height not to scale', { anchor: 'end' }), g);
   const paint = () => {
-    const parts: SVGElement[] = [];
-    // The thickness of each size, stacked, along the way.
-    const stepKm = 3;
-    const ks: number[] = [];
-    for (let km = 0; km <= MAX_KM; km += stepKm) ks.push(km);
+    const ready = open();
     const stacks = ks.map((km) => deposit(km, wind, floods));
-    const top = Math.max(1, ...stacks.map((d) => d.reduce((a, b) => a + b, 0)));
-    const vscale = 90 / top;
+    const sum = (d: readonly number[]) => d.reduce((x, y) => x + y, 0);
+    const most = Math.max(1, ...stacks.map(sum)) / 0.78;
+    const at = (i: number, v: number) => [b.X(ks[i]), b.Y(v / most)] as const;
     let below = ks.map(() => 0);
-    SIZES.forEach((s, i) => {
+    const layers = SIZES.map((s, i) => {
       const upper = ks.map((_, j) => below[j] + stacks[j][i]);
-      const pts: P[] = [...ks.map((km, j) => [xOf(km), BASE - upper[j] * vscale] as P), ...[...ks].reverse().map((km, j) => [xOf(km), BASE - below[ks.length - 1 - j] * vscale] as P)];
-      parts.push(svg('polygon', { points: pts.map((p) => p.join(',')).join(' '), fill: s.color }));
+      const shape = bed(upper.map((v, j) => at(j, v)), below.map((v, j) => at(j, v)), ready ? s.color : '#97a277', i + 3, i === 2 || !ready ? 1 : 0.4);
       below = upper;
+      return shape;
     });
-    // The source, and sand near it: dunes within the reach of hopping sand.
-    parts.push(svg('rect', { x: X0 - 30, y: BASE - 6, width: 30, height: 6, fill: COL.siltPale, stroke: COL.soft, 'stroke-width': 0.6 }));
-    parts.push(small(X0 - 30, BASE - 12, 'source', { bold: true }));
-    const sandKm = 8 + wind * 1.5;
-    for (let km = 2; km < sandKm; km += 4) parts.push(svg('path', { d: `M${xOf(km) - 4},${BASE} q4,-${6 + wind * 0.3} 8,0 z`, fill: COL.sand }));
-    if (floods) {
-      parts.push(svg('rect', { x: X0, y: BASE + 2, width: xOf(60) - X0, height: 5, fill: tint(COL.water, 0.4) }));
-      parts.push(small(X0 + 2, BASE + 30, 'scoured by floods: sand and bare basalt', { fill: COL.water }));
-    }
-    // The ground and the distance axis.
-    parts.push(line(X0 - 30, BASE, X1, BASE, COL.ink, 1.2));
-    parts.push(small(X1, BASE - 70, 'thickness, not to scale', { anchor: 'end', soft: true }));
-    for (const km of [0, 100, 200, 300]) parts.push(line(xOf(km), BASE, xOf(km), BASE + 4, COL.ink, 1), small(xOf(km), BASE + 16, `${km} km`, { anchor: 'middle', soft: true }));
-    // Mean grain size along the way: a dashed line, finer to the right.
-    const mean: P[] = ks.filter((km) => km >= 10).map((km) => [xOf(km), 44 + (0.04 - meanSize(km, wind)) / 0.032 * 34] as P);
-    parts.push(polyline(mean, COL.ink, 1.2, { 'stroke-dasharray': '4 3', fill: 'none' }));
-    parts.push(small(xOf(12), 34, 'average grain size (higher is coarser)', { soft: true }));
-    // Wind arrow and key.
-    parts.push(label(X1, 20, `wind ${wind} m/s →`, { anchor: 'end', bold: true }));
-    SIZES.forEach((s, i) => parts.push(svg('rect', { x: 250, y: 30 + i * 13, width: 9, height: 9, fill: s.color }), small(263, 38 + i * 13, s.name, { soft: true })));
-    const at = thickest(wind, floods);
-    const tAt = deposit(at, wind, floods).reduce((a, b) => a + b, 0);
-    parts.push(line(xOf(at), BASE - tAt * vscale - 4, xOf(at), BASE - tAt * vscale - 14, COL.ink, 1), small(xOf(at), BASE - tAt * vscale - 18, 'thickest', { anchor: 'middle', bold: true }));
-    redraw(g, ...parts);
-    if (!open()) return;
-    const m20 = meanSize(20, wind);
-    const m150 = meanSize(150, wind);
-    f.readout.textContent = `Grains average ${m20.toFixed(3)} mm at 20 km and ${m150.toFixed(3)} mm at 150 km: coarse silt falls out first. ` + (floods
-      ? `The floods stripped the loess near the source, so it is thickest about ${at} km downwind.`
-      : `With no floods to scour it, the loess is thickest right beside the source.`);
+    const thick = thickest(wind, floods);
+    // What would lie there had no flood come, on the same scale.
+    const whole = ks.map((km, i) => at(i, sum(deposit(km, wind, false))));
+    redraw(pile, ...layers.reverse(), ...(floods ? [svg('polyline', { points: whole.map((p) => p.join(',')).join(' '), fill: 'none', stroke: LOOK.color.soft, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' })] : []));
+    redraw(sizes, ...(ready ? [a.curve(ks.map((km) => [km, meanSize(km, wind)] as const), LOOK.color.ink)] : [LOOK.ink(a.X(150), a.Y(0.012), '?', { as: 'figure', anchor: 'middle', color: LOOK.deep(COL.silt) })]));
+    const peak = b.Y(sum(deposit(thick, wind, floods)) / most);
+    const orange = LOOK.deep(COL.air);
+    const sandy = 8 + wind * 1.5;
+    redraw(g,
+      ...CUTS.flatMap((km) => [
+        svg('path', { d: `M${b.X(km)},${ready ? a.Y(meanSize(km, wind)) : 40}V${a.Y(0)}M${b.X(km)},166V${floor}`, stroke: LOOK.color.ink, 'stroke-width': 1.3, 'stroke-dasharray': '2 3' }),
+        LOOK.ink(b.X(km) + 5, 129, `cut at ${km} km`, { edge: '#f6eedf' }),
+        ...(ready ? [a.dot(km, meanSize(km, wind), LOOK.color.ink), LOOK.ink(a.X(km) + 8, a.Y(meanSize(km, wind)) + (km < 100 ? 28 : -9), `${meanSize(km, wind).toFixed(3)} mm`)] : [])]),
+      LOOK.ink(388, 22, `wind ${wind} m/s`, { anchor: 'end', color: orange }), svg('path', { d: `M${286 - wind * 4},17.5H288m0,-6l14,6l-14,6Z`, stroke: orange, 'stroke-width': 2 + wind * 0.12, fill: orange, 'stroke-linejoin': 'round' }),
+      LOOK.ink(b.X(thick) + (thick < 20 ? 8 : 0), peak - 7, 'thickest', { anchor: thick < 20 ? 'start' : 'middle', edge: '#f6eedf' }),
+      // Hopping sand never gets far; the floods bared the ground beyond it.
+      ...Array.from({ length: Math.floor((sandy - 2) / 5) + 1 }, (_, i) => svg('path', { d: `M${b.X(2 + i * 5) - 1},${floor}q4,-${7 + wind * 0.3} 6,0Z`, fill: LOOK.deep(COL.sand) })), LOOK.ink(52, floor + 36, `sand dunes, to ${Math.round(sandy)} km`, { color: LOOK.deep(COL.sand) }),
+      ...(floods ? [svg('rect', { x: 52, y: floor + 1, width: b.X(60) - 52, height: 5, fill: COL.water, opacity: 0.75 }), LOOK.ink(388, floor + 36, 'blue: scoured by the floods', { anchor: 'end', color: LOOK.deep(COL.water) })] : []),
+      ...(ready ? SIZES.flatMap((s, i) => [svg('rect', { x: 52 + i * 112, y: 318, width: 11, height: 11, fill: s.color }), LOOK.soft(68 + i * 112, 328, s.name)]) : []),
+      ...(floods ? [LOOK.soft(388, 181, 'dashed: with no floods', { anchor: 'end' })] : []));
+    if (!ready) return;
+    f.readout.textContent = `Grains average ${meanSize(20, wind).toFixed(3)} mm at 20 km and ${meanSize(150, wind).toFixed(3)} mm at 150 km: coarse silt falls out first. ` + (floods
+      ? `The floods stripped the loess near the source, so it is thickest about ${thick} km downwind.`
+      : 'With no floods to scour it, the loess is thickest right beside the source.');
     if (movedWind && sawNoFloods) t.done();
   };
   const ws = slider('Wind', 5, 20, 1, wind, (v) => `${v} m/s`, (v) => { wind = v; movedWind = true; paint(); }, 'air');

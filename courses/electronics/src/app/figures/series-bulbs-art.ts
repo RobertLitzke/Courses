@@ -4,7 +4,7 @@
 
 import type { Ctx } from '../../../../../models/diagram-art/src/stage';
 import { fade, glow, mix, ramp } from '../../../../../models/diagram-art/src/paint';
-import { bead, copper, LOOK, volt } from './look';
+import { copper, LOOK, volt } from './look';
 
 export const W = 400;
 export const H = 314;
@@ -80,30 +80,6 @@ export function scene(c: Ctx, s: Lit): void {
   RUNS.forEach((run, i) => copper(c, run, volt(s.v[i], s.top, true), s.v[i] / s.top));
   battery(c);
   for (const [x, k] of lamps) bulb(c, x, k);
-}
-
-/** The lights on the copper, `run` units along: the same distance apart everywhere, since the current is. */
-export function stream(c: Ctx, run: number, moving: boolean): void {
-  if (!moving) return;
-  const gap = 27;
-  let start = 0;
-  for (const path of RUNS) {
-    const segs = path.slice(1).map((p, i) => ({ from: path[i], to: p, len: Math.hypot(p[0] - path[i][0], p[1] - path[i][1]) }));
-    const total = segs.reduce((n, g) => n + g.len, 0);
-    for (let d = (((run - start) % gap) + gap) % gap; d < total; d += gap) {
-      if (d < 7) continue;
-      let left = d;
-      for (const g of segs) {
-        if (left <= g.len) {
-          const [dx, dy] = [(g.to[0] - g.from[0]) / g.len, (g.to[1] - g.from[1]) / g.len];
-          bead(c, g.from[0] + dx * left, g.from[1] + dy * left, dx, dy, Math.min(7, left));
-          break;
-        }
-        left -= g.len;
-      }
-    }
-    start += total;
-  }
 }
 
 /** A nine-volt battery on its side, its two snaps to the right. */

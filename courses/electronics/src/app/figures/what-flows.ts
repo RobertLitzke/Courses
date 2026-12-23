@@ -4,32 +4,38 @@
 // series-bulbs.ts and its last (a curve tracer) in iv-curve.ts.
 
 import { el, svg } from 'didactics/dom';
-import { label } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { e12, type Part } from 'circuit-kit/parts';
 import { solve, type Solution } from 'circuit-kit/solve';
 import { schematic, type Placement } from '../circuit/schematic';
 import { amps, ohms, si, volts } from '../circuit/units';
 import { meterFace, placeTip, probeTip, stars } from './guess';
-import { COL, figure, frame, slider } from './kit';
+import { gauge } from './gauge';
+import { animate, COL, figure, slider } from './kit';
+import { deep, INK, LOOK } from './look';
 
 // ---------------------------------------------------------------------------
-// The wire is already full: the same loop at the dots' usual pace, then at
-// the electrons' true drift.
+// The wire is already full: the same loop at the marks' usual pace, then at
+// the electrons' true drift, with a millimeter of the wire magnified.
+
+/** The magnified millimeter: its left end, how wide it is drawn, and its middle. */
+const MM = { x: 90, w: 200, y: 108 } as const;
+const ELECTRONS = 6;
 
 export const trueSpeedFigure = figure(['slow'], (ctx, t) => {
-  const f = frame(400, 220, 4);
+  const f = LOOK.frame(400, 236, 5);
   const bat = { id: 'bat', kind: 'source' as const, a: 'top', b: 'gnd', volts: 9 };
   const lamp = { id: 'lamp', kind: 'lamp' as const, a: 'l-in', b: 'l-out', ohms: 30, rated: 9 };
   const sw = { id: 'sw', kind: 'switch' as const, a: 'sw-in', b: 'sw-out', closed: false };
   const w = (id: string, a: string, b: string) => ({ id, kind: 'wire' as const, a, b });
   const parts = [bat, w('w1', 'top', 'l-in'), lamp, w('w2', 'l-out', 'sw-in'), sw, w('w3', 'sw-out', 'gnd')];
   const sch = schematic(ctx, [
-    { part: bat, path: [[60, 75], [60, 135]], tag: '9 V', tagSide: 'left' },
-    { part: parts[1] as Extract<Part, { kind: 'wire' }>, path: [[60, 75], [60, 30], [340, 30], [340, 70]] },
-    { part: lamp, path: [[340, 70], [340, 150]], tag: 'Lamp', tagSide: 'left' },
-    { part: parts[3] as Extract<Part, { kind: 'wire' }>, path: [[340, 150], [340, 190], [250, 190]] },
-    { part: sw, path: [[250, 190], [150, 190]], tag: 'Switch', tagSide: 'right' },
-    { part: parts[5] as Extract<Part, { kind: 'wire' }>, path: [[150, 190], [60, 190], [60, 135]] },
+    { part: bat, path: [[40, 75], [40, 135]], tag: '9 V', tagSide: 'left' },
+    { part: parts[1] as Extract<Part, { kind: 'wire' }>, path: [[40, 75], [40, 30], [330, 30], [330, 70]] },
+    { part: lamp, path: [[330, 70], [330, 150]], tag: 'Lamp', tagSide: 'left' },
+    { part: parts[3] as Extract<Part, { kind: 'wire' }>, path: [[330, 150], [330, 206], [250, 206]] },
+    { part: sw, path: [[250, 206], [150, 206]], tag: 'Switch', tagSide: 'right' },
+    { part: parts[5] as Extract<Part, { kind: 'wire' }>, path: [[150, 206], [40, 206], [40, 135]] },
   ], {
     topVolts: 9,
     typicalAmps: 0.15,
@@ -38,15 +44,42 @@ export const trueSpeedFigure = figure(['slow'], (ctx, t) => {
       paint();
     },
   });
-  f.svg.append(sch.node);
+  const electrons = Array.from({ length: ELECTRONS }, () => svg('g', {},
+    svg('circle', { r: 8.5, fill: COL.current, stroke: INK, 'stroke-width': 1.3 }),
+    svg('path', { d: 'M-4,0 h8', stroke: INK, 'stroke-width': 1.8 })));
+  const glass = svg('g', { display: 'none' },
+    svg('path', { d: `M180,33 L${MM.x},${MM.y - 20} M200,33 L${MM.x + MM.w},${MM.y - 20}`, stroke: INK, 'stroke-width': 0.9, 'stroke-dasharray': '3 3' }),
+    svg('rect', { x: MM.x, y: MM.y - 20, width: MM.w, height: 40, rx: 3, fill: COL.copper, 'fill-opacity': 0.45, stroke: INK, 'stroke-width': 1.3 }),
+    LOOK.ink(190, MM.y - 28, 'a few electrons in this wire', { anchor: 'middle', edge: LOOK.paper[0] }),
+    svg('path', { d: `M${MM.x},${MM.y + 26} v8 M${MM.x + MM.w},${MM.y + 26} v8 M${MM.x},${MM.y + 30} h${MM.w}`, fill: 'none', stroke: INK, 'stroke-width': 1.3 }),
+    LOOK.soft(190, MM.y + 45, '1 mm, magnified', { anchor: 'middle' }),
+    ...electrons);
+  f.svg.append(sch.node, glass);
 
   let real = false;
+  /** How far the electrons have drifted, mm, and how fast, mm a second. */
+  let gone = 0;
+  let pace = 0;
+  const place = () => electrons.forEach((e, k) => {
+    // They run from - to +, against the arrows.
+    const along = 1 - ((k / ELECTRONS + gone) % 1);
+    e.setAttribute('transform', `translate(${(MM.x + 10 + (MM.w - 20) * along).toFixed(2)} ${MM.y + (k % 2 ? 7 : -7)})`);
+  });
+  place();
+  animate(glass, ctx, (dt) => {
+    if (!real || !sw.closed) return;
+    gone += pace * dt;
+    place();
+  });
+
   const toggle = el('button.btn.btn-small', { type: 'button' }, 'Show the true pace') as HTMLButtonElement;
   toggle.addEventListener('click', () => {
     real = !real;
     toggle.textContent = real ? 'Back to the usual pace' : 'Show the true pace';
-    // The usual pace is 40 px a second; this loop is drawn about a metre round, so 1 px is about 1.4 mm.
-    sch.pace(real ? 0.001 : 1);
+    // At the scale of the loop, taken as a metre round, the true pace is far too slow to see.
+    sch.pace(real ? 0.0001 : 1);
+    if (real) glass.removeAttribute('display');
+    else glass.setAttribute('display', 'none');
     paint();
   });
 
@@ -56,17 +89,18 @@ export const trueSpeedFigure = figure(['slow'], (ctx, t) => {
     const i = Math.abs(s.i.lamp);
     // Drift speed v = I / (n q A): copper has 8.5e28 free electrons a cubic metre; the wire is 0.5 mm².
     const drift = i / (8.5e28 * 1.602e-19 * 0.5e-6);
+    pace = drift * 1000;
     if (!sw.closed) {
       f.readout.textContent = 'The switch is open: tap it to close the loop. Watch how soon the lamp lights.';
       return;
     }
     if (!real) {
-      f.readout.textContent = `The lamp lights the instant the loop closes, with ${amps(i)} flowing. The dots here are slowed down to be seen, and they are still much too fast. Try the true pace.`;
+      f.readout.textContent = `The lamp lights the instant the loop closes, with ${amps(i)} flowing. The arrows show which way the current goes and how large it is; no electron travels anywhere near that fast. Try the true pace.`;
       return;
     }
     const hours = 1 / drift / 3600;
     f.readout.textContent =
-      `At ${amps(i)} in ordinary hookup wire each electron drifts about ${(drift * 1000).toFixed(2)} mm a second, so one would take ${hours.toFixed(0)} hours to get round a metre of loop. ` +
+      `At ${amps(i)} in ordinary hookup wire each electron drifts about ${(drift * 1000).toFixed(2)} mm a second, from - to +. One would take ${hours.toFixed(0)} hours to get round a metre of loop. ` +
       'The lamp still lit at once: every electron in the loop started moving together, because the wire was already full of them.';
     t.done();
   };
@@ -81,7 +115,7 @@ export const trueSpeedFigure = figure(['slow'], (ctx, t) => {
 type Mode = 'V' | 'A';
 
 export const meterFigure = figure(['volts', 'amps'], (ctx, t) => {
-  const f = frame(400, 260, 4);
+  const f = LOOK.frame(400, 256, 4);
   const bat = { id: 'bat', kind: 'source' as const, a: 'top', b: 'gnd', volts: 9 };
   const r = { id: 'r', kind: 'resistor' as const, a: 'r-in', b: 'r-out', ohms: 47 };
   const lamp = { id: 'lamp', kind: 'lamp' as const, a: 'l-in', b: 'l-out', ohms: 60, rated: 6 };
@@ -93,7 +127,7 @@ export const meterFigure = figure(['volts', 'amps'], (ctx, t) => {
     { part: wires[0], path: [[50, 110], [50, 60], [110, 60]] },
     { part: r, path: [[110, 60], [210, 60]], tag: 'R 47 Ω', tagSide: 'left' },
     { part: wires[1], path: [[210, 60], [260, 60], [260, 110]] },
-    { part: lamp, path: [[260, 110], [260, 190]], tag: 'Lamp', tagSide: 'right' },
+    { part: lamp, path: [[260, 110], [260, 190]], tag: 'Lamp', tagSide: 'left' },
     { part: wires[2], path: [[260, 190], [260, 230], [50, 230], [50, 170]] },
   ];
 
@@ -106,7 +140,7 @@ export const meterFigure = figure(['volts', 'amps'], (ctx, t) => {
   const face = meterFace(290, 14, 92);
   const redTip = probeTip('red');
   const blackTip = probeTip('black');
-  const cutMark = svg('g', { display: 'none' }, svg('circle', { r: 11, fill: COL.paper, stroke: COL.ink, 'stroke-width': 1.6 }), label(0, 4, 'A', { anchor: 'middle', bold: true }));
+  const cutMark = svg('g', { display: 'none' }, svg('circle', { r: 12, fill: '#f8fbf1', stroke: INK, 'stroke-width': 1.6 }), LOOK.ink(0, 4.5, 'A', { anchor: 'middle' }));
 
   const sch = schematic(ctx, places, {
     topVolts: 9,
@@ -184,20 +218,22 @@ export const meterFigure = figure(['volts', 'amps'], (ctx, t) => {
 // Ohm's law as a design: pick the resistor that lets 9 V push 20 mA.
 
 export const ohmTargetFigure = figure(['hit'], (ctx, t) => {
-  const f = frame(400, 200, 3);
+  const f = LOOK.frame(400, 226, 3);
   const values = e12(100, 2200);
   const bat = { id: 'bat', kind: 'source' as const, a: 'top', b: 'gnd', volts: 9 };
   const r = { id: 'r', kind: 'resistor' as const, a: 'r-in', b: 'r-out', ohms: 1000 };
   const w = (id: string, a: string, b: string) => ({ id, kind: 'wire' as const, a, b });
   const parts: Part[] = [bat, w('w1', 'top', 'r-in'), r, w('w2', 'r-out', 'gnd')];
   const sch = schematic(ctx, [
-    { part: bat, path: [[70, 80], [70, 140]], tag: '9 V', tagSide: 'left' },
-    { part: parts[1] as Extract<Part, { kind: 'wire' }>, path: [[70, 80], [70, 40], [180, 40]] },
-    { part: r, path: [[180, 40], [280, 40]], tag: 'R', tagSide: 'left' },
-    { part: parts[3] as Extract<Part, { kind: 'wire' }>, path: [[280, 40], [330, 40], [330, 180], [70, 180], [70, 140]] },
-  ], { topVolts: 9, typicalAmps: 0.02, grounds: [[70, 180]] });
-  const face = meterFace(160, 110, 90);
-  f.svg.append(sch.node, face.node);
+    { part: bat, path: [[34, 88], [34, 148]], tag: '9 V', tagSide: 'left' },
+    { part: parts[1] as Extract<Part, { kind: 'wire' }>, path: [[34, 88], [34, 46], [150, 46]] },
+    { part: r, path: [[150, 46], [250, 46]] },
+    { part: parts[3] as Extract<Part, { kind: 'wire' }>, path: [[250, 46], [366, 46], [366, 196], [34, 196], [34, 148]] },
+  ], { topVolts: 9, typicalAmps: 0.02, grounds: [[34, 196]] });
+  // Where the current falls against the 20 mA to aim for: the tinted band is 5% either way.
+  const scale = gauge({ x0: 92, x1: 312, y: 132, from: 0.004, to: 0.1, unit: 'mA', marks: [5, 10, 20, 40, 90].map((a) => [a / 1000, `${a}`] as const), zone: { from: 0.019, to: 0.021, key: 'good' } });
+  const live = svg('g');
+  f.svg.append(sch.node, scale.node, live);
   const earned = el('div');
   let done = false;
 
@@ -205,7 +241,10 @@ export const ohmTargetFigure = figure(['hit'], (ctx, t) => {
     const s = solve(parts);
     sch.show(s);
     const i = s.i.r;
-    face.show((i * 1000).toFixed(1), 'mA', 'A');
+    scale.show(i, `${(i * 1000).toFixed(1)} mA`);
+    redraw(live,
+      LOOK.ink(200, 28, ohms(r.ohms), { anchor: 'middle', color: deep('resistance') }),
+      LOOK.ink(200, 74, `9 V / ${ohms(r.ohms)}`, { anchor: 'middle' }));
     const off = (i - 0.02) / 0.02;
     f.readout.textContent =
       Math.abs(off) < 0.05

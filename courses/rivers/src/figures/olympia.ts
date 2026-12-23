@@ -9,9 +9,12 @@
 // so the range at resonance is large but finite.
 
 import { svg } from 'didactics/dom';
-import { line, polyline, redraw, small, type P } from 'didactics/draw';
-import { COL, axes, button, figure, frame, guessFirst, pick, player, slider, tint, type FigureFactory } from './kit';
+import { redraw } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, button, figure, guessFirst, pick, player, slider, type FigureFactory } from './kit';
 import { CONSTITUENTS, turns, tideAt, type Amps } from './inequality';
+import { INK, LOOK, NIGHT, tints, type Pt } from './look';
+import { box, DASH, key, rule, run } from './pieces';
 
 const W = 400;
 const G = 9.81;
@@ -71,62 +74,76 @@ export const inverseBarometer = (hPa: number) => (1013.25 - hPa) / (1025 * G) * 
 const ft = (m: number) => m * 3.28084;
 
 // ---- The channel (live, guess first) ---------------------------------------------------------
+// What it is for: find that the range at the closed end peaks when the channel
+// is a quarter of the tide's wavelength long. The chart under the channel is on
+// the same scale of kilometers, so the closed end stands over its own reading,
+// and it is drawn only as far as the reader has tried.
 
 export const channelFigure = figure(['peak'], (ctx, t) => {
-  const f = frame(W, 204, 4);
+  const f = LOOK.frame(W, 288, 4, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
+  const { cream, pale } = LOOK;
   let L = 50;
   let depth = SOUND.depth;
   let hours = 0;
   let reached = false;
-  const x0 = 30;
-  const pxPerKm = 340 / 400;
-  const sea = 84;
-  const vScale = 14; // drawing units per metre of tide
+  let tried = [L, L];
+  const [x0, w, sea] = [44, 326, 72];
+  const chart = axes(LOOK, { dusk: true, x: x0, y: 190, w, h: 62, across: { from: 0, to: 400, marks: [0, 100, 200, 300, [400, '400 km']] }, up: { from: 0, to: 17, marks: [[1, '1×'], [5, '5×'], [10, '10×'], [15, '15×']] } });
+  const X = chart.X;
   const paint = () => {
-    const X = (km: number) => x0 + km * pxPerKm;
     const end = X(L);
-    const floor = sea + 18 + depth * 0.32;
-    const surf: P[] = [];
-    const up: P[] = [];
-    const down: P[] = [];
-    const clampY = (y: number) => Math.max(8, Math.min(floor - 4, y));
+    const floor = sea + 38 + depth * 0.2;
+    const gain = headGain(L, depth);
+    // Heights at one scale while they fit, then drawn smaller; both ranges are named in meters.
+    const k = Math.min(14, 32 / ((Math.max(1, gain) * MOUTH_RANGE) / 2));
+    const [surf, up, down]: Pt[][] = [[], [], []];
     for (let i = 0; i <= 80; i++) {
       const km = (L * i) / 80;
-      surf.push([X(km), clampY(sea - heightAt(km, L, depth, hours) * vScale)]);
-      const a = (gainAt(km, L, depth) * MOUTH_RANGE) / 2;
-      up.push([X(km), clampY(sea - a * vScale)]);
-      down.push([X(km), clampY(sea + a * vScale)]);
+      const a = ((gainAt(km, L, depth) * MOUTH_RANGE) / 2) * k;
+      surf.push([X(km), sea - heightAt(km, L, depth, hours) * k]);
+      up.push([X(km), sea - a]);
+      down.push([X(km), sea + a]);
     }
-    const lam = wavelength(depth);
-    const quarter = lam / 4;
-    const gain = headGain(L, depth);
-    const water = [...surf, [end, floor], [x0, floor]] as P[];
+    const quarter = wavelength(depth) / 4;
+    const span = (x: number, half: number) => run([[x - 4, sea - half], [x + 4, sea - half], [x, sea - half], [x, sea + half], [x - 4, sea + half], [x + 4, sea + half]], NIGHT.flow, 1.6);
+    const endHalf = ((gain * MOUTH_RANGE) / 2) * k;
+    const right = end > 290;
+    const traced: Pt[] = [];
+    for (let km = tried[0]; km <= tried[1]; km += 1) traced.push([km, headGain(km, depth)]);
     redraw(g,
-      svg('path', { d: `M${water.map((p) => p.map((v) => v.toFixed(1)).join(',')).join('L')}Z`, fill: tint(COL.salt, 0.45) }),
-      polyline(surf, COL.salt, 2),
-      polyline(up, COL.soft, 1, { 'stroke-dasharray': '3 3' }),
-      polyline(down, COL.soft, 1, { 'stroke-dasharray': '3 3' }),
-      line(x0, floor, end, floor, COL.land, 3),
-      svg('rect', { x: 0, y: sea - 22, width: x0, height: floor - sea + 22, fill: tint(COL.salt, 0.25) }),
-      small(6, sea - 28, 'sea', { soft: true }),
-      svg('rect', { x: end, y: 14, width: 9, height: floor - 10, fill: COL.land }),
-      end < 300 ? small(end + 13, 22, 'closed end') : small(end - 4, 22, 'closed end', { anchor: 'end', halo: COL.paper }),
-      // The km scale, with a quarter wavelength marked.
-      line(x0, 176, X(400), 176, COL.ink, 1),
-      ...[0, 100, 200, 300, 400].map((km) => small(X(km), 188, `${km} km`, { anchor: 'middle', soft: true })),
-      ...(quarter <= 400 ? [line(X(quarter), 170, X(quarter), 182, COL.flow, 2), small(X(quarter), 166, '¼ wavelength', { anchor: 'middle', fill: COL.flow, halo: COL.paper })] : []),
+      // The sea outside, then the channel to its closed end.
+      box(0, surf[0][1], x0, floor - surf[0][1], NIGHT.salt, { opacity: 0.34 }),
+      tints(surf, floor, [sea + 32, sea + 48, sea + 64], NIGHT.salt),
+      run(up, INK.pale, 1.2, DASH), run(down, INK.pale, 1.2, DASH),
+      rule(0, floor, end, floor, INK.cream, 1.3),
+      box(end, 28, 9, floor - 28, '#8fa79f'), run([[end, 28], [end + 9, 28], [end + 9, floor], [end, floor]], INK.cream, 1.2),
+      cream(4, 22, 'sea'),
+      cream(right ? end + 9 : end, 21, 'closed end', { anchor: right ? 'end' : 'start' }),
+      span(x0 - 12, (MOUTH_RANGE / 2) * k), span(end + 18, endHalf),
+      cream(4, sea - (MOUTH_RANGE / 2) * k - 8, `${MOUTH_RANGE} m`, { color: NIGHT.flow }),
+      ...(open() ? [cream(right ? end - 6 : end + 27, right ? 44 : sea + 5, `${(gain * MOUTH_RANGE).toFixed(1)} m`, { anchor: right ? 'end' : 'start', color: NIGHT.flow, edge: '#0c3a49' })] : []),
+      pale(396, floor + 17, 'dashed: highest and lowest water; heights exaggerated', { anchor: 'end' }),
+      cream(12, 179, "Range at the closed end, against the mouth's"),
+      ...chart.ground,
+      ...(open() ? [
+        ...(quarter <= 400 ? [rule(X(quarter), 190, X(quarter), 252, NIGHT.moon, 1.3, DASH), cream(X(quarter) + (quarter > 300 ? -5 : 5), 203, '¼ wavelength', { anchor: quarter > 300 ? 'end' : 'start', color: NIGHT.moon })] : []),
+        ...(traced.length > 1 ? [chart.curve(traced, NIGHT.flow)] : []),
+        rule(end, floor + 2, end, chart.Y(gain), INK.cream, 0.8, { 'stroke-dasharray': '2 3', opacity: 0.6 }),
+        chart.dot(L, gain, NIGHT.flow, 5),
+      ] : [pale(X(200), 232, 'drawn as you try each length', { anchor: 'middle' })]),
     );
     if (!open()) return;
     if (gain > 4) reached = true;
     const c = waveSpeed(depth);
+    const lam = wavelength(depth);
     f.readout.textContent = `Wave speed √(g h): ${Math.round(c)} m/s (${Math.round(c * 3.6)} km/h). Wavelength ${Math.round(lam).toLocaleString('en-US')} km; the channel is ${(L / lam).toFixed(2)} of it. Range at the closed end: ${gain.toFixed(1)} × the mouth's, ${(gain * MOUTH_RANGE).toFixed(1)} m (${Math.round(ft(gain * MOUTH_RANGE))} ft).`;
     if (reached && t.goal === 'peak') t.done();
   };
-  const len = slider('Length', 20, 400, 5, L, (v) => `${v} km`, (v) => { L = v; paint(); }, 'flow');
+  const len = slider('Length', 20, 400, 5, L, (v) => `${v} km`, (v) => { L = v; tried = [Math.min(tried[0], v), Math.max(tried[1], v)]; paint(); }, 'flow');
   const deep = slider('Depth', 10, 200, 5, depth, (v) => `${v} m`, (v) => { depth = v; paint(); }, 'salt');
-  const clock = slider('Hours', 0, 24.84, 0.05, hours, (v) => `${v.toFixed(1)} h`, (v) => { hours = v; paint(); }, 'ink');
+  const clock = slider('Hours', 0, 24.84, 0.05, hours, (v) => `${v.toFixed(1)} h`, (v) => { hours = v; paint(); }, 'moon');
   const play = player(clock, ctx, { seconds: 10 });
   const sound = button('Puget Sound', () => {
     len.set(SOUND.km);
@@ -184,44 +201,54 @@ export function yearOrdinaryReachesKing(rate: number, d = datums()): number {
   return NOW + (d.king - d.mhhw) / rate;
 }
 
+// What it is for: work out how soon an ordinary high tide reaches today's king
+// tides, and how much that depends on the pace of the sea's rise.
 export const riseFigure = figure(['reach'], (ctx, t) => {
-  const f = frame(W, 262, 4);
+  const f = LOOK.frame(W, 325, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
+  const [sea, king, bad, model] = [COL.salt, COL.warm, COL.bad, COL.model].map(deep);
   const d = datums();
   const rates = [0.002, 0.005, 0.01];
   let rate = rates[0];
   let year = NOW;
   let reached = false;
-  const top = axes({ x: 44, y: 18, w: 340, h: 70, xmin: 1900, xmax: 2150, ymin: -0.3, ymax: 1.3, xticks: [1900, 1950, 2000, 2050, 2100, 2150], yticks: [0, 0.5, 1], yfmt: (v) => `${v} m`, ylabel: 'sea level compared with today', ink: COL.ink, grid: COL.grid });
-  const bottom = axes({ x: 44, y: 126, w: 340, h: 108, xmin: 0, xmax: 3, ymin: 0, ymax: 16, xticks: [0, 1, 2, 3], yticks: [0, 4, 8, 12, 16], xfmt: (v) => `${v}`, xlabel: 'days', yfmt: (v) => `${v} ft`, ylabel: 'an ordinary few days at Seattle, feet above today\'s chart zero', ink: COL.ink, grid: COL.grid });
-  // Three ordinary days of the model (mid March), lifted by the sea's rise.
-  const from = 74 * 24;
+  const top = axes(LOOK, { x: 48, y: 32, w: 326, h: 76, across: { from: 1900, to: 2150, marks: [1900, 1950, 2000, 2050, 2100, 2150].map((y) => [y, `${y}`] as const) }, up: { from: -0.3, to: 1.3, marks: [[0, '0 m'], [0.5, '0.5'], [1, '1 m']] } });
+  const bottom = axes(LOOK, { x: 48, y: 160, w: 326, h: 122, across: { from: 0, to: 3, marks: [0, 1, 2, [3, '3 days']] }, up: { from: 0, to: 16.4, marks: [[0, '0 ft'], [4, '4'], [8, '8'], [12, '12'], [16, '16 ft']] } });
+  const from = 74 * 24; // three ordinary days of the model, mid March
+  const gap = d.king - d.mhhw;
   const paint = () => {
-    const past: [number, number][] = [[1900, riseBy(1900, rate)], [NOW, 0]];
-    const future: [number, number][] = [[NOW, 0], [2150, riseBy(2150, rate)]];
     const lift = riseBy(year, rate);
-    const days: [number, number][] = [];
+    const days: Pt[] = [];
     for (let h = 0; h <= 72; h += 0.5) days.push([h / 24, ft(tideAt(from + h, SEATTLE_ALL) + d.msl + lift)]);
     const mhhw = d.mhhw + lift;
+    const over = days.map(([x, y]) => [x, Math.max(ft(d.king), y)] as Pt);
+    const meets = yearOrdinaryReachesKing(rate, d);
     redraw(g,
-      ...top.parts,
-      top.path(past, COL.model, 2),
-      top.path(future, COL.model, 2, { 'stroke-dasharray': '4 3' }),
-      svg('circle', { cx: top.X(year), cy: top.Y(lift), r: 4, fill: COL.ink }),
-      small(top.X(1905), top.Y(0.05) - 6, 'the gauge\'s trend since 1898', { soft: true }),
-      ...bottom.parts,
-      line(bottom.X(0), bottom.Y(ft(RECORD)), bottom.X(3), bottom.Y(ft(RECORD)), COL.bad, 1.2, { 'stroke-dasharray': '4 3' }),
-      small(bottom.X(0) + 4, bottom.Y(ft(RECORD)) - 3, 'record, Dec 2022', { fill: COL.bad, halo: COL.paper }),
-      line(bottom.X(0), bottom.Y(ft(d.king)), bottom.X(3), bottom.Y(ft(d.king)), COL.warm, 1.2, { 'stroke-dasharray': '4 3' }),
-      small(bottom.X(3), bottom.Y(ft(d.king)) - 3, "today's king tides", { anchor: 'end', fill: COL.warm, halo: COL.paper }),
-      bottom.path(days, COL.salt, 1.8),
-      line(bottom.X(0), bottom.Y(ft(mhhw)), bottom.X(3), bottom.Y(ft(mhhw)), COL.salt, 1, { 'stroke-dasharray': '1 3' }),
+      ink(12, 20, 'Sea level against today'),
+      ...top.ground,
+      top.curve([[1900, gap], [2150, gap]], king, 1.3, '5 3'),
+      ink(top.X(1905), top.Y(gap) - 6, `today's king tides, ${Math.round(gap * 100)} cm up`, { color: king }),
+      top.curve([[1900, riseBy(1900, rate)], [NOW, 0]], model),
+      top.curve([[NOW, 0], [2150, riseBy(2150, rate)]], model, 2.4, '6 4'),
+      ...(meets < 2150 ? [svg('circle', { cx: top.X(meets), cy: top.Y(gap), r: 5, fill: 'none', stroke: king, 'stroke-width': 1.6 })] : []),
+      top.dot(year, lift, INK.ink, 5),
+      soft(top.X(2146), top.Y(-0.22), "solid: the gauge's trend", { anchor: 'end' }),
+      ink(12, 148, "Three ordinary days, feet above today's chart zero"),
+      ...bottom.ground,
+      bottom.between(over, days.map(([x]) => [x, ft(d.king)] as Pt), bad, 0.45),
+      bottom.curve([[0, ft(RECORD)], [3, ft(RECORD)]], bad, 1.3, '5 3'),
+      bottom.curve([[0, ft(d.king)], [3, ft(d.king)]], king, 1.3, '5 3'),
+      bottom.curve([[0, ft(mhhw)], [3, ft(mhhw)]], sea, 1.3, '1.5 3'),
+      bottom.curve(days, sea, 2.2),
+      ...key(12, 318, 'average higher high', sea, { dash: true }), ...key(161, 318, "today's king tides", king, { dash: true }), ...key(294, 318, 'record, 2022', bad, { dash: true }),
     );
     if (mhhw >= d.king - 0.005) reached = true;
     const when = yearOrdinaryReachesKing(rate, d);
     const rise = lift >= 0 ? `${Math.round(lift * 100)} cm (${Math.round(ft(lift) * 12)} in) above today` : `${Math.round(-lift * 100)} cm (${Math.round(-ft(lift) * 12)} in) below today`;
-    f.readout.textContent = `${year}: the sea ${year === NOW ? 'as it is today' : rise}. Ordinary higher high water (dotted) ${ft(mhhw).toFixed(1)} ft, ${mhhw < d.king ? `${Math.round((d.king - mhhw) * 100)} cm below` : 'level with'} today's king tides (${ft(d.king).toFixed(1)} ft). At this pace the two meet around ${Math.round(when / 10) * 10}.`;
+    const against = Math.round((d.king - mhhw) * 100);
+    f.readout.textContent = `${year}: the sea ${year === NOW ? 'as it is today' : rise}. Ordinary higher high water (dotted) ${ft(mhhw).toFixed(1)} ft, ${against > 0 ? `${against} cm below` : against < 0 ? `${-against} cm above` : 'level with'} today's king tides (${ft(d.king).toFixed(1)} ft). At this pace the two meet around ${Math.round(when / 10) * 10}.`;
     if (reached && t.goal === 'reach') t.done();
   };
   const years = slider('Year', 1900, 2150, 1, year, (v) => `${v}`, (v) => { year = v; paint(); }, 'ink');

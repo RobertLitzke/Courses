@@ -53,7 +53,7 @@
         {
           "type": "interactive_diagram",
           "id": "replay-drift",
-          "caption": "A puck steered by recorded inputs among round pegs, recorded once and replayed three ways. Grey is the recorded run; the coloured line is the replay.",
+          "caption": "A puck steered by recorded inputs among round pegs, recorded once and replayed three ways. Grey is the recorded run; the replay is green while it follows the recording and red once it has left it.",
           "task": "Guess, then replay with the new build that rounds to 32 bits",
           "goal": "drift"
         },

@@ -3,52 +3,63 @@
 // against the three answers, kept or left out by the reader.
 
 import { svg } from 'didactics/dom';
-import { arrow, line, note, redraw, small } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { segmented } from 'didactics/ui';
-import { COL, figure, frame, sig, tint } from './kit';
+import { COL, figure, sig } from './kit';
+import { CLAY, GLAZE, GOLD, INK, LOOK, halo } from './look';
 
 const W = 400;
 
 // ---- Four things that move a star on the plate (a still) ----------------------------------
 
+/** One star's move, as an arrow. */
+const move = (x: number, y: number, dx: number, dy: number, color: string) => {
+  const len = Math.hypot(dx, dy) || 1;
+  const [ux, uy] = [dx / len, dy / len];
+  const head = Math.min(6.5, len * 0.6); // a short move keeps a small head
+  const [ex, ey] = [x + dx, y + dy];
+  return svg('g', {}, svg('path', { d: `M${x},${y} L${ex - ux * head * 0.8},${ey - uy * head * 0.8}`, stroke: color, 'stroke-width': 1.8 }),
+    svg('path', { d: `M${ex},${ey} L${ex - ux * head - uy * head * 0.5},${ey - uy * head + ux * head * 0.5} L${ex - ux * head + uy * head * 0.5},${ey - uy * head - ux * head * 0.5}Z`, fill: color }));
+};
+
+// What the reader should see: each cause moves the stars in a pattern of its
+// own, and only the Sun's fades with distance.
 export const plateStill = () => {
-  const H = 300;
-  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'fig-svg', role: 'img' });
-  s.append(svg('rect', { width: W, height: H, fill: COL.paper }));
+  const H = 372;
+  const st = LOOK.still(W, H);
   const stars: [number, number][] = [[-30, -22], [26, -30], [36, 12], [-12, 30], [-40, 8], [10, -6], [18, 34]];
+  const turn = 0.26;
   const panels: { title: string; sub: string; move: (x: number, y: number) => [number, number]; sun?: boolean }[] = [
     { title: 'The plate sits a little off', sub: 'every star moves the same way', move: () => [10, 5] },
-    { title: 'The scale differs', sub: 'all spread out from the centre', move: (x, y) => [x * 0.26, y * 0.26] },
-    { title: 'The plate is turned', sub: 'all swing round the centre', move: (x, y) => [-y * 0.26, x * 0.26] },
-    { title: 'The Sun bends the light', sub: 'pushed out from the Sun, most near it', sun: true, move: (x, y) => { const sx = x + 14; const sy = y + 6; const d = Math.hypot(sx, sy); return [(sx / d) * (300 / d), (sy / d) * (300 / d)]; } },
+    { title: 'The scale differs', sub: 'all spread from the center', move: (x, y) => [x * turn, y * turn] },
+    { title: 'The plate is turned', sub: 'all swing round the center', move: (x, y) => [-y * turn, x * turn] },
+    { title: 'The Sun bends the light', sub: 'away from it, most when close', sun: true, move: (x, y) => { const sx = x + 14; const sy = y + 6; const d = Math.hypot(sx, sy); return [(sx / d) * (300 / d), (sy / d) * (300 / d)]; } },
   ];
   panels.forEach((p, i) => {
-    const cx = 100 + (i % 2) * 200;
-    const cy = 78 + Math.floor(i / 2) * 136;
-    s.append(svg('rect', { x: cx - 90, y: cy - 52, width: 180, height: 100, rx: 4, fill: tint(COL.sky, 0.92) }));
-    if (p.sun) s.append(svg('circle', { cx: cx - 14, cy: cy - 6, r: 9, fill: '#05060c', stroke: '#e9dfc6', 'stroke-width': 1.2 }));
+    const cx = 104 + (i % 2) * 192;
+    const cy = 90 + Math.floor(i / 2) * 164;
+    st.svg.append(svg('rect', { x: cx - 90, y: cy - 58, width: 180, height: 112, fill: '#121c44' }));
+    if (p.sun) st.svg.append(halo(cx - 14, cy - 6, 34, '#fff1d6', 1.5), svg('circle', { cx: cx - 14, cy: cy - 6, r: 9, fill: '#05060c', stroke: INK.cream, 'stroke-width': 1.2 }));
+    else if (i) st.svg.append(svg('path', { d: `M${cx - 4},${cy} h8 M${cx},${cy - 4} v8`, stroke: INK.pale, 'stroke-width': 1 }));
     for (const [x, y] of stars) {
       if (p.sun && Math.hypot(x + 14, y + 6) < 14) continue;
-      const [dx, dy] = p.move(x, y);
-      s.append(svg('circle', { cx: cx + x, cy: cy + y, r: 2.2, fill: 'none', stroke: '#a9adc2', 'stroke-width': 1 }));
-      s.append(arrow(cx + x, cy + y, cx + x + dx, cy + y + dy, p.sun ? COL.einstein : COL.light, 1.3));
+      const [sx, sy] = [cx + x * 1.25, cy + y * 1.1];
+      const [dx, dy] = p.sun ? p.move(x * 1.25, y * 1.1) : p.move(x, y);
+      st.svg.append(move(sx, sy, dx * 1.6, dy * 1.6, p.sun ? '#ff9d5c' : GOLD), svg('circle', { cx: sx, cy: sy, r: 2.2, fill: '#121c44', stroke: INK.cream, 'stroke-width': 1.3 }));
     }
-    s.append(note(cx, cy - 58, p.title, { bold: true, anchor: 'middle' }), small(cx, cy + 62, p.sub, { anchor: 'middle', soft: true }));
+    st.svg.append(LOOK.ink(cx, cy - 66, p.title, { anchor: 'middle' }), LOOK.soft(cx, cy + 70, p.sub, { anchor: 'middle' }));
   });
-  s.append(small(14, 294, 'Open circles: stars on the night plate. Arrows: each one’s move, enlarged hugely.', { soft: true }));
-  const node = document.createElement('div');
-  node.className = 'fig-body fig-still';
-  node.append(s);
-  return { node };
+  st.svg.append(LOOK.soft(14, H - 24, 'Ring: the star on the night plate. Arrow: how far it has'), LOOK.soft(14, H - 9, 'moved on the eclipse plate, enlarged hugely.'));
+  return { node: st.node };
 };
 
 // ---- Scoring the plates (live) ---------------------------------------------------------------
 
 /** The three answers, seconds of arc at the Sun's edge. */
 export const ANSWERS = [
-  { name: 'Unbent', value: 0, colour: COL.zero },
-  { name: 'Newtonian bullet', value: 0.87, colour: COL.newton },
-  { name: 'Einstein 1915', value: 1.75, colour: COL.einstein },
+  { name: 'Unbent', value: 0, color: COL.zero },
+  { name: 'Newtonian bullet', value: 0.87, color: COL.newton },
+  { name: 'Einstein 1915', value: 1.75, color: COL.einstein },
 ] as const;
 
 export interface PlateSet { name: string; value: number; error: number }
@@ -82,39 +93,56 @@ export function combine(sets: readonly PlateSet[]): { value: number; error: numb
 /** Which answers a combined result rules out: those more than two standard errors away. */
 export const ruledOut = (c: { value: number; error: number }) => ANSWERS.filter((a) => Math.abs(a.value - c.value) > 2 * c.error).map((a) => a.name);
 
+// What the reader should work out: which answers survive depends mostly on the
+// most precise set, so leaving the poor plates out hardly changes the verdict.
 export const scorePlatesFigure = figure(['both-ways'], (_ctx, t) => {
-  const H = 230;
-  const f = frame(W, H, 4);
+  const H = 290;
+  const f = LOOK.frame(W, H, 4);
   const g = svg('g');
-  f.svg.append(g);
   const keep = [true, true, true];
   let when: '1919' | '1979' = '1919';
   let withAstro = false;
   let without = false;
-  const xs = (v: number) => 30 + (v / 2.5) * 340;
+  const xs = (v: number) => 34 + (v / 2.5) * 336;
+  const [top, slab, floor] = [80, 194, 246];
+  const title = LOOK.ink(14, 24, '');
+  f.svg.append(title,
+    svg('rect', { x: xs(0), y: top, width: xs(2.5) - xs(0), height: slab - top, fill: '#ffffff', opacity: 0.4 }),
+    ...[0, 0.5, 1, 1.5, 2, 2.5].flatMap((v) => [svg('path', { d: `M${xs(v)},${floor} v5`, stroke: INK.ink, 'stroke-width': 1.2 }), LOOK.soft(xs(v), floor + 19, `${v}″`, { anchor: 'middle' })]),
+    LOOK.soft(14, H - 8, 'line: one standard error each way, band: two'), g);
   const paint = () => {
     const sets = when === '1919' ? SETS_1919 : SETS_1979;
     const kept = sets.filter((_, i) => keep[i]);
     const c = combine(kept);
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.paper })];
-    parts.push(note(14, 18, `Bending at the Sun’s edge, from the ${when === '1919' ? '1919 measurements' : '1979 remeasurement'}`, { bold: true }));
-    for (let v = 0; v <= 2.5; v += 0.5) parts.push(line(xs(v), 30, xs(v), 186, COL.grid, 1), small(xs(v), 200, `${v}″`, { anchor: 'middle', soft: true }));
-    for (const a of ANSWERS) parts.push(line(xs(a.value), 30, xs(a.value), 186, a.colour, 2, { 'stroke-dasharray': '4 3' }), small(xs(a.value) + 3, 40, a.name, { fill: a.colour, bold: true }));
-    sets.forEach((s, i) => {
-      const y = 70 + i * 30;
-      const on = keep[i];
-      const ink = on ? COL.seen : COL.soft;
-      parts.push(line(xs(s.value - s.error), y, xs(s.value + s.error), y, ink, 2, on ? {} : { opacity: 0.4 }));
-      parts.push(svg('circle', { cx: xs(s.value), cy: y, r: 4, fill: on ? ink : '#fff', stroke: ink, 'stroke-width': 1.5, opacity: on ? 1 : 0.5 }));
-      parts.push(small(xs(s.value), y - 8, `${s.name}${on ? '' : ' (left out)'}`, { fill: ink, anchor: 'middle', halo: COL.paper }));
-    });
-    if (c) {
-      const y = 166;
-      parts.push(svg('rect', { x: xs(c.value - 2 * c.error), y: y - 7, width: xs(c.value + 2 * c.error) - xs(c.value - 2 * c.error), height: 14, fill: tint(COL.good, 0.25) }));
-      parts.push(svg('circle', { cx: xs(c.value), cy: y, r: 5, fill: COL.good }), small(xs(c.value), y + 20, `combined ${sig(c.value, 3)}″`, { anchor: 'middle', fill: COL.good, bold: true }));
-    }
-    parts.push(small(14, 222, 'Bars: one standard error each way. Green band: two either side of the combined value.', { soft: true }));
-    redraw(g, ...parts);
+    const gone = c ? ruledOut(c) : [];
+    title.textContent = `Bending at the Sun’s edge, ${when === '1919' ? 'as measured in 1919' : 'remeasured in 1979'}`;
+    redraw(g,
+      svg('rect', { x: 0, y: slab, width: W, height: floor - slab, fill: GLAZE }),
+      ...(c ? [
+        svg('rect', { x: xs(Math.max(-0.1, c.value - 2 * c.error)), y: slab + 26, width: xs(Math.min(2.58, c.value + 2 * c.error)) - xs(Math.max(-0.1, c.value - 2 * c.error)), height: 18, fill: '#8fd0a4' }),
+        LOOK.ink(xs(c.value) < 200 ? W - 12 : 12, slab + 17, `Together ${sig(c.value, 3)}″, give or take ${sig(c.error, 1)}″`, { color: CLAY, anchor: xs(c.value) < 200 ? 'end' : 'start' }),
+      ] : [LOOK.ink(200, slab + 30, 'no plates kept, no result', { color: CLAY, anchor: 'middle' })]),
+      // Each answer is a line down through the plates into the slab.
+      ...ANSWERS.flatMap((a, i) => {
+        const [out, x, tone] = [gone.includes(a.name), xs(a.value), LOOK.deep(a.color)];
+        const at = i ? x : 14;
+        return [
+          svg('path', { d: `M${x},${top - 14} V${slab}`, stroke: tone, 'stroke-width': out ? 1.6 : 2.6, 'stroke-dasharray': out ? '4 4' : 'none', opacity: out ? 0.75 : 1 }),
+          svg('path', { d: `M${x},${slab + 22} V${floor}`, stroke: out ? '#b7a79c' : '#ffffff', 'stroke-width': out ? 1.6 : 2.6, 'stroke-dasharray': out ? '4 4' : 'none' }),
+          LOOK.ink(at, top - 36, a.name, { anchor: i ? 'middle' : 'start', color: tone }),
+          ...(c ? [LOOK.soft(at, top - 21, out ? '✗ ruled out' : '✓ still stands', { anchor: i ? 'middle' : 'start', color: out ? LOOK.deep(COL.bad) : LOOK.deep(COL.good) })] : []),
+        ];
+      }),
+      ...sets.flatMap((s, i) => {
+        const y = top + 26 + i * 36;
+        const on = keep[i];
+        const [l, r] = [xs(s.value - s.error), xs(s.value + s.error)];
+        return [
+          svg('path', { d: `M${l},${y} H${r} M${l},${y - 4} v8 M${r},${y - 4} v8`, stroke: INK.ink, 'stroke-width': 1.8, opacity: on ? 1 : 0.35 }),
+          svg('circle', { cx: xs(s.value), cy: y, r: 5, fill: on ? INK.ink : LOOK.paper[0], stroke: INK.ink, 'stroke-width': 1.5, opacity: on ? 1 : 0.5 }),
+          LOOK.ink(Math.min(xs(s.value), 308), y - 10, `${s.name}${on ? '' : ', left out'}`, { anchor: 'middle', edge: '#f8ebe0', color: on ? INK.ink : INK.soft }),
+        ];
+      }));
     if (!c) {
       f.readout.textContent = 'Keep at least one set of plates to get a result.';
       return;

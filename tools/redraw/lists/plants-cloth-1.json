@@ -1,0 +1,113 @@
+{
+  "title": "Plants into cloth",
+  "items": [
+    {
+      "course": "plants-cloth",
+      "lesson": "flax",
+      "id": "stem",
+      "title": "A flax stem, cut across",
+      "purpose": "Find where the linen fiber sits in the stem: a ring of thick-walled bundles between the soft green skin and the sugar tubes, outside the wood.",
+      "now": "A pen-and-wash cross-section, with one fiber bundle enlarged and each ring named.",
+      "states": []
+    },
+    {
+      "course": "plants-cloth",
+      "lesson": "flax",
+      "id": "ret",
+      "title": "When to lift the flax",
+      "purpose": "Work out why retting has one right day: bacteria first free the bundle, then start on it, and warmth hurries both.",
+      "now": "The bundle in the pond with bacteria eating the glue, and a chart of how clean and how strong it is so far.",
+      "states": [
+        "click('After about 10 days');click('Lock it in');await wait(300);set(0,5);",
+        "click('After about 10 days');click('Lock it in');await wait(300);set(0,10);",
+        "click('After about 10 days');click('Lock it in');await wait(300);set(0,24);"
+      ]
+    },
+    {
+      "course": "plants-cloth",
+      "lesson": "flax",
+      "id": "angle",
+      "title": "Why linen has no give",
+      "purpose": "Work out that strands wound steeply let a fiber lengthen before they pull tight, and strands that run along it do not.",
+      "now": "A wound fiber pulled from both ends, over a scale of stretch with the measured range for each fiber.",
+      "states": [
+        "click('Flax');set(1,0.1);",
+        "click('Cotton');set(1,0.05);",
+        "click('Coir');set(1,0.2);"
+      ]
+    },
+    {
+      "course": "plants-cloth",
+      "lesson": "cotton",
+      "id": "grow",
+      "title": "How long a cotton fiber grows",
+      "purpose": "Work out that a fiber keeps lengthening while its channels are shut and its pressure is up, so the days shut set its length.",
+      "now": "The fiber on a centimeter ruler with its channels open or plugged, over length and pressure by day; other lengths stay marked.",
+      "states": [
+        "click('Shorter');click('Lock it in');await wait(300);set(0,14);",
+        "click('Shorter');click('Lock it in');await wait(300);set(0,50);",
+        "click('Shorter');click('Lock it in');await wait(300);set(0,50);click('Never shut');set(0,50);"
+      ]
+    },
+    {
+      "course": "plants-cloth",
+      "lesson": "cotton",
+      "id": "collapse",
+      "title": "A fiber dries",
+      "purpose": "See why a dry cotton fiber is a flat ribbon that twists both ways, and why one with a thin wall falls flat and hardly twists.",
+      "now": "A tube that dries to a twisted ribbon beside its cross-section, with the half turns counted.",
+      "states": [
+        "set(0,0.5);",
+        "set(0,1);",
+        "click('Immature');set(0,1);"
+      ]
+    },
+    {
+      "course": "plants-cloth",
+      "lesson": "cellulose",
+      "id": "scales",
+      "title": "From sugar to fiber",
+      "purpose": "See the four nested sizes, from a glucose unit to a whole fiber, and how much bigger each is than the last.",
+      "now": "Four rows, each a zoom into the last: chain, microfibril, wall, fiber.",
+      "states": []
+    },
+    {
+      "course": "plants-cloth",
+      "lesson": "cellulose",
+      "id": "chains",
+      "title": "What holds a strand together",
+      "purpose": "Work out why water halves viscose and not cotton: it loosens the tangled stretches, and cotton's long chains cross them in crystals.",
+      "now": "Strands with crystals, loose stretches and chain ends, over a scale that keeps each breaking point, dry and wet.",
+      "states": [
+        "click('Viscose');set(0,25);",
+        "click('Viscose');click('Wet');set(0,12);",
+        "click('Cotton');click('Wet');set(0,30);"
+      ]
+    },
+    {
+      "course": "plants-cloth",
+      "lesson": "dye-plants",
+      "id": "bomb",
+      "title": "No blue in the leaf",
+      "marquee": true,
+      "purpose": "Work out that blue needs three things in turn: the cell broken so enzyme meets indican, then air; and that heat kills the enzyme.",
+      "now": "One leaf cell that breaks open in water: enzymes go from molecule to molecule, the water turns yellow-green, and air turns it blue.",
+      "states": [
+        "click('Crush and steep');await wait(500);",
+        "click('Crush and steep');await wait(3600);",
+        "click('Crush and steep');await wait(300);click('Beat in air');await wait(800);",
+        "click('Crush and steep');await wait(300);click('Beat in air');await wait(3600);",
+        "click('Scalded leaf');click('Crush and steep');await wait(1500);"
+      ]
+    },
+    {
+      "course": "plants-cloth",
+      "lesson": "dye-plants",
+      "id": "plants",
+      "title": "Five dye plants",
+      "purpose": "Compare which part of each plant gives the color, what the compound is, and the job it probably does there.",
+      "now": "Five rows, each with a drawing of the part used in its own color, the compound and its likely job.",
+      "states": []
+    }
+  ]
+}

@@ -23,7 +23,7 @@ const HORIZON = 130;
 const COLW = 10;
 
 const C = {
-  night: '#17182f', violet: '#54386b', rose: '#a8506a', ember: '#e8824a', gold: '#ffd28a',
+  night: '#1b2140', violet: '#465480', rose: '#b98079', ember: '#ec9a62', gold: '#ffd28a',
   rock: '#312b33', rockLit: '#6a5a5c', rockDark: '#17141c', rust: '#7d4436',
   deep: '#123a56', foam: '#f3f4ee',
 };

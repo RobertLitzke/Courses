@@ -2,59 +2,79 @@
 // (wax by hand in Java, resin by roller in the Dutch factories) covers the
 // parts of the cloth that should stay pale. The cloth is dyed in indigo; the
 // resist cracks as the cloth is handled, and dye seeps into the cracks as fine
-// veins, the "crackle"; the resist is washed out; then further colours are
+// veins, the "crackle"; the resist is washed out; then further colors are
 // added in blocks, slightly out of register with the first.
 
 import { svg } from 'didactics/dom';
-import { label, still } from 'didactics/draw';
-import { COL, tint } from './kit';
+import { rnd } from './cloth-art';
+import { COL } from './kit';
+import { linen, LOOK } from './look';
+import { weaveOver } from './pieces';
+// The reader should be able to work out why the pale parts stay pale, and
+// where the fine blue veins in them come from.
 
-const W = 560;
-const H = 210;
-const S = 120;
-const WAX = '#f2dd8c';
-const CLOTH = '#f6f1e4';
+const [W, H] = [400, 388];
+const [PW, PH] = [176, 122];
+const [WAX, CLOTH] = ['#ecc75a', '#f3eddc'];
+type P = [number, number];
 
-const rnd = (i: number) => { const v = Math.sin(i * 12.9898) * 43758.5453; return v - Math.floor(v); };
-
-const motif = (cx: number, cy: number, fill: string, stroke = 'none'): SVGElement[] => {
-  const out: SVGElement[] = [svg('circle', { cx, cy, r: 13, fill, stroke })];
-  for (let k = 0; k < 8; k++) {
-    const a = (k * Math.PI) / 4;
-    out.push(svg('ellipse', { cx: cx + Math.cos(a) * 30, cy: cy + Math.sin(a) * 30, rx: 11, ry: 6, transform: `rotate(${(a * 180) / Math.PI} ${cx + Math.cos(a) * 30} ${cy + Math.sin(a) * 30})`, fill, stroke }));
-  }
-  return out;
+/** The motif as one path: a disc in eight petals, with part of another in each corner. */
+const disc = (x: number, y: number, r: number) => `M${x - r},${y} a${r},${r} 0 1 0 ${2 * r},0 a${r},${r} 0 1 0 ${-2 * r},0 Z`;
+const petal = (cx: number, cy: number, k: number, r = 33): string => {
+  const a = (k * Math.PI) / 4;
+  const p = (u: number, v: number) => `${(cx + Math.cos(a) * u - Math.sin(a) * v).toFixed(1)},${(cy + Math.sin(a) * u + Math.cos(a) * v).toFixed(1)}`;
+  return `M${p(r - 14, 0)} Q${p(r + 2, 13)} ${p(r + 20, 0)} Q${p(r + 2, -13)} ${p(r - 14, 0)} Z`;
+};
+const motif = (x: number, y: number): string => {
+  const [cx, cy] = [x + PW / 2, y + PH / 2];
+  const corners = ([[0, 0], [PW, 0], [0, PH], [PW, PH]] as P[]).map(([u, v]) => disc(x + u, y + v, 24));
+  return [disc(cx, cy, 15), ...Array.from({ length: 8 }, (_, k) => petal(cx, cy, k)), ...corners].join(' ');
 };
 
+/** Cracks that wander right across the cloth: they show only where the resist is. */
+const cracks = (x: number, y: number): string => Array.from({ length: 34 }, (_, i) => {
+  const down = i % 2 === 0;
+  let [px, py] = down ? [x + rnd(i) * PW, y] : [x, y + rnd(i) * PH];
+  let d = `M${px.toFixed(1)},${py.toFixed(1)}`;
+  for (let s = 0; s < 20; s++) {
+    const side = (rnd(i * 40 + s) - 0.5) * 13;
+    [px, py] = down ? [px + side, py + 8] : [px + 10, py + side];
+    d += `L${px.toFixed(1)},${py.toFixed(1)}`;
+  }
+  return d;
+}).join('');
+
+let ids = 0;
+
 export function waxprintStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, H);
-  const parts: SVGElement[] = [];
-  const top = 40;
-  const xs = [10, 150, 290, 430];
-  const titles = ['1. Resist applied', '2. Dyed in indigo', '3. Resist washed out', '4. Colour blocks added'];
-  const notes = ['Wax by hand, or resin by roller', 'Cracks in the resist let dye in', 'Fine blue veins: the crackle', 'Slightly out of register'];
-  xs.forEach((x, i) => {
-    const cx = x + S / 2;
-    const cy = top + S / 2;
-    parts.push(svg('rect', { x, y: top, width: S, height: S, fill: i === 0 ? CLOTH : COL.indigo }));
-    if (i === 0) parts.push(...motif(cx, cy, WAX, tint(COL.gold, 0.8)));
-    if (i === 1) parts.push(...motif(cx, cy, tint(WAX, 0.75)));
-    if (i >= 2) parts.push(...motif(cx, cy, CLOTH));
-    if (i === 3) parts.push(svg('circle', { cx: cx + 4, cy: cy + 3, r: 12, fill: COL.gold, opacity: 0.85 }), svg('rect', { x: x + 6, y: top + 92, width: 40, height: 20, fill: COL.madder, opacity: 0.8 }));
-    if (i >= 1) {
-      // Crackle: thin dark veins across the resisted areas.
-      for (let k = 0; k < 60; k++) {
-        const a = rnd(k) * Math.PI * 2;
-        const r = rnd(k + 200) * 40;
-        const x1 = cx + Math.cos(a) * r;
-        const y1 = cy + Math.sin(a) * r;
-        const x2 = x1 + (rnd(k + 80) - 0.5) * 12;
-        const y2 = y1 + (rnd(k + 120) - 0.5) * 12;
-        parts.push(svg('line', { x1, y1, x2, y2, stroke: COL.indigo, 'stroke-width': 0.9, opacity: 0.85 }));
-      }
+  const { node, svg: s } = LOOK.still(W, H);
+  const weave = weaveOver(2.2);
+  s.append(linen(W, H), weave.defs);
+  const steps: [string, string, string][] = [
+    ['1. Resist applied', 'wax by hand, or resin', 'by roller'],
+    ['2. Dyed in indigo', 'the resist cracks and', 'lets fine lines of dye in'],
+    ['3. Resist washed out', 'fine blue veins stay:', 'the crackle'],
+    ['4. Color blocks added', 'slightly out of register', 'with the outlines'],
+  ];
+  steps.forEach(([title, ...notes], i) => {
+    const [x, y] = [16 + (i % 2) * 192, 34 + Math.floor(i / 2) * 188];
+    const [all, resist] = [`wax-${++ids}`, `wax-${++ids}`];
+    const shape = motif(x, y);
+    const [cx, cy] = [x + PW / 2, y + PH / 2];
+    s.append(svg('clipPath', { id: all }, svg('rect', { x, y, width: PW, height: PH })), svg('clipPath', { id: resist }, svg('path', { d: shape })));
+    const g = svg('g', { 'clip-path': `url(#${all})` });
+    g.append(svg('rect', { x, y, width: PW, height: PH, fill: i === 0 ? CLOTH : COL.indigo }), svg('path', { d: shape, fill: i < 2 ? WAX : CLOTH }));
+    if (i === 3) {
+      // Printed a little to the right of and below the outlines it should fill.
+      const off = svg('g', { transform: 'translate(5 4)', opacity: 0.88 });
+      off.append(svg('path', { d: disc(cx, cy, 15), fill: COL.gold }), svg('path', { d: [0, 2, 4, 6].map((k) => petal(cx, cy, k)).join(' '), fill: COL.madder }));
+      g.append(off);
     }
-    parts.push(label(x, 24, titles[i], { size: 'small', bold: true }), label(x, top + S + 18, notes[i], { size: 'small', soft: true }));
+    g.append(svg('rect', { x, y, width: PW, height: PH, fill: weave.url }));
+    // Wax lies thick and shiny on the cloth.
+    if (i < 2) g.append(svg('path', { d: shape, fill: 'none', stroke: '#a97a1c', 'stroke-width': 1.3 }), svg('path', { d: shape, fill: 'none', stroke: '#fff4c4', 'stroke-width': 1.5, transform: 'translate(-1.4 -1.4) ', opacity: 0.85, 'clip-path': `url(#${resist})` }));
+    if (i) g.append(svg('g', { 'clip-path': `url(#${resist})` }, svg('path', { d: cracks(x, y), fill: 'none', stroke: COL.indigo, 'stroke-width': i === 1 ? 1.5 : 1.1, opacity: 0.85, 'stroke-linejoin': 'round' })));
+    s.append(g, LOOK.ink(x, y - 10, title, { as: 'title' }), ...notes.map((n, k) => LOOK.soft(x, y + PH + 17 + k * 14, n)));
   });
-  s.append(...parts);
   return { node };
 }

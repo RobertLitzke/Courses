@@ -12,13 +12,15 @@ import { orbitAt, TODAY } from '../src/figures/pacemaker';
 import { alpsCooling, frontAt, lengthFor, RHONE_LAKES, seaLevel } from '../src/figures/iceage';
 import { JURA_KM } from '../src/figures/ice';
 import { GROUNDS, sway } from '../src/figures/faults';
-import { atollAt, PLATE_VEL, sunk } from '../src/figures/hotspot';
-import { iceSpread, turnAt } from '../src/figures/drift';
+import { atollAt } from '../src/figures/atoll';
+import { PLATE_VEL, sunk } from '../src/figures/hotspot';
+import { turnAt } from '../src/figures/drift';
+import { iceSpread } from '../src/figures/gondwana-ice';
 import { rockAt } from '../src/figures/families';
 import { explainBurial, outcome } from '../src/figures/fossils';
 import { fan, arrivals, shadow, REAL_EARTH } from '../src/figures/rays';
 import { setPaleomap } from '../src/figures/paleomap';
-import { race as raceAt, raceStep, raceSteps } from '../src/figures/rivers';
+import { race as raceAt, raceStep, raceSteps } from '../src/figures/race';
 
 // The plate model is fetched on the page (data/paleomap.json); here it is read from disk.
 setPaleomap(JSON.parse(readFileSync('public/data/paleomap.json', 'utf8')));
@@ -205,7 +207,6 @@ describe('figures', () => {
     expect(iceSpread(300)).toBeLessThan(5);
     expect(iceSpread(0)).toBeGreaterThan(2000);
     const atoll = FIGURES.atoll(context(), 'atoll');
-    guess(atoll.node, 'A ring of reef around a lagoon');
     setSlider(atoll.node, 0, 0.05);
     setSlider(atoll.node, 1, 12);
     expect(atoll.node.textContent).toContain('died');
@@ -286,7 +287,6 @@ describe('figures', () => {
   });
   it('P branch: round craters at a slant, a dated plain, a floating crust, a Moon from a Mars-like impactor', async () => {
     const impact = FIGURES.impact(context(), 'shallow-round');
-    guess(impact.node, 'Round');
     setSlider(impact.node, 0, Math.log10(20));
     setSlider(impact.node, 1, 15);
     await expect(impact.done).resolves.toBeUndefined();
@@ -295,7 +295,6 @@ describe('figures', () => {
     setSlider(count.node, 0, 3.8);
     await expect(count.done).resolves.toBeUndefined();
     const ocean = FIGURES['magma-ocean'](context(), 'crust');
-    guess(ocean.node, 'They float to the top');
     setSlider(ocean.node, 0, 96);
     await expect(ocean.done).resolves.toBeUndefined();
     expect(ocean.node.textContent).toContain('white crust');
@@ -442,7 +441,6 @@ describe('figures', () => {
     setSlider(shake.node, 0, 20);
     await expect(shake.done).resolves.toBeUndefined();
     const conduit = FIGURES.conduit(context(), 'both');
-    guess(conduit.node, 'It comes out as bubbles that stay trapped and tear the magma apart');
     setSlider(conduit.node, 2, 100);
     expect(conduit.node.textContent).toContain('Explosion');
     setSlider(conduit.node, 0, 50);
@@ -476,7 +474,6 @@ describe('figures', () => {
     setSlider(cat.node, 1, 30);
     await expect(cat.done).resolves.toBeUndefined();
     const dam = FIGURES['ice-dam'](context(), 'floated');
-    guess(dam.node, 'About nine-tenths as deep');
     setSlider(dam.node, 1, 60);
     await expect(dam.done).resolves.toBeUndefined();
     const beds = FIGURES['flood-beds'](context(), 'counted');

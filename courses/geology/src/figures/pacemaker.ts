@@ -3,11 +3,14 @@
 // deep-sea record (LR04), tested against cycles of a chosen length.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small, type P } from 'didactics/draw';
+import { line, redraw, type P } from 'didactics/draw';
 import { segmented } from 'didactics/ui';
+import { axes } from '../../../../models/diagram-art/src/axes';
 import lr04 from '../data/lr04.json';
 import orbit from '../data/orbit.json';
-import { COL, dial, figure, frame, player, slider } from './kit';
+import { COL, dial, figure, player, slider } from './kit';
+import { INK, LOOK } from './look';
+import { arrow, tuck } from './pieces';
 
 const W = 400;
 
@@ -32,61 +35,81 @@ export function juneSun(tilt: number, e: number, peri: number): number {
 }
 export const TODAY = juneSun(23.44, 0.0167, 0);
 
+const GOLD = '#f6c65a';
+const SEA = { day: '#6fb0dc', night: '#24344f' } as const;
+
+/** The orbit from above, its stretch drawn five times larger than it is, with the Earth where it stands in June. The closest approach is at the left. */
+function orbitView(cx: number, cy: number, a: number, e: number, peri: number, k = 1): SVGElement[] {
+  const ee = Math.min(0.9, e * 5);
+  const b = a * Math.sqrt(1 - ee * ee);
+  const sunX = cx - a * ee; // the Sun at one focus
+  const v = ((5.6 - peri) / 12) * 2 * Math.PI;
+  const r = (a * (1 - ee * ee)) / (1 + ee * Math.cos(v));
+  const [ex, ey] = [sunX - r * Math.cos(v), cy + r * Math.sin(v) * (b / a)];
+  return [
+    svg('ellipse', { cx, cy, rx: a, ry: b, fill: 'none', stroke: LOOK.color.pale, 'stroke-width': 1.2 }),
+    line(sunX, cy, ex, ey, GOLD, 1.3, { opacity: 0.7 }),
+    svg('circle', { cx: sunX, cy, r: 15 * k, fill: GOLD, opacity: 0.22 }), svg('circle', { cx: sunX, cy, r: 9 * k, fill: GOLD }),
+    line(cx - a, cy - 6, cx - a, cy + 6, LOOK.color.cream, 1.6),
+    svg('circle', { cx: ex, cy: ey, r: 7 * k, fill: SEA.day, stroke: LOOK.color.cream, 'stroke-width': 1.4 }),
+    LOOK.cream(ex, ey + (ey > cy + 8 ? 20 : ey < cy - 30 ? 16 : -11) * (k < 1 ? 0.8 : 1), 'June', { anchor: ex > cx ? 'end' : 'start', edge: LOOK.dusk[0] }),
+  ];
+}
+
+/** The Earth side-on in June, the Sun's light coming from the left: the circle at 65° N is gold where it is day. */
+function tiltView(gx: number, gy: number, R: number, tilt: number): SVGElement[] {
+  const tr = (tilt * Math.PI) / 180;
+  // In June the north end of the axis leans toward the Sun.
+  const axis: P = [-Math.sin(tr), -Math.cos(tr)];
+  const equator: P = [-Math.cos(tr), Math.sin(tr)];
+  const at = (k: number): P => [gx + R * (k * Math.cos(LAT) * equator[0] + Math.sin(LAT) * axis[0]), gy + R * (k * Math.cos(LAT) * equator[1] + Math.sin(LAT) * axis[1])];
+  const [day, night] = [at(1), at(-1)];
+  // Where that circle passes from day into night.
+  const u = Math.max(0, Math.min(1, (gx - day[0]) / (night[0] - day[0])));
+  const dusk: P = [gx + 0, day[1] + (night[1] - day[1]) * u];
+  return [
+    svg('circle', { cx: gx, cy: gy, r: R, fill: SEA.night }),
+    svg('path', { d: `M${gx},${gy - R}A${R},${R} 0 0 0 ${gx},${gy + R}Z`, fill: SEA.day }),
+    line(gx - axis[0] * (R + 13), gy - axis[1] * (R + 13), gx + axis[0] * (R + 13), gy + axis[1] * (R + 13), LOOK.color.cream, 1.6),
+    line(...dusk, ...night, LOOK.color.pale, 1.6),
+    line(...day, ...dusk, '#8a4a12', 5), line(...day, ...dusk, GOLD, 3),
+  ];
+}
+
+// What it is for: working out which tilt, stretch and closest month together
+// make a cold northern summer, the kind that lets last winter's snow stay.
 export const orbitFigure = figure(['cold'], (_ctx, t) => {
-  const f = frame(W, 200, 3);
+  const f = LOOK.frame(W, 296, 4, LOOK.dusk);
+  f.svg.setAttribute('aria-label', 'On the left the Earth’s orbit from above, with the Sun off center and the Earth in June. On the right the Earth from the side, its axis tilted toward the Sun. Below, a scale of the midsummer sunshine at 65° north, with today marked.');
   const g = svg('g');
-  f.svg.append(g);
   let tilt = 23.44;
   let e = 0.0167;
   let peri = 0;
+  const BX = (w: number) => 14 + ((w - 400) / 200) * 372;
+  const [BY, COLD, WARM] = [240, 445, 520];
+  f.svg.append(
+    LOOK.pale(14, 20, 'the orbit from above, its stretch × 5'), LOOK.pale(386, 20, 'the Earth in June', { anchor: 'end' }),
+    svg('rect', { x: BX(400), y: BY, width: BX(COLD) - BX(400), height: 14, fill: '#7cc0e6' }),
+    svg('rect', { x: BX(COLD), y: BY, width: BX(WARM) - BX(COLD), height: 14, fill: '#8d8090' }),
+    svg('rect', { x: BX(WARM), y: BY, width: BX(600) - BX(WARM), height: 14, fill: '#ee9a62' }),
+    LOOK.cream(BX(400), BY + 50, 'snow lasts'), LOOK.cream(BX(600), BY + 50, 'ice sheets melt back', { anchor: 'end' }),
+    ...[400, 450, 500, 550, 600].flatMap((v) => [line(BX(v), BY + 14, BX(v), BY + 19, LOOK.color.cream, 1.2), LOOK.pale(BX(v), BY + 33, v === 600 ? '600 W/m²' : `${v}`, { anchor: v === 400 ? 'start' : v === 600 ? 'end' : 'middle' })]),
+    line(BX(TODAY), BY - 3, BX(TODAY), BY + 14, LOOK.color.cream, 1.6), LOOK.pale(BX(TODAY), BY + 46, 'today', { anchor: 'middle' }), line(BX(TODAY), BY + 20, BX(TODAY), BY + 35, LOOK.color.pale, 0.8),
+    g,
+  );
   const paint = () => {
     const q = juneSun(tilt, e, peri);
-    // The orbit from above, its stretch drawn five times larger than it is.
-    const a = 78;
-    const ee = Math.min(0.9, e * 5);
-    const b = a * Math.sqrt(1 - ee * ee);
-    const cx = 110;
-    const cy = 96;
-    const sunX = cx - a * ee; // the Sun at one focus; closest approach is at the left
-    const v = ((5.6 - peri) / 12) * 2 * Math.PI;
-    // Earth's position at the June solstice: angle v from the closest approach.
-    const r = (a * (1 - ee * ee)) / (1 + ee * Math.cos(v));
-    const ex = sunX - r * Math.cos(v);
-    const ey = cy + r * Math.sin(v) * (b / a);
-    // The Earth seen side-on, with its tilt, lit from the left.
-    const gx = 300;
-    const gy = 92;
-    const R = 46;
-    const tr = (tilt * Math.PI) / 180;
-    // In June the north end of the axis leans toward the Sun, on the left.
-    const axis: P = [-Math.sin(tr), -Math.cos(tr)];
-    const equator: P = [-Math.cos(tr), Math.sin(tr)];
-    const at65: P = [gx + R * (Math.cos(LAT) * equator[0] + Math.sin(LAT) * axis[0]), gy + R * (Math.cos(LAT) * equator[1] + Math.sin(LAT) * axis[1])];
-    const BX = (w: number) => 30 + ((w - 400) / 200) * 340;
+    const x = BX(Math.max(400, Math.min(600, q)));
     redraw(g,
-      svg('rect', { width: W, height: 200, fill: '#1f2433' }),
-      svg('ellipse', { cx, cy, rx: a, ry: b, fill: 'none', stroke: '#8f97b3', 'stroke-width': 1 }),
-      svg('circle', { cx: sunX, cy, r: 9, fill: '#f2c14e' }),
-      svg('circle', { cx: ex, cy: ey, r: 5, fill: '#5d9fd0' }),
-      small(ex, ey - 9, 'Earth in June', { anchor: 'middle', fill: COL.paper, bold: true }),
-      small(cx - a + 2, cy + 16, 'closest', { fill: '#c9cde0' }),
-      small(8, 14, 'Orbit seen from above; its stretch drawn ×5', { fill: '#8f97b3' }),
-      // Side view of the Earth in June: the Sun's light comes from the left.
-      svg('circle', { cx: gx, cy: gy, r: R, fill: '#2c4766' }),
-      svg('path', { d: `M${gx},${gy - R} A${R},${R} 0 0 0 ${gx},${gy + R} Z`, fill: '#5d9fd0'}),
-      line(gx - axis[0] * (R + 14), gy - axis[1] * (R + 14), gx + axis[0] * (R + 14), gy + axis[1] * (R + 14), COL.paper, 1.4),
-      svg('circle', { cx: at65[0], cy: at65[1], r: 3.5, fill: COL.heat }),
-      small(at65[0] - 6, at65[1] - 4, '65° N', { anchor: 'end', fill: COL.paper, bold: true }),
-      small(gx, gy + R + 22, `tilt ${tilt.toFixed(1)}°`, { anchor: 'middle', fill: '#c9cde0' }),
-      ...[0, 1, 2, 3, 4, 5, 6, 7].map((k) => line(205, 40 + k * 14, 238, 40 + k * 14, '#f2c14e', 1, { opacity: 0.5 })),
-      // The sunshine gauge.
-      svg('rect', { x: BX(400), y: 166, width: BX(600) - BX(400), height: 8, fill: '#3a4158', rx: 3 }),
-      svg('rect', { x: BX(400), y: 166, width: Math.max(0, Math.min(BX(600), BX(q)) - BX(400)), height: 8, fill: '#f2c14e', rx: 3 }),
-      line(BX(TODAY), 162, BX(TODAY), 178, COL.paper, 1.5),
-      small(BX(TODAY), 158, 'today', { anchor: 'middle', fill: COL.paper }),
-      small(BX(400), 188, '400 W/m²', { fill: '#c9cde0' }),
-      small(BX(600), 188, '600', { anchor: 'end', fill: '#c9cde0' }),
-      label(W - 8, 18, `${Math.round(q)} W/m²`, { anchor: 'end', bold: true, fill: '#f2c14e' }),
+      ...orbitView(106, 112, 80, e, peri),
+      LOOK.pale(106 - 80 + 6, 130, 'closest', { edge: LOOK.dusk[0] }), LOOK.pale(106 - 80 + 6, 144, MONTHS[peri], { edge: LOOK.dusk[0] }),
+      ...[0, 1, 2, 3].map((k) => arrow(212, 76 + k * 24, 242, 76 + k * 24, GOLD, 1.8)),
+      ...tiltView(316, 112, 50, tilt),
+      LOOK.cream(272, 60, '65° N', { anchor: 'end' }), line(275, 58, 316 + 50 * (-Math.cos(LAT) * Math.cos((tilt * Math.PI) / 180) - Math.sin(LAT) * Math.sin((tilt * Math.PI) / 180)) - 3, 112 + 50 * (Math.cos(LAT) * Math.sin((tilt * Math.PI) / 180) - Math.sin(LAT) * Math.cos((tilt * Math.PI) / 180)) - 1, LOOK.color.cream, 1.3),
+      LOOK.cream(316, 188, `tilt ${tilt.toFixed(1)}°`, { anchor: 'middle' }),
+      // The reading, over its place on the scale.
+      svg('path', { d: `M${x.toFixed(1)},${BY - 1}l-7,-10h14Z`, fill: GOLD, stroke: LOOK.dusk[0], 'stroke-width': 1 }),
+      LOOK.cream(Math.max(56, Math.min(344, x)), BY - 15, `${Math.round(q)} W/m²`, { anchor: 'middle', as: 'title', color: GOLD }),
     );
     const dq = q - TODAY;
     f.readout.textContent = `Midsummer sunshine at 65° N, averaged over the day: ${Math.round(q)} W/m², ${Math.abs(Math.round(dq))} ${dq >= 0 ? 'more' : 'less'} than today. ${
@@ -147,39 +170,50 @@ export function cycleFit(w: Window, period: number): { fit: number; phase: numbe
   return { fit: Math.min(1, Math.hypot(c, s) / Math.sqrt((yy * t.length) / 2)), phase: Math.atan2(s, c), amp };
 }
 
+// What it is for: finding the beat of the ice by trying lengths against the
+// record, and seeing that the beat changed. Every length tried leaves its
+// score on the lower chart, so the best one shows up as a peak.
 export const recordFigure = figure(['beat'], (_ctx, t) => {
-  const f = frame(W, 190, 3);
+  const f = LOOK.frame(W, 306, 3);
+  f.svg.setAttribute('aria-label', 'Above, the deep-sea record of ice on land over 800,000 years, with a regular cycle of the length you choose laid over it. Below, how well each length you have tried fits.');
   const g = svg('g');
-  f.svg.append(g);
   let w: Window = 'recent';
   let period = 60;
-  const Y = (d: number) => 30 + ((d - 2.8) / (5.2 - 2.8)) * 120;
+  const [RED, BLUE] = [LOOK.deep(COL.heat), LOOK.deep(COL.water)];
+  const tried: Record<Window, Map<number, number>> = { recent: new Map(), older: new Map() };
+  const b2 = axes(LOOK, { x: 44, y: 226, w: 344, h: 48, across: { from: 15, to: 150, marks: [20, 41, 60, 80, 100, 120, [150, '150']] }, up: { from: 0, to: 0.8, marks: [[0, '0%'], [0.8, '80%']], name: 'how well each length you try fits' } });
+  tuck(b2.ground, 388, '150');
+  f.svg.append(...b2.ground, LOOK.soft(388, 218, 'length, thousand years', { anchor: 'end' }), g);
   const paint = () => {
     const [a, b] = WINDOWS[w];
-    const X = (ka: number) => 30 + ((ka - a) / (b - a)) * 360;
-    const pts: string[] = [];
-    for (let i = 0; i < AGE.length; i++) if (AGE[i] >= a && AGE[i] <= b) pts.push(`${X(AGE[i]).toFixed(1)},${Y(D18[i]).toFixed(1)}`);
+    const top = axes(LOOK, {
+      x: 44, y: 34, w: 344, h: 132,
+      across: { from: a, to: b, marks: [0, 0.25, 0.5, 0.75, 1].map((k) => a + k * (b - a)) },
+      up: { from: 5.2, to: 2.8, marks: [[5, 'more'], [3, 'less']], name: 'ice on land' },
+    });
+    tuck(top.ground, 388, b.toLocaleString('en-US'));
+    const pts: P[] = [];
+    for (let i = 0; i < AGE.length; i++) if (AGE[i] >= a && AGE[i] <= b) pts.push([AGE[i], D18[i]]);
     const { fit, phase, amp } = cycleFit(w, period);
-    const mean = D18.filter((_, i) => AGE[i] >= a && AGE[i] <= b).reduce((s, v, _, arr) => s + v / arr.length, 0);
-    const wave: string[] = [];
-    for (let k = a; k <= b; k += 2) wave.push(`${X(k).toFixed(1)},${Y(mean + amp * Math.cos((2 * Math.PI * k) / period - phase)).toFixed(1)}`);
-    const ticks: SVGElement[] = [];
-    // A mark at each peak of ice in the fitted cycle.
+    tried[w].set(period, fit);
+    const mean = pts.reduce((s, p) => s + p[1] / pts.length, 0);
+    const wave: P[] = [];
+    for (let k = a; k <= b; k += 2) wave.push([k, mean + amp * Math.cos((2 * Math.PI * k) / period - phase)]);
+    const peaks: SVGElement[] = [];
+    // A band at each peak of ice in the fitted cycle.
     for (let n = Math.ceil(((a * 2 * Math.PI) / period - phase) / (2 * Math.PI)); ; n++) {
       const k = ((2 * Math.PI * n + phase) * period) / (2 * Math.PI);
       if (k > b) break;
-      if (k >= a) ticks.push(line(X(k), 26, X(k), 156, COL.heat, 0.8, { opacity: 0.35 }));
+      if (k >= a) peaks.push(line(top.X(k), 34, top.X(k), 166, RED, 1, { opacity: 0.35 }));
     }
+    const scores = [...tried[w]].sort((p, q) => p[0] - q[0]);
     redraw(g,
-      svg('rect', { width: W, height: 190, fill: COL.paper }),
-      ...ticks,
-      svg('polyline', { points: wave.join(' '), fill: 'none', stroke: COL.heat, 'stroke-width': 1.5, opacity: 0.7 }),
-      svg('polyline', { points: pts.join(' '), fill: 'none', stroke: COL.water, 'stroke-width': 1.3 }),
-      small(30, 16, '↑ less ice, warmer', { soft: true }),
-      small(30, 172, '↓ more ice, colder', { soft: true }),
-      ...[0, 0.25, 0.5, 0.75, 1].map((k) => small(X(a + k * (b - a)), 186, `${Math.round(a + k * (b - a))}`, { anchor: 'middle', soft: true })),
-      small(390, 172, 'thousand years ago', { anchor: 'end', soft: true }),
-      label(390, 16, `fit ${Math.round(fit * 100)}%`, { anchor: 'end', bold: true, fill: COL.heat, size: 'note' }),
+      ...top.ground, ...peaks,
+      top.curve(pts, BLUE, 1.7), top.curve(wave, RED, 2.2),
+      LOOK.soft(388, 26, 'thousand years ago', { anchor: 'end' }),
+      ...scores.map(([p, v]) => line(b2.X(p), 274, b2.X(p), b2.Y(Math.min(0.8, v)), COL.heat, 2.4, { opacity: p === period ? 1 : 0.4 })),
+      b2.dot(period, Math.min(0.8, fit), RED, 5),
+      LOOK.ink(b2.X(period) + (b2.X(period) > 340 ? -9 : 9), Math.max(238, b2.Y(Math.min(0.8, fit)) + 2), `${Math.round(fit * 100)}%`, { anchor: b2.X(period) > 340 ? 'end' : 'start', color: RED, edge: LOOK.paper[0] }),
     );
     f.readout.textContent = `A cycle ${period} thousand years long (red) against the oxygen-isotope record from the shells of foraminifera in deep-sea mud (blue). ${fit > 0.45 ? 'A strong fit: the record swings to this beat.' : fit > 0.25 ? 'A partial fit.' : 'A poor fit.'}`;
     if (w === 'older' && Math.abs(period - 41) <= 3 && t.goal === 'beat') t.done();
@@ -215,65 +249,52 @@ export function iceAt(ka: number): number {
   return D18[j] + f * (D18[j + 1] - D18[j]);
 }
 
+// What it is for: comparing three rhythms on one clock, and seeing that the ice
+// does not simply follow the sunshine: it grows slowly and melts fast.
 export const cyclesFigure = figure(['played'], (ctx, t) => {
-  const H = 286;
-  const f = frame(W, H, 3);
-  const g = svg('g');
-  f.svg.append(g);
+  const f = LOOK.frame(W, 330, 5);
+  f.svg.setAttribute('aria-label', 'Above, the Earth’s orbit and tilt at a moment in the last 800,000 years. Below, two charts on one clock: the midsummer sunshine at 65° north, and the ice on land from the deep-sea record.');
   let pos = 0;
-  const X = (ka: number) => 30 + ((SPAN - ka) / SPAN) * 360;
-  const SY = (q: number) => 196 - ((q - 420) / (570 - 420)) * 56;
-  const IY = (d: number) => 214 + ((d - 3.0) / (5.1 - 3.0)) * 56;
   const today = iceAt(0);
+  const across = { from: SPAN, to: 0, marks: [] };
+  const sunAxes = axes(LOOK, { x: 44, y: 156, w: 344, h: 56, across, up: { from: 420, to: 570, marks: [450, 500, 550] } });
+  const iceAxes = axes(LOOK, { x: 44, y: 240, w: 344, h: 56, across: { ...across, marks: [800, 600, 400, 200, [0, 'today']] }, up: { from: 5.1, to: 3.0, marks: [[4.9, 'more'], [3.2, 'less']] } });
+  tuck(iceAxes.ground, 388, 'today');
+  const [GOLDEN, BLUE, RED] = ['#a8760a', LOOK.deep(COL.water), LOOK.deep(COL.heat)];
+  const ages = Array.from({ length: SPAN + 1 }, (_, i) => SPAN - i);
+  // Both curves are drawn once; time only uncovers them.
+  const seen = svg('rect', { x: 44, y: 130, width: 0, height: 180 });
+  const clip = `cycles-${Math.random().toString(36).slice(2, 8)}`;
+  const mark = line(44, 150, 44, 296, RED, 1.6);
+  const [sunDot, iceDot] = [sunAxes.dot(0, 500, GOLDEN, 5), iceAxes.dot(0, 4, BLUE, 5)];
+  const g = svg('g');
+  f.svg.append(
+    svg('linearGradient', { id: `${clip}-sky`, x1: 0, y1: 0, x2: 0, y2: 1 }, svg('stop', { offset: 0, 'stop-color': LOOK.dusk[0] }), svg('stop', { offset: 1, 'stop-color': '#4a3b52' })),
+    svg('rect', { width: W, height: 130, fill: `url(#${clip}-sky)` }), g,
+    ...sunAxes.ground, ...iceAxes.ground,
+    LOOK.ink(48, 149, 'midsummer sunshine at 65° N, W/m²', { color: GOLDEN }),
+    LOOK.ink(48, 233, 'ice on land, from deep-sea shells', { color: BLUE }),
+    LOOK.soft(388, 326, 'thousand years ago', { anchor: 'end' }),
+    iceAxes.curve([[SPAN, today], [0, today]], INK, 1, '4 4'),
+    svg('clipPath', { id: clip }, seen),
+    svg('g', { 'clip-path': `url(#${clip})` }, sunAxes.curve(ages.map((k) => [k, orbitAt(k).sun] as const), '#c98f12', 1.6), iceAxes.curve(ages.map((k) => [k, iceAt(k)] as const), BLUE, 1.8)),
+    mark, sunDot, iceDot,
+  );
   const paint = () => {
     const ka = SPAN - pos;
     const o = orbitAt(ka);
-    // The orbit from above (stretch ×5) with the Earth in June, and the Earth side-on with its tilt.
-    const a = 46;
-    const ee = Math.min(0.9, o.e * 5);
-    const b = a * Math.sqrt(1 - ee * ee);
-    const cx = 64;
-    const cy = 62;
-    const sunX = cx - a * ee;
-    const v = ((5.6 - o.peri) / 12) * 2 * Math.PI;
-    const r = (a * (1 - ee * ee)) / (1 + ee * Math.cos(v));
-    const ex = sunX - r * Math.cos(v);
-    const ey = cy + r * Math.sin(v) * (b / a);
-    const gx = 168;
-    const gy = 62;
-    const R = 30;
-    const tr = (o.tilt * Math.PI) / 180;
-    const axis: P = [-Math.sin(tr), -Math.cos(tr)];
-    const sun: string[] = [];
-    const ice: string[] = [];
-    for (let k = SPAN; k >= ka; k -= 1) {
-      sun.push(`${X(k).toFixed(1)},${SY(orbitAt(k).sun).toFixed(1)}`);
-      ice.push(`${X(k).toFixed(1)},${IY(iceAt(k)).toFixed(1)}`);
-    }
     const more = iceAt(ka) - today;
+    const x = sunAxes.X(ka);
+    seen.setAttribute('width', (x - 44).toFixed(2));
+    mark.setAttribute('transform', `translate(${(x - 44).toFixed(2)} 0)`);
+    for (const [dot, y] of [[sunDot, sunAxes.Y(o.sun)], [iceDot, iceAxes.Y(iceAt(ka))]] as const) { dot.setAttribute('cx', x.toFixed(2)); dot.setAttribute('cy', y.toFixed(2)); }
     redraw(g,
-      svg('rect', { width: W, height: 124, fill: '#1f2433' }),
-      svg('ellipse', { cx, cy, rx: a, ry: b, fill: 'none', stroke: '#8f97b3', 'stroke-width': 1 }),
-      svg('circle', { cx: sunX, cy, r: 7, fill: '#f2c14e' }),
-      svg('circle', { cx: ex, cy: ey, r: 4, fill: '#5d9fd0' }),
-      small(cx, 118, 'orbit from above, ×5', { anchor: 'middle', fill: '#8f97b3' }),
-      small(ex, ey - 7, 'June', { anchor: 'middle', fill: COL.paper }),
-      svg('circle', { cx: gx, cy: gy, r: R, fill: '#2c4766' }),
-      svg('path', { d: `M${gx},${gy - R} A${R},${R} 0 0 0 ${gx},${gy + R} Z`, fill: '#5d9fd0' }),
-      line(gx - axis[0] * (R + 10), gy - axis[1] * (R + 10), gx + axis[0] * (R + 10), gy + axis[1] * (R + 10), COL.paper, 1.3),
-      small(gx, 118, `tilt ${o.tilt.toFixed(1)}°`, { anchor: 'middle', fill: '#c9cde0' }),
-      label(W - 10, 22, ka < 0.5 ? 'Today' : `${Math.round(ka)},000 years ago`, { anchor: 'end', bold: true, fill: COL.paper }),
-      small(W - 10, 44, `closest to the Sun in ${MONTHS[Math.floor(o.peri) % 12]}`, { anchor: 'end', fill: '#c9cde0' }),
-      small(W - 10, 60, `orbit’s stretch ${o.e.toFixed(3)}`, { anchor: 'end', fill: '#c9cde0' }),
-      label(W - 10, 92, `${Math.round(o.sun)} W/m² at 65° N`, { anchor: 'end', bold: true, fill: '#f2c14e', size: 'note' }),
-      svg('rect', { y: 124, width: W, height: H - 124, fill: COL.paper }),
-      small(30, 138, 'Midsummer sunshine at 65° N (from the orbit)', { bold: true, fill: '#b8860b' }),
-      small(30, 208, 'Ice on land (deep-sea record), up = less ice', { bold: true, fill: COL.water }),
-      line(30, IY(today), 390, IY(today), COL.grid, 1, { dash: '3 3' }),
-      svg('polyline', { points: sun.join(' '), fill: 'none', stroke: '#d4a017', 'stroke-width': 1.3 }),
-      svg('polyline', { points: ice.join(' '), fill: 'none', stroke: COL.water, 'stroke-width': 1.5 }),
-      line(X(ka), 142, X(ka), 272, COL.heat, 1, { opacity: 0.6 }),
-      ...[800, 600, 400, 200, 0].map((k) => small(X(k), 282, k ? `${k}` : 'today', { anchor: k ? 'middle' : 'end', soft: true })),
+      ...orbitView(60, 56, 42, o.e, o.peri, 0.7), LOOK.pale(60, 122, 'orbit, stretch × 5', { anchor: 'middle' }),
+      ...tiltView(168, 56, 32, o.tilt), LOOK.pale(172, 122, `tilt ${o.tilt.toFixed(1)}°`, { anchor: 'middle' }),
+      LOOK.cream(390, 26, ka < 0.5 ? 'Today' : `${Math.round(ka)},000 years ago`, { anchor: 'end', as: 'title' }),
+      LOOK.pale(390, 50, 'closest to the Sun', { anchor: 'end' }), LOOK.pale(390, 65, `in ${MONTHS[Math.floor(o.peri) % 12]}`, { anchor: 'end' }),
+      LOOK.pale(390, 83, `stretch ${o.e.toFixed(3)}`, { anchor: 'end' }),
+      LOOK.cream(390, 106, `${Math.round(o.sun)} W/m²`, { anchor: 'end', as: 'title', color: GOLD }), LOOK.pale(390, 121, 'at 65° N in June', { anchor: 'end' }),
     );
     f.readout.textContent = ka < 0.5
       ? 'Today. The sunshine has swung up and down about every 20,000 years, fastest of all, while the ice grew slowly over about 90,000 years at a time and then melted in a few thousand: the sawtooth. The orbit sets when a melt can start; the ice and the carbon dioxide decide how big each swing is.'

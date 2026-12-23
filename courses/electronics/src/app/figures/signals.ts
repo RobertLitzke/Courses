@@ -3,8 +3,8 @@
 // cut flat when it runs out of room; and a buffer whose steady voltage has
 // gone wrong.
 
-import { el } from 'didactics/dom';
-import { small } from 'didactics/draw';
+import { el, svg } from 'didactics/dom';
+import { redraw } from 'didactics/draw';
 import { sourceVolts, type Part } from 'circuit-kit/parts';
 import { solve } from 'circuit-kit/solve';
 import { OPEN, wire } from '../circuit/build';
@@ -12,11 +12,13 @@ import { schematic } from '../circuit/schematic';
 import { volts } from '../circuit/units';
 import { hunt } from './bench';
 import { guess, stars } from './guess';
-import { animate, COL, figure, frame, slider } from './kit';
+import { animate, COL, figure, slider } from './kit';
+import { deep, INK, LOOK } from './look';
 import { capture, sample, scope } from './scope';
 
-/** How many times slower than life the schematics here run, so the dots can be followed. */
+/** How many times slower than life the schematics here run, so the marks can be followed. */
 const SLOW = 200;
+const IN = '#5b9bd5';
 
 // ---------------------------------------------------------------------------
 // A sine on the scope: set the generator to match a trace.
@@ -25,20 +27,20 @@ const WINDOW = 0.02;
 const TARGET = { amp: 3, hz: 150 };
 
 export const sineFigure = figure(['match'], (ctx, t) => {
-  const f = frame(400, 230, 4);
+  const f = LOOK.frame(400, 236, 5);
   const gen: Extract<Part, { kind: 'source' }> = { id: 'gen', kind: 'source', a: 'top', b: 'gnd', volts: 0, wave: { shape: 'sine', amp: 1, hz: 50 } };
   const r = { id: 'r', kind: 'resistor' as const, a: 'r-in', b: 'r-out', ohms: 1000 };
   const w1 = wire('w1', 'top', 'r-in');
   const w2 = wire('w2', 'r-out', 'gnd');
   const parts: Part[] = [gen, w1, r, w2];
   const sch = schematic(ctx, [
-    { part: gen, path: [[84, 95], [84, 145]], tag: 'Signal', tagSide: 'right' },
-    { part: w1, path: [[84, 95], [84, 40], [134, 40], [134, 80]] },
-    { part: r, path: [[134, 80], [134, 160]] },
-    { part: w2, path: [[134, 160], [134, 200], [84, 200], [84, 145]] },
-  ], { topVolts: 4, typicalAmps: 0.002, grounds: [[84, 200]] });
-  const scr = scope({ x: 162, y: 30, w: 226, h: 170, vmin: -4, vmax: 4, window: WINDOW });
-  f.svg.append(sch.node, scr.node, small(275, 218, `${WINDOW * 1000} ms across the screen`, { anchor: 'middle', soft: true }));
+    { part: gen, path: [[34, 95], [34, 145]] },
+    { part: w1, path: [[34, 95], [34, 46], [80, 46], [80, 80]] },
+    { part: r, path: [[80, 80], [80, 160]] },
+    { part: w2, path: [[80, 160], [80, 200], [34, 200], [34, 145]] },
+  ], { topVolts: 4, typicalAmps: 0.002, grounds: [[34, 200]] });
+  const scr = scope({ x: 108, y: 30, w: 282, h: 187, vmin: -5, vmax: 5, window: WINDOW, rows: 10 });
+  f.svg.append(sch.node, scr.node, LOOK.ink(12, 30, 'Signal'));
   let matched = false;
   let note: 'sine' | 'guitar' = 'sine';
   const sliders = el('div');
@@ -49,16 +51,26 @@ export const sineFigure = figure(['match'], (ctx, t) => {
     const w = gen.wave!;
     if (note === 'guitar') {
       scr.range(-0.5, 0.5);
-      scr.draw([{ volts: sample((s) => sourceVolts(gen, s), WINDOW), colour: COL.current }]);
+      redraw(scr.over);
+      scr.draw([{ volts: sample((s) => sourceVolts(gen, s), WINDOW), colour: COL.voltage, label: 'A string' }]);
       f.readout.textContent = 'A guitar\'s A string, 110 Hz, as its pickup makes it: a few tenths of a volt, with extra wiggles on top of the main wave. Those wiggles are its harmonics, quieter sines at 2, 3, 4 and more times the note, and their mix is what makes a guitar sound like a guitar rather than a tuning fork.';
       return;
     }
-    scr.range(-4, 4);
+    scr.range(-5, 5);
     scr.draw([
-      { volts: sample((s) => sourceVolts(gen, s), WINDOW), colour: COL.current },
-      ...(matched ? [] : [{ volts: sample((s) => TARGET.amp * Math.sin(2 * Math.PI * TARGET.hz * s), WINDOW), colour: '#9fd7ff', ghost: true, label: 'target' }]),
+      { volts: sample((s) => sourceVolts(gen, s), WINDOW), colour: COL.voltage, label: 'signal' },
+      ...(matched ? [] : [{ volts: sample((s) => TARGET.amp * Math.sin(2 * Math.PI * TARGET.hz * s), WINDOW), colour: LOOK.color.soft, ghost: true, label: 'target' }]),
     ]);
     const period = 1 / w.hz;
+    // The two things the sliders set: how high the wave goes, and how long one cycle takes.
+    const [x0, x1, low] = [scr.X(0), scr.X(period / WINDOW), scr.Y(-4.55)];
+    const crest = scr.X(period / WINDOW / 4);
+    redraw(scr.over,
+      svg('path', { d: `M${crest},${scr.Y(0)} V${scr.Y(w.amp)}`, stroke: INK, 'stroke-width': 1.5, 'stroke-dasharray': '3 2.5' }),
+      LOOK.ink(Math.max(crest, x0 + 16), scr.Y(w.amp) - 6, volts(w.amp), { anchor: 'middle', color: deep('voltage'), edge: LOOK.paper[0] }),
+      svg('path', { d: `M${x0 + 1},${low - 5} v10 M${x1},${low - 5} v10 M${x0 + 1},${low} H${x1}`, fill: 'none', stroke: INK, 'stroke-width': 1.5 }),
+      x1 - x0 > 130 ? LOOK.ink((x0 + x1) / 2, low - 5, `one cycle, ${(period * 1000).toFixed(period < 0.01 ? 2 : 1)} ms`, { anchor: 'middle', edge: LOOK.paper[0] })
+        : LOOK.ink(x1 + 6, low + 4, `one cycle, ${(period * 1000).toFixed(period < 0.01 ? 2 : 1)} ms`, { edge: LOOK.paper[0] }));
     const ok = Math.abs(w.amp - TARGET.amp) < 0.01 && Math.abs(w.hz - TARGET.hz) < 0.5;
     f.readout.textContent =
       `It rises to ${volts(w.amp)}, falls to -${volts(w.amp)}, and comes back every ${(period * 1000).toFixed(period < 0.01 ? 2 : 1)} ms: ${w.hz} times a second, ${Number((WINDOW / period).toFixed(1))} cycle${WINDOW / period === 1 ? '' : 's'} across the screen. ` +
@@ -103,7 +115,7 @@ const HIGH = 7.5;
 const OFFSET_WINDOW = 0.01;
 
 export const offsetFigure = figure(['centre'], (ctx, t) => {
-  const f = frame(400, 300, 4);
+  const f = LOOK.frame(400, 300, 4);
   const sig: Extract<Part, { kind: 'source' }> = { id: 'sig', kind: 'source', a: 'in', b: 'lift', volts: 0, wave: { shape: 'sine', amp: 2, hz: 200 } };
   const lift = { id: 'lift', kind: 'source' as const, a: 'lift', b: 'gnd', volts: 1 };
   const bat = { id: 'bat', kind: 'source' as const, a: 'v9', b: 'gnd', volts: 9 };
@@ -118,8 +130,15 @@ export const offsetFigure = figure(['centre'], (ctx, t) => {
     { part: buf, at: [190, 62], leads: { minus: [[152, 48], [140, 48], [140, 26], [250, 26], [250, 62]], out: [[230, 62], [320, 62]] }, tag: 'Buffer' },
     { part: load, path: [[320, 62], [320, 112]], tag: 'Next stage', tagSide: 'right' },
   ], { topVolts: 9, typicalAmps: 0.0005, grounds: [[40, 112], [320, 112]] });
-  const scr = scope({ x: 14, y: 150, w: 372, h: 130, vmin: 0, vmax: 10, window: OFFSET_WINDOW });
-  f.svg.append(sch.node, scr.node, small(190, 126, 'runs on 0 to 9 V', { anchor: 'middle', soft: true }), small(130, 66, 'in', { anchor: 'middle', fill: '#5b9bd5', bold: true }), small(290, 52, 'out', { anchor: 'middle', fill: COL.current, bold: true }));
+  const scr = scope({ x: 4, y: 150, w: 388, h: 144, vmin: 0, vmax: 10, window: OFFSET_WINDOW, rows: 10 });
+  // What the buffer cannot reach.
+  scr.under.append(
+    svg('rect', { x: scr.X(0), y: scr.Y(10), width: scr.X(1) - scr.X(0), height: scr.Y(HIGH) - scr.Y(10), fill: COL.power, 'fill-opacity': 0.13 }),
+    svg('rect', { x: scr.X(0), y: scr.Y(LOW), width: scr.X(1) - scr.X(0), height: scr.Y(0) - scr.Y(LOW), fill: COL.power, 'fill-opacity': 0.13 }));
+  scr.over.append(
+    LOOK.ink(scr.X(1) - 6, scr.Y(10) + 14, `above ${volts(HIGH)}, out of reach`, { anchor: 'end', color: deep('power'), edge: LOOK.paper[0] }),
+    LOOK.ink(scr.X(1) - 6, scr.Y(0) - 5, `below ${volts(LOW)}, out of reach`, { anchor: 'end', color: deep('power'), edge: LOOK.paper[0] }));
+  f.svg.append(sch.node, scr.node, LOOK.soft(190, 122, 'runs on 0 to 9 V', { anchor: 'middle' }), LOOK.ink(136, 95, 'in', { anchor: 'middle', color: LOOK.deep(IN) }), LOOK.ink(296, 52, 'out', { anchor: 'middle', color: deep('voltage') }));
   let guessed = false;
   /** Whether the guess's reply is still to be shown, on the first paint after locking in. */
   let fresh = false;
@@ -129,7 +148,7 @@ export const offsetFigure = figure(['centre'], (ctx, t) => {
 
   const paint = () => {
     const [vin, vout] = capture(parts, [(s) => s.v.p, (s) => s.v.out], { window: OFFSET_WINDOW, n: 240 });
-    scr.draw([{ volts: vout, colour: COL.current, label: 'out' }, { volts: vin, colour: '#5b9bd5', ghost: true }]);
+    scr.draw([{ volts: vout, colour: COL.voltage, label: 'out' }, { volts: vin, colour: IN, ghost: true, label: 'in' }]);
     const clipped = vin.some((v, k) => Math.abs(v - vout[k]) > 0.05);
     const top = Math.max(...vin);
     const bottom = Math.min(...vin);
@@ -154,13 +173,13 @@ export const offsetFigure = figure(['centre'], (ctx, t) => {
     }
     if (done) earned.replaceChildren(stars([
       { text: 'A 2.5 V swing with nothing cut off', got: true },
-      { text: 'Centred on half the supply, 4.5 V', got: !clipped && Math.abs(lift.volts - 4.5) < 0.01 },
+      { text: 'Centered on half the supply, 4.5 V', got: !clipped && Math.abs(lift.volts - 4.5) < 0.01 },
       { text: 'Found the biggest swing that fits: 3 V each way', got: best >= 3 },
     ]));
   };
   const steady = slider('Steady voltage', 0, 9, 0.25, 1, (x) => volts(x), (x) => { lift.volts = x; paint(); }, 'voltage');
   const swing = slider('Swing, each way', 0.5, 4, 0.25, 2, (x) => volts(x), (x) => { sig.wave!.amp = x; paint(); }, 'voltage');
-  steady.input.disabled = swing.input.disabled = true;
+  const knobs = el('div', { hidden: true }, steady.node, swing.node);
   const q = guess({
     question: 'What comes out?',
     options: ['The bottom of the wave is cut flat', 'The same wave, smaller', 'Nothing at all'],
@@ -172,11 +191,12 @@ export const offsetFigure = figure(['centre'], (ctx, t) => {
     ],
     onLock: () => {
       guessed = fresh = true;
-      steady.input.disabled = swing.input.disabled = false;
+      sch.cover({});
+      knobs.hidden = false;
       paint();
     },
   });
-  f.controls.append(q.node, steady.node, swing.node, earned);
+  f.controls.append(q.node, knobs, earned);
 
   let now = 0;
   animate(f.svg, ctx, (dt) => {
@@ -185,6 +205,7 @@ export const offsetFigure = figure(['centre'], (ctx, t) => {
     sch.show(solve(parts, { t: now }));
     scr.beam((now % OFFSET_WINDOW) / OFFSET_WINDOW);
   });
+  sch.cover({ dots: true });
   sch.show(solve(parts));
   paint();
   return f.node;

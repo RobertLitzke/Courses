@@ -2,10 +2,13 @@
 // size, and a dune that marches downwind leaves sloping layers behind it.
 
 import { svg } from 'didactics/dom';
-import { arrow, label, line, note, redraw, small } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { segmented } from 'didactics/ui';
-import { oneOf } from 'didactics/rng';
-import { choices, COL, figure, frame, lock, lockIn, player, slider, startRng, tellCard } from './kit';
+import { makeRng, oneOf } from 'didactics/rng';
+import { blend } from '../../../../models/diagram-art/src/tone';
+import { choices, COL, figure, lock, lockIn, player, slider, startRng, tellCard } from './kit';
+import { bed, INK, LOOK, SOFT } from './look';
+import { arrow, FILL, said } from './pieces';
 
 const W = 400;
 
@@ -42,39 +45,65 @@ const stateOf = (g: Grain, medium: 'water' | 'wind', speed: number): State => {
 
 const sayMm = (mm: number) => (mm < 0.01 ? `${mm * 1000} µm` : mm < 1 ? `${mm} mm` : `${mm} mm`);
 
+/** Where the grains that settle lie in the bed: the same places whatever the speed. */
+const BED_GRAINS = (() => {
+  const rng = makeRng(12);
+  return Array.from({ length: 330 }, () => ({ x: rng() * W, y: rng() ** 0.8, pick: rng(), k: 0.75 + rng() * 0.5 }));
+})();
+/** Size on the page grows with the log of the size, so clay and cobbles both show. */
+const across = (mm: number) => 1.8 + Math.log10(mm / 0.002) * 2.5;
+
+// What it is for: working out that a flow keeps the small grains moving and
+// drops the large ones, so its speed picks what the bed is made of. So the bed
+// under the flow is drawn from what a slowing flow drops at that speed.
 export const sortFigure = figure(['sand-bed'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const FLOOR = 142;
+  const END = 266;
+  const f = LOOK.frame(W, END, 4);
+  f.svg.setAttribute('aria-label', 'Six grains side by side in a flow from left to right: clay, silt, fine sand, coarse sand, gravel and a cobble. Each one is carried in the flow, rolls along the bed, or stays put, depending on the speed. Under them is the bed that builds up from the grains that stay.');
   const g = svg('g');
   f.svg.append(g);
   let medium: 'water' | 'wind' = 'water';
   let water = 0.5;
   let wind = 8;
-  const bed = 150;
   const paint = () => {
     const speed = medium === 'water' ? water : wind;
     const states = GRAINS.map((gr) => stateOf(gr, medium, speed));
-    const col = (i: number) => 40 + i * 64;
-    const fluid = medium === 'water' ? COL.water : COL.wind;
-    const parts: SVGElement[] = [
-      svg('rect', { x: 10, y: 30, width: 380, height: bed - 30, fill: fluid, opacity: medium === 'water' ? 0.16 : 0.08 }),
-      svg('rect', { x: 10, y: bed, width: 380, height: 8, fill: '#b9a68c' }),
-      small(14, 24, medium === 'water' ? 'River water' : 'Wind', { fill: fluid, bold: true }),
-      arrow(300, 20, 300 + Math.min(80, 10 + speed * (medium === 'water' ? 18 : 2.4)), 20, fluid, 2),
-      small(14, 46, 'carried in the flow', { soft: true }),
+    const col = (i: number) => 33 + i * 66.8;
+    const fluid = LOOK.deep(medium === 'water' ? COL.water : COL.wind);
+    // What a slowing flow drops at this speed: the smallest grains that stay. Bigger ones dropped out before they got here.
+    const stay = GRAINS.filter((_, i) => states[i] === 'stays');
+    const settled = stay.length === GRAINS.length || medium === 'wind' ? stay : stay.filter((x) => x === stay[0] || (stay[0].name === 'Fine sand' && x.name === 'Coarse sand'));
+    const pace = medium === 'water' ? 18 + Math.min(1, speed / 4) * 72 : 18 + (speed / 30) * 72;
+    const parts: (SVGElement | null)[] = [
+      svg('rect', { x: 0, y: 34, width: W, height: FLOOR - 34, fill: medium === 'water' ? FILL.water : blend(COL.wind, '#f6ecda', 0.82) }),
+      LOOK.ink(12, 24, medium === 'water' ? 'River' : 'Wind', { as: 'title' }),
+      speed > 0 ? arrow(66, 19, 66 + pace, 19, fluid, 3) : null,
+      speed > 0 ? LOOK.ink(76 + pace, 24, `${medium === 'water' ? speed.toFixed(2) : speed} m/s`, { color: fluid }) : null,
     ];
+    // The bed: grains of each size that settles, or bare rock when none does.
+    parts.push(svg('rect', { y: FLOOR, width: W, height: 48, fill: settled.length ? blend(settled[0].color, '#fff4dc', 0.35) : FILL.rock }));
+    if (settled.length) for (const p of BED_GRAINS) {
+      const gr = settled[Math.floor(p.pick * settled.length)];
+      const r = Math.min(7, across(gr.mm) * 0.62) * p.k;
+      parts.push(svg('circle', { cx: p.x.toFixed(1), cy: (FLOOR + r + p.y * (46 - 2 * r)).toFixed(1), r: r.toFixed(1), fill: gr.color, stroke: blend(gr.color, INK, 0.35), 'stroke-width': 0.6 }));
+    }
+    parts.push(line(0, FLOOR, W, FLOOR, INK, 1.6), svg('rect', { y: FLOOR + 48, width: W, height: END - FLOOR - 48, fill: LOOK.paper[1] }), line(0, FLOOR + 48, W, FLOOR + 48, INK, 0.8));
+    const made = !settled.length ? 'nothing settles' : settled.length === GRAINS.length ? 'mud, sand and stones' : settled[0].name === 'Fine sand' && medium === 'water' ? 'clean sand' : settled.map((x) => x.name.toLowerCase()).join(' and ');
+    const tag = `the bed here: ${made}`;
+    parts.push(svg('rect', { x: 8, y: FLOOR + 14, width: tag.length * 6.7 + 10, height: 20, rx: 4, fill: '#fff8ea', opacity: 0.92 }), LOOK.ink(14, FLOOR + 28, tag));
     GRAINS.forEach((gr, i) => {
       const x = col(i);
-      // Size on the page grows with the log of the size, so clay and cobbles both show.
-      const r = 1.5 + Math.log10(gr.mm / 0.002) * 2.6;
+      const r = across(gr.mm);
       const st = states[i];
-      const y = st === 'carried' ? 70 + (i % 2) * 18 : bed - r;
-      parts.push(svg('circle', { cx: x, cy: y, r, fill: gr.color, stroke: COL.ink, 'stroke-width': 0.6 }));
-      if (st === 'carried') parts.push(arrow(x + r + 2, y, x + r + 22, y, fluid, 1.5));
-      if (st === 'rolls') parts.push(arrow(x + r + 2, bed - 4, x + r + 18, bed - 4, COL.ink, 1.4));
+      const y = st === 'carried' ? 62 + (i % 2) * 24 : FLOOR - r - (st === 'rolls' ? 4 : 0);
+      if (st === 'rolls') parts.push(svg('path', { d: `M${x - 24},${FLOOR - r}q12,-16 24,-4`, fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-dasharray': '3 3' }));
+      parts.push(svg('circle', { cx: x, cy: y, r, fill: gr.color, stroke: INK, 'stroke-width': 1 }));
+      if (st !== 'stays') parts.push(arrow(x + r + 3, y, x + r + (st === 'carried' ? 28 : 17), y, st === 'carried' ? fluid : INK, st === 'carried' ? 2.4 : 1.8));
       parts.push(
-        note(x, bed + 38, gr.name, { anchor: 'middle', bold: true }),
-        small(x, bed + 50, sayMm(gr.mm), { anchor: 'middle', soft: true }),
-        small(x, bed + 64, st === 'stays' ? 'stays put' : st === 'rolls' ? 'rolls, hops' : 'carried off', { anchor: 'middle', fill: st === 'stays' ? COL.ink : st === 'rolls' ? COL.young : fluid, bold: st === 'stays' }),
+        ...gr.name.split(' ').reverse().map((word, k) => LOOK.ink(x, FLOOR + 81 - k * 14, word, { anchor: 'middle' })),
+        LOOK.soft(x, FLOOR + 97, sayMm(gr.mm), { anchor: 'middle' }),
+        LOOK.ink(x, FLOOR + 115, st === 'stays' ? 'settles' : st === 'rolls' ? 'rolls' : 'carried', { anchor: 'middle', color: st === 'carried' ? fluid : INK }),
       );
     });
     redraw(g, ...parts);
@@ -111,45 +140,51 @@ export const sortFigure = figure(['sand-bed'], (_ctx, t) => {
 const SLIP = Math.tan((32 * Math.PI) / 180);
 const STOSS = Math.tan((12 * Math.PI) / 180);
 
+const BASE = 178;
+const DUNE = 78;
+/** How much of each slope survives under the next dune's scour. */
+const KEPT = 40;
+
 /**
  * A dune crossing the drawing from upwind to downwind, laying slip-face beds
- * as it goes. `dir` is +1 for wind from the left. `time` 0 to 1.
+ * as it goes. `dir` is +1 for wind from the left. `time` 0 to 1. With `old`,
+ * only the beds it left, as they are found in the rock.
  */
-function duneScene(dir: 1 | -1, time: number, ghost: boolean): SVGElement[] {
-  const base = 190;
-  const H = 70;
-  const kept = 38; // how much of each slope survives under the next dune's scour
-  const run = 220;
-  // Everything is drawn for wind from the left, then mirrored.
-  const mirror = (x: number) => (dir === 1 ? x : W - x);
-  const toe0 = 150;
-  const toe = toe0 + run * time;
-  const crest = toe - H / SLIP;
-  const back = crest - H / STOSS;
-  const out: SVGElement[] = [];
-  if (!ghost) out.push(svg('polygon', { points: [[back, base], [crest, base - H], [toe, base]].map(([x, y]) => `${mirror(x)},${y}`).join(' '), fill: '#ecd29a', stroke: '#b9862f', 'stroke-width': 1 }));
-  // Slip-face beds left behind, cut off where the next dune's trough scoured them.
-  const step = 9;
-  for (let x = toe0; x <= toe - 4; x += step) {
-    out.push(line(mirror(x - kept / SLIP), base - kept, mirror(x), base, COL.fossil, 1.2));
+function duneScene(dir: 1 | -1, time: number, old: boolean): (SVGElement | null)[] {
+  // Everything is worked out for wind from the left, then mirrored.
+  const m = (x: number) => (dir === 1 ? x : W - x);
+  const flat = (p: [number, number][]) => p.map(([x, y]): [number, number] => [m(x), y]).sort((a, b) => a[0] - b[0]);
+  const toe0 = 140;
+  const toe = toe0 + 236 * time;
+  const crest = toe - DUNE / SLIP;
+  const out: (SVGElement | null)[] = [];
+  const SAND = '#ecd29a';
+  if (!old) {
+    const back: [number, number] = [crest - DUNE / STOSS, BASE];
+    out.push(svg('polygon', { points: said([[back[0], BASE], [crest, BASE - DUNE], [toe, BASE]].map(([x, y]) => [m(x), y] as const)), fill: SAND }),
+      svg('polyline', { points: said([back, [crest, BASE - DUNE], [toe, BASE]].map(([x, y]) => [m(x), y] as const)), fill: 'none', stroke: '#8d6a2a', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
   }
-  if (toe > toe0 + 4) {
-    out.push(line(mirror(toe0 - kept / SLIP), base - kept, mirror(Math.max(toe0, toe - H / SLIP * (kept / H))), base - kept, COL.ink, 1.6));
+  const cut = (x: number) => x - KEPT / SLIP;
+  out.push(svg('polygon', { points: said([[cut(toe0), BASE - KEPT], [cut(toe), BASE - KEPT], [toe, BASE], [toe0, BASE]].map(([x, y]) => [m(x), y] as const)), fill: '#cf9b52' }));
+  for (let x = toe0; x <= toe - 4; x += 11) out.push(line(m(cut(x)), BASE - KEPT, m(x), BASE, '#fff0d2', 2.6), line(m(cut(x)), BASE - KEPT, m(x), BASE, COL.fossil, 1.3));
+  if (toe > toe0 + 4) out.push(line(m(cut(toe0)), BASE - KEPT, m(cut(toe)), BASE - KEPT, INK, 1.6, old ? {} : { 'stroke-dasharray': '5 4' }));
+  out.push(bed(flat([[-10, BASE], [W + 10, BASE]]), [[-10, 222], [W + 10, 222]], '#c08d52', 6, 0.9), LOOK.ink(12, BASE + 26, old ? 'older sandstone' : 'older sand'));
+  if (!old) {
+    out.push(line(m(crest), BASE - DUNE, m(toe), BASE, '#fff4dc', 5.5), line(m(crest), BASE - DUNE, m(toe), BASE, COL.heat, 3));
+    const [sx, sy] = [m(crest + (toe - crest) * 0.32) + dir * 8, BASE - DUNE * 0.68];
+    out.push(LOOK.soft(m(crest), BASE - DUNE - 9, 'crest', { anchor: 'middle', color: INK }));
+    const room = dir === 1 ? W - sx > 92 : sx > 92;
+    if (room) out.push(LOOK.ink(sx, sy, 'slip face, 32°', { anchor: dir === 1 ? 'start' : 'end', color: LOOK.deep(COL.heat) }));
+    if (time > 0.3) out.push(LOOK.ink(m((cut(toe0) + cut(toe)) / 2), BASE - KEPT - 7, 'cut off here', { anchor: 'middle', edge: SAND }));
   }
-  const set = [[toe0 - kept / SLIP, base - kept], [Math.max(toe0, toe) - kept / SLIP, base - kept], [Math.max(toe0, toe), base], [toe0, base]];
-  out.splice(ghost ? 0 : 1, 0, svg('polygon', { points: set.map(([x, y]) => `${mirror(x)},${y}`).join(' '), fill: COL.sand, opacity: 0.35 }));
-  if (!ghost) {
-    // The slip face now, where the next bed is settling.
-    out.push(line(mirror(crest), base - H, mirror(toe), base, COL.heat, 2));
-    out.push(small(mirror(crest), base - H - 6, 'crest', { anchor: 'middle', soft: true }));
-    out.push(small(mirror((crest + toe) / 2 + 12), base - H / 2, 'slip face', { anchor: dir === 1 ? undefined : 'end', soft: true }));
-  }
-  out.unshift(svg('rect', { x: 0, y: base, width: W, height: 30, fill: '#d9c7a4' }));
   return out;
 }
 
+// What it is for: working out that sloping beds dip downwind, because each
+// was the slip face of a dune on the march.
 export const duneFigure = figure(['built'], (ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 220, 4);
+  f.svg.setAttribute('aria-label', 'A dune seen from the side. Sand is blown up its gentle back and slides down its steep front, the slip face. As the dune moves downwind it leaves a stack of sloping beds behind it, all sloping down the way the wind blows.');
   const g = svg('g');
   f.svg.append(g);
   let dir: 1 | -1 = 1;
@@ -161,11 +196,12 @@ export const duneFigure = figure(['built'], (ctx, t) => {
   const paint = () => {
     if (!open) {
       // The puzzle: a block of old beds, all sloping down the same way.
-      redraw(g, ...duneScene(was, 1, true), label(200, 60, 'Old sandstone: which way was the wind?', { anchor: 'middle', bold: true }));
+      redraw(g, ...duneScene(was, 1, true), LOOK.ink(12, 24, 'Old sandstone', { as: 'title' }), LOOK.ink(12, 44, 'Which way was the wind blowing?', { color: SOFT }),
+        LOOK.ink(W / 2, BASE - KEPT - 34, 'worn off flat', { anchor: 'middle' }), line(W / 2, BASE - KEPT - 28, W / 2, BASE - KEPT - 3, INK, 1.3));
       return;
     }
-    const windArrow = dir === 1 ? arrow(20, 30, 90, 30, COL.wind, 2.5) : arrow(380, 30, 310, 30, COL.wind, 2.5);
-    redraw(g, ...duneScene(dir, time, false), windArrow, note(dir === 1 ? 20 : 380, 22, 'wind', { anchor: dir === 1 ? undefined : 'end', fill: COL.wind, bold: true }));
+    const [from, to] = dir === 1 ? [62, 142] : [W - 62, W - 142];
+    redraw(g, ...duneScene(dir, time, false), LOOK.ink(dir === 1 ? 12 : W - 12, 28, 'Wind', { as: 'title', anchor: dir === 1 ? 'start' : 'end', color: LOOK.deep(COL.wind) }), arrow(from, 23, to, 23, LOOK.deep(COL.wind), 4));
     f.readout.textContent = time < 0.05
       ? 'Wind pushes sand up the gentle back of the dune. Move time on.'
       : `Sand blown over the crest slides down the steep slip face and settles there, in a sloping sheet. As the dune moves ${dir === 1 ? 'right' : 'left'}, it leaves a stack of these sheets behind, all sloping down ${dir === 1 ? 'to the right' : 'to the left'}: downwind.`;

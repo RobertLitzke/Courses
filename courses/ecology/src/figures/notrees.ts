@@ -3,10 +3,13 @@
 // where forest gives way to bunchgrass and sagebrush.
 
 import { svg } from 'didactics/dom';
-import { line, redraw, small } from 'didactics/draw';
-import { COL, figure, frame, slider } from './kit';
-
-const W = 400;
+import { redraw } from 'didactics/draw';
+import { stage } from '../../../../models/diagram-art/src/stage';
+import { words } from '../../../../models/diagram-art/src/type';
+import { block, chart, rule } from './chart';
+import { figure, frame, COL, slider } from './kit';
+import { LIT, LOOK } from './look';
+import { H, km2x, paintCrossing, rise, W } from './notrees-art';
 
 /** Yearly rain and snow along the line, cm, roughly: km east of Seattle, cm. */
 const RAIN: readonly [number, number][] = [[0, 95], [40, 150], [90, 250], [115, 130], [135, 55], [160, 24], [200, 19], [260, 22]];
@@ -49,34 +52,47 @@ export function forestEdge(wetter: number): number {
 
 const PLACES: readonly [number, string][] = [[0, 'Seattle'], [90, 'Snoqualmie Pass'], [165, 'Ellensburg'], [240, 'Moses Lake']];
 
+/**
+ * A marquee and a playground. What the reader should be able to work out: the
+ * edge of the forest is a line of rain. Clouds off the ocean drop most of it
+ * climbing the mountains; where the yearly total falls to about 45 cm the
+ * trees stop, so changing the rain slides the edge. The ground and the chart
+ * under it share one line of places.
+ */
 export const transectFigure = figure(['edge'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let wetter = 1;
+  const art = stage(W, H, (c) => paintCrossing(c, art, { key: String(wetter), rain: (km) => rainAt(km, wetter), height: heightAt, zone: (km) => zoneFor(rainAt(km, wetter), km > 90) }), 0.45);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const g = svg('g');
+  art.svg.append(g);
+  const { cream, pale } = LOOK;
   const tried = new Set<string>();
-  const X = (km: number) => 14 + (km / KM) * 372;
-  const Yh = (m: number) => 150 - (m / 1000) * 70;
-  const Yr = (cm: number) => 70 - (cm / 300) * 55;
+  const today = forestEdge(1);
+  const a = chart({ x: 34, y: 230, w: 352, h: 74, dusk: true, across: { from: 0, to: KM, marks: [] }, up: { from: 0, to: 400, marks: [0, 200, 400] } });
+  const line = (k: number) => Array.from({ length: KM / 2 + 1 }, (_, i) => [i * 2, rainAt(i * 2, k)] as const);
   const paint = () => {
-    const strips = Array.from({ length: KM / 2 }, (_, i) => {
-      const km = i * 2;
-      const z = zoneFor(rainAt(km, wetter), km > 90);
-      return svg('rect', { x: X(km), y: Yh(heightAt(km)) - 12, width: X(2) - X(0) + 0.4, height: 12, fill: ZONES[z].color });
-    });
-    const ground = Array.from({ length: KM / 2 + 1 }, (_, i) => `${X(i * 2).toFixed(1)},${Yh(heightAt(i * 2)).toFixed(1)}`);
-    const rain = Array.from({ length: KM / 2 + 1 }, (_, i) => `${X(i * 2).toFixed(1)},${Yr(rainAt(i * 2, wetter)).toFixed(1)}`);
+    art.paint();
     const edge = forestEdge(wetter);
+    const x = km2x(edge);
+    const dark = { edge: 'none', color: COL.ink };
+    const side = edge > 170 ? 'end' : 'start';
     redraw(g,
-      svg('polygon', { points: `${X(0)},${Yh(0) + 20} ${ground.join(' ')} ${X(KM)},${Yh(0) + 20}`, fill: '#d8ccb0' }),
-      ...strips,
-      svg('polyline', { points: rain.join(' '), fill: 'none', stroke: COL.water, 'stroke-width': 2 }),
-      small(X(0), 12, 'rain and snow a year (blue): 300 cm at the top', { fill: COL.water }),
-      line(X(edge), 20, X(edge), Yh(heightAt(edge)) - 12, COL.heat, 1.2, { 'stroke-dasharray': '3 3' }),
-      small(X(edge) + 3, 28, `forest ends: ${Math.round(rainAt(edge, wetter))} cm`, { fill: COL.heat }),
-      ...PLACES.map(([km, name]) => small(X(km), Yh(0) + 30, name, { anchor: km === 0 ? undefined : km > 200 ? 'end' : 'middle', soft: true })),
-      ...ZONES.map((z, i) => [svg('rect', { x: 14 + (i % 2) * 190, y: 196 + Math.floor(i / 2) * 14, width: 10, height: 8, fill: z.color }), small(28 + (i % 2) * 190, 204 + Math.floor(i / 2) * 14, z.name)]).flat(),
-      small(386, 12, 'A model', { anchor: 'end', soft: true }),
+      words(12, 22, 'West', { as: 'title', ...dark }), words(388, 22, 'East', { as: 'title', anchor: 'end', ...dark }),
+      ...PLACES.map(([km, name]) => words(km ? km2x(km) : 10, 206, name, { anchor: km ? 'middle' : 'start' })),
+      ...(edge === today ? [] : [rule(km2x(today), rise(heightAt(today)) - 46, km2x(today), 188, '#fffbe8', 1.4, '4 3')]),
+      rule(x, 62, x, 191, '#ffd9a0', 1.8), rule(x, 212, x, 304, '#ffd9a0', 1.8),
+      words(x + (side === 'end' ? -6 : 6), 60, 'forest ends', { anchor: side, ...dark }),
+      cream(34, 224, 'Rain and snow a year, cm', { color: LIT.water }),
+      ...a.ground,
+      ...(wetter === 1 ? [] : [a.curve(line(1), LIT.pale, 1.2, '3 3')]),
+      ...a.ridge(line(wetter), LIT.water, { fill: 0.4 }),
+      a.dot(edge, rainAt(edge, wetter), '#ffd9a0'),
+      cream(x + (side === 'end' ? -8 : 8), a.Y(rainAt(edge, wetter)) - 12, `${Math.round(rainAt(edge, wetter))} cm`, { anchor: side, color: '#ffd9a0' }),
+      pale(386, 224, wetter === 1 ? `${KM} km across` : 'dashes: today', { anchor: 'end' }),
+      ...ZONES.flatMap((z, i) => {
+        const [zx, zy] = [12 + (i % 2) * 190, 324 + Math.floor(i / 2) * 18];
+        return [block(zx, zy - 10, 12, 12, z.color, { rx: 2 }), pale(zx + 18, zy, z.name)];
+      }),
     );
     if (wetter < 0.8) tried.add('dry');
     if (wetter > 1.2) tried.add('wet');

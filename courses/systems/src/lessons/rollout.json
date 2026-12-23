@@ -66,8 +66,8 @@
         {
           "type": "interactive_diagram",
           "id": "rollout-stages",
-          "caption": "A release with a defect across a fleet of a million devices, sent all at once or in stages behind a health gate. The vertical axis shows affected devices on a logarithmic scale; the faint line shows the alternative strategy.",
-          "task": "Guess, then make the defect rarer until the first stage misses it",
+          "caption": "A release with a defect across a fleet of a million devices, sent all at once or in stages behind a health gate. Blue lights are updated devices and red ones are broken. The chart below uses a logarithmic scale; the dashed line shows what the other strategy would break.",
+          "task": "Send it in stages, then make the defect rarer until the first stage misses it",
           "goal": "subtle"
         },
         {

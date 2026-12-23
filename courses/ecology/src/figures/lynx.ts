@@ -2,10 +2,12 @@
 // Volterra's fish.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, player, run, slider, toggles, type Axes } from './kit';
+import { line, redraw } from 'didactics/draw';
+import { axes, COL, figure, guessFirst, player, run, slider, toggles, type Axes } from './kit';
 import { LOOK, ridge } from './look';
 import { crowd } from './silhouettes';
+import { block, deep, rule } from './chart';
+import { row } from './shapes';
 
 const W = 400;
 
@@ -136,33 +138,43 @@ export const averages = (fishing: number) => {
   return { prey: (0.8 + fishing) / cb, predators: Math.max(0, (a - fishing) / b) };
 };
 
+/**
+ * What the reader should be able to work out: nets that take both kinds alike
+ * leave more prey, because the predators lose their food as well as their
+ * lives. Each row of fish is a bar, long as the average number; the dashed
+ * line is where it stood with no fishing, and the split bar is what Volterra
+ * had to explain, the share of sharks landed.
+ */
 export const fishingFigure = figure(['fished'], (_ctx, t) => {
-  const f = frame(W, 230, 3);
+  const f = LOOK.frame(W, 262, 4);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let fishing = 0;
+  const X = (n: number) => 14 + n * 3.7;
+  const none = averages(0);
   const paint = () => {
-    const none = averages(0);
     const now = averages(fishing);
     const share = now.predators / (now.prey + now.predators);
-    const bar = (x: number, v: number, was: number, color: string, name: string) => {
-      const y = (n: number) => 186 - (n / 120) * 150;
-      return [
-        svg('rect', { x, y: y(v), width: 60, height: 186 - y(v), fill: color, opacity: 0.85 }),
-        line(x - 6, y(was), x + 66, y(was), COL.ink, 1.2, { 'stroke-dasharray': '3 3' }),
-        label(x + 30, 202, name, { anchor: 'middle', bold: true }),
-        small(x + 30, y(v) - 6, `${Math.round(v)} thousand`, { anchor: 'middle' }),
-      ];
-    };
+    const cut = 14 + 370 * (1 - share);
+    const band = (y: number, name: string, v: number, was: number, shapeOf: 'fish' | 'shark', color: string) => [
+      ink(14, y, `${name}: ${Math.round(v)} thousand`, { color: deep(color) }),
+      block(14, y + 10, 370, 32, '#ffffff', { opacity: 0.4 }),
+      ...row(shapeOf, 14, y + 26, v, 10, 33, 37, color),
+      rule(X(was), y + 6, X(was), y + 46, LOOK.color.ink, 1.4, '4 3'),
+      ...(fishing ? [soft(X(was) + 6, v > was ? y + 4 : y + 30, 'with no fishing')] : []),
+    ];
     redraw(g,
-      line(30, 186, 290, 186, COL.ink, 1.2),
-      ...bar(60, now.prey, none.prey, COL.prey, 'Prey fish'),
-      ...bar(190, now.predators, none.predators, COL.predator, 'Sharks and rays'),
-      note(30, 20, 'Average numbers over a cycle (model)', { bold: true }),
-      small(30, 34, 'Dashed: with no fishing.', { soft: true }),
-      note(300, 80, 'Sharks and rays', { fill: COL.predator }),
-      note(300, 93, 'in the catch:', { fill: COL.predator }),
-      label(300, 116, `${Math.round(share * 100)}%`, { bold: true, fill: COL.predator }),
+      soft(14, 18, 'Average over a cycle. One drawn = 10 thousand.'),
+      ...band(44, 'Prey fish', now.prey, none.prey, 'fish', COL.prey),
+      ...band(114, 'Sharks and rays', now.predators, none.predators, 'shark', COL.predator),
+      ...[0, 25, 50, 75, 100].flatMap((n) => [rule(X(n), 164, X(n), 169, LOOK.color.ink, 1.2), soft(X(n), 183, n === 100 ? '100 thousand' : String(n), { anchor: n === 100 ? 'end' : n ? 'middle' : 'start' })]),
+      rule(14, 164, 384, 164, LOOK.color.ink, 1.3),
+      ink(14, 212, 'What the nets bring up'),
+      block(14, 220, cut - 14, 18, COL.prey), block(cut, 220, 384 - cut, 18, COL.predator),
+      ink(384, 212, `${Math.round(share * 100)}% sharks and rays`, { anchor: 'end', color: deep(COL.predator) }),
+      ...(fishing ? [rule(14 + 370 * (1 - none.predators / (none.prey + none.predators)), 216, 14 + 370 * (1 - none.predators / (none.prey + none.predators)), 242, LOOK.color.ink, 1.4, '4 3')] : []),
+      soft(14, 254, 'prey fish'),
     );
     if (!open()) return;
     f.readout.textContent = fishing === 0

@@ -88,7 +88,7 @@
         {
           "type": "interactive_diagram",
           "id": "lake-level",
-          "caption": "A crater lake with no outlet through a drought. The strip at the bottom is its mud, darker where the water was richer in heavy oxygen.",
+          "caption": "A crater lake with no outlet through a drought. Below it, the lake's level year by year, and a strip of its mud, darker where the water was richer in heavy oxygen.",
           "task": "Set a drought long enough for trees to grow on the lake floor, then play on until the water drowns them",
           "goal": "drowned",
           "aspect_ratio": 1.6

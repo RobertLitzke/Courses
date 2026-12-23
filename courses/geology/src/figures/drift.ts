@@ -4,11 +4,11 @@
 // match across the join.
 
 import { svg } from 'didactics/dom';
-import { label, redraw, small, still } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { segmented } from 'didactics/ui';
 import data from '../data/atlantic.json';
-import { COL, figure, frame, guessFirst, player, rgbOf, slider } from './kit';
-import { PALEOMAP_CREDIT, drawn, globeView, km, lonLat, onPlateModel, rotate, rotationAt, xyz as xyzP, type V3 as V3P } from './paleomap';
+import { COL, figure, guessFirst, player, rgbOf, slider } from './kit';
+import { INK, LOOK } from './look';
 
 type LL = [number, number];
 type V3 = [number, number, number];
@@ -71,8 +71,21 @@ function gap(sa: V3[], af: V3[]): number {
   return d[Math.floor(d.length / 2)];
 }
 
+const OCEAN = '#dbe7ea';
+const GROUND = '#dcc9a2';
+/** The names of the two continents, over the drawing. */
+const named = (x: number, y: number, text: string) => LOOK.ink(Math.max(68, x), y, text, { as: 'title', anchor: 'middle', edge: GROUND });
+/** Africa's north coast, roughly, which the depth line's data leaves out. */
+const NORTH = ([[-6, 36], [10, 37.2], [11, 33.5], [20, 31], [32, 31.4], [36, 26], [38.5, 19], [43, 12.5]] as LL[]).map(xyz);
+const AF_SHELF = outline('af', 'shelf');
+/** A continent as an even wash, without its outline (which is cut at the edge of the data). */
+const wash = (pts: V3[]) => svg('polygon', { points: [...pts, ...(pts === AF_SHELF ? NORTH : [])].map(project).filter((p) => p[2]).map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' '), fill: GROUND });
+const stroke = (d: string, color: string, width: number, dash = '') => svg('path', { d, fill: 'none', stroke: color, 'stroke-width': width, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', ...(dash ? { 'stroke-dasharray': dash } : {}) });
+/** The edge that is being fitted, over a pale rim so it shows on land and sea. */
+const edgeLine = (pts: V3[], color: string) => [stroke(path(pts), '#fffaf0', 4.6), stroke(path(pts), color, 2.4)];
+
 function graticule(): SVGElement[] {
-  const out: SVGElement[] = [svg('circle', { cx: W / 2, cy: H / 2, r: R, fill: '#dfeaf0' })];
+  const out: SVGElement[] = [svg('circle', { cx: W / 2, cy: H / 2, r: R, fill: OCEAN })];
   for (let lon = -90; lon <= 60; lon += 30) {
     const pts: V3[] = [];
     for (let lat = -80; lat <= 80; lat += 4) pts.push(xyz([lon, lat]));
@@ -86,30 +99,45 @@ function graticule(): SVGElement[] {
   return out;
 }
 
+// What it is for: seeing that the edges of the shelves fit much better than the
+// coastlines do. So the two facing edges are the strong lines, and the gap each
+// outline is left with stays on the drawing to be compared.
 export const fitFigure = figure(['fitted'], (_ctx, t) => {
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, H + 62, 4);
+  f.svg.setAttribute('aria-label', 'A globe centered on the South Atlantic, with South America on the left and Africa on the right. As the ocean closes, South America swings across until its Atlantic edge meets Africa’s.');
   const g = svg('g');
   f.svg.append(g);
   let close = 0;
   let edge: Edge = 'coast';
+  const left: Partial<Record<Edge, number>> = {};
+  const [SA, AF] = [LOOK.deep(COL.heat), LOOK.deep(COL.water)];
   const paint = () => {
     const deg = (close / 100) * ANGLE;
     const sa = outline('sa', edge).map((v) => turn(v, POLE, deg));
-    const af = outline('af', edge);
-    const g2 = gap(fitIdx('sa', edge).map((i) => sa[i]), fitIdx('af', edge).map((i) => af[i]));
-    const color = edge === 'shelf' ? COL.water : COL.ink;
-    const [lx, ly] = project(turn(xyz([-58, -12]), POLE, deg));
+    const af = edge === 'shelf' ? AF_SHELF : outline('af', 'coast');
+    const [e1, e2] = [fitIdx('sa', edge).map((i) => sa[i]), fitIdx('af', edge).map((i) => af[i])];
+    const apart = Math.round(gap(e1, e2) / 10) * 10;
+    if (close >= 97) left[edge] = apart;
+    const [lx, ly] = project(turn(xyz([-58, -9]), POLE, deg));
+    const row = (y: number, e: Edge, name: string) => {
+      const km = left[e];
+      return [
+        LOOK.soft(12, y, name, { color: e === edge ? INK : LOOK.color.soft }),
+        km === undefined ? LOOK.soft(102, y, 'not closed yet') : svg('rect', { x: 102, y: y - 9, width: km / 5.2, height: 10, rx: 1.5, fill: COL.old }),
+        km === undefined ? null : LOOK.ink(108 + km / 5.2, y, `${km} km`, { color: LOOK.deep(COL.old) }),
+      ];
+    };
     redraw(g,
-      ...graticule(),
-      svg('path', { d: path(af), fill: 'none', stroke: color, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }),
-      svg('path', { d: path(sa), fill: 'none', stroke: COL.heat, 'stroke-width': 1.7, 'stroke-linejoin': 'round' }),
-      label(project(xyz([20, 5]))[0], project(xyz([20, 5]))[1], 'Africa', { bold: true, anchor: 'middle', halo: '#dfeaf0' }),
-      label(lx, ly, 'South America', { bold: true, anchor: 'middle', fill: COL.heat, halo: '#dfeaf0' }),
-      small(8, H - 8, edge === 'shelf' ? 'Edge of the continental shelf (1000 m deep)' : 'Coastline (sea level)', { bold: true, fill: color }),
+      ...graticule(), wash(af), wash(sa),
+      stroke(path(af), LOOK.color.soft, 1), edge === 'shelf' ? stroke(path(NORTH), LOOK.color.soft, 1) : null, stroke(path(sa), LOOK.color.soft, 1),
+      ...edgeLine(e2, AF), ...edgeLine(e1, SA),
+      named(project(xyz([20, 6]))[0], project(xyz([20, 6]))[1], 'Africa'), named(lx, ly, 'South America'),
+      svg('rect', { y: H, width: W, height: 62, fill: LOOK.paper[1] }), svg('path', { d: `M0,${H}H${W}`, stroke: INK, 'stroke-width': 1.2 }),
+      LOOK.ink(12, H + 19, 'typical gap or overlap once closed'), ...row(H + 36, 'coast', 'coastlines'), ...row(H + 53, 'shelf', 'shelf edges'),
     );
     f.readout.textContent = close < 2
       ? `The continents where they are now, ${edge === 'shelf' ? 'drawn by the edges of their shelves' : 'drawn by their coastlines'}.`
-      : `South America turned ${Math.round(deg)}° about a pole near the Azores. Along the Atlantic edges, the typical gap or overlap is now about ${Math.round(g2 / 10) * 10} km.${close >= 97 ? (edge === 'shelf' ? ' This is Bullard’s 1965 fit: the shelf edges meet closely along most of their length.' : ' The coastlines meet only roughly. Switch to the shelf edges.') : ''}`;
+      : `South America turned ${Math.round(deg)}° about a pole near the Azores. Along the Atlantic edges, the typical gap or overlap is now about ${apart} km.${close >= 97 ? (edge === 'shelf' ? ' This is Bullard’s 1965 fit: the shelf edges meet closely along most of their length.' : ' The coastlines meet only roughly. Switch to the shelf edges.') : ''}`;
     if (close >= 97 && edge === 'shelf' && t.goal === 'fitted') t.done();
   };
   const move = slider('Close the Atlantic', 0, 100, 1, 0, (v) => `${v}%`, (v) => { close = v; paint(); }, 'heat');
@@ -133,26 +161,26 @@ export const fitFigure = figure(['fitted'], (_ctx, t) => {
 // ---- The fitted pair, with what matches across the join ---------------------------------
 
 export const gondwanaStill = () => {
-  const { node, svg: s } = still(W, H);
+  const { node, svg: s } = LOOK.still(W, H);
   const sa = outline('sa', 'shelf').map((v) => turn(v, POLE, ANGLE));
-  const af = outline('af', 'shelf');
+  const af = AF_SHELF;
   const at = (p: LL, onSA: boolean) => project(onSA ? turn(xyz(p), POLE, ANGLE) : xyz(p));
   const patch = (p: LL, onSA: boolean, rx: number, ry: number, fill: string) => {
     const [x, y] = at(p, onSA);
-    return svg('ellipse', { cx: x, cy: y, rx, ry, fill, opacity: 0.55 });
+    return svg('ellipse', { cx: x, cy: y, rx, ry, fill, 'fill-opacity': 0.72 });
   };
-  const [mx, my] = at([-51, -29], true);
-  const [gx, gy] = at([-45, -3], true);
+  const spot = (p: LL, onSA: boolean, dx = 0, dy = 0): [number, number] => { const [x, y] = at(p, onSA); return [x + dx, y + dy]; };
+  const [FOSSIL, OLD] = [LOOK.deep(COL.fossil), LOOK.deep(COL.old)];
   s.append(
-    ...graticule(),
+    ...graticule(), wash(af), wash(sa),
     patch([-51, -27], true, 16, 22, COL.fossil), patch([17, -25], false, 14, 22, COL.fossil),
     patch([-45, -3], true, 12, 9, COL.old), patch([-2, 7], false, 18, 10, COL.old),
-    svg('path', { d: path(af), fill: 'none', stroke: COL.water, 'stroke-width': 1.5 }),
-    svg('path', { d: path(sa), fill: 'none', stroke: COL.heat, 'stroke-width': 1.6 }),
-    label(...(at([22, 2], false).slice(0, 2) as [number, number]), 'Africa', { bold: true, anchor: 'middle', halo: '#dfeaf0' }),
-    label(...(at([-60, -10], true).slice(0, 2) as [number, number]), 'South America', { bold: true, anchor: 'middle', fill: COL.heat, halo: '#dfeaf0' }),
-    small(mx - 30, my + 34, 'Mesosaurus', { bold: true, fill: COL.fossil, halo: '#dfeaf0', anchor: 'middle' }),
-    small(gx - 40, gy - 14, '2-billion-year-old rocks', { bold: true, fill: COL.old, halo: '#dfeaf0', anchor: 'middle' }),
+    stroke(path(af), INK, 1.2), stroke(path(NORTH), INK, 1.2), stroke(path(sa), INK, 1.2),
+    ...edgeLine(fitIdx('sa', 'shelf').map((i) => sa[i]), LOOK.deep(COL.heat)),
+    named(...spot([24, 3], false), 'Africa'), named(...spot([-60, -8], true), 'South America'),
+    LOOK.ink(130, 46, 'rocks 2 billion', { anchor: 'end', color: OLD }), ...LOOK.tag(spot([-2, 7], false, -6, -4), [130, 61], 'years old', [], { color: OLD, anchor: 'end' }),
+    ...LOOK.tag(spot([17, -25], false, 9, 6), [312, 232], 'fossil', ['Mesosaurus'], { color: FOSSIL }),
+    LOOK.ink(12, H - 12, 'red: the join', { color: LOOK.deep(COL.heat) }),
   );
   s.setAttribute('aria-label', 'South America fitted against Africa by the edges of their continental shelves. Fossils of the freshwater reptile Mesosaurus are found in southern Brazil and in southwestern Africa, on either side of the join; two-billion-year-old rocks near São Luís in Brazil continue into Ghana.');
   return { node };
@@ -186,15 +214,18 @@ function shape(pts: V3[]): string {
   }).join('') + 'Z';
 }
 
+// What it is for: seeing that new floor is made in the middle and carried off
+// both ways, so its age runs in matching bands out to the continents.
 export const openingFigure = figure(['opened'], (ctx, t) => {
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, H + 46, 4);
+  f.svg.setAttribute('aria-label', 'A globe centered on the South Atlantic. South America and Africa start joined. An ocean opens between them, its floor in bands of color by age, youngest along the ridge in the middle and oldest against both continents.');
   const g = svg('g');
   f.svg.append(g);
   const START = 150;
   let pos = 0;
   const saEdge = fitIdx('sa', 'shelf').map((i) => outline('sa', 'shelf')[i]);
   const saAll = outline('sa', 'shelf');
-  const afAll = outline('af', 'shelf');
+  const afAll = AF_SHELF;
   const afEdge = fitIdx('af', 'shelf').map((i) => afAll[i]);
   /** An isochron: the ridge `age` million years ago, as it sits now on Africa's side or on South America's. */
   const iso = (age: number, now: number, side: 'af' | 'sa') => {
@@ -204,7 +235,8 @@ export const openingFigure = figure(['opened'], (ctx, t) => {
   const paint = () => {
     const ma = START - pos;
     const now = Math.min(OPENED, ma);
-    const parts: SVGElement[] = [...graticule()];
+    const sa = saAll.map((v) => turn(v, POLE, turnAt(now)));
+    const parts: SVGElement[] = [...graticule(), wash(afAll), wash(sa)];
     const STEP = 5;
     if (ma < OPENED) {
       for (let a = OPENED; a > now; a -= STEP) {
@@ -216,25 +248,21 @@ export const openingFigure = figure(['opened'], (ctx, t) => {
           parts.push(svg('path', { d: shape([...p, ...q.reverse()]), fill, stroke: fill, 'stroke-width': 0.4 }));
         }
       }
-      parts.push(svg('path', { d: path(iso(now, now, 'af')), fill: 'none', stroke: COL.ink, 'stroke-width': 1.2, 'stroke-dasharray': '4 2' }));
+      const ridge = path(iso(now, now, 'af'));
+      parts.push(stroke(ridge, '#fff4dc', 4), stroke(ridge, INK, 1.8, '5 3'));
     }
-    const sa = saAll.map((v) => turn(v, POLE, turnAt(now)));
     parts.push(
-      svg('path', { d: path(afAll), fill: 'none', stroke: COL.ink, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }),
-      svg('path', { d: path(sa), fill: 'none', stroke: COL.ink, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }),
-      label(project(xyz([20, 5]))[0], project(xyz([20, 5]))[1], 'Africa', { bold: true, anchor: 'middle', halo: '#dfeaf0' }),
-      label(...(project(turn(xyz([-58, -12]), POLE, turnAt(now))).slice(0, 2) as [number, number]), 'South America', { bold: true, anchor: 'middle', halo: '#dfeaf0' }),
-      label(W - 8, 18, ma < 0.5 ? 'Today' : `${Math.round(ma)} million years ago`, { anchor: 'end', bold: true }),
+      stroke(path(afAll), INK, 1.3), stroke(path(NORTH), INK, 1.3), stroke(path(sa), INK, 1.3),
+      named(project(xyz([22, 5]))[0], project(xyz([22, 5]))[1], 'Africa'),
+      named(...(project(turn(xyz([-58, -12]), POLE, turnAt(now))).slice(0, 2) as [number, number]), 'South America'),
+      LOOK.ink(W - 10, 24, ma < 0.5 ? 'Today' : `${Math.round(ma)} million`, { as: 'title', anchor: 'end' }),
+      ma < 0.5 ? svg('g') : LOOK.ink(W - 10, 40, 'years ago', { anchor: 'end' }),
     );
-    // The key: age of the ocean floor.
-    const kx = 10;
-    const ky = 24;
-    for (let a = 0; a < OPENED; a += 5) parts.push(svg('rect', { x: kx + (a / OPENED) * 120, y: ky, width: 120 / 26 + 0.3, height: 8, fill: ageColor(a + 2.5) }));
-    parts.push(
-      small(kx, ky - 4, 'Age of the ocean floor', { bold: true }),
-      small(kx, ky + 19, 'new', { soft: true }),
-      small(kx + 120, ky + 19, `${OPENED} Myr`, { anchor: 'end', soft: true }),
-    );
+    // The key: age of the ocean floor, as old as it can be by now.
+    const [kx, ky, kw] = [176, H + 12, 208];
+    parts.push(svg('rect', { y: H, width: W, height: 46, fill: LOOK.paper[1] }), svg('path', { d: `M0,${H}H${W}`, stroke: INK, 'stroke-width': 1.2 }));
+    for (let a = 0; a < OPENED; a += 5) parts.push(svg('rect', { x: kx + (a / OPENED) * kw, y: ky, width: kw / 26 + 0.3, height: 10, fill: ageColor(a + 2.5) }));
+    parts.push(LOOK.ink(12, ky + 9, 'age of the ocean floor'), LOOK.soft(kx, ky + 26, 'new'), LOOK.soft(kx + kw, ky + 26, `${OPENED} million years`, { anchor: 'end' }));
     redraw(g, ...parts);
     const width = gap(saEdge.map((v) => turn(v, POLE, turnAt(now))), afEdge);
     f.readout.textContent = ma > OPENED + 0.5
@@ -248,138 +276,4 @@ export const openingFigure = figure(['opened'], (ctx, t) => {
   f.controls.append(player(ts, ctx, { seconds: 15 }).node, ts.node);
   paint();
   return f.node;
-});
-
-// ---- The ice of Gondwana: scratches that point to one hub (lesson 9) ------------------------
-
-/** Places with 300-million-year-old glacial beds on scratched bedrock: present longitude, latitude, and PALEOMAP plate. */
-export const ICE_SITES: { name: string; lon: number; lat: number; p: number }[] = [
-  { name: 'South Africa', lon: 30.5, lat: -29.5, p: 701 },
-  { name: 'Namibia', lon: 14, lat: -19, p: 701 },
-  { name: 'Brazil', lon: -50, lat: -25, p: 201 },
-  { name: 'India', lon: 85.2, lat: 21, p: 501 },
-  { name: 'Western Australia', lon: 115.5, lat: -29, p: 801 },
-  { name: 'Victoria', lon: 144.4, lat: -37.7, p: 801 },
-  { name: 'Antarctica', lon: -60, lat: -84, p: 802 },
-];
-/** When the ice spread, million years ago. */
-export const ICE_AGE = 300;
-
-type Quat = [number, number, number, number];
-const conj = ([w, x, y, z]: Quat): Quat => [w, -x, -y, -z];
-const unit = (v: number[]): V3P => {
-  const n = Math.hypot(...v) || 1;
-  return [v[0] / n, v[1] / n, v[2] / n];
-};
-/** Along the great circle from a to b, fraction k. */
-function slerp(a: V3P, b: V3P, k: number): V3P {
-  const d = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
-  if (d < 1e-9) return a;
-  const s0 = Math.sin((1 - k) * d) / Math.sin(d);
-  const s1 = Math.sin(k * d) / Math.sin(d);
-  return unit([0, 1, 2].map((i) => a[i] * s0 + b[i] * s1));
-}
-
-/**
- * Each site's scratches, as present-day points on its plate: the line back up
- * the ice flow (toward the ice centre of 300 million years ago) and the arrow
- * of flow, outward. Simplified: the directions are drawn radiating from one
- * centre, as the measured scratches roughly do. Worked out from the plate
- * model the first time it is asked for (the model is fetched, paleomap.ts).
- */
-type IceSite = (typeof ICE_SITES)[number] & { up: V3P[]; ahead: V3P; site: V3P };
-let ICE_: IceSite[] | undefined;
-const ice = (): IceSite[] => (ICE_ ??= (() => {
-  const then = ICE_SITES.map((s) => rotate(rotationAt(s.p, ICE_AGE), xyzP(s.lon, s.lat)));
-  const hub = unit([0, 1, 2].map((i) => then.reduce((sum, v) => sum + v[i], 0)));
-  return ICE_SITES.map((s, i) => {
-    const back = conj(rotationAt(s.p, ICE_AGE));
-    const up: V3P[] = [];
-    for (let k = 0; k <= 1.0001; k += 0.05) up.push(rotate(back, slerp(then[i], hub, k)));
-    // The arrow: 8 degrees onward, away from the hub.
-    const d = Math.acos(Math.max(-1, Math.min(1, then[i][0] * hub[0] + then[i][1] * hub[1] + then[i][2] * hub[2])));
-    const ahead = rotate(back, slerp(hub, then[i], (d + (8 * Math.PI) / 180) / d));
-    return { ...s, up, ahead, site: xyzP(s.lon, s.lat) };
-  });
-})());
-
-/** How far apart the ends of the lines drawn back up the ice flow lie, `ma` million years ago: mean km from their middle. */
-export function iceSpread(ma: number): number {
-  const ends = ice().map((s) => rotate(rotationAt(s.p, ma), s.up[s.up.length - 1]));
-  const mid = unit([0, 1, 2].map((i) => ends.reduce((sum, v) => sum + v[i], 0)));
-  return ends.reduce((sum, v) => sum + km(v, mid), 0) / ends.length;
-}
-
-export const gondwanaIceFigure = figure(['hub'], (ctx, t) => {
-  const f = frame(W, H, 3);
-  return onPlateModel(t, f, () => {
-    const g = svg('g');
-    f.svg.append(g);
-    let ma = 0;
-    const paint = () => {
-      const now = ice().map((s) => ({ ...s, q: rotationAt(s.p, ma) }));
-      const centre = unit([0, 1, 2].map((i) => now.reduce((sum, s) => sum + rotate(s.q, s.site)[i], 0)));
-      const view = globeView(W / 2, H / 2, 140, centre);
-      const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.paper }), svg('circle', { cx: W / 2, cy: H / 2, r: 140, fill: '#dfeaf0' })];
-      for (let lat = -75; lat <= 75; lat += 15) {
-        const ps: [number, number, boolean][] = [];
-        for (let lon = -180; lon <= 180; lon += 3) ps.push(view.at(xyzP(lon, lat)));
-        let d = '';
-        ps.forEach(([x, y, front], i) => { if (front) d += `${i && ps[i - 1][2] ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`; });
-        parts.push(svg('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 0.8 }));
-      }
-      const land = drawn(view.rings, ma);
-      parts.push(
-        svg('path', { d: land.shelf, fill: '#e9dfc9' }),
-        svg('path', { d: land.land, fill: '#bfa982', stroke: COL.ink, 'stroke-width': 0.4, 'stroke-opacity': 0.5 }),
-      );
-      const pole = view.at(xyzP(0, -90));
-      if (pole[2]) parts.push(svg('circle', { cx: pole[0], cy: pole[1], r: 2.2, fill: 'none', stroke: COL.ink, 'stroke-width': 1 }), small(pole[0] + 5, pole[1] + 12, 'South Pole', { bold: true, halo: '#fff' }));
-      for (const s of now) {
-        const up = s.up.map((v) => view.at(rotate(s.q, v)));
-        const [x0, y0, f0] = up[0];
-        const [x1, y1, f1] = view.at(rotate(s.q, s.ahead));
-        if (!f0) continue;
-        let d = '';
-        up.forEach(([x, y, front], i) => { if (front) d += `${i && up[i - 1][2] ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`; });
-        parts.push(svg('path', { d, fill: 'none', stroke: COL.water, 'stroke-width': 1.1, 'stroke-dasharray': '3 3' }));
-        if (f1) {
-          const a = Math.atan2(y1 - y0, x1 - x0);
-          parts.push(
-            svg('line', { x1: x0, y1: y0, x2: x1, y2: y1, stroke: COL.water, 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
-            svg('path', { d: `M${x1 + 5 * Math.cos(a)},${y1 + 5 * Math.sin(a)}L${x1 + 5 * Math.cos(a + 2.3)},${y1 + 5 * Math.sin(a + 2.3)}L${x1 + 5 * Math.cos(a - 2.3)},${y1 + 5 * Math.sin(a - 2.3)}Z`, fill: COL.water }),
-          );
-        }
-        parts.push(svg('circle', { cx: x0, cy: y0, r: 2.4, fill: COL.ink }));
-        if (ma < 1) parts.push(small(x0 + (x0 > W / 2 ? -5 : 5), y0 - 5, s.name, { anchor: x0 > W / 2 ? 'end' : undefined, halo: '#fff' }));
-      }
-      parts.push(label(W - 8, 18, ma < 1 ? 'Today' : `${Math.round(ma)} million years ago`, { anchor: 'end', bold: true }));
-      redraw(g, ...parts);
-      const spread = iceSpread(ma);
-      const lat = lonLat(centre)[1];
-      f.readout.textContent = ma < 1
-        ? `Today: arrows show which way the ice moved at each site, judged from the scratches; dashed lines run back up the flow. They point every which way, some from the open ocean, and their far ends lie about ${Math.round(spread / 100) * 100} km apart on average.`
-        : ma >= ICE_AGE - 3
-          ? `${ICE_AGE} million years ago the southern continents sit together over the South Pole, and every dashed line ends at the same spot: one ice sheet, spreading outward like spokes from a hub.`
-          : `${Math.round(ma)} million years ago, the middle of the scratched ground lay at ${Math.abs(Math.round(lat))}°${lat < 0 ? 'S' : 'N'}. The far ends of the dashed lines are about ${Math.round(spread / 100) * 100} km apart on average.`;
-      if (ma >= ICE_AGE - 3 && t.goal === 'hub') t.done();
-    };
-    const ts = slider('Back in time', 0, ICE_AGE, 1, 0, (v) => (v < 1 ? 'today' : `${v} million years ago`), (v) => { ma = v; paint(); }, 'water');
-    f.controls.append(player(ts, ctx, { seconds: 10 }).node, ts.node);
-    const credit = document.createElement('p');
-    credit.className = 'map-credit';
-    credit.textContent = PALEOMAP_CREDIT;
-    f.node.append(credit);
-    paint();
-    guessFirst(t, f, {
-      ask: 'Today the ice scratches in Africa, India, Australia and South America point every which way. Run the continents back 300 million years. What will the arrows do? Guess first.',
-      options: ['Still point every which way', 'All point the same way, like a wind', 'Spread out from one centre'],
-      answer: 2, reveal: 'done',
-      sliders: [ts],
-      after: (guess) => {
-        paint();
-        f.readout.textContent = `You guessed ${['every which way', 'all the same way', 'out from one centre'][guess]}. Play the continents back to ${ICE_AGE} million years ago.`;
-      },
-    });
-  });
 });

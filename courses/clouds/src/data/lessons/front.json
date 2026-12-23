@@ -150,7 +150,7 @@
         {
           "type": "diagram",
           "id": "twoFronts",
-          "caption": "A warm front and a cold front drawn to the same vertical scale."
+          "caption": "A warm front and a cold front drawn to the same scale."
         },
         {
           "type": "text",
@@ -306,7 +306,7 @@
         {
           "type": "diagram",
           "id": "stormRadar",
-          "caption": "Vertical radar slices through a single-cell thunderstorm across its developing, mature, and dissipating stages. White outlines show the visible cloud; colours show radar reflectivity."
+          "caption": "Vertical radar slices through a single-cell thunderstorm across its developing, mature, and dissipating stages. The painted cloud is what the eye sees; colors show radar reflectivity."
         },
         {
           "type": "key_ideas",

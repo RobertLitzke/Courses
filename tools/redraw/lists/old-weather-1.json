@@ -1,0 +1,121 @@
+{
+  "title": "Old weather in the rocks",
+  "intro": "A bridge has no look of its own: each figure takes the look of the course its subject comes from.",
+  "items": [
+    {
+      "course": "old-weather",
+      "lesson": "fossil-dunes",
+      "id": "rose",
+      "title": "Measuring cross-beds",
+      "purpose": "Work out why one cross-bed cannot give the wind and why the average of many can: single dips scatter over a wide fan, and the average settles close to where the wind was going.",
+      "now": "A compass rose beside a slab of cross-beds: each reading lands on the rose, the average turns with it, and the true wind is dashed.",
+      "states": [
+        "click('Measure 10 more')",
+        "click('Measure 10 more');click('Measure 10 more');click('Measure 10 more')",
+        "click('Straight crests');click('Measure 10 more');click('Measure 10 more');click('Measure 10 more')"
+      ]
+    },
+    {
+      "course": "old-weather",
+      "lesson": "fossil-dunes",
+      "id": "wind-belts",
+      "title": "The wind belts",
+      "purpose": "Read a latitude from a steady wind: northeast means the trades, between the equator and 30°, and west means beyond 30°.",
+      "now": "The globe’s wind belts with air rising and sinking, and Wyoming marked where it lies today.",
+      "states": []
+    },
+    {
+      "course": "old-weather",
+      "lesson": "fossil-dunes",
+      "id": "dip-needle",
+      "title": "A needle that dips",
+      "purpose": "See that the dip of a compass needle grows from level at the equator to straight down at the pole, so a dip locked in rock gives a latitude.",
+      "now": "A tilted needle over a slab of rock, with the latitude it gives.",
+      "states": []
+    },
+    {
+      "course": "old-weather",
+      "lesson": "fossil-dunes",
+      "id": "drift-winds",
+      "title": "Dunes riding north",
+      "purpose": "Predict which wind the dunes should record once the plateau has crossed 30° N, then check the four measured winds against the belts.",
+      "now": "The plateau rides north through the belts; measured winds appear after the guess, each dot with its age.",
+      "states": [
+        "click('From the west');click('Lock it in');set(0,305)",
+        "click('From the west');click('Lock it in');set(0,190)",
+        "click('From the west');click('Lock it in');set(0,155)"
+      ]
+    },
+    {
+      "course": "old-weather",
+      "lesson": "shadow-stone",
+      "id": "caliche",
+      "title": "A rain gauge in soil",
+      "purpose": "Turn the depth of a carbonate layer into rain: more rain carries the layer deeper, and past about 900 mm there is none.",
+      "now": "A soil cut open under rain, and a new chart of nodule depth against rain with John Day marked.",
+      "states": [
+        "click('About 400 mm');click('Lock it in');set(0,370)",
+        "click('About 400 mm');click('Lock it in');set(0,650)",
+        "click('About 400 mm');click('Lock it in');set(0,1200)"
+      ]
+    },
+    {
+      "course": "old-weather",
+      "lesson": "shadow-stone",
+      "id": "heavy-rain",
+      "title": "Heavy rain falls first",
+      "marquee": true,
+      "purpose": "Work out why a mountain leaves lighter rain on its lee side, and how to tell a rising range (one side changes) from a cooling world (both sides change).",
+      "now": "Marquee: a stream of moist air crosses the mountains at dusk, narrowing as it rains and changing color as heavy water falls out.",
+      "states": [
+        "set(0,0)",
+        "set(0,2500)",
+        "set(0,2500);click('5 °C colder')"
+      ]
+    },
+    {
+      "course": "old-weather",
+      "lesson": "ice-winds",
+      "id": "dust-fall",
+      "title": "Dust sorted by distance",
+      "purpose": "Tell what sets the size of the grains far downwind (the wind) from what sets only the thickness (the supply of silt).",
+      "now": "A dust cloud blows off its source and thins and sorts itself over the ground downwind.",
+      "states": [
+        "set(0,16)",
+        "set(0,4)",
+        "set(1,2)"
+      ]
+    },
+    {
+      "course": "old-weather",
+      "lesson": "ice-winds",
+      "id": "road-cut",
+      "title": "A Palouse road cut",
+      "purpose": "Read a cut from the bottom up as cold dusty times and warm soil-forming times by turns.",
+      "now": "A painted road cut of loess and buried soils, with a key to cold and warm times.",
+      "states": []
+    },
+    {
+      "course": "old-weather",
+      "lesson": "lake-mud",
+      "id": "varve",
+      "title": "A year in the mud",
+      "purpose": "See that one pale layer and one dark layer make one year, and that a thick pale layer means a warm summer.",
+      "now": "A lake through the seasons laying one pale and one dark layer.",
+      "states": []
+    },
+    {
+      "course": "old-weather",
+      "lesson": "lake-mud",
+      "id": "lake-level",
+      "title": "A lake through a drought",
+      "purpose": "Work out how a tree comes to stand drowned on a lake floor, and how the mud keeps a record of the drought that let it grow.",
+      "now": "A lake in section with a chart of its level; the second slider now sets how much rain the drought keeps.",
+      "states": [
+        "set(0,125)",
+        "set(0,170)",
+        "set(1,100);set(0,299)"
+      ]
+    }
+  ]
+}

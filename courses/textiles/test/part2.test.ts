@@ -17,10 +17,10 @@ import { seriesProblems } from '../src/figures/series';
 import { load, output as loomOutput } from '../src/figures/looms';
 import { BAND, bodies } from '../src/figures/bodies';
 import { PRICE, priceWith } from '../src/figures/tshirt';
-import { comfort } from '../src/figures/prickle';
+import { comfort, sample } from '../src/figures/prickle';
 import { heatLoss, MET } from '../src/figures/loft';
 import { threadCount } from '../src/figures/threads';
-import { maxShare } from '../src/figures/reshred';
+import { blendLength, fibers, maxShare } from '../src/figures/reshred';
 import { area } from '../src/figures/fulling';
 import { apply, travelled } from '../src/figures/bobbins';
 import { checkered } from '../src/figures/strips';
@@ -203,7 +203,7 @@ describe('the T-shirt price', () => {
   it('is done once tripled wages are seen with both markups', async () => {
     const h = FIGURES.tshirt(context(), 'triple');
     setSlider(h.node, 0, 3);
-    click(h.node, 'Markup: same percentage');
+    click(h.node, 'Same percentage');
     await expect(h.done).resolves.toBeUndefined();
   });
 });
@@ -213,6 +213,8 @@ describe('the prickle figure', () => {
     expect(comfort(19)).toBeGreaterThan(0.95);
     expect(comfort(21)).toBeGreaterThan(0.95);
     expect(comfort(27)).toBeLessThan(0.9);
+    // The fiber ends drawn on the skin prick in the same share as the fleece.
+    expect(sample(27).filter((um) => um <= 30).length / 40).toBeCloseTo(comfort(27), 1);
   });
   it('is done after a guess and a soft and a scratchy wool', async () => {
     const h = FIGURES.prickle(context(), 'soft');
@@ -280,6 +282,8 @@ describe('the reshred figure', () => {
     expect(maxShare(1)).toBeGreaterThan(0.2);
     expect(maxShare(1)).toBeLessThan(0.3);
     expect(maxShare(2)).toBeLessThan(maxShare(1));
+    // The fibers drawn average what the readout says.
+    expect(fibers(0.5, 1).reduce((a, f) => a + f.mm, 0) / 48).toBeCloseTo(blendLength(0.5, 1), 5);
   });
   it('is done after a guess and a blend that spins and one that does not', async () => {
     const h = FIGURES.reshred(context(), 'blend');

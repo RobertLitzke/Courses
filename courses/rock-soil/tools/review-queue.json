@@ -3,5 +3,37 @@
     "description": true,
     "added": "2026-12-01",
     "what": "the new bridge's catalog description (summary and subtitle in course.json), written against its four lessons"
+  },
+  {
+    "lesson": "loess",
+    "added": "2026-12-23",
+    "what": "figures redrawn; caption or figure words changed",
+    "notes": [
+      "Check the caption and words of plume."
+    ]
+  },
+  {
+    "lesson": "clay",
+    "added": "2026-12-23",
+    "what": "figures redrawn; caption or figure words changed",
+    "notes": [
+      "Check the caption and words of leaching, and the words in the still sheets."
+    ]
+  },
+  {
+    "lesson": "rot",
+    "added": "2026-12-23",
+    "what": "figures redrawn; caption or figure words changed",
+    "notes": [
+      "Check the caption and readouts of corestones, and the words in the still attacks."
+    ]
+  },
+  {
+    "lesson": "till",
+    "added": "2026-12-23",
+    "what": "figures redrawn; caption or figure words changed",
+    "notes": [
+      "No lesson text changed. Check the words in the figures section and perched."
+    ]
   }
 ]

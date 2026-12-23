@@ -12,7 +12,7 @@ import { schematic } from '../circuit/schematic';
 import { si } from '../circuit/units';
 import { guess, stars } from './guess';
 import { animate, COL, figure, slider } from './kit';
-import { LOOK, VELLUM } from './look';
+import { LOOK } from './look';
 import { scope } from './scope';
 
 const seconds = (s: number) => si(s, 's');
@@ -88,7 +88,7 @@ export const blinkerFigure = figure(['second'], (ctx, t) => {
     { part: b.c2, path: [[330, 136], [275, 136], [165, 136]], tag: 'C2', tagSide: 'right' },
     { part: b.q1, at: [85, 170], flip: true, leads: { c: [[75, 144], [75, 118]], b: [[111, 170], [165, 170]], e: [[75, 196], [75, 202]] }, tag: 'Q1' },
     { part: b.q2, at: [320, 170], leads: { c: [[330, 144], [330, 136], [330, 118]], b: [[294, 170], [245, 170]], e: [[330, 196], [330, 202]] }, tag: 'Q2' },
-  ], { topVolts: 9, typicalAmps: 0.01, grounds: [[26, 150], [75, 202], [330, 202]], dress: VELLUM });
+  ], { topVolts: 9, typicalAmps: 0.01, grounds: [[26, 150], [75, 202], [330, 202]] });
   const scr = scope({ x: 4, y: 226, w: 388, h: 106, vmin: -8, vmax: 12, window: WINDOW_BLINK });
   f.svg.append(sch.node, scr.node);
   let sim = simulate(b.list, b.start);

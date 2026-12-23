@@ -2,8 +2,12 @@
 // losing species for decades, and the species-area rule run backward.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw, small } from 'didactics/draw';
-import { axes, COL, figure, frame, guessFirst, legend, pick, player, slider, toggles } from './kit';
+import { redraw } from 'didactics/draw';
+import { makeRng } from 'didactics/rng';
+import { block, chart, deep, key, rule, spot } from './chart';
+import { COL, figure, guessFirst, pick, player, slider, toggles } from './kit';
+import { LOOK } from './look';
+import { row, shape } from './shapes';
 
 const W = 400;
 
@@ -40,36 +44,54 @@ export const left = (ha: number, edge: number, years: number) => {
 
 const SIZES = [1, 10, 100];
 
+const DEEP_FOREST = '#2f5f2c';
+/** Tree crowns over the map, the same every time: x and y from 0 to 1 across a square of 100 ha. */
+const CANOPY = (() => { const rng = makeRng(12); return Array.from({ length: 220 }, () => [rng(), rng(), 1.6 + rng() * 1.6] as const); })();
+
+/**
+ * What the reader should be able to work out: most of the loss comes long
+ * after the cut, so a square that looks full of birds still owes some. The
+ * tinted gap between the line and where it will settle is that debt, and the
+ * map shows why a small square owes most: it is all edge.
+ */
 export const fragmentFigure = figure(['debt'], (ctx, t) => {
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 262, 3);
   const g = svg('g');
   f.svg.append(g);
-  let at = 1;
+  const { ink, soft } = LOOK;
+  let at = 2;
   let edge = 100;
   let year = 0;
   const paint = () => {
     const ha = SIZES[at];
-    const side = Math.sqrt(ha) * 100;
-    const px = 130 / Math.sqrt(100) / 100;
-    const s = side * px;
-    const e = Math.min(s / 2, edge * px);
-    const cx = 80;
-    const cy = 104;
-    const a = axes({ x: 186, y: 20, w: 200, h: 160, xmin: 0, xmax: 60, ymin: 0, ymax: 100, xticks: [0, 20, 40, 60], yticks: [0, 50, 100], xlabel: 'years after the cut', ylabel: 'kinds of forest bird', ink: COL.ink, grid: COL.grid });
-    const pts = Array.from({ length: Math.round(year) + 1 }, (_, y) => [y, left(ha, edge, y)] as [number, number]);
+    const side = Math.sqrt(ha) * 13;
+    const strip = Math.min(side / 2, edge * 0.13);
+    const [cx, cy] = [80, 100];
+    const inner = (x: number, y: number) => Math.min(x, y, 1 - x, 1 - y) * side > strip;
+    const a = chart({ x: 196, y: 30, w: 190, h: 142, across: { from: 0, to: 60, marks: [0, 20, 40, 60], name: 'years after the cut' }, up: { from: 0, to: 100, marks: [0, 50, 100], name: 'Kinds of forest bird' } });
+    const pts = Array.from({ length: Math.round(year) + 1 }, (_, y) => [y, left(ha, edge, y)] as const);
     const now = left(ha, edge, year);
     const end = settled(ha, edge);
+    const inside = core(ha, edge);
     redraw(g,
-      svg('rect', { x: 10, y: 34, width: 140, height: 140, fill: '#e8dfc4' }),
-      small(80, 26, 'cleared pasture', { anchor: 'middle', soft: true }),
-      svg('rect', { x: cx - s / 2, y: cy - s / 2, width: s, height: s, fill: COL.lichen }),
-      s - 2 * e > 0 ? svg('rect', { x: cx - s / 2 + e, y: cy - s / 2 + e, width: s - 2 * e, height: s - 2 * e, fill: '#2f5f2c' }) : null,
-      small(80, 192, `${ha} ha: core ${core(ha, edge) < 10 ? core(ha, edge).toFixed(1) : Math.round(core(ha, edge))} ha`, { anchor: 'middle' }),
-      ...legend(10, 212, [{ text: 'edge', color: COL.lichen }, { text: 'core forest', color: '#2f5f2c' }]),
-      ...a.parts,
-      line(a.X(0), a.Y(end), a.X(60), a.Y(end), COL.model, 1.2, { 'stroke-dasharray': '5 3' }),
-      a.path(pts, COL.heat, 2.2),
-      label(386, 214, 'A model', { anchor: 'end', size: 'small', soft: true }),
+      block(8, 28, 144, 144, '#e9dfae', { rx: 3 }),
+      ink(80, 19, 'cleared pasture', { anchor: 'middle' }),
+      block(cx - side / 2, cy - side / 2, side, side, COL.lichen),
+      block(cx - side / 2 + strip, cy - side / 2 + strip, side - 2 * strip, side - 2 * strip, DEEP_FOREST),
+      ...CANOPY.slice(0, ha === 100 ? 220 : ha === 10 ? 60 : 9).map(([x, y, r]) => spot(cx + (x - 0.5) * (side - 5), cy + (y - 0.5) * (side - 5), r, inner(x, y) ? '#4c8240' : '#c3cf8e')),
+      ...(ha < 100 ? [rule(80, 164, 145, 164, LOOK.color.ink, 1.3), rule(80, 160, 80, 168, LOOK.color.ink, 1.3), rule(145, 160, 145, 168, LOOK.color.ink, 1.3), soft(112, 157, '500 m', { anchor: 'middle', color: LOOK.color.ink })] : []),
+      ink(8, 192, `${ha} ha, core ${inside && inside < 10 ? inside.toFixed(1) : Math.round(inside)} ha`),
+      ...key(8, 212, [{ text: 'edge', color: COL.lichen, as: 'patch' }, { text: 'core forest', color: DEEP_FOREST, as: 'patch' }]),
+      ...a.ground,
+      ...(open() ? [
+        ...(year >= 1 ? [a.between(pts, [[0, end], [year, end]], COL.heat, 0.16)] : []),
+        a.level(end, COL.model, '5 3'),
+        soft(a.X(60) - 3, a.Y(end) + 15 > 168 ? a.Y(end) - 6 : a.Y(end) + 15, `settles at ${Math.round(end)}`, { anchor: 'end', color: deep(COL.model), edge: LOOK.paper[0] }),
+        a.curve(pts, COL.prey),
+        a.dot(year, now, COL.prey),
+      ] : []),
+      ...row('bird', 8, 252, open() ? now : 100, 5, 17, 14.5, deep(COL.prey)),
+      soft(392, 250, 'a bird: 5 kinds', { anchor: 'end' }),
     );
     if (!open()) return;
     const owed = now - end;
@@ -79,7 +101,7 @@ export const fragmentFigure = figure(['debt'], (ctx, t) => {
     if (year >= 30) t.done();
   };
   const ys = slider('Years after the cut', 0, 60, 1, 0, (v) => String(v), (v) => { year = v; paint(); }, 'model');
-  const play = player(ys, ctx, { seconds: 10 });
+  const play = player(ys, ctx, { seconds: 9 });
   const sizes = pick(SIZES.map((h) => `${h} ha`), at, (i) => { at = i; paint(); });
   const es = slider('Edge depth', 0, 300, 10, edge, (v) => `${v} m`, (v) => { edge = v; paint(); }, 'sun');
   f.controls.append(play.node, ys.node, sizes.node, es.node);
@@ -100,24 +122,40 @@ export const fragmentFigure = figure(['debt'], (ctx, t) => {
 /** Share of species kept in the long run when a share `kept` of the land is left, by the species-area rule. With species spread evenly over their land, fewer are lost, since a species is lost only when all its range goes. */
 export const keptShare = (kept: number, spread: boolean) => (kept <= 0 ? 0 : kept ** (spread ? 0.1 : Z));
 
+/**
+ * What the reader should be able to work out: the curve is flat at first and
+ * then falls away, so half the land keeps most of the species and the last
+ * tenth decides the rest, and how much depends on how clumped species are.
+ * The row of birds counts what the point on the curve says.
+ */
 export const halfFigure = figure(['half'], (_ctx, t) => {
-  const f = frame(W, 220, 3);
+  const f = LOOK.frame(W, 262, 5);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft } = LOOK;
   let kept = 1;
   let spread = false;
+  const a = chart({ x: 38, y: 30, w: 348, h: 142, across: { from: 0, to: 100, marks: [0, 25, 50, 75, 100], name: 'land left as habitat, %' }, up: { from: 0, to: 100, marks: [0, 50, 100], name: 'Species kept in the long run, %' } });
+  const curve = (sp: boolean) => Array.from({ length: 101 }, (_, i) => [i, keptShare(i / 100, sp) * 100] as const);
   const paint = () => {
-    const a = axes({ x: 44, y: 18, w: 340, h: 160, xmin: 0, xmax: 100, ymin: 0, ymax: 100, xticks: [0, 25, 50, 75, 100], yticks: [0, 50, 100], xlabel: 'share of the land left as habitat, %', ylabel: 'share of species kept, %', ink: COL.ink, grid: COL.grid });
-    const curve = (sp: boolean) => Array.from({ length: 51 }, (_, i) => [i * 2, keptShare(i / 50, sp) * 100] as [number, number]);
     const k = keptShare(kept, spread) * 100;
+    const [x, y] = [a.X(kept * 100), a.Y(k)];
     redraw(g,
-      ...a.parts,
-      a.path(curve(!spread), COL.grid, 1.4),
-      a.path(curve(spread), COL.model, 2.2),
-      line(a.X(kept * 100), a.Y(0), a.X(kept * 100), a.Y(k), COL.heat, 1, { 'stroke-dasharray': '3 3' }),
-      line(a.X(0), a.Y(k), a.X(kept * 100), a.Y(k), COL.heat, 1, { 'stroke-dasharray': '3 3' }),
-      svg('circle', { cx: a.X(kept * 100), cy: a.Y(k), r: 4.5, fill: COL.heat }),
-      ...legend(44, 214, [{ text: spread ? 'species spread evenly' : 'species in clumps (species-area rule)', color: COL.model }, { text: 'the other assumption', color: COL.grid }]),
+      ...a.ground,
+      a.curve(curve(!spread), COL.model, 1.2, '4 3'),
+      ...a.ridge(curve(spread), COL.model, { fill: 0.3 }),
+      rule(x, 172, x, y, LOOK.color.ink, 1.2, '3 3'),
+      rule(38, y, x, y, LOOK.color.ink, 1.2, '3 3'),
+      a.dot(kept * 100, k, COL.heat, 5.4),
+      ink(x + (kept > 0.8 ? -10 : 10), y + 20, `${Math.round(k)}%`, { anchor: kept > 0.8 ? 'end' : 'start', edge: LOOK.paper[0] }),
+      ...key(38, 224, [{ text: spread ? 'spread evenly' : 'in clumps', color: COL.model }, { text: spread ? 'in clumps' : 'spread evenly', color: COL.model, as: 'dash' }]),
+      // Twenty birds, each a twentieth of the species: those lost are faint.
+      ...Array.from({ length: 20 }, (_, i) => {
+        const b = shape('bird', 16 + i * 14.2, 254, 16.5, deep(COL.prey));
+        b.setAttribute('opacity', Math.max(0.16, Math.min(1, k / 5 - i)).toFixed(2));
+        return b;
+      }),
+      soft(392, 252, 'a bird: 5%', { anchor: 'end' }),
     );
     f.readout.textContent = `Leave ${Math.round(kept * 100)}% of the land and, in the long run, about ${Math.round(k)}% of its species survive${spread ? ', if each species is spread across the land and is lost only when its whole range goes' : ', by the species-area rule run backward'}. Lose the rest and ${Math.round(100 - k)}% are eventually gone.`;
     if (Math.abs(kept - 0.5) < 0.02) t.done();

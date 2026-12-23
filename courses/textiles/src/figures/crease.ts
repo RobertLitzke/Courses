@@ -5,52 +5,76 @@
 // because the hydrogen bonds between their chains re-form in the bent shape;
 // wool and polyester spring back; a durable-press finish, which ties
 // cellulose chains together, brings cotton close to them.
+// An everyday figure: the reader should be able to put the cloths in order by
+// how far they spring back, and see the order follow the fiber. The strip
+// opens like the lab's own test, and every cloth tried leaves its angle behind.
 // Goal 'all': every cloth tried.
 
 import { svg } from 'didactics/dom';
-import { label, redraw } from 'didactics/draw';
-import { COL, choices, figure, frame } from './kit';
+import { redraw } from 'didactics/draw';
+import { glide } from '../../../../models/diagram-art/src/sheet';
+import { COL, figure, pills } from './kit';
+import { linen, LOOK, stitch, strand } from './look';
 
 export const CLOTHS: readonly { name: string; angle: number; say: string }[] = [
-  { name: 'Linen', angle: 60, say: 'Linen stays folded. Its long cellulose chains lie tightly packed, and when the fold bends them, the hydrogen bonds that hold neighbouring chains together break and re-form in the bent position.' },
+  { name: 'Linen', angle: 60, say: 'Linen stays folded. Its long cellulose chains lie tightly packed, and when the fold bends them, the hydrogen bonds that hold neighboring chains together break and re-form in the bent position.' },
   { name: 'Cotton', angle: 90, say: 'Cotton recovers only half way. It is cellulose like linen, with chains a little less tightly packed, so the bent shape is partly held by re-formed hydrogen bonds.' },
-  { name: 'Durable-press cotton', angle: 135, say: 'A resin finish ties neighbouring cellulose chains together with chemical cross-links, which pull the fibre back to its first shape.' },
-  { name: 'Wool', angle: 160, say: 'Wool springs back. Its protein chains are coiled like springs and tied by strong sulphur bonds that do not let go in a fold, at least while the wool is dry.' },
-  { name: 'Polyester', angle: 165, say: 'Polyester springs back. At room temperature its chains are frozen in place, so a fold bends the fibre elastically and it straightens again. Only heat above about 80 °C lets the chains move and set a new shape.' },
+  { name: 'Durable-press cotton', angle: 135, say: 'A resin finish ties neighboring cellulose chains together with chemical cross-links, which pull the fiber back to its first shape.' },
+  { name: 'Wool', angle: 160, say: 'Wool springs back. Its protein chains are coiled like springs and tied by strong sulfur bonds that do not let go in a fold, at least while the wool is dry.' },
+  { name: 'Polyester', angle: 165, say: 'Polyester springs back. At room temperature its chains are frozen in place, so a fold bends the fiber elastically and it straightens again. Only heat above about 80 °C lets the chains move and set a new shape.' },
 ];
 
-const W = 480;
-const H = 190;
+const [W, H] = [400, 268];
+const [CX, CY, R] = [248, 218, 128];
+const at = (deg: number, r: number) => [CX + r * Math.cos((deg * Math.PI) / 180), CY - r * Math.sin((deg * Math.PI) / 180)] as const;
+/** Where each cloth's name stands, off the end of its arm: nudged where two arms lie close. */
+const NUDGE: Record<string, number> = { Wool: -9, Polyester: 9 };
 
 export const creaseFigure = figure(['all'], (_ctx, t) => {
-  const f = frame(W, H, 4);
+  const f = LOOK.frame(W, H, 5);
   const g = svg('g');
-  f.svg.append(g);
+  // The half circle the strip can open through, marked every 30 degrees.
+  const rim = Array.from({ length: 61 }, (_, i) => at(i * 3, R + 6));
+  f.svg.append(linen(W, H),
+    svg('path', { d: `M${rim.map((p) => p.map((v) => v.toFixed(1)).join(',')).join('L')}Z`, fill: '#ffffff', opacity: 0.42 }),
+    ...Array.from({ length: 7 }, (_, i) => { const [[x1, y1], [x2, y2]] = [at(i * 30, R + 1), at(i * 30, R + 7)]; return svg('line', { x1, y1, x2, y2, stroke: LOOK.color.soft, 'stroke-width': 1.2 }); }),
+    LOOK.soft(CX + R + 6, CY + 24, 'folded, 0°', { anchor: 'end' }), LOOK.soft(CX - R - 6, CY + 24, 'flat again, 180°'), g);
   const seen = new Set<number>();
+  let now = 0;
+  let [from, to, shown] = [0, 0, 0];
 
-  const paint = (i: number) => {
-    const c = CLOTHS[i];
-    const cx = W / 2;
-    const cy = 150;
-    const len = 150;
-    const a = (c.angle * Math.PI) / 180;
-    // The strip: one arm lies flat to the right, the other opens by the recovery angle.
-    const ex = cx + len;
-    const parts: SVGElement[] = [
-      svg('path', { d: `M${cx + 40} ${cy} A40 40 0 0 0 ${cx + 40 * Math.cos(a)} ${cy - 40 * Math.sin(a)}`, fill: 'none', stroke: COL.you, 'stroke-width': 1.5 }),
-      svg('line', { x1: cx, y1: cy, x2: ex, y2: cy, stroke: COL.cloth, 'stroke-width': 6, 'stroke-linecap': 'round' }),
-      svg('line', { x1: cx, y1: cy, x2: cx + len * Math.cos(a), y2: cy - len * Math.sin(a), stroke: COL.cloth, 'stroke-width': 6, 'stroke-linecap': 'round' }),
-      label(cx + 48 * Math.cos(a / 2), cy - 48 * Math.sin(a / 2) - 2, `${c.angle}°`, { bold: true, fill: COL.you }),
-      label(20, 24, `${c.name}: opens to ${c.angle}° of 180° after a pressed fold`, { bold: true }),
-    ];
+  const draw = () => {
+    const c = CLOTHS[now];
+    const parts: SVGElement[] = [LOOK.ink(16, 25, `${c.name} opens to ${c.angle}°`, { as: 'title' })];
+    for (const i of seen) {
+      const { name, angle } = CLOTHS[i];
+      const [x, y] = at(angle, R + 13);
+      const on = i === now;
+      if (!on) parts.push(stitch([[CX, CY], at(angle, R)], LOOK.color.soft, { opacity: 0.75 }));
+      const words = name.startsWith('Durable') ? ['Durable-press', 'cotton'] : [name];
+      const say = on ? LOOK.ink : LOOK.soft;
+      const anchor = angle < 80 ? 'start' : angle < 100 ? 'middle' : 'end';
+      if (on && shown < angle - 2) continue;
+      const ly = y + (NUDGE[name] ?? 4) - (words.length - 1) * 12 - (anchor === 'middle' ? 2 : 0);
+      words.forEach((w, k) => parts.push(say(x, ly + k * 14, k === words.length - 1 ? `${w} ${angle}°` : w, { anchor })));
+    }
+    const arc = Array.from({ length: 25 }, (_, i) => at((shown * i) / 24, 42).map((v) => v.toFixed(1)).join(',')).join('L');
+    const [ex, ey] = at(shown, R);
+    parts.push(svg('path', { d: `M${CX},${CY} L${arc} Z`, fill: COL.cloth, opacity: 0.16 }), svg('path', { d: `M${arc}`, fill: 'none', stroke: LOOK.deep(COL.cloth), 'stroke-width': 2.4 }),
+      strand(`M${CX + R},${CY} L${CX},${CY} L${ex.toFixed(1)},${ey.toFixed(1)}`, 9, COL.cloth));
     redraw(g, ...parts);
-    f.readout.textContent = c.say;
+  };
+  const open = glide((k) => { shown = from + (to - from) * k; draw(); }, 0.6);
+
+  const pick = (i: number) => {
+    now = i;
     seen.add(i);
+    [from, to] = [0, CLOTHS[i].angle];
+    open();
+    f.readout.textContent = CLOTHS[i].say;
     if (seen.size === CLOTHS.length) t.done();
   };
-
-  const pick = choices(CLOTHS.map((c) => c.name), paint);
-  f.controls.append(pick.node);
-  pick.pick(0);
+  f.controls.append(pills('Cloth', { options: CLOTHS.map((c) => c.name), value: 0, color: COL.cloth, onInput: pick }).node);
+  pick(0);
   return f.node;
 });

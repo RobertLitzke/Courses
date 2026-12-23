@@ -1,10 +1,12 @@
 // Lesson 1, Seashells on mountaintops: how sediment settles into layers, and
-// reading the order of events in a cliff.
+// the tongue stones that were teeth. The cliff to read is in order.ts.
 
 import { svg } from 'didactics/dom';
-import { label, line, note, redraw, small } from 'didactics/draw';
+import { line, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { BEDS, COL, choices, figure, frame, lock, lockIn, slider } from './kit';
+import { BEDS, COL, choices, figure, lock, lockIn, slider } from './kit';
+import { bed, INK, LOOK } from './look';
+import { FILL, said, shape } from './pieces';
 
 const W = 400;
 
@@ -52,30 +54,32 @@ function settle(layers: number, currents: number): number[][] {
 /** How far a surface is from flat: the spread of its heights, in drawing units. */
 const roughness = (s: number[]) => Math.max(...s) - Math.min(...s);
 
+// What it is for: seeing that the hollows fill first, so the layers end up
+// level whatever the floor was like: Steno's first rule.
 export const settleFigure = figure(['flat'], (_ctx, t) => {
-  const f = frame(W, 230, 3);
+  const f = LOOK.frame(W, 246, 3);
+  f.svg.setAttribute('aria-label', 'A basin of water cut through, its floor tilted and with two humps. Layers of mud and sand settle on it one after another.');
   const g = svg('g');
   f.svg.append(g);
   let layers = 0;
   let currents = 0.5;
-  const area = (top: number[], bottom: number[], fill: string) =>
-    svg('path', { d: `M${top.map((y, i) => `${xAt(i)},${y}`).join(' L')} L${bottom.map((_, i) => `${xAt(N - 1 - i)},${bottom[N - 1 - i]}`).join(' L')} Z`, fill, stroke: COL.paper, 'stroke-width': 0.6 });
+  const pts = (ys: readonly number[]) => ys.map((y, i): [number, number] => [xAt(i), y]);
   const paint = () => {
     const tops = settle(layers, currents);
-    const ground = floor.map((y) => y);
-    const beds = tops.map((top, k) => area(top, k ? tops[k - 1] : ground, BEDS[(k + 1) % BEDS.length]));
+    const last = tops[tops.length - 1];
+    const water = LOOK.deep(COL.water);
     redraw(g,
-      svg('rect', { x: 20, y: WATER, width: 360, height: 220 - WATER, fill: COL.water, opacity: 0.18 }),
-      line(20, WATER, 380, WATER, COL.water, 1.5),
-      small(24, WATER - 5, 'water surface', { fill: COL.water }),
-      area(floor, floor.map(() => 228), '#a39282'),
-      ...beds,
-      note(30, 222, 'old sea floor', { fill: COL.paper }),
+      svg('rect', { x: 20, y: WATER, width: 360, height: 232 - WATER, fill: FILL.water }),
+      line(20, WATER, 380, WATER, water, 1.6),
+      LOOK.ink(20, WATER - 8, 'water surface', { color: water }),
+      last ? LOOK.ink(380, WATER - 8, `top is ${Math.round((100 * roughness(last)) / roughness(floor))}% as bumpy as the floor`, { anchor: 'end' }) : null,
+      ...tops.map((top, k) => bed(pts(top), pts(k ? tops[k - 1] : floor), BEDS[(k + 1) % BEDS.length], k + 2)),
+      bed(pts(floor), [[20, 236], [380, 236]], '#8d7b6b', 11),
+      LOOK.ink(30, 229, 'old sea floor', { color: '#fff4dc' }),
     );
     if (!layers) f.readout.textContent = 'Nothing has settled yet. Add layers with the slider.';
     else {
-      const top = tops[tops.length - 1];
-      const r = roughness(top);
+      const r = roughness(last);
       const share = Math.round((100 * r) / roughness(floor));
       f.readout.textContent = currents < 0.1
         ? 'In perfectly still water each layer is an even coat, so the layers keep the shape of the floor. Real water is rarely this still.'
@@ -115,166 +119,50 @@ export const settleFigure = figure(['flat'], (_ctx, t) => {
   return f.node;
 });
 
-// ---- Reading a cliff ---------------------------------------------------------------
-
-interface Event {
-  id: string;
-  says: string;
-  /** Why it is not next yet, when tapped too early. */
-  early: string;
-}
-
-const EVENTS: Event[] = [
-  { id: 'A', says: 'Layer A settles', early: '' },
-  { id: 'B', says: 'Layer B settles', early: 'B lies on A, so A had to be there first.' },
-  { id: 'C', says: 'Layer C settles', early: 'C lies on B; B came first.' },
-  { id: 'fault', says: 'A crack (fault) shifts A, B and C', early: 'The crack breaks A, B and C, so all three were there before it.' },
-  { id: 'D', says: 'The top is worn level, and layer D settles on it', early: 'D is not broken by the crack, so the crack came before D.' },
-  { id: 'dike', says: 'Melted rock fills a crack (dike) through everything', early: 'The dike cuts through D as well, so it is the youngest.' },
-];
-
-/**
- * A cliff of four layers, a fault through the lower three, and a dike through
- * all; tap the events oldest first. The whole cliff stays in view, and each
- * event named in order is outlined and numbered on it.
- */
-export const orderFigure = figure(['ordered'], (_ctx, t) => {
-  const f = frame(W, 240, 3);
-  const g = svg('g');
-  f.svg.append(g);
-  let done = 0;
-  const top = 70;
-  // The fault runs from (176, 236) up to (208, top + 22).
-  const xf = (y: number) => 176 + ((236 - y) * 32) / (236 - (top + 22));
-  const drop = 22;
-  /** Each bed's two halves: the raised left side (worn level under D) and the dropped right side. */
-  const halves = (y0: number, y1: number, worn = 0) => {
-    const lt = y0 + worn;
-    return [
-      `20,${lt} ${xf(lt)},${lt} ${xf(y1)},${y1} 20,${y1}`,
-      `${xf(y0 + drop)},${y0 + drop} 380,${y0 + drop} 380,${y1 + drop} ${xf(y1 + drop)},${y1 + drop}`,
-    ];
-  };
-  const BEDS_AT: Record<string, { i: number; pts: string[]; badge: [number, number] }> = {
-    A: { i: 0, pts: halves(170, 236), badge: [70, 205] },
-    B: { i: 1, pts: halves(130, 170), badge: [70, 152] },
-    C: { i: 2, pts: halves(top + 25, 130, drop), badge: [70, 124] },
-  };
-  const D_RECT = { x: 20, y: top - 10, width: 360, height: 35 + drop };
-  const DIKE = `292,${top - 10} 304,${top - 10} 300,236 288,236`;
-  const BADGE: Record<string, [number, number]> = { A: BEDS_AT.A.badge, B: BEDS_AT.B.badge, C: BEDS_AT.C.badge, fault: [226, 120], D: [70, top + 8], dike: [324, 150] };
-  const paint = () => {
-    const found = EVENTS.slice(0, done).map((e) => e.id);
-    const latest = found[found.length - 1];
-    const glow = (id: string) => ({ stroke: id === latest ? COL.heat : COL.good, 'stroke-width': id === latest ? 3.5 : 2.5, fill: 'none', 'stroke-linejoin': 'round' });
-    const parts: SVGElement[] = [svg('rect', { x: 20, y: 40, width: 360, height: 196, fill: COL.grid })];
-    for (const bd of Object.values(BEDS_AT)) for (const pts of bd.pts) parts.push(svg('polygon', { points: pts, fill: BEDS[bd.i] }));
-    parts.push(
-      // The lowest layer's broken-off end runs below the frame.
-      svg('rect', { x: 20, y: 236, width: 360, height: 10, fill: COL.paper }),
-      line(176, 236, 208, top + 22, COL.ink, 2.4),
-      small(212, top + 30, 'fault'),
-      svg('rect', { ...D_RECT, fill: BEDS[3] }),
-      label(40, top + 12, 'D', { bold: true }),
-      svg('polygon', { points: DIKE, fill: COL.heat }),
-      small(308, top + 4, 'dike', { fill: COL.heat }),
-      // Bed names last, so the layer above never covers them.
-      ...(['A', 'B', 'C'] as const).flatMap((id) => [
-        label(40, (id === 'A' ? 203 : id === 'B' ? 150 : 126) + 4, id, { bold: true }),
-        label(350, (id === 'A' ? 203 : id === 'B' ? 150 : 108) + 4 + drop, id, { bold: true, anchor: 'middle' }),
-      ]),
-    );
-    // Outline what has been put in order, the newest strongest.
-    for (const id of found) {
-      if (BEDS_AT[id]) for (const pts of BEDS_AT[id].pts) parts.push(svg('polygon', { points: pts, ...glow(id) }));
-      if (id === 'fault') parts.push(line(176, 236, 208, top + 22, id === latest ? COL.heat : COL.good, 5, { opacity: 0.85 }));
-      if (id === 'D') parts.push(svg('rect', { ...D_RECT, ...glow(id) }));
-      if (id === 'dike') parts.push(svg('polygon', { points: DIKE, ...glow(id), stroke: id === latest ? COL.ink : COL.good }));
-    }
-    found.forEach((id, n) => {
-      const [x, y] = BADGE[id];
-      parts.push(
-        svg('circle', { cx: x, cy: y, r: 9, fill: id === latest ? COL.heat : COL.good, stroke: COL.paper, 'stroke-width': 1.5 }),
-        label(x, y + 4, String(n + 1), { anchor: 'middle', bold: true, fill: COL.paper }),
-      );
-    });
-    redraw(g, ...parts);
-  };
-  const order = [4, 1, 5, 0, 3, 2];
-  const buttons = order.map((k) => {
-    const e = EVENTS[k];
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'btn btn-ghost wide';
-    b.textContent = e.says;
-    b.onclick = () => {
-      if (k === done) {
-        done++;
-        b.disabled = true;
-        b.classList.add('on');
-        b.textContent = `${done}. ${e.says}`;
-        t.keep(done);
-        f.readout.textContent = done === EVENTS.length
-          ? 'Right: A, B, C, then the fault, then D, and the dike last. A layer is younger than the one under it, and anything that cuts through rock is younger than the rock it cuts.'
-          : `${e.says}: yes, that is number ${done}. What happened next?`;
-        paint();
-        if (done === EVENTS.length && t.goal === 'ordered') t.done();
-      } else {
-        f.readout.textContent = `Not yet. ${e.early}`;
-      }
-    };
-    return b;
-  });
-  const list = document.createElement('div');
-  list.className = 'answer-list';
-  list.append(...buttons);
-  f.controls.append(list);
-  paint();
-  if (typeof t.kept === 'number' && t.kept > 0) {
-    for (let i = 0; i < t.kept; i++) buttons[order.indexOf(i)].click();
-  } else {
-    f.readout.textContent = 'This is the cliff as it stands. Tap the events below from oldest to youngest; each one you get right is numbered on the cliff.';
-  }
-  return f.node;
-});
-
 // ---- Tongue stones, to scale --------------------------------------------------------
 
-/** A still: a tongue stone beside a modern shark's tooth, the same shape, saw edges and all. Drawn, with a scale bar. */
+// What it is for: seeing the likeness Steno saw. The names between the two
+// point at the same three parts on each.
 export const toothStill = () => {
-  const s = svg('svg', { viewBox: `0 0 ${W} 170`, class: 'fig-svg', role: 'img' });
-  /** A serrated crown on a two-lobed root. */
-  const tooth = (x: number, crown: string, root: string, edge: string) => {
-    const left: string[] = [];
-    const right: string[] = [];
-    for (let k = 0; k <= 14; k++) {
-      const f = k / 14;
-      const y = 112 - f * 92;
-      const half = 30 * (1 - f) ** 0.9;
-      const bump = k % 2 ? 1.6 : 0;
-      left.push(`${x - half - bump},${y}`);
-      right.unshift(`${x + half + bump},${y}`);
-    }
+  const { node, svg: s } = LOOK.still(W, 236);
+  s.setAttribute('aria-label', 'A fossil tongue stone beside the tooth of a living shark, at the same scale: the same pointed triangle, the same fine saw edge and the same two-lobed root.');
+  const [TIP, NECK, HALF] = [24, 136, 46];
+  /** Half the crown's width, `u` of the way from the root up to the tip. */
+  const half = (u: number) => HALF * (1 - u) ** 0.86 * (1 - 0.16 * Math.sin(Math.PI * u));
+  const side = (x: number, dir: 1 | -1): [number, number][] => Array.from({ length: 57 }, (_, k) => {
+    const u = k / 56;
+    return [x + dir * (half(u) + (k % 2 && u < 0.96 ? 1.7 : 0)), NECK - u * (NECK - TIP) + 7 * (1 - u) * (half(u) / HALF)];
+  });
+  const tooth = (x: number, crown: string, shade: string, root: string) => {
+    const edge = [...side(x, -1), ...side(x, 1).reverse()];
     return [
-      svg('path', { d: `M${x - 36},112 L${x - 42},132 Q${x - 22},130 ${x - 8},122 L${x},118 L${x + 8},122 Q${x + 22},130 ${x + 42},132 L${x + 36},112 Z`, fill: root, stroke: edge, 'stroke-width': 1.2 }),
-      svg('polygon', { points: [...left, ...right].join(' '), fill: crown, stroke: edge, 'stroke-width': 1.2 }),
+      svg('path', { d: `M${x - HALF - 1},142C${x - HALF - 9},150 ${x - HALF - 8},168 ${x - HALF + 4},170C${x - 22},171 ${x - 14},156 ${x},156C${x + 14},156 ${x + 22},171 ${x + HALF - 4},170C${x + HALF + 8},168 ${x + HALF + 9},150 ${x + HALF + 1},142C${x + 20},148 ${x + 12},132 ${x},132C${x - 12},132 ${x - 20},148 ${x - HALF - 1},142Z`, fill: root }),
+      shape(edge, crown),
+      // The side away from the light, and the dip of the crown into the root.
+      shape([...side(x, 1), [x + 3, TIP + 6], [x + 13, NECK - 8]], shade),
+      svg('path', { d: `M${x - HALF},143C${x - 20},148 ${x - 12},131 ${x},131C${x + 12},131 ${x + 20},148 ${x + HALF},143`, fill: 'none', stroke: INK, 'stroke-width': 1.3, opacity: 0.55 }),
+      svg('path', { d: `M${x - 9},${NECK - 14}Q${x - 6},80 ${x - 1.5},${TIP + 18}`, fill: 'none', stroke: '#ffffff', 'stroke-width': 2, opacity: 0.35, 'stroke-linecap': 'round' }),
     ];
   };
+  const [A, B] = [92, 308];
   const rng = makeRng(7);
-  const grain = Array.from({ length: 36 }, () => {
-    const f = rng();
-    return svg('circle', { cx: 110 + (rng() - 0.5) * 50 * (1 - f), cy: 112 - f * 88, r: 0.9, fill: COL.fossil, opacity: 0.5 });
-  });
   s.append(
-    svg('rect', { width: W, height: 170, fill: COL.paper }),
-    ...tooth(110, '#c9b79c', '#a99377', COL.fossil), ...grain,
-    ...tooth(290, '#f7f3ea', '#e4d9c6', COL.soft),
-    note(110, 150, 'Tongue stone, dug out of rock', { anchor: 'middle', bold: true }),
-    note(290, 150, 'Tooth of a living shark', { anchor: 'middle', bold: true }),
-    line(189, 40, 211, 40, COL.ink, 2), small(200, 33, '1 cm', { anchor: 'middle' }),
+    ...tooth(A, '#8c6a4c', '#6f5239', '#57402d'),
+    ...Array.from({ length: 30 }, () => { const u = rng(); return svg('circle', { cx: (A + (rng() - 0.5) * 1.5 * half(u)).toFixed(1), cy: (NECK - u * 100).toFixed(1), r: 1.1, fill: '#d9bd97', opacity: 0.55 }); }),
+    ...tooth(B, '#ffffff', '#dfe4e4', '#d3bf9f'),
+    svg('polyline', { points: said([...side(B, -1), ...side(B, 1).reverse()]), fill: 'none', stroke: LOOK.color.soft, 'stroke-width': 0.9 }),
+    ...([[50, 'sharp point', 0.78], [92, 'fine saw edge', 0.42], [166, 'two-lobed root', -1]] as const).flatMap(([y, text, u]) => {
+      const reach = u < 0 ? HALF + 3 : half(u) + 2;
+      const at = u < 0 ? 160 : NECK - u * (NECK - TIP);
+      const w = text.length * 3.5 + 6;
+      return [
+        svg('path', { d: `M${200 - w},${y - 4}L${A + reach},${at}M${200 + w},${y - 4}L${B - reach},${at}`, stroke: INK, 'stroke-width': 1.3 }),
+        LOOK.ink(200, y, text, { anchor: 'middle' }),
+      ];
+    }),
+    LOOK.ink(A, 196, 'Tongue stone', { anchor: 'middle', as: 'title' }), LOOK.soft(A, 212, 'dug out of rock', { anchor: 'middle' }),
+    LOOK.ink(B, 196, 'Shark’s tooth', { anchor: 'middle', as: 'title' }), LOOK.soft(B, 212, 'from a living shark', { anchor: 'middle' }),
+    svg('path', { d: 'M189,209h22M189,205v8M211,205v8', stroke: INK, 'stroke-width': 1.6 }), LOOK.soft(200, 226, '1 cm', { anchor: 'middle' }),
   );
-  const node = document.createElement('div');
-  node.className = 'fig-body fig-still';
-  node.append(s);
   return { node };
 };

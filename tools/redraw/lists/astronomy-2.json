@@ -1,0 +1,344 @@
+{
+ "title": "Astronomy, part 2",
+ "intro": "The settled star atlas look, carried through the first half of the course and its last three lessons.",
+ "items": [
+  {
+   "course": "astronomy",
+   "lesson": "shadows",
+   "id": "shadow",
+   "title": "Eratosthenes’ two shadows",
+   "purpose": "Work out that one shadow angle fixes the size of the Earth, because the angle at the stick is the angle between the cities at the center.",
+   "now": "The whole Earth now sits below, with the two cities’ share of it cut out like a slice. You see that the angle at the stick and the angle at the center are one angle.",
+   "states": [
+    "set(0,40000)",
+    "set(0,100000)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "shadows",
+   "id": "flat",
+   "title": "A flat Earth and a near Sun",
+   "purpose": "Work out that two shadows can’t tell a round Earth from a flat one with a near Sun, and that a third, farther north, can.",
+   "now": "The same scene and chart, larger, with the miss at the third stick drawn as a line. A Sun too high for the picture no longer bends its rays to fit.",
+   "states": [
+    "click('Yes, at the right height');click('Lock it in');set(0,6350)",
+    "click('Yes, at the right height');click('Lock it in');set(0,6350);set(1,4600)",
+    "click('Yes, at the right height');click('Lock it in');set(0,1000);set(1,2500)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "shadows",
+   "id": "half-moon",
+   "title": "The half Moon",
+   "purpose": "Work out why this method is so touchy: near 90° the two lines of sight are almost parallel, so a tiny angle moves the Sun a long way.",
+   "now": "The angle is now drawn as it is, so the two lines look almost parallel. The Sun’s distance runs along a marked edge, where the last three degrees take it from 19 to about 400.",
+   "states": [
+    "click('Twice as far, about 40');click('Lock it in');",
+    "click('Twice as far, about 40');click('Lock it in');set(0,89.85)",
+    "click('Twice as far, about 40');click('Lock it in');set(0,80)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "loops",
+   "id": "retrograde",
+   "title": "Mars runs backward",
+   "purpose": "Work out that a planet’s backward run is the Earth’s own motion, as it passes on the inside.",
+   "now": "The sky is a wide strip above the orbits, both facing the same way. Fainter marks keep the last hundred days on both, so you can follow the line of sight swinging back. Play runs quicker.",
+   "states": [
+    "click('Narrower');click('Lock it in');set(0,400)",
+    "click('Narrower');click('Lock it in');set(0,700)",
+    "click('Narrower');click('Lock it in');set(0,400);set(1,5.2)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "loops",
+   "id": "ellipse",
+   "title": "Kepler’s equal areas",
+   "purpose": "Work out what equal areas mean for speed: a short, wide slice near the Sun takes the same time as a long, thin one far off.",
+   "now": "The slices appear after the guess, which they gave away, and two of them are gold to compare. The planet now goes round, so you see it hurry near the Sun.",
+   "states": [
+    "click('Nearest the Sun');click('Lock it in');set(0,0.02)",
+    "click('Nearest the Sun');click('Lock it in');set(0,0.6)",
+    "click('Nearest the Sun');click('Lock it in');set(0,0.9)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "loops",
+   "id": "squeeze",
+   "title": "Eight minutes of arc",
+   "purpose": "Work out how small a change of shape Kepler was after: under half a percent, seen only because Tycho was so good.",
+   "now": "The same two pictures with room for their words: the orbit, squeezed 25 times more than it was, and the miss against Tycho’s band.",
+   "states": [
+    "click('About 10 percent');click('Lock it in');",
+    "click('About 10 percent');click('Lock it in');set(0,0.43)",
+    "click('About 10 percent');click('Lock it in');set(0,1)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "falling",
+   "id": "moon-drop",
+   "title": "The Moon falls",
+   "purpose": "Work out how the pull weakens: 60 times as far out, the Moon falls 3,600 times less than an apple.",
+   "now": "The arc is now a true circle round the Earth, the two falls are both gold arrows, and the sum stands on its own at the foot.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "falling",
+   "id": "law",
+   "title": "Why the inverse square",
+   "purpose": "Work out that an orbit that closes on itself singles out the inverse square.",
+   "now": "Each lap’s farthest point is marked, so you see it swing round, and a bar shows how much of the pull is left twice as far out.",
+   "states": [
+    "set(0,1.3)",
+    "set(0,2.5)",
+    "set(0,3.2)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "neptune",
+   "id": "uranus",
+   "title": "Where is the unseen planet?",
+   "purpose": "Work out where an unseen planet must be, and how heavy, from when Uranus’s drift turned round and how big it grew.",
+   "now": "Both halves have room for their words. An arrow shows which way your planet pulls, and the angles of the dial are round the orbit.",
+   "states": [
+    "click('Behind Uranus, pulling it back');click('Lock it in');",
+    "click('Behind Uranus, pulling it back');click('Lock it in');set(0,327);set(1,17)",
+    "click('Behind Uranus, pulling it back');click('Lock it in');set(0,60);set(1,40)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "neptune",
+   "id": "mercury",
+   "title": "Mercury’s turning orbit",
+   "purpose": "See what a turning orbit means, and why a planet inside it was the obvious thing to blame.",
+   "now": "The nearest point of each lap is marked in gold, so the turning is something you can see.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "parallax",
+   "id": "aberration",
+   "title": "Running through starlight",
+   "purpose": "Work out light’s speed from a tilt: the faster light is than the Earth, the less a telescope has to lean.",
+   "now": "The telescope is a tube you can see into, with the light always inside it. The lean is written beside it, and a star’s yearly circle is set against Bradley’s.",
+   "states": [
+    "click('About 10,000 times');click('Lock it in');",
+    "click('About 10,000 times');click('Lock it in');set(0,1.5)",
+    "click('About 10,000 times');click('Lock it in');set(0,4.0025)",
+    "click('About 10,000 times');click('Lock it in');set(0,5)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "spectra",
+   "id": "bench",
+   "title": "Kirchhoff’s bench",
+   "purpose": "Work out why one gas makes bright lines or dark ones: it swaps the light behind for its own glow, weaker or stronger as it is cooler or hotter.",
+   "now": "The bench stands in the dark, and the prism fans its colors down onto the spectrum. A pointer marks the gas’s own color, so you know where to look before you guess.",
+   "states": [
+    "click('A dark gap');click('Lock it in');",
+    "click('A dark gap');click('Lock it in');set(0,5000)",
+    "click('A dark gap');click('Lock it in');click('Lamp on');click('Hydrogen')",
+    "click('A dark gap');click('Lock it in');click('Gas in the way')"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "spectra",
+   "id": "sun-lines",
+   "title": "The Sun’s dark lines",
+   "purpose": "Work out what the Sun is made of by matching its dark lines until none is left, and find the one line that fits nothing.",
+   "now": "A pointer stands over every line still unexplained and goes when an element accounts for it. The lines are thicker, to show on a phone.",
+   "states": [
+    "click('Hydrogen');click('Iron')",
+    "click('Hydrogen');click('Sodium');click('Magnesium');click('Iron');click('Calcium')"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "colour",
+   "id": "glow",
+   "title": "The color of hot things",
+   "marquee": true,
+   "purpose": "Work out why no star is green: when the glow peaks in green, red and blue are there beside it, and together they look white.",
+   "now": "No guess: one slider and a large star in its true color. Three bars weigh the red, green and blue light that reaches the eye, which is the reason there is no green star.",
+   "states": [
+    "set(0,3.4)",
+    "set(0,3.65)",
+    "set(0,4.1)",
+    "set(0,4.6)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "colour",
+   "id": "star-colours",
+   "title": "Real stars, real colors",
+   "purpose": "See that the colors run from orange through white to blue as stars get hotter, with no green between.",
+   "now": "The same eight stars in two rows, large enough to see their colors and read their names.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "hydrogen",
+   "id": "classes",
+   "title": "Cannon’s seven classes",
+   "purpose": "See the lines change in order from the hottest class to the coolest.",
+   "now": "The same seven spectra, wider, each with its words under it.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "hydrogen",
+   "id": "lines",
+   "title": "One star, many temperatures",
+   "purpose": "Work out that a line’s strength says how hot a star is, not how much of the element it holds.",
+   "now": "The spectrum runs the full width, and Cannon’s seven letters show which class your star is in.",
+   "states": [
+    "click('The Sun is too cool to show its hydrogen');click('Lock it in');",
+    "click('The Sun is too cool to show its hydrogen');click('Lock it in');set(0,3.99)",
+    "click('The Sun is too cool to show its hydrogen');click('Lock it in');set(0,3.5)",
+    "click('The Sun is too cool to show its hydrogen');click('Lock it in');set(0,4.55)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "hr",
+   "id": "hr",
+   "title": "The Hertzsprung–Russell diagram",
+   "purpose": "Work out a star’s size from its color and its light, and see that most stars lie on one band.",
+   "now": "The diagram is now a night sky, larger, with every nearby star in its color. The lines of equal size are easier to follow, and an arrow shows if your star leaves the chart.",
+   "states": [
+    "click('Hundreds of times wider than the Sun');click('Lock it in');",
+    "click('Hundreds of times wider than the Sun');click('Lock it in');set(1,2.9)",
+    "click('Hundreds of times wider than the Sun');click('Lock it in');set(0,4.4);set(1,-1.9)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "hr",
+   "id": "same-colour",
+   "title": "Same color, two sizes",
+   "purpose": "See that when two stars have the same color, a difference in light can only be a difference in size.",
+   "now": "The two are larger and still to scale. A square meter of the star is drawn, with how many times more of them the giant has.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "sunshine",
+   "id": "fuel",
+   "title": "How long can the Sun last?",
+   "purpose": "Work out which fuel could have kept the Sun shining as long as the Earth has been here.",
+   "now": "The age of the Earth is a line through the bar, and each fuel you try leaves its mark, so you can compare all three.",
+   "states": [
+    "click('About the age of the Earth');click('Lock it in');",
+    "click('About the age of the Earth');click('Lock it in');set(0,-5.68)",
+    "click('About the age of the Earth');click('Lock it in');set(0,-3.14)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "sunshine",
+   "id": "thermostat",
+   "title": "A star’s thermostat",
+   "marquee": true,
+   "purpose": "Work out why the Sun doesn’t blow up: free to swell, a core that gets too hot cools itself.",
+   "now": "The chart now has its star beside it. You watch the star swell and settle, or, held rigid, run away.",
+   "states": [
+    "set(0,0.15);await wait(250)",
+    "set(0,0.15);await wait(4500)",
+    "click('The star can swell');await wait(1200)",
+    "click('The star can swell');await wait(4500)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "missing-mass",
+   "id": "rotation",
+   "title": "A flat rotation curve",
+   "purpose": "Work out that the outer stars go too fast for the mass we can see, and that a wide halo of unseen mass would account for it.",
+   "now": "The galaxy is drawn over the chart to the same scale, and the halo appears round it as you add it. The measurements, which gave the answer away, come after the guess.",
+   "states": [
+    "click('About as fast as the inner ones');click('Lock it in');",
+    "click('About as fast as the inner ones');click('Lock it in');set(0,1)",
+    "click('About as fast as the inner ones');click('Lock it in');set(0,2.5)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "missing-mass",
+   "id": "bullet",
+   "title": "The Bullet Cluster",
+   "purpose": "See that most of the mass and most of the ordinary matter are in different places.",
+   "now": "The same picture with names beside each part, and arrows for the way the two clusters went.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "missing-mass",
+   "id": "cfa",
+   "title": "A slice of the universe",
+   "purpose": "See that galaxies are not scattered evenly but lie on walls round great voids.",
+   "now": "The fan opens as wide as the real survey, and the Coma cluster is at its true distance, a little under half way out. It used to be too far.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "missing-mass",
+   "id": "ripples",
+   "title": "Ripples into galaxies",
+   "purpose": "Work out that ordinary matter alone had too little time to clump, and that matter light can’t push on had a head start.",
+   "now": "The line that gave the answer away now comes after the guess, and the line to reach is gold.",
+   "states": [
+    "click('No: they would be only about 1% denser today');click('Lock it in');",
+    "click('No: they would be only about 1% denser today');click('Lock it in');set(0,0.4)",
+    "click('No: they would be only about 1% denser today');click('Lock it in');set(0,0.84)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "speeding",
+   "id": "supernovae",
+   "title": "Too faint",
+   "purpose": "Work out what “too faint” means: the supernovae are farther off than a slowing universe allows.",
+   "now": "The same chart with its up and down explained: brighter and nearer, fainter and farther.",
+   "states": [
+    "click('The expansion is speeding up');click('Lock it in');",
+    "click('The expansion is speeding up');click('Lock it in');set(0,0.7)",
+    "click('The expansion is speeding up');click('Lock it in');set(0,0.9)"
+   ]
+  },
+  {
+   "course": "astronomy",
+   "lesson": "speeding",
+   "id": "history",
+   "title": "Slowing, then speeding up",
+   "purpose": "See the expansion slow and then speed up, and why dark energy makes the universe older.",
+   "now": "Both curves are lined up at today, with today’s rate. So the chart also shows why a universe of matter alone would be too young, which the next section turns on.",
+   "states": []
+  },
+  {
+   "course": "astronomy",
+   "lesson": "beginning",
+   "id": "converge",
+   "title": "Run the film back",
+   "marquee": true,
+   "purpose": "Work out what running the expansion back means: every distance shrinks together and reaches nothing at one moment.",
+   "now": "No guess, since the picture always showed the answer. The paths are lines of light that you run back, and the glow at the start grows as you near it.",
+   "states": [
+    "set(0,8)",
+    "set(0,2)",
+    "set(0,0)"
+   ]
+  }
+ ]
+}

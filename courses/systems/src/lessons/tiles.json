@@ -39,7 +39,7 @@
         {
           "type": "interactive_diagram",
           "id": "tiles-pyramid",
-          "caption": "The tiles at each zoom. The square on the left shows the grid up to zoom 6 and the tile that holds Seattle; the bars count the tiles at each zoom, with each line on the logarithmic scale representing ten times the count of the line below it.",
+          "caption": "The tiles at each zoom. The square on the left shows the grid up to zoom 6 and the tile that holds Seattle; the bars count the tiles at each zoom, and each line on the scale stands for a thousand times the count of the line below it.",
           "task": "Guess, then go down to zoom 18",
           "goal": "deep",
           "aspect_ratio": 1.92

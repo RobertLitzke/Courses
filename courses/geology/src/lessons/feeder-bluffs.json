@@ -87,7 +87,7 @@
     {
      "type": "interactive_diagram",
      "id": "drift-cell",
-     "caption": "A stretch of shore from above, with a feeder bluff in the middle. The beach widths are exaggerated so they can be seen.",
+     "caption": "A stretch of shore from above, with a feeder bluff in the middle. The beach widths are exaggerated so they can be seen. The dashed line is the beach without the bulkhead.",
      "task": "Build a bulkhead and watch the beach down the shore",
      "goal": "starved",
      "aspect_ratio": 1.8

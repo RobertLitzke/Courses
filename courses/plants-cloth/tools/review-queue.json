@@ -3,5 +3,13 @@
     "description": true,
     "added": "2026-12-01",
     "what": "New course description for the bridge"
+  },
+  {
+    "lesson": "dye-plants",
+    "added": "2026-12-23",
+    "what": "the task line of the indigo cell figure only: it no longer asks for a guess",
+    "notes": [
+      "Change nothing else in the lesson."
+    ]
   }
 ]

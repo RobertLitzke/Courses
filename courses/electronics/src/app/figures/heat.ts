@@ -13,11 +13,12 @@ import { solve } from 'circuit-kit/solve';
 import { stage, stir, type Ctx, type Stage } from '../../../../../models/diagram-art/src/stage';
 import { fade, ramp } from '../../../../../models/diagram-art/src/paint';
 import { wire } from '../circuit/build';
+import { currents } from '../circuit/current';
 import { amps, volts, watts } from '../circuit/units';
 import { frame } from 'didactics/figure';
 import { figure, slider } from './kit';
 import { copper, LOOK, volt, voltWord } from './look';
-import { bandsOf, bareBoard, beads, joint, resistor, type Pt } from './board-art';
+import { bandsOf, bareBoard, joint, resistor, type Pt } from './board-art';
 
 const [W, H] = [400, 304];
 const TOP = 12;
@@ -79,13 +80,19 @@ export const heatFigure = figure(['rating'], (ctx, t) => {
       FEET.forEach(([x, y]) => joint(k, x, y));
       resistor(k, 222, 150, 96, 18, FEET, bandsOf(100), p / RATING);
     }, { key: sup.volts });
-    if (i > 0) for (const path of [OUT, BACK]) beads(c, path, run);
     smoke(c, run, Math.min(1, (p / RATING - 1) / 1.6));
   }, 0.5);
   const f = frame({ drawing: art.node, lines: 5 });
   const words = svg('g');
-  art.svg.append(words);
-  const current = stir(art.node, ctx, (dt) => { run += dt * (12 + i * 520); art.flow(); }, 6);
+  const marks = currents([OUT, BACK], { edge: LOOK.dusk[1], lit: true });
+  const flow = (dt: number) => marks.run(dt, () => i * 3600);
+  art.svg.append(marks.node, words);
+  const current = stir(art.node, ctx, (dt) => {
+    flow(dt);
+    // Only smoke needs the scene painted again.
+    run += dt * (12 + i * 520);
+    if (p > RATING) art.flow();
+  }, 6);
 
   const paint = () => {
     const s = solve(parts);
@@ -117,6 +124,7 @@ export const heatFigure = figure(['rating'], (ctx, t) => {
       LOOK.cream(222, 266, amps(i), { anchor: 'middle', color: '#ffd968', edge: LOOK.dusk[1] }),
       LOOK.cream(48, 213, '+', { anchor: 'middle' }), LOOK.cream(48, 263, '−', { anchor: 'middle' }));
     art.paint();
+    flow(0);
     current.wake();
 
     const half = sup.volts > 0 ? ` At half the volts it would make ${watts(p / 4)}, a quarter as much.` : '';

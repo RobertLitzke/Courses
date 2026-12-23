@@ -74,7 +74,7 @@
         {
           "type": "interactive_diagram",
           "id": "changes-triage",
-          "caption": "A day of proposed map changes. The threshold decides how many low-risk changes skip people; the reviewers' capacity decides whether a queue builds. Rates are round figures of our own.",
+          "caption": "A day of proposed map changes. The threshold decides how many low-risk changes skip people; the reviewers' capacity decides whether a queue builds. The office has a window for each reviewer. Rates are round figures of our own.",
           "task": "Assign two reviewers to the high-risk tier, keep the wait under 24 hours, and keep erroneous data under 100,000 views a day",
           "goal": "balanced"
         },

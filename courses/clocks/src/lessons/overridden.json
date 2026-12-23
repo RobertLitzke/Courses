@@ -40,7 +40,7 @@
         {
           "type": "diagram",
           "id": "bounds",
-          "caption": "Three pieces of wood from the same glacier's forefield, and what each one's last ring says. An arrow means the true date lies that way from the last ring."
+          "caption": "Three pieces of wood from the same glacier's forefield, and what each one's last ring says. Blue marks when the ice could have come, or the tree have died."
         }
       ]
     },
@@ -58,7 +58,7 @@
         {
           "type": "interactive_diagram",
           "id": "forefield",
-          "caption": "A glacier valley in long section from 1250 to today, with the tongue's length shaped on the Great Aletsch. Trees grow wherever the ground has been free of ice for a while; when the ice reaches a tree, it dies, and its kill date is the year it was overrun. Schematic.",
+          "caption": "A glacier valley in long section from 1250 to today, with the tongue's length shaped on the Great Aletsch. Trees grow wherever the ground has been free of ice for a while; when the ice reaches a tree, it dies, and its kill date is the year it was overrun. The chart follows the ice front through the centuries, with a dot for each stump. Schematic.",
           "task": "Play the centuries through to today",
           "goal": "played",
           "aspect_ratio": 1.6

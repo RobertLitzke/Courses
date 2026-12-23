@@ -3,10 +3,14 @@
 // fitting Kepler's rule to the four moons' distances and periods.
 
 import { svg, el } from 'didactics/dom';
-import { line, note, polyline, redraw, small, type P } from 'didactics/draw';
-import { COL, big, figure, frame, sig, slider } from './kit';
+import { redraw, type P } from 'didactics/draw';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { big, figure, sig, slider } from './kit';
+import { BODY, GOLD, INK, LOOK, halo, orb } from './look';
 
 const W = 400;
+/** The model's rose, dark enough to read on the card. */
+const ROSE = '#a8364a';
 const r = Math.PI / 180;
 const s = (x: number) => Math.sin(x * r);
 const c = (x: number) => Math.cos(x * r);
@@ -58,58 +62,79 @@ export const paduaEvening = (n: number) => julianDay(1610, 1, 7, 17.2) + n;
 
 /** What Galileo wrote down on the nights he saw them clearly, in *Sidereus Nuncius*. */
 const GALILEO: Record<number, string> = {
-  0: 'Galileo, 7 January: three small stars in a line, two to the east of Jupiter and one to the west.',
-  1: 'Galileo, 8 January: all three to the west, closer together, as if Jupiter had moved east past them.',
-  3: 'Galileo, 10 January: only two, both to the east. He guessed the third was hidden behind Jupiter.',
-  4: 'Galileo, 11 January: two to the east, the farther one about twice as large as the nearer.',
-  6: 'Galileo, 13 January: for the first time, four little stars, one to the east and three to the west.',
+  0: 'Galileo, January 7: three small stars in a line, two to the east of Jupiter and one to the west.',
+  1: 'Galileo, January 8: all three to the west, closer together, as if Jupiter had moved east past them.',
+  3: 'Galileo, January 10: only two, both to the east. He guessed the third was hidden behind Jupiter.',
+  4: 'Galileo, January 11: two to the east, the farther one about twice as large as the nearer.',
+  6: 'Galileo, January 13: for the first time, four little stars, one to the east and three to the west.',
 };
 
+// What the reader should work out: the stars beside Jupiter come back again and
+// again to both its sides, and one goes missing now and then, so they circle
+// it. The nights stack up below the view, as Galileo's sketches did.
 export const nightsFigure = figure(['hidden'], (_ctx, t) => {
-  const H = 170;
-  const f = frame(W, H, 4);
+  const [H, cx, cy, k] = [316, 200, 74, 6]; // k: drawing units per Jupiter radius
+  const [TOP, STEP, LAST] = [146, 9.4, 16];
+  const f = LOOK.frame(W, H, 6, LOOK.dusk);
   const g = svg('g');
-  f.svg.append(g);
+  f.svg.append(
+    svg('path', { d: `M${cx - 188},${cy} H${cx + 188}`, stroke: '#7f95cf', 'stroke-width': 0.6, opacity: 0.5 }),
+    halo(cx, cy, 24, '#ffd9a8', 1.1), g,
+    svg('path', { d: `M28,34 H10 V52 M372,34 h18 v18 M28,114 H10 V96 M372,114 h18 V96`, fill: 'none', stroke: '#f2a23a', 'stroke-width': 2.4 }),
+    LOOK.cream(12, 24, 'east'), LOOK.cream(W - 12, 24, 'west', { anchor: 'end' }));
   let n = 0;
+  let most = 0;
   let named = false;
   const paint = () => {
     const pos = moonOffsets(paduaEvening(n));
-    const k = 6; // drawing units per Jupiter radius
-    const cx = 200;
-    const cy = 78;
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.sky })];
-    parts.push(
-      svg('rect', { x: 10, y: 30, width: 380, height: 96, fill: 'none', stroke: COL.frame, 'stroke-width': 1.5 }),
-      small(14, 22, 'East', { fill: COL.star, bold: true }),
-      small(386, 22, 'West', { anchor: 'end', fill: COL.star, bold: true }),
-      svg('circle', { cx, cy, r: k, fill: COL.planet }),
-    );
-    let hidden = 0;
-    pos.forEach((p, i) => {
-      const x = cx + p.x * k;
-      const behind = Math.abs(p.x) < HIDE;
-      if (behind) hidden += 1;
-      if (!behind) parts.push(svg('circle', { cx: x, cy, r: 1.8, fill: COL.star }));
-      if (named) parts.push(small(behind ? cx : x, cy + (i % 2 ? 22 : -14), behind ? `${MOONS[i].short} (${p.front ? 'in front' : 'behind'})` : MOONS[i].short, { anchor: 'middle', fill: COL.star }));
-    });
+    most = Math.max(most, n);
+    const hidden = pos.filter((p) => Math.abs(p.x) < HIDE).length;
     const day = Math.floor(n);
     const hour = Math.round((n - day) * 24);
-    parts.push(
-      note(200, 146, `${7 + day} January 1610, ${hour ? `${hour} hours after ` : ''}evening in Padua`, { anchor: 'middle', fill: COL.star, bold: true }),
-      small(200, 162, 'The middle fifth of a 2000 mm frame', { anchor: 'middle', fill: COL.star, attrs: { opacity: '0.7' } }),
+    const names: SVGElement[] = [];
+    // Names above, below, or lower still, whichever is first clear of the names already there.
+    const taken: [x: number, half: number][][] = [[], [], []];
+    pos.map((p, i) => ({ p, i })).sort((a, b) => a.p.x - b.p.x).forEach(({ p, i }) => {
+      const gone = Math.abs(p.x) < HIDE;
+      const x = cx + (gone ? 0 : p.x * k);
+      const text = gone ? `${MOONS[i].name}, ${p.front ? 'in front' : 'behind'}` : MOONS[i].name;
+      const half = text.length * 3.4 + 4;
+      const row = Math.max(0, taken.findIndex((r) => r.every(([q, w]) => Math.abs(q - x) > half + w + 4)));
+      taken[row].push([x, half]);
+      names.push(LOOK.cream(Math.max(half + 6, Math.min(W - half - 6, x)), cy + [-17, 25, 40][row], text, { anchor: 'middle', edge: '#0f1739' }));
+    });
+    const evenings = Array.from({ length: Math.floor(most) + 1 }, (_, d) => d);
+    redraw(g,
+      orb(cx, cy, k, BODY.jupiter, 90),
+      ...pos.filter((p) => Math.abs(p.x) >= HIDE).flatMap((p) => [halo(cx + p.x * k, cy, 11, '#e6edff', 1.1), svg('circle', { cx: cx + p.x * k, cy, r: 2.8, fill: '#fff8e6' })]),
+      ...(named ? names : []),
+      LOOK.cream(cx, 24, `January ${7 + day}, 1610${hour ? `, ${hour} hours after evening` : ', evening in Padua'}`, { as: 'title', anchor: 'middle', color: GOLD }),
+      LOOK.pale(cx, 133, 'the middle fifth of a 2000 mm frame', { anchor: 'middle' }),
+      // The evenings so far, one under another.
+      svg('rect', { x: 0, y: TOP - 6, width: W, height: H - TOP + 6, fill: '#000000', opacity: 0.2 }),
+      svg('path', { d: `M${cx},${TOP} V${TOP + LAST * STEP}`, stroke: BODY.jupiter, 'stroke-width': 1.3, opacity: 0.45 }),
+      ...[0, 4, 8, 12, 16].map((d) => LOOK.pale(8, TOP + d * STEP + 5, `Jan ${7 + d}`)),
+      ...evenings.flatMap((d) => {
+        const y = TOP + d * STEP;
+        const now = d === day;
+        return [
+          ...(now ? [svg('rect', { x: 0, y: y - STEP / 2, width: W, height: STEP, fill: GOLD, opacity: 0.2 })] : []),
+          svg('circle', { cx, cy: y, r: 3.4, fill: BODY.jupiter }),
+          ...moonOffsets(paduaEvening(d)).filter((p) => Math.abs(p.x) >= HIDE).map((p) => svg('circle', { cx: cx + p.x * k, cy: y, r: 2, fill: '#fff8e6', opacity: now ? 1 : 0.8 })),
+        ];
+      }),
     );
-    redraw(g, ...parts);
     const record = hour === 0 ? GALILEO[day] : undefined;
     const shown = pos.filter((p) => Math.abs(p.x) >= HIDE).map((p) => p.x).sort((a, b) => a - b);
     const pair = shown.some((x, i) => i > 0 && x - shown[i - 1] < 1.5);
     const seen = 4 - hidden;
-    f.readout.textContent = `${record ? `${record} ` : ''}${hidden ? `${hidden > 1 ? `${hidden} moons are` : 'One moon is'} in front of, behind or right against Jupiter's disc tonight, so ${seen} show.` : 'All four moons are clear of the disc tonight.'}${pair ? ' Two of them sit so close together that Galileo’s telescope showed them as one.' : ''}`;
+    f.readout.textContent = `${record ? `${record} ` : ''}${hidden ? `${hidden > 1 ? `${hidden} moons are` : 'One moon is'} in front of, behind or right against Jupiter's disk tonight, so ${seen} show${seen === 1 ? 's' : ''}.` : 'All four moons are clear of the disk tonight.'}${pair ? ' Two of them sit so close together that Galileo’s telescope showed them as one.' : ''}`;
     if (hidden && t.goal === 'hidden') t.done();
   };
-  const sl = slider('Days after 7 January 1610', 0, 16, 0.25, n, (v) => `${sig(v, 3)} d`, (v) => { n = v; paint(); }, 'planet');
-  const b = el('button.chip', { type: 'button' }, 'Name the moons') as HTMLButtonElement;
-  b.addEventListener('click', () => { named = !named; b.classList.toggle('on', named); paint(); });
-  f.controls.append(sl.node, b);
+  const sl = slider('Days after January 7, 1610', 0, LAST, 0.25, n, (v) => `${sig(v, 3)} d`, (v) => { n = v; paint(); }, 'planet');
+  const b = el('button.chip', { type: 'button', 'aria-pressed': 'false' }, 'Name the moons') as HTMLButtonElement;
+  b.addEventListener('click', () => { named = !named; b.classList.toggle('on', named); b.setAttribute('aria-pressed', String(named)); paint(); });
+  f.controls.append(sl.node, el('div.chips', {}, b));
   paint();
   return f.node;
 });
@@ -125,32 +150,30 @@ export const period = (km: number, mass: number) => MOON_DAYS * (km / MOON_KM) *
 /** The mass, in Earth masses, that a moon `km` out with a period of `days` implies. */
 export const massFrom = (km: number, days: number) => EARTH_MOON * (MOON_DAYS / days) ** 2 * (km / MOON_KM) ** 3;
 
+// What the reader should work out: a heavier planet pulls the whole line down
+// to shorter trips, and only one mass puts it through all four moons at once.
 export const weighFigure = figure(['weighed'], (_ctx, t) => {
-  const H = 240;
-  const f = frame(W, H, 3);
+  const f = LOOK.frame(W, 306, 4);
   const g = svg('g');
-  f.svg.append(g);
+  const plot = axes(LOOK, { x: 62, y: 38, w: 322, h: 212,
+    across: { from: 3e5, to: 3e6, log: true, marks: [[3e5, '300,000'], [1e6, '1 million']], name: 'distance from Jupiter' },
+    up: { from: 0.5, to: 50, log: true, marks: [[0.5, '½ day'], [1, '1 day'], [5, '5'], [10, '10'], [50, '50 days']], name: 'time to go round once' } });
+  f.svg.append(...plot.ground, svg('path', { d: `M${plot.X(3e6)},250 v5`, stroke: INK.ink, 'stroke-width': 1.2 }), LOOK.soft(plot.X(3e6), 268, '3 million km', { anchor: 'end' }), g);
   let logM = 2;
   const paint = () => {
     const mass = 10 ** logM;
-    // Log scales: distance 300,000 to 3,000,000 km across, period 0.5 to 50 days up.
-    const gx = (km: number) => 50 + (Math.log10(km / 3e5) / 1) * 330;
-    const gy = (d: number) => 210 - ((Math.log10(d) + Math.log10(2)) / 2) * 180;
-    const parts: SVGElement[] = [svg('rect', { width: W, height: H, fill: COL.paper })];
-    parts.push(line(50, 210, 380, 210, COL.ink, 1), line(50, 210, 50, 30, COL.ink, 1));
-    for (const km of [3e5, 1e6, 3e6]) parts.push(small(gx(km), 224, `${big(km / 1000)},000 km`, { anchor: 'middle', soft: true }));
-    for (const d of [0.5, 1, 5, 10, 50]) parts.push(small(46, gy(d) + 3, `${d} d`, { anchor: 'end', soft: true }), line(50, gy(d), 380, gy(d), COL.grid, 1));
-    parts.push(small(215, 238, 'Distance from Jupiter (each step ten times farther)', { anchor: 'middle', soft: true }), small(54, 24, 'Time to go round', { bold: true }));
-    const pts: P[] = [];
-    for (let km = 3e5; km <= 3e6; km *= 1.05) pts.push([gx(km), gy(period(km, mass))]);
-    parts.push(polyline(pts.filter((p) => p[1] > 25 && p[1] < 215), COL.model, 2));
-    for (const m of MOONS) {
-      parts.push(svg('circle', { cx: gx(m.km), cy: gy(m.days), r: 4, fill: COL.seen }), small(gx(m.km) + 7, gy(m.days) + 12, m.name, { bold: true }));
-    }
-    parts.push(small(376, 40, `Kepler's rule for ${big(mass)} Earth masses`, { anchor: 'end', fill: COL.model, bold: true }));
-    redraw(g, ...parts);
+    // The rule is a straight line here: from edge to edge of the panel, wherever it crosses.
+    const run: P[] = [];
+    for (let km = 3e5; km <= 3e6; km *= 1.01) { const d = period(km, mass); if (d >= 0.5 && d <= 50) run.push([km, d]); }
     const misses = MOONS.map((m) => period(m.km, mass) / m.days - 1);
     const worst = Math.max(...misses.map(Math.abs));
+    redraw(g,
+      // How far off the line each moon is.
+      ...MOONS.map((m) => svg('path', { d: `M${plot.X(m.km)},${plot.Y(m.days)} V${plot.Y(Math.max(0.5, Math.min(50, period(m.km, mass))))}`, stroke: ROSE, 'stroke-width': 1.3, 'stroke-dasharray': '3 3' })),
+      ...(run.length > 1 ? [plot.curve(run, ROSE)] : []),
+      ...MOONS.flatMap((m) => [plot.dot(m.km, m.days, INK.ink, 5.4), LOOK.ink(plot.X(m.km) + 9, plot.Y(m.days) + 15, m.name, { edge: '#e9eaeb' })]),
+      LOOK.ink(plot.X(3e6) - 8, 224, 'Kepler’s rule for', { anchor: 'end', color: ROSE }), LOOK.ink(plot.X(3e6) - 8, 241, `${big(mass)} Earth masses`, { as: 'title', anchor: 'end', color: ROSE }),
+    );
     f.readout.textContent = worst < 0.04
       ? `A planet of ${big(mass)} Earth masses gives every moon its measured period within ${Math.max(1, Math.round(worst * 100))}%. Jupiter's mass is about 318 Earths, found from four points of light.`
       : `For ${big(mass)} Earth masses Kepler's rule makes Io take ${sig(period(MOONS[0].km, mass), 2)} days to go round; it takes ${MOONS[0].days}. ${misses[0] > 0 ? 'A heavier planet pulls harder and swings its moons round faster.' : 'A lighter planet pulls less and lets its moons go round more slowly.'}`;

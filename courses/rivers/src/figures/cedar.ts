@@ -3,9 +3,13 @@
 // Darcy's law, as the reservoir rises and the gravel gets coarser.
 
 import { svg } from 'didactics/dom';
-import { arrow, label, line, redraw, small } from 'didactics/draw';
+import { arrow, redraw } from 'didactics/draw';
+import { makeRng } from 'didactics/rng';
 import { height } from 'didactics/units';
-import { COL, figure, frame, guessFirst, sig, slider, tint, type FigureFactory } from './kit';
+import { axes } from '../../../../models/diagram-art/src/axes';
+import { COL, figure, guessFirst, sig, slider, type FigureFactory } from './kit';
+import { hachures, INK, LOOK, type Pt } from './look';
+import { box, patch, rule, run } from './pieces';
 
 const W = 400;
 
@@ -44,71 +48,59 @@ export const waterTable = (depth: number, s: number) => Math.sqrt(Math.max(0, de
 const flowWords = (q: number, units: 'metric' | 'imperial') =>
   units === 'metric' ? `${q < 0.001 ? 'under 0.001' : sig(q, 2)} m³ a second` : `${q * 35.31 < 0.05 ? 'under 0.05' : sig(q * 35.31, 2)} cubic feet a second`;
 
+// What it is for: work out why twice the depth gives four times the seepage:
+// the water pushes twice as hard through a layer twice as thick.
 export const seepFigure = figure(['double'], (ctx, t) => {
   const units = ctx.save.units;
-  const f = frame(W, 236, 3);
+  const f = LOOK.frame(W, 304, 5);
   const g = svg('g');
   f.svg.append(g);
+  const { ink, soft, deep } = LOOK;
+  const [blue, green, orange, sand] = [COL.water, COL.ground, COL.flow, COL.sediment].map(deep);
   let depth = 20;
   let kind = 4;
   let low = true;
   let high = false;
-  // The section: reservoir on the left, the moraine, the springs on the right.
-  const base = 196;
-  const perM = 1.9;
-  const x0 = 120;
-  const x1 = 320;
+  // The section, one scale up and down: the reservoir, the moraine, the springs.
+  const [base, perM, x0, x1] = [186, 1.72, 112, 318];
   const Y = (m: number) => base - m * perM;
+  const crest = (u: number) => (u < 0.3 ? 80 - 14 * ((0.3 - u) / 0.3) ** 2 : 80 * (1 - ((u - 0.3) / 0.7) ** 2));
+  const hillAt = (x: number) => Y(crest(Math.max(0, Math.min(1, (x - x0) / (x1 - x0)))));
+  const hill: Pt[] = [[x0 - 14, base]];
+  for (let i = 0; i <= 40; i++) hill.push([x0 + (i / 40) * (x1 - x0), Y(crest(i / 40))]);
+  const rng = makeRng(5);
+  const grains = Array.from({ length: 126 }, (_, i) => ({ u: 0.02 + 0.95 * ((((i % 14) + (Math.floor(i / 14) % 2) / 2 + rng() * 0.7) / 14) % 1), v: ((Math.floor(i / 14) + rng() * 0.8) / 9) * 0.98, r: 0.7 + rng() * 0.6 }));
+  const chart = axes(LOOK, { x: 52, y: 230, w: 328, h: 50, across: { from: 0, to: 60, marks: [0, 20, 40, 60].map((m) => [m, m ? height(m, units) : '0'] as const) }, up: { from: 0, to: 9.4, marks: [[1, '1×'], [4, '4×'], [9, '9×']] } });
+  const times = (m: number) => (m / 20) ** 2;
   const paint = () => {
     const k = GROUNDS[kind].k;
     const q = seepage(depth, k);
-    const top = (u: number) => (u < 0.3 ? 80 - 14 * ((0.3 - u) / 0.3) ** 2 : 80 * (1 - ((u - 0.3) / 0.7) ** 2));
-    const hill: [number, number][] = [[x0 - 14, base]];
-    for (let i = 0; i <= 40; i++) hill.push([x0 + (i / 40) * (x1 - x0), Y(top(i / 40))]);
-    const table: [number, number][] = [];
-    for (let i = 0; i <= 40; i++) {
-      const s = i / 40;
-      table.push([x0 + s * (x1 - x0), Y(Math.min(waterTable(depth, s), top(s)))]);
-    }
-    const wet = [[x0, base] as [number, number], ...table, [x1, base] as [number, number]];
-    const dots: SVGElement[] = [];
-    for (let i = 0; i < 90; i++) {
-      const u = 0.02 + 0.96 * ((i * 0.6180339 + 0.31) % 1);
-      const v = ((i * 0.7548777 + 0.17) % 1) * 0.9;
-      dots.push(svg('circle', { cx: x0 + u * (x1 - x0), cy: Y(2 + v * (top(u) - 4)), r: kind >= 3 ? 1.8 : 0.9, fill: COL.rock, opacity: 0.45 }));
-    }
+    const table: Pt[] = [];
+    for (let i = 0; i <= 40; i++) table.push([x0 + (i / 40) * (x1 - x0), Y(Math.min(waterTable(depth, i / 40), crest(i / 40)))]);
     const width = q <= 0 ? 0 : Math.min(9, 1 + 2.4 * Math.log10(1 + q * 400));
-    const arrows: SVGElement[] = [];
-    if (width > 0 && depth > 2) {
-      for (const s of [0.18, 0.5, 0.8]) {
-        const yy = Y(waterTable(depth, s) * 0.45);
-        arrows.push(arrow(x0 + s * (x1 - x0) - 22, yy, x0 + s * (x1 - x0) + 18, yy + 2, COL.flow, Math.max(1, width * 0.5)));
-      }
-    }
-    const springs = q > 0.002
-      ? [svg('path', { d: `M${x1},${base - 2} q 14,4 30,2 t 40,2`, fill: 'none', stroke: COL.water, 'stroke-width': Math.max(1.2, width * 0.7), 'stroke-linecap': 'round' })]
-      : [];
+    const face = x0 - 14 + (depth / 66) * 14;
+    const seen: Pt[] = [];
+    for (let m = 0; m <= 60; m += 2) seen.push([m, times(m)]);
     redraw(g,
-      // Ground under everything.
-      svg('rect', { x: 0, y: base, width: W, height: 40, fill: COL.rock, opacity: 0.35 }),
-      // The reservoir.
-      svg('rect', { x: 0, y: Y(depth), width: x0 - 14 + (depth / 66) * 14 + 1, height: depth * perM, fill: COL.water, opacity: 0.8 }),
-      // The moraine.
-      svg('polygon', { points: hill.map((p) => p.join(',')).join(' '), fill: COL.sediment, opacity: 0.55 }),
-      ...dots,
-      svg('polygon', { points: wet.map((p) => p.join(',')).join(' '), fill: tint(COL.ground, 0.5) }),
-      svg('polyline', { points: table.map((p) => p.join(',')).join(' '), fill: 'none', stroke: COL.ground, 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }),
-      ...arrows,
-      ...springs,
-      line(x1, base, W, base, COL.ink, 1),
-      line(0, base, x0 - 14, base, COL.ink, 1),
-      small(8, 20, 'Reservoir', { bold: true, fill: COL.water }),
-      small(8, 32, 'behind the dam'),
-      label(200, Y(84) - 6, 'Moraine: sand and gravel left by the ice', { size: 'small', anchor: 'middle', bold: true }),
-      small(W - 6, base - 30, 'Springs on the', { anchor: 'end' }),
-      small(W - 6, base - 18, 'far side', { anchor: 'end' }),
-      small(x0 + 4, base + 14, 'water table (dashed); the wet gravel below it in green', { fill: COL.ground }),
-      small(8, base + 30, `Reservoir ${height(depth, units)} up the face of the moraine; ground: ${GROUNDS[kind].name}`, { soft: true }),
+      // The reservoir, a step darker every 20 m down from its surface.
+      box(0, Y(depth), face, depth * perM, COL.water, { opacity: 0.34 }), ...[20, 40].filter((m) => depth > m).map((m) => box(0, Y(depth - m), face, (depth - m) * perM, COL.water, { opacity: 0.2 })),
+      patch(hill, '#e5d6b4'), patch([...hill.slice(0, 2), [x0, base]], '#e5d6b4'),
+      ...(depth ? [patch([[x0 - 14, base], [face, Y(depth)], ...table, [x1, base]], COL.ground, 0.42)] : []),
+      ...grains.map((p) => svg('circle', { cx: (x0 + p.u * (x1 - x0)).toFixed(1), cy: Y(2 + p.v * (crest(p.u) - 5)).toFixed(1), r: (p.r * [0.7, 1, 1.4, 2.1, 3][kind]).toFixed(1), fill: '#c79b5e', stroke: '#8a6a34', 'stroke-width': kind >= 3 ? 0.6 : 0 })),
+      hachures(hillAt, x0 + 6, x1 - 24, { every: 7, long: 8 }), run(hill, INK.ink, 1.3),
+      rule(0, Y(depth), face, Y(depth), blue, 2.4),
+      ...(depth ? [run(table, green, 2.2, { 'stroke-dasharray': '6 3' })] : []),
+      ...(width > 0 && depth > 6 ? [0.17, 0.46, 0.74].map((s) => { const y = Y(waterTable(depth, s) * 0.42); return arrow(x0 + s * (x1 - x0) - 24, y, x0 + s * (x1 - x0) + 22, y + 2, orange, Math.max(1.4, width * 0.6)); }) : []),
+      box(0, base, W, 8, '#aebbad'), rule(0, base, W, base, INK.ink, 1.3),
+      ...(q > 0.002 ? [svg('path', { d: `M${x1 - 4},${base - 2}q14,3 30,1t52,1`, fill: 'none', stroke: blue, 'stroke-width': Math.max(1.6, width * 0.8), 'stroke-linecap': 'round' })] : []),
+      ink(8, 21, 'Reservoir', { as: 'title' }), soft(8, 37, 'behind the dam'),
+      ink(392, 21, 'Moraine of sand and gravel', { anchor: 'end' }), soft(392, 37, 'left by the ice', { anchor: 'end' }),
+      ...(depth ? [ink(8, Math.max(54, Y(depth) - 7), height(depth, units), { color: blue })] : []),
+      ink(392, base - 40, 'springs on', { anchor: 'end', color: blue }), ink(392, base - 25, 'the far side', { anchor: 'end', color: blue }),
+      ...(depth ? [ink(x0 + 96, Y(waterTable(depth, 0.46)) - 7, 'water table', { anchor: 'middle', color: green, edge: '#e5d6b4' })] : []),
+      ink(12, 221, `Seepage, times what ${height(20, units)} of water gives`),
+      ...chart.ground,
+      ...(open() ? [chart.curve(seen, orange), rule(chart.X(depth), chart.Y(0), chart.X(depth), chart.Y(times(depth)), INK.ink, 1), chart.dot(depth, times(depth), orange, 5), ink(chart.X(depth) + (depth > 34 ? -9 : 7), Math.max(243, chart.Y(times(depth)) - 6), `${sig(times(depth), 2)}×`, { anchor: depth > 34 ? 'end' : 'start', color: orange, edge: LOOK.paper[0] })] : [chart.dot(20, 1, sand, 5)]),
     );
     if (!open()) return;
     if (depth <= 20) low = true;

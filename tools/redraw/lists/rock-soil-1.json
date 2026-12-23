@@ -1,0 +1,87 @@
+{
+  "title": "From rock to soil",
+  "intro": "A bridge has no look of its own: each figure takes the look of the course its subject comes from.",
+  "items": [
+    {
+      "course": "rock-soil",
+      "lesson": "rot",
+      "id": "attacks",
+      "title": "Three ways water attacks rock",
+      "purpose": "Tell the three attacks apart by what leaves and what stays: calcite goes entirely, feldspar leaves clay, and iron minerals rust and swell.",
+      "now": "Three close views of water at work on a mineral, each saying what leaves and what stays.",
+      "states": []
+    },
+    {
+      "course": "rock-soil",
+      "lesson": "rot",
+      "id": "corestones",
+      "title": "Corestones and a tor",
+      "purpose": "Work out why rounded boulders come out of square blocks, and why close joints or a long time leave none.",
+      "now": "Jointed granite rotting from its corners inward, then stripped to a tor.",
+      "states": [
+        "set(1,120)",
+        "set(1,150);click('Strip away the grus')",
+        "set(0,4);set(1,250);click('Strip away the grus')"
+      ]
+    },
+    {
+      "course": "rock-soil",
+      "lesson": "clay",
+      "id": "sheets",
+      "title": "Two clays, edge on",
+      "purpose": "See why one clay swells and holds nutrients and the other does not: the charge on the sheets, and what gets in between them.",
+      "now": "Two clays seen edge on, one tight and one taking water between its sheets.",
+      "states": []
+    },
+    {
+      "course": "rock-soil",
+      "lesson": "clay",
+      "id": "leaching",
+      "title": "Rain, lime and acid",
+      "purpose": "Predict how much rain it takes to wash the lime out of a soil, and see the calcium leave and the pH fall together.",
+      "now": "A soil column under rain, with a line across Washington showing where each rainfall is found.",
+      "states": [
+        "click('About 600 mm');click('Lock it in');set(0,200)",
+        "click('About 600 mm');click('Lock it in');set(0,420)",
+        "click('About 600 mm');click('Lock it in');set(0,1000)"
+      ]
+    },
+    {
+      "course": "rock-soil",
+      "lesson": "loess",
+      "id": "plume",
+      "title": "Silt sorted by the wind",
+      "purpose": "Work out why coarse grains mean a near source, and why the thickest loess on the Palouse is not beside its source.",
+      "now": "Silt blows from the flood beds and sorts by size; the grain chart opens after the guess.",
+      "states": [
+        "click('The cut at 20 km');click('Lock it in')",
+        "click('The cut at 20 km');click('Lock it in');set(0,18)",
+        "click('The cut at 20 km');click('Lock it in');click('Floods scoured near the source')"
+      ]
+    },
+    {
+      "course": "rock-soil",
+      "lesson": "till",
+      "id": "section",
+      "title": "What the ice left",
+      "purpose": "Tell from the order of the deposits which soil a yard has: loam over till, or gravel on outwash.",
+      "now": "A bluff of glacial beds with its deposits numbered in the order they were laid.",
+      "states": []
+    },
+    {
+      "course": "rock-soil",
+      "lesson": "till",
+      "id": "perched",
+      "title": "A bed through a Seattle year",
+      "marquee": true,
+      "purpose": "Work out why a bed over shallow till drowns in winter and dries in summer, and why raising it helps with both.",
+      "now": "Marquee: a garden bed over till through a Seattle year, its water table rising with the winter rain.",
+      "states": [
+        "set(0,2)",
+        "set(0,2);set(1,45)",
+        "click('Outwash gravel');set(0,9)",
+        "click('Till at 100 cm');set(0,1);set(1,15)"
+      ]
+    }
+  ]
+}

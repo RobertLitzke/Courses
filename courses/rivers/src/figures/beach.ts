@@ -3,50 +3,50 @@
 // a spit, with a bulkhead the reader builds.
 
 import { svg } from 'didactics/dom';
-import { arrow, line, redraw, small, still } from 'didactics/draw';
+import { arrow, redraw } from 'didactics/draw';
+import { smooth } from '../../../../models/diagram-art/src/lines';
 import { Replay, Table } from 'sandtable/table';
 import { laidDown, sandLapse, type SandLapse } from './sand';
-import { COL, figure, frame, guessFirst, pick, player, slider, tint, toggles, wrapped, type FigureFactory } from './kit';
+import { COL, figure, guessFirst, pick, player, slider, toggles, type FigureFactory } from './kit';
+import { hachures, INK, LOOK, type Pt } from './look';
+import { box, contours, DASH, patch, rule } from './pieces';
 
 const W = 400;
 
 // ---- The zigzag (a still) ------------------------------------------------------------------------
 
+/** What it is for: see how going up slantwise and coming straight down adds up to a walk along the shore. */
 function swashStill(): { node: HTMLElement } {
-  const H = 200;
-  const s = still(W, H);
-  const shore = 92; // the water's edge
-  const top = 150; // the top of the swash
+  const H = 262;
+  const s = LOOK.still(W, H);
+  const { ink, soft, deep } = LOOK;
+  const [orange, green, sea] = [deep(COL.flow), deep(COL.wind), deep(COL.salt)];
+  const [shore, top] = [104, 176]; // the water's edge, and the top of the swash
   const parts: SVGElement[] = [
-    svg('rect', { x: 0, y: 0, width: W, height: shore, fill: tint(COL.salt, 0.18) }),
-    svg('rect', { x: 0, y: shore, width: W, height: top + 12 - shore, fill: tint(COL.sediment, 0.28) }),
-    svg('rect', { x: 0, y: top + 12, width: W, height: H - top - 12, fill: tint(COL.sediment, 0.5) }),
-    small(8, 14, 'Sea', { bold: true, fill: COL.salt }),
-    small(8, top + 30, 'Dry beach', { bold: true, fill: COL.sediment }),
+    box(0, 0, W, shore, COL.salt, { opacity: 0.12 }), box(0, 0, W, 72, COL.salt, { opacity: 0.1 }), box(0, 0, W, 36, COL.salt, { opacity: 0.1 }),
+    box(0, shore, W, top + 8 - shore, COL.sediment, { opacity: 0.3 }), box(0, top + 8, W, H, COL.sediment, { opacity: 0.16 }),
+    rule(0, shore, W, shore, sea, 1.6),
+    ink(10, 22, 'sea', { color: sea }), ink(10, 201, 'dry beach'), soft(10, shore + 18, 'wet sand'),
+    // Crests from the upper left; each travels square to its crest.
+    ...Array.from({ length: 8 }, (_, k) => rule(-30 + k * 58, shore - 8, 22 + k * 58, shore - 66, green, 2, { opacity: 0.75, 'stroke-linecap': 'round' })),
+    arrow(186, 34, 222, 66, green, 3), ink(392, 22, 'waves arrive at an angle', { anchor: 'end', color: green, edge: '#d3e0de' }),
   ];
-  // Wave crests coming in from the upper left, at an angle to the shore; each travels square to its crest.
-  for (let k = 0; k < 8; k++) {
-    const x = -30 + k * 58;
-    parts.push(line(x, shore - 8, x + 52, shore - 66, COL.wind, 2, { opacity: 0.8 }));
-  }
-  parts.push(arrow(196, 26, 226, 52, COL.wind, 2.5), small(W - 8, 14, 'waves arrive at an angle', { anchor: 'end', fill: COL.wind, bold: true }));
-  // The pebble's path: up slantwise, straight down, four times.
-  let x = 60;
+  const pebble = (x: number) => svg('circle', { cx: x, cy: shore + 5, r: 5.4, fill: '#8b8f88', stroke: INK.ink, 'stroke-width': 1.3 });
+  let x = 84;
   for (let k = 0; k < 4; k++) {
     const up = x + 46;
     parts.push(
-      arrow(x, shore + 4, up, top, COL.flow, 2),
-      line(up, top, up, shore + 10, COL.flow, 2, { 'stroke-dasharray': '4 3' }),
-      svg('path', { d: `M ${up - 4} ${shore + 12} L ${up} ${shore + 5} L ${up + 4} ${shore + 12} z`, fill: COL.flow }),
-      svg('circle', { cx: x, cy: shore + 4, r: 3.5, fill: COL.rock }),
+      arrow(x + 3, shore + 10, up, top, orange, 2.6),
+      rule(up, top, up, shore + 18, orange, 2.2, { 'stroke-dasharray': '5 4' }),
+      svg('path', { d: `M${up - 5},${shore + 20}l5,-8l5,8z`, fill: orange }), pebble(x),
     );
     x = up;
   }
-  parts.push(svg('circle', { cx: x, cy: shore + 4, r: 3.5, fill: COL.rock }));
-  parts.push(
-    ...wrapped(262, 108, 'Swash: up the slope in the waves’ direction (solid). Backwash: straight down (dashed).', 30, { fill: COL.ink }),
-    arrow(70, H - 14, 250, H - 14, COL.flow, 3),
-    small(258, H - 10, 'longshore drift', { bold: true, fill: COL.flow }),
+  parts.push(pebble(x),
+    soft(276, shore + 26, 'one pebble,'), soft(276, shore + 41, 'four waves'),
+    ink(84, 201, 'solid: swash, up the slope with the wave', { color: orange }),
+    ink(84, 217, 'dashed: backwash, straight down', { color: orange }),
+    arrow(84, 242, 268, 242, orange, 4), ink(278, 246, 'longshore drift', { as: 'title', color: orange }),
   );
   s.svg.append(...parts);
   return { node: s.node };
@@ -146,19 +146,23 @@ export function housesBeach(v: readonly number[]): number {
   return w.reduce((a, b) => a + b, 0) / w.length;
 }
 
+// What it is for: work out that a wall on the bluff starves the beach further
+// along: the waves carry as much away as before, and less arrives.
 const cellFigure = figure(['starve'], (ctx, t) => {
-  const H = 228;
-  const f = frame(W, H, 3);
+  const H = 254;
+  const f = LOOK.frame(W, H, 3);
   const g = svg('g');
   f.svg.append(g);
-  const X0 = 12;
-  const X1 = 340;
-  const SHORE = 108; // the shoreline's y
+  const { ink, soft, deep } = LOOK;
+  const [orange, green, works, sand] = [COL.flow, COL.wind, COL.works, COL.sediment].map(deep);
+  const [X0, X1] = [0, 336];
+  const BACK = 188; // the back of the beach: the foot of the bluff
+  const M = 1.5; // drawing units per meter of beach width
   const xs = (x: number) => X0 + x * (X1 - X0);
   let angle = 30;
   let retreat = 0.1;
   let wallOn = true;
-  let wallAt = 0.32;
+  const wallAt = 0.32;
   let year = 0;
   const cell = (): Cell => ({ angle, retreat, wall: wallOn ? wallAt : null });
   const paint = () => {
@@ -166,61 +170,47 @@ const cellFigure = figure(['starve'], (ctx, t) => {
     const before = steady({ ...c, wall: null });
     const now = evolve(c, year);
     const q = drift(c, now.v);
-    const parts: SVGElement[] = [
-      svg('rect', { x: 0, y: 0, width: W, height: SHORE, fill: tint(COL.salt, 0.16) }),
-      svg('rect', { x: 0, y: SHORE, width: W, height: H - SHORE, fill: tint(COL.land, 0.28) }),
-      svg('rect', { x: xs(BLUFF[0]), y: SHORE + 46, width: xs(BLUFF[1]) - xs(BLUFF[0]), height: 26, fill: tint(COL.land, 0.75) }),
-      small((xs(BLUFF[0]) + xs(BLUFF[1])) / 2, SHORE + 86, 'feeder bluff', { anchor: 'middle', bold: true, fill: COL.ink }),
-      small((xs(HOUSES[0]) + xs(HOUSES[1])) / 2, SHORE + 86, 'houses, low bank', { anchor: 'middle', bold: true, fill: COL.ink }),
-    ];
-    // Wave crests at the angle, coming from the left.
+    // The water's edge, out from the back of the beach by the beach's width.
+    const edge = (v: readonly number[]): Pt[] => {
+      const pts = v.map((x, i) => [xs(centre(i)), BACK - width(x) * M] as Pt);
+      return [[X0, pts[0][1]], ...pts, [X1, pts[N - 1][1]]];
+    };
+    const [shore, was] = [edge(now.v), edge(before)];
+    const tip = shore[shore.length - 1][1];
+    const long = 18 + Math.min(34, now.spit / 22);
+    const spit: Pt[] = [[X1 - 2, tip], [X1 + long * 0.6, tip - long * 0.28], [X1 + long, tip - long * 0.1], [X1 + long + 5, tip + 7], [X1 + long - 5, tip + 6], [X1 + long * 0.6, tip + 1], [X1 + 10, tip + 20], [X1 - 2, tip + 26]];
+    const out = (d: number) => [...shore.map(([x, y]) => [x, y - d] as Pt), [W, tip - d] as Pt, [W, 30] as Pt, [0, 30] as Pt];
     const a = (angle * Math.PI) / 180;
-    const ca = Math.cos(a);
-    const sa = Math.sin(a);
-    for (const cy of [34, 62, 90]) {
-      for (let cx = 30 + (cy % 3) * 12; cx < W; cx += 74) {
-        parts.push(line(cx - 26 * ca, cy + 26 * sa, cx + 26 * ca, cy - 26 * sa, COL.wind, 1.6, { opacity: 0.75 }));
-      }
-    }
-    parts.push(arrow(24, 22, 24 + 26 * sa, 22 + 26 * ca, COL.wind, 2));
-    // The beach, as wide as the sand it holds, with the starting edge dashed.
-    for (let i = 0; i < N; i++) {
-      const x = xs(i / N);
-      const wd = width(now.v[i]) * 0.9;
-      parts.push(svg('rect', { x, y: SHORE, width: (X1 - X0) / N + 0.5, height: Math.max(1, wd), fill: COL.sediment }));
-      const was = width(before[i]) * 0.9;
-      parts.push(line(x, SHORE + was, x + (X1 - X0) / N, SHORE + was, COL.ink, 1.1, { 'stroke-dasharray': '3 2', opacity: 0.75 }));
-    }
-    // Houses.
-    for (let x = HOUSES[0] + 0.03; x < HOUSES[1]; x += 0.07) {
-      const hx = xs(x);
-      parts.push(svg('path', { d: `M ${hx - 6} ${SHORE + 66} v -9 l 6 -6 l 6 6 v 9 z`, fill: COL.soft }));
-    }
-    // The bulkhead.
-    if (c.wall !== null) {
-      const lo = Math.max(BLUFF[0], c.wall - WALL / 2);
-      const hi = Math.min(BLUFF[1], c.wall + WALL / 2);
-      parts.push(svg('rect', { x: xs(lo), y: SHORE + 41, width: xs(hi) - xs(lo), height: 5, fill: COL.works }), small(xs(c.wall), SHORE + 100, 'bulkhead', { anchor: 'middle', bold: true, fill: COL.works }));
-    }
-    // The spit, growing out from the end of the shore.
-    const spitLen = 40 + Math.min(70, now.spit / 12);
-    const sx = xs(1);
-    parts.push(
-      svg('path', { d: `M ${sx - 4} ${SHORE + 4} L ${sx + spitLen * 0.7} ${SHORE - spitLen * 0.55} q 10 -6 8 6 L ${sx + 6} ${SHORE + 8} z`, fill: COL.sediment }),
-      small(W - 6, SHORE + 18, 'spit', { anchor: 'end', bold: true, fill: COL.sediment }),
+    const [ca, sa] = [Math.cos(a), Math.sin(a)];
+    const crests: string[] = [];
+    for (const cy of [50, 76]) for (let cx = 44 + (cy % 3) * 18; cx < W; cx += 76) crests.push(`M${(cx - 24 * ca).toFixed(1)},${(cy + 24 * sa).toFixed(1)}L${(cx + 24 * ca).toFixed(1)},${(cy - 24 * sa).toFixed(1)}`);
+    const mid = Math.floor(0.73 * N);
+    redraw(g,
+      // The sea in flat steps, deeper offshore; the land behind.
+      box(0, 30, W, BACK - 30, COL.salt, { opacity: 0.12 }), patch(out(20), COL.salt, 0.09), patch(out(46), COL.salt, 0.09),
+      box(0, BACK, W, H - BACK, '#cfd8c6', { opacity: 0.75 }), patch([[X1, BACK], [W, BACK], [W, BACK - 6], [X1 + 14, tip + 24], [X1, tip + 24]], '#cfd8c6', 0.75),
+      svg('path', { d: crests.join(''), stroke: green, 'stroke-width': 1.9, 'stroke-linecap': 'round', opacity: 0.8 }),
+      arrow(16, 40, 16 + 30 * sa, 40 + 30 * ca, green, 2.6),
+      // The beach and the spit.
+      patch([...shore, [X1, BACK], [X0, BACK]], '#d9b985'), svg('path', { d: `${smooth(spit)}Z`, fill: '#d9b985', stroke: sand, 'stroke-width': 1.6 }),
+      svg('path', { d: `M${shore.map((p) => p.map((v) => v.toFixed(1)).join(',')).join('L')}`, fill: 'none', stroke: sand, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }),
+      svg('path', { d: `M${was.map((p) => p.map((v) => v.toFixed(1)).join(',')).join('L')}`, fill: 'none', stroke: INK.ink, 'stroke-width': 1.4, ...DASH }),
+      // The bluff: a firm edge with long hachures down to the beach, and a low bank with houses.
+      rule(X0, BACK, W, BACK, INK.ink, 1.2),
+      rule(xs(BLUFF[0]), BACK + 20, xs(BLUFF[1]), BACK + 20, INK.ink, 1.6), hachures(() => BACK, xs(BLUFF[0]), xs(BLUFF[1]), { every: 4.5, long: 26 }),
+      ...Array.from({ length: 4 }, (_, k) => { const hx = xs(HOUSES[0] + 0.035 + k * 0.065); return svg('path', { d: `M${hx - 7},${BACK + 24}v-9l7,-7l7,7v9z`, fill: INK.soft }); }),
+      ...(c.wall !== null ? [box(xs(c.wall - WALL / 2), BACK - 4, xs(WALL), 8, COL.works, { stroke: '#ffffff', 'stroke-width': 1 }), ink(xs(c.wall), BACK + 52, 'bulkhead', { anchor: 'middle', color: works })] : []),
+      ink(xs(c.wall === null ? (BLUFF[0] + BLUFF[1]) / 2 : BLUFF[0]), BACK + 36, 'feeder bluff', { anchor: c.wall === null ? 'middle' : 'start' }),
+      ink(xs((HOUSES[0] + HOUSES[1]) / 2), BACK + 40, 'houses', { anchor: 'middle' }), soft(xs((HOUSES[0] + HOUSES[1]) / 2), BACK + 55, 'on a low bank', { anchor: 'middle' }),
+      ink(394, tip - long * 0.28 - 10, 'spit', { anchor: 'end', color: sand, edge: '#dbe7e4' }),
+      // How wide the beach is in front of the houses.
+      rule(xs(centre(mid)), BACK - width(now.v[mid]) * M + 2, xs(centre(mid)), BACK - 1, INK.ink, 1.4), ink(xs(centre(mid)) + 5, BACK - 7, `${Math.round(housesBeach(now.v))} m`),
+      // Drift along the beach, as thick as what it carries.
+      ...[0.12, 0.42, 0.88].flatMap((x) => { const qq = q[Math.min(N - 1, Math.floor(x * N))]; const y = shore[Math.floor(x * N) + 1][1] - 13; return qq > 50 ? [arrow(xs(x) - 24, y, xs(x) + 24, y, orange, 1.4 + Math.min(5, qq / 1100))] : []; }),
+      ink(12, 21, year === 0 ? 'At the start' : `${year} year${year === 1 ? '' : 's'} later`, { as: 'title' }),
+      ink(392, 21, `drift past the houses: ${(Math.round(q[Math.floor(0.75 * N)] / 100) * 100).toLocaleString('en-US')} m³ a year`, { anchor: 'end', color: orange }),
+      soft(392, H - 6, 'dashed: before', { anchor: 'end' }),
     );
-    // Drift arrows along the beach, as thick as the drift.
-    for (const x of [0.2, 0.45, 0.7, 0.92]) {
-      const i = Math.min(N - 1, Math.floor(x * N));
-      const qq = q[i];
-      if (qq > 50) parts.push(arrow(xs(x) - 22, SHORE - 14, xs(x) + 22, SHORE - 14, COL.flow, 1 + Math.min(5, qq / 1200)));
-    }
-    parts.push(
-      small(8, 14, `${year === 0 ? 'Start' : `${year} year${year === 1 ? '' : 's'} later`}`, { bold: true }),
-      small(W - 8, 14, `drift past the houses: ${Math.round(q[Math.floor(0.75 * N)] / 100) * 100} m³ a year`, { anchor: 'end', fill: COL.flow, bold: true }),
-      small(W - 8, H - 8, 'dashed: the beach before', { anchor: 'end', soft: true }),
-    );
-    redraw(g, ...parts);
     if (!open()) return;
     const wasW = housesBeach(before);
     const nowW = housesBeach(now.v);
@@ -230,25 +220,24 @@ const cellFigure = figure(['starve'], (ctx, t) => {
       : nowW < wasW * 0.92
         ? `The beach in front of the houses is ${nowW.toFixed(0)} m wide, down from ${wasW.toFixed(0)} m. The waves still carry sand away, but less arrives from the bluff.`
         : supply({ angle, retreat, wall: null }, Math.floor(0.3 * N)) * (BLUFF[1] - BLUFF[0]) * N > cap
-          ? `The bluff gives more than the waves can carry (${Math.round(cap / 100) * 100} m³ a year at this angle), so sand piles up along the beach.`
+          ? `The bluff gives more than the waves can carry (${(Math.round(cap / 100) * 100).toLocaleString('en-US')} m³ a year at this angle), so sand piles up along the beach.`
           : `The beach in front of the houses is ${nowW.toFixed(0)} m wide. Everything the bluff gives travels along it to the spit, which grows ${(now.out / SPIT_SECTION).toFixed(0)} m a year.`;
     if (c.wall !== null && nowW < wasW * 0.85) t.done();
   };
   const tg = toggles(['Bulkhead'], [wallOn], (on) => { wallOn = on[0]; paint(); });
   const ang = slider('Wave angle', 0, 80, 1, angle, (v) => `${v}°`, (v) => { angle = v; paint(); }, 'wind');
   const sup = slider('Bluff retreat', 0.02, 0.3, 0.01, retreat, (v) => `${Math.round(v * 100)} cm a year`, (v) => { retreat = v; paint(); }, 'sediment');
-  const pos = slider('Bulkhead at', 0.12, 0.49, 0.01, wallAt, (v) => `${(v * SHORE_M / 1000).toFixed(1)} km`, (v) => { wallAt = v; paint(); }, 'works');
-  const yr = slider('Years', 0, 30, 1, year, (v) => `${v}`, (v) => { year = v; paint(); }, 'ink');
+  const yr = slider('Years', 0, 30, 1, year, (v) => `${v}`, (v) => { year = v; paint(); }, 'sediment');
   const play = player(yr, ctx, { seconds: 8 });
   const row = document.createElement('div');
   row.className = 'fig-row';
   row.append(yr.node, play.node);
-  f.controls.append(row, tg.node, pos.node, ang.node, sup.node);
+  f.controls.append(row, tg.node, ang.node, sup.node);
   const open = guessFirst(t, f, {
     ask: 'A bulkhead is built at the foot of the bluff. Over the years, what happens to the beach down-drift, in front of the houses?',
     options: ['It narrows', 'It widens', 'It stays the same'],
     answer: 0,
-    sliders: [yr, ang, sup, pos],
+    sliders: [yr, ang, sup],
     buttons: tg.buttons,
     after: () => paint(),
   });
@@ -297,6 +286,11 @@ export function coastRun(from: WavesFrom, to: number = COAST.end): { west: numbe
   return bays(new Replay(() => coastTable(from), { every: 1000 }).to(to));
 }
 
+/** The coast's contour lines, traced once. */
+let COAST_LINES = '';
+
+// What it is for: find that the sand the waves cut from the bluffs ends up at
+// the down-drift end, whichever side the waves come from.
 export const coastFigure = figure(['downdrift'], (ctx, t) => {
   let from: WavesFrom = 'west';
   let open = false;
@@ -306,21 +300,27 @@ export const coastFigure = figure(['downdrift'], (ctx, t) => {
     const v = lapse.view;
     const { west, east } = bays(tb);
     const dir = from === 'west' ? 1 : -1;
-    const sy = v.xy(0, COAST.shore + 6)[1];
+    const sy = v.xy(0, COAST.shore + 7)[1];
     // Crests square to the waves' travel, which is up the page and slanting downdrift.
-    const tx = dir * 0.45;
-    const ty = -1;
-    const crest = (cx: number, cy: number) => svg('line', { x1: cx - 22, y1: cy - 22 * tx, x2: cx + 22, y2: cy + 22 * tx, stroke: COL.paper, 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.9 });
-    const x0 = from === 'west' ? 110 : 290;
+    const [tx, ty] = [dir * 0.45, -1];
+    const crest = (cx: number, cy: number) => svg('line', { x1: cx - 24, y1: cy - 24 * tx, x2: cx + 24, y2: cy + 24 * tx, stroke: '#ffffff', 'stroke-width': 2.6, 'stroke-linecap': 'round', opacity: 0.92 });
+    const { ink, soft } = LOOK;
+    const white = { color: '#ffffff', edge: COL.salt };
+    const plate = 'rgba(246, 250, 245, 0.88)';
+    // The bluffs' first edge, and bars that count the sand in each bay.
+    const first = Array.from({ length: COAST.nx }, (_, i) => v.xy(i, coastShore(i)) as unknown as Pt);
+    const bar = (x: number, sand: number, name: string) => [
+      box(x - 27, 8, 54, 84, LOOK.paper[0], { rx: 4, opacity: 0.94 }), box(x - 14, 70 - Math.min(56, sand * 1.1), 28, Math.min(56, sand * 1.1), COL.sediment), rule(x - 19, 70, x + 19, 70), ink(x, 85, name, { anchor: 'middle' }),
+    ];
     redraw(marks,
-      // Wave crests marching in at an angle from offshore.
-      ...[0, 1, 2, 3].map((n) => crest(x0 + n * 18 * tx, v.h - 22 + n * 18 * ty)),
-      small(from === 'west' ? 10 : v.w - 10, v.h - 10, `waves from the ${from}`, { anchor: from === 'west' ? undefined : 'end', bold: true, fill: COL.paper }),
-      arrow(v.w / 2 - dir * 50, sy, v.w / 2 + dir * 50, sy, COL.flow, 2),
-      small(v.w / 2, sy + 14, 'drift', { anchor: 'middle', bold: true, fill: COL.paper }),
-      small(v.w / 2, v.xy(0, 6)[1], 'feeder bluffs', { anchor: 'middle', bold: true, halo: COL.paper }),
-      small(v.xy(6, 0)[0], v.xy(0, 4)[1], 'bay', { anchor: 'middle', fill: COL.paper }),
-      small(v.xy(89, 0)[0], v.xy(0, 4)[1], 'bay', { anchor: 'middle', fill: COL.paper }),
+      svg('path', { d: COAST_LINES ||= contours(COAST.nx, COAST.ny, coastBed, [0.6, 1.0], v.xy), fill: 'none', stroke: INK.ink, 'stroke-width': 0.8, opacity: 0.25 }),
+      svg('path', { d: `M${first.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('L')}`, fill: 'none', stroke: INK.ink, 'stroke-width': 1.2, 'stroke-dasharray': '5 4', opacity: 0.75 }),
+      ...[0, 1, 2, 3].map((n) => crest((from === 'west' ? 96 : 304) + n * 20 * tx, v.h - 26 + n * 20 * ty)),
+      ink(from === 'west' ? 10 : v.w - 10, v.h - 9, `waves from the ${from}`, { anchor: from === 'west' ? 'start' : 'end', ...white }),
+      ...(open ? [arrow(v.w / 2 - dir * 62, sy, v.w / 2 + dir * 62, sy, '#ffffff', 6), arrow(v.w / 2 - dir * 60, sy, v.w / 2 + dir * 60, sy, COL.flow, 3.6), ink(v.w / 2, sy + 20, 'drift', { anchor: 'middle', ...white })] : []),
+      ink(v.w / 2, 26, 'feeder bluffs', { as: 'title', anchor: 'middle', edge: plate }),
+      soft(v.w / 2, v.xy(0, COAST.shore)[1] - 20, 'dashed: the first shoreline', { anchor: 'middle', edge: plate }),
+      ...(open ? [...bar(34, west, 'west bay'), ...bar(v.w - 34, east, 'east bay')] : [ink(30, v.xy(0, 9)[1], 'bay', { anchor: 'middle', ...white }), ink(v.w - 30, v.xy(0, 9)[1], 'bay', { anchor: 'middle', ...white })]),
     );
     if (!open) return;
     const now = lapse.now();
