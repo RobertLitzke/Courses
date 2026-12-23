@@ -1,0 +1,13 @@
+{
+  "name": "diagram-art",
+  "version": "0.1.0",
+  "description": "What painted lesson figures share: a canvas scene with sharp words over it, light, skies, glows and grain, four sizes of lettering, and motion that dies away. Shared by courses (Geology, Botany, Bats, Rivers).",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "test": "vitest run"
+  }
+}

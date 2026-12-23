@@ -6,7 +6,7 @@
 
 import { makeRng } from 'didactics/rng';
 import type { Ctx, Stage } from '../../../../models/diagram-art/src/stage';
-import { fade, glow, grain, land, mix, ramp, shape, stars, sweep, trace, wander } from '../../../../models/diagram-art/src/paint';
+import { fade, glow, land, mix, ramp, shape, stars, sweep, trace, wander } from '../../../../models/diagram-art/src/paint';
 import { COL } from './kit';
 
 export const W = 400;
@@ -195,24 +195,26 @@ export interface Flood {
 /** Where the lip stands after `km` of cutting. */
 export const lipAt = (km: number) => START - km * KM;
 
+const LOW = [START, HORIZON, W - START, FLOOR - HORIZON] as const;
+
 export function paintCataract(c: Ctx, s: Stage, f: Flood): void {
   const lip = lipAt(f.km);
   const wd = f.depth * M;
   const wet = Math.min(1, f.depth / 30);
-  s.still(c, 'sky', sky);
+  s.still(c, 'sky', sky, { box: [0, 0, W, FLOOR] });
   // Low country, seen only past the old cliff line; its flood fades in with the depth.
   c.save();
   c.beginPath();
   c.rect(START, 0, W, FLOOR);
   c.clip();
-  s.still(c, 'low', (k) => lowland(k, 0));
+  s.still(c, 'low', (k) => lowland(k, 0), { box: LOW });
   if (wet) {
     c.globalAlpha = wet;
-    s.still(c, 'lowwet', (k) => lowland(k, 1));
+    s.still(c, 'lowwet', (k) => lowland(k, 1), { box: LOW });
     c.globalAlpha = 1;
   }
   c.restore();
-  s.still(c, 'wall', farWall);
+  s.still(c, 'wall', farWall, { box: [0, HORIZON, START + 42, FLOOR - HORIZON] });
 
   // How many columns are gone, and how far the next one is leaning.
   const gone = Math.floor((START - lip) / COLW + 1e-6);
@@ -233,7 +235,7 @@ export function paintCataract(c: Ctx, s: Stage, f: Flood): void {
   c.save();
   trace(c, [...left, [Math.max(W, edge + 80) + 2, FLOOR], [W + 400, H], [-2, H]]);
   c.clip();
-  s.still(c, 'rock', rock);
+  s.still(c, 'rock', rock, { box: [0, TOP - 2, W, H - TOP + 2] });
   // Low sun along the cliff's face.
   c.fillStyle = ramp(c, edge - 74, 0, edge, 0, [[0, fade(C.ember, 0)], [0.7, fade(C.ember, 0.12)], [1, fade(C.gold, 0.36)]]);
   c.fillRect(edge - 74, TOP, 78, FLOOR - TOP);
@@ -258,7 +260,6 @@ export function paintCataract(c: Ctx, s: Stage, f: Flood): void {
   if (wd > 0) flood(c, f, edge, wd, tail);
   boulders(c, gone, loose, edge, tail, wd);
   if (wd > 0) spray(c, f, edge, wd, tail);
-  s.still(c, 'grain', (k) => grain(k, W, H, 0.65));
 }
 
 /** One column of basalt on its own. */

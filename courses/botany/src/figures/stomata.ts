@@ -41,7 +41,7 @@ export const stomaFigure = figure(['trade'], (ctx, t) => {
   const art: Stage = stage(W, ART_H, (c) => {
     const s = stoma(w);
     paintPore(c, art, { ...w, ...s, ratio: w.light > 0.05 ? s.ratio : 0, drift });
-  });
+  }, 0.45);
   const f = frame({ drawing: art.node, lines: 3 });
   const g = svg('g');
   art.svg.append(g);
@@ -73,7 +73,7 @@ export const stomaFigure = figure(['trade'], (ctx, t) => {
         : `The leaf loses about ${Math.round(s.ratio)} molecules of water for every molecule of carbon dioxide it gains${w.dryAir > 0.6 ? '. In dry air the pore narrows, but every molecule of carbon dioxide still costs more water' : ''}.`;
     if (w.light > 0.05 && s.ratio >= 300) t.done();
   };
-  const air = stir(art.node, ctx, (dt) => { drift += dt * 4; art.paint(); }, 3);
+  const air = stir(art.node, ctx, (dt) => { drift += dt * 4; art.flow(); }, 3);
   const l = slider('Light', 0, 1, 0.05, w.light, (v) => `${Math.round(v * 100)}%`, (v) => { w.light = v; paint(); air.wake(); }, 'light');
   const d = slider('Hot, dry air', 0, 1, 0.05, w.dryAir, (v) => `${Math.round(v * 100)}%`, (v) => { w.dryAir = v; paint(); air.wake(); }, 'heat');
   const s = slider('Soil water', 0, 1, 0.05, w.soil, (v) => `${Math.round(v * 100)}%`, (v) => { w.soil = v; paint(); air.wake(); }, 'water');

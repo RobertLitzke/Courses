@@ -5,6 +5,7 @@
 
 import { el, svg } from 'didactics/dom';
 import type { FigureContext } from 'didactics/figure';
+import { grain } from './paint';
 
 export type Ctx = CanvasRenderingContext2D;
 
@@ -15,30 +16,38 @@ export interface Stage {
   svg: SVGSVGElement;
   /** Paint the scene again. Cheap to call before the drawing is on the page: nothing happens until it has a size. */
   paint: () => void;
+  /** Paint for motion's sake (see stir): left out while a drag or Play is painting already, so no frame is painted twice. */
+  flow: () => void;
   /**
    * A part of the scene that rarely changes: painted once at this size, then
-   * only copied in. Paints again when `key` is not what it was last time.
+   * only copied in. Paints again when `key` is not what it was last time. With
+   * a `box` (x, y, width, height) only that part is kept and copied, which is
+   * what makes a drag cheap on a phone: give one to anything short of the whole.
    */
-  still: (c: Ctx, name: string, draw: (c: Ctx) => void, key?: string | number) => void;
+  still: (c: Ctx, name: string, draw: (c: Ctx) => void, o?: { key?: string | number; box?: readonly [number, number, number, number] }) => void;
 }
 
 /** The widest backing store, device pixels: past this a dense screen gains nothing but heat. */
 const MAX_PX = 1400;
 
-/** A stage `w` by `h` units, whose scene `draw` paints. */
-export function stage(w: number, h: number, draw: (c: Ctx) => void): Stage {
-  const canvas = el('canvas', { 'aria-hidden': 'true' }) as HTMLCanvasElement;
-  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
+/** A stage `w` by `h` units, whose scene `draw` paints, under a film of grain `film` strong that is laid over it once. */
+export function stage(w: number, h: number, draw: (c: Ctx) => void, film = 0.55): Stage {
+  const sheetOfPaint = (z: number) => {
+    const canvas = el('canvas', { 'aria-hidden': 'true' }) as HTMLCanvasElement;
+    canvas.style.cssText = `position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:${z}`;
+    return canvas;
+  };
+  const canvas = sheetOfPaint(0);
+  const over = sheetOfPaint(1);
   const sheet = svg('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img' }) as SVGSVGElement;
-  sheet.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
-  const node = el('div', {}, sheet, canvas);
+  sheet.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2';
+  const node = el('div', {}, sheet, canvas, over);
   node.style.cssText = `position:relative;aspect-ratio:${w} / ${h};overflow:hidden;background:#14131d`;
-  canvas.style.zIndex = '0';
-  sheet.style.zIndex = '1';
   const c = canvas.getContext?.('2d') ?? null;
   const kept = new Map<string, { key: string | number; canvas: HTMLCanvasElement }>();
   let scale = 0;
 
+  let direct = -1e9;
   const paint = () => {
     if (!c || !scale) return;
     c.setTransform(scale, 0, 0, scale, 0, 0);
@@ -60,26 +69,43 @@ export function stage(w: number, h: number, draw: (c: Ctx) => void): Stage {
     canvas.height = Math.round(h * scale);
     kept.clear();
     paint();
+    over.width = canvas.width;
+    over.height = canvas.height;
+    const oc = over.getContext('2d');
+    if (oc) {
+      oc.scale(scale, scale);
+      grain(oc, w, h, film);
+    }
   };
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fit).observe(node);
 
   return {
     node,
     svg: sheet,
-    paint,
-    still: (to, name, drawPart, key = 0) => {
+    paint: () => {
+      paint();
+      direct = performance.now();
+    },
+    flow: () => {
+      if (performance.now() - direct > 90) paint();
+    },
+    still: (to, name, drawPart, o = {}) => {
+      const [bx, by, bw, bh] = o.box ?? [0, 0, w, h];
+      // Whole device pixels, so a copied part lies exactly where it would have been painted.
+      const [x0, y0] = [Math.floor(bx * scale), Math.floor(by * scale)];
+      const [pw, ph] = [Math.ceil((bx + bw) * scale) - x0, Math.ceil((by + bh) * scale) - y0];
       let k = kept.get(name);
-      if (!k || k.key !== key) {
-        const sheetOf = k?.canvas ?? document.createElement('canvas');
-        sheetOf.width = canvas.width;
-        sheetOf.height = canvas.height;
-        const kc = sheetOf.getContext('2d')!;
-        kc.scale(scale, scale);
-        drawPart(kc);
-        k = { key, canvas: sheetOf };
+      if (!k || k.key !== (o.key ?? 0)) {
+        const part = k?.canvas ?? document.createElement('canvas');
+        part.width = pw;
+        part.height = ph;
+        const pc = part.getContext('2d')!;
+        pc.setTransform(scale, 0, 0, scale, -x0, -y0);
+        drawPart(pc);
+        k = { key: o.key ?? 0, canvas: part };
         kept.set(name, k);
       }
-      to.drawImage(k.canvas, 0, 0, w, h);
+      to.drawImage(k.canvas, x0 / scale, y0 / scale, pw / scale, ph / scale);
     },
   };
 }

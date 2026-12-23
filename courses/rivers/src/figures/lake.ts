@@ -5,6 +5,9 @@
 
 import { svg } from 'didactics/dom';
 import { arrow, line, redraw, small, still } from 'didactics/draw';
+import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
+import { words } from '../../../../models/diagram-art/src/type';
+import { BUOY, floorAt, H as ART_H, paintLake, T, TOP as ART_TOP, Y } from './lake-art';
 import { COL, axes, figure, frame, guessFirst, pick, player, slider, tint, type FigureFactory } from './kit';
 
 const W = 400;
@@ -16,14 +19,6 @@ const W = 400;
  */
 export function density(t: number): number {
   return 999.972 * (1 - ((t + 288.9414) / (508929.2 * (t + 68.12963))) * (t - 3.9863) ** 2);
-}
-
-/** A colour from cold (6 °C and below) to warm (22 °C and above). */
-export function tempColor(t: number): string {
-  const k = Math.max(0, Math.min(1, (t - 6) / 16));
-  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const [a, b] = [p(COL.cold), p(COL.warm)];
-  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',')})`;
 }
 
 const F = (c: number) => Math.round((c * 9) / 5 + 32);
@@ -141,61 +136,55 @@ const when = (m: number) => {
   return `${part < 0.33 ? 'early' : part < 0.67 ? 'mid' : 'late'} ${MONTHS[i]}`;
 };
 
+/** The wind's color, light enough to read on the sky. */
+const WIND = '#cdebc2';
+/** Where the left shore meets the water at a depth. */
+const shoreAt = (z: number) => { let x = 16; while (floorAt(x) < z && x < BUOY) x += 1; return x; };
+
 export const yearFigure = figure(['mixed'], (ctx, t) => {
-  const f = frame(W, 250, 3);
-  const g = svg('g');
-  f.svg.append(g);
   let wind = 5;
   let month = 7.5;
+  let turn = 0;
   let year = lakeYear(wind);
   let sawLayers = false;
-  const ax = axes({
-    x: 250, y: 34, w: 136, h: 190, xmin: 4, xmax: 24, ymin: -DEPTH, ymax: 0,
-    xticks: [5, 10, 15, 20], yticks: [0, -20, -40, -60], xfmt: (v) => `${v}°`, yfmt: (v) => `${-v} m`,
-    xlabel: '°C', ink: COL.ink, grid: COL.grid,
+  const state = () => year[Math.min(year.length - 1, Math.round(month / 0.02))];
+  const art: Stage = stage(W, ART_H, (c) => {
+    const s = state();
+    paintLake(c, art, { month, wind, mixed: s.mixed, temp: (z) => tempAt(s, z), turn });
   });
+  const f = frame({ drawing: art.node, lines: 3 });
+  const g = svg('g');
+  art.svg.append(g);
   const paint = () => {
-    const s = year[Math.min(year.length - 1, Math.round(month / 0.02))];
+    const s = state();
     const mixed = s.mixed >= DEPTH;
-    // A slice down the lake: a basin, coloured in bands by temperature.
-    const x0 = 8;
-    const x1 = 228;
-    const top = 40;
-    const deep = 190;
-    const Y = (z: number) => top + (z / DEPTH) * deep;
-    const floor = (x: number) => DEPTH * Math.pow(Math.sin((Math.PI * (x - x0)) / (x1 - x0)), 0.6);
-    const bands: SVGElement[] = [];
-    for (let z = 0; z < DEPTH; z += 2.5) {
-      bands.push(svg('rect', { x: x0, y: Y(z), width: x1 - x0, height: Y(2.5) - top + 0.6, fill: tempColor(tempAt(s, z + 1.25)) }));
-    }
-    const ground = [`M${x0 - 8},${top - 2}`];
-    for (let x = x0; x <= x1; x += 4) ground.push(`L${x},${Y(floor(x)).toFixed(1)}`);
-    ground.push(`L${x1 + 8},${top - 2} L${x1 + 8},${top + deep + 14} L${x0 - 8},${top + deep + 14} Z`);
-    const profile: [number, number][] = Array.from({ length: 66 }, (_, z) => [tempAt(s, z), -z]);
-    const windLen = 8 + wind * 6;
-    const labels: SVGElement[] = mixed
-      ? [small((x0 + x1) / 2, Y(30), 'mixed top to bottom', { anchor: 'middle', bold: true })]
-      : [
-        small(x0 + 24, Y(Math.min(s.mixed / 2, 8)) + 4, 'epilimnion', { bold: true }),
-        line(x0 + 14, Y(s.mixed), x1 - 14, Y(s.mixed), COL.ink, 1, { 'stroke-dasharray': '4 3' }),
-        small(x1 - 16, Y(s.mixed) - 4, 'thermocline', { anchor: 'end' }),
-        small((x0 + x1) / 2, Y(Math.max(s.mixed + 14, 36)), 'hypolimnion', { anchor: 'middle', bold: true }),
-      ];
+    const [top, bottom] = [tempAt(s, 0), tempAt(s, DEPTH)];
+    // The names of the layers, kept apart however thin the top one is.
+    const upper = Math.max(ART_TOP + 15, Y(s.mixed / 2) + 4);
+    // Under its line, or over it once the stirring nears the bottom and the cold layer is almost gone.
+    const middle = s.mixed > 44 ? Y(s.mixed) - 6 : Math.max(upper + 17, Y(s.mixed) + 14);
+    const lower = Math.min(Y(60), Math.max(middle + 22, Y(Math.max(s.mixed + 14, 36))));
+    const name = when(month);
     redraw(g,
-      ...bands,
-      svg('path', { d: ground.join(' '), fill: tint(COL.land, 0.9), 'fill-rule': 'evenodd' }),
-      line(x0, top, x1, top, COL.water, 1.5),
-      ...labels,
-      ...(wind > 0 ? [arrow(x0 + 10, 22, x0 + 10 + windLen, 22, COL.wind, 2), small(x0 + 16 + windLen, 26, `wind ${wind} m/s`, { fill: COL.wind })] : [small(x0 + 10, 26, 'no wind', { fill: COL.wind })]),
-      small(x1, 14, when(month), { anchor: 'end', bold: true }),
-      ...ax.parts,
-      ax.path(profile, COL.ink, 2.2),
-      svg('circle', { cx: ax.X(s.top), cy: ax.Y(0), r: 3.5, fill: tempColor(s.top) }),
-      svg('circle', { cx: ax.X(tempAt(s, DEPTH)), cy: ax.Y(-DEPTH), r: 3.5, fill: tempColor(tempAt(s, DEPTH)) }),
-      small(250, 14, 'temperature by depth', { bold: true }),
+      words(14, 34, name[0].toUpperCase() + name.slice(1), { as: 'figure' }),
+      words(15, 54, wind > 0 ? `wind ${wind} m/s` : 'no wind', { color: WIND }),
+      ...(mixed
+        ? [words(108, Y(30), 'mixed', { anchor: 'middle' }), words(108, Y(30) + 16, 'top to bottom', { anchor: 'middle' })]
+        : [
+          words(62, upper, 'epilimnion'),
+          svg('path', { d: `M${shoreAt(s.mixed) + 2},${Y(s.mixed)} H${BUOY - 6}`, stroke: '#fffbea', 'stroke-width': 1.4, opacity: 0.9 }),
+          words(62, middle, 'thermocline'),
+          s.mixed < 54 ? words(76, lower, 'hypolimnion') : null,
+        ]),
+      ...[20, 40, 60].map((z) => words(BUOY - 7, Y(z) + 4, `${z} m`, { as: 'note', anchor: 'end' })),
+      ...[5, 10, 15, 20].map((v) => words(T(v), 326, `${v}°`, { as: 'note', anchor: 'middle', edge: 'none' })),
+      words(T(12.5), 342, 'temperature, °C', { as: 'note', anchor: 'middle', edge: 'none' }),
+      words(Math.max(T(top), BUOY + 34), ART_TOP - 9, `${top.toFixed(1)}°`, { anchor: 'middle' }),
+      mixed ? null : words(T(bottom) + 9, Y(62), `${bottom.toFixed(1)}°`),
     );
+    art.paint();
     if (!open()) return;
-    const bot = tempAt(s, DEPTH);
+    const bot = bottom;
     if (!mixed && month > 5 && month < 10) sawLayers = true;
     f.readout.textContent = mixed
       ? month > 6
@@ -204,9 +193,10 @@ export const yearFigure = figure(['mixed'], (ctx, t) => {
       : `${when(month)}: ${s.top.toFixed(1)} °C (${F(s.top)} °F) at the top, ${bot.toFixed(1)} °C (${F(bot)} °F) at the bottom. The wind mixes the top ${Math.round(s.mixed)} m; below the thermocline the water keeps the temperature it had when the layers set in spring.`;
     if (mixed && month > 9 && sawLayers && t.goal === 'mixed') t.done();
   };
-  const ms = slider('Month', 0, 12, 0.02, month, (v) => when(v), (v) => { month = v; paint(); }, 'sun');
+  const waves = stir(art.node, ctx, (dt) => { turn += dt * (0.6 + wind * 0.3); art.flow(); }, 3);
+  const ms = slider('Month', 0, 12, 0.02, month, (v) => when(v), (v) => { month = v; paint(); waves.wake(); }, 'sun');
   const play = player(ms, ctx, { seconds: 16 });
-  const ws = slider('Wind', 0, 12, 1, wind, (v) => `${v} m/s`, (v) => { wind = v; year = lakeYear(wind); paint(); }, 'wind');
+  const ws = slider('Wind', 0, 12, 1, wind, (v) => `${v} m/s`, (v) => { wind = v; year = lakeYear(wind); paint(); waves.wake(); }, 'wind');
   f.controls.append(play.node, ms.node, ws.node);
   const open = guessFirst(t, f, {
     ask: 'In August the lake is layered. When does it next mix from top to bottom?',

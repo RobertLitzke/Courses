@@ -5,7 +5,7 @@
 
 import { makeRng } from 'didactics/rng';
 import type { Ctx, Stage } from '../../../../models/diagram-art/src/stage';
-import { fade, glow, grain, mix, ramp, shape, stars, wander } from '../../../../models/diagram-art/src/paint';
+import { fade, glow, mix, ramp, shape, stars, wander } from '../../../../models/diagram-art/src/paint';
 import { COL } from './kit';
 
 export const W = 400;
@@ -396,8 +396,8 @@ export const tallyX = (n: number) => COL_X + (n / 10) * PITCH + Math.floor(n / 1
 
 export function paintPore(c: Ctx, s: Stage, p: Pore): void {
   sky(c, p);
-  s.still(c, 'skin', skin);
-  s.still(c, `inside`, (k) => inside(k, Math.round(p.soil * 4) / 4), Math.round(p.soil * 4));
+  s.still(c, 'skin', skin, { box: [0, 104, W, 46] });
+  s.still(c, 'inside', (k) => inside(k, Math.round(p.soil * 4) / 4), { key: Math.round(p.soil * 4), box: [0, SKIN - 4, W, STRIP - SKIN + 5] });
   // Other pores across the leaf do the same.
   for (const [x, y, k] of [[52, 126, 0.5], [118, 117, 0.27], [300, 118, 0.3], [352, 128, 0.55]] as const) {
     c.fillStyle = '#cfe594';
@@ -421,5 +421,4 @@ export function paintPore(c: Ctx, s: Stage, p: Pore): void {
   }
   gases(c, p);
   tally(c, p);
-  s.still(c, 'grain', (k) => grain(k, W, H, 0.45));
 }

@@ -5,7 +5,7 @@
 
 import { makeRng } from 'didactics/rng';
 import type { Ctx, Stage } from '../../../../models/diagram-art/src/stage';
-import { fade, glow, grain, land, mix, ramp, shape, stars, wander } from '../../../../models/diagram-art/src/paint';
+import { fade, glow, land, mix, ramp, shape, stars, wander } from '../../../../models/diagram-art/src/paint';
 import { COL } from './kit';
 
 export const W = 400;
@@ -274,7 +274,7 @@ export interface Hunt {
 
 /** Everything that moves: the ruler on the water, the sound, the moth and the bat. */
 export function paintHunt(c: Ctx, s: Stage, h: Hunt): void {
-  s.still(c, 'night', night);
+  s.still(c, 'night', night, { box: [0, 0, W, STRIP] });
   const k = zoom(h.d);
   // Meters from the moth, laid along the waterline; tenths once there is room.
   for (let t = 0; ; t++) {
@@ -333,5 +333,3 @@ export function paintRecord(c: Ctx, marks: readonly Mark[], buzzFrom: number, at
   c.fillStyle = '#fff3da';
   c.fillRect(at - 0.8, MID - 28, 1.6, 50);
 }
-
-export const film = (c: Ctx) => grain(c, W, H, 0.55);

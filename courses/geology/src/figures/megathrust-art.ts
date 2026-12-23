@@ -5,7 +5,7 @@
 
 import { makeRng } from 'didactics/rng';
 import type { Ctx, Stage } from '../../../../models/diagram-art/src/stage';
-import { fade, glow, grain, land, mix, ramp, shape, stars, sweep, trace, wander } from '../../../../models/diagram-art/src/paint';
+import { fade, glow, land, mix, ramp, shape, stars, sweep, trace, wander } from '../../../../models/diagram-art/src/paint';
 import { COL } from './kit';
 
 export const W = 400;
@@ -154,8 +154,8 @@ export interface Margin {
 export function paintMargin(c: Ctx, s: Stage, m: Margin): void {
   const ground = (km: number) => groundAt(km) - m.bent(km) * m.bend * MPX;
   const surface = (km: number) => SEA - m.sea(km) * MPX;
-  s.still(c, 'sky', sky);
-  s.still(c, 'deep', deepEarth);
+  s.still(c, 'sky', sky, { box: [0, 0, W, SEA + 6] });
+  s.still(c, 'deep', deepEarth, { box: [0, SEA + 34, W, H - SEA - 34] });
   marks(c, m.years);
 
   // The sea, down to the ground and the ocean floor.
@@ -202,7 +202,6 @@ export function paintMargin(c: Ctx, s: Stage, m: Margin): void {
       c.stroke();
     }
   }
-  s.still(c, 'grain', (k) => grain(k, W, H, 0.6));
 }
 
 /** Pale chevrons on the sinking plate, carried along by the years. */
@@ -253,25 +252,23 @@ function crust(c: Ctx, s: Stage, m: Margin) {
     const plain = u < 0.02 ? g : g + (b - g) * u + (Math.max(0, SEA + 8 - g) * 0.55 * (1 - u) * (u < 0.3 ? u / 0.3 : 1));
     return [km * KMX, plain - m.bent(km) * m.bend * MPX * (1 - u) ** 0.8] as [number, number];
   });
-  const outline = () => {
-    sweep(c, bed(0));
-    sweep(c, bed(1).reverse(), true);
-    c.closePath();
-  };
-  outline();
-  c.save();
-  c.clip();
   const lit = mix(COL.landCrust, '#ffe9bd', 0.35);
   const tones = [lit, mix(COL.landCrust, '#a4582f', 0.22), COL.landCrust, mix(COL.landCrust, '#8a4a35', 0.45), mix(COL.landCrust, '#6a5a52', 0.3), mix(COL.landCrust, '#7a3f34', 0.5), mix(COL.landCrust, '#4e3a3c', 0.5), mix(COL.landCrust, '#45303a', 0.66)];
+  const lines = Array.from({ length: tones.length + 1 }, (_, i) => bed(i / tones.length));
+  sweep(c, lines[0]);
+  sweep(c, lines[tones.length].slice().reverse(), true);
+  c.closePath();
+  c.save();
+  c.clip();
   tones.forEach((tone, i) => {
-    sweep(c, bed(i / tones.length));
-    c.lineTo(W + 10, H);
-    c.lineTo(0, H);
+    // Each a hair deeper than the next one's top, so no seam shows between them.
+    sweep(c, lines[i]);
+    sweep(c, lines[i + 1].map(([x, y]) => [x, y + 0.8] as const).reverse(), true);
     c.closePath();
     c.fillStyle = tone;
     c.fill();
   });
-  s.still(c, 'texture', rockTexture);
+  s.still(c, 'texture', rockTexture, { box: [0, SEA - 44, W, 140] });
   c.fillStyle = ramp(c, 0, SEA - 20, 0, SEA + 74, [[0, fade(C.ink, 0)], [0.4, fade(C.ink, 0.08)], [1, fade(C.ink, 0.46)]]);
   c.fillRect(0, SEA - 60, W, 180);
   // Strain gathers above the stuck part of the fault.
@@ -281,7 +278,7 @@ function crust(c: Ctx, s: Stage, m: Margin) {
   }
   c.restore();
   // The skin of the land: lit edge.
-  sweep(c, bed(0));
+  sweep(c, lines[0]);
   c.strokeStyle = fade('#fff0cc', 0.9);
   c.lineWidth = 1.5;
   c.stroke();

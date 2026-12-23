@@ -131,8 +131,8 @@ export function grain(c: Ctx, w: number, h: number, strength = 1): void {
   const p = c.createPattern(tile, 'repeat');
   if (!p) return;
   c.save();
-  c.globalAlpha = strength;
-  // Grain is a grain of ink, not of the drawing: near one per CSS pixel at any size.
+  // One grain to a device pixel, lighter where those are coarse.
+  c.globalAlpha = strength * Math.min(1, k / 1.7);
   p.setTransform(new DOMMatrix().scale(1 / k));
   c.fillStyle = p;
   c.fillRect(0, 0, w, h);

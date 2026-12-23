@@ -139,10 +139,10 @@
     {
      "type": "interactive_diagram",
      "id": "cataract",
-     "caption": "A cut through the basalt along the coulee floor. Deep water pours over the lip and plucks out columns of basalt, so the falls cut back upstream.",
+     "caption": "A cut through the basalt along the coulee floor. Deep water pours over the lip and plucks out columns of basalt, so the falls cut back upstream. Heights are stretched about 40 times.",
      "task": "Cut the falls back at least 5 km",
      "goal": "retreated",
-     "aspect_ratio": 1.82
+     "aspect_ratio": 1.21
     },
     {
      "type": "key_ideas",

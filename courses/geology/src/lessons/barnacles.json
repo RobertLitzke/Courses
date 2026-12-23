@@ -350,10 +350,10 @@
         {
           "type": "interactive_diagram",
           "id": "megathrust",
-          "caption": "A subduction zone in cross-section, with an island near the trench, a coast town and an inland town. The vertical movements are exaggerated hundreds of times.",
+          "caption": "A subduction zone in cross-section, with an island near the trench, a coast town and an inland town. The vertical movements are exaggerated thousands of times.",
           "task": "Play the centuries to the earthquake, then the 20 minutes after it",
           "goal": "wave",
-          "aspect_ratio": 1.54
+          "aspect_ratio": 1.16
         },
         {
           "type": "text",

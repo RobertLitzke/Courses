@@ -8,7 +8,7 @@ import { line, redraw, small, still } from 'didactics/draw';
 import { playButton, type Call } from './sound';
 import { stage, type Stage } from '../../../../models/diagram-art/src/stage';
 import { CREAM, words } from '../../../../models/diagram-art/src/type';
-import { BUZZ, CALL, ECHO, film, FROM, H as ART_H, MID, MOTH_X, paintHunt, paintRecord, STRIP, TO, W as ART_W, WATERLINE, zoom, type Packet } from './approach-art';
+import { BUZZ, CALL, ECHO, FROM, H as ART_H, MID, MOTH_X, paintHunt, paintRecord, STRIP, TO, W as ART_W, WATERLINE, zoom, type Packet } from './approach-art';
 import { axes, COL, figure, frame, guessFirst, player, slider, tint, wrapped, type FigureFactory } from './kit';
 
 const W = 400;
@@ -169,7 +169,6 @@ export const approachFigure = figure(['catch'], (ctx, t) => {
     const buzzAt = pulses.find((p) => phase(p.d) === 'buzz');
     const w = ((TO - FROM) / end);
     paintRecord(c, pulses.map((p) => ({ x: X(p.t), w: p.dur * w, e: X(p.echo), past: p.t <= now, heard: p.echo <= now })), buzzAt ? X(buzzAt.t) : TO, X(now));
-    art.still(c, 'film', film);
   });
   const f = frame({ drawing: art.node, lines: 3 });
   const g = svg('g');

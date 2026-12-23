@@ -82,10 +82,10 @@
         {
           "type": "interactive_diagram",
           "id": "lake-year",
-          "caption": "Lake Washington through a year: a slice down the lake (left) coloured by temperature, blue for cold and orange for warm, and the temperature at each depth as a line (right). Play runs the months; the lower slider sets the wind. A model, calibrated roughly to the lake's measured temperatures: the surface follows the season, and the wind mixes down as far as its strength and the layers' difference in density allow.",
+          "caption": "Lake Washington through a year: the lake cut open and colored by temperature, blue for cold and orange for warm. The string of thermometers under the buoy gives the temperature at each depth, drawn as a line. Play runs the months; the lower slider sets the wind. A model, calibrated roughly to the lake's measured temperatures: the surface follows the season, and the wind mixes down as far as its strength and the layers' difference in density allow.",
           "task": "Guess when the lake next mixes, then play the year",
           "goal": "mixed",
-          "aspect_ratio": 1.6
+          "aspect_ratio": 1.15
         },
         {
           "type": "key_ideas",

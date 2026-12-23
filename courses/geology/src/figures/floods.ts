@@ -130,7 +130,7 @@ export const cataractFigure = figure(['retreated'], (ctx, t) => {
       : `Water ${depth} m deep pours over the lip and swirls at its foot. It pries apart the basalt along the cracks between its columns and carries the blocks away, so the cliff falls back upstream about ${(retreatRate(depth)).toFixed(2)} km a day.`;
     if (done.km >= 5 && t.goal === 'retreated') t.done();
   };
-  const water = stir(art.node, ctx, (dt) => { run += dt * (60 + depth * 1.6); art.paint(); });
+  const water = stir(art.node, ctx, (dt) => { run += dt * (60 + depth * 1.6); art.flow(); });
   const ds = slider('Water depth at the lip', 0, 100, 1, depth, (v) => `${v} m`, (v) => { depth = v; paint(); water.wake(); }, 'water');
   const ts = slider('Days of flood', 0, 30, 1, 0, (v) => `${v}`, (v) => { days = v; paint(); water.wake(); }, 'old');
   f.controls.append(ds.node, player(ts, ctx, { seconds: 10 }).node, ts.node);
