@@ -35,9 +35,10 @@ interface Shot { eye: V3; look: V3 }
 /** The three places to stand, given how far up the field the runner is and how far across. */
 const SHOTS: ((run: number, x: number) => Shot)[] = [
   // It starts far enough back to take in both groups, and closes up as they fold together.
-  (y, x) => { const back = 31 - 12 * Math.max(0, Math.min(1, (y + 20) / 18)); const over = y > -8 ? x * 0.8 * Math.min(1, (y + 8) / 8) : 0; return { eye: [over, y - back, back * 0.36], look: [over, y + 5, 1] }; },
+  (y, x) => { const at = Math.min(y, 7); const back = 31 - 12 * Math.max(0, Math.min(1, (y + 20) / 18)); const over = y > -8 ? x * 0.8 * Math.min(1, (y + 8) / 8) : 0; return { eye: [over, at - back, back * 0.36], look: [over, at + 5, 1] }; },
   (y) => ({ eye: [2, 38, 8], look: [-0.5, Math.min(7, y * 0.4 + 3), 1.4] }),
-  (y) => ({ eye: [0, y * 0.62 - 12, 38], look: [0, y * 0.62 + 2.5, 0] }),
+  // Overhead it starts high enough to show both teams, and comes down with the wedge.
+  (y) => { const mid = -10.5 + (y + 21) * 0.62; const up = 40 + 17 * Math.max(0, Math.min(1, (-2 - y) / 18)); return { eye: [0, mid - up * 0.2, up], look: [0, mid, 0] }; },
 ];
 
 interface Eye {
@@ -66,20 +67,39 @@ function eyeOf({ eye, look }: Shot): Eye {
   };
 }
 
-const RUNNERS = ['P', 'L1', 'R1', 'L2', 'R2', 'L3', 'R3', 'L4', 'R4', 'B'];
+const WEDGE = ['P', 'L1', 'R1', 'L2', 'R2', 'L3', 'R3', 'L4', 'R4'];
+const RUNNERS = [...WEDGE, 'B'];
 const FRONT = ['Y1', 'Y2', 'Y3', 'Y4', 'Y5', 'Y6', 'Y7'];
 const MPH = 2.045;
+
+/**
+ * Where everyone is, for this scene. The play's own paths let the runner out
+ * ahead of his blockers at the end, which reads well on a flat board; here the
+ * wedge keeps driving behind him and pushes the front of Yale's line back.
+ */
+export function field(play: Play, t: number): Map<string, [number, number]> {
+  const pos = positions(play, t);
+  const k = Math.max(0, Math.min(1, (t - 0.9) / 2.4));
+  const on = k * k * (3 - 2 * k);
+  for (const id of WEDGE) pos.set(id, [pos.get(id)![0], pos.get(id)![1] + 4.6 * on]);
+  for (const id of ['Y2', 'Y3', 'Y4', 'Y5', 'Y6']) pos.set(id, [pos.get(id)![0] * (1 + 0.25 * on), pos.get(id)![1] + 2.4 * on]);
+  return pos;
+}
+
+/** Who goes down in the pile, and when. */
+const FALLS: Record<string, number> = { Y3: 1.5, L1: 1.8, Y4: 2.0, P: 2.3, Y5: 2.4, R1: 2.6, Y2: 2.7, B: 3.0, Y10: 3.05, L2: 3.1 };
 
 /** The average speed of some players toward the other side at `t`, in miles an hour. */
 export function charge(play: Play, ids: readonly string[], t: number, way: 1 | -1): number {
   const a = Math.max(firstMoment(play), t - 0.08);
   const b = Math.min(play.duration, t + 0.08);
-  const [p, q] = [positions(play, a), positions(play, b)];
+  const [p, q] = [field(play, a), field(play, b)];
   return (ids.reduce((s, id) => s + Math.max(0, (way * (q.get(id)![1] - p.get(id)![1])) / (b - a)), 0) / ids.length) * MPH;
 }
 
 export function wedgeScene(play: Play, _ctx: FigureContext): Scene {
   let t = firstMoment(play);
+  const HIT = [charge(play, RUNNERS, 0.9, 1), charge(play, FRONT, 0.9, -1)];
   let from = 0;
   let to = 0;
   let k = 1;
@@ -88,7 +108,7 @@ export function wedgeScene(play: Play, _ctx: FigureContext): Scene {
   art.svg.append(g);
 
   function shot(): Shot {
-    const [x, run] = positions(play, t).get('B')!;
+    const [x, run] = field(play, t).get('B')!;
     const [a, b] = [SHOTS[from](run, x), SHOTS[to](run, x)];
     const e = k * k * (3 - 2 * k);
     // From one end to the other the eye swings round over the top.
@@ -154,8 +174,8 @@ export function wedgeScene(play: Play, _ctx: FigureContext): Scene {
   }
 
   function players(c: Ctx, eye: Eye): void {
-    const now = positions(play, t);
-    const next = positions(play, Math.min(play.duration, t + 0.06));
+    const now = field(play, t);
+    const next = field(play, Math.min(play.duration, t + 0.06));
     const { holder } = ballAt(play, t);
     const men = play.players.map((p) => {
       const [x, y] = now.get(p.id)!;
@@ -175,8 +195,9 @@ export function wedgeScene(play: Play, _ctx: FigureContext): Scene {
     const run = Math.min(1, speed / 6);
     const [dx, dy] = speed > 0.3 ? [m.vx / speed, m.vy / speed] : [0, m.p.id.startsWith('Y') ? -1 : 1];
     // Points of the body, in yards along the run, to its side, and up.
-    const lean = 0.12 + run * 0.32 + low * 0.55;
-    const tall = 1 - low * 0.24;
+    const fall = Math.max(0, Math.min(1, (t - (FALLS[m.p.id] ?? 99)) / 0.35));
+    const lean = 0.12 + run * 0.32 + low * 0.55 + fall * 0.9;
+    const tall = (1 - low * 0.24) * (1 - fall * 0.72);
     const at = (fore: number, side: number, up: number) => eye.see(m.x + dx * fore - dy * side, m.y + dy * fore + dx * side, up * tall);
     const phase = (m.y * 1.0 + m.x * 0.5 + m.p.id.charCodeAt(m.p.id.length - 1)) * 1.9;
     const foot = eye.see(m.x, m.y, 0)!;
@@ -259,15 +280,18 @@ export function wedgeScene(play: Play, _ctx: FigureContext): Scene {
 
   const notes = () => {
     const eye = eyeOf(shot());
-    const now = positions(play, t);
+    const now = field(play, t);
     const [h, y] = [charge(play, RUNNERS, t, 1), charge(play, FRONT, t, -1)];
     const most = 10 * 15;
-    const bar = (row: number, name: string, color: string, men: number, mph: number) => {
+    // Once the lines have met, an outline keeps what each side brought to it.
+    const met = t > 1.0;
+    const bar = (row: number, name: string, color: string, men: number, mph: number, was: number) => {
       const w = Math.max(2, (men * mph / most) * 200);
       return [
         words(16, row, name, { edge: 'none' }),
         svg('rect', { x: 78, y: row - 11, width: w, height: 13, rx: 3, fill: color, stroke: '#ffe9d2', 'stroke-width': 0.8 }),
-        words(78 + w + 7, row, mph < 0.5 ? `${men} men, standing` : `${men} men × ${mph.toFixed(0)} mph`, { as: 'note', edge: 'none' }),
+        ...(met ? [svg('rect', { x: 78, y: row - 11, width: (men * was / most) * 200, height: 13, rx: 3, fill: 'none', stroke: '#ffe9d2', 'stroke-width': 1, 'stroke-dasharray': '3 2.5' })] : []),
+        words(78 + Math.max(w, met ? (men * was / most) * 200 : 0) + 7, row, mph < 0.5 ? `${men} men, standing` : `${men} men × ${mph.toFixed(0)} mph`, { as: 'note', edge: 'none' }),
       ];
     };
     const tag = (id: string, name: string) => {
@@ -276,10 +300,10 @@ export function wedgeScene(play: Play, _ctx: FigureContext): Scene {
       return p ? [words(p[0], p[1] - 2, name, { anchor: 'middle' })] : [];
     };
     redraw(g,
-      svg('rect', { x: 6, y: 232, width: W - 12, height: 62, rx: 8, fill: '#15121f', opacity: 0.7 }),
-      words(16, 248, 'Momentum toward the other side', { as: 'note', edge: 'none', color: '#e9cfae' }),
-      ...bar(267, 'Harvard', HARVARD, RUNNERS.length, h),
-      ...bar(286, 'Yale', YALE, FRONT.length, y),
+      svg('rect', { x: 6, y: 232, width: W - 12, height: 62, rx: 8, fill: '#15121f', opacity: 0.84 }),
+      words(16, 248, t > 1.0 ? 'Momentum now (dashed: when they met)' : 'Momentum toward the other side', { as: 'note', edge: 'none', color: '#e9cfae' }),
+      ...bar(267, 'Harvard', HARVARD, RUNNERS.length, h, HIT[0]),
+      ...bar(286, 'Yale', YALE, FRONT.length, y, HIT[1]),
       ...(t < 0.1 ? [...tag('K', 'Trafford'), ...(t < -2 || t > -0.6 ? tag('B', 'Brewer') : [])] : tag('B', 'Brewer')),
     );
   };

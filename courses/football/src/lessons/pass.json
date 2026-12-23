@@ -90,7 +90,8 @@
           "task": "Make the throw against both halfbacks",
           "goal": "read",
           "options": {
-            "play": "dorais-rockne"
+            "play": "dorais-rockne",
+            "everyRead": true
           }
         },
         {

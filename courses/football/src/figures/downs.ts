@@ -103,7 +103,7 @@ export const downsFigure = figure(['rules'], (_ctx, t) => {
     const chalk = (yd: number, color: string, width: number, opacity = 1) => svg('line', { x1: fx(yd), x2: fx(yd), y1: y0, y2: y1, stroke: color, 'stroke-width': width, opacity });
     const parts: SVGElement[] = [
       words(L, 38, `${Math.round(p * 100)}%`, { as: 'figure', edge: 'none', color: COL.first }),
-      words(L, 57, 'of tries make a first down', { edge: 'none' }),
+      words(L, 57, 'chance of a first down', { edge: 'none' }),
       words(W - 12, 38, `${scored} of ${DRIVES}`, { as: 'figure', anchor: 'end', edge: 'none', color: COL.ball }),
       words(W - 12, 57, 'drives score', { anchor: 'end', edge: 'none' }),
       svg('rect', { x: L, y: y0, width: R - L, height: y1 - y0, fill: '#4c7350', rx: 3 }),

@@ -49,7 +49,8 @@ export function scratchMark(tool: Tool, h: number): { mark: Mark; on: 'stone' | 
   }
   // A fingernail scratches gypsum (2) even though the gap is only 0.5.
   if (t - h > 0.5 || (tool === 'nail' && h <= 2)) return { mark: 'groove', on: 'stone' };
-  if (h - t > 0.5) return { mark: tool === 'nail' ? 'none' : 'trail', on: 'stone' };
+  // Half a step is enough the other way: a nail leaves calcite (3) alone, and feldspar (6) wears steel.
+  if (h - t >= 0.5) return { mark: tool === 'nail' ? 'none' : 'trail', on: 'stone' };
   return { mark: 'faint', on: 'stone' };
 }
 
@@ -139,7 +140,7 @@ export const scratchFigure = figure(['wipe'], (_ctx, t) => {
     else draw();
     const m = MOHS[stone];
     const r = scratchMark(tool, m.h);
-    wipe.disabled = wiped;
+    wipe.disabled = wiped || r.mark === 'none';
     if (!open) return;
     const says: Record<Mark, string> = {
       groove: wiped
@@ -149,7 +150,7 @@ export const scratchFigure = figure(['wipe'], (_ctx, t) => {
         ? `It wiped off. The line was ${tool === 'steel' ? 'steel worn off the blade' : `${m.name} powder worn off the stone`}: the softer of the two leaves itself behind on the harder.`
         : 'A line, but wide and soft at the edges. Wipe it before deciding.',
       faint: 'A faint mark and a little wear on both. The two are close in hardness, so call it a draw and try another test.',
-      none: `No mark: the fingernail is much softer than ${m.name}, and too soft to leave a line of its own.`,
+      none: `No mark: the fingernail is softer than ${m.name}, and too soft to leave a line of its own.`,
     };
     f.readout.textContent = says[r.mark];
     if (r.mark === 'groove') seen.groove = true;

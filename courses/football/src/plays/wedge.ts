@@ -68,5 +68,5 @@ export const flyingWedge: Play = {
     { t: 0.9, label: 'Contact', text: 'The wedge reaches Yale at a full sprint. Nine men in step meet defenders who have had only a few strides to get going, and the front of Yale\'s line is driven back.' },
     { t: 2.2, label: 'Pile', text: 'Yale\'s men throw themselves at the legs of the wedge from both sides until it buckles. The runner keeps going while the V holds together around him.' },
   ],
-  result: 'The wedge gained somewhere between fifteen and twenty yards, depending on whose account you read, before the runner went down. Yale still won the game 6 to 0, but by the next season other teams were running flying wedges of their own.',
+  result: 'Brewer went down after fifteen to twenty yards, depending on whose account you read. Yale still won 6 to 0, but by the next season other teams were running wedges of their own.',
 };

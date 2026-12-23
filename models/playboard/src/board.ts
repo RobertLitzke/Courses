@@ -29,6 +29,8 @@ export interface BoardOptions extends Options {
   variant?: string;
   /** Leave out the read even when the play has one. */
   noRead?: boolean;
+  /** The read has to be made under every what-if, not one of them, to finish. */
+  everyRead?: boolean;
   /** Washes over open grass, in yards: [x, y, half width, half height]. */
   space?: [number, number, number, number][];
 }
@@ -95,7 +97,7 @@ export function boardFigure(config: BoardConfig): FigureFactory {
     const goalMet = () => {
       if (t.goal === 'watch' && ran.size) t.done();
       if (t.goal === 'compare' && ran.size >= Math.max(1, variants.length)) t.done();
-      if (t.goal === 'read' && (!read || Object.keys(reads).length)) {
+      if (t.goal === 'read' && (!read || Object.keys(reads).length >= (options?.everyRead ? variants.length : 1))) {
         if (!read && ran.size) t.done();
         else if (read) t.done();
       }

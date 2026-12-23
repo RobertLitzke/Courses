@@ -51,6 +51,8 @@ export interface View {
   lens?: boolean;
   /** Turned so a flash shows. */
   tilted?: boolean;
+  /** What comes back as it turns in the light: a whole flat face, scattered glints, or a curved gleam. */
+  shine?: 'flat' | 'sheets' | 'specks' | 'shell' | 'dull';
   /** Lit from the upper left, with the far side in shade, so it looks solid. */
   lit?: boolean;
 }
@@ -242,6 +244,21 @@ export function drawStone(look: Look, o: { cx: number; cy: number; size: number;
       svg('stop', { offset: 0.62, 'stop-color': '#241b3a', 'stop-opacity': 0.1 }),
       svg('stop', { offset: 1, 'stop-color': '#241b3a', 'stop-opacity': v.lens ? 0.3 : 0.62 })));
     inside.append(svg('rect', { x: cx - size, y: cy - size, width: size * 2, height: size * 2, fill: `url(#${id}-light)` }));
+  }
+  if (v.shine === 'flat' || v.shine === 'sheets') {
+    // One flat face catches the lamp all at once.
+    const s = size / 2;
+    inside.append(svg('path', { d: `M${cx - s * 0.75},${cy - s * 0.42} L${cx + s * 0.28},${cy - s * 0.72} L${cx + s * 0.5},${cy + s * 0.12} L${cx - s * 0.5},${cy + s * 0.44} Z`, fill: '#fffdf0', opacity: 0.88 }));
+    g.append(inside, svg('path', { d: `M${cx - s * 0.1},${cy - s * 0.5} l${s * 0.05},${s * 0.24} l${s * 0.24},${s * 0.05} l${-s * 0.24},${s * 0.05} l${-s * 0.05},${s * 0.24} l${-s * 0.05},${-s * 0.24} l${-s * 0.24},${-s * 0.05} l${s * 0.24},${-s * 0.05} Z`, fill: '#ffd98a' }));
+  } else if (v.shine === 'specks') {
+    for (let i = 0; i < 26; i++) {
+      const [x, y, r] = [cx + (rng() - 0.5) * size * 0.8, cy + (rng() - 0.5) * size * 0.55, size * (0.012 + rng() * 0.02)];
+      inside.append(svg('path', { d: `M${x},${y - r * 2} L${x + r},${y} L${x},${y + r * 2} L${x - r},${y} Z`, fill: '#fffdf0' }));
+    }
+  } else if (v.shine === 'shell') {
+    // A broken curve gives a bent gleam with ripples beside it, and no face lights whole.
+    const s = size / 2;
+    for (const [r, w, o] of [[0.62, 5, 0.85], [0.5, 1.6, 0.5], [0.38, 1.6, 0.4]]) inside.append(svg('path', { d: `M${cx - s * r},${cy + s * 0.1} A${s * r},${s * r} 0 0 1 ${cx + s * r * 0.5},${cy + s * 0.1 - s * r * 0.86}`, fill: 'none', stroke: '#fffdf0', 'stroke-width': w, 'stroke-linecap': 'round', opacity: o }));
   }
   g.append(inside);
   if (shape.edges) g.append(svg('path', { d: shape.edges, fill: 'none', stroke: mix(look.base, '#000000', 0.35), 'stroke-width': 1, opacity: 0.6 }));

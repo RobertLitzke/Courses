@@ -20,10 +20,11 @@ function guardsBack(play: Play): Scene {
   const pushing = (m: Moment) => {
     if (m.play.result === play.variants?.[1].result || m.t < 1.2) return [];
     const [rx, ry] = m.pos.get('RG')!;
+    if (m.t >= 1.5) return PUSHERS;
     return PUSHERS.filter((id) => { const [x, y] = m.pos.get(id)!; return y < ry && Math.hypot(x - rx, y - ry) < 3.4; });
   };
   return tiltedScene(play, COL, {
-    view: [-9.4, 9.4, -7, 8.2], h: 288, top: 34, far: 0.74, trace: ['RG'],
+    view: [-9.4, 9.4, -7, 8.2], h: 288, top: 34, far: 0.74, trace: ['RG'], ring: false,
     under: (m) => {
       const [rx, ry] = m.pos.get('RG')!;
       const to = m.view.at(rx, ry);
@@ -61,9 +62,15 @@ function dorais(play: Play): Scene {
         named('LE', 'Rockne');
         const [x, y] = m.view.at(...m.pos.get('QB')!);
         out.push(words(x, y + 25, 'Dorais', { anchor: 'middle' }));
-      } else {
+      } else if (m.holder !== 'LH' && !(m.t > 1.9 && m.play.ball[1].to === 'LH')) {
+        // How far the halfback is, and which side of Rockne: in front of him he can cover a deep throw, behind he cannot.
         const gap = Math.hypot(a[0] - b[0], a[1] - b[1]);
-        out.push(span(...p, ...q, '#ffffff'), words(Math.min(p[0], q[0]) - 14, (p[1] + q[1]) / 2 + 5, `${gap.toFixed(0)} yd`, { as: 'title', anchor: 'end' }));
+        const deeper = b[1] - a[1];
+        const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        const cut = 11 / Math.max(len, 1);
+        if (len > 30) out.push(span(p[0] + (q[0] - p[0]) * cut, p[1] + (q[1] - p[1]) * cut, q[0] - (q[0] - p[0]) * cut, q[1] - (q[1] - p[1]) * cut, '#ffffff'));
+        out.push(plate(250, 246, 144, 56), words(260, 275, `${gap.toFixed(0)} yd`, { as: 'figure', edge: 'none' }),
+          words(260, 294, deeper > 3 ? 'halfback still deeper' : deeper < -1 ? 'halfback behind him' : 'halfback stepping in', { edge: 'none', color: deeper > 3 ? '#ffb3a6' : COL.ball }));
       }
       return out;
     },

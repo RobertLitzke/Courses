@@ -28,8 +28,8 @@ const ROW = 23.5;
 /** The pocket bands: the rows each covers, and what they mean outdoors. */
 const BANDS = [
   { from: 0, to: 2, color: '#e5b08c', text: ['a fingernail', 'scratches these'] },
-  { from: 2, to: 5, color: '#a9b7c6', text: ['steel scratches these,', 'a fingernail does not'] },
-  { from: 5, to: 10, color: '#d8b9c6', text: ['these scratch glass'] },
+  { from: 2, to: 5, color: '#a9b7c6', text: ['steel scratches these,', 'a fingernail does not', '(apatite only just)'] },
+  { from: 5, to: 10, color: '#d8b9c6', text: ['these scratch glass', '(orthoclase only just)'] },
 ];
 
 export function mohsStill(): { node: HTMLElement } {
@@ -40,7 +40,7 @@ export function mohsStill(): { node: HTMLElement } {
   art.svg.append(words(12, 18, 'Mohs number', { ...plain, as: 'name' }), words(W - 10, 18, 'measured hardness, quartz = 100', { ...plain, anchor: 'end' }));
   for (const b of BANDS) {
     art.svg.append(svg('rect', { x: 0, y: y(b.from), width: W, height: (b.to - b.from) * ROW, fill: b.color, opacity: 0.34 }));
-    b.text.forEach((line, i) => art.svg.append(words(W - 10, y(b.from) + 16 + i * 16, line, { ...plain, anchor: 'end' })));
+    b.text.forEach((line, i) => art.svg.append(words(W - 10, y(b.from) + 16 + i * (b.text.length === 3 ? 21 : 17), line, { ...plain, anchor: 'end' })));
   }
   ABSOLUTE.forEach(([name, n, abs], i) => {
     const base = y(i) + 16;

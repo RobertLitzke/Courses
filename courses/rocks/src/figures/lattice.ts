@@ -128,7 +128,7 @@ const GRAPHITE = graphiteBlock();
 
 export const latticeFigure = figure(['compare'], (ctx, t) => {
   const art = stage(W, H, draw, 0.5);
-  const f = frame({ drawing: art.node, lines: 3 });
+  const f = frame({ drawing: art.node, lines: 4 });
   const g = svg('g');
   art.svg.append(g);
   let push = 0;

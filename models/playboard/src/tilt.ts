@@ -98,6 +98,8 @@ export interface TiltedOptions {
   far?: number;
   /** The players whose paths are drawn. */
   trace: readonly string[];
+  /** Ring the defender the play marks as the one to watch. Default true. */
+  ring?: boolean;
   /** Laid over the play. */
   notes?: (m: Moment) => SVGElement[];
   /** Laid under the players. */
@@ -120,13 +122,15 @@ export function tiltedScene(play: Play, c: BoardColors, o: TiltedOptions): Scene
       const m: Moment = { play: now, t, view: v, pos, holder: ball.holder };
       const start = t <= firstMoment(now);
       const parts: SVGElement[] = [...(o.under?.(m) ?? [])];
+      // Gold only once he has it (or it is on its way), so the paths never give a read away.
+      const thrown = now.ball[now.ball.length - 1]?.t ?? 0;
       const carrier = now.ball[now.ball.length - 1]?.to;
       for (const id of o.trace) {
         const p = now.players.find((q) => q.id === id)!;
         // Before the play, where each will go; once it runs, where he has been.
         const pts = start ? (p.side === 'defense' ? [] : p.path.map((k) => [k[0], k[1]] as [number, number])) : track(now).trail(id, t);
         if (pts.length < 2) continue;
-        const color = p.side === 'defense' ? mix(c.defense, '#ffffff', 0.45) : id === carrier ? c.ball : c.chalk;
+        const color = p.side === 'defense' ? mix(c.defense, '#ffffff', 0.45) : id === carrier && t >= thrown ? c.ball : c.chalk;
         parts.push(svg('path', { d: path(v, pts), fill: 'none', stroke: color, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': start ? '1 6' : p.side === 'defense' ? '5 5' : 'none', opacity: 0.9 }));
       }
       const order = [...now.players].sort((p, q) => pos.get(q.id)![1] - pos.get(p.id)![1]);
@@ -136,14 +140,15 @@ export function tiltedScene(play: Play, c: BoardColors, o: TiltedOptions): Scene
         const ry = r * 0.84;
         const has = ball.holder === p.id && t > 0;
         const fill = p.side === 'offense' ? c.offense : c.defense;
-        const ring = has ? c.ball : p.key ? '#ffffff' : fade('#0f1420', 0.55);
+        const watched = p.key && o.ring !== false;
+        const ring = has ? c.ball : watched ? '#ffffff' : fade('#0f1420', 0.55);
         const tag = svg('text', { x: cx.toFixed(1), y: (cy + 3.7).toFixed(1), 'text-anchor': 'middle', fill: '#ffffff', 'font-weight': 700 });
         tag.style.cssText = `font:700 ${p.label.length > 1 ? 9.6 : 11}px Helvetica,Arial,sans-serif`;
         tag.textContent = p.label;
         parts.push(svg('g', { 'data-id': p.id },
           svg('ellipse', { cx: cx + 1.5, cy: cy + 5, rx: r + 1.5, ry: ry + 0.5, fill: '#101a20', opacity: 0.38 }),
           svg('ellipse', { cx, cy: cy + 2.6, rx: r, ry, fill: mix(fill, '#0f1020', 0.45) }),
-          svg('ellipse', { cx, cy, rx: r, ry, fill, stroke: ring, 'stroke-width': has || p.key ? 2.6 : 1 }),
+          svg('ellipse', { cx, cy, rx: r, ry, fill, stroke: ring, 'stroke-width': has || watched ? 2.6 : 1 }),
           svg('path', { d: `M${cx - r * 0.72},${cy - ry * 0.45} A${r * 0.9},${ry * 0.9} 0 0 1 ${cx + r * 0.72},${cy - ry * 0.45}`, fill: 'none', stroke: '#ffffff', 'stroke-width': 1.1, opacity: 0.4 }),
           tag));
         if (has) parts.push(football(cx + r, cy - r * 0.9));

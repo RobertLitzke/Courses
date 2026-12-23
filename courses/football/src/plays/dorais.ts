@@ -93,7 +93,7 @@ export const dorais: Play = {
     answer: { limp: 0, deep: 1 },
     why: {
       limp: ['Right: the halfback stepped up for the fake, and the only other deep defender started on the far side of the field.', 'Pliska is open too, but Rockne has a step on everyone with 25 yards to the goal.', 'A run into seven linemen gains little; there is an open receiver.'],
-      deep: ['The halfback is running stride for stride with Rockne; a deep throw is a gamble against a defender who is looking for it.', 'Right: the halfback took Rockne, and the defender behind the line on that side is still inside, so nobody covers Pliska.', 'There is an open receiver in the flat.'],
+      deep: ['The halfback is still deeper than Rockne and turning to run with him; a deep throw is a gamble against a defender who is looking for it.', 'Right: the halfback took Rockne, and the defender behind the line on that side is still inside, so nobody covers Pliska.', 'There is an open receiver in the flat.'],
     },
   },
 };

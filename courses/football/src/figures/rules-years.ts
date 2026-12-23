@@ -2,8 +2,8 @@
 // framework, on a line drawn to true scale in time. Each rule hangs from its
 // year, so the reader sees two changes in the first eleven years and the
 // whole mass-play game taken apart in the six from 1906 to 1912. Color says
-// what a rule was for: the ball, the mass plays, or the game that replaced
-// them.
+// what an entry is about: who has the ball, the mass plays, or the rules that
+// broke them up.
 
 import { svg } from 'didactics/dom';
 import { PAPER, stillSheet } from '../../../../models/diagram-art/src/sheet';
@@ -19,7 +19,7 @@ const X = 26;
 const ACTS = {
   ball: { color: COL.offense, name: 'who has the ball' },
   mass: { color: COL.bad, name: 'mass plays' },
-  open: { color: COL.good, name: 'the open game' },
+  open: { color: COL.good, name: 'breaking them up' },
 } as const;
 
 const RULES: { at: number; act: keyof typeof ACTS; text: string[] }[] = [
@@ -27,7 +27,7 @@ const RULES: { at: number; act: keyof typeof ACTS; text: string[] }[] = [
   { at: 1880, act: 'ball', text: ['Scrimmage: one team keeps the ball'] },
   { at: 1882, act: 'ball', text: ['Downs: five yards in three tries'] },
   { at: 1892, act: 'mass', text: ['The flying wedge'] },
-  { at: 1894, act: 'mass', text: ['Kickoff wedges banned; guards back'] },
+  { at: 1894, act: 'mass', text: ['Kickoff wedge banned; Penn’s guards back'] },
   { at: 1905, act: 'mass', text: ['18 or 19 deaths; White House meeting'] },
   { at: 1906, act: 'open', text: ['Ten yards in three downs, a neutral', 'zone, and the forward pass'] },
   { at: 1910, act: 'open', text: ['Seven on the line; no pushing'] },

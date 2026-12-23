@@ -174,7 +174,7 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
     const bench = o.look === 'bench';
     const art = bench ? sheet(W, H, ...DUSK) : undefined;
     const plain = art ? undefined : frame(W, H, 4);
-    const f = art ? frame({ drawing: art.node, lines: 3 }) : plain!;
+    const f = art ? frame({ drawing: art.node, lines: 4 }) : plain!;
     const g = svg('g');
     (art ? art.svg : plain!.svg).append(g);
     let at = 0;
@@ -203,12 +203,18 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
     if (bench) f.controls.append(testRow, el('p.fig-note', {}, 'What is it? Pick one, or up to three it could be.'), nameRow, el('div.chips', {}, nameIt, next));
     else f.controls.append(header, el('p.fig-note', {}, 'Tests'), testRow, el('p.fig-note', {}, 'What is it? Pick one, or up to three it could be.'), nameRow, el('div.chips', {}, nameIt, next), log);
 
+    /** So near steel and glass in hardness that a scratch test can go either way. */
+    const close = (x: Specimen) => {
+      const [a, b] = species(x.species).hardness;
+      return (a + b) / 2 > 4.8 && (a + b) / 2 < 5.8;
+    };
+
     /** The bench's drawing: the stone, and what each test has shown. */
     const drawBench = () => {
       const x = stone();
       const parts: SVGElement[] = [
         svg('ellipse', { cx: 122, cy: 186, rx: 92, ry: 13, fill: '#151022', opacity: 0.5 }),
-        drawStone(lookOf(x), { cx: 118, cy: 114, size: lens ? 176 : 200, seed: x.seed, view: { weathered: x.weathered, wet, lens, tilted, lit: true } }),
+        drawStone(lookOf(x), { cx: 118, cy: 114, size: lens ? 176 : 200, seed: x.seed, view: { weathered: x.weathered, wet, lens, tilted, lit: true, shine: tilted && !lens ? (ran.find((q) => q.test === 'flash')?.result.value as 'flat' | null) ?? undefined : undefined } }),
         words(14, 24, `Stone ${at + 1} of ${stones.length}`, { as: 'title', edge: 'none' }),
         words(W - 14, 24, `${right} named`, { as: 'note', anchor: 'end', edge: 'none' }),
       ];
@@ -216,7 +222,7 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
       let y = 58;
       for (const id of o.tests) {
         const r = ran.find((q) => q.test === id);
-        const lines = r ? wrap(r.result.value === null ? (id === 'wet' ? 'done' : 'hidden by the crust: wet it') : benchWord(id, r.result.value), 19) : ['not tried'];
+        const lines = r ? wrap(r.result.value === null ? (id === 'wet' ? 'done' : 'hidden by the crust: wet it') : id === 'scratch' && close(x) ? 'a close call with steel and glass' : benchWord(id, r.result.value), 19) : ['not tried'];
         parts.push(words(246, y, testInfo(id).label, { edge: 'none', color: r ? '#ffcf8a' : '#a899b8' }),
           ...lines.map((text, i) => words(246, y + 16 + i * 15, text, { as: 'note', edge: 'none', color: r ? '#fbeedb' : '#a899b8' })));
         y += 27 + lines.length * 15;
@@ -287,6 +293,7 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
       const x = stone();
       if (id === 'wet') wet = true;
       if (id === 'lens') lens = !lens;
+      if (bench && id !== 'lens') lens = false;
       if (id === 'flash') tilted = true;
       const r = resultOf(x, id);
       ran = [...ran.filter((q) => q.test !== id), { test: id, result: r }];
@@ -320,7 +327,7 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
       } else {
         const wrong = species(picks[0]);
         const sep = separates(truth, wrong, tests);
-        f.readout.textContent = `It was ${truth.name}, not ${wrong.name}.${sep ? ` ${testInfo(sep.test).label}: on this one, ${sep.a.text.charAt(0).toLowerCase()}${sep.a.text.slice(1)} On ${wrong.name}, ${sep.b.text.charAt(0).toLowerCase()}${sep.b.text.slice(1)}` : ` ${truth.about}`}${note}`;
+        f.readout.textContent = `It was ${truth.name}, not ${wrong.name}.${sep ? ` ${testInfo(sep.test).label}: on this one, ${sep.a.text.charAt(0).toLowerCase()}${sep.a.text.slice(1)} On ${wrong.name}, ${sep.b.text.charAt(0).toLowerCase()}${sep.b.text.slice(1)}` : ` ${truth.about} The tests here cannot tell those two apart, so picking both would have counted.`}${note}`;
       }
       paint();
       if (right >= need) t.done();

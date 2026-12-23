@@ -38,13 +38,13 @@
         },
         {
           "type": "text",
-          "text": "Below, a small block of each crystal stands on the same scale. Turn them, and look down on them from above, where the hexagons in both line up. Then push the tops sideways."
+          "text": "Below, a small block of each crystal stands on the same scale. Turn them, and look down from above to see the hexagons in graphite's sheets. Then push the tops sideways."
         },
         {
           "type": "interactive_diagram",
           "id": "lattice",
           "caption": "Carbon atoms in diamond and graphite. Solid lines show strong bonds; dashed orange lines show weak ones.",
-          "task": "Push both graphite and diamond",
+          "task": "Push both as hard as the slider goes",
           "goal": "compare",
           "options": {
             "mode": "carbon"

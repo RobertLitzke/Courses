@@ -53,7 +53,7 @@ export const guardsBack: Play = {
     {
       id: 'push',
       label: '1897: push the runner',
-      result: 'Six men drove into one gap at once, and the defense had to stop all of them to stop the runner. The pile moved about three yards before it fell, which under the rules of the 1890s was enough: five yards in three downs, two plays like this and a first down.',
+      result: 'The pile moved about three yards before it fell. Under the rules of the 1890s that was enough: a team needed five yards in three downs, so two plays like this made a first down.',
     },
     {
       id: 'block',
@@ -76,7 +76,7 @@ export const guardsBack: Play = {
         { t: 0.45, label: 'Handoff', text: 'The guard takes the ball from the quarterback on the run and heads for the hole to the right of the center.' },
         { t: 1.5, label: 'Hole', text: 'The fullback leads through the hole and the halfback fakes a sweep, but the runner meets the defender behind the line on his own.' },
       ],
-      result: 'With nobody driving him from behind, the runner went down after about two yards. The play still worked as a short gain, but it no longer turned six men into one battering ram, and a gain of two yards a carry did not add up to ten yards in three downs.',
+      result: 'With nobody driving him from behind, the runner went down after about two yards. By 1910 a team needed ten yards in three downs, and two yards a carry did not get there.',
     },
   ],
   beats: [

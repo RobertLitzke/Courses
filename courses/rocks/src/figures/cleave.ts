@@ -58,7 +58,7 @@ interface Block extends Piece { w0: number; w1: number }
 
 export const cleaveFigure = figure(['cleave'], (_ctx, t) => {
   const art = sheet(W, H, ...DUSK);
-  const f = frame({ drawing: art.node, lines: 3 });
+  const f = frame({ drawing: art.node, lines: 4 });
   const g = svg('g');
   art.svg.append(g);
   let kind: Kind = 'calcite';
@@ -80,13 +80,13 @@ export const cleaveFigure = figure(['cleave'], (_ctx, t) => {
 
   const drawBlocks = (parts: SVGElement[], k: Exclude<Kind, 'quartz'>) => {
     const [a, b, c] = EDGES[k];
-    const S = blows ? 100 : 118;
+    const S = blows ? 104 - blows * 3 : 118;
     const mid = add(add(add([0, 0, 0], a, 0.5), b, 0.5), c, 0.5);
-    const gap = blows ? (0.24 + blows * 0.05) * burst : 0;
+    const gap = blows ? (0.24 + blows * 0.03) * burst : 0;
     const at = (u: number, v: number, w: number, p: Block): [number, number] => {
       const [mu, mv, mw] = [(p.u0 + p.u1) / 2 - 0.5, (p.v0 + p.v1) / 2 - 0.5, (p.w0 + p.w1) / 2 - 0.5];
       const q = see(add(add(add(add([0, 0, 0], a, u + mu * gap * 2), b, v + mv * gap * 2), c, w + mw * gap * 1.5), mid, -1));
-      return [200 + q[0] * S, 134 - q[1] * S];
+      return [200 + q[0] * S, 128 - q[1] * S];
     };
     const depth = (p: Block) => see(add(add(add([0, 0, 0], a, (p.u0 + p.u1) / 2), b, (p.v0 + p.v1) / 2), c, (p.w0 + p.w1) / 2))[2];
     // The three faces turned to the reader, each with its share of the light.
@@ -183,12 +183,14 @@ export const cleaveFigure = figure(['cleave'], (_ctx, t) => {
 
 /** One blow: every plane of one set gives, so the biggest piece splits along it, the way the crystal was not split last time. */
 function split(blocks: Block[], r: number, axis: number): Block[] {
+  // Along one of the planes drawn on the whole crystal, a third or two thirds across; halfway after that.
+  const cut = (span: number) => (span > 0.9 ? (r < 0.5 ? 1 / 3 : 2 / 3) : 0.5);
   const size = (p: Block) => (p.u1 - p.u0) * (p.v1 - p.v0) * (p.w1 - p.w0);
   const big = blocks.reduce((a, b) => (size(b) > size(a) ? b : a));
   const rest = blocks.filter((p) => p !== big);
   if (axis === 2) {
-    const w = big.w0 + (big.w1 - big.w0) * (0.4 + 0.2 * r);
+    const w = big.w0 + (big.w1 - big.w0) * cut(big.w1 - big.w0);
     return [...rest, { ...big, w1: w }, { ...big, w0: w }];
   }
-  return [...rest, ...cleave([big], 0.25 + 0.5 * r, axis === 0).map((p) => ({ ...big, ...p }))];
+  return [...rest, ...cleave([big], (cut(axis === 0 ? big.u1 - big.u0 : big.v1 - big.v0) - 0.3) / 0.4, axis === 0).map((p) => ({ ...big, ...p }))];
 }

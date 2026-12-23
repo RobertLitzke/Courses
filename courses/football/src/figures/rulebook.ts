@@ -89,7 +89,7 @@ export const scoringFigure = figure(['flip'], (_ctx, t) => {
     // Each line's name and starting worth at its left end, kept apart.
     let [ky, gy] = [y(eras[0].kick), y(eras[0].go)];
     if (Math.abs(ky - gy) < 32) { const m = Math.max(CHART.top + 28, Math.min(CHART.bottom - 28, (ky + gy) / 2)); const up = ky <= gy ? -1 : 1; ky = m + up * 16; gy = m - up * 16; }
-    for (const [at, name, v, color] of [[ky, 'Kick now', eras[0].kick, '#8a5c00'], [gy, 'Go for it', eras[0].go, blue]] as const) parts.push(words(8, at, name, { ...plain, color }), words(8, at + 14, `${v.toFixed(1)} pts`, { ...plain, as: 'note', color }));
+    for (const [at, name, v, color] of [[ky, 'Kick now', eras[0].kick, '#8a5c00'], [gy, 'Go for it', eras[0].go, blue]] as const) parts.push(words(8, Math.min(CHART.bottom - 10, at), name, { ...plain, color }), words(8, Math.min(CHART.bottom - 10, at) + 14, `${v.toFixed(1)} pts`, { ...plain, as: 'note', color }));
     parts.push(words(8, 193, 'Points for a', { ...plain, as: 'note' }), ...['field goal', 'touchdown', 'goal after'].map((n, r) => words(8, 214 + r * 19, n, { ...plain, as: 'note', color: r ? blue : '#8a5c00' })));
     redraw(g, ...parts);
     const [a, b] = [eras[1], eras[5]];
@@ -147,23 +147,24 @@ export interface Throw { from: [number, number]; to: [number, number] }
 export const crossing = (p: Throw): number => p.from[0] + ((p.to[0] - p.from[0]) * -p.from[1]) / (p.to[1] - p.from[1]);
 
 /** What a year's rules find wrong with a throw, if anything. */
-export function foul(r: PassRules, p: Throw): 'strip' | 'back' | 'ceiling' | undefined {
+export function foul(r: PassRules, p: Throw): 'strip' | 'back' | 'ceiling' | 'goal' | undefined {
   if (r.back && -p.from[1] < r.back) return 'back';
   if (r.strip && Math.abs(crossing(p)) < r.strip) return 'strip';
   if (r.ceiling && p.to[1] > r.ceiling) return 'ceiling';
+  // Before the end zones of 1912 nobody could catch a pass past the goal line.
+  if (!r.endZone && p.to[1] > GOAL) return 'goal';
   return undefined;
 }
 
 export const passRulesFigure = figure(['explore'], (_ctx, t) => {
   const art = sheet(PW, PH, ...TURF);
-  const f = frame({ drawing: art.node, lines: 4 });
+  const f = frame({ drawing: art.node, lines: 5 });
   const v = tilt([-15, 15, -9.5, 33], PW, FIELD, { far: 0.72 });
   const [lines, g] = [svg('g'), svg('g')];
   art.svg.append(lines, g);
   let i = 0;
   const pass: Throw = { from: [8, -4], to: [9, 11] };
-  const seen = new Set<number>();
-  const WHY = { strip: 'crossed too near the center', back: 'thrown from too close', ceiling: 'thrown too far' } as const;
+  const WHY = { strip: 'too near the center', back: 'thrown from too close', ceiling: 'thrown too far', goal: 'past the goal line' } as const;
 
   const zone = (x0: number, x1: number, y0: number, y1: number, color: string, opacity: number) =>
     svg('polygon', { points: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => v.at(x, y).map((n) => n.toFixed(1)).join(',')).join(' '), fill: color, opacity });
@@ -182,7 +183,7 @@ export const passRulesFigure = figure(['explore'], (_ctx, t) => {
     }
     if (r.back) parts.push(zone(-far, far, -r.back, 0, COL.bad, 0.5), words(10, v.at(0, -1.6)[1] + 3, 'too close to throw from', { color: '#ffd6ce' }));
     if (r.ceiling) parts.push(zone(-far, far, r.ceiling, GOAL + 9, COL.bad, 0.5), words(10, v.at(0, r.ceiling)[1] - 5, `no farther than ${r.ceiling} yards`, { color: '#ffd6ce' }));
-    if (r.endZone) parts.push(words(PW - 10, 16, 'end zone: a catch here scores', { anchor: 'end' }));
+    if (r.endZone) parts.push(words(PW - 10, 16, 'end zone: a catch scores', { anchor: 'end' }));
     // The throw, over its shadow.
     const [a, b] = [pass.from, pass.to];
     const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -200,9 +201,9 @@ export const passRulesFigure = figure(['explore'], (_ctx, t) => {
       ...[[px, py, 'passer'], [tx, ty, 'catcher']].flatMap(([x, y, name]) => [
         svg('circle', { cx: x as number, cy: y as number, r: 14, fill: '#ffffff', opacity: 0.2 }),
         svg('circle', { cx: x as number, cy: y as number, r: 9, fill: COL.offense, stroke: name === 'passer' ? COL.ball : '#ffffff', 'stroke-width': 2.4 }),
-        words(Math.max(34, Math.min(PW - 34, x as number)), (y as number) + 25, name as string, { anchor: 'middle' }),
+        words(Math.max(34, Math.min(PW - 34, x as number)), (y as number) + ((y as number) > FIELD - 30 ? -16 : 25), name as string, { anchor: 'middle' }),
       ]),
-      svg('rect', { x: 6, y: 6, width: 204, height: 25, rx: 7, fill: '#141a26', opacity: 0.66 }),
+      svg('rect', { x: 6, y: 6, width: 190, height: 25, rx: 7, fill: '#141a26', opacity: 0.66 }),
       words(14, 23, `${r.year}: ${wrong ? WHY[wrong] : 'a legal throw'}`, { edge: 'none', color }),
       // The same throw under every year's rules.
       svg('rect', { x: 0, y: FIELD, width: PW, height: PH - FIELD, fill: '#1b2230' }),
@@ -224,13 +225,12 @@ export const passRulesFigure = figure(['explore'], (_ctx, t) => {
       h.setAttribute('aria-label', `${name}: ${Math.abs(p[1])} yards ${p[1] < 0 ? 'behind' : 'past'} the line, ${Math.abs(p[0])} yards ${p[0] < 0 ? 'left' : 'right'} of center`);
     }
     f.readout.textContent = `${r.year}. ${r.note} ${r.cost}`;
-    seen.add(i);
-    if (seen.size >= 2 && foul(PASS_RULES[0], pass) && !foul(PASS_RULES[3], pass)) t.done();
+    if (foul(PASS_RULES[0], pass) && !foul(PASS_RULES[3], pass)) t.done();
   };
 
   const move = (who: 'from' | 'to', x: number, y: number) => {
     const side = Math.round(Math.max(-13, Math.min(13, x)));
-    pass[who] = [side, Math.round(who === 'from' ? Math.max(-9, Math.min(-1, y)) : Math.max(2, Math.min(31, y)))];
+    pass[who] = [side, Math.round(who === 'from' ? Math.max(-7, Math.min(-1, y)) : Math.max(2, Math.min(31, y)))];
     render();
   };
   const grip = (who: 'from' | 'to') => {
