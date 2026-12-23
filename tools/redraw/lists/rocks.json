@@ -40,7 +40,7 @@
    "title": "Tray: Test each stone with your tools, then name it or pick the two or three candidates that…",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -64,7 +64,7 @@
    "title": "Tray: Any test you like, then a name, or a short list of names",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -96,7 +96,7 @@
    "title": "Tray: Feldspars, quartz, and micas, including unusual colours and weathered surfaces",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -120,7 +120,7 @@
    "title": "Tray: Turn each stone in the light before naming it",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -146,7 +146,7 @@
    "title": "Tray: Dark minerals and their look-alikes",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -178,7 +178,7 @@
    "title": "Tray: Fine-grained quartz and its lookalikes",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -218,7 +218,7 @@
    "title": "Tray: Crystals that grew into open space, with an earlier stone among them",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -238,7 +238,7 @@
    "title": "Tray: Green rocks of the old ocean floor, the copper minerals, and a lookalike",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -263,7 +263,7 @@
    "title": "Tray: Rocks from the three families, with an earlier stone among them",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -296,7 +296,7 @@
    "title": "Tray: Coarse igneous rocks, a kitchen lookalike, and an earlier stone",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -321,7 +321,7 @@
    "title": "Tray: Fine-grained and glassy volcanic rocks, with an earlier stone among them",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -353,7 +353,7 @@
    "title": "Tray: Sedimentary rocks from fine to coarse, with an earlier stone among them",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -373,7 +373,7 @@
    "title": "Tray: Pale rocks of old seabeds and their minerals, with an earlier stone among them",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -398,7 +398,7 @@
    "title": "Tray: Metamorphic rocks with foliation, two lookalikes, and an earlier stone",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -418,7 +418,7 @@
    "title": "Tray: Metamorphic rocks without foliation, their parent rocks, and an earlier stone",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -442,7 +442,7 @@
    "title": "Tray: A mixed gravel bar",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -462,7 +462,7 @@
    "title": "Tray: Natural and synthetic gems, imitations and a treated stone",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -486,7 +486,7 @@
    "title": "Tray: Stones from every lesson",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -518,7 +518,7 @@
    "title": "Tray: Rocks brought in as possible meteorites, including two real ones",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -538,7 +538,7 @@
    "title": "Tray: Suspected meteorites",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -558,7 +558,7 @@
    "title": "Tray: A handful of cobbles from a Puget Sound beach",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -578,7 +578,7 @@
    "title": "Tray: Cascade lavas, pumice and tuff, plus one stone brought south by ice",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -598,7 +598,7 @@
    "title": "Tray: Gravel from the Columbia basin",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -618,7 +618,7 @@
    "title": "Tray: Gravel below the Twin Sisters",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -629,7 +629,9 @@
    "id": "backlight",
    "title": "Agates on the beach",
    "states": [
-    "f.querySelector('[role=slider]')?.dispatchEvent(new KeyboardEvent('keydown',{key:'Home',bubbles:true}))"
+    "set(0,90)",
+    "set(0,30)",
+    "set(0,0)"
    ],
    "purpose": "Find out where the sun must be for agates to glow.",
    "now": "A marquee with no guess: swing the sun and the whole beach changes; tap the stones that glow.",
@@ -642,7 +644,7 @@
    "title": "Tray: A gravel beach",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -654,7 +656,7 @@
    "title": "Tray: Building and paving stones from a Northwest downtown",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -674,7 +676,7 @@
    "title": "Tray: A beach below an old smelter",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -686,7 +688,7 @@
    "title": "Tray: Stones from across the Pacific Northwest",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -706,7 +708,7 @@
    "title": "Tray: The old sea floor around Saratoga",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -726,7 +728,7 @@
    "title": "Tray: Stones from the springs",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -746,7 +748,7 @@
    "title": "Tray: Limestones, chert and shale from the Helderbergs, and a cave's calcite",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -770,7 +772,7 @@
    "title": "Tray: A field near Albany",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -790,7 +792,7 @@
    "title": "Tray: Slates, shales and their neighbours from the Slate Valley",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -810,7 +812,7 @@
    "title": "Tray: Quartz, dolostone and its neighbours from a fee dig, and clear stones from a shop",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -830,7 +832,7 @@
    "title": "Tray: Garnet, hornblende, anorthosite and their neighbours from the Adirondacks",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -842,7 +844,7 @@
    "title": "Tray: Stones from Saratoga, Albany, the Mohawk valley and the Adirondacks",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -867,7 +869,7 @@
    "title": "Tray: Crystals of several systems from a rock-shop table",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -891,7 +893,7 @@
    "title": "Tray: Salt, diamond and their neighbours, among the first structures seen with X-rays",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -911,7 +913,7 @@
    "title": "Tray: Rocks of the three families, read by their texture",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -935,7 +937,7 @@
    "title": "Tray: Clear stones that double and clear stones that do not",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -961,7 +963,7 @@
    "title": "Tray: Clear cut stones from a jeweller's counter",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -981,7 +983,7 @@
    "title": "Tray: Heavy minerals from a stream below a kimberlite pipe, and the gravel around them",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -993,7 +995,7 @@
    "title": "Tray: Pearls, amber, jet, coral and their imitations",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -1013,7 +1015,7 @@
    "title": "Tray: Stones from a gem laboratory's bench",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -1037,7 +1039,7 @@
    "title": "Tray: Rocks and minerals from a porphyry copper mine",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -1049,7 +1051,7 @@
    "title": "Tray: Ores and vein minerals of a Renaissance silver and copper mine",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -1061,7 +1063,7 @@
    "title": "Tray: Heavy grains from a stream below a tin-bearing granite, and the metals of bronze",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -1081,7 +1083,7 @@
    "title": "Tray: Banded iron formation, its minerals, and the rocks beside it",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -1093,7 +1095,7 @@
    "title": "Tray: Minerals of a lithium pegmatite, and salt from a dried lake",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -1113,7 +1115,7 @@
    "title": "Tray: A mixed handful for a new collection",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."
@@ -1125,7 +1127,7 @@
    "title": "Tray: Stones that each need different care in cleaning",
    "states": [
     "click('Scratch')",
-    "click('Scratch');click('Heft');click('Hand lens');click('Wet it');click('Streak');click('Magnet')"
+    "for (const n of ['Scratch', 'Heft', 'Hand lens', 'Streak', 'Magnet']) { try { click(n); } catch { /* not in this tray */ } }"
    ],
    "purpose": "Narrow the names with each test, by reading which part of the hardness and weight chart is left.",
    "now": "The result, the stone, the chart and the names left are on one screen."

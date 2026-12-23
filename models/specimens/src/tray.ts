@@ -115,6 +115,7 @@ export function placeTags<T extends { x: number; y: number; text: string }>(tags
       const best = (['start', 'end'] as const).map((a) => ({ a, ...side(a) })).filter((s) => s.fits || s.a === first).map((s) => ({ ...s, at: spots.find((at) => s.taken(at) === null) })).filter((s) => s.at !== undefined)
         .sort((p, q) => Math.abs(p.at! - t.y - 3) + (p.a === first ? 0 : 8) - Math.abs(q.at! - t.y - 3) - (q.a === first ? 0 : 8))[0];
       if (best) [anchor, lx, taken, ly] = [best.a, best.lx, best.taken, best.at!];
+      else if (o.bottom !== undefined) ly = Infinity; // no room in the box: left unnamed
     }
     placed.push({ ...t, lx, ly, anchor });
   }
@@ -271,10 +272,14 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
         parts.push(svg('circle', { cx: px(h), cy: py(g), r: chosen || truth ? 6 : 4.4, fill: out && !chosen && !truth ? 'none' : color, stroke: out ? '#9a8ca8' : '#2b2340', 'stroke-width': 1.2 }));
         if (!out || chosen || truth) tags.push({ x: px(h), y: py(g), text: shortName(s.name), fill: color });
       }
+      let unnamed = 0;
       for (const tg of placeTags(tags, { right: box.x1 - 4, letter: 7, line: many ? 13.5 : 15, top: box.y0 + 14, bottom: box.y1 - 4, left: box.x0 })) {
+        // With a crowd of names, only those that fit by their own dot; the rest come as others are ruled out.
+        if (tg.ly === Infinity || (tags.length > 12 && Math.abs(tg.ly - 3 - tg.y) > 14)) { unnamed++; continue; }
         if (Math.abs(tg.ly - 3 - tg.y) > 5) parts.push(line(tg.x, tg.y, tg.anchor === 'end' ? tg.lx + 1 : tg.lx - 1, tg.ly - 3, '#cdbfd6', 1));
         parts.push(words(tg.lx + (tg.anchor === 'end' ? -2 : 2), tg.ly + 1, tg.text, { anchor: tg.anchor, color: tg.fill }));
       }
+      if (unnamed) parts.push(words(box.x1 - 4, box.y1 - 6, `${unnamed} more dots, named as others go`, { as: 'note', anchor: 'end', color: '#d3c6da' }));
       return parts;
     };
 
