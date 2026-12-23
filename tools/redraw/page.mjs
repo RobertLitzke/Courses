@@ -4,6 +4,13 @@ import { resolve } from 'node:path';
 import { build, createServer } from 'vite';
 import { AFTER, BEFORE, HERE, readList } from './lists.mjs';
 
+/** Where a course keeps its figures, lessons and tokens: the older courses have an app/ and a data/ folder. */
+function place(dir, c) {
+  const src = `${dir}/courses/${c}/src`;
+  const old = existsSync(`${src}/app/figures`);
+  return { figures: `${src}/${old ? 'app/' : ''}figures/index.ts`, lessons: `${src}/${old ? 'data/' : ''}lessons`, tokens: `${src}/${old ? 'app/' : ''}styles/tokens.css` };
+}
+
 export function config(name, out) {
   const list = readList(name);
   const courses = Object.keys(list.courses);
@@ -29,14 +36,14 @@ export function config(name, out) {
       } },
       { name: 'redraw', resolveId: (id) => (id === 'virtual:redraw' || id === 'virtual:tokens.css' ? `\0${id}` : null),
         load(id) {
-          if (id === '\0virtual:tokens.css') return courses.map((c) => `.c-${c}${readFileSync(`${AFTER}/courses/${c}/src/styles/tokens.css`, 'utf8').match(/:root(\s*\{[^}]*\})/)[1]}`).join('\n');
+          if (id === '\0virtual:tokens.css') return courses.map((c) => `.c-${c}${readFileSync(place(AFTER, c).tokens, 'utf8').match(/:root(\s*\{[^}]*\})/)[1]}`).join('\n');
           if (id !== '\0virtual:redraw') return null;
           const lines = [];
           const side = (dir, c, k) => {
             const lessons = [...new Set(list.items.filter((x) => x.course === c).map((x) => x.lesson))];
             const p = `${c.replace(/\W/g, '')}${k}`;
-            lines.push(`import { FIGURES as F${p} } from '${dir}/courses/${c}/src/figures/index.ts';`);
-            lessons.forEach((l, i) => lines.push(`import L${p}_${i} from '${dir}/courses/${c}/src/lessons/${l}.json';`));
+            lines.push(`import { FIGURES as F${p} } from '${place(dir, c).figures}';`);
+            lessons.forEach((l, i) => lines.push(`import L${p}_${i} from '${place(dir, c).lessons}/${l}.json';`));
             return `{ FIGURES: F${p}, lessons: { ${lessons.map((l, i) => `'${l}': L${p}_${i}`).join(', ')} } }`;
           };
           const sides = courses.map((c) => `'${c}': [${side(BEFORE, c, 0)}, ${side(AFTER, c, 1)}]`);
