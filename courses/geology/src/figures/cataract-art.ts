@@ -258,7 +258,7 @@ export function paintCataract(c: Ctx, s: Stage, f: Flood): void {
   if (wd > 0) flood(c, f, edge, wd, tail);
   boulders(c, gone, loose, edge, tail, wd);
   if (wd > 0) spray(c, f, edge, wd, tail);
-  s.still(c, 'grain', (k) => grain(k, W, H, 0.85));
+  s.still(c, 'grain', (k) => grain(k, W, H, 0.65));
 }
 
 /** One column of basalt on its own. */

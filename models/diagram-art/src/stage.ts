@@ -90,9 +90,10 @@ export function stage(w: number, h: number, draw: (c: Ctx) => void): Stage {
  * further wake: flowing water runs while the reader drags or plays, then
  * rests, so nothing burns a phone's battery behind a still picture. Runs once
  * when the figure first comes on screen; never off screen, never under
- * reduced motion.
+ * reduced motion. `wake` says whether anything will move, so a figure can go
+ * straight to the end of a motion that will not be shown.
  */
-export function stir(node: Element, ctx: FigureContext, tick: (dt: number) => void, linger = 2.5): { wake: () => void } {
+export function stir(node: Element, ctx: FigureContext, tick: (dt: number) => void, linger = 2.5): { wake: () => boolean } {
   const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   let left = 0;
   let running = false;
@@ -126,5 +127,5 @@ export function stir(node: Element, ctx: FigureContext, tick: (dt: number) => vo
   });
   io.observe(node);
   ctx.closed.addEventListener('abort', () => io.disconnect(), { once: true });
-  return { wake: () => { left = linger; go(); } };
+  return { wake: () => { left = linger; go(); return running; } };
 }

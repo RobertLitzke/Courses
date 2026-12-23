@@ -1,0 +1,334 @@
+// The painting behind the megathrust figure (megathrust.ts): a subduction
+// zone cut open before dawn. The sinking plate is cold and blue against the
+// glowing mantle, the edge of the continent lies over it in bent beds, and
+// the stuck fault between them heats as the strain builds.
+
+import { makeRng } from 'didactics/rng';
+import type { Ctx, Stage } from '../../../../models/diagram-art/src/stage';
+import { fade, glow, grain, land, mix, ramp, shape, stars, sweep, trace, wander } from '../../../../models/diagram-art/src/paint';
+import { COL } from './kit';
+
+export const W = 400;
+export const H = 346;
+export const SEA = 146;
+/** Drawing units per kilometre along the section, and per metre of the ground's movement (exaggerated). */
+export const KMX = W / 420;
+export const MPX = 3.6;
+const TRENCH = 18; // km
+
+const C = {
+  night: '#141a33', slate: '#33476b', dawn: '#c98a86', peach: '#f7c79a',
+  deep: '#0d2f4a', snow: '#e6e2ea', ink: '#120f1b', hot: '#ff8a4c',
+};
+
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+const ease = (x: number) => { const k = clamp01(x); return k * k * (3 - 2 * k); };
+
+/** The top of the ocean plate, drawing units, at `km` from the left edge: sea floor, then bending down under the continent. */
+export function slabTop(km: number): number {
+  if (km <= TRENCH) return SEA + 37 + 8 * ease((km + 30) / 48);
+  return SEA + 45 + 122 * ((km - TRENCH) / 402) ** 1.35;
+}
+
+/** The ground of the continent's edge at rest, drawing units: a sketch of a slope, a shelf with an island, a coast and hills. */
+export function groundAt(km: number): number {
+  const slope = SEA + 45 - 37 * clamp01((km - TRENCH) / 92) ** 0.8;
+  const shelf = slope - 10 * ease((km - 196) / 22);
+  const hills = km > 214 ? (km - 214) * 0.095 + 2.4 * Math.sin((km - 214) / 13) * clamp01((km - 235) / 30) : 0;
+  const island = 46 * Math.exp(-((Math.abs(km - 120) / 17) ** 1.7)) + 11 * Math.exp(-(((km - 145) / 8) ** 2));
+  return shelf - hills - island;
+}
+
+/** Where the land's crust ends below: on the sinking plate near the trench, on mantle farther in. */
+const crustBase = (km: number) => Math.min(slabTop(km), SEA + 66 - 8 * ease((km - 190) / 120));
+
+function sky(c: Ctx) {
+  c.fillStyle = ramp(c, 0, 0, 0, SEA, [[0, C.night], [0.45, C.slate], [0.8, C.dawn], [1, C.peach]]);
+  c.fillRect(0, 0, W, SEA + 4);
+  stars(c, W, 90, 60, '#fff3dc', 21);
+  glow(c, 40, SEA, 190, '#ffd9a4', 0.75, 0.4);
+  const rng = makeRng(12);
+  for (let i = 0; i < 12; i++) {
+    const y = 84 + rng() * 52;
+    c.fillStyle = mix(C.slate, C.peach, (y - 80) / 60, 0.35);
+    c.beginPath();
+    c.ellipse(rng() * W, y, 30 + rng() * 80, 0.7 + rng() * 1.6, 0, 0, 7);
+    c.fill();
+  }
+  // Far peaks behind the coast, their seaward sides in the first light.
+  for (const [px, h, half] of [[346, 24, 60], [256, 27, 46], [298, 48, 54], [402, 58, 56]] as const) {
+    const foot = SEA - 4;
+    const peak = foot - h - 6;
+    shape(c, [[px - half, foot], [px - half * 0.42, foot - h * 0.52], [px - 3, peak], [px + 3, peak + 1], [px + half * 0.38, foot - h * 0.5], [px + half, foot]], '#5d5f88');
+    shape(c, [[px - half, foot], [px - half * 0.42, foot - h * 0.52], [px - 3, peak], [px + 1, peak + 1], [px - 4, foot - h * 0.6], [px + 5, foot - h * 0.35], [px - 3, foot]], '#b98a94');
+    const k = h * 0.36;
+    shape(c, [[px - half * 0.29, peak + k + 2], [px - 3, peak], [px + 3, peak + 1], [px + half * 0.25, peak + k + 1], [px + half * 0.12, peak + k * 0.75], [px + 2, peak + k * 1.25], [px - half * 0.12, peak + k * 0.7]], '#f4e3dd');
+  }
+  const m = wander(71, 30, 0.7);
+  land(c, 214, W, (x) => SEA - 6 - ((x - 214) / 186) * 25 - 5 * m(x), SEA + 20, '#4a4a6c');
+  // The far sea, running back to the horizon.
+  c.fillStyle = ramp(c, 0, SEA - 9, 0, SEA + 2, [[0, '#e6b39a'], [0.25, mix(COL.water, C.peach, 0.45)], [1, mix(COL.water, C.deep, 0.35)]]);
+  c.fillRect(0, SEA - 9, 222, 12);
+}
+
+/** What does not move: hot mantle, and the cold plate going down through it. */
+function deepEarth(c: Ctx) {
+  c.fillStyle = ramp(c, 0, SEA + 40, 0, H, [[0, mix(COL.mantle, COL.heat, 0.22)], [0.45, mix(COL.mantle, COL.heat, 0.55)], [1, mix(COL.heat, C.ink, 0.45)]]);
+  c.fillRect(0, SEA + 36, W, H);
+  glow(c, 344, SEA + 104, 100, '#ffd3a0', 0.7, 0.55);
+  glow(c, 60, H + 4, 170, '#ffb070', 0.5, 0.4);
+  // Slow currents in the mantle: long, faint strokes.
+  const rng = makeRng(5);
+  c.lineCap = 'round';
+  for (let i = 0; i < 34; i++) {
+    const right = i % 2 === 0;
+    const x = right ? 268 + rng() * 140 : rng() * 330 - 40;
+    const y = right ? SEA + 74 + rng() * 60 : H - 60 + rng() * 60 + x * 0.12;
+    c.strokeStyle = fade(rng() > 0.5 ? '#ffe0b8' : '#8f2f2a', 0.1 + rng() * 0.16);
+    c.lineWidth = 1 + rng() * 2.4;
+    c.beginPath();
+    c.moveTo(x, y);
+    c.quadraticCurveTo(x + 22, y + (right ? -7 : 3), x + 46, y + (right ? 1 : 11));
+    c.stroke();
+  }
+  // The plate: stiff cold mantle under a dark skin of ocean crust.
+  const line = (off: number): [number, number][] => {
+    const pts: [number, number][] = [];
+    for (let km = -6; km <= 470; km += 6) {
+      const slope = slabTop(km + 3) - slabTop(km - 3);
+      pts.push([km * KMX - (slope / 6) * off, slabTop(km) + off]);
+    }
+    return pts;
+  };
+  shape(c, [...line(0), ...line(86).reverse()], ramp(c, 40, SEA + 40, 0, SEA + 150, [[0, mix(COL.lid, '#cfdcf2', 0.12)], [0.35, mix(COL.lid, C.night, 0.35)], [1, mix(COL.lid, C.night, 0.68)]]));
+  for (let i = 1; i < 9; i++) {
+    sweep(c, line(8 + i * 9));
+    c.strokeStyle = fade(i % 2 ? '#c5d2ec' : C.night, i % 2 ? 0.1 : 0.2);
+    c.lineWidth = 1;
+    c.stroke();
+  }
+  // Heat soaking into its underside.
+  sweep(c, line(85));
+  c.strokeStyle = fade(C.hot, 0.5);
+  c.lineWidth = 2.5;
+  c.stroke();
+  shape(c, [...line(0), ...line(9).reverse()], mix(COL.oceanCrust, C.ink, 0.25));
+  for (let km = -4; km < 430; km += 5) {
+    const x = km * KMX;
+    c.strokeStyle = fade('#a9adc8', 0.22);
+    c.lineWidth = 0.7;
+    c.beginPath();
+    c.moveTo(x, slabTop(km) + 2 + rng() * 2);
+    c.lineTo(x - 1, slabTop(km) + 7.5);
+    c.stroke();
+  }
+}
+
+/** Speckle and short bedding strokes for the land's crust. */
+function rockTexture(c: Ctx) {
+  const rng = makeRng(404);
+  for (let i = 0; i < 1100; i++) {
+    const x = rng() * W;
+    const y = SEA - 40 + rng() * 130;
+    c.fillStyle = rng() > 0.5 ? fade('#fff0cf', 0.1 + rng() * 0.14) : fade('#3a2418', 0.1 + rng() * 0.2);
+    c.beginPath();
+    c.ellipse(x, y, 0.5 + rng() * 2.6, 0.4 + rng() * 0.5, 0, 0, 7);
+    c.fill();
+  }
+}
+
+export interface Margin {
+  /** How far the edge is bent, 0 (just sprung back) to 1 (about to go); may swing past zero as it springs. */
+  bend: number;
+  /** Height change of the ground at full bend, metres, at a distance along the section. */
+  bent: (km: number) => number;
+  /** Years of squeezing so far, for the plate's marks. */
+  years: number;
+  quaked: boolean;
+  /** Metres the sea stands above its level. */
+  sea: (km: number) => number;
+  /** Seconds or minutes since the fault slipped, as a fade: 1 at the slip, 0 long after. */
+  shock: number;
+}
+
+export function paintMargin(c: Ctx, s: Stage, m: Margin): void {
+  const ground = (km: number) => groundAt(km) - m.bent(km) * m.bend * MPX;
+  const surface = (km: number) => SEA - m.sea(km) * MPX;
+  s.still(c, 'sky', sky);
+  s.still(c, 'deep', deepEarth);
+  marks(c, m.years);
+
+  // The sea, down to the ground and the ocean floor.
+  const top: [number, number][] = [];
+  for (let km = -4; km <= 262; km += 3) top.push([km * KMX, surface(km)]);
+  const floor: [number, number][] = [];
+  for (let km = 262; km >= -4; km -= 3) floor.push([km * KMX, km <= TRENCH ? slabTop(km) : Math.max(surface(km), ground(km))]);
+  sweep(c, top);
+  sweep(c, floor, true);
+  c.closePath();
+  c.fillStyle = ramp(c, 0, SEA - 34, 0, SEA + 46, [[0, mix(COL.water, '#bfe6ee', 0.5)], [0.42, mix(COL.water, '#8fd0e0', 0.25)], [0.62, COL.water], [1, C.deep]]);
+  c.fill();
+  c.save();
+  c.clip();
+  for (let i = 0; i < 5; i++) {
+    const pts = top.map(([x, y], k) => [x, y + 6 + i * 7.5 + Math.sin(k / 3 + i * 2) * 0.8] as [number, number]);
+    sweep(c, pts);
+    c.setLineDash([26 + i * 9, 18 + i * 7]);
+    c.lineDashOffset = i * 31;
+    c.strokeStyle = fade('#d6f0f2', 0.3 - i * 0.05);
+    c.lineWidth = 1;
+    c.stroke();
+  }
+  c.setLineDash([]);
+  c.restore();
+  sweep(c, top.filter(([x]) => x < 204));
+  c.strokeStyle = fade('#fff0d2', 0.95);
+  c.lineWidth = 1.6;
+  c.stroke();
+
+  crust(c, s, m);
+  fault(c, m);
+  scenery(c, ground);
+
+  // Shaking runs out from the slip through the rock.
+  if (m.shock > 0.02) {
+    const [hx, hy] = [118 * KMX, slabTop(118)];
+    glow(c, hx, hy, 90, '#ffe2a8', 0.75 * m.shock, 0.7);
+    for (let i = 1; i <= 6; i++) {
+      c.beginPath();
+      c.arc(hx, hy, i * 17 * (1.35 - 0.35 * m.shock), 0, 7);
+      c.strokeStyle = fade('#fff0cf', m.shock * (0.85 - i * 0.11));
+      c.lineWidth = 2.6 - i * 0.28;
+      c.stroke();
+    }
+  }
+  s.still(c, 'grain', (k) => grain(k, W, H, 0.6));
+}
+
+/** Pale chevrons on the sinking plate, carried along by the years. */
+function marks(c: Ctx, years: number) {
+  const step = 46;
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  for (let i = -1; i < 11; i++) {
+    const km = i * step + ((years * 0.3) % step);
+    const a = Math.atan2(slabTop(km + 4) - slabTop(km - 4), 8 * KMX);
+    c.save();
+    c.translate(km * KMX - Math.sin(a) * 21, slabTop(km) + Math.cos(a) * 21);
+    c.rotate(a);
+    // They fade where the words sit.
+    const clear = Math.min(1, Math.max(0, Math.abs(km * KMX - 122) - 64) / 22);
+    c.strokeStyle = fade('#eaf0ff', 0.6 * clear);
+    c.lineWidth = 2;
+    for (const dx of [0, 6]) {
+      c.beginPath();
+      c.moveTo(dx - 3, -4.5);
+      c.lineTo(dx + 2, 0);
+      c.lineTo(dx - 3, 4.5);
+      c.stroke();
+    }
+    c.restore();
+  }
+}
+
+/** The edge of the continent, in beds that bend with it. */
+function crust(c: Ctx, s: Stage, m: Margin) {
+  // The stiff mantle that belongs to the plate, under the crust and only where there is room for it.
+  const lid: [number, number][] = [];
+  const lidBase: [number, number][] = [];
+  for (let km = 126; km <= 424; km += 6) {
+    const y = crustBase(km);
+    lid.push([km * KMX, y]);
+    lidBase.unshift([km * KMX, Math.min(slabTop(km), y + 25 - 4 * ease((km - 200) / 60))]);
+  }
+  shape(c, [...lid, ...lidBase], ramp(c, 0, SEA + 55, 0, SEA + 92, [[0, mix(COL.lid, C.peach, 0.18)], [1, mix(COL.lid, COL.heat, 0.3)]]));
+
+  const kms: number[] = [];
+  for (let km = TRENCH; km <= 424; km += 4) kms.push(km);
+  /** The bed line a share `u` of the way down the crust: the top moves with the ground, the bottom stays. */
+  const bed = (u: number): [number, number][] => kms.map((km) => {
+    const g = groundAt(km);
+    const b = crustBase(km);
+    // Beds are laid flat under the hills and the island, not draped on them.
+    const plain = u < 0.02 ? g : g + (b - g) * u + (Math.max(0, SEA + 8 - g) * 0.55 * (1 - u) * (u < 0.3 ? u / 0.3 : 1));
+    return [km * KMX, plain - m.bent(km) * m.bend * MPX * (1 - u) ** 0.8] as [number, number];
+  });
+  const outline = () => {
+    sweep(c, bed(0));
+    sweep(c, bed(1).reverse(), true);
+    c.closePath();
+  };
+  outline();
+  c.save();
+  c.clip();
+  const lit = mix(COL.landCrust, '#ffe9bd', 0.35);
+  const tones = [lit, mix(COL.landCrust, '#a4582f', 0.22), COL.landCrust, mix(COL.landCrust, '#8a4a35', 0.45), mix(COL.landCrust, '#6a5a52', 0.3), mix(COL.landCrust, '#7a3f34', 0.5), mix(COL.landCrust, '#4e3a3c', 0.5), mix(COL.landCrust, '#45303a', 0.66)];
+  tones.forEach((tone, i) => {
+    sweep(c, bed(i / tones.length));
+    c.lineTo(W + 10, H);
+    c.lineTo(0, H);
+    c.closePath();
+    c.fillStyle = tone;
+    c.fill();
+  });
+  s.still(c, 'texture', rockTexture);
+  c.fillStyle = ramp(c, 0, SEA - 20, 0, SEA + 74, [[0, fade(C.ink, 0)], [0.4, fade(C.ink, 0.08)], [1, fade(C.ink, 0.46)]]);
+  c.fillRect(0, SEA - 60, W, 180);
+  // Strain gathers above the stuck part of the fault.
+  const strain = clamp01(m.bend);
+  if (strain > 0) {
+    for (const km of [60, 100, 140, 178]) glow(c, km * KMX, slabTop(km), 52, C.hot, 0.62 * strain, 0.72);
+  }
+  c.restore();
+  // The skin of the land: lit edge.
+  sweep(c, bed(0));
+  c.strokeStyle = fade('#fff0cc', 0.9);
+  c.lineWidth = 1.5;
+  c.stroke();
+}
+
+/** The fault: jammed teeth while it is stuck, a clean bright cut once it has slipped. */
+function fault(c: Ctx, m: Margin) {
+  const strain = clamp01(m.bend);
+  const whole: [number, number][] = [];
+  for (let km = TRENCH; km <= 424; km += 6) whole.push([km * KMX, slabTop(km)]);
+  sweep(c, whole);
+  c.strokeStyle = fade(COL.heat, 0.55);
+  c.lineWidth = 1.4;
+  c.stroke();
+  const teeth: [number, number][] = [];
+  for (let km = 36, i = 0; km <= 190; km += m.quaked ? 6 : 5.5, i++) teeth.push([km * KMX, slabTop(km) + (m.quaked ? 0 : i % 2 ? 2.6 : -2.6)]);
+  const run = () => (m.quaked ? sweep(c, teeth) : trace(c, teeth));
+  c.lineJoin = 'round';
+  c.lineCap = 'round';
+  run();
+  c.strokeStyle = fade(C.hot, 0.2 + 0.4 * (m.quaked ? 1 : strain));
+  c.lineWidth = 6 + 3 * strain;
+  c.stroke();
+  run();
+  c.strokeStyle = mix(COL.heat, '#fff0cc', m.quaked ? 0.75 : 0.15 + 0.6 * strain);
+  c.lineWidth = 2.2;
+  c.stroke();
+}
+
+/** Trees and houses standing on the ground wherever it has gone. */
+function scenery(c: Ctx, ground: (km: number) => number) {
+  const tree = (km: number, h: number) => {
+    const x = km * KMX;
+    const y = Math.max(ground(km - h * 0.25), ground(km + h * 0.25)) + 0.4;
+    shape(c, [[x - h * 0.3, y], [x, y - h], [x + h * 0.3, y]], '#1c2b2c');
+  };
+  const rng = makeRng(88);
+  for (const [a, b, n, h] of [[98, 114, 8, 6.5], [126, 150, 11, 6], [250, 338, 26, 7], [384, 420, 14, 8]] as const)
+    for (let i = 0; i < n; i++) tree(a + ((b - a) * (i + rng() * 0.8)) / n, h * (0.65 + rng() * 0.6));
+  const house = (km: number, w: number, h: number) => {
+    const x = km * KMX;
+    const y = Math.min(ground(km - 2), ground(km + 2)) + 1.6;
+    c.fillStyle = '#2a2230';
+    c.fillRect(x - w / 2, y - h, w, h);
+    shape(c, [[x - w / 2 - 1, y - h], [x, y - h - 3.2], [x + w / 2 + 1, y - h]], '#8f3f33');
+    c.fillStyle = '#ffd98a';
+    c.fillRect(x - 1.1, y - h + 1.6, 2.2, 2.4);
+  };
+  for (const [km, w, h] of [[120, 6, 5.5], [219, 6, 5], [226, 7, 7.5], [233.5, 6, 5.5], [240, 5, 5], [351, 6, 6], [359, 7.5, 8.5], [367, 6, 6.5], [374, 5.5, 5]] as const) house(km, w, h);
+}

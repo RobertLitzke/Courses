@@ -6,9 +6,16 @@
 
 import { svg } from 'didactics/dom';
 import { arrow, line, note, redraw, small, still } from 'didactics/draw';
+import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
+import { leader, words } from '../../../../models/diagram-art/src/type';
 import { COL, figure, frame, guessFirst, player, slider } from './kit';
+import { groundAt, H as ART_H, KMX, MPX, paintMargin, SEA, slabTop } from './megathrust-art';
 
 const W = 400;
+/** Good and bad from the palette, light enough to read on the sky. */
+const UP = '#a9e6b4';
+const FELL = '#ffb3a1';
+const TRENCH_X = 18 * KMX;
 
 /** Years of squeezing before the earthquake. */
 export const CYCLE = 300;
@@ -31,75 +38,61 @@ export const PLACES = [
 ] as const;
 
 export const megathrustFigure = figure(['wave'], (ctx, t) => {
-  const H = 260;
-  const f = frame(W, H, 4);
-  const g = svg('g');
-  f.svg.append(g);
-  f.svg.setAttribute('aria-label', 'A cross-section of a subduction zone: an ocean plate sinks under a continent at a trench on the left. An island stands near the trench, a coast town further in, and a town inland. Over centuries the locked edge of the continent is dragged down near the trench and bulges up inland; in the earthquake it springs back, lifting the island and the sea floor and dropping the coast town, and a tsunami spreads from the raised sea.');
   let years = 0;
   let minutes = 0;
   let quaked = false;
-  const KMX = W / 420; // px per km
-  const SEA = 120;
-  const MPX = 4; // px per metre of uplift, exaggerated
-  /** Ground height before any of this, metres, as a sketch: deep sea floor, the island, the coast, hills. */
-  const base = (km: number) => {
-    if (km < 0) return -5000;
-    const island = 420 * Math.exp(-(((km - 120) / 11) ** 2));
-    if (km < 110) return -5000 + 4850 * (km / 110) ** 1.5 + island;
-    if (km < 210) return -150 + island;
-    return 20 + (km - 210) * 3;
+  /** Seconds of the drawing's spring since the slip; long past when there is nothing to show. */
+  let since = 9;
+  const art: Stage = stage(W, ART_H, (c) => paintMargin(c, art, {
+    bend: quaked ? spring() : years / CYCLE,
+    bent: (km) => -coseismic(km),
+    years, quaked, sea,
+    shock: quaked ? Math.max(0, 1 - minutes / 5) * (0.55 + 0.45 * Math.exp(-since)) : 0,
+  }));
+  const f = frame({ drawing: art.node, lines: 4 });
+  const g = svg('g');
+  art.svg.append(g);
+  art.svg.setAttribute('aria-label', 'A cross-section of a subduction zone: an ocean plate sinks under a continent at a trench on the left. An island stands near the trench, a coast town further in, and a town inland. Over centuries the locked edge of the continent is dragged down near the trench and bulges up inland; in the earthquake it springs back, lifting the island and the sea floor and dropping the coast town, and a tsunami spreads from the raised sea.');
+  /** What is left of the bend just after the slip: a stiff spring, gone in a second and a half. */
+  const spring = () => (since > 1.5 ? 0 : Math.exp(-4 * since) * Math.cos(15 * since));
+  /** Metres the sea stands up: lifted whole with the sea floor, then running off both ways as two waves of half the height. */
+  const sea = (km: number) => {
+    if (!quaked) return 0;
+    const out = minutes * 3.6; // km: about 220 m/s in 4 km of water
+    const k = Math.min(1, minutes / 8);
+    const wave = (at: number, width: number) => 4.5 * Math.exp(-(((km - at) / width) ** 2));
+    return (wave(110 - out, 55 - 25 * k) + wave(110 + out * 0.5, 55 - 33 * k)) * (1 - Math.max(0, spring())) * Math.min(1, Math.max(0, (228 - km) / 14));
   };
-  const yOf = (m: number) => SEA - (m >= 0 ? m / 25 : m / 120);
   const paint = () => {
     const now = quaked ? CYCLE : years;
-    const parts: (SVGElement | null)[] = [svg('rect', { width: W, height: H, fill: '#e6eef3' })];
-    // The ocean plate, sinking under the continent.
-    parts.push(svg('polygon', { points: `0,${yOf(-5000) + 4} ${30 * KMX},${yOf(-5000) + 4} ${W},${H - 10} ${W},${H} 0,${H}`, fill: '#5d5f6e' }));
-    // The sea, with the tsunami on it after the quake.
-    const waveAt = (km: number) => {
-      if (!quaked || minutes === 0) return 0;
-      const speed = 3.6; // km per minute: about 220 m/s in 4 km of water
-      const out = minutes * speed;
-      const lift = coseismic(Math.max(60, Math.min(200, km)));
-      const seaward = Math.exp(-(((km - (110 - out)) / 30) ** 2));
-      const landward = Math.exp(-(((km - (110 + out * 0.5)) / 22) ** 2));
-      return lift * 0.5 * (seaward + landward) * (km < 205 ? 1 : 0);
-    };
-    const sea: string[] = [];
-    for (let km = 0; km <= 215; km += 2) {
-      const h = !quaked || minutes > 0 ? waveAt(km) : Math.max(0, coseismic(km)) * (km < 205 ? 1 : 0);
-      sea.push(`${(km * KMX).toFixed(1)},${(SEA - h * MPX).toFixed(1)}`);
-    }
-    parts.push(svg('polygon', { points: `0,${H} ${sea.join(' ')} ${215 * KMX},${H}`, fill: COL.water, opacity: 0.45 }));
-    // The continent's edge, moved by the cycle.
-    const ground: string[] = [];
-    for (let km = 0; km <= 420; km += 3) {
-      ground.push(`${(km * KMX).toFixed(1)},${(yOf(base(km)) - uplift(km, now) * MPX).toFixed(1)}`);
-    }
-    parts.push(svg('polygon', { points: `${20 * KMX},${H} ${ground.slice(7).join(' ')} ${W},${H}`, fill: '#b19b80' }));
-    parts.push(small(W - 8, H - 30, 'continent', { anchor: 'end', bold: true, fill: COL.paper }));
-    parts.push(line(14 * KMX, yOf(-5000) - 6, 60 * KMX, yOf(-3800), COL.heat, 2.5));
-    parts.push(small(4, yOf(-5000) - 10, 'trench', { soft: true }));
-    // The ocean plate again, over the continent's lower edge: the continent ends at the fault, and the plate is under it.
-    const [ex, ey, cx, cy] = [300 * KMX, H - 30, 150 * KMX, yOf(-4000) + 16];
-    const endY = ey + ((ey - cy) / (ex - cx)) * (W - ex);
-    parts.push(svg('path', { d: `M0,${yOf(-5000) + 4} L${20 * KMX},${yOf(-5000)} Q${cx},${cy} ${ex},${ey} L${W},${endY} L${W},${H} L0,${H} Z`, fill: '#5d5f6e' }));
-    parts.push(small(8, H - 14, 'ocean plate, sinking', { fill: COL.paper, bold: true }));
-    parts.push(svg('path', { d: `M${20 * KMX},${yOf(-5000)} Q${cx},${cy} ${ex},${ey} L${W},${endY}`, fill: 'none', stroke: COL.heat, 'stroke-width': 2, 'stroke-dasharray': quaked ? '0' : '5 4' }));
-    parts.push(small(140 * KMX, yOf(-4000) + 12, quaked ? 'the fault slipped' : 'locked: the plates are stuck here', { anchor: 'middle', fill: COL.heat, bold: true }));
-    // The places and how far each has moved.
-    for (const p of PLACES) {
-      const x = p.km * KMX;
-      const y = yOf(base(p.km)) - uplift(p.km, now) * MPX;
-      const dz = quaked ? coseismic(p.km) : uplift(p.km, now);
-      parts.push(svg('circle', { cx: x, cy: y - 3, r: 3.5, fill: COL.ink }));
-      parts.push(small(x, y - 12, p.name, { anchor: 'middle', bold: true, halo: '#e6eef3' }));
-      if (Math.abs(dz) > 0.05) parts.push(small(x, y - 24, `${dz > 0 ? '+' : ''}${dz.toFixed(1)} m`, { anchor: 'middle', fill: dz > 0 ? COL.good : COL.bad, bold: true, halo: '#e6eef3' }));
-    }
-    if (!quaked && years > 0) parts.push(arrow(30, 40, 80, 40, COL.soft, 1.6), small(30, 32, 'the ocean plate keeps moving', { soft: true }));
-    parts.push(note(W - 8, 18, quaked ? (minutes ? `${minutes} minutes after the earthquake` : 'the earthquake') : `${Math.round(years)} years since the last earthquake`, { anchor: 'end', bold: true }));
-    redraw(g, ...parts);
+    const crest = 110 - minutes * 3.6;
+    redraw(g,
+      words(14, 36, quaked ? (minutes ? `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}` : 'Earthquake') : `${Math.round(years)} years`, { as: 'figure' }),
+      words(15, 53, quaked ? (minutes ? 'after the earthquake' : `after ${CYCLE} years of squeezing`) : 'since the last earthquake'),
+      // Each place, and how far it has moved.
+      ...PLACES.flatMap((p) => {
+        const x = p.km * KMX;
+        const top = groundAt(p.km) - uplift(p.km, now) * MPX;
+        // The island's name stays where its peak began, with an arrow down to where it is now; the towns' ride along.
+        const falls = p.name === 'island';
+        const y = falls ? groundAt(p.km) - 13 : top - 18;
+        const dz = quaked ? coseismic(p.km) : uplift(p.km, now);
+        return [
+          words(x, y, p.name, { anchor: 'middle' }),
+          Math.abs(dz) > 0.05 ? words(x, y - 15, `${dz > 0 ? '▲' : '▼'} ${Math.abs(dz).toFixed(1)} m`, { anchor: 'middle', color: dz > 0 ? UP : FELL }) : null,
+          falls && top - y > 30 ? svg('path', { d: `M${x},${y + 5} V${top - 11} M${x - 4},${top - 15.5} L${x},${top - 11} L${x + 4},${top - 15.5}`, fill: 'none', stroke: FELL, 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }) : null,
+        ];
+      }),
+      words(4, SEA + 25, 'trench', { as: 'note' }),
+      leader(20, SEA + 29, TRENCH_X, SEA + 43),
+      leader(66, 240, 78, slabTop(82) + 3, '#ffd2a8'),
+      words(14, 252, quaked ? 'the fault has slipped' : 'locked: stuck together here', { color: '#ffd2a8' }),
+      words(14, 274, 'ocean plate, sinking'),
+      words(392, SEA + 40, 'continent', { anchor: 'end' }),
+      words(392, SEA + 96, 'hot mantle', { anchor: 'end' }),
+      quaked && minutes >= 2 ? words(Math.max(34, Math.min(62, crest * KMX)), SEA - 25, 'tsunami', { anchor: 'middle' }) : null,
+    );
+    art.paint();
     if (!isOpen()) return;
     const [isl, coast] = PLACES.map((p) => uplift(p.km, now));
     const inland = coseismic(PLACES[2].km);
@@ -112,10 +105,16 @@ export const megathrustFigure = figure(['wave'], (ctx, t) => {
         : `${minutes} minutes later. The sea that was lifted runs off in both directions as a tsunami, racing out across the deep ocean at about 800 km an hour and in toward the coast, which has just dropped to meet it.`;
     if (quaked && minutes >= 20 && t.goal === 'wave') t.done();
   };
+  const motion = stir(art.node, ctx, (dt) => {
+    if (since > 1.5) return;
+    since += dt;
+    art.paint();
+  }, 3);
   const ys = slider('Years', 0, CYCLE, 1, 0, (v) => (v >= CYCLE ? 'the earthquake' : `${v}`), (v) => {
     years = v;
     if (v >= CYCLE && !quaked) {
       quaked = true;
+      since = motion.wake() ? 0 : 9;
       ms.input.disabled = false;
     }
     if (v < CYCLE) {
