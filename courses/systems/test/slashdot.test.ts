@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { mm1Quantile } from 'sysdiagram/queueing';
-import { DB_QUEUE, inFlight, measureServer, REQUEST, slowdown } from '../src/figures/slashdot';
+import { inFlight, measureServer, REQUEST, slowdown } from '../src/figures/slashdot';
 import { context, guess, setSlider } from './helpers';
 
 // Run the live diagrams by hand: every figure is on screen, and frames come when pumped.
