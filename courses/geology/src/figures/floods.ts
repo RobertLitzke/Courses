@@ -5,10 +5,13 @@
 // icebergs stranding Montana rocks in the Willamette Valley.
 
 import { el, svg } from 'didactics/dom';
-import { arrow, line, note, redraw, small } from 'didactics/draw';
+import { line, note, redraw, small } from 'didactics/draw';
 import { heightRamp, hillshade, loadRelief, mapKey, mapLabels, mapLines, mapView, reliefFor, rgb, type Relief } from 'didactics/maps';
 import { asset } from '../asset';
 import { slider as logSlider } from 'didactics/figure';
+import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
+import { CREAM, span, words } from '../../../../models/diagram-art/src/type';
+import { H as FALLS_H, lipAt, M, paintCataract, START, TOP, W as FALLS_W } from './cataract-art';
 import { COL, figure, frame, guessFirst, player, slider } from './kit';
 import { cellOf, fillLevels, inside, lonLats } from './mapkit';
 
@@ -90,44 +93,46 @@ export const spillFigure = figure(['spilled'], (_ctx, t) => {
 export const retreatRate = (depth: number) => Math.max(0, (depth - 10) / 90) * 0.35;
 
 export const cataractFigure = figure(['retreated'], (ctx, t) => {
-  const H = 220;
-  const f = frame(W, H, 4);
-  const g = svg('g');
-  f.svg.append(g);
-  f.svg.setAttribute('aria-label', 'A cross-section of a coulee floor made of layers of columnar basalt, with a waterfall where the water drops over a cliff. As flood time passes, blocks of basalt are torn from the cliff and the waterfall moves upstream, leaving a deeper canyon behind it.');
   let depth = 60;
   let days = 0;
+  let run = 0;
   const done = { km: 0 };
+  const at = () => retreatRate(depth) * days;
+  const art: Stage = stage(FALLS_W, FALLS_H, (c) => paintCataract(c, art, { depth, km: at(), run, tearing: depth > 10 }));
+  const f = frame({ drawing: art.node, lines: 4 });
+  const g = svg('g');
+  art.svg.append(g);
+  art.svg.setAttribute('aria-label', 'A coulee at dusk, cut open along its floor to show layers of columnar basalt, with a waterfall where the flood drops over a cliff. As flood time passes, columns of basalt are torn from the cliff and the waterfall moves upstream, leaving a deeper canyon behind it.');
   const paint = () => {
-    const km = retreatRate(depth) * days;
+    const km = at();
     done.km = Math.max(done.km, km);
-    const PX = 22; // px per km
-    const lip = 300 - km * PX;
-    const top = 90;
-    const drop = 70;
-    const parts: (SVGElement | null)[] = [svg('rect', { width: W, height: H, fill: '#e6eef3' })];
-    // Basalt above the cliff (upstream, left) and the canyon floor below it (right).
-    parts.push(svg('polygon', { points: `0,${top} ${lip},${top} ${lip},${top + drop} ${W},${top + drop} ${W},${H} 0,${H}`, fill: '#5d5a5c' }));
-    for (let k = 0; k < 3; k++) parts.push(line(0, top + 22 + k * 24, lip, top + 22 + k * 24, '#7a7678', 1));
-    for (let x = 6; x < lip; x += 9) parts.push(line(x, top, x, top + drop, '#4a4749', 0.7));
-    // Water over the lip.
-    const wd = Math.min(60, depth * 0.5);
-    parts.push(svg('polygon', { points: `0,${top - wd} ${lip},${top - wd} ${lip + 20},${top + drop - wd * 0.6} ${W},${top + drop - wd * 0.6} ${W},${top + drop} ${lip},${top + drop} ${lip},${top} 0,${top}`, fill: COL.water, opacity: depth > 0 ? 0.55 : 0 }));
-    // Plucked blocks scattered downstream.
-    const blocks = Math.min(30, Math.round(km * 4));
-    for (let k = 0; k < blocks; k++) parts.push(svg('rect', { x: lip + 30 + ((k * 37) % (W - lip - 40 > 0 ? W - lip - 40 : 1)), y: top + drop - 6 - (k % 3) * 3, width: 6, height: 5, fill: '#77726f', transform: `rotate(${(k * 23) % 40} ${lip + 30} ${top + drop})` }));
-    parts.push(line(300, top - 62, 300, top + drop, COL.ink, 1, { 'stroke-dasharray': '3 3' }));
-    parts.push(small(304, top - 54, 'where the falls began', { soft: true }));
-    if (km > 0.2) parts.push(arrow(298, top - 44, lip + 2, top - 44, COL.heat, 1.6));
-    parts.push(note(8, 18, `${days} days of flood: the falls have cut back ${km.toFixed(1)} km`, { bold: true }));
-    redraw(g, ...parts);
+    const lip = lipAt(km);
+    const surface = TOP - depth * M;
+    const middle = (lip + START) / 2;
+    redraw(g,
+      words(14, 36, `${km.toFixed(1)} km`, { as: 'figure' }),
+      words(15, 53, `cut back in ${days} ${days === 1 ? 'day' : 'days'} of flood`),
+      // The water's depth, on the water.
+      depth >= 4 ? span(16, surface + 2, 16, TOP - 1) : null,
+      depth === 0 ? words(14, TOP - 8, 'no water')
+        : depth < 22 ? words(14, surface - 7, `${depth} m deep`)
+          : words(25, (surface + TOP) / 2 + 5, `${depth} m deep`),
+      // The canyon, measured in the dark rock under it.
+      km > 0.05 ? span(lip, 284, START, 284, CREAM) : null,
+      km > 2.4 ? words(middle, 300, 'canyon left behind', { anchor: 'middle' }) : null,
+      svg('line', { x1: START, y1: 257, x2: START, y2: 304, stroke: CREAM, 'stroke-width': 1.3, 'stroke-linecap': 'round' }),
+      words(388, 318, 'falls began here', { as: 'note', anchor: 'end' }),
+      words(14, 318, 'basalt, cracked into columns', { as: 'note' }),
+    );
+    art.paint();
     f.readout.textContent = depth <= 10
       ? `Water ${depth} m deep at the lip is too weak to tear blocks out of the basalt. The cliff stays put however long it runs, as Dry Falls has for 15,000 years.`
       : `Water ${depth} m deep pours over the lip and swirls at its foot. It pries apart the basalt along the cracks between its columns and carries the blocks away, so the cliff falls back upstream about ${(retreatRate(depth)).toFixed(2)} km a day.`;
     if (done.km >= 5 && t.goal === 'retreated') t.done();
   };
-  const ds = slider('Water depth at the lip', 0, 100, 1, depth, (v) => `${v} m`, (v) => { depth = v; paint(); }, 'water');
-  const ts = slider('Days of flood', 0, 30, 1, 0, (v) => `${v}`, (v) => { days = v; paint(); }, 'old');
+  const water = stir(art.node, ctx, (dt) => { run += dt * (60 + depth * 1.6); art.paint(); });
+  const ds = slider('Water depth at the lip', 0, 100, 1, depth, (v) => `${v} m`, (v) => { depth = v; paint(); water.wake(); }, 'water');
+  const ts = slider('Days of flood', 0, 30, 1, 0, (v) => `${v}`, (v) => { days = v; paint(); water.wake(); }, 'old');
   f.controls.append(ds.node, player(ts, ctx, { seconds: 10 }).node, ts.node);
   paint();
   return f.node;
