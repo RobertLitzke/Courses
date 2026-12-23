@@ -44,7 +44,7 @@
         {
           "type": "interactive_diagram",
           "id": "downs",
-          "caption": "Twelve drives from the offense's own 25. Each bar is one drive: yellow ticks are first downs, and a gold bar crossed the goal line.",
+          "caption": "Twelve drives from the offense's own 25. Each bar is one drive: yellow ticks are first downs, a gold bar crossed the goal line, and a cross marks a drive that failed.",
           "task": "Set the rule of 1882: runs only, 5 yards, 3 downs",
           "goal": "rules"
         },
@@ -77,8 +77,8 @@
         {
           "type": "interactive_diagram",
           "id": "scoring",
-          "caption": "Kick now, or keep the ball and go for a touchdown? Pick a year's scoring values, then set the odds. The bars show the average points each choice is worth.",
-          "task": "Find a setting where kicking is right and one where going for it is right",
+          "caption": "Kick now, or keep the ball and go for a touchdown? Set the odds, and the chart gives the average points each choice was worth under every year's scoring values. The goal after a touchdown is taken as good two times in three.",
+          "task": "Find odds where kicking was right in 1884 and wrong in 1912",
           "goal": "flip"
         },
         {

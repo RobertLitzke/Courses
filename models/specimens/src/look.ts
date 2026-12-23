@@ -51,6 +51,8 @@ export interface View {
   lens?: boolean;
   /** Turned so a flash shows. */
   tilted?: boolean;
+  /** Lit from the upper left, with the far side in shade, so it looks solid. */
+  lit?: boolean;
 }
 
 let clipIds = 0;
@@ -233,6 +235,14 @@ export function drawStone(look: Look, o: { cx: number; cy: number; size: number;
   const glow = v.wet ? Math.max(o1, 0.3) : v.weathered ? o1 * 0.2 : o1;
   if (glow > 0) inside.append(svg('ellipse', { cx: cx - size * 0.18, cy: cy - size * 0.16, rx: size * (0.12 + soft), ry: size * (0.05 + soft / 2), fill: '#ffffff', opacity: glow, transform: `rotate(-25 ${cx} ${cy})` }));
   if (look.translucent && !v.weathered) inside.append(svg('path', { d: shape.outline, fill: '#ffffff', opacity: 0.12 }));
+  if (v.lit) {
+    g.append(svg('radialGradient', { id: `${id}-light`, gradientUnits: 'userSpaceOnUse', cx: cx - size * 0.18, cy: cy - size * 0.2, r: size * 0.72 },
+      svg('stop', { offset: 0, 'stop-color': '#fff6e0', 'stop-opacity': 0.3 }),
+      svg('stop', { offset: 0.38, 'stop-color': '#fff6e0', 'stop-opacity': 0 }),
+      svg('stop', { offset: 0.62, 'stop-color': '#241b3a', 'stop-opacity': 0.1 }),
+      svg('stop', { offset: 1, 'stop-color': '#241b3a', 'stop-opacity': v.lens ? 0.3 : 0.62 })));
+    inside.append(svg('rect', { x: cx - size, y: cy - size, width: size * 2, height: size * 2, fill: `url(#${id}-light)` }));
+  }
   g.append(inside);
   if (shape.edges) g.append(svg('path', { d: shape.edges, fill: 'none', stroke: mix(look.base, '#000000', 0.35), 'stroke-width': 1, opacity: 0.6 }));
   g.append(svg('path', { d: shape.outline, fill: 'none', stroke: mix(look.base, '#000000', 0.45), 'stroke-width': 1.2 }));

@@ -40,8 +40,8 @@
         {
           "type": "interactive_diagram",
           "id": "pass-rules",
-          "caption": "Where a forward pass could go under each year's college rules. Red areas are off-limits; grey past the goal line marks where an incomplete pass became a touchback. The blue disc on the line is the center.",
-          "task": "Step through at least four years",
+          "caption": "Where a forward pass could go under each year's college rules. Red marks what was against them. Drag the passer or the catcher to try another throw.",
+          "task": "Find a throw that was illegal in 1906 and legal in 1912",
           "goal": "explore"
         },
         {

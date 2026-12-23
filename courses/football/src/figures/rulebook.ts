@@ -1,23 +1,26 @@
-// Lessons 8 and 9: two figures about the rule book.
+// Two figures about the rule book.
 //
-// Scoring (lesson 8): pick a year's scoring values, set the chance that a
-// kick from here is good, the chance that the drive goes on to score a
-// touchdown, and the chance the goal after it is kicked; the bars give the
-// points each choice is worth on average. The chances are the reader's to
-// set: there are no reliable success rates for 1890s kicks, so the figure
-// shows the arithmetic a coach was doing, not a record.
+// Scoring (lesson 1): the reader sets the chance that a kick is good and the
+// chance that a drive goes on to score, and the chart gives what each choice
+// was worth, on average, under every year's scoring values at once. The
+// chances are the reader's to set: there are no reliable success rates for
+// 1890s kicks, so the figure shows the sum a coach was doing, not a record.
+// The goal after a touchdown is taken as good two times in three.
 //
-// Pass rules (lesson 9): pick a year and the field shows where a forward
-// pass was allowed to go: the strip in front of the center it could not
-// cross (1906 to 1909), the five yards behind the line the passer had to
-// stand back from (from 1910), the twenty-yard ceiling (1910 and 1911), and
-// the end zone, where an incomplete pass was a touchback (until 1934). The
-// readout says what an incomplete pass cost. College rules throughout; the
+// Pass rules (lesson 3): the reader drags the passer and the catcher, and the
+// field says whether that throw was legal under a year's rules and, in the
+// row below, in every other year: the strip in front of the center it could
+// not cross (1906 to 1909), the five yards behind the line the passer had to
+// stand back (from 1910), and the twenty-yard ceiling (1910 and 1911). The
+// text says what an incomplete pass cost. College rules throughout; the
 // NFL's 1933 split is in the 1934 note.
 
 import { svg } from 'didactics/dom';
 import { figure, frame, pills, slider } from 'didactics/figure';
-import { label, line, redraw } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
+import { path, tilt, tiltedField, TURF } from 'playboard/tilt';
+import { PAPER, sheet } from '../../../../models/diagram-art/src/sheet';
+import { words } from '../../../../models/diagram-art/src/type';
 import { COL } from './kit';
 
 // ---- Scoring ------------------------------------------------------------------
@@ -37,61 +40,69 @@ export function choiceValue(era: (typeof SCORING)[number], kick: number, td: num
   return { kick: kick * era.fg, go: td * (era.td + goal * era.goal) };
 }
 
-const SW = 360;
-const SH = 150;
-const BAR_X = 120;
-const BAR_W = 220;
-const MAX_POINTS = 6;
+const SW = 400;
+const SH = 268;
+const COL0 = 82;
+const COLW = (SW - COL0 - 8) / SCORING.length;
+const CHART = { top: 48, bottom: 172 };
+/** The goal after a touchdown, kicked two times in three, as in the lesson's sum. */
+const GOAL_AFTER = 2 / 3;
+
+/** The better choice in each year's rules: the kick, the touchdown, or neither by a twentieth of a point. */
+export function best(era: (typeof SCORING)[number], kick: number, td: number): 'kick' | 'go' | 'even' {
+  const v = choiceValue(era, kick, td, GOAL_AFTER);
+  return Math.abs(v.kick - v.go) < 0.05 ? 'even' : v.kick > v.go ? 'kick' : 'go';
+}
 
 export const scoringFigure = figure(['flip'], (_ctx, t) => {
-  const f = frame(SW, SH, 3);
+  const art = sheet(SW, SH, ...PAPER);
+  const f = frame({ drawing: art.node, lines: 4 });
   const g = svg('g');
-  f.svg.append(g);
-  let year = 1;
-  let kick = 0.4;
-  let td = 0.4;
-  let goal = 0.6;
-  const seen = new Set<string>((t.kept as string[] | undefined) ?? []);
-  const fmt = (v: number) => v.toFixed(2).replace(/\.?0+$/, '') || '0';
+  art.svg.append(g);
+  let kick = 0.5;
+  let td = 0.5;
+  const plain = { edge: 'none', color: COL.ink } as const;
+  const x = (i: number) => COL0 + i * COLW;
+  const [gold, blue] = ['#b07c10', COL.offense];
   const render = () => {
-    const era = SCORING[year];
-    const v = choiceValue(era, kick, td, goal);
-    const bar = (y: number, value: number, color: string, words: string, sum: string) => [
-      label(BAR_X - 8, y + 15, words, { anchor: 'end' }),
-      svg('rect', { x: BAR_X, y, width: BAR_W, height: 22, fill: COL.grid, rx: 3 }),
-      svg('rect', { x: BAR_X, y, width: Math.max(1, (value / MAX_POINTS) * BAR_W), height: 22, fill: color, rx: 3 }),
-      label(BAR_X + 6, y + 37, sum, { size: 'note', soft: true }),
-    ];
-    const ticks = Array.from({ length: MAX_POINTS + 1 }, (_, i) => [
-      line(BAR_X + (i / MAX_POINTS) * BAR_W, 112, BAR_X + (i / MAX_POINTS) * BAR_W, 117, COL.soft, 1),
-      label(BAR_X + (i / MAX_POINTS) * BAR_W, 130, String(i), { size: 'note', anchor: 'middle', soft: true }),
-    ]).flat();
-    redraw(
-      g,
-      label(SW / 2, 16, `${era.year}: touchdown ${era.td}, goal after ${era.goal}, field goal ${era.fg}`, { anchor: 'middle', bold: true }),
-      ...bar(30, v.kick, COL.ball, 'Kick now', `${fmt(kick)} × ${era.fg}`),
-      ...bar(72, v.go, COL.offense, 'Go for it', `${fmt(td)} × (${era.td} + ${fmt(goal)} × ${era.goal})`),
-      ...ticks,
-      label(BAR_X + BAR_W / 2, 146, 'points, on average', { size: 'note', anchor: 'middle', soft: true }),
+    const eras = SCORING.map((era) => ({ era, ...choiceValue(era, kick, td, GOAL_AFTER), won: best(era, kick, td) }));
+    const most = Math.max(3, ...eras.flatMap((e) => [e.kick, e.go])) * 1.08;
+    const y = (v: number) => CHART.bottom - (v / most) * (CHART.bottom - CHART.top);
+    const steps = (of: 'kick' | 'go') => eras.map((e, i) => `${i ? 'L' : 'M'}${x(i)},${y(e[of]).toFixed(1)} H${x(i + 1)}`).join(' ');
+    const parts: SVGElement[] = [];
+    eras.forEach((e, i) => {
+      // Each year's column takes the color of the choice worth more under its rules.
+      if (e.won !== 'even') parts.push(svg('rect', { x: x(i), y: 24, width: COLW, height: CHART.bottom - 24, fill: e.won === 'kick' ? COL.ball : COL.offense, opacity: e.won === 'kick' ? 0.3 : 0.16 }));
+      parts.push(
+        svg('line', { x1: x(i), x2: x(i), y1: 24, y2: 256, stroke: COL.grid }),
+        words(x(i) + COLW / 2, 18, String(e.era.year), { ...plain, anchor: 'middle' }),
+        words(x(i) + COLW / 2, 39, e.won === 'kick' ? 'kick' : e.won === 'go' ? 'go' : 'even', { ...plain, anchor: 'middle', color: e.won === 'kick' ? '#8a5c00' : e.won === 'go' ? blue : COL.soft }),
+        ...[e.era.fg, e.era.td, e.era.goal].map((v, r) => words(x(i) + COLW / 2, 214 + r * 19, String(v), { ...plain, anchor: 'middle', color: r ? blue : '#8a5c00' })),
+      );
+    });
+    parts.push(
+      words(8, 18, 'Rules of', plain), words(8, 39, 'Best choice', { ...plain, as: 'note' }),
+      svg('path', { d: steps('go'), fill: 'none', stroke: blue, 'stroke-width': 3.4, 'stroke-linejoin': 'round' }),
+      svg('path', { d: steps('kick'), fill: 'none', stroke: gold, 'stroke-width': 3.4, 'stroke-linejoin': 'round' }),
+      svg('line', { x1: COL0, x2: SW - 8, y1: CHART.bottom, y2: CHART.bottom, stroke: COL.ink }),
     );
-    const better = Math.abs(v.kick - v.go) < 0.05 ? 'even' : v.kick > v.go ? 'kick' : 'go';
-    const words =
-      better === 'even'
-        ? `Under the ${era.year} values the two choices are worth the same, about ${v.kick.toFixed(1)} points each.`
-        : better === 'kick'
-          ? `Under the ${era.year} values the kick is worth ${v.kick.toFixed(1)} points on average and going for the touchdown ${v.go.toFixed(1)}: kick it.`
-          : `Under the ${era.year} values going for the touchdown is worth ${v.go.toFixed(1)} points on average and the kick ${v.kick.toFixed(1)}: keep the ball.`;
-    f.readout.textContent = words;
-    if (better !== 'even') seen.add(better);
-    t.keep([...seen]);
-    if (seen.size >= 2) t.done();
+    // Each line's name and starting worth at its left end, kept apart.
+    let [ky, gy] = [y(eras[0].kick), y(eras[0].go)];
+    if (Math.abs(ky - gy) < 32) { const m = Math.max(CHART.top + 28, Math.min(CHART.bottom - 28, (ky + gy) / 2)); const up = ky <= gy ? -1 : 1; ky = m + up * 16; gy = m - up * 16; }
+    for (const [at, name, v, color] of [[ky, 'Kick now', eras[0].kick, '#8a5c00'], [gy, 'Go for it', eras[0].go, blue]] as const) parts.push(words(8, at, name, { ...plain, color }), words(8, at + 14, `${v.toFixed(1)} pts`, { ...plain, as: 'note', color }));
+    parts.push(words(8, 193, 'Points for a', { ...plain, as: 'note' }), ...['field goal', 'touchdown', 'goal after'].map((n, r) => words(8, 214 + r * 19, n, { ...plain, as: 'note', color: r ? blue : '#8a5c00' })));
+    redraw(g, ...parts);
+    const [a, b] = [eras[1], eras[5]];
+    const say = (e: typeof a) => (e.won === 'even' ? 'the two choices are worth the same' : e.won === 'kick' ? `kick it (${e.kick.toFixed(1)} points against ${e.go.toFixed(1)})` : `go for the touchdown (${e.go.toFixed(1)} points against ${e.kick.toFixed(1)})`);
+    f.readout.textContent = a.won === 'kick' && b.won === 'go'
+      ? `Same spot, same odds, opposite answers. In 1884, ${say(a)}. In 1912, ${say(b)}. Only the rule book changed.`
+      : `With these odds, in 1884: ${say(a)}. In 1912: ${say(b)}.`;
+    if (a.won === 'kick' && b.won === 'go') t.done();
   };
   const pct = (v: number) => `${Math.round(v * 100)}%`;
-  const yp = pills('Scoring of', { options: SCORING.map((s) => String(s.year)), value: year, onInput: (i) => ((year = i), render()) });
-  const ks = slider('Kick is good', { min: 0, max: 1, step: 0.05, value: kick, show: pct, onInput: (v) => ((kick = v), render()), color: COL.ball });
-  const ts = slider('Drive scores a touchdown', { min: 0, max: 1, step: 0.05, value: td, show: pct, onInput: (v) => ((td = v), render()), color: COL.offense });
-  const gs = slider('Goal after is kicked', { min: 0, max: 1, step: 0.05, value: goal, show: pct, onInput: (v) => ((goal = v), render()), color: COL.offense });
-  f.controls.append(yp.node, ks.node, ts.node, gs.node);
+  const ks = slider('The kick is good', { min: 0.05, max: 1, step: 0.05, value: kick, show: pct, onInput: (v) => ((kick = v), render()), color: COL.ball });
+  const ts = slider('The drive reaches the goal line', { min: 0.05, max: 1, step: 0.05, value: td, show: pct, onInput: (v) => ((td = v), render()), color: COL.offense });
+  f.controls.append(ks.node, ts.node);
   render();
   return f.node;
 });
@@ -123,52 +134,127 @@ export const PASS_RULES: PassRules[] = [
   { year: 1934, strip: 0, back: 5, ceiling: 0, touchback: false, endZone: true, cost: 'An incomplete pass cost only the down, with no yards added.', note: 'An incompletion in the end zone was a touchback only on fourth down. The NFL had already let passers throw from anywhere behind the line in 1933.' },
 ];
 
-const PW = 360;
-const PH = 240;
-/** The drawing shows 28 yards across and from 7 behind the line to 33 past it; the goal line is 25 yards past the line. */
+/** The goal line is 25 yards past the line of scrimmage, with the end zone (or, before 1912, open ground) behind it. */
 const GOAL = 25;
-const px = (x: number) => PW / 2 + x * 12;
-const py = (y: number) => PH - 14 - (y + 7) * 5.6;
+const PW = 400;
+const PH = 322;
+/** The field stops here; the row of years is below it. */
+const FIELD = 274;
+
+export interface Throw { from: [number, number]; to: [number, number] }
+
+/** Where a throw crosses the line of scrimmage, in yards to the right of the center. */
+export const crossing = (p: Throw): number => p.from[0] + ((p.to[0] - p.from[0]) * -p.from[1]) / (p.to[1] - p.from[1]);
+
+/** What a year's rules find wrong with a throw, if anything. */
+export function foul(r: PassRules, p: Throw): 'strip' | 'back' | 'ceiling' | undefined {
+  if (r.back && -p.from[1] < r.back) return 'back';
+  if (r.strip && Math.abs(crossing(p)) < r.strip) return 'strip';
+  if (r.ceiling && p.to[1] > r.ceiling) return 'ceiling';
+  return undefined;
+}
 
 export const passRulesFigure = figure(['explore'], (_ctx, t) => {
-  const f = frame(PW, PH, 4);
-  const g = svg('g');
-  f.svg.append(g);
+  const art = sheet(PW, PH, ...TURF);
+  const f = frame({ drawing: art.node, lines: 4 });
+  const v = tilt([-15, 15, -9.5, 33], PW, FIELD, { far: 0.72 });
+  const [lines, g] = [svg('g'), svg('g')];
+  art.svg.append(lines, g);
   let i = 0;
-  const seen = new Set<number>((t.kept as number[] | undefined) ?? []);
-  const wash = (x0: number, x1: number, y0: number, y1: number, color: string, words: string) => [
-    svg('rect', { x: px(x0), y: py(y1), width: px(x1) - px(x0), height: py(y0) - py(y1), fill: color, 'fill-opacity': 0.42 }),
-    label((px(x0) + px(x1)) / 2, (py(y0) + py(y1)) / 2 + 4, words, { anchor: 'middle', size: 'note', fill: '#ffffff', bold: true }),
-  ];
+  const pass: Throw = { from: [8, -4], to: [9, 11] };
+  const seen = new Set<number>();
+  const WHY = { strip: 'crossed too near the center', back: 'thrown from too close', ceiling: 'thrown too far' } as const;
+
+  const zone = (x0: number, x1: number, y0: number, y1: number, color: string, opacity: number) =>
+    svg('polygon', { points: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => v.at(x, y).map((n) => n.toFixed(1)).join(',')).join(' '), fill: color, opacity });
+
   const render = () => {
     const r = PASS_RULES[i];
-    const yards = [];
-    for (let y = -5; y <= 30; y += 5) if (y !== 0 && y !== GOAL) yards.push(line(0, py(y), PW, py(y), COL.chalk, 1, { 'stroke-opacity': 0.6 }));
-    const strips = r.strip
-      ? [-10, -5, 5, 10].map((x) => line(px(x), py(-7), px(x), py(33), COL.chalk, 1, { 'stroke-opacity': 0.45 }))
-      : [];
-    redraw(
-      g,
-      svg('rect', { x: 0, y: 0, width: PW, height: PH, fill: COL.turf }),
-      ...(r.endZone ? [svg('rect', { x: 0, y: py(33), width: PW, height: py(GOAL) - py(33), fill: COL.turf2 })] : []),
-      ...yards,
-      ...strips,
-      line(0, py(GOAL), PW, py(GOAL), COL.chalk, 3),
-      ...(r.strip ? wash(-r.strip, r.strip, 0, GOAL, COL.bad, 'no pass may cross here') : []),
-      ...(r.back ? wash(-14, 14, -r.back, 0, COL.bad, 'too close to throw from') : []),
-      ...(r.ceiling ? wash(-14, 14, r.ceiling, GOAL, COL.bad, `no pass beyond ${r.ceiling} yards`) : []),
-      ...(r.touchback ? wash(-14, 14, GOAL, 33, COL.steel, r.endZone ? 'end zone: a catch scores; a miss is a touchback' : 'past the goal line: a miss is a touchback') : r.endZone ? wash(-14, 14, GOAL, 33, COL.offense, 'end zone: a catch scores') : []),
-      line(0, py(0), PW, py(0), COL.los, 2.5),
-      svg('circle', { cx: px(0), cy: py(-1), r: 7, fill: COL.offense, stroke: '#ffffff', 'stroke-width': 1 }),
-      label(6, py(0) - 4, 'line of scrimmage', { size: 'note', fill: '#ffffff' }),
-      label(6, py(GOAL) - 4, 'goal line', { size: 'note', fill: '#ffffff' }),
-      label(PW - 6, 14, String(r.year), { anchor: 'end', bold: true, fill: '#ffffff' }),
+    const wrong = foul(r, pass);
+    const color = wrong ? '#ff9a8a' : '#b8f0a8';
+    const parts: SVGElement[] = [];
+    const far = 40;
+    if (r.strip) {
+      parts.push(zone(-r.strip, r.strip, -0.6, 0.9, COL.bad, 0.85));
+      // Fields were chalked lengthwise too, so officials could judge it.
+      for (let x = -40; x <= 40; x += 5) parts.push(svg('path', { d: path(v, [[x, -9.5], [x, GOAL]]), stroke: COL.chalk, 'stroke-width': 1, opacity: 0.32 }));
+      parts.push(words(v.at(0, 0)[0], v.at(0, 0)[1] - 13, 'may not cross here', { anchor: 'middle', color: '#ffc7bd' }));
+    }
+    if (r.back) parts.push(zone(-far, far, -r.back, 0, COL.bad, 0.5), words(10, v.at(0, -1.6)[1] + 3, 'too close to throw from', { color: '#ffd6ce' }));
+    if (r.ceiling) parts.push(zone(-far, far, r.ceiling, GOAL + 9, COL.bad, 0.5), words(10, v.at(0, r.ceiling)[1] - 5, `no farther than ${r.ceiling} yards`, { color: '#ffd6ce' }));
+    if (r.endZone) parts.push(words(PW - 10, 16, 'end zone: a catch here scores', { anchor: 'end' }));
+    // The throw, over its shadow.
+    const [a, b] = [pass.from, pass.to];
+    const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const arc = Array.from({ length: 21 }, (_, n) => { const k = n / 20; return v.at(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, long * 0.42 * k * (1 - k) * 1.6); });
+    const cx = crossing(pass);
+    const [px, py] = v.at(...a);
+    const [tx, ty] = v.at(...b);
+    const [lx, ly] = v.at(cx, 0);
+    parts.push(
+      svg('path', { d: path(v, [a, b]), stroke: '#101a20', 'stroke-width': 2, 'stroke-dasharray': '3 4', opacity: 0.6 }),
+      svg('path', { d: `M${arc.map((p) => p.map((n) => n.toFixed(1)).join(',')).join(' L')}`, fill: 'none', stroke: color, 'stroke-width': 3.4, 'stroke-linecap': 'round' }),
+      svg('circle', { cx: lx, cy: ly, r: 4, fill: color, stroke: '#101a20', 'stroke-width': 1.2 }),
+      // The center on the ball, the passer and the catcher.
+      svg('circle', { cx: v.at(0, -1)[0], cy: v.at(0, -1)[1], r: 8.5, fill: COL.offense, stroke: '#ffffff', 'stroke-width': 1 }), words(v.at(0, -1)[0], v.at(0, -1)[1] + 4, 'C', { anchor: 'middle', edge: 'none', color: '#ffffff' }),
+      ...[[px, py, 'passer'], [tx, ty, 'catcher']].flatMap(([x, y, name]) => [
+        svg('circle', { cx: x as number, cy: y as number, r: 14, fill: '#ffffff', opacity: 0.2 }),
+        svg('circle', { cx: x as number, cy: y as number, r: 9, fill: COL.offense, stroke: name === 'passer' ? COL.ball : '#ffffff', 'stroke-width': 2.4 }),
+        words(Math.max(34, Math.min(PW - 34, x as number)), (y as number) + 25, name as string, { anchor: 'middle' }),
+      ]),
+      svg('rect', { x: 6, y: 6, width: 204, height: 25, rx: 7, fill: '#141a26', opacity: 0.66 }),
+      words(14, 23, `${r.year}: ${wrong ? WHY[wrong] : 'a legal throw'}`, { edge: 'none', color }),
+      // The same throw under every year's rules.
+      svg('rect', { x: 0, y: FIELD, width: PW, height: PH - FIELD, fill: '#1b2230' }),
+      words(10, FIELD + 29, 'This throw', { edge: 'none' }),
     );
-    f.readout.textContent = `${r.cost} ${r.note}`;
+    PASS_RULES.forEach((q, n) => {
+      const x = 108 + n * 53;
+      const ok = !foul(q, pass);
+      if (n === i) parts.push(svg('rect', { x: x - 24, y: FIELD + 4, width: 48, height: 40, rx: 7, fill: '#ffffff', opacity: 0.16 }));
+      parts.push(words(x, FIELD + 19, String(q.year), { anchor: 'middle', edge: 'none', as: 'note' }),
+        svg('path', { d: ok ? `M${x - 6},${FIELD + 32} l4.5,5 l8,-10` : `M${x - 5},${FIELD + 27} l10,10 m0,-10 l-10,10`, fill: 'none', stroke: ok ? '#b8f0a8' : '#ff9a8a', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    });
+    redraw(lines, tiltedField(v, COL, { goal: GOAL, endZone: r.endZone }));
+    redraw(g, ...parts);
+    for (const [h, name, p] of [[passerGrip, 'Passer', a], [catcherGrip, 'Catcher', b]] as const) {
+      const [x, y] = v.at(...p);
+      h.setAttribute('cx', String(x));
+      h.setAttribute('cy', String(y));
+      h.setAttribute('aria-label', `${name}: ${Math.abs(p[1])} yards ${p[1] < 0 ? 'behind' : 'past'} the line, ${Math.abs(p[0])} yards ${p[0] < 0 ? 'left' : 'right'} of center`);
+    }
+    f.readout.textContent = `${r.year}. ${r.note} ${r.cost}`;
     seen.add(i);
-    t.keep([...seen]);
-    if (seen.size >= 4) t.done();
+    if (seen.size >= 2 && foul(PASS_RULES[0], pass) && !foul(PASS_RULES[3], pass)) t.done();
   };
+
+  const move = (who: 'from' | 'to', x: number, y: number) => {
+    const side = Math.round(Math.max(-13, Math.min(13, x)));
+    pass[who] = [side, Math.round(who === 'from' ? Math.max(-9, Math.min(-1, y)) : Math.max(2, Math.min(31, y)))];
+    render();
+  };
+  const grip = (who: 'from' | 'to') => {
+    const h = svg('circle', { r: 26, fill: 'transparent', tabindex: 0, role: 'button' });
+    h.style.cssText = 'cursor:grab;touch-action:none;outline-offset:-10px';
+    let held = false;
+    h.addEventListener('pointerdown', (e) => { held = true; h.setPointerCapture?.(e.pointerId); });
+    h.addEventListener('pointermove', (e) => {
+      const m = held ? art.svg.getScreenCTM?.() : null;
+      if (!m) return;
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+      move(who, ...v.from(p.x, p.y));
+    });
+    for (const end of ['pointerup', 'pointercancel']) h.addEventListener(end, () => { held = false; });
+    h.addEventListener('keydown', (e) => {
+      const by = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+      if (!by) return;
+      e.preventDefault();
+      move(who, pass[who][0] + by[0], pass[who][1] + by[1]);
+    });
+    return h;
+  };
+  const [passerGrip, catcherGrip] = [grip('from'), grip('to')];
+  art.svg.append(catcherGrip, passerGrip);
   const yp = pills('Rules of', { options: PASS_RULES.map((r) => String(r.year)), value: i, onInput: (k) => ((i = k), render()) });
   f.controls.append(yp.node);
   render();

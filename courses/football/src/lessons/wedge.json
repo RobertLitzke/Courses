@@ -19,7 +19,7 @@
         {
           "type": "interactive_diagram",
           "id": "board",
-          "caption": "The flying wedge, Harvard against Yale, 1892. Harvard is in blue, Yale in red; the runner is ringed in gold once he has the ball.",
+          "caption": "The flying wedge, Harvard (crimson) against Yale (blue), 1892. The runner is ringed in gold once he has the ball. The bars count every man as 170 pounds.",
           "task": "Run the wedge from its start to the pile",
           "goal": "watch",
           "options": {
@@ -106,52 +106,8 @@
         },
         {
           "type": "diagram",
-          "id": "timeline",
-          "caption": "The rules from the first college match to the modern framework.",
-          "options": {
-            "events": [
-              {
-                "at": 1869,
-                "label": "Rutgers and Princeton play the first college match, with a round ball",
-                "when": "Nov 1869"
-              },
-              {
-                "at": 1880,
-                "label": "Camp's scrimmage: one team keeps the ball and snaps it"
-              },
-              {
-                "at": 1882,
-                "label": "Downs: five yards in three tries"
-              },
-              {
-                "at": 1892,
-                "label": "The flying wedge, Harvard against Yale",
-                "when": "Nov 1892"
-              },
-              {
-                "at": 1894,
-                "label": "Momentum plays on the kickoff banned; Penn's guards back"
-              },
-              {
-                "at": 1905,
-                "label": "White House meeting; the IAAUS is founded",
-                "when": "Oct and Dec 1905"
-              },
-              {
-                "at": 1906,
-                "label": "Ten yards in three downs, the neutral zone, six on the line, the forward pass"
-              },
-              {
-                "at": 1910,
-                "label": "Seven on the line; no pushing or pulling the runner"
-              },
-              {
-                "at": 1912,
-                "label": "Four downs, a 100-yard field with end zones, touchdown worth six"
-              }
-            ],
-            "spacing": "time"
-          }
+          "id": "rules-years",
+          "caption": "The rules from the first college match to the modern framework."
         }
       ]
     },

@@ -1,27 +1,38 @@
-// The lattice: atoms and the bonds between them, drawn flat. It returns in
-// several lessons, each with its own mode in the block's options:
-//   carbon (lesson 1): diamond against graphite under a sideways push.
-// Strong bonds are dark lines and weak ones dashed orange, in every mode and
-// in the prose ([[weak bonds|weak]]).
+// Lesson 1, a marquee figure: diamond and graphite side by side, solid, under
+// the same sideways push. The reader turns them, looks down on them and
+// pushes. Strong bonds are pale lines and weak ones dashed orange, as in the
+// prose ([[weak bonds|weak]]).
 //
-// Diamond is drawn as its honeycomb projection, every atom joined to three
-// neighbours on the page (the fourth bond points out of it). Graphite is
-// drawn edge-on: each sheet a row of atoms joined by strong bonds, the sheets
-// 2.4 times as far apart as neighbouring atoms in a sheet (0.335 nm against
-// 0.142 nm), held by weak bonds. The push is in arbitrary units on a scale
-// where one weak bond gives way at 1 and a strong one at about 100, which is
-// roughly the ratio of the energies (about 0.05 eV per atom between sheets,
-// several eV per carbon–carbon bond); the scale stops at 10.
+// Both are drawn from their real structures at one scale, in units of a
+// diamond bond (0.154 nm). Diamond stands with a layer of its puckered
+// hexagons flat, so that both crystals are stacked the same way up; every
+// atom inside it has four neighbors. Graphite's sheets are 0.335 nm apart,
+// with atoms 0.142 nm apart in a sheet, each sheet shifted on the one below
+// (AB stacking). The push is in units where graphite's weak bonds give way
+// at 1; diamond's strong ones would need something like a hundred times that,
+// and the scale stops at 10.
 
 import { svg } from 'didactics/dom';
-import { label, line, redraw } from 'didactics/draw';
-import { COL, choices, figure, frame, slider } from './kit';
+import { redraw } from 'didactics/draw';
+import { fade, glow, mix, ramp } from '../../../../models/diagram-art/src/paint';
+import { stage, stir, type Ctx } from '../../../../models/diagram-art/src/stage';
+import { CREAM, words } from '../../../../models/diagram-art/src/type';
+import { figure, frame, slider } from './kit';
 
 const W = 400;
-const H = 220;
+const H = 290;
+/** The two crystals' middles, and pixels to a bond length. */
+const CENTERS = [104, 296] as const;
+const CY = 164;
+const UNIT = 26;
+/** Half the height and width of the block cut from each crystal, in bond lengths. */
+const HALF = 3.4;
+const WIDE = 3.05;
+/** The push graphite's weak bonds just hold. */
+const HOLD = 1;
 
 interface Atom { x: number; y: number }
-interface Bond { a: number; b: number; weak?: boolean }
+interface Bond { a: number; b: number }
 
 /** A honeycomb of atoms with bond length `b`, filling a box. */
 export function honeycomb(x0: number, y0: number, w: number, h: number, b: number): { atoms: Atom[]; bonds: Bond[] } {
@@ -44,74 +55,230 @@ export function honeycomb(x0: number, y0: number, w: number, h: number, b: numbe
   return { atoms, bonds };
 }
 
-/** How far each graphite sheet slides under a push (sheet 0 is the bottom, held). */
+/** How far each graphite sheet slides under a push, in bond lengths (sheet 0 is the bottom, held). */
 export function graphiteSlide(push: number, sheet: number): number {
-  return push <= 1 ? 0 : (push - 1) * 9 * sheet;
+  return push <= HOLD ? 0 : (push - HOLD) * 0.045 * sheet;
 }
 
-const BOX = { x: 40, y: 34, w: 320, h: 150 };
+export type V3 = [number, number, number];
+interface Model {
+  atoms: { at: V3; sheet: number }[];
+  bonds: { a: number; b: number }[];
+  /** Pairs held across the gap between sheets. */
+  weak: [number, number][];
+  sheets: boolean;
+}
 
-export const latticeFigure = figure(['compare'], (_ctx, t) => {
-  const f = frame(W, H, 3);
+/** Join every pair of atoms `len` apart. */
+function join(atoms: Model['atoms'], len: number): Model['bonds'] {
+  const out: Model['bonds'] = [];
+  atoms.forEach((p, a) => {
+    for (let b = a + 1; b < atoms.length; b++) {
+      const q = atoms[b].at;
+      if (Math.abs(Math.hypot(p.at[0] - q[0], p.at[1] - q[1], p.at[2] - q[2]) - len) < 0.06) out.push({ a, b });
+    }
+  });
+  return out;
+}
+
+/** Leave out atoms hanging on by one bond or none. */
+function trim(m: Model, len: number): Model {
+  const n = m.atoms.map(() => 0);
+  for (const b of m.bonds) { n[b.a]++; n[b.b]++; }
+  const atoms = m.atoms.filter((_, i) => n[i] > 1);
+  return { ...m, atoms, bonds: join(atoms, len) };
+}
+
+/** A block of diamond, its body diagonal upright. */
+export function diamondBlock(): Model {
+  const a = 4 / Math.sqrt(3);
+  const atoms: Model['atoms'] = [];
+  const base = [[0, 0, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [0.5, 0.5, 0]];
+  for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) for (let k = -4; k <= 4; k++) for (const b of base) for (const d of [0, 0.25]) {
+    const [x, y, z] = [(i + b[0] + d) * a, (j + b[1] + d) * a, (k + b[2] + d) * a];
+    const at: V3 = [(x - y) / Math.SQRT2, (x + y + z) / Math.sqrt(3) - 0.5, (x + y - 2 * z) / Math.sqrt(6)];
+    if (Math.abs(at[1]) <= HALF && Math.hypot(at[0], at[2]) <= WIDE) atoms.push({ at, sheet: 0 });
+  }
+  const m: Model = { atoms, bonds: join(atoms, 1), weak: [], sheets: false };
+  return trim(m, 1);
+}
+
+/** Four sheets of graphite, stacked. */
+export function graphiteBlock(): Model {
+  const len = 0.142 / 0.154;
+  const gap = 0.335 / 0.154;
+  const s3 = Math.sqrt(3);
+  const atoms: Model['atoms'] = [];
+  for (let sheet = 0; sheet < 4; sheet++) {
+    const shift = sheet % 2 ? len : 0;
+    for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) for (const b of [0, 1]) {
+      const at: V3 = [s3 * len * (i + j / 2), (sheet - 1.5) * gap, 1.5 * len * j + b * len + shift - len / 2];
+      if (Math.hypot(at[0], at[2]) <= WIDE) atoms.push({ at, sheet });
+    }
+  }
+  const m = trim({ atoms, bonds: join(atoms, len), weak: [], sheets: true }, len);
+  m.atoms.forEach((p, i) => m.atoms.forEach((q, k) => {
+    if (q.sheet === p.sheet + 1 && Math.hypot(p.at[0] - q.at[0], p.at[2] - q.at[2]) < 0.05) m.weak.push([i, k]);
+  }));
+  return m;
+}
+
+const DIAMOND = diamondBlock();
+const GRAPHITE = graphiteBlock();
+
+export const latticeFigure = figure(['compare'], (ctx, t) => {
+  const art = stage(W, H, draw, 0.5);
+  const f = frame({ drawing: art.node, lines: 3 });
   const g = svg('g');
-  f.svg.append(g);
-  let kind: 'diamond' | 'graphite' = 'graphite';
+  art.svg.append(g);
   let push = 0;
-  const tried = { diamond: false, graphite: false };
+  let turn = 24;
+  let above = 14;
+  const seen = { slid: false, held: false };
 
-  const diamond = honeycomb(BOX.x + 10, BOX.y + 10, BOX.w - 20, BOX.h - 16, 17);
+  /** An atom's or bond end's place on the page, and its depth (more is nearer). */
+  function view(p: V3, cx: number): [number, number, number] {
+    const [a, b] = [(turn * Math.PI) / 180, (above * Math.PI) / 180];
+    const x = p[0] * Math.cos(a) + p[2] * Math.sin(a);
+    const z = -p[0] * Math.sin(a) + p[2] * Math.cos(a);
+    const y = p[1] * Math.cos(b) - z * Math.sin(b);
+    return [cx + x * UNIT, CY - y * UNIT, z * Math.cos(b) + p[1] * Math.sin(b)];
+  }
 
-  const paint = () => {
-    const parts: SVGElement[] = [];
-    if (kind === 'diamond') {
-      // A strong push barely bends diamond: a shear of a fraction of a bond.
-      const shear = push * 0.25;
-      const pos = diamond.atoms.map((a) => ({ x: a.x + shear * ((BOX.y + BOX.h - a.y) / BOX.h), y: a.y }));
-      for (const bd of diamond.bonds) parts.push(line(pos[bd.a].x, pos[bd.a].y, pos[bd.b].x, pos[bd.b].y, COL.strong, 2.2));
-      for (const p of pos) parts.push(svg('circle', { cx: p.x, cy: p.y, r: 4.5, fill: COL.carbon, stroke: COL.paper, 'stroke-width': 1 }));
-      parts.push(label(BOX.x, 18, 'Diamond: every atom held by four strong bonds', { bold: true }));
-    } else {
-      const sheets = 4;
-      const gap = 40;
-      const step = 17;
-      const yOf = (s: number) => BOX.y + BOX.h - 8 - s * gap;
-      const xs = Array.from({ length: 20 }, (_, i) => BOX.x - 30 + i * step);
-      for (let s = 0; s < sheets; s++) {
-        const off = graphiteSlide(push, s);
-        const y = yOf(s);
-        // Weak bonds to the sheet below: whole while the sheets hold, gone once they slide.
-        if (s > 0 && push <= 1) for (const x of xs) if (x >= BOX.x && x <= BOX.x + BOX.w) parts.push(line(x, y + 5, x, yOf(s - 1) - 5, COL.weak, 1.6, { 'stroke-dasharray': '3 3' }));
-        const row = xs.map((x) => x + off).filter((x) => x >= BOX.x - 4 && x <= BOX.x + BOX.w + 4);
-        for (let i = 1; i < row.length; i++) parts.push(line(row[i - 1], y, row[i], y, COL.strong, 2.2));
-        for (const x of row) parts.push(svg('circle', { cx: x, cy: y, r: 4.5, fill: COL.carbon, stroke: COL.paper, 'stroke-width': 1 }));
+  function draw(c: Ctx): void {
+    art.still(c, 'ground', (k) => {
+      k.fillStyle = ramp(k, 0, 0, 0, H, [[0, '#17162b'], [0.55, '#33294a'], [1, '#1c1528']]);
+      k.fillRect(0, 0, W, H);
+      for (const cx of CENTERS) {
+        glow(k, cx, CY - 8, 128, '#e9a56b', 0.3);
+        glow(k, cx, CY + 92, 92, '#0c0914', 0.75, 0.24);
       }
-      parts.push(label(BOX.x, 18, 'Graphite: strong sheets, stacked and held by weak bonds', { bold: true }));
-    }
-    // The push: an arrow on the top, held at the bottom.
-    if (push > 0) {
-      const len = 10 + push * 5;
-      parts.push(line(BOX.x - 20, BOX.y - 2, BOX.x - 20 + len, BOX.y - 2, COL.you, 3), svg('path', { d: `M${BOX.x - 20 + len},${BOX.y - 7} l8,5 l-8,5 z`, fill: COL.you }));
-    }
-    parts.push(line(BOX.x, BOX.y + BOX.h + 6, BOX.x + BOX.w, BOX.y + BOX.h + 6, COL.soft, 3), label(BOX.x + BOX.w / 2, BOX.y + BOX.h + 22, 'held at the bottom', { size: 'small', anchor: 'middle', soft: true }));
-    redraw(g, ...parts);
+    });
+    crystal(c, DIAMOND, CENTERS[0]);
+    crystal(c, GRAPHITE, CENTERS[1]);
+  }
 
-    if (push === 0) f.readout.textContent = kind === 'diamond'
-      ? 'Diamond. Push the top sideways and watch whether any bonds give way.'
-      : 'Graphite, seen edge-on: each row of atoms is a sheet. Push the top sideways and watch the weak bonds between the sheets.';
-    else if (kind === 'graphite') f.readout.textContent = push <= 1
-      ? 'The weak bonds between the sheets are stretched but still hold.'
-      : 'The weak bonds between sheets have given way and the sheets slide over each other, each still whole. A pencil leaves sheets like these on the paper.';
-    else f.readout.textContent = push < 10
-      ? 'The whole crystal leans a fraction of a bond length and springs back. To move any atom, strong bonds must break.'
-      : 'Even the strongest push on this scale breaks no bond. The weak bonds in graphite gave way at a tenth of it.';
-    if (push >= 1.5) tried[kind] = true;
-    if (kind === 'diamond' && push >= 10) tried.diamond = true;
-    if (tried.diamond && tried.graphite) t.done();
+  function crystal(c: Ctx, m: Model, cx: number): void {
+    // The push goes the way the page runs, however the crystal is turned.
+    const a = (turn * Math.PI) / 180;
+    const moved = m.atoms.map(({ at, sheet }): V3 => {
+      const d = m.sheets ? graphiteSlide(push, sheet) : push * 0.012 * (at[1] / HALF + 1);
+      return [at[0] + d * Math.cos(a), at[1], at[2] + d * Math.sin(a)];
+    });
+    const seenAt = moved.map((p) => view(p, cx));
+    const near = (z: number) => Math.max(0, Math.min(1, (z + HALF * 1.25) / (HALF * 2.5)));
+    const things: { z: number; draw: () => void }[] = [];
+    for (const b of m.bonds) {
+      const [p, q] = [seenAt[b.a], seenAt[b.b]];
+      const z = (p[2] + q[2]) / 2;
+      const n = near(z);
+      things.push({ z: z - 0.05, draw: () => {
+        c.lineCap = 'round';
+        for (const [w, color] of [[5, mix('#241d38', '#120e1c', n)], [2.8, mix('#7d73a0', '#ffe9c8', n)]] as const) {
+          c.strokeStyle = color;
+          c.lineWidth = w * (0.72 + 0.4 * n);
+          c.beginPath();
+          c.moveTo(p[0], p[1]);
+          c.lineTo(q[0], q[1]);
+          c.stroke();
+        }
+      } });
+    }
+    if (m.sheets && push <= HOLD) {
+      for (const [i, j] of m.weak) {
+        const [p, q] = [seenAt[i], seenAt[j]];
+        const z = (p[2] + q[2]) / 2;
+        things.push({ z, draw: () => {
+          c.strokeStyle = fade('#ff9a4d', 0.35 + 0.65 * near(z));
+          c.lineWidth = 1.7;
+          c.setLineDash([2.5, 3.5]);
+          c.beginPath();
+          c.moveTo(p[0], p[1]);
+          c.lineTo(q[0], q[1]);
+          c.stroke();
+          c.setLineDash([]);
+        } });
+      }
+    }
+    seenAt.forEach((p) => {
+      const n = near(p[2]);
+      const r = 5 + 2.6 * n;
+      things.push({ z: p[2], draw: () => {
+        const light = c.createRadialGradient(p[0] - r * 0.35, p[1] - r * 0.45, r * 0.1, p[0], p[1], r);
+        light.addColorStop(0, mix('#8f86ad', '#fff3dc', n));
+        light.addColorStop(0.35, mix('#5f567f', '#b8acc0', n));
+        light.addColorStop(1, mix('#262039', '#3a3148', n));
+        c.fillStyle = light;
+        c.beginPath();
+        c.arc(p[0], p[1], r, 0, Math.PI * 2);
+        c.fill();
+      } });
+    });
+    things.sort((p, q) => p.z - q.z).forEach((x) => x.draw());
+  }
+
+  const label = () => {
+    const slid = push > HOLD;
+    const parts: SVGElement[] = [];
+    [['Diamond', push === 0 ? '4 strong bonds an atom' : 'holds'], ['Graphite', push === 0 ? 'weak between sheets' : slid ? 'slides' : 'holds']].forEach(([name, says], i) => {
+      const cx = CENTERS[i];
+      parts.push(words(cx, 23, name, { as: 'title', anchor: 'middle' }),
+        words(cx, 40, says, { as: 'note', anchor: 'middle', color: push === 0 ? CREAM : i === 1 && slid ? '#ffb070' : '#a9dcb8' }));
+      if (push > 0) {
+        const len = 12 + push * 4.2;
+        const x0 = cx - 88;
+        parts.push(svg('path', { d: `M${x0},58 h${len} m0,-6 l9,6 l-9,6 z`, stroke: '#ffd27a', fill: '#ffd27a', 'stroke-width': 4, 'stroke-linejoin': 'round' }));
+      }
+      parts.push(svg('path', { d: `M${cx - 66},${H - 20} h132`, stroke: '#8d7f9c', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+    });
+    parts.push(words(W / 2, H - 6, 'bottom held still', { as: 'note', anchor: 'middle', color: '#cdbfd6' }));
+    redraw(g, ...parts);
   };
 
-  const pick = choices(['Graphite', 'Diamond'], (i) => { kind = i ? 'diamond' : 'graphite'; push = 0; s.set(0); paint(); });
-  const s = slider('Sideways push', { min: 0, max: 10, step: 0.5, value: 0, show: (v) => (v === 0 ? 'none' : v <= 1 ? 'gentle' : v < 5 ? 'firm' : v < 10 ? 'hard' : 'as hard as it goes'), onInput: (v) => { push = v; paint(); }, color: 'you' });
-  f.controls.append(pick.node, s.node);
-  pick.pick(0);
+  const paint = () => {
+    art.paint();
+    label();
+    f.readout.textContent = push === 0
+      ? 'Drag to turn both crystals. Each graphite sheet is as strongly bonded as diamond; look between the sheets for the difference. Then push the tops sideways.'
+      : push <= HOLD
+        ? 'A gentle push. The weak orange bonds between graphite’s sheets are straining but still hold.'
+        : push < 10
+          ? 'The weak bonds have let go and graphite’s sheets slide over one another, each one whole. The same push hardly bends diamond.'
+          : 'Ten times the push that made graphite slide, and diamond has not broken a single bond. No layer in it is free to slide.';
+    if (push > HOLD) seen.slid = true;
+    if (push >= 10) seen.held = true;
+    if (seen.slid && seen.held) t.done();
+  };
+
+  const ps = slider('Sideways push', { min: 0, max: 10, step: 0.5, value: 0, show: (v) => (v === 0 ? 'none' : v <= HOLD ? 'gentle' : v < 5 ? 'firm' : v < 10 ? 'hard' : 'as hard as it goes'), onInput: (v) => { push = v; paint(); }, color: 'you' });
+  const ts = slider('Turn', { min: -180, max: 180, step: 1, value: turn, show: (v) => `${v}°`, onInput: (v) => { turn = v; paint(); } });
+  const vs = slider('Look from', { min: 0, max: 90, step: 1, value: above, show: (v) => (v < 6 ? 'the side' : v < 60 ? 'a little above' : v < 84 ? 'high above' : 'straight above'), onInput: (v) => { above = v; paint(); } });
+  f.controls.append(ps.node, ts.node, vs.node);
+
+  // A finger turns them both; an up or down drag still scrolls the page.
+  art.node.style.touchAction = 'pan-y';
+  art.node.style.cursor = 'grab';
+  let from: { x: number; turn: number } | undefined;
+  let touched = false;
+  art.node.addEventListener('pointerdown', (e) => {
+    from = { x: e.clientX, turn };
+    touched = true;
+    art.node.setPointerCapture?.(e.pointerId);
+  });
+  art.node.addEventListener('pointermove', (e) => {
+    if (!from) return;
+    const v = Math.round(from.turn + (e.clientX - from.x) * 0.6);
+    ts.set(((((v + 180) % 360) + 360) % 360) - 180);
+  });
+  for (const end of ['pointerup', 'pointercancel'] as const) art.node.addEventListener(end, () => { from = undefined; });
+  f.controls.addEventListener('pointerdown', () => { touched = true; });
+  // Both turn a little by themselves when they first come on screen, which shows they are solid and can be turned.
+  stir(art.node, ctx, (dt) => {
+    if (touched) return;
+    turn += dt * 14;
+    ts.input.value = String(Math.round(turn));
+    art.flow();
+  }, 4);
+  paint();
   return f.node;
 });

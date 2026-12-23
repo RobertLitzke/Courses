@@ -17,7 +17,7 @@ import { orderStill } from './order';
 import { scratchFigure } from './scratch';
 import { mohsStill } from './mohs';
 import { cleaveFigure } from './cleave';
-import { doubleStill } from './double';
+import { doubleFigure } from './double';
 import { chromiumFigure } from './chromium';
 import { streakFigure } from './streak';
 import { gemColoursStill } from './gem-colours';
@@ -66,7 +66,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   scratch: scratchFigure,
   mohs: mohsStill,
   cleave: cleaveFigure,
-  double: doubleStill,
+  double: doubleFigure,
   chromium: chromiumFigure,
   streak: streakFigure,
   'gem-colours': gemColoursStill,

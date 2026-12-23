@@ -13,6 +13,7 @@ import { COL } from './kit';
 import { photoFigure } from './photo';
 import { boardFigure } from 'playboard/board';
 import { PLAYS } from '../plays';
+import { SCENES } from './scenes';
 import { fieldStill } from './field';
 import { downsFigure } from './downs';
 import { formationFigure, personnelFigure } from './formation';
@@ -21,6 +22,7 @@ import { routeTreeStill } from './routes';
 import { frontsStill } from './fronts';
 import { coverageFigure } from './shells';
 import { passRulesFigure, scoringFigure } from './rulebook';
+import { rulesYearsStill } from './rules-years';
 import { fourthFigure } from './fourth';
 
 export const FIGURES: Readonly<Record<string, FigureFactory>> = {
@@ -28,7 +30,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...liveCharts({ palette: COL, asset, photos: { find: photoById, src: (p) => asset(p.file) } }),
   photo: photoFigure,
   check: checkFigure,
-  board: boardFigure({ plays: PLAYS, colors: COL }),
+  board: boardFigure({ plays: PLAYS, colors: COL, scenes: SCENES }),
   field: fieldStill,
   downs: downsFigure,
   formation: formationFigure,
@@ -41,4 +43,5 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   scoring: scoringFigure,
   'pass-rules': passRulesFigure,
   fourth: fourthFigure,
+  'rules-years': rulesYearsStill as unknown as FigureFactory,
 };

@@ -3,6 +3,9 @@
 // it could be. Beside the stone, the possibility space: every candidate as a
 // dot by hardness and heft, and each test result dims the candidates it rules
 // out. A result that tells nothing (a crust, a powder trail) dims nothing.
+// A lesson can ask for the bench instead of the plot: a bigger stone in good
+// light with the results written beside it, and names that are struck out as
+// tests rule them out, for a phone.
 // A wrong name gets the test that would have told the two apart.
 //
 // The course passes in its colours and where the reader's tray progress is
@@ -13,6 +16,8 @@ import { figure, frame, type FigureFactory, type Options } from 'didactics/figur
 import { label, line, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { drawStone } from './look';
+import { DUSK, sheet } from '../../diagram-art/src/sheet';
+import { words } from '../../diagram-art/src/type';
 import { hasSpecies, species, type Species } from './species';
 import { lookOf, resultFor, type Specimen, specimen as specimenById } from './specimens';
 import { compatible, expected, scratchBands, heftBands, TESTS, testInfo, type Result, type TestId } from './tests';
@@ -57,6 +62,8 @@ export interface TrayOptions extends Options {
   review?: number;
   /** Named right to finish the task. */
   right?: number;
+  /** 'bench' for the big stone with its results beside it; the plot of hardness and heft otherwise. */
+  look?: 'bench';
 }
 
 const W = 400;
@@ -72,6 +79,26 @@ const SHORT: Record<string, string> = {
 
 /** A species' name short enough for the possibility space: no bracketed gloss, and a few long names shortened. */
 export const shortName = (name: string): string => SHORT[name] ?? name.replace(/\s*\(.*\)\s*/, '');
+
+/** A test's result in a few words, for the bench. */
+export function benchWord(test: TestId, value: string): string {
+  const say: Partial<Record<TestId, Record<string, string>>> = {
+    lens: { crystals: 'interlocking crystals', grains: 'grains stuck together', layers: 'thin layers', glass: 'smooth glass, no grains', holes: 'gas holes', one: 'one even material' },
+    scratch: { nail: 'soft: a fingernail scratches it', steel: 'medium: steel scratches it', glass: 'hard: it scratches glass' },
+    flash: { flat: 'flat faces flash', shell: 'curved, no flash', specks: 'many tiny flashes', dull: 'no flash', sheets: 'thin shiny sheets' },
+  };
+  return say[test]?.[value] ?? value;
+}
+
+/** Break words into lines of about `n` letters. */
+function wrap(text: string, n: number): string[] {
+  const out = [''];
+  for (const w of text.split(' ')) {
+    if (out[out.length - 1] && (out[out.length - 1] + ' ' + w).length > n) out.push(w);
+    else out[out.length - 1] = (out[out.length - 1] + ' ' + w).trim();
+  }
+  return out;
+}
 
 /** Labels for dots, moved apart so none overlap: each goes right of its dot (left near the right edge), pushed down past any it would cover. */
 export function placeTags<T extends { x: number; y: number; text: string }>(tags: T[]): (T & { lx: number; ly: number; anchor: 'start' | 'end' })[] {
@@ -144,9 +171,12 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
     const names = [...new Set([...o.species, ...stones.map((x) => x.species), ...(o.candidates ?? [])])].map(species);
     names.sort((a, b) => a.name.localeCompare(b.name));
 
-    const f = frame(W, H, 4);
+    const bench = o.look === 'bench';
+    const art = bench ? sheet(W, H, ...DUSK) : undefined;
+    const plain = art ? undefined : frame(W, H, 4);
+    const f = art ? frame({ drawing: art.node, lines: 3 }) : plain!;
     const g = svg('g');
-    f.svg.append(g);
+    (art ? art.svg : plain!.svg).append(g);
     let at = 0;
     let right = 0;
     let wet = false;
@@ -170,10 +200,37 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
     const nameIt = el('button.chip', { type: 'button', onclick: () => answer() }, 'Name it') as HTMLButtonElement;
     const next = el('button.chip', { type: 'button', onclick: () => go(at + 1) }, 'Next stone') as HTMLButtonElement;
     const log = el('p.fig-note', {});
-    f.controls.append(header, el('p.fig-note', {}, 'Tests'), testRow, el('p.fig-note', {}, 'What is it? Pick one, or up to three it could be.'), nameRow, el('div.chips', {}, nameIt, next), log);
+    if (bench) f.controls.append(testRow, el('p.fig-note', {}, 'What is it? Pick one, or up to three it could be.'), nameRow, el('div.chips', {}, nameIt, next));
+    else f.controls.append(header, el('p.fig-note', {}, 'Tests'), testRow, el('p.fig-note', {}, 'What is it? Pick one, or up to three it could be.'), nameRow, el('div.chips', {}, nameIt, next), log);
+
+    /** The bench's drawing: the stone, and what each test has shown. */
+    const drawBench = () => {
+      const x = stone();
+      const parts: SVGElement[] = [
+        svg('ellipse', { cx: 122, cy: 186, rx: 92, ry: 13, fill: '#151022', opacity: 0.5 }),
+        drawStone(lookOf(x), { cx: 118, cy: 114, size: lens ? 176 : 200, seed: x.seed, view: { weathered: x.weathered, wet, lens, tilted, lit: true } }),
+        words(14, 24, `Stone ${at + 1} of ${stones.length}`, { as: 'title', edge: 'none' }),
+        words(W - 14, 24, `${right} named`, { as: 'note', anchor: 'end', edge: 'none' }),
+      ];
+      if (lens) parts.push(svg('circle', { cx: 118, cy: 114, r: 88, fill: 'none', stroke: '#c9a45c', 'stroke-width': 5 }), words(118, 214, '10x lens', { as: 'note', anchor: 'middle', edge: 'none' }));
+      let y = 58;
+      for (const id of o.tests) {
+        const r = ran.find((q) => q.test === id);
+        const lines = r ? wrap(r.result.value === null ? (id === 'wet' ? 'done' : 'hidden by the crust: wet it') : benchWord(id, r.result.value), 19) : ['not tried'];
+        parts.push(words(246, y, testInfo(id).label, { edge: 'none', color: r ? '#ffcf8a' : '#a899b8' }),
+          ...lines.map((text, i) => words(246, y + 16 + i * 15, text, { as: 'note', edge: 'none', color: r ? '#fbeedb' : '#a899b8' })));
+        y += 27 + lines.length * 15;
+      }
+      return parts;
+    };
 
     const paint = () => {
       const x = stone();
+      if (bench) {
+        redraw(g, ...drawBench());
+        controls();
+        return;
+      }
       const parts: SVGElement[] = [drawStone(lookOf(x), { cx: 104, cy: 108, size: 180, seed: x.seed, view: { weathered: x.weathered, wet, lens, tilted } })];
       if (lens) parts.push(label(104, 210, '10x lens', { size: 'small', anchor: 'middle', soft: true }));
       // The possibility space.
@@ -202,7 +259,12 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
         return g2;
       }).flat());
       redraw(g, ...parts);
+      controls();
       header.textContent = `Stone ${at + 1} of ${stones.length}. Named right: ${right}.`;
+      log.textContent = ran.length ? ran.map((r) => `${testInfo(r.test).label}: ${r.result.value ?? 'tells nothing'}`).join(' · ') : '';
+    };
+
+    const controls = () => {
       // Test buttons, each marked once run.
       testRow.replaceChildren(...o.tests.map((id) => {
         const done = ran.some((r) => r.test === id) || (id === 'wet' && wet) || (id === 'lens' && lens);
@@ -210,13 +272,15 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
       }));
       nameRow.replaceChildren(...names.map((s) => {
         const b = el(`button.chip${picks.includes(s.id) ? '.on' : ''}`, { type: 'button', onclick: () => toggle(s.id) }, s.name) as HTMLButtonElement;
-        if (ruledOut(s) && !picks.includes(s.id)) b.style.opacity = '0.45';
+        if (ruledOut(s) && !picks.includes(s.id)) {
+          b.style.opacity = '0.45';
+          if (bench) b.style.textDecoration = 'line-through';
+        }
         b.disabled = answered;
         return b;
       }));
       nameIt.disabled = answered || !picks.length;
       next.style.display = answered && at < stones.length - 1 ? '' : 'none';
-      log.textContent = ran.length ? ran.map((r) => `${testInfo(r.test).label}: ${r.result.value ?? 'tells nothing'}`).join(' · ') : '';
     };
 
     const run = (id: TestId) => {
@@ -270,7 +334,7 @@ export function trayFigure(cfg: TrayConfig): FigureFactory {
       ran = [];
       picks = [];
       answered = false;
-      f.readout.textContent = 'Run tests on the stone, then name it. Dots on the right are the candidates by hardness and heft; each result fades the ones it rules out.';
+      f.readout.textContent = bench ? 'Run tests on the stone, then name it. A result strikes out the names it rules out.' : 'Run tests on the stone, then name it. Dots on the right are the candidates by hardness and heft; each result fades the ones it rules out.';
       paint();
     };
     go(0);

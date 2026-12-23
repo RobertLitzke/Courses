@@ -4,11 +4,14 @@
 // quartz is 100 (the values in common reference tables: talc 1, gypsum 2,
 // calcite 14, fluorite 21, apatite 48, orthoclase 72, quartz 100, topaz 200,
 // corundum 400, diamond 1500). The steps of the scale are not equal: the last
-// one, corundum to diamond, is bigger than all the others together.
+// one, corundum to diamond, is bigger than all the others together. Three
+// tinted bands show what the pocket tools can scratch.
 
-import { label, line, still } from 'didactics/draw';
 import { svg } from 'didactics/dom';
-import { COL, tint } from './kit';
+import { PAPER, stillSheet } from '../../../../models/diagram-art/src/sheet';
+import { words } from '../../../../models/diagram-art/src/type';
+import { COL } from './kit';
+import { MOHS } from './scratch';
 
 export const ABSOLUTE: readonly [string, number, number][] = [
   ['talc', 1, 1], ['gypsum', 2, 2], ['calcite', 3, 14], ['fluorite', 4, 21], ['apatite', 5, 48],
@@ -16,28 +19,38 @@ export const ABSOLUTE: readonly [string, number, number][] = [
 ];
 
 const W = 400;
-const H = 250;
-const X0 = 104;
-const X1 = 384;
+const H = 268;
+const X0 = 112;
+const X1 = 344;
+const TOP = 26;
+const ROW = 23.5;
+
+/** The pocket bands: the rows each covers, and what they mean outdoors. */
+const BANDS = [
+  { from: 0, to: 2, color: '#e5b08c', text: ['a fingernail', 'scratches these'] },
+  { from: 2, to: 5, color: '#a9b7c6', text: ['steel scratches these,', 'a fingernail does not'] },
+  { from: 5, to: 10, color: '#d8b9c6', text: ['these scratch glass'] },
+];
 
 export function mohsStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, H);
+  const art = stillSheet(W, H, PAPER);
+  const plain = { as: 'note', edge: 'none', color: COL.ink } as const;
   const x = (v: number) => X0 + (v / 1500) * (X1 - X0);
-  s.append(label(16, 18, 'Mohs number and mineral', { bold: true }), label(X1, 18, 'absolute hardness (quartz = 100)', { anchor: 'end', size: 'small', soft: true }));
+  const y = (row: number) => TOP + row * ROW;
+  art.svg.append(words(12, 18, 'Mohs number', { ...plain, as: 'name' }), words(W - 10, 18, 'measured hardness, quartz = 100', { ...plain, anchor: 'end' }));
+  for (const b of BANDS) {
+    art.svg.append(svg('rect', { x: 0, y: y(b.from), width: W, height: (b.to - b.from) * ROW, fill: b.color, opacity: 0.34 }));
+    b.text.forEach((line, i) => art.svg.append(words(W - 10, y(b.from) + 16 + i * 16, line, { ...plain, anchor: 'end' })));
+  }
   ABSOLUTE.forEach(([name, n, abs], i) => {
-    const y = 34 + i * 20;
-    s.append(
-      label(16, y + 11, `${n}`, { bold: true }),
-      label(32, y + 11, name),
-      svg('rect', { x: X0, y: y + 2, width: Math.max(1.5, x(abs) - X0), height: 12, fill: tint(COL.you, name === 'diamond' ? 0.9 : 0.6) }),
-      label(Math.min(x(abs) + 4, X1 - 30), y + 12, `${abs}`, { size: 'small', soft: true }),
+    const base = y(i) + 16;
+    const fill = MOHS[i]?.color ?? '#bfe0ea';
+    art.svg.append(
+      words(22, base, `${n}`, { anchor: 'middle', edge: 'none', color: COL.ink }),
+      words(36, base, name, plain),
+      svg('rect', { x: X0, y: y(i) + 5, width: Math.max(2, x(abs) - X0), height: ROW - 10, rx: 1.5, fill, stroke: COL.ink, 'stroke-width': 0.9 }),
+      words(Math.max(X0 + 2, x(abs)) + 6, base, abs.toLocaleString('en-US'), { edge: 'none', color: COL.ink }),
     );
   });
-  // The pocket bands.
-  const yb = 34 + 10 * 20 + 8;
-  s.append(
-    line(16, yb, X1, yb, COL.grid, 1),
-    label(16, yb + 16, 'fingernail about 2.5 · steel and glass about 5.5', { size: 'small', soft: true }),
-  );
-  return { node };
+  return { node: art.node };
 }

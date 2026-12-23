@@ -10,13 +10,16 @@
 // "board", "goal": "read", "options": { "play": "packers-sweep" } }.
 
 import { el } from 'didactics/dom';
-import { choices, figure, frame, lock, lockIn, pills, player, slider, type FigureFactory, type Options, type Slider } from 'didactics/figure';
+import { choices, figure, frame, lock, lockIn, pills, player, slider, type FigureContext, type FigureFactory, type Options, type Slider } from 'didactics/figure';
 import { clockWords, drawBoard, viewOf, type BoardColors, type DrawOptions } from './draw';
+import type { Scene } from './tilt';
 import { firstMoment, readAnswer, readWhy, withVariant, type Play } from './play';
 
 export interface BoardConfig {
   plays: Readonly<Record<string, Play>>;
   colors: BoardColors;
+  /** Plays drawn another way than the flat board, by play id. */
+  scenes?: Readonly<Record<string, (play: Play, ctx: FigureContext) => Scene>>;
 }
 
 export interface BoardOptions extends Options {
@@ -56,8 +59,10 @@ export function boardFigure(config: BoardConfig): FigureFactory {
     let play = withVariant(base, variants[vi]?.id);
     const read = options?.noRead ? undefined : base.read;
     const v = viewOf(base);
-    const f = frame(v.w, v.h, 4);
-    f.svg.classList.add('pb-board');
+    const scene = config.scenes?.[base.id]?.(base, ctx);
+    const flat = scene ? undefined : frame(v.w, v.h, 4);
+    flat?.svg.classList.add('pb-board');
+    const f = flat ?? frame({ drawing: scene!.node, lines: 4 });
     const draw: DrawOptions = { space: options?.space };
 
     const kept = (t.kept ?? {}) as { reads?: Record<string, number> };
@@ -82,7 +87,8 @@ export function boardFigure(config: BoardConfig): FigureFactory {
       return label;
     };
     const render = (time: number) => {
-      drawBoard(f.svg, play, time, config.colors, draw);
+      if (scene) scene.draw(play, time);
+      else drawBoard(flat!.svg, play, time, config.colors, draw);
       say(time);
     };
 
@@ -166,6 +172,7 @@ export function boardFigure(config: BoardConfig): FigureFactory {
     });
 
     const sliders: Slider[] = [time];
+    f.controls.append(...(scene?.controls ?? []));
     if (variants.length > 1) {
       const which = pills(base.variantLabel ?? 'What if', {
         options: variants.map((x) => x.label),

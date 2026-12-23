@@ -1,41 +1,92 @@
-// Lesson 3: double refraction, as a still. A clear calcite rhomb lying on a
-// printed line: outside the rhomb the words are single; seen through it, every
-// letter appears twice, one image offset from the other. Calcite splits light
-// into two rays that travel at different speeds and so bend by different
-// amounts; the offset grows with the thickness of the crystal (about a tenth
-// of it for a rhomb lying on a face).
+// Lesson 3: double refraction, live. A clear calcite rhomb lies on a page.
+// Light from the page splits in two inside it: one ray goes straight up, so
+// its image stays where the print is; the other slants off by about 6.2° in
+// the plane that halves the blunt corner of the rhomb, so its image is set to
+// one side by about a ninth of the crystal's thickness. Turning the crystal
+// turns that plane, and the second image goes round the first. This is what
+// Bartholin saw in 1669.
+// Goal 'turn': take the crystal through most of a full turn.
 
 import { svg } from 'didactics/dom';
-import { label, still } from 'didactics/draw';
-import { COL, tint } from './kit';
+import { redraw } from 'didactics/draw';
+import { PAPER, sheet } from '../../../../models/diagram-art/src/sheet';
+import { words } from '../../../../models/diagram-art/src/type';
+import { COL, dial, figure, frame, slider, tint } from './kit';
 
 const W = 400;
-const H = 170;
+const H = 270;
+/** Drawing units to a millimeter on the page. */
+const MM = 6;
+const CX = 200;
+const CY = 128;
 
-export function doubleStill(): { node: HTMLElement } {
-  const { node, svg: s } = still(W, H);
-  const text = 'IN 1669 RASMUS BARTHOLIN SAW TWO OF EVERY LETTER';
-  const words = (dx: number, dy: number, opacity: number, clip?: string) => {
-    const t = label(20 + dx, 96 + dy, text, { size: 'note', fill: COL.ink });
-    t.setAttribute('opacity', String(opacity));
-    t.setAttribute('font-family', 'Georgia, serif');
-    t.setAttribute('letter-spacing', '1');
-    if (clip) t.setAttribute('clip-path', clip);
-    return t;
+/** How far apart the two images are, in mm, through `cm` of calcite looked at face on. */
+export const apart = (cm: number): number => cm * 10 * Math.tan((6.2 * Math.PI) / 180);
+
+let ids = 0;
+
+export const doubleFigure = figure(['turn'], (_ctx, t) => {
+  const art = sheet(W, H, ...PAPER);
+  const f = frame({ drawing: art.node, lines: 3 });
+  const g = svg('g');
+  art.svg.append(g);
+  const id = `spar${++ids}`;
+  let turn = 20;
+  let cm = 3;
+  const been = new Set<number>();
+
+  const paint = () => {
+    const a = (turn * Math.PI) / 180;
+    const d = apart(cm) * MM;
+    const [dx, dy] = [Math.sin(a) * d, -Math.cos(a) * d];
+    // The face: a rhombus with corners of 102° and 78°, its short diagonal along the turn.
+    const side = 138;
+    const [short, long] = [side * Math.sin((39 * Math.PI) / 180), side * Math.cos((39 * Math.PI) / 180)];
+    const place = (across: number, up: number): [number, number] => [CX + across * Math.cos(a) + up * Math.sin(a), CY + across * Math.sin(a) - up * Math.cos(a)];
+    const face = [place(0, short), place(long, 0), place(0, -short), place(-long, 0)];
+    const points = (ps: [number, number][]) => ps.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
+    // The bottom face leans out from under the top one.
+    const lean = cm * 7;
+    const foot = face.map(([x, y]): [number, number] => [x - Math.sin(a) * lean, y + Math.cos(a) * lean]);
+    const print = (ox: number, oy: number, color: string, clip: boolean) => {
+      const w = svg('g', { transform: `translate(${ox.toFixed(2)} ${oy.toFixed(2)})`, fill: color },
+        (() => {
+          const e = svg('text', { x: CX, y: CY + 26, 'text-anchor': 'middle' });
+          e.style.cssText = 'font:500 58px Georgia,serif';
+          e.textContent = 'Iceland spar';
+          return e;
+        })(), svg('circle', { cx: CX, cy: CY - 34, r: 4 }));
+      return clip ? svg('g', { 'clip-path': `url(#${id})` }, w) : w;
+    };
+    redraw(g,
+      svg('clipPath', { id }, svg('polygon', { points: points(face) })),
+      print(0, 0, '#3a322c', false),
+      svg('polygon', { points: points(foot), fill: '#2b2340', opacity: 0.14 }),
+      ...face.map((p, i) => {
+        const j = (i + 1) % 4;
+        return svg('polygon', { points: points([p, face[j], foot[j], foot[i]]), fill: '#e9dcb8', opacity: 0.55, stroke: '#7a6a4a', 'stroke-width': 0.8 });
+      }),
+      svg('polygon', { points: points(face), fill: '#fdf6e6' }),
+      print(0, 0, 'rgba(58, 50, 44, 0.78)', true),
+      print(dx, dy, tint(COL.you, 0.82), true),
+      svg('polygon', { points: points(face), fill: '#ffffff', 'fill-opacity': 0.08, stroke: '#5d4f38', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
+      svg('path', { d: `M${face[3].join(',')} L${face[0].join(',')}`, stroke: '#ffffff', 'stroke-width': 3, opacity: 0.8, 'stroke-linecap': 'round' }),
+      // The second image of the dot, on its way round the first.
+      svg('circle', { cx: CX, cy: CY - 34, r: d, fill: 'none', stroke: COL.you, 'stroke-width': 1.4, 'stroke-dasharray': '2 3.5' }),
+      svg('circle', { cx: 18, cy: 256, r: 4.5, fill: '#3a322c' }), words(27, 260, 'stays still', { as: 'note', edge: 'none', color: COL.ink }),
+      svg('circle', { cx: 116, cy: 256, r: 4.5, fill: COL.you }), words(125, 260, 'goes round', { as: 'note', edge: 'none', color: COL.ink }),
+      words(W - 12, 260, `${apart(cm).toFixed(1)} mm apart`, { as: 'title', anchor: 'end', edge: 'none', color: COL.ink }),
+    );
+    been.add(Math.floor(turn / 45));
+    f.readout.textContent = been.size >= 7
+      ? 'One image has not moved. The other has gone all the way round it with the crystal, so the split follows a direction built into the crystal itself.'
+      : 'A crystal of Iceland spar on a printed page. Turn it, and watch which of the two images moves.';
+    if (been.size >= 7) t.done();
   };
-  const rhomb = 'M150,40 L300,40 L270,150 L120,150 Z';
-  const clip = svg('clipPath', { id: 'rhomb-clip' }, svg('path', { d: rhomb }));
-  s.append(
-    svg('defs', {}, clip),
-    words(0, 0, 1),
-    // Inside the rhomb: paper seen through calcite, with the words twice.
-    svg('path', { d: rhomb, fill: COL.paper }),
-    words(0, 0, 0.9, 'url(#rhomb-clip)'),
-    words(5, -9, 0.75, 'url(#rhomb-clip)'),
-    svg('path', { d: rhomb, fill: tint(COL.calcite, 0.25), stroke: COL.ink, 'stroke-width': 1.4 }),
-    svg('path', { d: 'M150,40 L162,30 L312,30 L300,40 M300,40 L312,30 L282,140 L270,150', fill: 'none', stroke: COL.soft, 'stroke-width': 1 }),
-    label(W / 2, 168, 'a clear cleavage rhomb of calcite (Iceland spar) lying on a page', { size: 'small', anchor: 'middle', soft: true }),
-    label(20, 22, 'Outside the crystal: one image. Through it: two.', { bold: true }),
-  );
-  return { node };
-}
+
+  const ds = dial('Turn the crystal', { value: turn, step: 5, show: (v) => `${v}°`, onInput: (v) => { turn = v; paint(); }, color: 'you' });
+  const cs = slider('Thickness', { min: 1, max: 4, step: 0.5, value: cm, show: (v) => `${v} cm`, onInput: (v) => { cm = v; paint(); } });
+  f.controls.append(ds.node, cs.node);
+  paint();
+  return f.node;
+});

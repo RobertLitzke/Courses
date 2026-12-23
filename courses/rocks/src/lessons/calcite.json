@@ -25,9 +25,11 @@
           "text": "That clear variety, soon named Iceland spar, is pure **calcite**, or calcium carbonate (a compound of calcium, carbon, and oxygen), the same mineral behind limestone, marble, chalk, and oyster shells. It doubles whatever lies beneath it, and however often you break it, the pieces come out as the same slanted box. Both quirks stem directly from the layout of its atoms."
         },
         {
-          "type": "diagram",
+          "type": "interactive_diagram",
           "id": "double",
-          "caption": "Print seen through a clear rhomb of calcite."
+          "caption": "Print seen through a clear rhomb of calcite. The darker image stays still; the orange one circles it.",
+          "task": "Turn the crystal all the way round",
+          "goal": "turn"
         }
       ]
     },
@@ -49,7 +51,7 @@
         {
           "type": "interactive_diagram",
           "id": "cleave",
-          "caption": "Calcite, rock salt, and quartz under repeated blows. The inset shows the bonds, with weak ones dashed in orange.",
+          "caption": "Calcite, rock salt, and quartz under repeated blows. Dashed orange lines mark planes of weak bonds.",
           "task": "Break calcite twice and quartz once",
           "goal": "cleave"
         }
@@ -122,6 +124,7 @@
           "task": "Name three stones right",
           "goal": "name",
           "options": {
+            "look": "bench",
             "lesson": "calcite",
             "species": [
               "calcite",

@@ -66,7 +66,7 @@
         {
           "type": "interactive_diagram",
           "id": "scratch",
-          "caption": "A fingernail or a steel nail dragged across a mineral, or the mineral dragged across glass.",
+          "caption": "A fingernail or a steel knife dragged across a mineral, or the mineral dragged across glass. The ruler shows where the two stand on the Mohs scale.",
           "task": "Wipe away a powder trail, and find a groove that stays",
           "goal": "wipe"
         },
@@ -112,7 +112,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Scratch testing is now available on the tray. Use it and watch the small hardness-and-weight chart beside the stone: every candidate ruled out by your result fades away. Wet dull stones first so you can see their grains clearly, and watch out for one specimen returning from the previous lesson."
+          "text": "Scratch testing is now available on the tray. Use it and watch the list of names: every candidate your result rules out is struck through. Wet dull stones first so you can see their grains clearly, and watch out for one specimen returning from the previous lesson."
         },
         {
           "type": "interactive_diagram",
@@ -121,6 +121,7 @@
           "task": "Name three stones right",
           "goal": "name",
           "options": {
+            "look": "bench",
             "lesson": "hard",
             "species": [
               "gypsum",
