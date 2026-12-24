@@ -334,11 +334,12 @@
       "lesson": "bretz",
       "id": "spillover",
       "title": "A flood too big for its valley",
-      "purpose": "Work out that a flood spills into the next valley only when it stands higher than the divide between them, and that no ordinary river comes near that.",
-      "now": "Five valleys with the height of each divide, and the depth of the Mississippi’s record flood kept as a dashed line.",
+      "purpose": "Work out from the loess the flood left how high the water stood in every valley at once, and that no river comes near the flow that takes.",
+      "now": "The reader matches the water to the marks and reads off the flow. The guess is gone: nothing on the page gave its answer.",
       "states": [
-        "click('No, it would stay in its valley'); click('Lock it in'); ",
-        "click('No, it would stay in its valley'); click('Lock it in'); set(0,1000)"
+        "set(0,60)",
+        "set(0,115); f.querySelector('input').dispatchEvent(new Event('change', { bubbles: true }))",
+        "set(0,150)"
       ]
     },
     {

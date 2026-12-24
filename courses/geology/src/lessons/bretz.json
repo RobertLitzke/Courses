@@ -96,14 +96,14 @@
     {
      "type": "interactive_diagram",
      "id": "spillover",
-     "caption": "A sketch of the plateau. The river's valley lies on the left; beyond it are four shallower valleys, separated by low divides. The flow sets how deep the water stands in the valley.",
-     "task": "Find a flow big enough to fill three or more channels at once",
+     "caption": "A sketch of the plateau today, cut across. Pale loess once covered all of it. The flow is a rough estimate, and heights are stretched about 40 times.",
+     "task": "Raise the water until it explains every mark the flood left",
      "goal": "spilled",
      "aspect_ratio": 1.6
     },
     {
      "type": "text",
-     "text": "The size of the flood follows from the shape of the channels. To fill the valleys so deep that the water spilled over their divides into the next valley, again and again, the flood had to carry millions of cubic metres of water a second, many times the flow of all the world's rivers put together. Today's estimates of its peak run to about 10 to 20 million cubic metres a second. For comparison, the Mississippi's greatest recorded flood, in 1927, carried roughly 70,000 cubic metres a second. In the figure, a flow that size stays inside its valley; Bretz's flood was more than a hundred times larger.",
+     "text": "The size of the flood follows from the shape of the channels. To fill the valleys so deep that the water spilled over their divides into the next valley, again and again, the flood had to carry millions of cubic metres of water a second, many times the flow of all the world's rivers put together. Today's estimates of its peak run to about 10 to 20 million cubic metres a second. For comparison, the Mississippi's greatest recorded flood, in 1927, carried roughly 70,000 cubic metres a second. In the figure, a flow that size stands about 10 metres deep in the river's valley and never leaves it; Bretz's flood was more than a hundred times larger.",
      "say": "The size of the flood follows from the shape of the channels. To fill the valleys so deep that the water spilled over their divides into the next valley, again and again, the flood had to carry millions of cubic metres of water a second, many times the flow of all the world's rivers put together. Today's estimates of its peak run to about 10 to 20 million cubic metres a second. For comparison, the Mississippi's greatest recorded flood, in 1927, carried roughly 70,000 cubic metres a second. Bretz's flood was more than a hundred times larger."
     },
     {
@@ -245,7 +245,7 @@
         "why": "Geology had built itself on slow, observable processes, and a flood with no known source seemed both unscientific and unexplained."
        },
        {
-        "ask": "In the spillover figure, a flow like the Mississippi's largest stays in its valley. Why does that matter for Bretz's argument?",
+        "ask": "In the figure of the plateau cut across, a flow like the Mississippi's largest stays in the river's valley. Why does that matter for Bretz's argument?",
         "choices": [
          "It shows that no ordinary flood could fill the channels the scablands show",
          "It proves the Mississippi once flowed here",

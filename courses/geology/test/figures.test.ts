@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // Every figure the lessons name builds, in both unit systems, and the ones
 // with a task can reach it.
+import { depthOf, DIVIDES, flowFor, MARK } from '../src/figures/spill';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { isDiagram } from 'didactics/blocks';
@@ -466,8 +467,17 @@ describe('figures', () => {
 
   it('floods and Cascadia branches: spill, plucking, a floating dam, flood beds, a buried marsh, the blast', async () => {
     const spill = FIGURES.spillover(context(), 'spilled');
-    guess(spill.node, 'No, it would stay in its valley');
-    setSlider(spill.node, 0, 1000);
+    setSlider(spill.node, 0, 60);
+    expect(spill.node.textContent).toContain('2 bare divides dry');
+    setSlider(spill.node, 0, 150);
+    expect(spill.node.textContent).toContain('loess that is still there');
+    setSlider(spill.node, 0, MARK);
+    spill.node.querySelector('input')!.dispatchEvent(new Event('change', { bubbles: true }));
+    // Today's estimates of the peak are 10 to 20 million cubic meters a second; the Mississippi stays in its valley.
+    expect(flowFor(MARK)).toBeGreaterThan(10e6);
+    expect(flowFor(MARK)).toBeLessThan(20e6);
+    expect(flowFor(depthOf(70_000)) / 70_000).toBeCloseTo(1, 6);
+    expect(depthOf(70_000)).toBeLessThan(DIVIDES[0]);
     await expect(spill.done).resolves.toBeUndefined();
     const cat = FIGURES.cataract(context(), 'retreated');
     setSlider(cat.node, 0, 90);
