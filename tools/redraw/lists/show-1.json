@@ -1,0 +1,21 @@
+{
+  "title": "Showpieces: Geology",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "geology",
+  "items": [
+    {
+      "course": "geology",
+      "lesson": "bretz",
+      "id": "bretz-flood",
+      "title": "The flood on the real land",
+      "marquee": true,
+      "purpose": "Work out which flood is big enough to cross the divides and run in every scabland channel at once.",
+      "now": "New figure.",
+      "states": [
+        "click('Let the flood go'); await wait(8000)",
+        "set(0,870); click('Let the flood go'); await wait(12000); const n=f.querySelector('.place svg, svg').parentElement; const e=(t,x)=>n.dispatchEvent(new PointerEvent(t,{clientX:x,bubbles:true,pointerId:1})); e('pointerdown',100); e('pointermove',230); e('pointerup',230); await wait(300)",
+        "set(0,950); click('Let the flood go'); await wait(40000)"
+      ]
+    }
+  ]
+}

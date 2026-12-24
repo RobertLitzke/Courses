@@ -107,6 +107,19 @@
      "say": "The size of the flood follows from the shape of the channels. To fill the valleys so deep that the water spilled over their divides into the next valley, again and again, the flood had to carry millions of cubic metres of water a second, many times the flow of all the world's rivers put together. Today's estimates of its peak run to about 10 to 20 million cubic metres a second. For comparison, the Mississippi's greatest recorded flood, in 1927, carried roughly 70,000 cubic metres a second. Bretz's flood was more than a hundred times larger."
     },
     {
+     "type": "text",
+     "text": "The next figure lets a flood loose on the real shape of the land. It works out which way the water runs from the heights of the ground alone, and nothing in it knows where the scablands are. With enough water, the flow finds the same channels that Bretz mapped on foot.",
+     "say": "A computer model of the flood, run over the real shape of the land, sends the water down the same channels that Bretz mapped on foot. It works out which way the water runs from the heights of the ground alone."
+    },
+    {
+     "type": "interactive_diagram",
+     "id": "bretz-flood",
+     "caption": "The flood on the real land of eastern Washington, seen from the south. The ice, the water's roughness and the way out below Pasco are simplified, and the land is today's, with upper Grand Coulee filled in unless you choose otherwise.",
+     "task": "Find a flood that runs through all three spillways at once",
+     "goal": "braided",
+     "aspect_ratio": 1.21
+    },
+    {
      "type": "key_ideas",
      "title": "Hold on to",
      "points": [

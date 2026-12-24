@@ -47,6 +47,7 @@ import { bedsFigure } from './beds';
 import { bergsFigure } from './floods';
 import { damFigure } from './icedam';
 import { missoulaFigure } from './missoula';
+import { bretzFloodFigure } from './bretz-flood';
 import { cataractFigure, spillFigure } from './spill';
 import { blastFigure } from './cascadia';
 import { laharFigure } from './lahar';
@@ -142,6 +143,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   barnacles: barnacleStill,
   // F, the ice age floods
   spillover: spillFigure,
+  'bretz-flood': bretzFloodFigure,
   cataract: cataractFigure,
   'ice-dam': damFigure,
   'lake-missoula': missoulaFigure,
