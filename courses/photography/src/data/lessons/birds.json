@@ -228,5 +228,53 @@
       "title": "Red-dot sights",
       "text": "A red-dot sight (such as Nikon's DF-M1) slides into the hot shoe on top of the camera. Looking through its small window with both eyes open, you see a glowing dot projected over the scene where the lens is pointing. Once calibrated to match the lens, it lets you track a fast bird without looking through the narrow viewfinder."
     }
+  },
+  "plate": {
+    "draw": "card",
+    "options": {
+      "columns": [
+        "Perched",
+        "In flight"
+      ],
+      "rows": [
+        [
+          "subject",
+          "Mode",
+          "A, wide open, stabilizer on",
+          "S"
+        ],
+        [
+          "time",
+          "Shutter",
+          "slowest braced: 1/125 s at 1000 mm, 1/250 s at 2000 mm",
+          "1/2000 s, or 1/1000 s for herons and eagles"
+        ],
+        [
+          "sensor",
+          "ISO",
+          "auto, ceiling 1600, or 3200 in poor light",
+          "auto"
+        ],
+        [
+          "focus",
+          "Focus",
+          "single, a small area on the eye",
+          "continuous, the center area"
+        ],
+        [
+          "subject",
+          "Drive",
+          "short bursts of 3 or 4",
+          "burst, zoomed out to 600 to 1000 mm"
+        ]
+      ]
+    },
+    "title": "Two starting recipes",
+    "keep": [
+      "**Shoot perched birds in A, wide open.** Use auto ISO with a ceiling, single focus with a small area on the eye, and short bursts.",
+      "**Shoot flying birds in S at 1/2000 s.** Use auto ISO, continuous focus, the center area, bursts, and a shorter zoom than you would like.",
+      "**Watch the shutter speed the camera picks.** Slower than about 1/125 s braced at 1000 mm means more support or a higher ISO ceiling.",
+      "**Find the bird wide, then zoom in.** Hold the snap-back zoom button to find it, and let go to return to the long end."
+    ]
   }
 }

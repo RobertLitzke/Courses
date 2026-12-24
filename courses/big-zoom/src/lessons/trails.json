@@ -232,5 +232,18 @@
       "title": "Beyond the 500 rule",
       "text": "Newer rules, such as the NPF rule, work out the longest sharp exposure from the sensor's pixel size, the aperture and the star's declination, instead of from the grain of film."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "pole"
+    },
+    "title": "Star drift and the pole star",
+    "keep": [
+      "**The sky turns 15 degrees an hour**, once in 23 hours 56 minutes, so each star draws an arc round the celestial pole.",
+      "**Drift in pixels sets the longest sharp exposure.** On the P950 a star crosses a pixel in about four seconds at 24 mm and 20 pixels a second at 2000 mm; up to two pixels still looks like a point.",
+      "**Build long trails from short frames.** Keeping the brightest value of many 25-second frames joins the trails while the sky stays dark.",
+      "**The pole star's height above your northern horizon is your latitude**: 47.6 degrees from Seattle."
+    ]
   }
 }

@@ -66,5 +66,50 @@
     "linked": { "kind": "technical", "title": "Interconnected soil properties", "text": "Physical, chemical, and biological soil traits reinforce one another in feedback loops. Depleting organic matter weakens soil aggregates; weak aggregates collapse under rain, shrinking pore space and slowing drainage; waterlogged pores starve roots and aerobic microbes of oxygen; and fewer microbes and roots produce less of the glomalin and mucilage needed to glue new aggregates together. Soil scientists use the term **soil health** to capture how these physical, chemical, and biological processes work as a single system." },
     "lead": { "kind": "technical", "title": "Testing urban soils for lead", "text": "Older urban and suburban yards (especially next to pre-1978 painted walls, demolished outbuildings, or busy roads) sometimes contain elevated soil lead. Plant roots take up relatively little lead into fruiting crops like tomatoes, beans, and squash, so the main hazard comes from inhaling or ingesting soil dust splashed onto leafy greens and root vegetables. If a lab test detects elevated lead, gardeners keep harvests safe by mulching bare paths to stop dust splash, washing root crops thoroughly, maintaining soil pH above 6.5 with plenty of compost (which binds lead into insoluble forms), and growing leafy greens and carrots in clean compost inside raised beds." },
     "methods": { "kind": "technical", "title": "Soil lab extraction methods", "text": "Laboratories estimate plant-available phosphorus, potassium, and other minerals by shaking a measured scoop of dried soil in a mild chemical solution that mimics root uptake, then measuring what dissolves. Because different regions have different soils, labs use different extracting solutions: Mehlich-3 is standard across much of the eastern and central United States, Bray-1 is common in acidic to neutral Midwest soils, and the Olsen (sodium bicarbonate) test is designed for calcareous, alkaline soils in the western US and chalky regions of Britain. Each chemical extract pulls a different amount of phosphorus into solution from the exact same soil sample, so always interpret your numbers using that specific laboratory's low, medium (optimum), and high rating scales." }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "steps": [
+        {
+          "name": "Texture",
+          "note": "Ribbon and jar tests: the baseline you work with.",
+          "color": "sand"
+        },
+        {
+          "name": "Drainage and water",
+          "note": "The tin can test and a squeezed handful.",
+          "color": "water"
+        },
+        {
+          "name": "Soil life",
+          "note": "Earthworms in a spadeful of moist soil.",
+          "color": "leaf"
+        },
+        {
+          "name": "Crumb and compaction",
+          "note": "Slake test, screwdriver probe and a spade slice.",
+          "color": "organic"
+        },
+        {
+          "name": "pH and leaves",
+          "note": "pH strips, and which leaves yellow first.",
+          "color": "clay"
+        },
+        {
+          "name": "Lab test",
+          "note": "Every three to five years, for phosphorus, potassium, a lime rate and lead.",
+          "color": "soft"
+        }
+      ],
+      "label": "Tests from the broadest to the most specific"
+    },
+    "title": "Reading a bed, broad to specific",
+    "keep": [
+      "**Test before buying fertilizer.** One symptom such as yellow leaves can come from waterlogging, compaction, extreme pH or real hunger.",
+      "**Fix physical and biological problems first.** Drowned, cold or compacted roots cannot use fertilizer, however rich the soil.",
+      "**Sample a bed from eight to ten spots.** Dig 15 cm with a clean stainless steel or plastic trowel, mix the slices in a plastic bucket, never a galvanized one, and send a cupful.",
+      "**Repeat the tests in the same month each year.** Progress shows only over years."
+    ]
   }
 }

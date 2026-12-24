@@ -10,6 +10,7 @@ import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import type { CourseRelease } from 'didactics/release';
 import course from '../course.json';
 
@@ -31,6 +32,7 @@ defineCourse({
     el('p', {}, 'Linking ', el('a', { href: '../geology/' }, 'Geology'), ' and ', el('a', { href: '../soil/' }, 'Dirt'), ', this sequence builds on three prior lessons: Geology’s ', there('geology', 'dunes', 'A desert turned to stone'), ' (how wind and water sort grains) and ', there('geology', 'families', 'Fossils in the schist'), ' (rock families and the order minerals weather), plus Dirt’s ', there('soil', 'made-of', 'Inside a handful of soil'), ' (sand, silt, and clay). Other helpful lessons in both courses are noted as they come up.')),
   figures: FIGURES,
   prose,
+  fieldGuide: { plates: PLATES },
   lesson: { of: () => 4 },
   save: { units: 'metric' },
   photos: {

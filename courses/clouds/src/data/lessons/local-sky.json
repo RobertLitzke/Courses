@@ -398,5 +398,18 @@
       "title": "Snowflake Bentley",
       "text": "Beginning in 1885 on his family farm in Jericho, Vermont, Wilson 'Snowflake' Bentley spent nearly fifty winters catching falling snow crystals on a chilled black board and photographing them through a microscope rigged to a bellows camera. Working in an unheated shed so the crystals wouldn't melt, he captured over 5,000 photomicrographs, popularizing the observation that no two snowflakes share the exact same growth history."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "figure": "snowToRain"
+    },
+    "title": "Ice in a supercooled cloud",
+    "keep": [
+      "**Cloud droplets stay liquid far below 0 °C**, down to about −38 °C, because freezing needs a rare ice-forming speck.",
+      "**Where ice and supercooled droplets mix, the ice grows and falls as snow.** Most mid-latitude rain, even in summer, starts as snow high in the cloud.",
+      "**A smooth, stationary lens cloud over a ridge marks a standing wave** in stable air, with severe turbulence downwind.",
+      "**The lee of a range is a rain shadow.** Fronts bring their high cloud on time, but much of the rain is wrung out on the windward climb."
+    ]
   }
 }

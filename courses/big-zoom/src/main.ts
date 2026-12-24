@@ -9,6 +9,7 @@ import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import { makeBanner } from './banner';
 import type { CourseRelease } from 'didactics/release';
 import course from '../course.json';
@@ -30,6 +31,8 @@ defineCourse({
     el('p', {}, 'Zoom the P950 out to 2000 mm and your frame narrows to about one degree of sky: tight enough for a cratered Moon, a rising Moon, or Jupiter flanked by its four bright moons. Over four night-sky lessons, you take that camera outside and remake the observations that changed astronomy, including Galileo’s mountains on the Moon and moons of Jupiter, the Moon illusion argued over since Ptolemy, and star trails capturing Earth’s spin.'),
     el('p', {}, 'These lessons link Out of Auto with Astronomy, building on ', photo('shutter', 'Shutter speed, and everything that moves'), ' and ', photo('lens', 'The lens: 24 mm to 2000 mm'), ' from the camera side, plus ', astro('shadows', 'Two shadows'), ' and ', astro('falling', 'The falling Moon'), ' from Astronomy. You will need a tripod for most of the shooting.')),
   figures: FIGURES,
+  // The field guide's drawn plates (src/plates.ts).
+  fieldGuide: { plates: PLATES },
   prose,
   lesson: { of: () => 4 },
   save: { units: 'metric', fixedUnits: true },

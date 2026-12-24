@@ -200,5 +200,18 @@
       "title": "Why sea level is falling at Neah Bay",
       "text": "Global oceans are rising, yet Neah Bay's tide gauge shows the water dropping relative to the shore because the locked Cascadia subduction zone is slowly buckling the northwestern Olympic Peninsula upward faster than the sea rises. That steady uplift stores elastic strain that is expected to be released, dropping the coast, in the next great Cascadia earthquake."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "rulers"
+    },
+    "title": "Shore rulers for sea level",
+    "keep": [
+      "**Measure old line against new line on one rock.** Spray, shade and slope set a band's height by the same offset before and after an earthquake, so the gap between the dead band's top and the new one is the uplift.",
+      "**Read top edges, not bottom ones.** Drying fixes a band's upper edge; predators and competitors move its lower edge without any change in sea level.",
+      "**Barnacle tops track mean higher high water**, about 2.6 meters above mean lower low water on Washington's outer coast; one reading is good to about 15 centimeters.",
+      "**In marsh mud, foraminifera and diatoms give the height** of a buried slice, often within 10 to 30 centimeters."
+    ]
   }
 }

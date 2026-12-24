@@ -175,5 +175,16 @@
       "text": "Around Cascade peaks like Mount Rainier, thin windblown blankets of volcanic ash (**tephra**) from dated regional eruptions (such as Mount St. Helens ash from about 1480 and 1800, where it reached the mountain) coat older moraines while lying absent from surfaces uncovered later. Spotting or missing a known ash layer gives glaciologists an immediate before-or-after check on tree-ring dates."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "ledger",
+    "options": {},
+    "title": "From a ring count to a moraine date",
+    "keep": [
+      "**Raw ring counts make a moraine look too young.** Missing rings, a core that misses the pith and the years to reach coring height all hide years of a tree's age.",
+      "**Cross-dating catches missing and false rings** that simple counting misses, since the wide and narrow pattern falls out of step with the master series.",
+      "**Calibrate the wait before seedlings locally**, on ground the ice left at known dates; it ranges from a few years to decades.",
+      "**Lichens date boulders above timberline**, read from the largest crustose lichen on a local growth curve, to about 10 to 20 percent."
+    ]
+  }
 }

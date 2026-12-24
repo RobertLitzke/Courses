@@ -262,5 +262,18 @@
       "title": "LZ",
       "text": "LUX-ZEPLIN, LZ for short, sits 1,478 meters down at the Sanford Underground Research Facility in Lead, South Dakota, in what was the Homestake gold mine. The same mine held Raymond Davis's tank of cleaning fluid that caught neutrinos from the Sun, in Astronomy's *What makes the Sun shine?*"
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "ledger"
+    },
+    "title": "Dark matter and MOND, scored",
+    "keep": [
+      "**Score rival programs by their risky predictions.** MOND foresaw how faint galaxies rotate and dark matter foresaw the afterglow's high third peak, so neither is refuted outright.",
+      "**An empty search counts only if the theory promised a find.** A Vulcan doing its job had to be visible; dark matter acts by mass alone, so failed particle searches weigh little against it.",
+      "**A live test rests on a whole bundle.** The wide-binary test of MOND turns on the galaxy's pull, hidden third stars and Gaia's errors as well as on the law.",
+      "**No rule says when to give up a rescue.** Ask whether it predicts new facts that are then checked, and how risky the checks were."
+    ]
   }
 }

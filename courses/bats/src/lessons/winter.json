@@ -111,5 +111,18 @@
     "name": {"kind": "technical", "title": "Two names", "text": "The fungus was first named *Geomyces destructans* in 2009. When its family tree was studied more closely it was moved, in 2013, to the genus *Pseudogymnoascus*, so older papers use the first name."},
     "cryan": {"kind": "technical", "title": "Water and wings", "text": "Paul Cryan of the US Geological Survey and colleagues proposed in 2010 that the damage to the wing disturbs the bat's control of water and salts. Later studies found infected bats lose more water by evaporation and burn fat faster even while torpid, which fits that idea."},
     "jump": {"kind": "digression", "title": "A long jump", "text": "Bats do not normally travel from the Midwest to the Cascades. Genetic studies of the fungus from Washington found it closest to strains from the eastern United States, which is why people moving between caves, or goods moving across the country, are suspected, though the route has never been traced."}
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "torpor-still"
+    },
+    "title": "Torpor",
+    "keep": [
+      "**In torpor a bat cools to a degree or two above the air around it.** Its heart slows from a few hundred beats a minute to ten or twenty.",
+      "**Waking costs far more than torpor.** A little brown bat uses about 1.6 mg of fat for a day of torpor and about 108 mg for one waking, out of a winter store of about 2 g.",
+      "**Healthy bats hibernate at about 2 to 7 °C.** Near freezing a bat must burn fuel to stay above it, and warmer caves make every day of torpor dearer.",
+      "**White-nose syndrome kills by waking bats.** Infected bats rouse every three or four days instead of every two weeks or so, and run out of fat."
+    ]
   }
 }

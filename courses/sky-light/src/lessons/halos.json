@@ -264,5 +264,54 @@
       "title": "The critical angle",
       "text": "Light leaving a material of refractive index n for air can do so only if it meets the face less than a critical angle from straight on, where the sine of that angle is 1 ÷ n. For ice, with n about 1.31, that is about 50°; for water about 49°, for glass about 42°."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "head": "what you see, and what makes it",
+      "rows": [
+        {
+          "color": "ice",
+          "name": "22° halo",
+          "note": "a ring a spread hand from the Sun, red inside; tumbling ice crystals"
+        },
+        {
+          "color": "ice",
+          "name": "Sundogs",
+          "note": "level with the Sun, 22° out with it on the horizon and farther as it climbs; flat plates; none above 61°"
+        },
+        {
+          "color": "ice",
+          "name": "46° halo",
+          "note": "a fainter, rarer ring; the 90° prism of tumbling crystals"
+        },
+        {
+          "color": "ice",
+          "name": "Circumzenithal arc",
+          "note": "high, round the zenith, red toward the Sun; flat plates, Sun below 32°"
+        },
+        {
+          "color": "ice",
+          "name": "Circumhorizontal arc",
+          "note": "a long band low in the sky; flat plates, Sun above 58°"
+        },
+        {
+          "color": "sun",
+          "name": "Sun pillar",
+          "note": "a column over a low Sun, in its color; light reflected off rocking plates"
+        },
+        {
+          "color": "water",
+          "name": "Corona",
+          "note": "a few degrees across, hugging the Moon, red outside; small water droplets"
+        }
+      ]
+    },
+    "title": "Halos and what makes them",
+    "keep": [
+      "**Hide the Sun behind your hand, a post or a building before looking for halos near it**, and never look at it through binoculars or a camera's viewfinder.",
+      "**How the crystals fall decides the halo.** Tumbling crystals make rings round the Sun; plates falling face down send light only to fixed places such as the sundogs.",
+      "**The circumzenithal and circumhorizontal arcs never show together.** One needs the Sun below 32° and the other above 58°; total internal reflection traps the light outside those heights."
+    ]
   }
 }

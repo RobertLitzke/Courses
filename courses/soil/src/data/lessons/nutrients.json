@@ -99,5 +99,18 @@
     "ph": { "kind": "technical", "title": "The pH scale", "text": "**pH** measures the concentration of hydrogen ions (H+) in a solution on a logarithmic scale from 0 to 14, where 7.0 is neutral, values below 7.0 are acidic, and values above 7.0 are alkaline (basic). Because the scale is logarithmic, each whole-number step represents a tenfold change in acidity: a soil at pH 5.0 has ten times as many active hydrogen ions in solution as a soil at pH 6.0, and a hundred times as many as one at pH 7.0. Most mineral garden soils fall between pH 4.5 and 8.5." },
     "buffer": { "kind": "technical", "title": "Soil buffering", "text": "Soils resist changes in pH because the huge reserve of hydrogen and aluminium ions held on clay and humus surfaces (reserve acidity) steps in to replace the dissolved hydrogen ions neutralized by lime. Because clay-rich and organic soils have a high cation exchange capacity, they are strongly **buffered** and require several times more limestone than a sandy soil to raise their pH by the same amount. Professional soil labs run a buffer-pH test to calculate the exact limestone dose your specific soil texture requires." },
     "blossom-end-rot": { "kind": "technical", "title": "Why blossom-end rot is rarely a soil calcium shortage", "text": "Calcium travels up the plant inside its water-conducting xylem vessels, pulled along by water evaporating from the leaves (transpiration). Because bulky fruits like tomatoes evaporate very little water compared to leaves, erratic watering or root damage starves the fast-growing fruit tip of calcium even when the soil is rich in it. Mulching beds to keep moisture steady prevents blossom-end rot far better than scattering crushed eggshells or extra calcium onto the soil." }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "leaf"
+    },
+    "title": "Nutrients, pH and leaf signs",
+    "keep": [
+      "**Nitrogen, phosphorus and potassium are the big three.** Nitrogen builds leaves and proteins, phosphorus roots, flowers and seeds, and potassium regulates water in cells.",
+      "**Most vegetables want pH 6.0 to 7.0.** Ground limestone raises pH and elemental sulfur lowers it, both slowly and best after a soil test.",
+      "**Old leaves first means a mobile nutrient.** Shortages of nitrogen, phosphorus, potassium and magnesium show low on the plant; iron and calcium shortages show on new growth.",
+      "**Check roots, water and pH before feeding.** Cold, waterlogged, compacted or diseased roots yellow the leaves just as hunger does."
+    ]
   }
 }

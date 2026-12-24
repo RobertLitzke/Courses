@@ -10,6 +10,7 @@ import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import type { CourseRelease } from 'didactics/release';
 import course from '../course.json';
 
@@ -30,6 +31,8 @@ defineCourse({
     el('p', {},
       'Expect references back to three earlier lessons: Botany’s ', lessonLink('botany', 'rings', 'Rings that tell time'), ' (cambium, early and late wood, and cross-dating) and Geology’s ', lessonLink('geology', 'erratics', 'Boulders where they don’t belong'), ' (glacier advances and moraines) and ', lessonLink('geology', 'faults', 'Why faults snap'), ' (locked faults and the San Andreas).')),
   figures: FIGURES,
+  // The field guide's drawn plates (src/plates.ts).
+  fieldGuide: { plates: PLATES },
   prose,
   lesson: { of: () => LESSONS.length },
   save: { units: 'metric' },

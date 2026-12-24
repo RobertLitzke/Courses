@@ -274,5 +274,23 @@
       "title": "Grading an eclipse's darkness",
       "text": "Astronomers score total lunar eclipses on the five-step Danjon scale, from L = 4 (bright copper-orange with a bluish rim) down to L = 0 (very dark, almost invisible at mid-eclipse). Major tropical volcanic eruptions inject reflective sulfate aerosols into the stratosphere that dim refracted sunlight, pushing post-Pinatubo eclipses like December 1992 down to about L = 0."
     }
+  },
+  "plate": {
+    "draw": "spectrum",
+    "options": {
+      "source": "through",
+      "heights": [
+        60,
+        10,
+        0
+      ]
+    },
+    "title": "What crosses the air at sunset",
+    "keep": [
+      "**A low Sun's light takes the long way.** On the horizon it crosses about 38 air masses, which leaves about a quarter of the red and almost none of the blue.",
+      "**Refraction lifts the horizon Sun about 0.57°**, more than its own width, and squashes it top to bottom.",
+      "**The green flash is the top of the Sun's green image**, lifted above the red by the air, in the last second over a flat horizon.",
+      "**Never look at the Sun through binoculars, a telescope or a camera viewfinder before it has fully set**; glance with the naked eye only at the last thin red sliver."
+    ]
   }
 }

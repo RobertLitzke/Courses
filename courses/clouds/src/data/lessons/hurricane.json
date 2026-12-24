@@ -277,5 +277,18 @@
       "title": "The Columbus Day storm",
       "text": "On 12 October 1962 the remains of Typhoon Freda, re-formed as a winter low, ran up the coast from northern California to British Columbia. Gusts reached 230 km/h at Cape Blanco in Oregon, 46 people died, and more timber was blown down than Oregon and Washington cut in a year."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "figure": "hurricaneBelt"
+    },
+    "title": "Where hurricanes form",
+    "keep": [
+      "**A hurricane runs on a sea warmer than about 26 °C.** Air spiraling in gains heat and vapor, and the heat released in its rain deepens the low and drives the wind harder.",
+      "**The eye is calm because air sinks there.** Crossing it, the eyewall's worst wind drops to calm, then returns from the opposite direction.",
+      "**None form right at the equator**, since the Earth's turn starts the spin; wind shear, cold water, dry air and land kill them.",
+      "**Storm surge kills more people than the wind.** The sea piled against the coast rises highest over a wide, shallow shelf."
+    ]
   }
 }

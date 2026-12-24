@@ -252,5 +252,18 @@
       "title": "Saprolite",
       "text": "Named from the Greek for \"rotten rock,\" saprolite preserves the original rock's fabric, quartz veins, and joints intact even after leaching has removed much of its mass and softened it enough to cut with a shovel. Civil engineers treat saprolite as an awkward borderline material somewhere between soil and bedrock."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "attacks"
+    },
+    "title": "How rock weathers",
+    "keep": [
+      "**Physical weathering breaks rock without changing its minerals**: frost, roots, growing salt and the unloading of buried rock; chemical weathering turns the minerals into new ones.",
+      "**Acid water attacks three ways.** Dissolution carries calcite away whole, hydrolysis turns feldspar into clay, and oxidation rusts the iron in biotite and olivine.",
+      "**Buried rock rots faster than a headstone**, because roots and microbes push soil air's carbon dioxide commonly 10 to 100 times above open air.",
+      "**Granite rots to grus from its joints inward.** Biotite fails first, then feldspar, while quartz stays; the rounded corestones left inside erosion exposes as tors."
+    ]
   }
 }

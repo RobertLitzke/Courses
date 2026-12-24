@@ -30,7 +30,7 @@ export const REGIONS: Record<Texture, [number, number][]> = {
 };
 
 /** Where each class's name sits, as a mix; read off the USDA triangle. Sand's own corner is too small for its name. */
-const NAME_AT: Record<Texture, [number, number, string?]> = {
+export const NAME_AT: Record<Texture, [number, number, string?]> = {
   'sand': [92, 3, ''],
   'loamy sand': [79.5, 5, 'loamy\nsand'],
   'sandy loam': [60, 9.5, 'sandy\nloam'],
@@ -46,7 +46,7 @@ const NAME_AT: Record<Texture, [number, number, string?]> = {
 };
 
 /** Each class in the colors of its own grains, mixed in their shares and paled for words. */
-const FILL = Object.fromEntries(TEXTURES.map((c) => {
+export const FILL = Object.fromEntries(TEXTURES.map((c) => {
   const pts = REGIONS[c];
   const sand = pts.reduce((a, p) => a + p[0], 0) / pts.length / 100;
   const clay = pts.reduce((a, p) => a + p[1], 0) / pts.length / 100;
@@ -57,7 +57,7 @@ const FILL = Object.fromEntries(TEXTURES.map((c) => {
 })) as Record<Texture, string>;
 
 /** Where a mix lies in a triangle with sides `L`, sand's corner at (x0, yb), clay's at the top. */
-const placer = (x0: number, yb: number, L: number) => (sand: number, clay: number): [number, number] =>
+export const placer = (x0: number, yb: number, L: number) => (sand: number, clay: number): [number, number] =>
   [x0 + ((100 - sand - clay) * L + clay * (L / 2)) / 100, yb - (clay * L * Math.sqrt(3)) / 200];
 
 /** A mix from the heights of the three layers in a settled jar, in whole percent. */

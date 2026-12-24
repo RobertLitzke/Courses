@@ -245,5 +245,15 @@
       "title": "Repairs for old evidence",
       "text": "One repair asks how likely the fact would have seemed if you had not known it; another counts the discovery that the theory implies the fact as the new evidence. Both are argued over."
     }
+  },
+  "plate": {
+    "draw": "searches",
+    "title": "Searching for Vulcan",
+    "keep": [
+      "**A rescue is ad hoc when its only evidence is the failure it was invented to explain**; it is acceptable if it can be tested on its own.",
+      "**A research programme is progressive while its changes predict new facts that are found**, and degenerating while it only patches after each failure.",
+      "**A search that finds nothing tells against a hypothesis when the thing should have been seen**, as each eclipse told against a Vulcan big enough to matter.",
+      "**A hit counts for a lot only if it was unlikely without the theory**, so Pluto, found within a few degrees of a vague prediction, proved little."
+    ]
   }
 }

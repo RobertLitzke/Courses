@@ -290,5 +290,18 @@
       "title": "Vancouver, 1972",
       "text": "On 5 April 1972 a tornado crossed the Columbia from Oregon and ran some 15 kilometres through Vancouver, Washington, destroying a school, a bowling alley and a supermarket. Six people died and some three hundred were hurt: still the deadliest tornado in the Pacific Northwest’s records."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "figure": "supercell"
+    },
+    "title": "The supercell and its tornado",
+    "keep": [
+      "**A tornado is a spinning column reaching from a storm's cloud to the ground.** Not every whirl is one.",
+      "**Look under the rain-free base at the back of a supercell.** The wall cloud hangs there, and on radar a hook marks the rotating updraft; only about one supercell in four makes a tornado.",
+      "**Shear rolls the air, the updraft stands it up, stretching speeds it.** Halving a spinning column's width doubles its speed.",
+      "**Tornadoes are rated EF0 to EF5 by the damage they do.**"
+    ]
   }
 }

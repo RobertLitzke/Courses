@@ -12,7 +12,7 @@ import { LOOK } from './look';
 import { f1, layer } from './pieces';
 
 /** Each material's color in the bin: browns in browns, greens in greens. */
-const HUE: Record<Material, string> = {
+export const HUE: Record<Material, string> = {
   leaves: '#a0652d', straw: '#dbbc68', chips: '#c49a6c', cardboard: '#b89a74',
   grass: '#6fa040', scraps: '#8db04a', manure: '#5b4a2e', coffee: '#3d2a1c',
 };

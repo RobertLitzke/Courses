@@ -261,5 +261,36 @@
       "title": "Mid-grey and the grey card",
       "text": "Photographers have long carried a card printed a standard mid-grey that reflects 18 per cent of the light falling on it, and metered off it instead of the scene, so that a white bird or a black one could not fool the reading. Camera meters are in fact calibrated a little darker than the card, closer to 12 or 13 per cent, a long-running source of argument. Either way the idea is the same: the meter aims for a middling tone and knows nothing of what it is looking at."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "wedge",
+      "from": -3,
+      "to": 3,
+      "compensation": true,
+      "marks": [
+        {
+          "at": 0,
+          "row": 1,
+          "label": "the meter's gray",
+          "note": "weathered wood, green grass"
+        },
+        {
+          "at": 1,
+          "to": 2,
+          "row": 0,
+          "label": "snow in sun",
+          "note": "dial +1 to +2"
+        }
+      ]
+    },
+    "title": "Stops and the meter",
+    "keep": [
+      "**A stop doubles or halves the light.** The f-numbers 2.8, 4, 5.6 and 8 are a stop apart, and so are 1/500 s and 1/250 s, and ISO 400 and 800.",
+      "**The meter makes every scene mid-gray.** Correct it with exposure compensation, +1 to +2 stops for snow in sun and about −1 for a dark animal filling the frame.",
+      "**Reach the right edge of the histogram, not past it.** A pile against the right edge is clipped white, detail lost for good, except a highlight you do not need, such as the sun.",
+      "**The letter modes hand back dials.** In A you set the aperture, in S the shutter speed and in M everything; in P you shift the camera's pair."
+    ]
   }
 }

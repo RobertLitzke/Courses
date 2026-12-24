@@ -228,5 +228,15 @@
       "title": "The error bars",
       "text": "The 1920 report gave probable errors, the range within which half of repeated measurements would be expected to fall, which is about two-thirds of a standard error; the figure shows standard errors. The report gave no error for the astrographic set, and the figure uses the spread of its results from plate to plate, as Earman and Glymour did. The Príncipe plates are lost and could not be remeasured."
     }
+  },
+  "plate": {
+    "draw": "measure",
+    "title": "The 1919 eclipse plates",
+    "keep": [
+      "**A risky prediction is one that could plainly fail.** General relativity fixed 1.75 seconds of arc in advance, against 0.87 for Newtonian light and none at all.",
+      "**Surviving a test corroborates a theory but never proves it**; it is kept only until it fails.",
+      "**One agreement can be an accident.** Adams's 1925 redshift of Sirius B matched the prediction but was contaminated; the true value was about four times larger.",
+      "**A known fact counts if the theory was not built to fit it**, as Mercury's 43 seconds of arc a century came out of general relativity with nothing chosen to produce them."
+    ]
   }
 }

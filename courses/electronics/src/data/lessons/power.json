@@ -281,5 +281,18 @@
       "title": "Jacobi's maximum power theorem",
       "text": "The Prussian mathematician and engineer Moritz von Jacobi published the maximum power transfer theorem around 1840 while designing battery-powered electromagnetic motors in Saint Petersburg. Matching the load to the source's internal resistance wastes half the energy inside the source, and for a while some engineers took this to mean a generator could never be more than 50% efficient. Edison's dynamos ran far better because he gave them a very low internal resistance and did not match the load at all."
     }
+  },
+  "plate": {
+    "draw": "circuit",
+    "options": {
+      "circuit": "fuse"
+    },
+    "title": "Power, watt-hours and fuses",
+    "keep": [
+      "**Power is P = V × I = I² × R = V² / R.** Double the voltage across a resistor and its heat goes up four times, so run parts at half their rating or less.",
+      "**Watt-hours are volts × amp-hours.** Compare batteries in watt-hours, never in amp-hours alone.",
+      "**A cable loses I² × R as heat.** Count its length there and back, and aim to lose no more than 3% of the supply voltage.",
+      "**A fuse protects the wire.** Rate it above the load's running current and at or below the cable's ampacity, and fit it as close to the battery's + terminal as you can."
+    ]
   }
 }

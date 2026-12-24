@@ -161,5 +161,18 @@
     "maxim": {"kind": "digression", "title": "Maxim's idea", "text": "Hiram Maxim, the inventor of the machine gun, published his idea in 1912, months after the *Titanic* sank. He thought bats sensed the echo of their wingbeats, at about 15 beats a second, far below what we hear, and proposed ships send out powerful low sounds to detect icebergs."},
     "dijkgraaf": {"kind": "digression", "title": "Dijkgraaf's ticks", "text": "In the Netherlands, cut off from American journals during the Second World War, Sven Dijkgraaf noticed that a flying bat opens and shuts its mouth, and that with a quiet room and young ears he could just hear faint ticks. Taping the mouth shut made the bats collide, and he reached the same answer as Griffin by 1943."},
     "rousettus": {"kind": "technical", "title": "Tongue clicks", "text": "Rousette fruit bats, such as the Egyptian fruit bat, click their tongues in pairs. The clicks are brief and broad, and good enough for finding their way in a dark cave, though not for catching insects."}
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "dark-echo"
+    },
+    "title": "Echolocation",
+    "keep": [
+      "**A bat finds its way by echolocation.** It calls, and a little of the sound bounces off anything in the way and comes back to it as an echo.",
+      "**Echolocation needs both voice and ears.** Bats with stopped ears, or with their mouths tied shut, hit wires that other bats avoid.",
+      "**Bat calls are mostly ultrasound,** above about 20 kHz, the top of a young person's hearing.",
+      "**Bats are not blind.** Insect-eating bats use dusk light and landmarks, and most big Old World fruit bats find their way by sight and smell."
+    ]
   }
 }

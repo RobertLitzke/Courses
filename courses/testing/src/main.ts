@@ -10,6 +10,7 @@ import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import type { CourseRelease } from 'didactics/release';
 import course from '../course.json';
 
@@ -28,6 +29,7 @@ defineCourse({
     el('p', {}, 'Joining ', el('a', { href: '../philosophy/' }, 'Philosophy'), ' and ', el('a', { href: '../astronomy/' }, 'Astronomy'), ', the course assumes three prior lessons: Philosophy’s ', el('em', {}, 'Why do you expect the sun to rise tomorrow?'), ' (Hume and induction), plus Astronomy’s ', el('em', {}, 'A planet found with a pen'), ' and ', el('em', {}, 'The Sun bends starlight'), '. Read those first, or circle back whenever a lesson calls on them.')),
   figures: FIGURES,
   prose,
+  fieldGuide: { plates: PLATES },
   lesson: { of: () => LESSONS.length },
   save: { units: 'metric', fixedUnits: true },
   photos: {

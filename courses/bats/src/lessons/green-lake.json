@@ -97,5 +97,47 @@
     "mirror": {"kind": "technical", "title": "An acoustic mirror", "text": "In the Netherlands in the 1990s, Arjan Boonman and colleagues found that Daubenton's bats, which hunt low over water as Yuma myotis do, hunted less over water covered with duckweed, which scatters echoes back. Bats take any smooth, flat surface for water: in 2010 Stefan Greif and Björn Siemers found that young bats that had never met a pond tried to drink from smooth plates of metal or plastic."},
     "emerge": {"kind": "technical", "title": "Light and leaving the roost", "text": "The idea comes from comparisons of many bat species by Gareth Jones and Jens Rydell in the 1990s: bats that fly fast and hunt in the open leave earlier in the evening than slow bats that hunt close to cover. Feeding on the dusk swarm of insects pulls the other way, and each species settles somewhere between."},
     "thousand": {"kind": "digression", "title": "A thousand an hour", "text": "Griffin, Fred Webster and Charles Michael published the room experiments in 1960. Bats gained weight fast enough while hunting fruit flies to show they were catching up to fifteen a minute, and against mosquitoes one bat reached a peak rate of ten in a minute and a half. Extrapolated to a straight hour of hunting, rates like those gave the famous round number of a thousand an hour."}
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "timeline",
+      "title": "Minutes after sunset",
+      "spacing": "time",
+      "events": [
+        {
+          "at": 0,
+          "label": "Sunset",
+          "when": "0"
+        },
+        {
+          "at": 0,
+          "to": 15,
+          "label": "Swallows and swifts over the water",
+          "when": "0 to 15"
+        },
+        {
+          "at": 15,
+          "to": 25,
+          "label": "Big brown and silver-haired bats, high along the trees",
+          "when": "15 to 25",
+          "color": "call"
+        },
+        {
+          "at": 30,
+          "label": "Myotis drop to skim the water",
+          "when": "about 30",
+          "color": "call",
+          "bold": true
+        }
+      ]
+    },
+    "title": "Dusk over a lake",
+    "keep": [
+      "**Bats come out in shifts.** Big brown and silver-haired bats fly high 15 to 25 minutes after sunset, and the water-skimming Myotis come about half an hour after.",
+      "**The high flyers call low and the skimmers high.** Big brown and silver-haired bats call near 25 to 28 kHz; Yuma myotis end near 50 kHz and little brown near 40.",
+      "**Lake bats eat mostly midges and caddisflies,** and mosquitoes are only a minor item.",
+      "**The season peaks in late July and August,** when June's pups hunt beside their mothers; bats fly from about April to October."
+    ]
   }
 }

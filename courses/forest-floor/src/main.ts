@@ -10,6 +10,7 @@ import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { LESSONS } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import type { CourseRelease } from 'didactics/release';
 import course from '../course.json';
 
@@ -29,6 +30,8 @@ defineCourse({
     el('p', {}, 'Dirt tells you to feed a garden bed with compost and mulch; Fungi explains how a fungus digests wood. These four lessons connect the two courses right in the garden, following what white rot and brown rot leave in the soil, who actually works inside a compost heap, why fresh wood chips appear to tie up nitrogen before giving it back, and where the dark, lasting part of good soil comes from.'),
     el('p', {}, 'It builds directly on four earlier lessons: ', elsewhere('soil', 'food-web', 'The living soil'), ' and ', elsewhere('soil', 'organic-matter', 'Organic matter and compost'), ' from Dirt, plus ', elsewhere('fungi', 'tips', 'Eating from the outside'), ' and ', elsewhere('fungi', 'rot', 'The gap in the coal'), ' from Fungi. Nothing here is advice on foraging or eating wild fungi.')),
   figures: FIGURES,
+  // The field guide's drawn plates (src/plates.ts).
+  fieldGuide: { plates: PLATES },
   prose,
   save: { units: 'metric' },
   photos: {

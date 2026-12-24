@@ -32,7 +32,7 @@ export const attacksStill = () => {
     svg('rect', { x: 20, y: 82, width: 54, height: 40, rx: 3, fill: '#fffaf0', 'fill-opacity': 0.4, stroke: ink, 'stroke-width': 1, 'stroke-dasharray': '3 3' }),
     svg('path', { d: 'M36,91l22,-2l7,10l-4,12l-20,3l-9,-9Z', fill: '#fffaf0', stroke: ink, 'stroke-width': 1.3 }), off(70, 102), ...ions(94, 92, 6),
     // Feldspar: the same block, turned to sheets of clay from its cracks.
-    ...col(200, 'Hydrolysis', 'feldspar', COL.clay, ['potassium, sodium,', 'calcium'], ['clay']),
+    ...col(200, 'Hydrolysis', 'feldspar', COL.clay, ['potassium,', 'sodium, calcium'], ['clay']),
     svg('rect', { x: 152, y: 82, width: 54, height: 40, rx: 3, fill: COL.feldspar }), ...[88, 97, 106, 115].map((y, i) => svg('path', { d: `M${152 + (i % 2) * 5},${y}h${49 - (i % 2) * 6}`, stroke: '#8f3d1f', 'stroke-width': 3.4, 'stroke-linecap': 'round' })),
     svg('rect', { x: 152, y: 82, width: 54, height: 40, rx: 3, fill: 'none', stroke: ink, 'stroke-width': 1.3 }), off(209, 102), ...ions(232, 94, 4),
     // Biotite: rust from its edges, pushing its leaves apart.

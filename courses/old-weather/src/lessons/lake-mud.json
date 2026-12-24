@@ -210,5 +210,18 @@
       "title": "A complication in the tropics",
       "text": "In the tropics the heaviest rains are themselves light in oxygen-18, because big storms rain out much of their vapor. So a wet season can lower the δ18O of a lake twice over, through lighter rain and less evaporation. The two effects point the same way, which is part of why closed tropical lakes make good rain gauges."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "varve"
+    },
+    "title": "Varves",
+    "keep": [
+      "**A varve is one year of lake mud**, a pale summer layer and a dark winter layer. Varves survive only where nothing burrows on the bottom.",
+      "**Check a varve count against other clocks**: radiocarbon, the 1963 cesium-137 spike, dated ash layers and a second core.",
+      "**In a glacial lake a thick summer layer means a warm summer** with much melt, so those varves record temperature, not rain.",
+      "**A closed lake that dries keeps its heavy water**, so high δ18O in its mud marks the dry times."
+    ]
   }
 }

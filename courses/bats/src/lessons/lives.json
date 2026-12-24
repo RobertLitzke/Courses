@@ -96,5 +96,40 @@
     "stored": {"kind": "technical", "title": "Delayed fertilisation", "text": "Storing sperm through hibernation lets mating happen in autumn, when bats gather at caves and are fat, and pregnancy start in spring, timed so the pup is born when insects are plentiful. Some tropical and fruit bats instead delay the implantation or growth of the embryo after fertilisation."},
     "damped": {"kind": "technical", "title": "Sensors turned down", "text": "Among the parts found working weakly in bat cells are a protein called STING, which relays the alarm when stray DNA is detected inside a cell, and a sensor called NLRP3, which sets off a strong inflammatory response. Both findings come from studies of bat cells in dishes and a few species, so how far they explain whole bats is still open."},
     "count": {"kind": "technical", "title": "Allowing for numbers", "text": "Mollentze and Streicker's paper, in the Proceedings of the National Academy of Sciences in 2020, compared 415 viruses across groups of mammals and birds. The number of viruses that infect people in each group rose with the number of species in it and with how much those viruses had been studied, and bats lay where their numbers predicted."}
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "scale",
+      "title": "Longest known life, years",
+      "unit": "years",
+      "items": [
+        {
+          "label": "House mouse (lab)",
+          "value": 3,
+          "says": "2 to 3 years",
+          "color": "soft"
+        },
+        {
+          "label": "Little brown bat",
+          "value": 34,
+          "color": "bat"
+        },
+        {
+          "label": "Brandt's bat",
+          "value": 41,
+          "color": "bat",
+          "bold": true
+        }
+      ],
+      "note": "A Brandt's bat weighs 7 g, a house mouse about three times as much."
+    },
+    "title": "Long lives, slow births",
+    "keep": [
+      "**Bats live far longer than their size predicts,** on average about three and a half times as long as ground mammals of the same size.",
+      "**Most bats raise one pup a year,** so a colony that loses most of its members takes decades to rebuild.",
+      "**A colony that can add at most a tenth a year dies out** if something new kills more than a tenth of it every year.",
+      "**Never touch a bat with bare hands.** Fewer than 1 in 100 wild bats carries rabies, but a bat you can pick up is much more likely to be sick, and its bite can be too small to notice."
+    ]
   }
 }

@@ -242,5 +242,23 @@
       "title": "Why the dates are argued over",
       "text": "Every proxy has caveats: horses can drink snowmelt-fed rivers originating far away, volcanic glass hydrates gradually over millennia, and neighboring ranges east of the Cascades also rose over the same span. Even where a 2-kilometer range creates a clear isotopic shift, translating per mil precisely back into elevation remains an estimate."
     }
+  },
+  "plate": {
+    "draw": "profiles",
+    "options": {
+      "rains": [
+        400,
+        650,
+        1000
+      ],
+      "foot": "a rough gauge, good to about ±150 mm of rain"
+    },
+    "title": "Soil carbonate as a rain gauge",
+    "keep": [
+      "**Carbonate sits deeper the wetter the climate.** About 40 cm down means about 400 mm of rain a year, a meter down about 650 mm; above about 900 to 1,000 mm it is washed out.",
+      "**Heavy water rains out first.** Air that crosses a range loses oxygen-18 on the way up, so rain on the lee side is lighter.",
+      "**Compare both sides of a range.** Global cooling lowers δ18O on both flanks; a rising range lowers it mainly on the lee side.",
+      "**Ancient rainwater is kept in minerals and fossils**: clays from ash, soil carbonate, tooth enamel and volcanic glass."
+    ]
   }
 }

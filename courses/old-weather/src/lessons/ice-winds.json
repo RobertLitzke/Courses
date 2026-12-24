@@ -195,5 +195,18 @@
       "title": "Dating loess",
       "text": "Luminescence dating measures how long ago quartz or feldspar grains last saw sunlight. Underground, natural radiation slowly traps energy in crystal defects; laboratory heating or light releases that stored energy as a faint glow proportional to burial age, which suits wind-blown silt, bleached by sunlight as it blew."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "road-cut"
+    },
+    "title": "Loess and buried soils",
+    "keep": [
+      "**Loess is wind-laid silt.** It thins and fines downwind from its source, so mapping it shows which way the wind blew.",
+      "**Grain size tracks wind strength; thickness tracks supply.** Stronger winds carry coarser silt farther, and more silt thickens the sheet everywhere.",
+      "**A buried soil marks slower dustfall**, in a warmer time; pale loess and brown paleosols pair with glacial and interglacial swings.",
+      "**Ice-age air held far more dust**, from glacial rock flour, drier bare land and lower seas."
+    ]
   }
 }

@@ -262,5 +262,31 @@
       "title": "How fast dusk falls",
       "text": "On a clear evening the light on open ground falls from a few hundred lux at sunset to a few lux by the end of civil twilight, when the sun is six degrees below the horizon, about thirty minutes later at mid-latitudes. That is about seven stops in half an hour. Cloud, latitude and season stretch or squeeze the clock, so treat the four-minute stop as a rule of thumb."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "grain",
+      "counts": [
+        10000,
+        800,
+        50,
+        25
+      ],
+      "notes": [
+        "",
+        "ISO 100",
+        "ISO 1600",
+        ""
+      ],
+      "caption": "mid-gray pixels, and the spread of each count"
+    },
+    "title": "Photons and grain",
+    "keep": [
+      "**A count of N photons is out by about √N.** 100 photons are out by about 10, ten percent, and 10,000 by about 100, one percent.",
+      "**ISO amplifies the count without adding light.** At ISO 1600 a mid-gray pixel catches about 50 photons where ISO 100 catches 800, so the light sets the grain.",
+      "**Spend the light on sharpness first.** Grain can be softened afterward and blur cannot be undone, so let the ISO be what it has to be.",
+      "**Judge grain at the size it will be seen.** On a phone each dot averages about 36 pixels, which cuts the noise six times."
+    ]
   }
 }

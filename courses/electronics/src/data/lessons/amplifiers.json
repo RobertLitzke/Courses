@@ -226,5 +226,19 @@
       "title": "Susumu Tamura's Tube Screamer",
       "text": "Nisshin Onpa engineer Susumu Tamura designed the Ibanez TS-808 Tube Screamer around 1979 to mimic the gradual overdrive of a vacuum-tube guitar amplifier. Earlier distortion pedals like the MXR Distortion+ placed clipping diodes from the op-amp's output to ground, which chopped the signal peaks abruptly. Tamura put the two diodes in the op-amp's feedback loop instead, which rounds the peaks off more gently, and a high-pass filter in the gain network amplifies the bass less, so low notes stay tighter when the pedal clips."
     }
+  },
+  "plate": {
+    "draw": "circuit",
+    "options": {
+      "circuit": "common-emitter",
+      "show": "gain"
+    },
+    "title": "The common-emitter stage",
+    "keep": [
+      "**Bias the stage halfway on.** A divider holds the base, the emitter sits a diode drop below it, and the collector rests about halfway between the emitter and the supply.",
+      "**The gain is a little under Rc / Re, inverted.** It barely depends on β, as long as β is large.",
+      "**An emitter follower gains current, not voltage.** Its high input impedance and low output impedance make it a buffer.",
+      "**An op-amp with negative feedback gains 1 + Rf / Rg.** Two resistors fix the gain in place of the chip's huge open-loop gain."
+    ]
   }
 }

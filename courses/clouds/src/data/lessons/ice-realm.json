@@ -451,5 +451,66 @@
       "title": "A two-thousand-year-old forecast",
       "text": "Air molecules scatter short blue wavelengths of sunlight much more strongly than long red wavelengths. At sunrise or sunset, sunlight travels through a long path of lower atmosphere that strips away the blue light and leaves a red beam. In the mid-latitudes where weather moves west to east, a red morning sky means the low eastern sun is shining through clear air behind you to light up high frontal clouds advancing from the west; a red evening sky means the western sky is clearing as the sun sets. The rule appears in Matthew 16:2–3 and in Aristotle's *Meteorologica*."
     }
+  },
+  "plate": {
+    "draw": "sky",
+    "options": {
+      "rows": [
+        {
+          "sky": {
+            "genus": "cirrus"
+          },
+          "name": "Cirrus",
+          "lines": [
+            "spreading in from the",
+            "west: rain a day or",
+            "more away"
+          ]
+        },
+        {
+          "sky": {
+            "genus": "cirrostratus",
+            "sun": "halo"
+          },
+          "name": "Cirrostratus",
+          "lines": [
+            "a 22° halo, sharp",
+            "shadows: rain within",
+            "12 to 24 hours"
+          ]
+        },
+        {
+          "sky": {
+            "genus": "altostratus",
+            "sun": "dim",
+            "thick": 0.5
+          },
+          "name": "Altostratus",
+          "lines": [
+            "frosted-glass sun, no",
+            "shadows: rain within",
+            "a few hours"
+          ]
+        },
+        {
+          "sky": {
+            "genus": "nimbostratus",
+            "thick": 0.7
+          },
+          "name": "Nimbostratus",
+          "lines": [
+            "sun gone, base blurred",
+            "by rain: steady rain",
+            "has arrived"
+          ]
+        }
+      ]
+    },
+    "title": "A warm front's countdown",
+    "keep": [
+      "**A warm front builds its clouds from the top down**: cirrus, then cirrostratus, altostratus and nimbostratus.",
+      "**A 22° halo marks cirrostratus.** The ring sits about a spread hand from the sun at arm's length.",
+      "**Long contrails that spread mean moist air aloft**, often ahead of a front; short ones that vanish quickly mean dry high air and fair weather holding."
+    ]
   }
 }

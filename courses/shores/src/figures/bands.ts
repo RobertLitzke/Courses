@@ -124,7 +124,7 @@ export const LEVELS = [
 
 export const rulersStill = () => {
   const s = LOOK.still(W, 312);
-  const x0 = 104;
+  const x0 = 112;
   const X = (h: number) => x0 + ((h + 0.5) / 4.3) * (W - 14 - x0);
   const row = (i: number) => 76 + i * 28;
   const axisY = row(RULERS.length) - 8;

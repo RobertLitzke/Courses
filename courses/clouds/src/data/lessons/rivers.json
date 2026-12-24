@@ -303,5 +303,18 @@
       "title": "The Puget Sound convergence zone",
       "text": "First analyzed in detail by University of Washington meteorologists (including Clifford Mass) in the late 1970s and early 1980s, the **Puget Sound convergence zone (PSCZ)** forms on roughly 30 to 50 days a year—most frequently in spring and late autumn when post-frontal northwest winds are brisk and the lower atmosphere is unstable. Because the convergence band sits right over the northern Seattle–Everett corridor, it routinely creates dramatic weather divides where one town gets 15 cm of snow or a thunderstorm while commuters 15 km south drive on dry pavement."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "figure": "atmosphericRiver"
+    },
+    "title": "Atmospheric rivers",
+    "keep": [
+      "**Pacific Northwest rain comes from October to April**, when the North Pacific High retreats and the jet stream aims storms at the coast.",
+      "**An atmospheric river is a long, narrow plume of warm, wet subtropical air** running just ahead of a cold front; it brings the region's heaviest rain.",
+      "**Rain grows with wind and vapor on a windward slope.** Doubling either roughly doubles the rainfall rate, with a dry rain shadow across the crest.",
+      "**The snow level decides between snowpack and flood.** Above it the water is stored as snow; warm rain on an existing snowpack brings the worst winter floods."
+    ]
   }
 }

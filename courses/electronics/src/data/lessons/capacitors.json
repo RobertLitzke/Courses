@@ -284,5 +284,18 @@
       "text": "An aluminum electrolytic capacitor gets a huge capacitance in a small can by using a microscopic oxide layer grown electrochemically on etched aluminum foil as its insulator, with a wet chemical paste (the electrolyte) serving as the other contact. Reversing the voltage strips that oxide layer away by electrolysis, causing a short circuit and boiling the liquid paste into gas.",
       "glossary": "Electrolytic capacitor"
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "rc"
+    },
+    "title": "RC time and filters",
+    "keep": [
+      "**The time constant is τ = R × C, in seconds.** Through a resistor a capacitor reaches 63% of the supply in one τ and over 99% in five.",
+      "**A capacitor blocks steady voltage and passes changes.** A coupling capacitor joins stages that sit at different steady voltages.",
+      "**R then C to ground makes a low-pass filter.** C then R makes a high-pass, and either way the corner is at f = 1 / (2π × R × C).",
+      "**Every chip needs a decoupling capacitor.** Place it right across its power and ground pins, with the shortest tracks you can."
+    ]
   }
 }

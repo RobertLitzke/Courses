@@ -224,5 +224,50 @@
       "title": "Levels and bits",
       "text": "A JPEG stores 8 bits per colour, 256 levels from black to white. RAW files typically store 12 or 14 bits, 4096 or 16384 levels, spread over the sensor's linear counts (the P950's NRW files are 12-bit). Most of those levels sit in the highlights, since each stop down has half as many, which is why lifting deep shadows hard can still show banding and noise even in RAW."
     }
+  },
+  "plate": {
+    "draw": "card",
+    "options": {
+      "numbered": true,
+      "rows": [
+        [
+          "warm",
+          "White balance",
+          "First, since it changes every color after it."
+        ],
+        [
+          "light",
+          "Exposure",
+          "The subject as bright as it should be."
+        ],
+        [
+          "light",
+          "Highlights and shadows",
+          "Pull back the sky or water, open the shade."
+        ],
+        [
+          "subject",
+          "Crop",
+          "Level the horizon and clear the edges."
+        ],
+        [
+          "sensor",
+          "Noise reduction",
+          "Gently."
+        ],
+        [
+          "focus",
+          "Sharpening",
+          "Gently, after noise reduction."
+        ]
+      ]
+    },
+    "title": "The editing order",
+    "keep": [
+      "**A JPEG bakes in the camera's choices.** It keeps 256 levels per color and cuts off everything brighter than its white.",
+      "**A RAW file keeps about a stop above the JPEG's white.** A clipped JPEG highlight darkens only to flat gray, while RAW can often bring the detail back.",
+      "**Edit in a fixed order, gently.** White balance, exposure, highlights and shadows, crop, then noise reduction before sharpening.",
+      "**Keep the good ones in three copies.** Use two kinds of storage, one of them elsewhere, such as a cloud service."
+    ]
   }
 }

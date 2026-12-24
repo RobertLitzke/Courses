@@ -207,5 +207,94 @@
       "text": "The Wrightwood pines show the San Andreas ruptured during the winter of 1812–1813, matching the widely felt December 8 shock, while the December 21 earthquake is generally placed offshore near Santa Barbara. Details of the rupture path remain debated: in 2016, Julian Lozos used dynamic computer models to propose that the December 8 earthquake started on the nearby San Jacinto Fault and jumped across onto the San Andreas."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "cores",
+    "options": {
+      "cores": [
+        {
+          "label": "Regional master series",
+          "note": "off the fault, across the range",
+          "rings": [
+            14,
+            15,
+            6,
+            14,
+            15,
+            14,
+            15,
+            13,
+            14,
+            15
+          ],
+          "years": {
+            "4": "1812",
+            "5": "1813"
+          },
+          "marks": [
+            [
+              2,
+              2,
+              "drought",
+              "a dry year, narrow everywhere"
+            ]
+          ]
+        },
+        {
+          "label": "Tree a short walk off the fault",
+          "note": "grows on as before",
+          "rings": [
+            13,
+            14,
+            6,
+            15,
+            14,
+            15,
+            14,
+            14,
+            13,
+            15
+          ],
+          "years": {
+            "4": "1812",
+            "5": "1813"
+          }
+        },
+        {
+          "label": "Tree on the break",
+          "note": "roots torn, crown snapped",
+          "rings": [
+            14,
+            15,
+            6,
+            14,
+            15,
+            4,
+            3,
+            3,
+            4,
+            4
+          ],
+          "years": {
+            "5": "1813"
+          },
+          "marks": [
+            [
+              5,
+              9,
+              "quake",
+              "narrow from 1813"
+            ]
+          ]
+        }
+      ]
+    },
+    "title": "An earthquake in the rings",
+    "keep": [
+      "**A growth suppression is an abrupt, lasting drop in ring width.** Torn roots or a snapped crown starve the cambium, and the rings stay narrow until the tree recovers.",
+      "**A winter injury shows first in the next spring's ring.** A normal 1812 ring followed by narrow rings from 1813 puts the damage in the dormant season.",
+      "**Drought narrows every core; a fault only the trees on it.** Compare cores on the break with trees a short walk away and with the regional master series.",
+      "**A tilted conifer grows compression wood**, wide, dense, reddish bands on the lower side of the trunk, starting with the first ring after the tilt."
+    ]
+  }
 }

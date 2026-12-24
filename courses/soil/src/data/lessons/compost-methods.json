@@ -85,5 +85,18 @@
     "leafmould": { "kind": "digression", "title": "Choosing leaves for leaf mould", "text": "Thin leaves such as oak, beech, and hornbeam rot into fine leaf mould within a year or two, while thicker leaves such as sycamore and horse chestnut take longer. Tough evergreen leaves such as holly and laurel can take several years and are better shredded and added to the compost heap. Running a lawn mower over a pile of leaves before bagging them chops them into small pieces and mixes in a little grass, which noticeably speeds up the rotting." },
     "worms": { "kind": "technical", "title": "Compost worms and earthworms", "text": "Earthworms fall into three groups by where they live. Litter dwellers such as *Eisenia fetida* live in the top few centimetres of rotting leaves and manure, breed quickly, and tolerate crowding, which is why they suit a worm bin. Topsoil dwellers make shallow, branching burrows and feed on soil and the organic matter in it. Deep burrowers such as *Lumbricus terrestris* dig vertical burrows a metre or more deep and drag fallen leaves down from the surface, so they need undisturbed soil and starve in a bin." },
     "cress": { "kind": "technical", "title": "The cress germination test", "text": "Garden cress, *Lepidium sativum*, sprouts within a day or two and is sensitive to the ammonia, organic acids, and salts found in immature compost, so laboratories use it to measure compost maturity. In the laboratory version described by Zucconi and colleagues in 1981, seeds are germinated on a water extract of the compost and compared with seeds on pure water, and the result combines the share of seeds that sprouted with the length of their roots into a germination index. Compost that is rich in nutrients can slow cress slightly even when it is mature, because of its salts, so the home test is most useful for spotting compost that is clearly unready." }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "methods"
+    },
+    "title": "Ways to compost",
+    "keep": [
+      "**A hot heap peaks at 50 to 65 °C.** It warms, holds that heat for days or weeks, cools as the easy food runs out, then cures for one to two months.",
+      "**A hot heap needs size, water and air.** Build it in one go about 1 m across, as damp as a wrung-out sponge, and turn it when the core falls below about 45 °C or climbs above 70 °C.",
+      "**Only a properly hot heap kills weed seeds.** Cool heaps, leaf mold, worm bins and bokashi make good compost but leave seeds and diseases alive.",
+      "**Finished compost stays cool after turning and watering.** Cress sown in it should come up as well as in bought seed compost."
+    ]
   }
 }

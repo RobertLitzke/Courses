@@ -220,5 +220,29 @@
       "title": "Who noticed first?",
       "text": "The earliest surviving description of a pinhole image comes from the Chinese philosopher Mozi around 400 BC, who noted that the picture is upside down because light travels in straight lines. A century later Aristotle watched the crescent image of a partially eclipsed sun through the gaps between leaves. Ibn al-Haytham, working in Cairo, was the first to study the camera obscura with lamps and measured apertures, and to use it as a model of the eye."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "openings",
+      "stops": [
+        1,
+        1.4,
+        2,
+        2.8,
+        4,
+        5.6,
+        8,
+        11,
+        16
+      ]
+    },
+    "title": "The f-number series",
+    "keep": [
+      "**The f-number is focal length over opening width.** A 50 mm lens with a 25 mm opening is f/2, and so is a 400 mm lens with a 200 mm opening; both give the same brightness.",
+      "**Whole stops are powers of √2.** In the series 1, 1.4, 2, 2.8, 4, 5.6, 8, 11 and 16, each lets in half the light of the one before.",
+      "**ISO numbers come from film.** Doubling the number means twice as sensitive, as on ASA film; on a sensor it means amplification.",
+      "**A long exposure erases what moves.** On a tripod with a neutral density filter, a busy square empties of people."
+    ]
   }
 }

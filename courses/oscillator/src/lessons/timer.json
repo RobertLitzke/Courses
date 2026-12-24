@@ -283,5 +283,26 @@
       "title": "The Stylophone",
       "text": "Brian Jarvis invented the Stylophone in 1967, and London firm Dubreq put it into production in 1968. Marketed as a pocket toy, it sold millions and landed on records including David Bowie's *Space Oddity* in 1969."
     }
+  },
+  "plate": {
+    "draw": "scope",
+    "options": {
+      "r1": 1,
+      "r2": 10,
+      "legs": true,
+      "upWords": "fills",
+      "downWords": "drains",
+      "notes": [
+        "fills through R1 + R2 in 0.69 × (R1 + R2) × C",
+        "drains through R2 in 0.69 × R2 × C"
+      ]
+    },
+    "title": "The 555 astable",
+    "keep": [
+      "**The capacitor runs between a third and two thirds of the supply.** It fills through R1 and R2, drains through R2 into pin 7, and pin 3 flips at each level.",
+      "**Each leg takes 0.69 × R × C**, so the note is near 1.44 / ((R1 + 2 × R2) × C).",
+      "**The battery voltage cancels out of the pitch**, since the two levels are fixed thirds of whatever the supply is.",
+      "**Doubling R or C drops the pitch an octave**; a logarithmic pot gives equal travel for each octave."
+    ]
   }
 }

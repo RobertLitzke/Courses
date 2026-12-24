@@ -234,5 +234,19 @@
       "title": "Indigo and forced labor",
       "text": "In Bengal, British planters pressed peasants into growing indigo on poor terms and at a loss, and the peasants' refusal to sow it grew into the Indigo Revolt of 1859 to 1860. In South Carolina, indigo was a slave crop from the 1740s until the American Revolution ended the British bounty that had paid for it."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "source": "dyes",
+      "head": "the part used, the compound, its likely job"
+    },
+    "title": "Dye plants and their colors",
+    "keep": [
+      "**Plants store strong compounds as glycosides**, with a sugar attached, in the vacuole; an enzyme kept in another compartment cuts the sugar off when cells are crushed, chewed or rot.",
+      "**Madder's red is alizarin**, stored in the root as ruberythric acid; grinding, keeping, soaking or fermenting the root frees it, and an alum mordant binds it to cloth.",
+      "**Indigo leaves hold no blue.** Steeping in warm water frees indoxyl from colorless indican, and air joins pairs of it into blue indigotin; scalded leaves give no blue.",
+      "**An indigo vat undoes the air.** Alkaline and free of oxygen, it reduces indigotin to a soluble yellow form, and the dyed cloth turns blue again in air."
+    ]
   }
 }

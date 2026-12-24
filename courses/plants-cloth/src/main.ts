@@ -10,6 +10,7 @@ import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS, TRUNK } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import { emptySave, store } from './store';
 import type { CourseRelease } from 'didactics/release';
 import course from '../course.json';
@@ -32,6 +33,7 @@ defineCourse({
     el('p', {}, 'Four earlier lessons set the stage: Botany’s ', there('botany', 'cells', 'Boxes full of water'), ' (cell walls, vacuoles, osmosis, and turgor) and ', there('botany', 'phloem', 'The ring around the trunk'), ' (phloem and its sugar), alongside Fabric & Form’s ', there('textiles', 'string', 'Why did Neanderthals make string?'), ' and ', there('textiles', 'fibres', 'Why does wool itch and silk shine?'), '. A few later Fabric & Form lessons on dye and rayon get a mention where they help, though you do not need them first.')),
   figures: FIGURES,
   prose,
+  fieldGuide: { plates: PLATES },
   lesson: { of: () => TRUNK },
   save: { store, empty: emptySave },
   photos: {

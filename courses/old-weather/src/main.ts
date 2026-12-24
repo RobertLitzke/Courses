@@ -10,6 +10,7 @@ import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS, TRUNK } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import type { CourseRelease } from 'didactics/release';
 import course from '../course.json';
 
@@ -28,6 +29,8 @@ defineCourse({
     el('p', {},
       'Bridging Clouds and Geology, this short sequence assumes just one lesson from each: ', el('a', { href: '../clouds/#/lesson/local-sky' }, 'Local tricks: mountains, winter ice, and rare skies'), ' in Clouds (for rain shadows) and ', el('a', { href: '../geology/#/lesson/dunes' }, 'A desert turned to stone'), ' in Geology (for sorted sand and cross-beds). Everything else is explained as it comes up.')),
   figures: FIGURES,
+  // The field guide's drawn plates (src/plates.ts).
+  fieldGuide: { plates: PLATES },
   prose,
   // "Lesson 3 of 4".
   lesson: { of: () => TRUNK },

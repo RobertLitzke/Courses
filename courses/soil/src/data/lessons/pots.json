@@ -74,5 +74,18 @@
     "potmodel": { "kind": "technical", "title": "Modelling a drained pot", "text": "The figure gives each mix a pore space, a saturated layer height, and a curve for how quickly the mix holds less water above that layer, using the shape described by Brooks and Corey in 1964 for drying soils. The values are typical of a sieved garden loam, a peat or coir mix, and a bark and grit mix. Real mixes vary with their particle sizes and with how firmly they are packed, so a particular bag may hold its perched layer a centimetre or two higher or lower." },
     "peat": { "kind": "digression", "title": "Peat bogs and carbon", "text": "Peat forms in waterlogged bogs, where dead mosses and sedges rot so slowly that they pile up at around a millimetre a year. Peatlands cover only about 3 percent of the world's land, yet they store more carbon than all of the world's forests combined. Draining a bog to harvest peat lets air into the peat, so microbes start to break it down and release its carbon as carbon dioxide. Several countries, including the United Kingdom, have set out plans to phase peat out of mixes sold to home gardeners, and many manufacturers now sell peat-free mixes based on coir, bark, and wood fibre." },
     "leaching": { "kind": "technical", "title": "The leaching fraction", "text": "Commercial growers describe how much of their irrigation water drains out of each pot as the **leaching fraction**. A leaching fraction of about 10 to 20 percent, meaning that a tenth to a fifth of the water applied runs out of the bottom, is usually enough to keep salts from building up in the mix. Watering slowly, in two or three passes a few minutes apart, washes salts out more evenly than a single fast soaking, which tends to run down the sides of the pot." }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "pots"
+    },
+    "title": "Perched water in pots",
+    "keep": [
+      "**Every pot holds a saturated layer after watering.** Water drips out only once the mix just above the holes is full.",
+      "**Fine mixes hold a deeper layer.** Garden loam can hold 15 cm or more, peat or coir mix about 5 cm, and bark and grit 2 or 3 cm, whatever the size of the pot.",
+      "**Gravel in the bottom lifts the wet layer.** The saturated mix sits on top of the gravel and leaves less room for air.",
+      "**Feed after four to six weeks.** Then give a liquid feed every week or two, and once a month water heavily to flush out salts."
+    ]
   }
 }

@@ -92,5 +92,18 @@
     "stokes": { "kind": "technical", "title": "Stokes' law", "text": "In 1851, physicist George Stokes showed that a small sphere's settling speed in calm water is proportional to the *square* of its diameter. A particle ten times wider sinks roughly a hundred times faster, which is why coarse sand settles in seconds while microscopic clay plates take days." },
     "dispersant": { "kind": "technical", "title": "Breaking up the crumbs", "text": "In garden soil, clay and silt normally cling together in tiny clumps called aggregates. If those clumps don't break apart when you shake the jar, they will sink fast like sand and skew your reading. Adding a pinch of sodium hexametaphosphate (sold as Calgon water softener) or non-foaming dishwasher detergent coats the clay plates with sodium ions so they repel each other and stay separate; ordinary liquid dish soap creates too much foam to read the layers clearly." },
     "sand-in-clay": { "kind": "digression", "title": "Why sand can make clay worse", "text": "When you mix a modest amount of sand into clay, the sand grains float separately in the clay matrix rather than touching one another. The surrounding clay packs into every gap between the sand grains, replacing porous clay with solid rock and reducing total pore space. Sand grains only prop each other open to create large drainage pores once sand makes up roughly 70 to 80 percent of the total volume—which is why builders mix sand and clay to make dense bricks and adobe." }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "triangle"
+    },
+    "title": "Soil texture",
+    "keep": [
+      "**Sand, silt and clay are sizes of grain.** Sand runs from 2 mm down to 0.05 mm, silt from 0.05 mm to 0.002 mm, and clay is anything smaller.",
+      "**Loam is the balanced mix.** It sits near the center of the triangle at roughly 40 percent sand, 40 percent silt and 20 percent clay.",
+      "**A little clay rules a soil.** A sand needs at least 85 percent sand, but 40 percent clay makes a clay whatever the rest.",
+      "**The longer the ribbon, the more clay.** Sand grates, silt feels silky, and clay smears and sticks between thumb and forefinger."
+    ]
   }
 }

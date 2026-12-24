@@ -193,5 +193,44 @@
     "gates": {"kind": "technical", "title": "Bat gates", "text": "A bat gate is a grid of horizontal steel bars across a mine or cave entrance, spaced about 15 cm apart, wide enough for a bat to fly through and narrow enough to stop a person. Badly designed gates have driven colonies out, so they are built to tested patterns."},
     "handle": {"kind": "technical", "title": "Why not to handle bats", "text": "Fewer than one wild bat in a hundred carries rabies, but a bat found on the ground is far more likely to be sick: of the bats sent for testing in the United States, mostly because they acted strangely, about 5 in 100 have it. Bat bites can be too small to notice. Anyone bitten or scratched, or who wakes to find a bat in the room, should ask a doctor or the health department about the vaccine. Lesson P1, on bats and people, covers this."},
     "wnsnote": {"kind": "digression", "title": "White-nose in Washington", "text": "Washington's first case of white-nose syndrome, a little brown bat found by hikers near North Bend in March 2016, was the first in western North America (lesson 7). The fungus has since been found in more counties. Biologists watch the little brown myotis most closely, since it is the species the disease has killed in the largest numbers in the east."}
+  },
+  "plate": {
+    "draw": "rules",
+    "options": {
+      "rows": [
+        [
+          "yes",
+          "Tall, narrow chambers",
+          "50 to 80 cm tall, about 2 cm wide"
+        ],
+        [
+          "yes",
+          "Rough inside, with a landing pad",
+          "bats land below and climb in"
+        ],
+        [
+          "yes",
+          "On a pole or a wall, 3 to 5 m up",
+          "clear of branches"
+        ],
+        [
+          "care",
+          "Warm, not hot: 27 to 38 °C inside",
+          "Seattle: dark, 6 hours of sun or more"
+        ],
+        [
+          "no",
+          "On a tree trunk in shade",
+          "too cool, and in reach of predators"
+        ]
+      ]
+    },
+    "title": "A bat house",
+    "keep": [
+      "**Washington has fifteen bat species,** eight of them Myotis, all insect-eaters of one family, the evening bats.",
+      "**The pallid, spotted and canyon bats and the western small-footed myotis belong to the dry east.** The spotted bat calls near 10 kHz, low enough to hear.",
+      "**Townsend's big-eared bat abandons a disturbed roost.** It hangs in the open in caves, mines and old buildings, where repeated lights and voices can drive a colony away for good.",
+      "**A nursery bat house needs 27 to 38 °C inside.** In Seattle that means a dark house in the sun for six hours or more; east of the mountains a pale one is better."
+    ]
   }
 }

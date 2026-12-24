@@ -224,5 +224,67 @@
       "title": "The units",
       "text": "One centimole of positive charge holds, for example, 0.39 grams of potassium or 0.20 grams of calcium (numerically identical to the older unit, milliequivalents per 100 grams). A fertile garden loam typically tests around 10 to 25 cmol(+)/kg, while a sandy soil low in humus falls below 5."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "max": 300,
+      "ticks": [
+        0,
+        100,
+        200,
+        300
+      ],
+      "unit": "nutrient ions held, cmol(+) per kg",
+      "groups": [
+        {
+          "name": "Kaolinite",
+          "bars": [
+            {
+              "from": 3,
+              "value": 15,
+              "color": "clayPale"
+            }
+          ]
+        },
+        {
+          "name": "Illite",
+          "bars": [
+            {
+              "from": 10,
+              "value": 40,
+              "color": "feldspar"
+            }
+          ]
+        },
+        {
+          "name": "Smectite",
+          "bars": [
+            {
+              "from": 80,
+              "value": 120,
+              "color": "clay"
+            }
+          ]
+        },
+        {
+          "name": "Humus",
+          "bars": [
+            {
+              "from": 150,
+              "value": 300,
+              "color": "organic"
+            }
+          ]
+        }
+      ]
+    },
+    "title": "What clay holds",
+    "keep": [
+      "**Clay means two things.** As a size it is any grain under 0.002 mm; as a mineral it is a family of flat sheets of silicon, aluminum and oxygen.",
+      "**Feldspar weathers to clay.** Acid water carries off its potassium, sodium or calcium and much of its silica, and the rest rebuilds as kaolinite where drainage is good, smectite where it is poor.",
+      "**Clay holds nutrients on negative charge.** Smectite holds about ten times what kaolinite does, and humus more than any clay, so a clay percentage alone cannot say how much a soil holds.",
+      "**More rain, more leaching.** Dry soils keep lime and stay near neutral; wet soils turn acidic, and over long ages their clay shifts toward kaolinite."
+    ]
   }
 }

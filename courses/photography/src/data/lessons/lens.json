@@ -235,5 +235,36 @@
       "title": "Why distant hills look blue",
       "text": "Air molecules and fine dust scatter short blue wavelengths of sunlight toward the camera more than red ones, the same Rayleigh scattering that makes the sky blue. Over several kilometres, that scattered light washes over dark hillsides as a pale blue veil."
     }
+  },
+  "plate": {
+    "draw": "view",
+    "options": {
+      "show": "angles",
+      "lenses": [
+        {
+          "mm": 24,
+          "angle": "72°"
+        },
+        {
+          "mm": 200
+        },
+        {
+          "mm": 600,
+          "angle": "3.5°"
+        },
+        {
+          "mm": 2000,
+          "angle": "1°"
+        }
+      ],
+      "note": "1° is a little finger at arm's length"
+    },
+    "title": "Focal length and angle of view",
+    "keep": [
+      "**Focal length sets the width of the view.** The P950 takes in about 72° at 24 mm and about 1° at 2000 mm; zooming enlarges a narrower wedge and brings you no closer.",
+      "**Equivalent focal lengths are 5.6 times the real ones.** The P950's real 4.3 to 357 mm frame like 24 to 2000 mm on a 36 × 24 mm frame.",
+      "**Relative size depends only on distance.** Step back and zoom in, and the background grows against the subject.",
+      "**Cropping is zooming that costs pixels.** Half the zoom keeps half the pixels across; a screen needs about 1920 and a sharp A4 print about 3500."
+    ]
   }
 }

@@ -291,5 +291,39 @@
       "title": "Equivalent focal length",
       "text": "A lens's physical focal length only tells you its angle of view once you know the size of the sensor behind it. Camera makers quote **35 mm equivalent focal length**, which is the focal length a 36 by 24 mm full-frame camera would need to frame the same view. Because the P950's sensor has a diagonal 5.65 times smaller than a full-frame sensor (a crop factor of 5.65), its 357 mm maximum focal length frames the same tight view as a 2000 mm lens on a full-frame camera."
     }
+  },
+  "plate": {
+    "draw": "card",
+    "options": {
+      "rows": [
+        [
+          "aperture",
+          "Aperture",
+          "The opening in the lens. Sets depth of field."
+        ],
+        [
+          "time",
+          "Shutter speed",
+          "How long the sensor collects light. Sets motion blur."
+        ],
+        [
+          "sensor",
+          "ISO",
+          "The amplification of the sensor's signal. Sets grain."
+        ],
+        [
+          "focus",
+          "Focus",
+          "The distance the lens brings to a point."
+        ]
+      ]
+    },
+    "title": "The four controls",
+    "keep": [
+      "**Four controls shape every photograph.** Aperture, shutter speed, ISO and focus decide its brightness, motion blur, grain and span of sharp detail.",
+      "**One stop halves or doubles the light.** A stop given up on one control can be taken back on another.",
+      "**A soft background needs open space behind the subject.** The farther the background sits behind the bird, the more it blurs, and the long end of the zoom helps most.",
+      "**The long end costs light and steadiness.** At 2000 mm the P950 opens no wider than f/6.5 and magnifies hand shake 83 times more than at 24 mm."
+    ]
   }
 }

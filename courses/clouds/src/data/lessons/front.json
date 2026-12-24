@@ -614,5 +614,18 @@
       "title": "Doppler weather radar",
       "text": "Modern weather radars do more than measure echo strength (dBZ): they also measure the **Doppler shift**—the tiny change in microwave frequency caused by raindrops moving toward or away from the radar dish, just like the pitch change of a passing train horn. That allows forecasters to map wind speeds *inside* a storm and spot the tight, rotating vortex of a developing tornado minutes before it touches the ground."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "figure": "lowMap"
+    },
+    "title": "A low and its fronts",
+    "keep": [
+      "**A low carries a warm front, a warm sector and a cold front.** It is about 1,000 km across and drifts east near 30 km/h (20 mph).",
+      "**A steady fall on the barometer means a low is coming**; a sharp rise marks its cold front passing.",
+      "**Warm fronts soak, cold fronts squall.** A gentle ramp brings hours of steady rain; a steep nose brings a narrow line of towers and a short, heavy downpour.",
+      "**With your back to the wind, the low is on your left.** High cloud crossing from left to right means worse weather coming; from right to left, better."
+    ]
   }
 }

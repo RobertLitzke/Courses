@@ -115,5 +115,18 @@
     "doppler": {"kind": "technical", "title": "How far the whistle moves", "text": "A bat flying straight at the microphone at 5 metres a second raises its call by 5/343 of itself (343 metres a second is the speed of sound in air), about 1.2 kHz at 83 kHz. With the dial at 80 kHz, the whistle rises from 3 kHz to about 4.2 kHz as the bat comes in and drops to about 1.8 kHz as it flies away."},
     "square": {"kind": "technical", "title": "Square waves and their multiples", "text": "A square wave is a sum of sine waves at its own frequency and at three, five, seven times it, each weaker than the last. A detector that mixes with one also hears calls near three times its dial, more faintly. Builders either accept it, filter the square wave toward a sine wave, or use a mixer such as the NE602 driven by a smooth sine-wave oscillator."},
     "rc": {"kind": "technical", "title": "Setting the filter", "text": "A single resistor and capacitor pass frequencies below about 1 / (2π × R × C) and weaken those above it. With R = 3,300 ohms and C = 0.00000001 farads that is about 4,800 hertz. A larger capacitor or resistor narrows the window; a smaller one widens it."}
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "het-blocks"
+    },
+    "title": "The heterodyne detector",
+    "keep": [
+      "**A heterodyne detector mixes the call down.** It multiplies the call by its own oscillator's tone, giving sum and difference frequencies, and a low-pass filter keeps only differences under about 5 kHz.",
+      "**It hears a window about 10 kHz wide around the dial,** live, so two bats can sound alike while their calls differ.",
+      "**FM sweeps tick and CF tones whistle.** A sweep sounds fullest with the dial near its characteristic frequency; a steady tone falls silent at zero beat, with the dial on the call.",
+      "**Myotis over water sound best at 40 to 50 kHz,** and big brown and silver-haired bats near 25 to 28 kHz."
+    ]
   }
 }

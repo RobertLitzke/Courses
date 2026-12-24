@@ -332,5 +332,47 @@
       "title": "Winter 'superbolts' over cold seas",
       "text": "Although winter thunderstorms over the North Pacific and coastal Washington are shallow—with cloud tops reaching only 5 or 6 km instead of 12 km—the lightning bolts they do fire are often extraordinarily powerful. Because the −10 °C to −20 °C charging zone sits just 1.5 to 2.5 kilometres above the ocean surface in winter, positive charge centres sit much closer to the sea, occasionally discharging massive positive cloud-to-ground strokes ('superbolts') that shake coastal windows for miles."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "title": "Days a year with thunder, roughly",
+      "items": [
+        {
+          "label": "Fort Myers, Florida",
+          "value": 90,
+          "color": "sun"
+        },
+        {
+          "label": "Wichita, Kansas",
+          "value": 55,
+          "color": "sun"
+        },
+        {
+          "label": "Spokane, Washington",
+          "value": 11,
+          "color": "sun"
+        },
+        {
+          "label": "Seattle, Washington",
+          "value": 6,
+          "color": "dew",
+          "bold": true
+        },
+        {
+          "label": "San Francisco,\nCalifornia",
+          "value": 2,
+          "color": "dew",
+          "bold": true
+        }
+      ]
+    },
+    "title": "Thunder on the Pacific coast",
+    "keep": [
+      "**Thunderstorms need bubbles that stay warmer than the air past the freezing level**, which takes a warm sea or cold air aloft.",
+      "**A cold sea and a warm lid stop them on the summer coast.** Upwelling keeps the sea between 10 and 14 °C, and air sinking under the Pacific High warms into an inversion a few hundred meters up.",
+      "**The marine layer is the cool, damp air under that lid**, pulled inland by hot valleys and burned back toward the beach by morning sun.",
+      "**The coast thunders mostly in fall and winter**, when cold air behind a front crosses the milder sea."
+    ]
   }
 }

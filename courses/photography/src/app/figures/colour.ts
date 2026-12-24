@@ -16,7 +16,7 @@ import { pointer, rule } from './strips';
 import { FALL, FIR, H, SCALE, SCENE, W, paintSun } from './sun-art';
 
 /** What a light of `kelvin` looks like, as a CSS colour, normalised so the brightest channel is full. */
-function swatch(kelvin: number): string {
+export function swatch(kelvin: number): string {
   const [r, g, b] = lightColor(kelvin);
   const k = 1 / Math.max(r, g, b);
   const to8 = (v: number) => {
@@ -38,7 +38,7 @@ const scale = (lo: number, hi: number, x0: number, x1: number, y: number, h: num
   svg('rect', { x: x0, y, width: x1 - x0, height: h, fill: 'none', stroke: '#fafaf9', 'stroke-width': 2.5 }),
 ];
 
-const PLACES: readonly { k: number; name: string }[] = [
+export const PLACES: readonly { k: number; name: string }[] = [
   { k: 1900, name: 'candle' },
   { k: 2700, name: 'a lamp indoors' },
   { k: 4000, name: 'just after dawn' },

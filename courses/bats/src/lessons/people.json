@@ -164,5 +164,59 @@
     "bumsteer": {"kind": "digression", "title": "A Bum Steer", "text": "In 1986 *Texas Monthly* gave Tuttle one of its Bum Steer Awards, its yearly mockery of Texans' follies, for trying to persuade Austin to love its bats. The city now has a bat sculpture near the bridge and a bat-watching cruise on the river."},
     "saltpetre": {"kind": "technical", "title": "Making saltpetre", "text": "Nitrate-rich earth or guano was packed into vats and water poured through it. The liquid that ran out was mixed with lye from wood ash, which swaps its potassium for calcium, then boiled down until crystals of potassium nitrate formed. Black powder is about 75% saltpetre, 15% charcoal and 10% sulphur."},
     "pep": {"kind": "technical", "title": "Treatment after a bite", "text": "Rabies treatment after a possible exposure is a dose of antibodies and a course of four vaccine injections over two weeks (five for people with weakened immune systems). It works because the virus travels slowly along nerves to the brain, giving the vaccine time to raise the body's own defences."}
+  },
+  "plate": {
+    "draw": "rules",
+    "options": {
+      "rows": [
+        [
+          "ask",
+          "A bat may have touched someone",
+          "keep it for testing if it can be caught"
+        ],
+        [
+          "ask",
+          "A bat in a room with a sleeper or a child",
+          "the same: a bite can be too small to notice"
+        ],
+        [
+          "ask",
+          "It can't be caught, or got away",
+          "call public health anyway"
+        ],
+        [
+          "no",
+          "Handling a bat with bare hands",
+          "use thick gloves and a box"
+        ],
+        [
+          "yes",
+          "Exclude in spring, late summer or autumn",
+          "one-way doors over the gaps"
+        ],
+        [
+          "no",
+          "Exclude in June or July",
+          "pups that cannot fly starve inside"
+        ],
+        [
+          "no",
+          "Poison",
+          "none is approved for bats in the US"
+        ]
+      ],
+      "key": {
+        "ask": "call public health",
+        "yes": "do",
+        "no": "do not"
+      }
+    },
+    "title": "A bat in the house",
+    "keep": [
+      "**A bat that may have touched anyone is a possible rabies exposure,** and so is one in a room with a sleeper, a young child or anyone who cannot say.",
+      "**Catch it for testing if you safely can,** with thick gloves and a box; a negative test spares a course of injections.",
+      "**Exclude bats only when no pups are inside.** One-way doors go up in spring or in late summer and autumn, never in June or July.",
+      "**Crevices in bridges and buildings can hold huge colonies.** Austin's Congress Avenue Bridge holds up to 1.5 million bats each summer."
+    ]
   }
 }

@@ -228,5 +228,18 @@
       "title": "The glory",
       "text": "Peer down from an airplane window onto a cloud deck opposite the Sun and you may spot tight pastel rings a few degrees wide encircling the plane's shadow: a **glory**. Unlike a rainbow, a glory arises from wave-diffraction effects sending light almost straight backward around tiny uniform cloud droplets. Hikers who see their own shadow framed by a glory on mountain mist call it a Brocken specter."
     }
+  },
+  "plate": {
+    "draw": "bow",
+    "options": {
+      "sun": 10
+    },
+    "title": "The rainbows",
+    "keep": [
+      "**The main bow is a 42° circle round the point opposite the Sun**, your head's shadow, with red outside at 42.4° and violet inside at 40.6°.",
+      "**Its top stands at 42° minus the Sun's height**, so with the Sun above 42° no bow rises over flat ground; at Seattle there is none at noon from March to September.",
+      "**The second bow sits near 51°, red inside**, dimmer and wider, from two reflections in each drop.",
+      "**Alexander's dark band lies between them**, where drops send almost no reflected light; the sky inside the main bow is brighter."
+    ]
   }
 }

@@ -185,5 +185,18 @@
     "frogs": {"kind": "digression", "title": "Calling for a mate, and dinner", "text": "Male túngara frogs make a whine followed by chucks. Females prefer calls with more chucks, but so do fringe-lipped bats, which find those calls easier to locate. So the frogs that attract the most mates also attract the most bats."},
     "outcross": {"kind": "technical", "title": "Why pollen from far away", "text": "Seeds from a plant fertilised by its own pollen, or by a close relative's, often grow weaker, because harmful versions of genes are more likely to be paired up. Pollen from a distant plant is less likely to be related."},
     "tequila": {"kind": "digression", "title": "Bats back off the list", "text": "The lesser long-nosed bat was listed as endangered in the United States in 1988 and in Mexico soon after. As its roosts were protected and its numbers recovered, the United States took it off the list in 2018, the first bat to be removed for recovery."}
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "vampire-hours"
+    },
+    "title": "A gift of blood",
+    "keep": [
+      "**Most bats eat insects, but not all.** Others live on nectar, fruit, fish, frogs, birds or, in three American species, blood.",
+      "**A vampire bat that misses two nights' feeding usually dies,** reaching its starvation weight about 60 hours after its last meal.",
+      "**A blood gift costs less than it gives.** A full bat loses weight fast and a hungry one slowly, so 5 g costs the donor about 9 hours and gives the hungry bat back about 28.",
+      "**Vampires feed relatives and roost-mates they know well,** and a bat is more likely to be fed by one it has fed before."
+    ]
   }
 }

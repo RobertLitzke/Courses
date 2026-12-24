@@ -266,5 +266,18 @@
       "text": "Every diode has a maximum reverse voltage (Peak Inverse Voltage, or PIV) beyond which the barrier gives way and current surges backwards. A power rectifier like the 1N4007 withstands 1000 V in reverse, whereas most indicator LEDs are only rated for 5 V in reverse and can be damaged by a 9 V battery backward if nothing limits the current. **Zener diodes** are built to operate safely in reverse breakdown at a precise voltage (such as 3.3 V, 5.1 V, or 12 V) to act as simple voltage references or clamps.",
       "glossary": "Reverse breakdown"
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "diodes"
+    },
+    "title": "Diodes and LEDs",
+    "keep": [
+      "**Current flows from anode to cathode and not back.** A band marks the cathode; on a through-hole LED the longer leg is the anode.",
+      "**A conducting diode holds a nearly fixed voltage.** About 0.6 to 0.7 V for silicon, 0.2 to 0.3 V for germanium and Schottky, and 1.8 to 3.3 V for LEDs, by color.",
+      "**An LED always needs a series resistor.** R = (supply − LED voltage) / current, so a red LED on 9 V at 15 mA takes 470 Ω.",
+      "**A diode and a reservoir capacitor turn AC into DC.** A bridge of four diodes uses both halves of the wave and halves the ripple."
+    ]
   }
 }

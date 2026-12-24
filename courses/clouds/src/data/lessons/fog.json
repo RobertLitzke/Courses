@@ -463,5 +463,18 @@
       "title": "Why 9.8?",
       "text": "The number falls out of two others. Lifting a kilogram of air one metre against gravity takes 9.8 joules, and a rising parcel pays for its climb out of its own heat, since nothing else supplies it. Warming or cooling a kilogram of air by one degree takes about 1,005 joules. So each metre of climb costs 9.8 ÷ 1,005 of a degree, 0.0098 °C: 9.8 °C a kilometre."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "figure": "heap"
+    },
+    "title": "Dew point and fair-weather cumulus",
+    "keep": [
+      "**Air makes cloud when it cools to its dew point.** The vapor condenses on specks of dust, smoke or sea salt into droplets or ice crystals.",
+      "**Calm, clear, damp nights make ground fog.** Off the ground the same layer is stratus, and morning sun clears it from the bottom up.",
+      "**Cumulus bases sit about 125 m up for each °C of spread** between ground temperature and dew point (220 ft per °F), since rising air cools about 10 °C per kilometer.",
+      "**Small flat-based heaps that stay small mean fair weather.** They fade at sunset."
+    ]
   }
 }

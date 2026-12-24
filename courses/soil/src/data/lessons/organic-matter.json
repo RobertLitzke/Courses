@@ -74,5 +74,19 @@
     "robbery": { "kind": "technical", "title": "Nitrogen immobilisation", "text": "When microbes pull dissolved ammonium (NH₄⁺) and nitrate (NO₃⁻) out of the soil to help them digest high-carbon materials like sawdust, soil scientists call it **nitrogen immobilisation**. The nitrogen is not lost from the bed; it is simply locked inside microbial proteins for a few weeks or months. Once the carbon runs low and those microbes die and get eaten by predators, the nitrogen returns to the soil in plant-available forms—a process called **mineralisation**." },
     "herbicide": { "kind": "digression", "title": "Persistent weedkillers in manure", "text": "Certain broadleaf herbicides sprayed on pastures and hayfields—specifically **aminopyralid**, **clopyralid**, and **picloram**—pass straight through a horse or cow's digestive tract and remain active in the manure for a year or two. Even a few parts per billion in finished compost will severely curl and stunt sensitive crops like tomatoes, potatoes, peas, and beans. Before buying manure or hay, ask if the pasture was treated with persistent herbicides. You can also run a quick pot test at home: sow three pea or broad bean seeds in a pot mixed with the manure alongside a control pot of plain potting soil, and check after three weeks that the new leaves unfold flat rather than cupped and twisted." },
     "model": { "kind": "technical", "title": "Modelling decay rates", "text": "The diagram divides plant matter into three pools that decay at different speeds—sugars and proteins (half-life of about three weeks), cellulose and hemicellulose (half-life around five months), and woody lignin (half-life around four years)—while routing a small fraction of the digested carbon into long-term humus. Real decay rates in a garden depend heavily on temperature, moisture, and soil texture, so these curves illustrate the general pattern of decomposition rather than an exact timetable." }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "src": "materials",
+      "label": "Carbon to nitrogen ratio of compost materials, with a heap's target of 25 to 30"
+    },
+    "title": "Browns and greens",
+    "keep": [
+      "**Browns are rich in carbon, greens in nitrogen.** Browns are dry and tough, like autumn leaves, straw and cardboard; greens are fresh, like grass clippings and kitchen scraps.",
+      "**A heap wants 25 to 30 parts carbon to 1 of nitrogen.** Too many greens smell of ammonia and slump; too many browns rot slowly.",
+      "**Wood dug in robs nitrogen.** Fresh chips or sawdust dug into a bed leave crops short of nitrogen for weeks, but spread on top as mulch they cause no trouble.",
+      "**Rot manure at least six months before it goes on a food bed.** Fresh manure can burn roots, sprout weed seeds and carry harmful bacteria."
+    ]
   }
 }

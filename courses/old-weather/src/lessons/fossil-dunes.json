@@ -217,5 +217,18 @@
       "title": "A monsoon in the Navajo dunes",
       "text": "In 2001 David Loope and colleagues studied annual cycles preserved inside Navajo cross-beds and found rain-soaked sand slumps along the slip faces. Across one 36-year interval they counted 24 slumps, 20 falling in the summer portion of the cycle (interpreted as monsoon downpours) and 4 in winter."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "wind-belts"
+    },
+    "title": "Old winds from dune sandstone",
+    "keep": [
+      "**Cross-beds dip downwind**, since a dune's slip face lies on its downwind side. Measure the dip direction, the bearing straight down the steepest slope.",
+      "**Read dozens of cross-beds, not one.** A lone reading can be off by up to 60 degrees; a rose diagram of many shows the prevailing wind.",
+      "**Wind belts follow latitude.** Northeast trade winds blow between the equator and about 30° N, westerlies poleward of 30°.",
+      "**Magnetic dip gives a rock's latitude**, flat at the equator and steep near the poles: tan(dip) = 2 tan(latitude), so 30° of dip is about 16° from the equator."
+    ]
   }
 }

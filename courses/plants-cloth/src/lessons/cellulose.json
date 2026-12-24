@@ -222,5 +222,27 @@
       "title": "Lyocell",
       "text": "Courtaulds developed lyocell in Britain during the 1980s and launched it commercially as Tencel in the early 1990s. Modern mills capture and reuse over 99 percent of its organic solvent (N-methylmorpholine N-oxide), avoiding the toxic carbon disulfide fumes that historically harmed viscose workers."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "source": "fibres",
+      "max": 40,
+      "ticks": [
+        0,
+        10,
+        20,
+        30,
+        40
+      ],
+      "unit": "breaking strength, km of its own weight"
+    },
+    "title": "Cellulose fibers, dry and wet",
+    "keep": [
+      "**Cellulose is glucose with every unit turned over**, a straight ribbon that packs into crystalline microfibrils about 3 nanometers wide; starch links the same sugar facing one way, and coils.",
+      "**Water and dye enter through the disordered regions**, about a third of cotton's cellulose and two thirds of viscose's.",
+      "**Wet viscose keeps about half its strength**, lyocell about four fifths, and cotton as much or more, so rayon is not wrung.",
+      "**Wood cells are short and glued in lignin.** Spruce fibers are 3 to 4 millimeters long against cotton's 30, so wood becomes cloth only by dissolving and respinning its cellulose."
+    ]
   }
 }

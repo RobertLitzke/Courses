@@ -259,5 +259,19 @@
       "title": "Linear and circular polarisers",
       "text": "Most polarisers sold today are circular polarisers, which add a second layer behind the polarising one so that the camera's metering and autofocus, which can be confused by polarised light, keep working. On the P950 either kind works. The filter screws onto the front of the lens and rotates in its mount."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "kelvin",
+      "preset": "Daylight preset, 5500 K"
+    },
+    "title": "The color of light",
+    "keep": [
+      "**Color temperature is measured in kelvin, and warm light has the low number.** A candle is about 1900 K, noon sun 5500 K and blue shade 8000 K or more.",
+      "**Auto white balance cancels the color of the light.** Set the Daylight preset, about 5500 K, to keep blue hour blue and a sunset orange.",
+      "**The golden hour is the sun under about 6° up.** The blue hour is the twenty minutes or so after sunset or before sunrise, and overcast light is soft and even.",
+      "**A polarizer darkens sky at 90° from the sun and cuts glare.** It costs about a stop and a half, so turn it while you look through the camera."
+    ]
   }
 }

@@ -233,5 +233,18 @@
       "title": "Sticky microbial glues",
       "text": "Soil microbes cement loose mineral grains into crumbs using a mix of living fungal threads and sticky extracellular secretions: bacterial polysaccharides and tough, hydrophobic fungal proteins often measured as **glomalin-related soil protein**. That biological glue keeps soil aggregates from slaking into mud during heavy winter rains."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "island"
+    },
+    "title": "Where lasting soil carbon comes from",
+    "keep": [
+      "**Lasting soil carbon is mostly microbial remains**, dead fungal and bacterial fragments bound to clay and silt or locked in crumbs, which can last centuries.",
+      "**Loose plant fragments mostly break down within decades**, acting meanwhile as moisture sponges and microbial fuel.",
+      "**Much forest soil carbon enters from below.** On forested islands in northern Sweden, 50 to 70 percent of the humus carbon came from roots and root fungi.",
+      "**Mineral surfaces set a ceiling.** Clay, silt, iron and aluminum limit how much carbon can bind; beyond it fresh matter feeds soil life and returns to the air."
+    ]
   }
 }

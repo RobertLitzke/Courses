@@ -299,5 +299,18 @@
       "text": "Each E12 value is roughly 21% higher than the last (spaced by the twelfth root of 10), so any resistance you calculate falls within 10% of a standard part, matching the 10% tolerance of vintage carbon resistors. Finer tolerances use denser tables: the 5% E24 series has 24 values per decade, and the 1% E96 series has 96.",
       "glossary": "E12 series"
     }
+  },
+  "plate": {
+    "draw": "circuit",
+    "options": {
+      "circuit": "meters"
+    },
+    "title": "Volts, amps and ohms",
+    "keep": [
+      "**Current is the same all round a single loop.** Parts take energy from it as light and heat, not current.",
+      "**Measure voltage across a part and current through it.** A voltmeter goes in parallel; an ammeter goes in the loop, and in amps mode it shorts anything it bridges.",
+      "**Ohm's law is I = V / R.** Rearranged as R = V / I it picks a resistor; then take the nearest E12 value, such as 470 Ω for 450 Ω.",
+      "**A lamp does not follow Ohm's law.** A cold filament has about a tenth of its hot resistance, so it draws a surge when switched on."
+    ]
   }
 }

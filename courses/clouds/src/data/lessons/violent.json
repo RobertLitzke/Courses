@@ -306,5 +306,18 @@
       "title": "The record stone",
       "text": "The largest hailstone measured in the United States fell at Vivian, South Dakota, on 23 July 2010: 20 cm across and nearly a kilogram. The farmer who found it kept it in his freezer until it could be weighed. To hold a stone like that, the updraft must have blown at around 50 metres a second."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "figure": "stormRecipe"
+    },
+    "title": "What a violent storm needs",
+    "keep": [
+      "**Storm fuel is how much warmer a rising bubble stays than the air, and for how far.** It is measured in joules per kilogram, and more fuel makes faster updrafts.",
+      "**A cap holds bubbles down.** A warm, dry layer a kilometer or two up decides when storms start; a moderate one lets a few violent storms break out late in the day.",
+      "**Wind shear sets a storm's lifespan.** With little shear a storm chokes on its own rain within an hour; strong shear and ample fuel build long-lived supercells.",
+      "**Twice the updraft holds a hailstone four times as wide**; golf-ball hail needs about 30 m/s."
+    ]
   }
 }

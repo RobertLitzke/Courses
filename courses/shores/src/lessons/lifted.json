@@ -209,5 +209,24 @@
       "title": "Kelp that floats",
       "text": "Buoyant *Durvillaea* plants ripped loose by storms can drift across open ocean for weeks and wash ashore hundreds of kilometers away while still fertile, which is how southern bull kelp colonized remote sub-Antarctic islands over millennia. On any single reef, however, a fertile raft landing at the right time is rare, leaving short-term post-quake recovery reliant on neighboring adults."
     }
+  },
+  "plate": {
+    "draw": "shore",
+    "options": {
+      "notes": {
+        "black lichen": "the splash zone, above the barnacles",
+        "barnacles": "hold out longest; larvae drift for weeks, so a new line forms within a year or two",
+        "mussels and rockweed": "mussels hold out longer; their larvae drift back within a year or two",
+        "coralline and red algae": "coralline crusts die within days of a lift",
+        "kelp": "dies within days; its young settle within a few meters, so it returns only from survivors close by"
+      }
+    },
+    "title": "A lifted rocky shore",
+    "keep": [
+      "**A lifted shore dies from the bottom up.** Kelps, urchins, sea stars and coralline algae die within days; barnacles last longest and often survive small lifts.",
+      "**Drifting larvae bring barnacles and mussels back** within a year or two, however big the lift.",
+      "**Kelp returns only from survivors nearby.** A lift under about a meter leaves the bottom of the belt alive to reseed the rock; a lift of several meters can wipe out a local stand for a long time.",
+      "**A drop on rock is gentler.** Sea stars and whelks eat down the old bands over months while larvae settle higher, resetting the bands within a season or two."
+    ]
   }
 }

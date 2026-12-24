@@ -11,6 +11,7 @@ import { LESSONS } from './core/lessons';
 import { SUBJECTS } from './core/photos';
 import { SITE_URL } from './app/asset';
 import { DECK } from './app/deck';
+import { PLATES } from './plates';
 import { FIGURES } from './app/figures';
 import { prose } from './app/figures/kit';
 import { PHOTOS } from './app/picture';
@@ -47,6 +48,8 @@ defineCourse({
   catalog: { href: '../' },
   // The site's encyclopedia, with the reference page's glossary among this course's terms.
   encyclopedia: { data: encyclopedia, course: 'soil', terms: glossaryFromFile(glossary as GlossaryFile) },
+  // The field guide's plates, drawn in code (src/plates.ts).
+  fieldGuide: { plates: PLATES },
   quiz: {
     deck: DECK,
     blurb: 'Spaced-repetition cards for the soil ideas in the lessons. Whatever sticks stays away longer, and anything rusty moves back near the top of the deck.',

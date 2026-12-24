@@ -58,14 +58,14 @@ export function stemStill() {
     svg('circle', { cx: px, cy: py, r: 11.5, fill: 'none', stroke: INK, 'stroke-width': 1.8 }),
     svg('rect', { x: bx - 56, y: 12, width: 124, height: 100, rx: 6, fill: '#ffffff', 'fill-opacity': 0.45, stroke: INK, 'stroke-width': 1 }),
     ...close,
-    ink(bx + 6, 129, 'One bundle: 10 to 40 cells', { anchor: 'middle' }),
-    soft(bx + 6, 144, 'thick walls, a pinhole', { anchor: 'middle' }), soft(bx + 6, 158, 'of space inside', { anchor: 'middle' }),
+    ink(bx, 129, 'One bundle: 10 to 40 cells', { anchor: 'middle' }),
+    soft(bx, 144, 'thick walls, a pinhole', { anchor: 'middle' }), soft(bx, 158, 'of space inside', { anchor: 'middle' }),
     // The names, each led to its ring along one radius.
     ...tags.flatMap(([name, more, r], i) => {
       const y = 196 + i * 22;
       const a = 0.9;
       const [x0, y0] = [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-      const w = name.length * 7.7;
+      const w = name.length * 8 + 8;
       return [
         svg('path', { d: `M${x0.toFixed(1)},${y0.toFixed(1)} L${212},${y - 4}`, stroke: LOOK.paper[0], 'stroke-width': 3, opacity: 0.6 }),
         svg('path', { d: `M${x0.toFixed(1)},${y0.toFixed(1)} L${212},${y - 4}`, stroke: INK, 'stroke-width': 1.1 }), svg('circle', { cx: x0, cy: y0, r: 2.6, fill: INK }),

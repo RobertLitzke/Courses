@@ -68,5 +68,18 @@
     "glomalin": { "kind": "digression", "title": "Glomalin and fungal glues", "text": "In 1996, USDA soil scientist Sara Wright discovered a tough, sticky substance coating the hyphae of arbuscular mycorrhizal fungi and named it **glomalin**. Because the substance does not dissolve in water and resists decay, it was widely celebrated as the primary superglue holding soil crumbs together. Subsequent chemical analyses showed that the harsh heat-and-citrate lab test used to extract glomalin actually pulls out a complex mixture of heat-stable proteins, humic acids, and lipids from across the soil rather than a single fungal protein. Even so, the underlying ecology holds true: mycorrhizal fungi physically weave grains together and leave behind waxy, water-resistant compounds that keep crumbs from dissolving in the rain." },
     "wet-soil": { "kind": "technical", "title": "Moisture and compaction", "text": "Every soil has a critical moisture level—usually just below field capacity—where it compacts most severely under weight. When soil is bone-dry, friction between the rough mineral grains locks them in place so they resist pressure. When soil is completely waterlogged, water fills every pore and cannot be compressed, pushing back against a boot or tire (though weight will still smear the surface into mud). When soil is moist, however, thin films of water coat the grains like grease, letting a footstep slide the particles into the empty air spaces and pack them tightly together." },
     "slaking": { "kind": "technical", "title": "The physics of slaking", "text": "When an air-dried clod is plunged into water, capillary attraction pulls water into the outer pores from every direction at once. That advancing wall of water traps pockets of air inside the center of the clod and compresses them. If the aggregate lacks water-resistant organic coatings and fibrous fungal threads, the pressure of the compressed air—combined with the swelling of dry clay plates as they wet—pops the clod apart in a process soil physicists call **slaking**." }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "slake"
+    },
+    "title": "Crumb and the slake test",
+    "keep": [
+      "**Structure is how grains group into crumbs.** Wide pores between crumbs drain and breathe, even in clay, while small pores inside them hold water.",
+      "**A slake test shows the glue.** A dry clod in water that holds its shape for five minutes is bound by roots, fungal threads and gums; one that melts into mud is not.",
+      "**Stay off wet soil.** If a squeezed ball smears or will not crumble when poked, wait a few dry days; beds about 1.2 m wide are worked from the paths.",
+      "**A screwdriver finds a pan.** Pushed into moist soil it slides, then meets sudden hard resistance at the compacted layer; crack it once with a rocked fork, then mulch and stay off."
+    ]
   }
 }

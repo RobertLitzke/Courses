@@ -260,5 +260,30 @@
       "title": "George Airy",
       "text": "George Biddell Airy, the Astronomer Royal, calculated in 1835 the pattern of light that a perfect lens makes from a single star: a bright disc ringed by faint haloes. Because the disc's size depends only on the wavelength and the f-number, no lens can beat it, which is one reason astronomers build telescopes so wide."
     }
+  },
+  "plate": {
+    "draw": "view",
+    "options": {
+      "show": "cone",
+      "panels": [
+        {
+          "label": "f/2.8, wide",
+          "open": 32,
+          "note": "a big disc"
+        },
+        {
+          "label": "f/8, narrow",
+          "open": 11,
+          "note": "a small disc"
+        }
+      ]
+    },
+    "title": "Depth of field",
+    "keep": [
+      "**Depth of field is the band of distances that look sharp.** Points outside it land on the sensor as blur discs too big to pass for points.",
+      "**Three things deepen the band.** A narrower aperture, a farther subject and a shorter focal length; distance and focal length both work with the square.",
+      "**A small sensor gives a deep band.** On the P950, f/2.8 behaves like f/16 on full frame, so a soft background takes deliberate work.",
+      "**Narrowing the aperture softens the focused parts.** Diffraction spreads every point over a few of the P950's pixels, so for a landscape use the wide end at f/4 to f/5.6 rather than f/8."
+    ]
   }
 }

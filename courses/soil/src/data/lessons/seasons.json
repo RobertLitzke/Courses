@@ -73,5 +73,40 @@
     "broadbalk": { "kind": "digression", "title": "The Broadbalk wheat experiment", "text": "At Rothamsted Research in Hertfordshire, England, the Broadbalk field has grown winter wheat continuously since autumn 1843, comparing strips treated with farmyard manure, synthetic fertilizers, or nothing at all. Plots receiving annual farmyard manure now hold more than twice the soil organic carbon of the unmanured strips. Most of that carbon gain occurred during the first 50 years, demonstrating that depleted soil builds organic matter rapidly at first before leveling off at a new equilibrium where annual decay matches annual additions." },
     "terminating": { "kind": "technical", "title": "Killing a cover crop without digging", "text": "If you cut a winter-hardy cover crop like cereal rye or hairy vetch too early in spring while it is still lush and vegetative, it will simply regrow from the crown. Waiting until the crop begins to flower (or until rye stems reach the 'boot' stage and shed pollen) exhausts its root reserves so chopping or crimping kills it cleanly. If you need the bed earlier in spring, cut the crop at the base and cover the plot with a light-blocking silage tarp or sheet of cardboard for two to four weeks." },
     "rhizobia": { "kind": "technical", "title": "Symbiotic nitrogen fixation", "text": "Soil bacteria called **rhizobia** infect the root hairs of legumes (the pea and bean family, Fabaceae), prompting the plant to form small round root nodules. Inside these low-oxygen nodules, the bacteria use the enzyme nitrogenase to convert atmospheric nitrogen gas (N2) into ammonium (NH4+), trading that nitrogen to the plant in exchange for sugars made by photosynthesis. A vigorous winter crop of hairy vetch or crimson clover can fix 80 to 150 kg of nitrogen per hectare (8 to 15 grams per square metre) in a season. If you slice open an active nodule with a fingernail, the centre looks reddish-pink from leghemoglobin, an iron-containing protein closely related to human hemoglobin that regulates oxygen around the bacteria." }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "steps": [
+        {
+          "name": "Autumn",
+          "note": "Cut spent crops at the soil line and leave the roots. Sow a cover crop, or spread leaves, straw or 5 cm of compost.",
+          "color": "clay"
+        },
+        {
+          "name": "Winter",
+          "note": "Keep the surface covered and stay off the beds while they are wet.",
+          "color": "water"
+        },
+        {
+          "name": "Spring",
+          "note": "Chop the cover crop at ground level two to four weeks before planting and leave it as mulch.",
+          "color": "leaf"
+        },
+        {
+          "name": "Summer",
+          "note": "Space crops so leaves shade the ground, mulch between rows, and replant empty spots.",
+          "color": "sand"
+        }
+      ],
+      "label": "A bed through the year: autumn, winter, spring, summer"
+    },
+    "title": "A year of soil care",
+    "keep": [
+      "**Four habits build soil.** Keep it covered, keep living roots in it, feed it from the surface, and avoid digging and compaction.",
+      "**Pick a cover crop for its job.** Legumes fix nitrogen, cereals such as rye build root mats, and brassicas such as daikon break compacted layers.",
+      "**Sow winter covers four to six weeks before the first hard frost.** Cereal rye germinates in cooler soil than any other cover crop.",
+      "**Structure improves faster than organic matter.** A bed covered for one winter crumbles by spring, but raising its organic matter takes years."
+    ]
   }
 }

@@ -300,5 +300,18 @@
       "title": "Silver thaw",
       "text": "In Portland, Oregon, at the western mouth of the Gorge, an ice storm is called a silver thaw. In February 2021 freezing rain there brought down trees and lines across the city and left hundreds of thousands of homes without power, some for over a week."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "figure": "rime"
+    },
+    "title": "Rime and hoar frost",
+    "keep": [
+      "**Cold air pools in basins on calm winter nights** under milder air, and the basin can stay gray for weeks while the hills above are in sunshine.",
+      "**Air turns to fog whenever it is chilled to its dew point**: cooled from below, blown over a colder surface, pushed up a slope, or fed vapor by much warmer water.",
+      "**Rime is freezing fog that grows feathers into the wind**; hoar frost grows straight from vapor on clear, still nights.",
+      "**A warm layer aloft turns snow to ice.** Over a shallow cold layer at the ground it lands as freezing rain; through a deep one it refreezes into sleet."
+    ]
   }
 }

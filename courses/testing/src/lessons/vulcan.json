@@ -248,5 +248,45 @@
       "title": "Magnitudes",
       "text": "Astronomers measure brightness in magnitudes, where bigger numbers are fainter. The faintest stars the eye can see on a dark night are about magnitude 6, and each step of 5 magnitudes is a factor of 100 in brightness. Mercury, at its best, is about magnitude 0, as bright as the brightest stars."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "head": "fixes for Mercury's extra 43 seconds of arc a century",
+      "rows": [
+        {
+          "mark": "no",
+          "name": "A planet, Vulcan",
+          "note": "heavy enough to do the job, it would be bright near the Sun; never seen at eclipses from 1860 to 1908"
+        },
+        {
+          "mark": "no",
+          "name": "A swarm of small bodies",
+          "note": "each piece fainter, but the swarm brighter than one rock"
+        },
+        {
+          "mark": "no",
+          "name": "Hall's law, distance to the power 2.00000016",
+          "note": "repaired Mercury and spoiled the Moon"
+        },
+        {
+          "mark": "part",
+          "name": "Seeliger's dust",
+          "note": "could not be caught out, because its masses were set to fit and it said nothing else that could be checked"
+        },
+        {
+          "mark": "yes",
+          "name": "Einstein's gravity, 1915",
+          "note": "gave the 43 seconds with nothing adjusted"
+        }
+      ]
+    },
+    "title": "Mercury's 43 seconds",
+    "keep": [
+      "**A failed prediction blames a whole bundle**, the law, the masses, the observations and the arithmetic, and logic does not say which part failed.",
+      "**A good rescue predicts something checkable.** Adding Neptune said where to point a telescope and how bright the planet would be.",
+      "**A model tuned to fit is no evidence**, since its agreement could not have come out otherwise.",
+      "**No run of successes proves a law.** Newton's gravity found Neptune and still failed at Mercury."
+    ]
   }
 }

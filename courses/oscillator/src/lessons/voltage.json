@@ -232,5 +232,18 @@
       "title": "The Atari Punk Console",
       "text": "Forrest Mims's Engineer's Mini-Notebook on the 555, sold by Radio Shack in the 1980s, had a two-chip noise maker he called a stepped tone generator: one 555 oscillating, and a second firing a pulse of set length each time the first ticked. Hobbyists later named it the Atari Punk Console for its game-like sound; it has nothing to do with Atari."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "octaves"
+    },
+    "title": "Pitch from a control voltage",
+    "keep": [
+      "**Pin 5 moves both of the 555's levels.** A lower voltage there gives a quicker climb and a higher note; a higher voltage a lower note.",
+      "**Most synths use one volt per octave**: an exponential converter doubles its current for each equal step of voltage.",
+      "**A slow oscillator on the pitch input** jumps between two notes with a square and slides with a ramp or triangle; the depth sets how far.",
+      "**A modular synth patches voltages to settings**, so any module that makes a voltage can steer pitch, cutoff or loudness on another."
+    ]
   }
 }

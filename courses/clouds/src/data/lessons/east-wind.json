@@ -282,5 +282,18 @@
       "title": "Labor Day 2020",
       "text": "Over the Labor Day weekend of 2020, an east wind gusting over 100 km/h came down the western slopes of the Cascades onto fires that had been burning quietly for weeks. In two days they ran tens of kilometres down the river valleys toward the Willamette Valley, burning whole towns, and smoke darkened Portland and Seattle for over a week."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "figure": "santaAna"
+    },
+    "title": "Sinking air and hot east winds",
+    "keep": [
+      "**Sinking air warms and dries.** Squeezed as it descends, it warms with no heat added and keeps its vapor, so its humidity plunges.",
+      "**Rain evaporating in dry air drives a cold outward blast**, the gust front, and over dry ground it can raise a wall of dust a kilometer high.",
+      "**Rain that never lands brings dry lightning**, which starts most wildfires in the interior West.",
+      "**Heavy air pours through mountain gaps.** East of the Cascades it flows west through the Columbia Gorge, bitterly cold in winter and hot and dry in late summer."
+    ]
   }
 }

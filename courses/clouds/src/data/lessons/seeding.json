@@ -511,5 +511,38 @@
       "title": "The SNOWIE radar breakthrough (2017)",
       "text": "Sponsored by the US National Science Foundation, the 2017 **SNOWIE** project (*Seeded and Natural Orographic Wintertime Clouds: the Idaho Experiment*) used airborne W-band cloud radar and ground X-band Doppler radars to watch silver iodide plumes inside supercooled mountain clouds over Idaho’s Payette Basin. By flying crosswind zig-zag tracks, researchers imaged distinct lines of ice crystals nucleating, growing into snow, and falling into gauges along the exact wind-drifted aircraft path."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "rows": [
+        [
+          "Is there a cloud?",
+          "seeding cannot make one in clear, sinking air"
+        ],
+        [
+          "Is it supercooled, −5 to −25 °C?",
+          "warmer, only dry ice; colder, it has ice"
+        ],
+        [
+          "Will the snow reach the ground?",
+          "a deep cloud, and damp air below it"
+        ],
+        [
+          "Is the dose right?",
+          "tens of crystals a liter, not thousands"
+        ],
+        [
+          "Was it a randomized trial?",
+          "only that tells a real gain from luck"
+        ]
+      ]
+    },
+    "title": "Can seeding help this cloud?",
+    "keep": [
+      "**A supercooled cloud lacks ice, not water.** Ice-forming specks are scarce between 0 and −20 °C, so droplets stay liquid for hours.",
+      "**Dry ice freezes droplets by cold; silver iodide copies the lattice of ice.** Dry ice works in any cloud below 0 °C, silver iodide in clouds colder than about −5 °C.",
+      "**Seeding's gains are modest.** It clears supercooled fog and adds about 5 to 15 percent snow to suitable winter mountain clouds, with no proven effect on drought, hail or hurricanes."
+    ]
   }
 }

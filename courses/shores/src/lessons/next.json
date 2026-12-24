@@ -182,5 +182,42 @@
       "title": "How far, exactly",
       "text": "Estimates of the 1700 drop in southwest Washington range from about half a meter to two meters, depending on the marsh, the microfossils used and the method of turning them into heights. Studies since the 2000s, using many kinds of foraminifera and diatoms at once, mostly give values near a meter."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "steps": [
+        {
+          "name": "Between earthquakes",
+          "note": "the locked fault bulges Washington's outer coast up, 1 to 4 mm a year",
+          "color": "rose",
+          "via": "the fault slips"
+        },
+        {
+          "name": "In minutes",
+          "note": "the bulge drops, perhaps a meter or more at Neah Bay; in 1700 southwest Washington dropped about half a meter to a meter and a half",
+          "color": "sank",
+          "via": "within a season"
+        },
+        {
+          "name": "The bands move at once",
+          "note": "marsh turns to tideflat, the forest edge dies, eelgrass shifts up the shore, rock bands settle higher",
+          "color": "mud",
+          "via": "over decades"
+        },
+        {
+          "name": "The race",
+          "note": "mud and the rising land build the flat back to marsh, unless the sea rises faster than both",
+          "color": "marsh"
+        }
+      ]
+    },
+    "title": "Cascadia's cycle on the coast",
+    "keep": [
+      "**The outer coast is rising until the next earthquake**, and the bulge will drop by a meter or more at places like Neah Bay when the fault slips.",
+      "**Microfossils measure a past drop.** Foraminifera and diatoms in the mud just above a buried marsh soil, against those in the soil, gave about half a meter to a meter and a half for 1700.",
+      "**The gaps between great earthquakes vary**, from a couple of centuries to about a thousand years, about 500 on average, so the average says little about the next.",
+      "**A dropped marsh races the sea.** It comes back if mud and rising land gain on high tide; a sea rising faster than both keeps it tideflat."
+    ]
   }
 }

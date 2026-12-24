@@ -219,5 +219,40 @@
       "title": "Measuring the loss",
       "text": "Erosion grew so alarming that Pullman received one of the ten federal soil-erosion experiment stations Congress authorized in 1929; opened in 1930, it still operates as the Palouse Conservation Field Station. Subsequent surveys documented numerous hilltops where a century of plowing had stripped the original dark prairie topsoil away completely."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "head": "how the wind moves each size",
+      "rows": [
+        {
+          "color": "sand",
+          "name": "Sand, over 0.05 mm",
+          "note": "too heavy to stay up; hops along the ground and heaps into dunes near the source"
+        },
+        {
+          "color": "#5d6b40",
+          "name": "Coarse silt, about 0.04 mm",
+          "note": "falls 10 to 15 cm a second; settles nearer the source"
+        },
+        {
+          "color": "#b3bf95",
+          "name": "Fine silt, about 0.01 mm",
+          "note": "falls about 1 cm a second; rides farther, so loess thins and fines downwind"
+        },
+        {
+          "color": "clay",
+          "name": "Clay, under 0.002 mm",
+          "note": "sticks in clods; the finest that lifts can cross oceans"
+        }
+      ]
+    },
+    "title": "Loess, the wind-sorted silt",
+    "keep": [
+      "**Loess is wind-blown silt.** It drapes hills and valleys alike, has no water-laid bedding, and holds land snails and vertical grass-root tubes.",
+      "**Glaciers make the silt**, grinding rock to flour that meltwater spreads on outwash plains for the wind to lift when they dry.",
+      "**Deep silt loam stores water**, 200 to 300 mm of winter rain within reach of wheat roots, but it erodes easily on bare or partly frozen slopes.",
+      "**Dry loess stands in near-vertical bluffs; wet, it can slump or collapse without warning.**"
+    ]
   }
 }

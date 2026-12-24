@@ -96,5 +96,71 @@
     "samples": {"kind": "technical", "title": "Sampling fast enough", "text": "A digital recording has to take more than two samples for each wave to capture it, so recording calls up to 100 kHz needs more than 200,000 samples a second, against the 44,100 of a music CD. Full-spectrum recorders, a newer kind of detector, record this way all night long, and the slowing happens later, on a computer."},
     "bell": {"kind": "digression", "title": "Visible speech", "text": "Bell Labs built the spectrograph partly in the hope that deaf people could learn to read speech from it. Few could read it fast enough for conversation, but the machine became a standard tool for phoneticians, ornithologists and later people studying bats."},
     "vary": {"kind": "digression", "title": "Calls that change", "text": "Bats also shift their calls away from a neighbour's in a crowd (lesson 5), and call differently near the roost, when commuting and when chasing. Social calls, used between bats, look nothing like echolocation calls. An identification made from one call is rarely certain; one made from a long sequence of search calls in the open is far safer."}
+  },
+  "plate": {
+    "draw": "sonogram",
+    "options": {
+      "top": 100,
+      "ms": 16,
+      "label": "Search calls of four of Washington's bat groups on one sonogram: the hoary bat's long shallow call near 20 kHz, big brown near 27, little brown near 40 and Yuma myotis near 50",
+      "panels": [
+        {
+          "name": "Hoary",
+          "note": "",
+          "calls": [
+            {
+              "from": 28,
+              "to": 20,
+              "ms": 12,
+              "shape": "shallow",
+              "at": 2
+            }
+          ]
+        },
+        {
+          "name": "Big brown",
+          "note": "or silver-haired",
+          "calls": [
+            {
+              "from": 55,
+              "to": 26,
+              "ms": 10,
+              "at": 3
+            }
+          ]
+        },
+        {
+          "name": "Little brown",
+          "note": "",
+          "calls": [
+            {
+              "from": 90,
+              "to": 40,
+              "ms": 5,
+              "at": 5
+            }
+          ]
+        },
+        {
+          "name": "Yuma",
+          "note": "or California",
+          "calls": [
+            {
+              "from": 85,
+              "to": 50,
+              "ms": 4.5,
+              "at": 5
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Washington's bats by call",
+    "keep": [
+      "**A sonogram plots frequency against time,** with darker marks for louder sound.",
+      "**Four measurements describe a call.** Its characteristic frequency, at the flattest part near the end; its slope in kHz per ms; its duration; and the interval to the next call.",
+      "**Washington's common bats fall into groups by where their search calls end.** The hoary bat ends near 20 kHz, big brown and silver-haired near 25 to 28, little brown near 40, and Yuma and California myotis near 50.",
+      "**Compare search calls only.** A bat changes its calls among trees, in a crowd and when it attacks."
+    ]
   }
 }

@@ -234,5 +234,34 @@
       "title": "Allophane and phosphorus",
       "text": "Allophane forms as volcanic glass weathers in a wet climate. Its particles are hollow spheres a few nanometers across with huge surface areas and many aluminum sites on them, which bind phosphate. Soils rich in it hold a lot of water and feel light and fluffy, and they often need more phosphorus fertilizer than their total phosphorus would suggest."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "head": "the test hole: 30 cm across, 60 cm deep, filled twice",
+      "rows": [
+        {
+          "mark": "no",
+          "name": "Falls less than 1 cm an hour",
+          "note": "water will stand in the bed in winter; raise beds 30 to 45 cm above the till"
+        },
+        {
+          "mark": "yes",
+          "name": "Falls a few cm an hour",
+          "note": "good drainage"
+        },
+        {
+          "mark": "no",
+          "name": "Falls more than 10 cm an hour",
+          "note": "often outwash; the bed dries fast and loses nutrients, so add compost and mulch and water little and often"
+        }
+      ]
+    },
+    "title": "Till, outwash and the test hole",
+    "keep": [
+      "**Ice drops till; meltwater sorts outwash.** Till is an unsorted mix of clay to boulders; outwash lies in beds of sand and of gravel.",
+      "**Hardpan is packed till, not clay.** A kilometer of ice squeezed it so dense that water passes a millimeter or two an hour, so winter rain perches on it and drowns roots.",
+      "**Breaking up till under one planting hole makes a sump**, and sand mixed into till packs like mortar; raise the roots above the till instead."
+    ]
   }
 }

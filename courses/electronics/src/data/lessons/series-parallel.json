@@ -252,5 +252,18 @@
       "title": "Cells versus batteries",
       "text": "Strictly speaking, a single 1.5 V AA cylinder is a cell, while a battery is a group of cells wired together, such as the six 1.5 V cells stacked inside a 9 V rectangular battery. Benjamin Franklin coined the electrical use of the word in 1749 after an artillery battery, when he wired a row of glass Leyden jars in parallel so they could discharge together."
     }
+  },
+  "plate": {
+    "draw": "circuit",
+    "options": {
+      "circuit": "series-parallel"
+    },
+    "title": "Series and parallel",
+    "keep": [
+      "**Parts in series share one current and split the voltage.** Parts in parallel share one voltage and split the current.",
+      "**Kirchhoff's laws keep the books.** Current into a junction equals current out, and the voltages round any closed loop add to zero.",
+      "**Resistors in parallel come to less than the smallest of them.** Each path added lets more current through.",
+      "**An open circuit shows the whole supply across the break.** No current flows, so nothing else on the loop drops any voltage."
+    ]
   }
 }

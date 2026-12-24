@@ -217,5 +217,18 @@
       "title": "Seeing",
       "text": "Astronomers give the seeing as the width of a star's blurred image, in arcseconds. At a good mountain site it is often 0.5 to 1 arcsecond; in a city back garden 2 to 4. A telescope larger than about 10 to 15 centimeters cannot show finer detail than the seeing allows, however large it is, unless the distortion is measured and undone."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "patches"
+    },
+    "title": "Why stars twinkle",
+    "keep": [
+      "**Turbulent air focuses starlight into bright and dim patches** on the ground, and the wind sweeps them past your pupil.",
+      "**A steady light is usually a planet.** Each point of its disk casts its own pattern and they average out; Mercury, a distant Mars or any planet very low can still twinkle.",
+      "**Low stars twinkle in color**, because the air near the horizon spreads their colors a few arcseconds apart and each color crosses different pockets.",
+      "**The same air blurs telescopes** to about an arcsecond, the seeing, which is why observatories stand on high mountains."
+    ]
   }
 }

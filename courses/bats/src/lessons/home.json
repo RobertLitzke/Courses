@@ -124,5 +124,53 @@
     "magnet": {"kind": "technical", "title": "How a bat feels the field", "text": "Nobody knows yet how bats sense the magnetic field. In 2008 Holland and colleagues gave big brown bats a brief strong magnetic pulse, which would remagnetise tiny crystals of magnetite, a magnetic iron oxide, if the bats had any, and the treated bats flew in a different direction from untreated ones. That points to magnetite somewhere in the body, but the cells have not been found."},
     "trees": {"kind": "digression", "title": "Not the pressure", "text": "An early idea was that many bats died without being hit, of burst lungs from the sudden drop in air pressure behind a blade. Later examinations found that most dead bats had injuries from being struck, and the pressure idea is now thought to explain few deaths, if any."},
     "detect": {"kind": "digression", "title": "Listening turbines", "text": "Bat detectors on the nacelle, the housing at the top of the tower, can hear bats passing near the rotor. Some wind farms stop their turbines only when bats are heard and the wind is light, which gives up even less power than a fixed rule."}
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "timeline",
+      "title": "The hoary bat's year",
+      "spacing": "even",
+      "events": [
+        {
+          "at": 4,
+          "to": 5,
+          "label": "Arrive from the south",
+          "when": "Apr to May"
+        },
+        {
+          "at": 6,
+          "label": "Twins born in the trees",
+          "when": "June"
+        },
+        {
+          "at": 7,
+          "to": 8,
+          "label": "Feeding high over lakes and fields",
+          "when": "Jul to Aug"
+        },
+        {
+          "at": 8,
+          "to": 10,
+          "label": "Migrate south; most turbine deaths",
+          "when": "Aug to Oct",
+          "color": "bad",
+          "bold": true
+        },
+        {
+          "at": 11,
+          "to": 13,
+          "label": "Winter further south",
+          "when": "Nov to Mar"
+        }
+      ]
+    },
+    "title": "Migration and homing",
+    "keep": [
+      "**Wind turbines kill mostly migrating tree bats,** about three quarters of the dead, most of them in late summer and autumn, on calm nights.",
+      "**Raising the cut-in speed spares bats.** Turbines held until 5 or 6.5 m/s on late-summer and autumn nights killed half to nine tenths fewer bats, for 1% of a year's power or less.",
+      "**Big brown bats set their compass at sunset,** lining up their magnetic sense with where the sun went down, and keep it through the night.",
+      "**Egyptian fruit bats seem to home by landmarks seen far off.** On a crater floor with only cliffs in view they flew in loops; on the rim they turned for home at once."
+    ]
   }
 }

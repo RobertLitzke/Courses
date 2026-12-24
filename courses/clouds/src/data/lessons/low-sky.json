@@ -515,5 +515,55 @@
       "title": "Dry microbursts from virga",
       "text": "Because evaporating water absorbs heat from the surrounding air, virga strongly chills the dry air column beneath the cloud. That pocket of newly chilled, dense air can plunge toward the ground and fan out on impact as a sudden, violent wind gust called a **dry microburst**—a major hazard for aircraft taking off or landing under innocent-looking high-based clouds in dry regions."
     }
+  },
+  "plate": {
+    "draw": "sky",
+    "options": {
+      "rows": [
+        {
+          "sky": {
+            "genus": "stratus",
+            "low": true
+          },
+          "name": "Stratus",
+          "lines": [
+            "low, flat, even gray",
+            "hugging the hills;",
+            "drizzle at worst"
+          ]
+        },
+        {
+          "sky": {
+            "genus": "stratocumulus",
+            "cover": true
+          },
+          "name": "Stratocumulus",
+          "lines": [
+            "lumpy underside with",
+            "chinks of sky; dry, or",
+            "a spit of drizzle"
+          ]
+        },
+        {
+          "sky": {
+            "genus": "nimbostratus",
+            "thick": 0.8
+          },
+          "name": "Nimbostratus",
+          "lines": [
+            "deep and dark, sun",
+            "blotted out, base blurred",
+            "by rain: hours of it"
+          ]
+        }
+      ]
+    },
+    "title": "Gray skies that rain and do not",
+    "keep": [
+      "**Stable air makes sheets, unstable air heaps.** Nudged upward, stable air sinks back while unstable air keeps rising.",
+      "**An inversion flattens heaps into stratocumulus**, a lumpy gray sheet that looks gloomy but stays mostly dry.",
+      "**Depth makes rain, not darkness.** A raindrop holds about a million cloud droplets' worth of water, and only a deep cloud gives drops time to grow that big.",
+      "**Hours of steady rain need air that keeps rising.** A cloud layer holds only about 0.2 mm of rain at once, so nimbostratus is lifted and refilled the whole time."
+    ]
   }
 }

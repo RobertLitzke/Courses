@@ -16,6 +16,7 @@ import { empty, store } from './store';
 import { homeView } from './app/views/home';
 import { referenceView } from './app/views/reference';
 import { LESSONS } from './core/lessons';
+import { PLATES } from './plates';
 import type { CourseRelease } from 'didactics/release';
 import course from '../course.json';
 
@@ -47,6 +48,8 @@ defineCourse({
   textPieces: LESSON_PIECES,
 
   home: homeView,
+  // The field guide's drawn plates, one per lesson (plates.ts).
+  fieldGuide: { plates: PLATES },
   pages: [{ path: '/reference', label: 'Reference', view: referenceView }],
   menu: ['/home', '/reference', '/review', '/settings'],
   // The site's catalog of every course, one folder up.

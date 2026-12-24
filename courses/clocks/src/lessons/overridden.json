@@ -185,5 +185,18 @@
       "text": "Ecologists call the delay between ice exposing bare rubble and the first tree seedling germinating **ecesis**; it ranges from just a few years in damp maritime valleys like Mount Rainier to several decades in cold, dry alpine terrain. Scientists also correct for coring height, since a core bored at chest height misses the years the young sapling spent reaching that height."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "bounds"
+    },
+    "title": "Wood a glacier killed",
+    "keep": [
+      "**A rooted stump with bark dates an advance.** Its kill date, the year of its final ring, puts the ice at that spot the next winter or spring.",
+      "**A log carried in a moraine sets only an earliest date** for the ice, and a log with its outer rings worn off records only a year the tree was still alive.",
+      "**The oldest tree on a moraine dates the retreat.** The ice had gone before it took root; add the wait before seedlings to its age.",
+      "**Within one advance, older kill dates lie up the valley** and younger ones down it, near the farthest reach of the ice."
+    ]
+  }
 }

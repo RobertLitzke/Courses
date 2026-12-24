@@ -228,5 +228,19 @@
       "text": "Solder only bonds when hot liquid flux dissolves the thin oxide layer on the copper pad and component lead, allowing the tin alloy to form an intermetallic bond with the bare copper. If the iron is too cool, the flux burns off early, or the wire moves as the metal freezes, an insulating oxide film remains between the solder and the lead.",
       "glossary": "Dry joint"
     }
+  },
+  "plate": {
+    "draw": "circuit",
+    "options": {
+      "circuit": "common-emitter",
+      "show": "readings"
+    },
+    "title": "Finding a fault",
+    "keep": [
+      "**Part names tie the schematic to the board.** The silkscreen prints R1, D1 and Q1 beside each part.",
+      "**Predict each reading, then measure the steady voltages first.** Most faults show up in the DC readings.",
+      "**Split the circuit in halves.** If the middle reads right the fault lies past it, so each check halves what is left.",
+      "**A good joint or trace drops 0 V.** A volt across one is the fault, so measure on both sides of a joint you suspect."
+    ]
   }
 }

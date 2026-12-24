@@ -205,5 +205,21 @@
       "title": "A filter that becomes an oscillator",
       "text": "Push a ladder filter's feedback gain past 4, and the circuit crosses into **self-oscillation**, generating a pure sine wave at its cutoff frequency with no audio input plugged in at all. With accurate key tracking, synth players often tune a self-oscillating filter to play clean sine-wave melodies or bass lines."
     }
+  },
+  "plate": {
+    "draw": "response",
+    "options": {
+      "stages": [
+        1,
+        4
+      ]
+    },
+    "title": "The RC low-pass filter",
+    "keep": [
+      "**A resistor in series and a capacitor to ground make a low-pass filter** with its corner at f = 1 / (2π × R × C).",
+      "**One stage cuts 6 dB per octave above the corner**, halving the voltage for each doubling of frequency; four buffered stages cut 24 dB per octave, as Moog's ladder does.",
+      "**A fixed cutoff dulls high notes most**, which is why synths use key tracking to move the cutoff with the note.",
+      "**Resonance needs an inductor or feedback**; resistors and capacitors alone cannot ring."
+    ]
   }
 }

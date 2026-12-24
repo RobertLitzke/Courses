@@ -165,5 +165,55 @@
       "text": "Geology's Seattle branch features a second Pacific Northwest tree-ring match: Jacoby and colleagues counted rings in submerged Douglas firs carried into Lake Washington on earthquake landslides and in a tree buried by tsunami sand on Seattle's shore. All died in the same dormant season between one summer's growth and the next, marking a major Seattle Fault earthquake roughly 1,100 years ago."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "cores",
+    "options": {
+      "cores": [
+        {
+          "label": "Earlywood only under the bark",
+          "note": "growth stopped in early summer",
+          "rings": [
+            16,
+            18,
+            15,
+            17
+          ],
+          "last": "early",
+          "bark": true
+        },
+        {
+          "label": "Earlywood and thin latewood",
+          "note": "growth stopped in late summer",
+          "rings": [
+            16,
+            18,
+            15,
+            17
+          ],
+          "last": "late",
+          "bark": true
+        },
+        {
+          "label": "A finished ring, capped by latewood",
+          "note": "growth stopped between autumn and spring",
+          "rings": [
+            16,
+            18,
+            15,
+            17
+          ],
+          "last": "complete",
+          "bark": true
+        }
+      ]
+    },
+    "title": "The last ring under the bark",
+    "keep": [
+      "**Only the ring under intact bark dates a death.** The bark edge proves no later wood was lost; a weathered trunk gives only a year the tree was still alive.",
+      "**The final ring narrows the season.** Earlywood alone means growth stopped in early summer, thin latewood late summer, and a finished ring the dormant season from autumn to spring.",
+      "**A finished ring looks the same in October or March**, so the dormant season is as fine as wood can date a death.",
+      "**Look for bark where the wood was sealed**, such as roots in waterlogged tidal mud, where rot stopped."
+    ]
+  }
 }

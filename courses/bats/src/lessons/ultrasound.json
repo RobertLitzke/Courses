@@ -136,5 +136,65 @@
     "decibel": {"kind": "technical", "title": "Decibels", "text": "Sound levels are counted in decibels above the faintest sound a young person can hear. A quiet room is about 30 dB, conversation 60, a jet engine nearby about 130. Ten decibels more is ten times the power; 20 is a hundred times; 60 is a million."},
     "horseshoe": {"kind": "digression", "title": "Calling through the nose", "text": "Horseshoe bats call through their nostrils, and the horseshoe-shaped flap of skin round them, the noseleaf, works like a megaphone, focusing the call into a beam. Their ears are tuned to a very narrow band round their own call, which a later lesson returns to."},
     "dolphins": {"kind": "digression", "title": "Other echolocators", "text": "Dolphins and toothed whales echolocate under water with clicks, a few cave-nesting birds (the oilbird and some swiftlets) with audible clicks in dark caves, and some blind people with tongue clicks, finding walls, cars and trees by the echo."}
+  },
+  "plate": {
+    "draw": "sonogram",
+    "options": {
+      "top": 100,
+      "ms": 60,
+      "label": "Sonograms of a big brown bat's and a Yuma myotis's short sweeps and a greater horseshoe bat's long steady tone, against the top of human hearing at 20 kHz",
+      "lines": [
+        {
+          "kHz": 20,
+          "label": "top of human hearing"
+        }
+      ],
+      "panels": [
+        {
+          "name": "Big brown",
+          "note": "FM sweep",
+          "calls": [
+            {
+              "from": 50,
+              "to": 25,
+              "ms": 8,
+              "at": 10
+            }
+          ]
+        },
+        {
+          "name": "Yuma myotis",
+          "note": "FM sweep",
+          "calls": [
+            {
+              "from": 85,
+              "to": 50,
+              "ms": 5,
+              "at": 10
+            }
+          ]
+        },
+        {
+          "name": "Horseshoe",
+          "note": "CF tone",
+          "calls": [
+            {
+              "from": 83,
+              "to": 68,
+              "ms": 50,
+              "shape": "cf",
+              "at": 5
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Sweeps and steady tones",
+    "keep": [
+      "**Wavelength is sound speed over frequency.** At 343 m/s a 20 kHz wave is 17 mm long, a 50 kHz wave 7 mm and a 100 kHz wave 3.4 mm.",
+      "**An insect much smaller than the wavelength barely echoes,** so a bat hunting midges does best calling high.",
+      "**Air soaks up high pitches fast.** It takes about 0.5 dB a meter at 20 kHz and 3 dB or more at 100 kHz, so open-air hunters call low for range.",
+      "**FM sweeps time echoes and CF tones hear wingbeats.** A sweep of 1 to 10 ms gives sharp timing and detail; a horseshoe bat's 30 to 60 ms tone catches the glints of beating wings."
+    ]
   }
 }

@@ -230,5 +230,37 @@
       "title": "Io measures the speed of light",
       "text": "Io ducks into Jupiter's shadow nearly every 1.8-day orbit, providing a cosmic clock whose ticks can be timed from Earth. In 1676, Danish astronomer Ole Rømer in Paris noticed that Io's eclipses ran progressively later as Earth moved to the far side of its orbit from Jupiter and earlier as Earth swung closer, giving the first evidence that light travels at a finite speed rather than arriving instantaneously."
     }
+  },
+  "plate": {
+    "draw": "frames",
+    "options": {
+      "frames": [
+        {
+          "body": "jupiter",
+          "belts": true,
+          "label": "1/200 s, ISO 400",
+          "note": "for the cloud belts"
+        },
+        {
+          "body": "jupiter",
+          "moons": [
+            -5.5,
+            -2.6,
+            1.6,
+            3.1
+          ],
+          "label": "1/30 s, ISO 400",
+          "note": "for the four moons"
+        }
+      ],
+      "foot": "two frames at 2000 mm, f/6.5, a minute apart"
+    },
+    "title": "Jupiter and its four moons",
+    "keep": [
+      "**Planet and moons need separate exposures.** Jupiter's belts expose near 1/200 s at ISO 400; the moons need two to three stops more, which blows the disk white.",
+      "**Keep the shutter faster than 1/10 s at 2000 mm**, so the sky's turning moves a point less than two pixels.",
+      "**The four moons shuttle along a line through Jupiter**, since we see their orbits nearly edge on: Io goes round in 1.8 days, Europa 3.6, Ganymede 7.2 and Callisto 16.7.",
+      "**Find Jupiter wide, then zoom in.** Center it at a short focal length, zoom in step by step, and focus by hand at full zoom."
+    ]
   }
 }

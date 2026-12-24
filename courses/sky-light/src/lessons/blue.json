@@ -228,5 +228,18 @@
       "title": "The sky on Mars",
       "text": "Mars's thin atmosphere stays loaded with fine iron-rich dust, tinting its daytime sky a pale butterscotch. Right around the setting Sun, however, the Martian sky turns cool blue because those micrometer-sized dust grains scatter blue wavelengths preferentially forward near the solar beam."
     }
+  },
+  "plate": {
+    "draw": "spectrum",
+    "options": {
+      "source": "scatter"
+    },
+    "title": "What the air scatters",
+    "keep": [
+      "**Air molecules scatter short waves most**, as one over the wavelength to the fourth power, roughly six times more blue than red.",
+      "**The sky looks blue, not violet**, because the eye is far less sensitive to violet and sunlight has a little less of it; the cones make the sky's broad mix into pale blue.",
+      "**Big particles scatter every color alike.** Cloud droplets, about 10 micrometers across, look white, and haze and smoke whiten the sky.",
+      "**Long sightlines pale toward white**, so the sky near the horizon and far ridges look washed out."
+    ]
   }
 }

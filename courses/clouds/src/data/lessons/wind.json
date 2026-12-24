@@ -301,5 +301,18 @@
       "title": "Esperanto, fire balloons, and B-29s",
       "text": "In the 1920s, Japanese meteorologist Wasaburo Oishi released hundreds of pilot balloons from Tateno Observatory near Mount Fuji and tracked them with an optical theodolite, discovering a relentless winter river of westerly winds exceeding 250 km/h at 10 km altitude. Hoping to reach an international audience, Oishi published his 1926 reports in Esperanto—where Western meteorologists largely overlooked them. During World War II, the Japanese military used Oishi’s data to float 9,000 hydrogen 'fire balloons' across the Pacific to North America in three days, while in November 1944 American B-29 crews flying high over Tokyo encountered 300 km/h headwinds that reduced their ground speed to zero."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "figure": "lowHigh"
+    },
+    "title": "Wind around lows and highs",
+    "keep": [
+      "**Air is pushed from high pressure to low**, hardest where the isobars crowd together.",
+      "**Aloft, the wind blows along the isobars.** In the Northern Hemisphere it keeps low pressure on its left and circles a low counterclockwise instead of filling it.",
+      "**At the ground, friction lets air spiral into a low and rise into cloud**; around a high it spreads out as air sinks and the sky clears.",
+      "**The jet stream, 9 to 12 km up, steers storms east.** It shifts south in winter and north in summer."
+    ]
   }
 }

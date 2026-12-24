@@ -217,5 +217,24 @@
       "title": "Ramp cores and triangle cores",
       "text": "Moog oscillators and many East Coast designs use a **ramp core**: charging a capacitor with constant current and snapping it back to zero. **Triangle cores** reverse the constant current at each threshold instead, ramping up and down symmetrically; the 1970s Intersil ICL8038 function generator worked this way, and Don Buchla's West Coast oscillators commonly started from a triangle or sine wave and ran it through wavefolders to build rich harmonics."
     }
+  },
+  "plate": {
+    "draw": "scope",
+    "options": {
+      "r1": 10,
+      "r2": 10,
+      "width": true,
+      "notes": [
+        "high for (R1 + R2) / (R1 + 2 × R2) of each cycle:",
+        "two thirds when R1 = R2"
+      ]
+    },
+    "title": "The 555's pulse and ramp",
+    "keep": [
+      "**A 555 gives two waves at one pitch**: a pulse on pin 3, and a rounded ramp or triangle on the capacitor.",
+      "**R1 and R2 set the pulse width.** Pin 3 is high for (R1 + R2) / (R1 + 2 × R2) of each cycle, always above half unless a diode bypasses R2.",
+      "**A pulse whose narrow part lasts 1/n of the cycle has no nth harmonics**, so R1 = R2 removes the 3rd, 6th and 9th.",
+      "**The quicker the capacitor drains, the brighter its ramp**; a constant current fills it in a straight line, as in a synth's sawtooth core."
+    ]
   }
 }

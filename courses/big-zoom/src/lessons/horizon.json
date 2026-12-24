@@ -222,5 +222,40 @@
       "title": "Colored rims",
       "text": "Near the horizon the air also spreads the colors of the Moon's light slightly, like a weak prism, so a tightly cropped frame at 2000 mm can show a faint bluish-green fringe on the upper rim and a reddish one on the lower rim."
     }
+  },
+  "plate": {
+    "draw": "frames",
+    "options": {
+      "frames": [
+        {
+          "body": "moon",
+          "size": 1,
+          "label": "apogee",
+          "note": "2,280 px"
+        },
+        {
+          "body": "moon",
+          "size": 1.118,
+          "label": "perigee",
+          "note": "2,550 px"
+        },
+        {
+          "body": "moon",
+          "size": 1.05,
+          "squash": 0.8,
+          "low": true,
+          "label": "on the horizon",
+          "note": "squashed"
+        }
+      ],
+      "foot": "the Moon's width at 2000 mm on the P950, to scale"
+    },
+    "title": "The Moon's size in the frame",
+    "keep": [
+      "**The Moon illusion happens in the viewer.** Measured in pixels, the rising Moon is up to 1.7% narrower than overhead, since it is one Earth radius farther away.",
+      "**The air squashes and dims a low Moon.** Refraction lifts its lower edge more than its upper edge, and the long path through air makes it orange and needs two to five stops more exposure.",
+      "**Measure the Moon's width, not its height**, since the air near the horizon squashes it from top to bottom.",
+      "**Perigee is the Moon's nearest point, apogee its farthest.** In a typical month the Moon is about 12% wider at perigee than at apogee."
+    ]
   }
 }

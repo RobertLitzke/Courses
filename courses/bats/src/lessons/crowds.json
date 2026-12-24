@@ -81,5 +81,96 @@
     "radar": {"kind": "technical", "title": "Weather radar and bats", "text": "The NEXRAD radars send out pulses of radio waves and time their echoes, the same trick as a bat's on a different scale. A dense flight of bats or birds reflects enough to show. The radars are also Doppler radars: they measure the shift in the echo's frequency to tell how fast the targets are moving toward or away from them."},
     "fovea": {"kind": "technical", "title": "The fovea in the ear", "text": "Different pitches set different parts of the inner ear's coiled membrane vibrating. In the greater horseshoe bat a long stretch of it responds only to the narrow band near 83 kHz, and the exact note differs a little from bat to bat and region to region. Each bat compensates to its own note."},
     "fish": {"kind": "digression", "title": "Jamming avoidance in fish", "text": "Weakly electric knifefish such as *Eigenmannia* sense their surroundings through a steady electric field. When two fish with nearly the same frequency meet, each shifts away from the other, a behaviour described in the 1960s and worked out in detail by Walter Heiligenberg. Fish were found doing it decades before bats."}
+  },
+  "plate": {
+    "draw": "sonogram",
+    "options": {
+      "top": 88,
+      "bottom": 76,
+      "tick": 2,
+      "ms": 66,
+      "label": "A greater horseshoe bat's call (violet) and its echo (teal): at rest, flying at 5 m/s, and flying with its call lowered so the echo lands in the acoustic fovea",
+      "band": {
+        "from": 82.8,
+        "to": 83.2,
+        "label": "acoustic fovea",
+        "at": 87
+      },
+      "panels": [
+        {
+          "name": "At rest",
+          "note": "call 83 kHz",
+          "calls": [
+            {
+              "from": 83,
+              "to": 80,
+              "ms": 26,
+              "shape": "cf",
+              "at": 2
+            },
+            {
+              "from": 83,
+              "to": 80,
+              "ms": 26,
+              "shape": "cf",
+              "at": 36,
+              "color": "echo",
+              "width": 2.4
+            }
+          ]
+        },
+        {
+          "name": "Flying",
+          "note": "call 83 kHz",
+          "calls": [
+            {
+              "from": 83,
+              "to": 80,
+              "ms": 26,
+              "shape": "cf",
+              "at": 2
+            },
+            {
+              "from": 85.46,
+              "to": 82.46,
+              "ms": 26,
+              "shape": "cf",
+              "at": 36,
+              "color": "echo",
+              "width": 2.4
+            }
+          ]
+        },
+        {
+          "name": "Flying",
+          "note": "call 80.6 kHz",
+          "calls": [
+            {
+              "from": 80.61,
+              "to": 77.61,
+              "ms": 26,
+              "shape": "cf",
+              "at": 2
+            },
+            {
+              "from": 83,
+              "to": 80,
+              "ms": 26,
+              "shape": "cf",
+              "at": 36,
+              "color": "echo",
+              "width": 2.4
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Doppler shift compensation",
+    "keep": [
+      "**An echo's Doppler shift is doubled.** A bat flying at speed v hears its echo higher by about 2v divided by the speed of sound, 2.4 kHz at 5 m/s and 83 kHz.",
+      "**Horseshoe bats hear one narrow band best.** Their acoustic fovea, a few hundred hertz wide near 83 kHz in the greater horseshoe bat, gets far more of the inner ear than any other band.",
+      "**A flying horseshoe bat lowers its call** so that the raised echo lands in its fovea, adjusting call by call as its speed changes.",
+      "**Bats in a crowd shift pitch to avoid jamming.** A neighbor's call is far louder than one's own echo, so free-tailed bats move their calls away from it within a fraction of a second."
+    ]
   }
 }

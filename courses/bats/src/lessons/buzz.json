@@ -83,5 +83,59 @@
     "cost": {"kind": "technical", "title": "What calling costs", "text": "John Speakman and Paul Racey measured it in 1991 by the oxygen bats used. A bat hanging still and calling burned energy several times faster than one at rest, but bats flying and calling used no more than flight alone was expected to cost. The call is timed to the moment the chest is squeezed by the wingbeat."},
     "harmonics": {"kind": "technical", "title": "The mustached bat's harmonics", "text": "Its call holds a fundamental, the lowest of the harmonics, near 30 kHz and harmonics near 60, 90 and 120 kHz. The fundamental goes out very faint, but the bat hears it loudly through its own head. Suga found that many delay-tuned cells need the fundamental's sweep from the call followed by a higher harmonic's sweep in the echo, which may help each bat ignore its neighbours' calls."},
     "nagel": {"kind": "digression", "title": "Nagel's choice", "text": "Nagel's essay appeared in *The Philosophical Review* in 1974. It is about consciousness in general, and the bat is his example of a mind whose senses are close enough to ours to be taken seriously and different enough that we cannot think our way inside."}
+  },
+  "plate": {
+    "draw": "sonogram",
+    "options": {
+      "top": 100,
+      "span": 660,
+      "label": "A sonogram of a hunt: widely spaced search calls, quicker and shorter approach calls, and the terminal buzz",
+      "train": [
+        {
+          "name": "search",
+          "note": "5 to 15",
+          "every": 100,
+          "n": 3,
+          "ms": 8,
+          "from": 80,
+          "to": 40
+        },
+        {
+          "name": "approach",
+          "note": "20 to 80",
+          "every": [
+            50,
+            40,
+            32,
+            25,
+            20,
+            16,
+            13
+          ],
+          "ms": 3,
+          "from": 90,
+          "to": 38,
+          "width": 2.4
+        },
+        {
+          "name": "buzz",
+          "note": "150 to 200",
+          "every": 5,
+          "n": 30,
+          "ms": 0.7,
+          "from": 80,
+          "to": 40,
+          "width": 1.2
+        }
+      ],
+      "unit": "calls a second"
+    },
+    "title": "Search, approach, buzz",
+    "keep": [
+      "**An echo comes back after 5.8 ms for each meter** to the target, since the sound goes out and back at about 343 m/s.",
+      "**A bat waits for each echo before it calls again,** so the distance to its target sets the fastest it can call.",
+      "**Calls quicken and shorten as the bat closes.** It calls 5 to 15 times a second searching, 20 to 80 in the approach and 150 to 200 in the terminal buzz, each call then under a millisecond.",
+      "**A buzz at 200 calls a second means the prey is under 85 cm away.**"
+    ]
   }
 }

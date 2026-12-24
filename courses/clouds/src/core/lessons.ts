@@ -18,7 +18,7 @@
 import { CHART_IDS } from 'didactics/charts';
 import { LIVE_CHART_IDS } from 'didactics/live-charts';
 import type { Footnotes } from 'didactics/footnote';
-import type { Block as KitBlock, Lesson, Part as KitPart } from 'didactics/lesson';
+import type { Block as KitBlock, GuidePlate, Lesson, Part as KitPart } from 'didactics/lesson';
 import { lessonCodes, type TreeBranch } from 'didactics/tree';
 import type { GenusId } from './clouds';
 import fog from '../data/lessons/fog.json';
@@ -182,6 +182,7 @@ interface LessonFile {
   parts: unknown[];
   summary: string[];
   footnotes?: Record<string, { kind: string; title: string; text: string; glossary?: boolean | string }>;
+  plate?: GuidePlate;
 }
 type Place = Pick<CloudLesson, 'branch' | 'needs' | 'betterAfter'>;
 function fromJson(file: LessonFile, clouds: GenusId[], more: { sky?: GenusId[]; book?: CloudLesson['book'] } & Place = {}): CloudLesson {
@@ -196,6 +197,7 @@ function fromJson(file: LessonFile, clouds: GenusId[], more: { sky?: GenusId[]; 
     parts: file.parts as Part[],
     summary: file.summary,
     footnotes: (file.footnotes ?? {}) as Footnotes,
+    ...(file.plate ? { plate: file.plate } : {}),
     ...(more.branch ? { branch: more.branch } : {}),
     ...(more.needs ? { needs: more.needs } : {}),
     ...(more.betterAfter ? { betterAfter: more.betterAfter } : {}),

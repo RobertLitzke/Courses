@@ -22,6 +22,7 @@ import { prose } from '../figures/kit';
 import { photoFigure, PHOTOS } from '../photos';
 import { drawCloud } from '../scene/drawn';
 import { PALETTES } from '../scene/landscape';
+import { PLATES } from '../../plates';
 
 type Tab = 'clouds' | 'lessons' | 'glossary';
 
@@ -52,7 +53,7 @@ export const guideView: View = (root, nav) => {
   const tabs: [Tab, string][] = [['clouds', 'Clouds'], ['lessons', 'Lessons'], ['glossary', 'Glossary']];
   const tab = (tabs.find(([t]) => t === nav.params.tab)?.[0] ?? 'clouds') as Tab;
 
-  const lessons = tab === 'lessons' ? fieldGuideBody({ title: 'Clouds', lessons: LESSONS, branches: BRANCHES, store, prose, figures: FIGURES, heading: false }) : null;
+  const lessons = tab === 'lessons' ? fieldGuideBody({ title: 'Clouds', lessons: LESSONS, branches: BRANCHES, store, prose, figures: FIGURES, plates: PLATES, heading: false }) : null;
   const body =
     lessons ? lessons.node : tab === 'glossary' ? glossaryTab() : cloudsTab();
 

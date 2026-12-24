@@ -181,5 +181,18 @@
       "title": "Bonnie Finney's fossil",
       "text": "The species name honours Bonnie Finney, the Wyoming quarryman who dug the slab out of the Green River limestone in 2003 and prepared the delicate skeleton before the Royal Ontario Museum acquired it."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "hand-wing"
+    },
+    "title": "The hand wing",
+    "keep": [
+      "**A bat's wing is a hand.** Four very long fingers hold out a thin sheet of living skin, and the short thumb stays free, with a claw.",
+      "**Wing loading is weight over wing area.** Aspect ratio is the wingspan squared over the wing's area: high for long, narrow wings.",
+      "**Low wing loading gives slow, tight turns** among branches; a high aspect ratio gives cheap, fast flight in open sky, as in the hoary bat.",
+      "**Bats are between a fifth and a quarter of all mammal species,** about 1,480, and closer kin to horses and cats than to mice."
+    ]
   }
 }

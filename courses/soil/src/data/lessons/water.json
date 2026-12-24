@@ -77,5 +77,18 @@
     "model": { "kind": "technical", "title": "Where the figure's numbers come from", "text": "The interactive chart uses the pedotransfer equations published by Keith Saxton and Walter Rawls (2006), calibrated across thousands of US soil samples to estimate field capacity, wilting point, total porosity, and saturated drainage rate from sand, clay, and organic matter percentages. Real garden beds can drain even faster than the equations predict when earthworms and roots open up continuous channels." },
     "raindrop": { "kind": "digression", "title": "The force of a raindrop", "text": "A large raindrop hits the ground at around 9 metres per second (over 30 km/h), roughly the top speed of a sprinter. On bare dirt, each drop acts like a tiny bomb that blasts soil grains up to half a metre through the air. Over a single heavy storm, raindrop splash can dislodge tonnes of topsoil per hectare, clogging surface pores and starting sheet erosion." },
     "roots-deep": { "kind": "digression", "title": "How deep roots go", "text": "Given loose, aerated soil, vegetable roots reach much deeper than a spade's blade. Lettuce and onions stay mostly in the top 30 cm, but tomatoes, squash, and carrots can send roots a metre down, and winter wheat or lucerne (alfalfa) can reach past two metres. Even though the densest root mat feeds in the top 30 cm, those deeper explorer roots keep the plant alive during a summer heatwave." }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "cores"
+    },
+    "title": "Water and air in the pores",
+    "keep": [
+      "**Wide pores drain and narrow pores hold.** Gravity empties the wide pores and air follows, while narrow pores hold water against it.",
+      "**Usable water lies between field capacity and the wilting point.** Field capacity is what a soil keeps once a soaking drains; at the wilting point roots can pull no more.",
+      "**Water deeply and less often.** 20 to 25 liters per square meter wets a loam 15 to 20 cm deep; soak once or twice a week.",
+      "**A tin can reads drainage.** Pour 2.5 cm of water into a can pushed 5 cm in: under 10 minutes drains fast, over an hour is tight or compacted."
+    ]
   }
 }

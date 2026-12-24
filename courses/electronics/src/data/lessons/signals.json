@@ -210,5 +210,18 @@
       "text": "Set to DC, a multimeter reads the average voltage, which for a symmetrical signal riding on a steady voltage is simply the steady voltage. Set to AC, most meters block the steady part and report the changing part as its root-mean-square (RMS) value, the DC voltage that would deliver the same heating power to a resistor: for a pure sine wave, peak divided by the square root of 2 (peak x 0.707). European 230 V mains is an RMS figure whose sine wave actually peaks at about 325 V.",
       "glossary": "RMS"
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "wave"
+    },
+    "title": "Reading a wave",
+    "keep": [
+      "**A scope draws voltage against time.** Time runs left to right, and higher voltage is up.",
+      "**Amplitude is the height above the middle.** Peak to peak is twice it, and frequency in hertz is 1 / period, so a 5 ms period is 200 Hz.",
+      "**A signal rides on a steady voltage.** Set it halfway between the limits for the most headroom: 4.5 V in a 9 V pedal.",
+      "**Check the steady voltages first.** A meter on DC reads the steady part, and no signal passes a stage whose steady voltage is wrong."
+    ]
   }
 }

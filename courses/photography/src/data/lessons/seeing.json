@@ -220,5 +220,21 @@
       "title": "Parallax, in numbers",
       "text": "Step a distance s sideways while keeping your camera on a subject D away. Something a further B behind the subject shifts across behind it by s × B ÷ (D + B), measured at the subject. With D = 40 m and B = 60 m, that is 0.6 m per metre stepped; for a bush only 2 m behind it would be 5 cm. Astronomers use the same geometry, with the Earth's orbit as the step, to measure the distances to nearby stars."
     }
+  },
+  "plate": {
+    "draw": "view",
+    "options": {
+      "show": "parallax",
+      "deer": 40,
+      "behind": 60,
+      "step": 8
+    },
+    "title": "Backgrounds and parallax",
+    "keep": [
+      "**Look behind the subject before you press.** The camera records everything, so check the background and the edges of the frame.",
+      "**Step sideways to change the background.** Through parallax, far things slide across behind the subject much more than near ones.",
+      "**Light direction shapes the subject.** Front light gives a catchlight, side light gives texture, and back light gives a bright rim.",
+      "**Stop when the animal notices you.** If it moves away you were too close, and never flush a bird for a picture."
+    ]
   }
 }

@@ -272,5 +272,18 @@
       "title": "Linen and linseed oil",
       "text": "Linen cloth and linseed oil come from the exact same plant species (*Linum usitatissimum*), bred along two divergent paths. Oilseed varieties stay short and bushy to maximize seed pods pressed for drying oil used in artists' paints, wood finishes, and linoleum (named from Latin *linum* for flax and *oleum* for oil)."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "stem"
+    },
+    "title": "Flax fiber in the stem",
+    "keep": [
+      "**Linen fiber is bast, in bundles just outside the phloem.** Some 20 to 40 bundles of thick-walled cells ring the stem between the green cortex and the sugar tubes, outside the woody core, the shive.",
+      "**One flax fiber is one dead cell** about 20 microns wide and 2 to 4 centimeters long; a linen strand is a bundle of 10 to 40 overlapping cells.",
+      "**Retting rots the pectin around the bundles.** Stopped too early, skin and shive cling to the fiber; left too long, the bundles fall apart into short, weak tow.",
+      "**Flax winds its cellulose 5 to 10 degrees off the cell's length**, so linen stretches only 2 to 3 percent before it breaks; coir's steep spiral of 30 to 45 degrees gives like a spring."
+    ]
   }
 }

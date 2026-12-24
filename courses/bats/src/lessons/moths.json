@@ -197,5 +197,41 @@
     "fade": {"kind": "technical", "title": "Why the echo is so faint", "text": "Spreading alone takes away 6 dB, three quarters of the intensity, each time the distance doubles. Over 35 metres a call loses about 50 dB to spreading on the way to a moth; an echo from the same moth would lose that again on the way back, plus a great deal more because a small moth reflects only a little of what hits it, and more again to the air."},
     "tymbal": {"kind": "technical", "title": "Tymbals", "text": "A tymbal is a stretch of thin cuticle on the side of the thorax, with a row of small ridges. Muscles bend it in, and each ridge buckles in turn with a click; when the muscle relaxes it springs back and clicks again. Cicadas sing with tymbals too."},
     "luna": {"kind": "digression", "title": "Tails on the luna", "text": "In the same 2015 study, Barber's team flew big brown bats at luna moths with and without their tails. Tailed moths escaped far more often. Long hindwing tails have evolved several times in silk moths, a sign that they pay their way."}
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "scale",
+      "title": "How far apart, m",
+      "unit": "m",
+      "items": [
+        {
+          "label": "A moth's A1 cell first hears the bat",
+          "value": 35,
+          "says": "30 to 40 m",
+          "color": "moth"
+        },
+        {
+          "label": "A bat finds the moth by its echo",
+          "value": 7.5,
+          "says": "5 to 10 m",
+          "color": "echo",
+          "bold": true
+        },
+        {
+          "label": "A2 fires too: the bat is close",
+          "value": 7,
+          "says": "about 7 m",
+          "color": "moth"
+        }
+      ]
+    },
+    "title": "Who hears whom first",
+    "keep": [
+      "**A noctuid moth hears a hunting bat 30 to 40 meters off;** the bat finds the moth by its echo only at 5 to 10 meters.",
+      "**A faint call makes a moth turn away and a loud one makes it dive.** Once the less sensitive A2 cell fires the bat is close, and the moth falls in loops and spirals.",
+      "**Tiger moths click back.** Bad-tasting species warn bats off with clicks, and *Bertholdia trigona* clicks into the terminal buzz and jams the bat's reading of range.",
+      "**Some bats hunt below a moth's hearing.** The barbastelle whispers, the spotted bat calls near 10 kHz, and bats that glean call quietly or not at all."
+    ]
   }
 }

@@ -255,5 +255,18 @@
       "title": "Resistor colour bands",
       "text": "The Radio Manufacturers Association introduced the resistor colour code in the 1920s because painted rings were easier to read on tiny cylindrical parts than printed numbers, even after a resistor was soldered in place. Standard four-band resistors give two digits, a multiplier, and a tolerance band (gold for 5%)."
     }
+  },
+  "plate": {
+    "draw": "circuit",
+    "options": {
+      "circuit": "divider"
+    },
+    "title": "The voltage divider",
+    "keep": [
+      "**A divider gives out = in × R2 / (R1 + R2).** Two equal resistors give half; for a third, R2 is half of R1.",
+      "**A load makes a divider sag.** Run at least ten times the load's current down the divider, so R2 is no more than a tenth of the load.",
+      "**Every real source is a voltage behind a resistance.** Open, it reads its full voltage; the harder it is loaded, the more it sags.",
+      "**Drive a high input impedance from a low output impedance.** Then nearly all the voltage reaches the load."
+    ]
   }
 }

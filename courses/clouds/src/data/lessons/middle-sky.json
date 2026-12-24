@@ -451,5 +451,18 @@
       "title": "The Moon illusion",
       "text": "Both the full Moon and the Sun span just **0.5° of sky**—roughly half the width of your little-finger nail held at arm’s length. Although a rising Moon near the horizon looks gigantic compared to the Moon high overhead, holding out your little finger proves its angular size hasn't changed at all. The **Moon illusion** is a trick of human visual perception triggered by viewing the Moon across foreground terrain, not magnification by the atmosphere."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "figure": "nameGrid"
+    },
+    "title": "Cloud names by floor",
+    "keep": [
+      "**The sky has three floors.** Low reaches about 2 km (6,500 ft), middle runs 2 to 7 km, and high starts near 5 km.",
+      "**Cloud names are a code.** Cumulus means heap, stratus layer, cirrus curl of hair and nimbus rain-bearing; cirro- puts a cloud high and alto- in the middle.",
+      "**Crisp edges mean droplets, soft fibrous edges mean ice.** Droplet clouds sit on the low or middle floor; ice clouds such as cirrus sit high.",
+      "**Measure lumps at arm's length.** Wider than three fingers is stratocumulus, a fingernail to three fingers altocumulus, smaller than a fingernail cirrocumulus, whose grains are pure white."
+    ]
   }
 }

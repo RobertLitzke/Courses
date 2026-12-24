@@ -9,6 +9,7 @@ import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { LESSONS, TRUNK } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import { makeBanner } from './banner';
 import { emptySave, store } from './store';
 import type { CourseRelease } from 'didactics/release';
@@ -31,6 +32,7 @@ defineCourse({
     el('p', {}, 'It draws on four earlier lessons: ', there('clouds', 'middle-sky', 'Sorting the sky in 30 seconds'), ' (the floors of the sky and measuring angles with your hand) and ', there('clouds', 'ice-realm', 'Tomorrow’s weather written high up'), ' (ice crystals and the 22° halo) from Clouds, alongside ', there('astronomy', 'spectra', 'What the stars are made of'), ' (the prism and the spectrum) and ', there('astronomy', 'colour', 'Why are there no green stars?'), ' (wavelength, color, and the white Sun) from Astronomy. Nothing is locked, and the lessons say where to look back if you jump straight in.')),
   figures: FIGURES,
   prose,
+  fieldGuide: { plates: PLATES },
   lesson: { of: () => TRUNK },
   save: { store, empty: emptySave },
   photos: {

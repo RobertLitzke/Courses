@@ -243,5 +243,39 @@
       "title": "Why the Moon looks bright",
       "text": "The Moon's surface reflects only about 12% of the sunlight that falls on it, about as much as worn asphalt. It looks bright at night because it sits against a black sky and is lit by full, unfiltered sunlight."
     }
+  },
+  "plate": {
+    "draw": "frames",
+    "options": {
+      "frames": [
+        {
+          "body": "moon",
+          "lit": 1,
+          "label": "full: 1/300 s",
+          "note": "no shadows"
+        },
+        {
+          "body": "moon",
+          "lit": 0.5,
+          "terminator": true,
+          "label": "half: 1/80 s",
+          "note": "craters show"
+        },
+        {
+          "body": "moon",
+          "lit": 0.22,
+          "label": "crescent",
+          "note": "3 stops more"
+        }
+      ],
+      "foot": "starting values at 2000 mm, f/6.5, ISO 100"
+    },
+    "title": "Exposing the Moon",
+    "keep": [
+      "**The Moon needs a daylight exposure.** Its face is rock in full sunlight: f/11 at 1 over the ISO for a full Moon, about 1/300 s at f/6.5 and ISO 100.",
+      "**A half Moon needs about two stops more than a full one**, and a thin crescent about three stops more again; check the histogram.",
+      "**Craters show best along the terminator**, the line between light and dark, where the Sun is low and crater walls throw long shadows.",
+      "**At 2000 mm the camera's shake matters most.** Use a tripod, turn the stabilizer off and fire with the 2 s self-timer."
+    ]
   }
 }

@@ -242,5 +242,18 @@
       "title": "Is lignin really tough?",
       "text": "Textbooks long treated lignin as the stubborn leftover of plant decay. Studies of leaf litter by Tobias Klotzbücher and colleagues (2011) and Steven Hall and colleagues (2020) found lignin often breaks down nearly as fast as the rest of the litter when fungi have cellulose beside it. Brown-rot cubes last because the sugars are gone more than because of the lignin itself."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "rots"
+    },
+    "title": "White rot, brown rot and soft rot",
+    "keep": [
+      "**White rot is pale and stringy; brown rot is dark cubes** that crumble to powder when dry. White rot eats every part of the wood, brown rot leaves altered lignin.",
+      "**Soft-rot sac fungi work slowly** in wood too wet or too heavily treated for the other two.",
+      "**Wood rots fastest where it is both wet and aerated**, above roughly a quarter of its dry weight in water, so a post fails first at the soil line.",
+      "**Brown-rot residue lasts because its fuel is gone**, and in dry conifer forests it holds several times more plant-available water than mineral soil."
+    ]
   }
 }

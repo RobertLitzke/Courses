@@ -10,6 +10,7 @@ import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import type { CourseRelease } from 'didactics/release';
 import course from '../course.json';
 
@@ -31,6 +32,7 @@ defineCourse({
     el('p', {}, 'These lessons pick up directly from three earlier ones: Geology’s ', el('a', { href: `${GEOLOGY}barnacles` }, 'Barnacles above the tide'), ', plus Ecology’s ', el('a', { href: `${ECOLOGY}seastar` }, 'The sea star experiment'), ' and ', el('a', { href: `${ECOLOGY}stripes` }, 'Stripes on the rocks'), '. They point back to those concepts rather than teaching them from scratch.')),
   figures: FIGURES,
   prose,
+  fieldGuide: { plates: PLATES },
   lesson: { of: () => LESSONS.length },
   save: { units: 'metric' },
   photos: {

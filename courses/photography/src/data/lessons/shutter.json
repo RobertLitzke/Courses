@@ -238,5 +238,50 @@
       "title": "Neutral density filters",
       "text": "A neutral density filter is a sheet of grey glass that cuts all colours equally. They are rated in stops or by their transmission: an ND8 passes an eighth of the light, three stops; an ND64, six stops; an ND1000, about ten. The P950 takes 67 mm screw-in filters on the front of its lens."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "scale",
+      "slow": 2,
+      "fast": 0.00025,
+      "ticks": [
+        1,
+        0.25,
+        0.0666667,
+        0.0166667,
+        0.004,
+        0.001
+      ],
+      "bands": [
+        {
+          "name": "water to silk, on a tripod",
+          "from": 2,
+          "to": 0.25
+        },
+        {
+          "name": "panning",
+          "from": 0.0666667,
+          "to": 0.0166667
+        },
+        {
+          "name": "slowest hand-held at the long end",
+          "from": 0.008,
+          "to": 0.004
+        },
+        {
+          "name": "bird in flight",
+          "from": 0.001,
+          "to": 0.0005
+        }
+      ]
+    },
+    "title": "Shutter speeds in the field",
+    "keep": [
+      "**Freeze a bird in flight at 1/1000 s to 1/2000 s.** At a long zoom anything slower smears it, and the wingtips need faster still.",
+      "**Hand-hold at about one over the focal length.** The stabilizer buys three or four stops, so 1/125 s to 1/250 s is about the limit at the long end.",
+      "**A smear tells you which blur you have.** Everything smeared the same way means the camera moved; only the subject smeared means the subject did.",
+      "**Moving water threads from about 1/4 s.** At a second or more it turns to mist, which by day takes a tripod and a six-stop ND filter (ND64)."
+    ]
   }
 }

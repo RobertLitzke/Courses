@@ -484,5 +484,71 @@
       "title": "Why thunder rumbles",
       "text": "A lightning stroke lasts only milliseconds, yet its thunder can rumble on for ten seconds or more. That happens because a lightning channel is typically 5 to 10 kilometres long and zigzags across the sky: sound from the nearest segment reaches your ears first as a sharp crack, while sound from segments kilometres further away arrives several seconds later, stretched out further by echoes off hills and clouds."
     }
+  },
+  "plate": {
+    "draw": "sky",
+    "options": {
+      "rows": [
+        {
+          "sky": {
+            "genus": "cumulus",
+            "size": "small",
+            "count": 3
+          },
+          "view": "60 96 280 182",
+          "name": "Cumulus humilis",
+          "lines": [
+            "flat heaps that stay",
+            "flat: fair weather",
+            "holds"
+          ]
+        },
+        {
+          "sky": {
+            "genus": "altocumulus",
+            "shape": "castellanus",
+            "time": "dawn"
+          },
+          "view": "110 50 180 117",
+          "name": "Castellanus",
+          "lines": [
+            "turrets on morning",
+            "altocumulus: the middle",
+            "sky is unstable"
+          ]
+        },
+        {
+          "sky": {
+            "genus": "cumulus",
+            "size": "congestus"
+          },
+          "view": "80 40 240 156",
+          "name": "Cumulus congestus",
+          "lines": [
+            "towers by midday:",
+            "storms likely by",
+            "mid-afternoon"
+          ]
+        },
+        {
+          "sky": {
+            "genus": "cumulonimbus",
+            "lightning": true
+          },
+          "name": "Cumulonimbus",
+          "lines": [
+            "an icy anvil at the",
+            "tropopause, 10 to 12 km",
+            "up: a thunderstorm"
+          ]
+        }
+      ]
+    },
+    "title": "From fair cumulus to thunderstorm",
+    "keep": [
+      "**Latent heat lets cloudy air keep climbing.** A cloudy parcel cools about 5 °C per km instead of 10, so it rises through air cooling at 6 to 7 °C per km.",
+      "**A sudden cool gust on a hot afternoon is the gust front.** Get indoors; rain and lightning are 5 to 15 minutes behind.",
+      "**Under 30 seconds from flash to bang, get indoors.** Divide the seconds by 3 for kilometers or by 5 for miles, and wait 30 minutes after the last thunder."
+    ]
   }
 }

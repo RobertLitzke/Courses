@@ -25,7 +25,7 @@ export const SEARCHES = [
 ] as const;
 
 /** The magnitude a Vulcan heavy enough to turn Mercury's orbit would shine at (lesson 1's figure, at a fifth of an AU). */
-const NEEDED = -2;
+export const NEEDED = -2;
 
 /** How likely a search is to miss a Vulcan that is there: a full-sized one is bright, so only cloud or bad luck hides it. */
 export const MISS_FULL = 0.25;

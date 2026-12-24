@@ -262,5 +262,18 @@
       "title": "Naming the multivibrator",
       "text": "French physicists Henri Abraham and Eugene Bloch built the first vacuum-tube version of this cross-coupled oscillator during the First World War and published it in 1919. They called it a 'multivibrator' because its sharp transitions produced a square wave rich in dozens of harmonic frequencies at once, which they used to calibrate radio receivers."
     }
+  },
+  "plate": {
+    "draw": "circuit",
+    "options": {
+      "circuit": "relay"
+    },
+    "title": "Transistor switches and relays",
+    "keep": [
+      "**Base current steers collector current.** An NPN lets about β times its base current through; as a switch, feed the base a tenth to a twentieth of the load current.",
+      "**Drive a switch fully on or fully off.** Half on, the transistor drops the rest of the voltage and turns it into heat.",
+      "**A MOSFET is switched by its gate voltage.** Use a logic-level part from a 3.3 or 5 V pin, with a 10 to 100 kΩ resistor from gate to source.",
+      "**Every switched coil needs a flyback diode.** Wire it across the coil with its cathode to the positive supply."
+    ]
   }
 }

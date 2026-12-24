@@ -214,5 +214,21 @@
       "title": "After the shaking",
       "text": "For decades after a megathrust earthquake, hot, ductile rock beneath the crust slowly flows to relax stress, raising or lowering the surface above by centimeters per year. Repeat elevation surveys around upper Cook Inlet found ground that had dropped in the earthquake rising back part of the way."
     }
+  },
+  "plate": {
+    "draw": "recovery",
+    "options": {
+      "drop": 2,
+      "years": 100,
+      "muddy": "glacier-fed inlet",
+      "clear": "clear bay"
+    },
+    "title": "A sunken marsh building back",
+    "keep": [
+      "**A dropped marsh is tideflat within one season.** Rooted marsh plants drown below their flooding limit and cannot move.",
+      "**Mud fills the hole fastest when it is deepest**, and slows as the surface nears the highest tides, where marsh plants return.",
+      "**Silt and tidal range set the pace.** Glacial silt and 9 meter tides rebuilt Portage's 2 meter drop in about 17 years; clear water and 2 to 3 meter tides take decades, perhaps a century or more.",
+      "**A lifted marsh changes slowly**, over decades from salt marsh to freshwater wetland and shrubland."
+    ]
   }
 }

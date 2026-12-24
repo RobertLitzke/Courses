@@ -74,5 +74,19 @@
     "settling": { "kind": "technical", "title": "Settling rates in the figure", "text": "The figure assumes that all loose fill settles by about a tenth in its first season, after which topsoil changes little because its minerals do not rot. Compost loses roughly a sixth of its remaining volume each year as soil life consumes it, and buried logs lose about a quarter of their remaining volume each year as they rot and the soil above falls into the gaps. These rates are rough figures drawn from extension advice and gardeners' measurements. Real beds vary with climate, the age of the compost, and how firmly the fill was packed, so any particular bed may sink faster or slower than the figure shows." },
     "boundary": { "kind": "technical", "title": "Water at a boundary between soils", "text": "Water in a fine soil is held in narrow pores by capillary attraction (Lesson 2), which pulls more strongly in narrow pores than in wide ones. When that water reaches a layer of much wider pores, such as gravel or coarse sand, the wide pores cannot pull it out of the narrow ones, and it stays in the fine soil until the soil just above the boundary is saturated and water starts to drip across. Soil scientists call this a **capillary barrier**. Engineers use the same effect on purpose to keep rainwater out of buried waste, and it explains why a gravel layer at the bottom of a pot or a bed keeps the soil above it wet." },
     "timber": { "kind": "digression", "title": "Treated timber and arsenic", "text": "Chromated copper arsenate (CCA) protected outdoor timber for decades by soaking it with copper, chromium, and arsenic. Studies found that small amounts of arsenic leached into the soil within a few centimetres of the boards. The United States ended its use for most household timber at the end of 2003, and the European Union restricted it soon after. Most timber treated for garden use today relies on copper compounds without arsenic, and many extension services consider it acceptable for food beds, though some gardeners line the inside of the boards with heavy plastic sheeting to keep soil away from the wood." }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "src": "settling",
+      "label": "How far a 30 cm raised bed sinks in three years by fill"
+    },
+    "title": "Raised beds",
+    "keep": [
+      "**Sides of 20 to 30 cm suit most vegetables.** Loosen the ground beneath; build 45 cm or more over paving, wet or contaminated ground, or to work seated.",
+      "**Fill with two parts topsoil to one part compost.** Pure compost loses a quarter or more of its height in the first year, and logs underneath keep the bed sinking.",
+      "**Volume is length times width times depth.** In meters that gives cubic meters, and a thousand liters to each, so a 2.4 by 1.2 m bed 30 cm deep holds about 860 liters.",
+      "**Let the bed drain into the ground.** Loosen the soil under it with a fork and leave out gravel, which holds water up in the bed."
+    ]
   }
 }

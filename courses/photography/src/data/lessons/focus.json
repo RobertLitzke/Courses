@@ -225,5 +225,18 @@
       "title": "Contrast and phase detection",
       "text": "Contrast-detection autofocus, used by the P950 and most compact cameras, has to move the focus past the sharpest point to know it was the sharpest, then come back: reliable but slow, and inclined to hunt in dim or low-contrast light. Larger cameras add phase detection, which can tell from a single look which way and how far focus is off, and so can follow moving subjects much better."
     }
+  },
+  "plate": {
+    "draw": "view",
+    "options": {
+      "show": "areas"
+    },
+    "title": "Focus areas",
+    "keep": [
+      "**A big focus area grabs the nearest crisp edges.** In cover that is the twig in front of the bird, so put a small spot on the eye or a textured patch.",
+      "**Manual focus is often fastest in a tangle.** Magnify the view and turn on focus peaking to see what is sharp.",
+      "**Single focus locks; continuous focus follows.** Use continuous focus and a burst for a bird coming toward you.",
+      "**Prefocus on a perch the bird returns to.** Switch to manual focus so the camera keeps that distance, and the bird lands in focus."
+    ]
   }
 }

@@ -202,5 +202,33 @@
       "title": "Resistant spores",
       "text": "Doctors treat *Aspergillus* infections with azole drugs, chemical cousins of the azole fungicides sprayed on crops and flower bulbs. In the Netherlands, *Aspergillus fumigatus* strains resistant to both have been traced to warm piles of agricultural waste such as flower-bulb waste, where heat and fungicide residues overlap; Sjoerd Schoustra and colleagues showed in 2019 that such heaps can breed resistance."
     }
+  },
+  "plate": {
+    "draw": "heap",
+    "options": {
+      "zones": [
+        [
+          "over 60 °C",
+          "bacteria and actinomycetes"
+        ],
+        [
+          "40 to 60 °C",
+          "heat-loving fungi"
+        ],
+        [
+          "the cooler skin",
+          "ordinary fungi, moving",
+          "in as the heap cools"
+        ]
+      ],
+      "foot": "a hot heap about a meter across, at its peak"
+    },
+    "title": "Who works where in a hot heap",
+    "keep": [
+      "**No fungus grows much above 60 °C**, roughly the ceiling for organisms with a cell nucleus, so the hottest core belongs to bacteria and actinomycetes.",
+      "**A hot heap has a fungal shell.** Heat-loving fungi work the 40 to 60 °C layers round the core; ordinary fungi grow back inward from the edges as the pile cools.",
+      "**Mushroom compost is prepared by another fungus.** Held near 45 to 50 °C, compost is colonized by *Mycothermus thermophilus*, which nearly doubles the button mushroom crop.",
+      "**Compost dust can carry harmful spores** of *Aspergillus fumigatus*, a mold of warm piles; people with weakened immunity or lung disease should not turn heaps or handle dry mulch."
+    ]
   }
 }
