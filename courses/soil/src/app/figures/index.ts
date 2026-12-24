@@ -5,6 +5,7 @@ import { checkFigure } from './check';
 import { settleFigure } from './beds';
 import { heapFigure, rotDiagram } from './compost';
 import { detectiveFigure } from './diagnosis';
+import { diveFigure } from './dive';
 import { heatFigure, methodsDiagram } from './hot-heap';
 import type { FigureFactory } from './kit';
 import { teaspoonDiagram, webFigure } from './life';
@@ -28,6 +29,7 @@ export const FIGURES: Record<FigureId, FigureFactory> = {
   drying: dryingDiagram,
   teaspoon: teaspoonDiagram,
   web: webFigure,
+  dive: diveFigure,
   heap: heapFigure,
   rot: rotDiagram,
   heat: heatFigure,

@@ -1,0 +1,24 @@
+{
+  "title": "Showpieces: Money That Lasts",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "finance",
+  "items": [
+    {
+      "course": "finance",
+      "lesson": "sequence",
+      "id": "range",
+      "title": "Every retirement as one land",
+      "marquee": true,
+      "purpose": "Work out that a retirement's average return does not say who runs out, and that the average of its first ten years nearly does.",
+      "now": "New figure.",
+      "states": [
+        "set(0,0.05); await wait(2500)",
+        "set(0,0.05); click('average'); await wait(2500)",
+        "set(0,0.05); click('first ten'); await wait(2500)",
+        "const n=f.querySelector('[role=slider]'),b=n.getBoundingClientRect(),e=(t,x,y)=>n.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/440,bubbles:true,pointerId:1}));set(0,0.04); await wait(1200); e('pointerdown',120,150); e('pointermove',150,150); e('pointermove',270,150); e('pointerup',270,150); await wait(300); e('pointerdown',240,200); e('pointerup',240,200); await wait(1500)",
+        "const n=f.querySelector('[role=slider]'),b=n.getBoundingClientRect(),e=(t,x,y)=>n.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/440,bubbles:true,pointerId:1}));set(0,0.06); click('first ten'); await wait(1500); e('pointerdown',120,150); e('pointermove',130,150); e('pointermove',320,150); e('pointerup',320,150); await wait(1500)",
+        "const n=f.querySelector('[role=slider]'),b=n.getBoundingClientRect(),e=(t,x,y)=>n.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/440,bubbles:true,pointerId:1}));set(0,0.03); await wait(1500); e('pointerdown',320,150); e('pointermove',310,150); e('pointermove',180,150); e('pointerup',180,150); await wait(1500)"
+      ]
+    }
+  ]
+}

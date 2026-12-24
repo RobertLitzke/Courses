@@ -120,5 +120,14 @@
     "lesson": "diagnosis",
     "added": "2026-12-24",
     "what": "Corrected lesson numbers"
+  },
+  {
+    "lesson": "food-web",
+    "added": "2026-12-24",
+    "what": "a new figure, `dive`, in the underground trade section, with one paragraph before it (\"All of this happens within a few millimetres of a root\")",
+    "notes": [
+      "Change nothing else in the lesson. No student review yet of the paragraph, the figure's caption and its task.",
+      "Keep the caption's list of what is simplified: the days run fast, there are more grazers than so small a pore would hold, and fungi and dead leaves are left out."
+    ]
   }
 ]

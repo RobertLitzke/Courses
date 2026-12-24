@@ -15,6 +15,7 @@ import { saltBenchFigure } from './salt-bench';
 import { phLadderStill } from './ph-ladder';
 import { heatBenchFigure } from './heat-bench';
 import { crowdedPanFigure } from './crowded-pan';
+import { mushroomPanFigure } from './mushroom-pan';
 import { splitRescueFigure } from './split-rescue';
 import { kitchenTimelineFigure } from './kitchen-timeline';
 
@@ -27,6 +28,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   'ph-ladder': phLadderStill,
   'heat-bench': heatBenchFigure,
   'crowded-pan': crowdedPanFigure,
+  'mushroom-pan': mushroomPanFigure,
   'split-rescue': splitRescueFigure,
   'kitchen-timeline': kitchenTimelineFigure,
 };

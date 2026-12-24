@@ -75,6 +75,18 @@
         },
         {
           "type": "text",
+          "text": "Every slice meets that threshold on its own. The face on the metal stays pale until its patch of pan has boiled its juice away, and each new handful brings more juice and takes heat out of the iron."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "mushroom-pan",
+          "caption": "Drag to push the slices about and tap one to turn it over. Every slice and patch of a 28 cm (11 in) iron pan has its own heat and water. Rough coefficients; juice drawn twice as deep; salt left out.",
+          "task": "Get 20 slices golden side up at once, with none of the 20 burnt",
+          "goal": "golden",
+          "aspect_ratio": 1.06
+        },
+        {
+          "type": "text",
           "text": "Alkalinity speeds Maillard browning too, sitting toward the top of lesson 3's pH scale. That is why pretzels dipped in an alkaline bath bake to a deep mahogany,[^pretzel] and why a tiny pinch of baking soda pushes onions to brown much faster."
         }
       ]

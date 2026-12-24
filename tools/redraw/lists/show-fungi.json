@@ -1,0 +1,23 @@
+{
+  "title": "Showpieces: Fungi",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "fungi",
+  "items": [
+    {
+      "course": "fungi",
+      "lesson": "network",
+      "id": "trade",
+      "title": "A fungus lays out its own trade",
+      "marquee": true,
+      "purpose": "Work out why a fungus that no one steers ends up as a few strong cords along nearly the shortest ways, and why cutting one makes another swell.",
+      "now": "New figure.",
+      "states": [
+        "click('Grow'); for (let i=0;i<300;i++) { await wait(200); if (/Day (2[89]|3)/.test(f.textContent)) break; } click('Pause'); await wait(500)",
+        "click('Grow'); for (let i=0;i<500;i++) { await wait(200); if (/Day 4[3-9]/.test(f.textContent)) break; } click('Pause'); await wait(500)",
+        "window.matchMedia=(q)=>({matches:true,addEventListener(){}}); click('Grow'); click('Shortest lines')",
+        "window.matchMedia=(q)=>({matches:true,addEventListener(){}}); const r=f.querySelector('rect[role=application]'); const b=r.ownerSVGElement.getBoundingClientRect(); const e=(t,x,y)=>r.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.width/400,bubbles:true,pointerId:1})); const cut=(x0,x1,y)=>{e('pointerdown',x0,y); for (let x=x0+10;x<=x1;x+=10) e('pointermove',x,y); e('pointerup',x1,y);}; const tap=(x,y)=>{e('pointerdown',x,y);e('pointerup',x,y);}; click('Grow'); cut(165,250,205)",
+        "window.matchMedia=(q)=>({matches:true,addEventListener(){}}); const r=f.querySelector('rect[role=application]'); const b=r.ownerSVGElement.getBoundingClientRect(); const e=(t,x,y)=>r.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.width/400,bubbles:true,pointerId:1})); const cut=(x0,x1,y)=>{e('pointerdown',x0,y); for (let x=x0+10;x<=x1;x+=10) e('pointermove',x,y); e('pointerup',x1,y);}; const tap=(x,y)=>{e('pointerdown',x,y);e('pointerup',x,y);}; click('Grow'); tap(120,370); tap(300,220); tap(270,390); tap(50,200)"
+      ]
+    }
+  ]
+}

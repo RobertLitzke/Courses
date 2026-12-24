@@ -1,0 +1,24 @@
+{
+  "title": "Showpieces: Philosophy",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "philosophy",
+  "items": [
+    {
+      "course": "philosophy",
+      "lesson": "cave",
+      "id": "two-shadows",
+      "title": "Two shadows, and what throws them",
+      "marquee": true,
+      "purpose": "Work out that a shadow gives only an outline from the fire's side, so two that match can come from things with nothing in common, and the wall alone cannot tell which is which.",
+      "now": "New figure.",
+      "states": [
+        "set(0,-0.3); await wait(9000)",
+        "set(1,90); await wait(9000)",
+        "click('Break the chain'); click('Turn around'); await wait(16000)",
+        "click('Break the chain'); const n=f.querySelector('[aria-label=\"Turn around\"]'); const e=(t,x)=>n.dispatchEvent(new PointerEvent(t,{clientX:x,bubbles:true,pointerId:1})); const drag=async(a,b)=>{e('pointerdown',a); for(let i=1;i<=6;i++){e('pointermove',a+(b-a)*i/6); await wait(60)} }; await drag(390,-600); e('pointerup',0); await wait(14000)",
+        "click('Break the chain'); const n=f.querySelector('[aria-label=\"Turn around\"]'); const e=(t,x)=>n.dispatchEvent(new PointerEvent(t,{clientX:x,bubbles:true,pointerId:1})); const drag=async(a,b)=>{e('pointerdown',a); for(let i=1;i<=6;i++){e('pointermove',a+(b-a)*i/6); await wait(60)} }; await drag(390,-900); e('pointerup',0); set(0,0.25); await wait(14000)",
+        "click('Break the chain'); const n=f.querySelector('[aria-label=\"Turn around\"]'); const e=(t,x)=>n.dispatchEvent(new PointerEvent(t,{clientX:x,bubbles:true,pointerId:1})); const drag=async(a,b)=>{e('pointerdown',a); for(let i=1;i<=6;i++){e('pointermove',a+(b-a)*i/6); await wait(60)} }; await drag(390,-600); e('pointerup',0); await wait(12000); click('Back to the seat'); await wait(22000)"
+      ]
+    }
+  ]
+}

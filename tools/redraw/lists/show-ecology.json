@@ -1,0 +1,24 @@
+{
+  "title": "Showpieces: Ecology",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "ecology",
+  "items": [
+    {
+      "course": "ecology",
+      "lesson": "breathes",
+      "id": "earth-breath",
+      "title": "The planet breathing",
+      "marquee": true,
+      "purpose": "Work out that the yearly wave is the northern land breathing, and that the rise is a separate thing: it is everywhere, and it stops when no more fuel is burned while the breathing goes on.",
+      "now": "New figure.",
+      "states": [
+        "await wait(1500); const r=f.querySelector('.fig-drawing').getBoundingClientRect(),k=r.width/400; const e=(t,x,y)=>f.querySelector('.fig-drawing').dispatchEvent(new PointerEvent(t,{clientX:r.left+x*k,clientY:r.top+y*k,bubbles:true,pointerId:1})); e('pointerdown',172,93); e('pointerup',172,93); set(1,4.3); await wait(1500)",
+        "await wait(1500); const r=f.querySelector('.fig-drawing').getBoundingClientRect(),k=r.width/400; const e=(t,x,y)=>f.querySelector('.fig-drawing').dispatchEvent(new PointerEvent(t,{clientX:r.left+x*k,clientY:r.top+y*k,bubbles:true,pointerId:1})); e('pointerdown',172,93); e('pointerup',172,93); set(1,4.3); set(1,7.8); await wait(1500)",
+        "set(0,2024); set(1,4.5); await wait(2500)",
+        "await wait(1500); const r=f.querySelector('.fig-drawing').getBoundingClientRect(),k=r.width/400; const e=(t,x,y)=>f.querySelector('.fig-drawing').dispatchEvent(new PointerEvent(t,{clientX:r.left+x*k,clientY:r.top+y*k,bubbles:true,pointerId:1})); set(0,2005); e('pointerdown',120,240); e('pointermove',150,60); e('pointerup',150,60); e('pointerdown',200,178); e('pointerup',200,178); set(1,8); await wait(1500)",
+        "set(0,1985); click('no more fuel'); set(0,2020); await wait(2500)",
+        "click('Let the years run'); await wait(9000)"
+      ]
+    }
+  ]
+}

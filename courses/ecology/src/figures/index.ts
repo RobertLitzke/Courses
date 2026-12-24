@@ -20,6 +20,7 @@ import { droughtFigure, heritFigure } from './finches';
 import { cycleFigure, fishingFigure } from './lynx';
 import { delayFigure, islandFigure } from './reindeer';
 import { flowFigure, keelingFigure } from './breathes';
+import { breathFigure } from './breath';
 import { ncycleFigure, weirFigure } from './hubbard';
 import { alderFigure, glacierFigure } from './glacier';
 import { gapsFigure, whittakerFigure } from './gaps';
@@ -88,6 +89,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   // Lesson 11
   keeling: keelingFigure,
   flow: flowFigure,
+  'earth-breath': breathFigure,
   // Lesson 12
   weir: weirFigure,
   ncycle: ncycleFigure,

@@ -20,11 +20,11 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Rivers and the Salish Sea](#rivers) | 0.4 beta | 22 | 0 | 0 | 22 | 22 | 6 | 0 |
 | [Bats](#bats) | 0.4 beta | 15 | 0 | 0 | 15 | 15 | 2 | 0 |
 | [Systems at Scale](#systems) | 0.4 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
-| [Philosophy](#philosophy) | 0.5 beta | 42 | 0 | 0 | 0 | 0 | 1 | 41 |
+| [Philosophy](#philosophy) | 0.5 beta | 42 | 0 | 0 | 1 | 0 | 1 | 40 |
 | [Fabric & Form](#textiles) | 0.4 beta | 50 | 0 | 0 | 36 | 0 | 4 | 14 |
 | [Light in the sky](#sky-light) | 0.2 beta | 5 | 0 | 0 | 2 | 0 | 1 | 3 |
 | [Plants into cloth](#plants-cloth) | 0.2 beta | 4 | 0 | 0 | 2 | 0 | 0 | 2 |
-| [Kitchen Theory](#cooking) | 0.5 beta | 47 | 0 | 0 | 3 | 0 | 0 | 44 |
+| [Kitchen Theory](#cooking) | 0.5 beta | 47 | 0 | 0 | 4 | 0 | 0 | 43 |
 | [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 23 | 0 | 0 | 31 |
 | [Xs and Os](#football) | 0.8 beta | 52 | 0 | 0 | 52 | 0 | 9 | 0 |
 | [Clocks in living things](#clocks) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
@@ -54,11 +54,11 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Rivers and the Salish Sea | 0.4 beta | 2026-12-24 | no: 22 to copy-edit, 22 to fact-check, 6 awaiting photos |
 | Bats | 0.4 beta | 2026-12-24 | no: 15 to copy-edit, 15 to fact-check, 2 awaiting photos |
 | Systems at Scale | 0.4 beta | 2026-12-24 | no: 10 to read through, 41 to copy-edit |
-| Philosophy | 0.5 beta | 2026-12-24 | no: 1 awaiting photos |
+| Philosophy | 0.5 beta | 2026-12-24 | no: 1 to copy-edit, 1 awaiting photos |
 | Fabric & Form | 0.4 beta | 2026-12-24 | no: 36 to copy-edit, 4 awaiting photos |
 | Light in the sky | 0.2 beta | 2026-12-24 | no: 2 to copy-edit, 1 awaiting photos |
 | Plants into cloth | 0.2 beta | 2026-12-24 | no: 2 to copy-edit |
-| Kitchen Theory | 0.5 beta | 2026-12-24 | no: 3 to copy-edit |
+| Kitchen Theory | 0.5 beta | 2026-12-24 | no: 4 to copy-edit |
 | Rocks & Minerals | 0.5 beta | 2026-12-23 | no: 23 to copy-edit |
 | Xs and Os | 0.8 beta | 2026-12-23 | no: 52 to copy-edit, 9 awaiting photos |
 | Clocks in living things | 0.2 beta | 2026-12-24 | no: 4 to copy-edit, 1 awaiting photos |
@@ -578,7 +578,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Why did Athens kill Socrates? (`socrates`) |  | done |  | What philosophy is, the Socratic method, the Euthyphro dilemma and the examined life. |
-| 2 | What if everything you see is shadows? (`cave`) |  | done |  | Plato's Forms, the cave, why Plato distrusted the senses, and the branches of philosophy. |
+| 2 | What if everything you see is shadows? (`cave`) |  | awaiting Gemini review (queued 2026-12-24) |  | Plato's Forms, the cave, why Plato distrusted the senses, and the branches of philosophy. |
 | 3 | Would you be good if no one could see you? (`gyges`) |  | done |  | The ring of Gyges, Thrasymachus, whether morality is just opinion, and the Republic's ideal city. |
 | 4 | Can you practise being good? (`aristotle`) |  | done |  | Virtue as habit, the mean, a life going well, Confucius on the same bet, and valid against sound. |
 | 5 | How little do you need to be happy? (`epicurus`) |  | done |  | Epicurus's garden, pleasure as the absence of pain, sorting desires, "death is nothing to us", and Lucretius's symmetry argument. |
@@ -715,7 +715,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 7 | Why do some herbs go in at the start, and why is crushed garlic sharper? (`aroma`) |  | done |  | Volatile aroma and heat, woody and tender herbs, whole and ground spices, toasting, and the enzyme reaction that makes cut garlic and onion sharp. |
 | 8 | Why does a thick piece take so much longer? (`heat`) |  | done |  | Conduction, convection and radiation, how fast water, steam, oil and air deliver heat, the square law for thickness and where it bends, and carry-over cooking. |
 | 9 | Why does food stick, and how hot is hot? (`pans`) |  | done |  | Hobs and pan materials, conductivity against heat capacity, seasoning, why food sticks and when it releases, and two pan heats with their cues: skating water for searing, foaming butter for gentle cooking. |
-| 10 | Why do my mushrooms go grey, and how do onions go brown? (`browning`) |  | done |  | Water as the pan's thermostat, the Maillard reaction and its dependence on temperature and pH, crowding, when to salt, the fond and deglazing, and browning onions faster. |
+| 10 | Why do my mushrooms go grey, and how do onions go brown? (`browning`) |  | awaiting Gemini review (queued 2026-12-24) |  | Water as the pan's thermostat, the Maillard reaction and its dependence on temperature and pH, crowding, when to salt, the fond and deglazing, and browning onions faster. |
 | 11 | Why does one tray roast and another steam? (`roasting`) |  | done |  | How an oven heats by air, radiation and the tray, tray colour and material, rack position, fans and air fryers, why a crowded tray steams, and cutting vegetables to finish together. |
 | 12 | Why does rice come out wet one day and burnt the next? (`water`) |  | done |  | Boiling, simmering and the 100 °C ceiling, where the water in a pot goes, rice by absorption plus evaporation, reducing, and how a rice cooker knows the rice is done. |
 | 13 | How do you build a soup, stew or curry? (`pot`) |  | done |  | Building a wet dish in layers: aromatics in fat, spices and pastes fried until the oil separates, deglazing, simmering with the lid on or off, adding each ingredient when it needs, and finishing off the heat. |

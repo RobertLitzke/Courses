@@ -14,6 +14,7 @@ import { photoFigure } from './photo';
 import { verdictFigure } from './verdict';
 import { dialogueFigure } from './dialogue';
 import { caveFigure } from './cave';
+import { twoShadowsFigure } from './two-shadows';
 import { argumentFigure } from './argument';
 import { dilemmaFigure } from './dilemma';
 import { veilFigure } from './veil';
@@ -31,6 +32,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   verdict: each(verdictFigure),
   dialogue: each(dialogueFigure),
   cave: caveFigure,
+  'two-shadows': twoShadowsFigure,
   argument: argumentFigure,
   dilemma: dilemmaFigure,
   veil: veilFigure,

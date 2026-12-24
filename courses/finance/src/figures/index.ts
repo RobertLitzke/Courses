@@ -11,6 +11,7 @@ import { COL } from './kit';
 import { incomeFigure, yearsFigure } from './savings-rate';
 import { cyclingFigure, gridStill } from './four-percent';
 import { orderFigure, windowFigure } from './sequence';
+import { rangeFigure } from './range';
 import { capeFigure, horizonFigure } from './long-retirement';
 import { rulesFigure, rulesTableStill } from './flexible-spending';
 import { glideFigure } from './allocation';
@@ -41,6 +42,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   // Lesson 3
   order: orderFigure,
   window: windowFigure,
+  range: rangeFigure,
   // Lesson 4
   horizon: horizonFigure,
   cape: capeFigure,

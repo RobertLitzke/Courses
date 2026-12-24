@@ -20,6 +20,7 @@ import { makersStill } from './groups';
 import { buddingStill, flaskFigure } from './yeast';
 import { coalFigure, rotsFigure } from './rot';
 import { rootsStill, transferFigure } from './network';
+import { tradeFigure } from './trade';
 import { dayFigure, layersStill } from './lichens';
 import { zoneFigure } from './mould';
 import { cycleLightStill, decoyFigure } from './glow';
@@ -67,6 +68,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   coal: coalFigure,
   // Lesson 9
   roots: rootsStill,
+  trade: tradeFigure,
   transfer: transferFigure,
   // Lesson 10
   layers: layersStill,

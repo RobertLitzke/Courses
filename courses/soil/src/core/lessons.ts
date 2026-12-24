@@ -29,7 +29,7 @@ import pots from '../data/lessons/pots.json';
 export const FIGURE_IDS = [
   'handful', 'surface', 'sizes', 'feel', 'jar', 'triangle',
   'pores', 'rain', 'drying',
-  'teaspoon', 'web',
+  'teaspoon', 'web', 'dive',
   'heap', 'rot',
   'heat', 'methods',
   'crumb', 'slake',

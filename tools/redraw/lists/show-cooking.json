@@ -1,0 +1,23 @@
+{
+  "title": "Showpieces: Kitchen Theory",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "cooking",
+  "items": [
+    {
+      "course": "cooking",
+      "lesson": "browning",
+      "id": "mushroom-pan",
+      "title": "A pan of mushrooms to cook",
+      "marquee": true,
+      "purpose": "Work out what each slice needs before it turns golden: its own patch of bare hot metal, for long enough to boil its juice away.",
+      "now": "New figure.",
+      "states": [
+        "const s=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('tabindex')==='0'); const b=s.getBoundingClientRect(); const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/376,bubbles:true,pointerId:1})); const drag=async(x,y,u,v)=>{ e('pointerdown',x,y); for(let i=1;i<=8;i++){ e('pointermove',x+(u-x)*i/8,y+(v-y)*i/8); await wait(30);} e('pointerup',u,v); }; const until=async(m)=>{ for(let i=0;i<2500;i++){ if(i%100===99){ e('pointerdown',60,190); e('pointerup',60,190);} const [a,c]=s.textContent.match(/(\\d+) min (\\d+)/).slice(1); if(a*60+ +c>=m) return; await wait(100);} }; await drag(190,130,300,90); await until(70)",
+        "const s=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('tabindex')==='0'); const b=s.getBoundingClientRect(); const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/376,bubbles:true,pointerId:1})); const drag=async(x,y,u,v)=>{ e('pointerdown',x,y); for(let i=1;i<=8;i++){ e('pointermove',x+(u-x)*i/8,y+(v-y)*i/8); await wait(30);} e('pointerup',u,v); }; const until=async(m)=>{ for(let i=0;i<2500;i++){ if(i%100===99){ e('pointerdown',60,190); e('pointerup',60,190);} const [a,c]=s.textContent.match(/(\\d+) min (\\d+)/).slice(1); if(a*60+ +c>=m) return; await wait(100);} }; await drag(190,130,300,90); await until(166); click('Turn all over'); await wait(1500)",
+        "const s=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('tabindex')==='0'); const b=s.getBoundingClientRect(); const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/376,bubbles:true,pointerId:1})); const drag=async(x,y,u,v)=>{ e('pointerdown',x,y); for(let i=1;i<=8;i++){ e('pointermove',x+(u-x)*i/8,y+(v-y)*i/8); await wait(30);} e('pointerup',u,v); }; const until=async(m)=>{ for(let i=0;i<2500;i++){ if(i%100===99){ e('pointerdown',60,190); e('pointerup',60,190);} const [a,c]=s.textContent.match(/(\\d+) min (\\d+)/).slice(1); if(a*60+ +c>=m) return; await wait(100);} }; for(let i=0;i<5;i++){ click('Add a handful'); await wait(300);} await until(110)",
+        "click('By heat'); const s=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('tabindex')==='0'); const b=s.getBoundingClientRect(); const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/376,bubbles:true,pointerId:1})); const drag=async(x,y,u,v)=>{ e('pointerdown',x,y); for(let i=1;i<=8;i++){ e('pointermove',x+(u-x)*i/8,y+(v-y)*i/8); await wait(30);} e('pointerup',u,v); }; const until=async(m)=>{ for(let i=0;i<2500;i++){ if(i%100===99){ e('pointerdown',60,190); e('pointerup',60,190);} const [a,c]=s.textContent.match(/(\\d+) min (\\d+)/).slice(1); if(a*60+ +c>=m) return; await wait(100);} }; for(let i=0;i<2;i++){ click('Add a handful'); await wait(300);} await drag(190,190,320,150); await until(75); await drag(150,150,90,240); await drag(230,240,200,120)",
+        "const s=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('tabindex')==='0'); const b=s.getBoundingClientRect(); const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/376,bubbles:true,pointerId:1})); const drag=async(x,y,u,v)=>{ e('pointerdown',x,y); for(let i=1;i<=8;i++){ e('pointermove',x+(u-x)*i/8,y+(v-y)*i/8); await wait(30);} e('pointerup',u,v); }; const until=async(m)=>{ for(let i=0;i<2500;i++){ if(i%100===99){ e('pointerdown',60,190); e('pointerup',60,190);} const [a,c]=s.textContent.match(/(\\d+) min (\\d+)/).slice(1); if(a*60+ +c>=m) return; await wait(100);} }; set(0,1900); for(let i=0;i<2;i++){ click('Add a handful'); await wait(300);} s.dispatchEvent(new KeyboardEvent('keydown',{key:'s',bubbles:true})); await until(197); click('Turn all over'); await wait(1800)"
+      ]
+    }
+  ]
+}

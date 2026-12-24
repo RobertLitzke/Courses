@@ -1,0 +1,24 @@
+{
+  "title": "Showpieces: Dirt",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "soil",
+  "items": [
+    {
+      "course": "soil",
+      "lesson": "food-web",
+      "id": "dive",
+      "title": "From a spadeful to a bacterium",
+      "marquee": true,
+      "purpose": "Work out how much lives at each size between a spade and a grain of clay, and that the root feeds it all but gets its nitrogen back only when something eats the bacteria.",
+      "now": "New figure.",
+      "states": [
+        "set(0,0.24); await wait(1500)",
+        "set(0,0.44); await wait(1500)",
+        "set(0,0.675); await wait(5000)",
+        "set(0,1); await wait(3000)",
+        "set(0,1); await wait(300); set(0,0.675); click('No grazers'); await wait(16000)",
+        "set(0,0.675); click('No sugar'); await wait(16000)"
+      ]
+    }
+  ]
+}

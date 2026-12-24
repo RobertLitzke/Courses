@@ -117,6 +117,18 @@
         },
         {
           "type": "text",
+          "text": "A lucky guess is easy to stage in the cave. In the next diagram you sit chained in front of two shadows that look alike, and then get up to see what throws each of them."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "two-shadows",
+          "caption": "The cave again, from the prisoner's seat. The matching pair is our own addition; Plato describes the wall, the carriers and the fire, but no such trick. Every shadow is worked out from the light of a fire 8 m from the wall. Simplified: the fire counts as a light 5 cm across, which keeps the shadows sharper than a real blaze would.",
+          "task": "Break the chain and see what throws each shadow",
+          "goal": "seen",
+          "aspect_ratio": 1.24
+        },
+        {
+          "type": "text",
           "text": "Second, the senses are easy to fool, and Plato worried that people who trust appearances become easy to manipulate. Poets and painters make their living from appearances, which helps explain the *Republic*'s harsh treatment of them. A painting of a bed copies a carpenter's bed, which copies the Form of the bed, putting the painter at two removes from reality. Homer's epics, memorised by Greek schoolchildren, showed the gods lying, quarrelling, and lusting, persuading listeners through emotion instead of argument. Socrates therefore proposes banning most poetry from the ideal city, keeping little beyond hymns to the gods and praises of good people."
         },
         {

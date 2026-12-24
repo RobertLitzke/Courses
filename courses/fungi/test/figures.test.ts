@@ -193,6 +193,22 @@ describe('figures', () => {
     await expect(f.done).resolves.toBeUndefined();
   });
 
+  it('lesson 9: a cord cut in the soil window is replaced by another', async () => {
+    const was = globalThis.matchMedia;
+    globalThis.matchMedia = ((q: string) => ({ matches: q.includes('reduce') })) as unknown as typeof matchMedia; // no motion: it goes straight to its rest
+    const f = FIGURES.trade(context(), 'rerouted');
+    click(f.node, 'Grow');
+    expect(f.node.querySelector('.fig-readout')!.textContent).toMatch(/have become cords/);
+    const pad = f.node.querySelector('[role=application]')!;
+    pad.closest('svg')!.getBoundingClientRect = () => ({ left: 0, top: 0, width: 400, height: 424 }) as DOMRect;
+    const at = (type: string, x: number, y: number) => pad.dispatchEvent(Object.assign(new Event(type), { clientX: x, clientY: y, pointerId: 1 }));
+    at('pointerdown', 165, 205);
+    for (let x = 175; x <= 255; x += 10) at('pointermove', x, 205);
+    at('pointerup', 255, 205);
+    await expect(f.done).resolves.toBeUndefined();
+    globalThis.matchMedia = was;
+  });
+
   it('lesson 10: wet in daylight gains, wet only at night loses, dry does nothing', async () => {
     expect(lichenDay(20, 4)[24]).toBeLessThan(0);
     expect(lichenDay(6, 4)[24]).toBeGreaterThan(0);

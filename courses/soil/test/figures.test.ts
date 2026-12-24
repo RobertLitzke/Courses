@@ -47,6 +47,24 @@ describe('figures', () => {
     await expect(web.done).resolves.toBeUndefined();
   });
 
+  it('the dive asks for both the depth and the missing grazers', async () => {
+    const ctx = { save: emptySave(), closed: new AbortController().signal, score: () => {} };
+    const dive = FIGURES.dive(ctx, 'loop');
+    let done = false;
+    void dive.done!.then(() => { done = true; });
+    const pill = (name: string) => [...dive.node.querySelectorAll('button, [role=radio]')].find((b) => b.textContent === name)!.dispatchEvent(new Event('click', { bubbles: true }));
+    pill('No grazers');
+    await Promise.resolve();
+    expect(done).toBe(false);
+    pill('All there');
+    const depth = dive.node.querySelector('input')!;
+    depth.value = '1';
+    depth.dispatchEvent(new Event('input'));
+    pill('No grazers');
+    await expect(dive.done).resolves.toBeUndefined();
+    expect(dive.node.textContent).toContain('without grazers');
+  });
+
   it('the crumb figure answers to care, and strong crumb meets its goal', async () => {
     const ctx = { save: emptySave(), closed: new AbortController().signal, score: () => {} };
     const crumb = FIGURES.crumb(ctx, 'crumb');
