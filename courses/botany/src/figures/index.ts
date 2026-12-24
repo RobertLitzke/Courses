@@ -16,6 +16,7 @@ import { autumnFigure, engelmannFigure, leafFigure } from './green';
 import { labelFigure, lollipopFigure } from './oxygen';
 import { cellFigure, osmosisFigure } from './cells';
 import { columnFigure, pumpStill } from './xylem';
+import { pipesFigure } from './pipes';
 import { stomaFigure, woodwardStill } from './stomata';
 import { kranzStill, pathwaysFigure } from './cam';
 import { girdleFigure, munchFigure } from './phloem';
@@ -68,6 +69,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   // Lesson 6
   pump: pumpStill,
   column: columnFigure,
+  pipes: pipesFigure,
   // Lesson 7
   woodward: woodwardStill,
   stoma: stomaFigure,

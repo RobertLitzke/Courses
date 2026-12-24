@@ -108,6 +108,18 @@
         },
         {
           "type": "text",
+          "text": "Follow one storm for three hours. Its rain falls through the wind, and where it lands, the air near the ground turns cold."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "livingStorm",
+          "caption": "One storm over the plains, worked out minute by minute from where its rain lands. Simplified: the wind grows with height but keeps its direction, the turning is slowed down, and the evening light never fades.",
+          "task": "Keep one tower alive for three hours. Drag to walk round it.",
+          "goal": "lives",
+          "aspect_ratio": 1.14
+        },
+        {
+          "type": "text",
           "text": "Strong shear also makes the updraft turn. When the wind near the ground blows from the south-east and the wind higher up from the west, the air between is rolled over and over like a pencil between two hands. The updraft lifts that roll and stands it on end, and the whole updraft begins to rotate, a few kilometres across. That rotating updraft is what sets a supercell apart, and where most strong tornadoes come from (next lesson)."
         }
       ]

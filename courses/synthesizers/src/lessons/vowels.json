@@ -69,6 +69,18 @@
           "text": "The first formant moves mostly with your jaw: open it for “ah” and the peak rises. The second follows your tongue, high when the tongue is forward for “ee”, low when it is pulled back for “oo”. This is why you can still make out a whisper, which has no pitch at all (its source is the hiss of breath, not a buzz, though it still passes through the same peaks), and why a parrot, with no lips and a quite different throat, can still be understood: the ear is listening for the peaks, not the buzz."
         },
         {
+          "type": "text",
+          "text": "The sliders above set the peaks directly, but a mouth has only its shape. From the vocal folds to the lips it is a tube about 17 cm long, closed at the folds and open at the lips, and the air in it resonates at pitches set by how wide the tube is at each point along it."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "mouth-tube",
+          "caption": "The peaks are worked out from the width of the tube as drawn, with the nose shut off and the bend ignored. Its light is the air pressure, slowed about 400 times. Each orange line is how much the tube boosts one harmonic of the buzz.",
+          "task": "Shape the tube until the buzz has said “ee”, “ah” and “oo”",
+          "goal": "three-vowels",
+          "aspect_ratio": 0.9433962264150944
+        },
+        {
           "type": "key_ideas",
           "title": "Hold on to",
           "points": [

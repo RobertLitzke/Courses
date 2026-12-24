@@ -1,0 +1,22 @@
+{
+  "title": "Showpieces: Synthesizers",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "synthesizers",
+  "items": [
+    {
+      "course": "synthesizers",
+      "lesson": "vowels",
+      "id": "mouth-tube",
+      "title": "A singing mouth, shaped by hand",
+      "marquee": true,
+      "purpose": "Work out that a vowel is the shape of a tube: the tongue and lips change its width from place to place, that sets its peaks, and one unchanging buzz says ee, ah or oo.",
+      "now": "New figure.",
+      "states": [
+        "const s=f.querySelector('svg[role=group]'), b=s.getBoundingClientRect(), k=b.width/400; const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*k,clientY:b.top+y*k,bubbles:true,pointerId:1})); const drag=async(x,y,u,v)=>{e('pointerdown',x,y); for(let i=1;i<=6;i++){e('pointermove',x+(u-x)*i/6,y+(v-y)*i/6); await wait(30)} e('pointerup',u,v)}; await drag(176,167,190,130); click('▶ Sing'); await wait(1500)",
+        "const s=f.querySelector('svg[role=group]'), b=s.getBoundingClientRect(), k=b.width/400; const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*k,clientY:b.top+y*k,bubbles:true,pointerId:1})); const drag=async(x,y,u,v)=>{e('pointerdown',x,y); for(let i=1;i<=6;i++){e('pointermove',x+(u-x)*i/6,y+(v-y)*i/6); await wait(30)} e('pointerup',u,v)}; await drag(176,167,146,176); await drag(269,142,266,156);",
+        "const s=f.querySelector('svg[role=group]'), b=s.getBoundingClientRect(), k=b.width/400; const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*k,clientY:b.top+y*k,bubbles:true,pointerId:1})); const drag=async(x,y,u,v)=>{e('pointerdown',x,y); for(let i=1;i<=6;i++){e('pointermove',x+(u-x)*i/6,y+(v-y)*i/6); await wait(30)} e('pointerup',u,v)}; await drag(176,167,190,130); await drag(190,139,146,176); await drag(146,176,168,140); await drag(269,142,284,120); await wait(200)",
+        "const s=f.querySelector('svg[role=group]'), b=s.getBoundingClientRect(), k=b.width/400; const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*k,clientY:b.top+y*k,bubbles:true,pointerId:1})); const drag=async(x,y,u,v)=>{e('pointerdown',x,y); for(let i=1;i<=6;i++){e('pointermove',x+(u-x)*i/6,y+(v-y)*i/6); await wait(30)} e('pointerup',u,v)}; set(0,200); await drag(176,167,190,130);"
+      ]
+    }
+  ]
+}

@@ -54,6 +54,18 @@
           "text": "Because the emitter resistor sets the current swing, the gain barely depends on β. A transistor's β varies from part to part and changes with temperature, yet as long as β is large, the ratio of two resistors decides what the stage does. Push the input too far and the collector voltage runs into the 9 V supply at the top, or bottoms out near the emitter voltage as the transistor saturates, clipping the waveform. Which side clips first depends on the bias point: a Fuzz Face is a two-transistor amplifier biased so that the two stages clip at different levels, squaring off the wave asymmetrically.[^fuzz-face]"
         },
         {
+          "type": "text",
+          "text": "Below is the same stage as a landscape, with every wire raised to the height of its voltage. A resistor is a slope, because it drops voltage along its length, and the transistor is the fall between the collector and the emitter."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "amp-relief",
+          "caption": "The stage solved moment by moment for a 1 kHz input, slowed 1,600 times. The walls at the right are the last two waves at the collector and the emitter; dashed lines mark the supply and the emitter. The coupling capacitors are left out.",
+          "task": "Flatten only the tops of the wave, then only the bottoms",
+          "goal": "ends",
+          "aspect_ratio": 1.08
+        },
+        {
           "type": "key_ideas",
           "title": "Common-emitter gain and clipping",
           "points": [

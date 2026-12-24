@@ -86,6 +86,7 @@ export const FIGURE_IDS = [
   // 9 Turning it up
   'bias',
   'gain',
+  'amp-relief',
   'follower',
   'opamp-gain',
   'bridged-emitter',

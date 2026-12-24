@@ -1,0 +1,24 @@
+{
+  "title": "Showpieces: Rivers",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "rivers",
+  "items": [
+    {
+      "course": "rivers",
+      "lesson": "meanders",
+      "id": "meanders-valley",
+      "title": "A valley painted by its river",
+      "marquee": true,
+      "purpose": "Work out that a river cannot keep the course it is given: any line grows loops of one spacing, which slide down the valley and cut themselves off, and the valley floor is what they leave.",
+      "now": "New figure.",
+      "states": [
+        "await wait(5000)",
+        "await wait(5000); click('Straighten it'); click('Run the years'); await wait(5400); click('Pause')",
+        "await wait(5000); click('Straighten it'); click('Run the years'); await wait(9000); click('Pause')",
+        "await wait(5000); click('Straighten it'); click('Run the years'); await wait(26000); click('Pause'); click('by age'); await wait(1200)",
+        "await wait(5000); const n=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('aria-label')?.startsWith('A river valley')).parentElement; const b=n.getBoundingClientRect(); const e=(t,x,y)=>n.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/372,bubbles:true,pointerId:1})); const P=[[4, 190], [90, 80], [80, 300], [180, 300], [200, 90], [310, 100], [290, 290], [396, 200]]; e('pointerdown',...P[0]); for(let i=1;i<P.length;i++)for(let k=1;k<=12;k++){e('pointermove',P[i-1][0]+(P[i][0]-P[i-1][0])*k/12,P[i-1][1]+(P[i][1]-P[i-1][1])*k/12);} await wait(100)",
+        "await wait(5000); const n=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('aria-label')?.startsWith('A river valley')).parentElement; const b=n.getBoundingClientRect(); const e=(t,x,y)=>n.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/372,bubbles:true,pointerId:1})); const P=[[4, 190], [90, 80], [80, 300], [180, 300], [200, 90], [310, 100], [290, 290], [396, 200]]; e('pointerdown',...P[0]); for(let i=1;i<P.length;i++)for(let k=1;k<=12;k++){e('pointermove',P[i-1][0]+(P[i][0]-P[i-1][0])*k/12,P[i-1][1]+(P[i][1]-P[i-1][1])*k/12);} e('pointerup',396,200); click('Run the years'); await wait(9000); click('Pause')"
+      ]
+    }
+  ]
+}

@@ -39,6 +39,7 @@ import { coastSoundingFigure, pacificHighDiagram, upwellingFigure } from './coas
 import { marineLayerFigure } from './marine-layer';
 import { atmosphericRiverDiagram, convergenceZoneDiagram, stormTrackFigure } from './rivers';
 import { hailstoneFigure } from './hail';
+import { livingStormFigure } from './living-storm';
 import { capDayFigure, fuelSoundingFigure, stormRecipeDiagram, stormSorterFigure } from './violent';
 import { efScaleDiagram, hookEchoDiagram, shearRollFigure, supercellDiagram } from './tornado';
 import { heatEngineFigure } from './heat-engine';
@@ -172,6 +173,7 @@ export const FIGURES: Record<FigureId, FigureFactory> = {
   fuelSounding: fuelSoundingFigure,
   capDay: capDayFigure,
   stormSorter: stormSorterFigure,
+  livingStorm: livingStormFigure,
   hailstone: hailstoneFigure,
   stormRecipe: stormRecipeDiagram,
   shearRoll: shearRollFigure,

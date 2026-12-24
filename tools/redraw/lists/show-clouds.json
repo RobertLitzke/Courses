@@ -1,0 +1,23 @@
+{
+  "title": "Showpieces: Clouds",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "clouds",
+  "items": [
+    {
+      "course": "clouds",
+      "lesson": "violent",
+      "id": "livingStorm",
+      "title": "A storm to walk round",
+      "marquee": true,
+      "purpose": "Work out that fuel sets how tall a storm grows, and the wind's change with height sets how long it lives, by where its own rain lands.",
+      "now": "New figure.",
+      "states": [
+        "set(0,4000); set(1,0); click('Run the storm'); for(let i=0;i<1200&&!/^(5[4-9]) min/.test(f.querySelector('svg').textContent);i++) await wait(60); click('Pause'); await wait(9000)",
+        "set(1,80); click('Run the storm'); for(let i=0;i<1200&&!/Start again/.test(f.textContent);i++) await wait(100); await wait(9000)",
+        "set(0,3500); set(1,75); const n=f.querySelector('[role=group][tabindex]'); const e=(t,x)=>n.dispatchEvent(new PointerEvent(t,{clientX:x,bubbles:true,pointerId:1})); e('pointerdown',300); e('pointermove',620); e('pointerup',620); await wait(9000)",
+        "set(1,80); click('See inside'); await wait(9000)",
+        "set(0,4000); set(1,0); click('See inside'); click('Run the storm'); for(let i=0;i<1200&&!/^4[0-9] min/.test(f.querySelector('svg').textContent);i++) await wait(60); click('Pause'); await wait(9000)"
+      ]
+    }
+  ]
+}

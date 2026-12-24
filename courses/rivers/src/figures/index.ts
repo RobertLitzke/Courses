@@ -19,6 +19,7 @@ import { figures as floods } from './floods';
 import { figures as baseflow } from './baseflow';
 import { figures as sediment } from './sediment';
 import { figures as meanders } from './meanders';
+import { valleyFigure } from './meanders-valley';
 import { figures as lake } from './lake';
 import { figures as waves } from './waves';
 import { figures as tides } from './tides';
@@ -48,6 +49,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   ...baseflow,
   ...sediment,
   ...meanders,
+  'meanders-valley': valleyFigure,
   ...lake,
   ...waves,
   ...tides,

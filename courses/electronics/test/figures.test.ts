@@ -507,6 +507,20 @@ describe('lesson 9', () => {
     expect(fig.node.textContent).toContain('so the peaks clip');
   });
 
+  it('flattens one end of the wave, then the other, in the relief', async () => {
+    const fig = FIGURES['amp-relief'](ctx(), 'ends');
+    const [size, r2] = fig.node.querySelectorAll('input');
+    expect(fig.node.textContent).toContain('the collector moves 0.91 V, the other way');
+    set(size, 0.75);
+    expect(fig.node.textContent).toContain('The bottoms are flat');
+    set(r2, 0);
+    expect(fig.node.textContent).toContain('The tops are flat');
+    await expect(fig.done).resolves.toBeUndefined();
+    set(size, 1);
+    set(r2, 4);
+    expect(fig.node.textContent).toContain('Both ends are flat');
+  });
+
   it('keeps the wiggle through a follower', async () => {
     const fig = FIGURES.follower(ctx(), 'both');
     expect(fig.node.textContent).toMatch(/only 9\d\.\d mV/);

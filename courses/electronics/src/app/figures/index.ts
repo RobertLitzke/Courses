@@ -1,6 +1,7 @@
 // Every figure a lesson can use, by the id core/lessons.ts names it with.
 
 import type { FigureId } from '../../core/lessons';
+import { ampReliefFigure } from './amp-relief';
 import { biasFigure, bridgedEmitterFigure, followerFigure, gainFigure, opampGainFigure } from './amplifiers';
 import { bjtSwitchFigure } from './bjt-switch';
 import { blinkerFigure } from './blinker';
@@ -68,6 +69,7 @@ export const FIGURES: Record<FigureId, FigureFactory> = {
   'shorted-transistor': shortedTransistorFigure,
   bias: biasFigure,
   gain: gainFigure,
+  'amp-relief': ampReliefFigure,
   follower: followerFigure,
   'opamp-gain': opampGainFigure,
   'bridged-emitter': bridgedEmitterFigure,

@@ -38,10 +38,13 @@ export const deep = (key: ColorKey): string => mix(COL[key], INK, 0.42);
 /** The darker edge of a ribbon of `color`. */
 export const edge = (color: string): string => mix(color, '#0c2019', 0.62);
 
+/** Ground, half and full voltage on the dark ground. */
+export const LIT_VOLTS = ['#5277cf', '#c2657c', '#ff9b4a'] as const;
+
 /** A voltage's color, from ground's blue through plum to orange at `top`. `lit` is for the dark ground, where it is lighter. */
 export function volt(v: number, top: number, lit = false): string {
   const t = top > 0 ? Math.max(0, Math.min(1, v / top)) : 0;
-  const [low, mid, high] = lit ? ['#5277cf', '#c2657c', '#ff9b4a'] : [COL.ground, '#a3567a', COL.voltage];
+  const [low, mid, high] = lit ? LIT_VOLTS : [COL.ground, '#a3567a', COL.voltage];
   return t < 0.5 ? mix(low, mid, t * 2) : mix(mid, high, t * 2 - 1);
 }
 

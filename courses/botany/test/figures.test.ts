@@ -13,6 +13,7 @@ import { absorbed, autumn, uses } from '../src/figures/green';
 import { lollipop } from '../src/figures/oxygen';
 import { cell, rise } from '../src/figures/cells';
 import { column } from '../src/figures/xylem';
+import { gapFor, NX, pullAt, WEIGHT, wood } from '../src/figures/pipes-sim';
 import { stoma } from '../src/figures/stomata';
 import { day } from '../src/figures/cam';
 import { girdled, munch } from '../src/figures/phloem';
@@ -158,6 +159,36 @@ describe('figures', () => {
     setSlider(c.node, 1, 1);
     setSlider(c.node, 2, 0.9);
     await expect(c.done).resolves.toBeUndefined();
+  });
+
+  it('lesson 6: a redwood pulls 1.9 MPa at 110 m, and air stays in one pipe until the pull passes the pits', async () => {
+    // Koch and others (2004): about -1.9 MPa at 110 m at midday; the weight alone is 0.0098 MPa a meter.
+    expect(pullAt(110, 0.5)).toBeCloseTo(1.9, 1);
+    expect(pullAt(110, 0) - pullAt(10, 0)).toBeCloseTo(100 * WEIGHT, 5);
+    // 4 x 0.0728 N/m over 2 MPa.
+    expect(gapFor(2)).toBeCloseTo(0.146, 2);
+    const flood = (pull: number, seed: number) => {
+      const w = wood(seed);
+      w.open(NX * 20 + 60);
+      while (w.spread(pull, 500).length) { /* until every pit holds */ }
+      return w.empty;
+    };
+    for (const seed of [1, 2, 3, 4]) {
+      expect(flood(1.95, seed)).toBe(1);
+      expect(flood(3, seed)).toBeLessThan(100);
+      expect(flood(4.6, seed)).toBeGreaterThan(4000);
+    }
+    // The fewer pipes are left, the harder each is pulled.
+    expect(pullAt(110, 0.5, 0.5)).toBeGreaterThan(pullAt(110, 0.5) + 0.3);
+    const f = FIGURES.pipes(context(), 'spread');
+    let met = false;
+    void f.done?.then(() => { met = true; });
+    f.node.querySelector('rect[role=button]')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    await new Promise((r) => setTimeout(r, 1500));
+    expect(met).toBe(false);
+    expect(f.node.textContent).toContain('The column snapped');
+    setSlider(f.node, 0, 1);
+    await expect(f.done).resolves.toBeUndefined();
   });
 
   it('lesson 7: a leaf trades about a hundred waters per CO₂, more in dry air, through a pore that closes', async () => {

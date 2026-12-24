@@ -1,0 +1,24 @@
+{
+  "title": "Showpieces: Systems at Scale",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "systems",
+  "items": [
+    {
+      "course": "systems",
+      "lesson": "tail",
+      "id": "tail-hall",
+      "title": "One query, 2,000 machines",
+      "marquee": true,
+      "purpose": "Work out that a query is done when its last machine answers, so a delay rare on each machine is in nearly every query to a whole hall, and that a second copy sent for the late answers takes most of that back.",
+      "now": "New figure.",
+      "states": [
+        "const a=f.querySelector('[tabindex=\"0\"]'),b=a.getBoundingClientRect(),e=(t,x,y)=>a.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/430,bubbles:true,pointerId:1})),at=ms=>16+368*Math.log(ms/4)/Math.log(500);set(0,1000); click('Send a query'); await wait(200); e('pointerdown',at(8),400); await wait(500)",
+        "const a=f.querySelector('[tabindex=\"0\"]'),b=a.getBoundingClientRect(),e=(t,x,y)=>a.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/430,bubbles:true,pointerId:1})),at=ms=>16+368*Math.log(ms/4)/Math.log(500);set(0,1000); click('Send a query'); await wait(200); e('pointerdown',at(9),400); e('pointermove',at(640),400); await wait(600)",
+        "set(0,1000); click('Send 1,000'); await wait(15000)",
+        "const a=f.querySelector('[tabindex=\"0\"]'),b=a.getBoundingClientRect(),e=(t,x,y)=>a.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/430,bubbles:true,pointerId:1})),at=ms=>16+368*Math.log(ms/4)/Math.log(500);set(0,1000); click('Second copy to another machine after 12.5 ms'); click('Send a query'); await wait(200); e('pointerdown',at(16),400); await wait(500)",
+        "set(0,1000); click('Send 1,000'); await wait(12000); click('Second copy to another machine after 12.5 ms'); click('Send 1,000'); await wait(12000)",
+        "const a=f.querySelector('[tabindex=\"0\"]'),b=a.getBoundingClientRect(),e=(t,x,y)=>a.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/430,bubbles:true,pointerId:1})),at=ms=>16+368*Math.log(ms/4)/Math.log(500);set(0,560); e('pointerdown',215,220); e('pointerup',215,220); await wait(300); click('Send a query'); await wait(200); e('pointerdown',at(120),400); await wait(500)"
+      ]
+    }
+  ]
+}

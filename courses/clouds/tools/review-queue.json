@@ -51,5 +51,11 @@
     "notes": [
       "Tornadoes are \"often\" no wider than a football field, since some are far wider."
     ]
+  },
+  {
+    "lesson": "violent",
+    "added": "2026-12-24",
+    "what": "One new paragraph (\"Follow one storm for three hours\") and the caption and task of a new figure, livingStorm, after the paragraph on clusters and supercells.",
+    "notes": "The figure's model is in src/core/storm-tower.ts. Its words on screen give updrafts (half the speed all the fuel would give), storm tops of 10 to 14 km, single storms that die 38 to 46 minutes after the first bubble, clusters between about 35 and 60 km/h of change in wind, and one lasting tower from 65 km/h. All agree with stormSorter and the text."
   }
 ]

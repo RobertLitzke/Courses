@@ -53,7 +53,7 @@ export const FIGURE_IDS = [
   'pressureMap', 'turntable', 'spinLatitude', 'windBalance', 'lowHigh', 'jetStream',
   'upwelling', 'pacificHigh', 'marineLayer', 'coastSounding',
   'stormTrack', 'atmosphericRiver', 'windward', 'acrossWashington', 'snowLevel', 'convergenceZone',
-  'fuelSounding', 'capDay', 'stormSorter', 'hailstone', 'stormRecipe',
+  'fuelSounding', 'capDay', 'stormSorter', 'livingStorm', 'hailstone', 'stormRecipe',
   'shearRoll', 'skater', 'supercell', 'hookEcho', 'efScale',
   'tradeWinds', 'heatEngine', 'shipThrough', 'hurricaneBelt', 'surge',
   'coldPool', 'fogMaker', 'rime', 'iceLayers',

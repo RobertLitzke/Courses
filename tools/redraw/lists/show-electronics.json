@@ -1,0 +1,25 @@
+{
+  "title": "Showpieces: Circuitry",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "electronics",
+  "items": [
+    {
+      "course": "electronics",
+      "lesson": "amplifiers",
+      "id": "amp-relief",
+      "title": "The amplifier as a landscape",
+      "marquee": true,
+      "purpose": "Work out why the collector swings the other way and Rc / Re times as far, and what flattens each end of the wave.",
+      "now": "New figure.",
+      "states": [
+        "await wait(5000)",
+        "await wait(1800); set(0,0.75); await wait(4000)",
+        "await wait(1800); set(0,0.75); await wait(4500); set(1,0); set(0,0.7); await wait(4500)",
+        "const s=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('tabindex')==='0'); const b=s.getBoundingClientRect(); const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/372,bubbles:true,pointerId:1})); const g=()=>{const m=[...s.querySelectorAll('g')].find((x)=>x.style.cursor==='ns-resize').getAttribute('transform').match(/[\\d.]+/g).map(Number); return m;}; await wait(2500); click('Pause'); const [x,y]=g(); e('pointerdown',x,y); for(let i=1;i<=30;i++){ e('pointermove',x,y-Math.sin(i/7)*14); await wait(60);} await wait(300)",
+        "const s=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('tabindex')==='0'); const b=s.getBoundingClientRect(); const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/372,bubbles:true,pointerId:1})); const g=()=>{const m=[...s.querySelectorAll('g')].find((x)=>x.style.cursor==='ns-resize').getAttribute('transform').match(/[\\d.]+/g).map(Number); return m;}; await wait(1800); e('pointerdown',330,40); e('pointermove',250,40); e('pointerup',250,40); await wait(700)",
+        "const s=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('tabindex')==='0'); const b=s.getBoundingClientRect(); const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/372,bubbles:true,pointerId:1})); const g=()=>{const m=[...s.querySelectorAll('g')].find((x)=>x.style.cursor==='ns-resize').getAttribute('transform').match(/[\\d.]+/g).map(Number); return m;}; await wait(1800); e('pointerdown',200,40); e('pointermove',290,40); e('pointerup',290,40); await wait(700)",
+        "await wait(2500); click('From above'); await wait(3500)"
+      ]
+    }
+  ]
+}

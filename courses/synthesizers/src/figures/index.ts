@@ -20,6 +20,7 @@ import { grainsFigure } from './grains';
 import { harmonicsFigure } from './harmonics';
 import { COL } from './kit';
 import { rollFigure } from './roll';
+import { mouthFigure } from './mouth';
 import { photoFigure } from './photo';
 import { roomFigure } from './room';
 import { seqFigure } from './seq';
@@ -47,6 +48,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   harmonics: harmonicsFigure,
   // Lesson 2
   vowel: vowelFigure,
+  'mouth-tube': mouthFigure,
   // Lesson 5
   beats: beatsFigure,
   // Lesson 6

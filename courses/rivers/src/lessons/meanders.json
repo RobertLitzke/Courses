@@ -551,6 +551,18 @@
         },
         {
           "type": "text",
+          "text": "In the next figure you can give a river any course you like, however unlike a river it looks, and let the centuries run. Before you press the button on a straight one, guess how long it will stay straight."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "meanders-valley",
+          "caption": "A river 50 meters wide from the air, with the sun in the northwest. Drag across it to draw a new course. The second view colors the ground by when the river last ran there, as Harold Fisk mapped the Mississippi in 1944. A model: the rule for the banks is the one in the figure above, with slightly uneven ground to start the bends. Ages of forest and lakes are typical, and trees are drawn too large.",
+          "task": "Give the river a new course, then run the years until it cuts off a loop",
+          "goal": "loops",
+          "aspect_ratio": 1.075
+        },
+        {
+          "type": "text",
           "text": "Why a straight river starts to bend at all is a harder question than why a bend grows. Any small kink would grow by the feedback above, and in laboratory channels of sand a straight stream soon builds bars that alternate from side to side and steer the flow into a wiggle. But a lasting single winding channel proved hard to make in a laboratory. For decades the experimental rivers braided instead, because nothing held their sandy banks together, until experimenters in the 2000s grew alfalfa sprouts along them and let the roots do it.[^alfalfa] What starts a river's first bends, and how much its banks must resist for them to last, are still argued over."
         }
       ]

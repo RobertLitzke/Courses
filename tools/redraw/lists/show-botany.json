@@ -1,0 +1,23 @@
+{
+  "title": "Showpieces: Botany",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "botany",
+  "items": [
+    {
+      "course": "botany",
+      "lesson": "xylem",
+      "id": "pipes",
+      "title": "One pipe of a redwood breaks",
+      "marquee": true,
+      "purpose": "Work out that a break stays in one pipe because the pull itself shuts the pits round it, until the pull passes what the pits can hold.",
+      "now": "New figure.",
+      "states": [
+        "await wait(500); const r=f.querySelector('rect[role=button]'); const b=r.ownerSVGElement.getBoundingClientRect(); const e=(t,x,y)=>r.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.width/400,bubbles:true,pointerId:1})); e('pointerdown',250,270); e('pointerup',250,270); await wait(6000)",
+        "await wait(500); const r=f.querySelector('rect[role=button]'); const b=r.ownerSVGElement.getBoundingClientRect(); const e=(t,x,y)=>r.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.width/400,bubbles:true,pointerId:1})); e('pointerdown',250,270); e('pointerup',250,270); await wait(4000); set(0,0.76); await wait(6000); set(1,0); await wait(300)",
+        "await wait(500); set(1,1000); await wait(500); const r=f.querySelector('rect[role=button]'); const b=r.ownerSVGElement.getBoundingClientRect(); const e=(t,x,y)=>r.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.width/400,bubbles:true,pointerId:1})); e('pointerdown',250,190); e('pointerup',250,190); await wait(3000); set(0,1); for (let i=0;i<200;i++) { await wait(100); const m=/([0-9,]+) pipes empty/.exec(f.textContent); if (m && Number(m[1].replace(',',''))>700) break; }",
+        "await wait(500); set(1,1000); await wait(500); const r=f.querySelector('rect[role=button]'); const b=r.ownerSVGElement.getBoundingClientRect(); const e=(t,x,y)=>r.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.width/400,bubbles:true,pointerId:1})); e('pointerdown',250,190); e('pointerup',250,190); await wait(3000); set(0,1); await wait(20000)",
+        "const g=f.querySelector('g[role=slider]'); const b=g.ownerSVGElement.getBoundingClientRect(); const e=(t,y)=>g.dispatchEvent(new PointerEvent(t,{clientX:b.left+66*b.width/400,clientY:b.top+y*b.width/400,bubbles:true,pointerId:1})); e('pointerdown',74); e('pointermove',300); e('pointerup',300); set(1,1000); set(0,0); await wait(1500)"
+      ]
+    }
+  ]
+}
