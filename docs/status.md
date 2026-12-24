@@ -12,7 +12,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Circuitry](#electronics) | 0.3 beta | 14 | 0 | 0 | 14 | 14 | 0 | 0 |
 | [Photography: Out of Auto](#photography) | 0.3 beta | 12 | 0 | 0 | 12 | 12 | 4 | 0 |
 | [Astronomy](#astronomy) | 0.4 beta | 25 | 43 | 0 | 11 | 25 | 0 | 0 |
-| [Ecology](#ecology) | 0.4 beta | 37 | 0 | 0 | 14 | 37 | 3 | 0 |
+| [Ecology](#ecology) | 0.4 beta | 37 | 0 | 0 | 15 | 37 | 3 | 0 |
 | [Botany](#botany) | 0.4 beta | 33 | 0 | 0 | 25 | 33 | 3 | 0 |
 | [Synthesizers](#synthesizers) | 0.5 beta | 30 | 0 | 0 | 30 | 30 | 0 | 0 |
 | [Money That Lasts](#finance) | 0.5 beta | 32 | 0 | 0 | 32 | 32 | 0 | 0 |
@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.2 beta | 5 | 0 | 0 | 2 | 0 | 1 | 3 |
 | [Plants into cloth](#plants-cloth) | 0.2 beta | 4 | 0 | 0 | 2 | 0 | 0 | 2 |
 | [Kitchen Theory](#cooking) | 0.5 beta | 47 | 0 | 0 | 3 | 0 | 0 | 44 |
-| [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 22 | 0 | 0 | 32 |
+| [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 23 | 0 | 0 | 31 |
 | [Xs and Os](#football) | 0.8 beta | 52 | 0 | 0 | 52 | 0 | 9 | 0 |
 | [Clocks in living things](#clocks) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Shores that move](#shores) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -46,7 +46,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Circuitry | 0.3 beta | 2026-12-24 | no: 14 to copy-edit, 14 to fact-check |
 | Photography: Out of Auto | 0.3 beta | 2026-12-24 | no: 12 to copy-edit, 12 to fact-check, 4 awaiting photos |
 | Astronomy | 0.4 beta | 2026-12-24 | no: 43 lessons to write, 11 to copy-edit, 25 to fact-check |
-| Ecology | 0.4 beta | 2026-12-24 | no: 14 to copy-edit, 37 to fact-check, 3 awaiting photos |
+| Ecology | 0.4 beta | 2026-12-24 | no: 15 to copy-edit, 37 to fact-check, 3 awaiting photos |
 | Botany | 0.4 beta | 2026-12-24 | no: 25 to copy-edit, 33 to fact-check, 3 awaiting photos |
 | Synthesizers | 0.5 beta | 2026-12-24 | no: 30 to copy-edit, 30 to fact-check |
 | Money That Lasts | 0.5 beta | 2026-12-24 | no: 32 to copy-edit, 32 to fact-check |
@@ -59,7 +59,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.2 beta | 2026-12-24 | no: 2 to copy-edit, 1 awaiting photos |
 | Plants into cloth | 0.2 beta | 2026-12-24 | no: 2 to copy-edit |
 | Kitchen Theory | 0.5 beta | 2026-12-24 | no: 3 to copy-edit |
-| Rocks & Minerals | 0.5 beta | 2026-12-23 | no: 22 to copy-edit |
+| Rocks & Minerals | 0.5 beta | 2026-12-23 | no: 23 to copy-edit |
 | Xs and Os | 0.8 beta | 2026-12-23 | no: 52 to copy-edit, 9 awaiting photos |
 | Clocks in living things | 0.2 beta | 2026-12-24 | no: 4 to copy-edit, 1 awaiting photos |
 | Shores that move | 0.2 beta | 2026-12-24 | no: 4 to copy-edit |
@@ -82,7 +82,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 4 | Tomorrow’s weather written high up (`ice-realm`) |  | awaiting Gemini review (never copy-edited, not queued) | Fact check | Mares' tails, contrails, the 22° halo and altostratus's frosted sun, read as a warm front's countdown 12 to 24 hours ahead. |
 | 5 | Afternoon ambush: reading storm towers (`giants`) |  | awaiting Gemini review (queued 2026-12-23) | Fact check | Latent heat and conditional instability, the morning signs of an afternoon storm, anvils, gust fronts and the 30-30 lightning rule. |
 | 6 | Wind shifts, cold fronts, and radar (`front`) |  | awaiting Gemini review (queued 2026-12-23) | Fact check | Lows and their fronts, the barometer, why warm fronts soak and cold fronts squall, the crossed-winds rule, and reading rain on radar. |
-| 7 | Local tricks: mountains, winter ice, and rare skies (`local-sky`) |  | awaiting Gemini review (never copy-edited, not queued) | Fact check | Rain shadows, standing mountain waves and lens clouds, supercooled water, rime and freezing rain, and how ice crystals make rain. |
+| 7 | Local tricks: mountains, winter ice, and rare skies (`local-sky`) |  | awaiting Gemini review (queued 2026-12-24) | Fact check | Rain shadows, standing mountain waves and lens clouds, supercooled water, rime and freezing rain, and how ice crystals make rain. |
 | P1 | Why does wind blow in a circle around a storm? (`wind`) | The Pacific coast | awaiting Gemini review (queued 2026-12-23) | Fact check | How pressure pushes the wind, how the turning Earth bends it along the isobars, friction near the ground, and the jet stream. |
 | P2 | Why does the Pacific coast almost never thunder? (`coast`) | The Pacific coast | awaiting Gemini review (never copy-edited, not queued) | Fact check | Why the coast from Seattle to San Francisco hardly ever thunders: a cold sea, a lid of sinking air and the marine layer. |
 | P3 | Where does a week of winter rain come from? (`rivers`) | The Pacific coast | awaiting Gemini review (never copy-edited, not queued) | Fact check | Why the Northwest's rain comes from October to April: the storm track, atmospheric rivers, snow level and the Puget Sound convergence zone. |
@@ -296,7 +296,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 8 | Why is the world green? (`green`) |  | awaiting Gemini review (queued 2026-12-23) | Fact check | How a predator can protect plants it never eats, and why food chains flip in alternation. |
 | 9 | The ants that guard a tree (`acacia`) |  | awaiting fact check |  | What a mutualism is, what each partner pays, and how cheaters threaten it. |
 | 10 | Why big fierce animals are rare (`pyramid`) |  | awaiting fact check |  | How energy passes up a food chain, why most of it ends as heat, and why that keeps chains short and top predators few. |
-| 11 | The planet breathes (`breathes`) |  | awaiting fact check |  | Keeling’s curve, its yearly sawtooth and the carbon cycle as stocks and flows. |
+| 11 | The planet breathes (`breathes`) |  | awaiting Gemini review (queued 2026-12-24) | Fact check | Keeling’s curve, its yearly sawtooth and the carbon cycle as stocks and flows. |
 | 12 | The forest that was cut on purpose (`hubbard`) |  | awaiting fact check | Photos (1 photo parked in pending-photos.json) | Hubbard Brook, and how living plants hold a watershed’s nitrogen. |
 | 13 | A curtain across a lake (`curtain`) |  | awaiting fact check | Photos (1 photo parked in pending-photos.json) | Lake 226 and the nutrient that runs short. |
 | 14 | Walking back in time (`glacier-bay`) |  | awaiting Gemini review (queued 2026-12-23) | Fact check | Glacier Bay and how new ground fills with life. |
@@ -770,7 +770,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 8 | How can a rock be woven into cloth? (`fibre`) |  | done |  | The silica tetrahedron and the structures it builds, why each breaks as it does, the dark minerals by shape, garnet and tourmaline, and asbestos with its dust warning. |
 | 9 | Why did Stone Age toolmakers want flint? (`flint`) |  | done |  | Quartz too fine to see: flint, chert, chalcedony, agate and jasper, their waxy lustre, shell fracture and glowing edges, why they knap well, where they form, and petrified wood. |
 | 10 | How does a hollow rock fill with crystals? (`geode`) |  | awaiting Gemini review (queued 2026-12-23) |  | Crystals growing into open space, why slow growth makes large crystals, Steno's constant angles, why one mineral grows as cubes or octahedra, geodes, and amethyst heated into citrine. |
-| 11 | Why is copper named after an island? (`copper`) |  | done |  | Old ocean floor on land, copper ore from sea-floor hot springs, the green rocks and minerals of altered ocean crust, serpentine against jade, and malachite and azurite. |
+| 11 | Why is copper named after an island? (`copper`) |  | awaiting Gemini review (queued 2026-12-24) |  | Old ocean floor on land, copper ore from sea-floor hot springs, the green rocks and minerals of altered ocean crust, serpentine against jade, and malachite and azurite. |
 | 12 | Where did Stonehenge's stones come from? (`texture`) |  | done |  | Texture before composition: three questions (interlocking crystals, cemented grains, or aligned flakes and bands) that place most rocks in one of three families, and how a rock is matched to the place it came from. |
 | 13 | How did Egypt quarry granite with stone tools? (`granite`) |  | done |  | Coarse igneous rocks: crystal size from cooling, color from the share of dark minerals, granite to gabbro, porphyry, pegmatite and its gems, kitchen granites, and why dolerite beats granite under a hammer. |
 | 14 | Why did pumice float across an ocean? (`lava`) |  | done |  | Fine-grained and glassy volcanic rocks named honestly at group level, gas bubbles and why pumice floats, scoria, amygdules, tuff, obsidian traced to its volcano, and the magnet on basalt. |

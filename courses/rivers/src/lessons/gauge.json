@@ -5,6 +5,7 @@
   "needs": ["tables"],
   "title": "Measuring a creek",
   "teaches": "An orange, a stopwatch and a USGS gauge page: discharge measured by hand",
+  "tease": "An orange, a stopwatch, a tape measure and a meter stick will tell you how many liters a second go down Piper's Creek. The orange, left to itself, makes the creek look faster than it is.",
   "summary": [
     "**The surface is the fastest water.** The bed slows the water near it, so the average over the depth is about 0.8 of the surface speed a float measures.",
     "**Measuring in panels gives a better discharge.** Each panel has its own depth and speed, and at low flow the deep middle third of the width can carry two thirds of the water.",

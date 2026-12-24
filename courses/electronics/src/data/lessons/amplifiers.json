@@ -4,6 +4,7 @@
   "track": "core",
   "title": "Turning it up",
   "teaches": "Bias, gain set by two resistors, the emitter follower, clipping, negative feedback and the op-amp",
+  "tease": "Half on was the worst place to leave a transistor that drives a lamp. To make a small signal bigger you hold one there on purpose, before any signal arrives.",
   "parts": [
     {
       "title": "Halfway on",

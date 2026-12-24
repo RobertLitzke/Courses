@@ -11,6 +11,7 @@
   ],
   "title": "Is the new model better?",
   "teaches": "An evaluation pipeline that gates model releases, covering held-out and golden sets, slices, paired comparisons and statistical noise, data leakage between training and evaluation, and release gates from offline evaluation to shadow mode.",
+  "tease": "Three companies sold software that labeled a face male or female, and a 2018 test scored them all between 87.9% and 93.7%. For one group of people, the worst of the three was wrong more than a third of the time.",
   "parts": [
     {
       "title": "Three classifiers, one average",

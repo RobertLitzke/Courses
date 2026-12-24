@@ -170,7 +170,7 @@ export const hurricaneBeltDiagram: FigureFactory = () => {
     LOOK.ink(186, at(0) - 5, 'the equator', { edge: '#b9cfec' }),
     LOOK.soft(186, at(0) + 15, 'too little turn', { edge: '#b9cfec', color: INK.ink }),
     LOOK.soft(246, at(-24), 'sea too cool', { anchor: 'middle', color: INK.ink }),
-    LOOK.ink(396, at(30) - 4, '30° N', { anchor: 'end', edge: '#d5dfee' }), LOOK.ink(396, at(-30) - 4, '30° S', { anchor: 'end', edge: '#d5dfee' }),
+    LOOK.ink(388, at(30) - 4, '30° N', { anchor: 'end', edge: '#d5dfee' }), LOOK.ink(388, at(-30) - 4, '30° S', { anchor: 'end', edge: '#d5dfee' }),
     svg('rect', { x: 12, y: H - 46, width: 16, height: 10, fill: COL.parcel, 'fill-opacity': 0.55 }), LOOK.ink(34, H - 37, 'warm sea and enough turn: they form here'),
     svg('circle', { cx: 16, cy: H - 17, r: 4, fill: COL.red, stroke: '#ffffff', 'stroke-width': 1.3 }), gust(20, H - 17, 44, H - 17, COL.red, 4),
     LOOK.ink(50, H - 13, 'carried west, then away from the equator', { color: red }),

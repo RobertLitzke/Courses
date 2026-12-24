@@ -3,19 +3,20 @@
   "n": 9,
   "title": "Reading your soil",
   "teaches": "Combining field tests to trace bed symptoms back to their root causes, prioritizing physical and biological fixes before buying fertilizers, and taking a composite sample for a soil lab.",
+  "tease": "One bed sits in a puddle every March, bakes to concrete by July and grows yellow leaves in between. A glass jar, a trowel, a screwdriver and a pH strip will tell you more than a bag of fertilizer.",
   "parts": [
     {
       "title": "Testing before buying",
       "blocks": [
         { "type": "text", "text": "When vegetables turn yellow, stall in early summer, or sit in a muddy puddle every March only to bake into concrete by July, the tempting response is to head to the garden centre and buy a bag of fertilizer. Because a single symptom like yellowing leaves can stem from waterlogging, compaction, extreme pH, or actual hunger, testing the bed first ensures you fix the real problem." },
-        { "type": "text", "text": "Over the previous seven lessons you have assembled a practical field kit of observations and simple tests, none of which requires more than a glass jar, a trowel, a screwdriver, or a pH strip." },
+        { "type": "text", "text": "Over the earlier lessons you have assembled a practical field kit of observations and simple tests, none of which requires more than a glass jar, a trowel, a screwdriver, or a pH strip." },
         { "type": "key_ideas", "title": "Your field kit", "points": [
           "The ribbon feel test and jar settling test (lesson 1) reveal your soil's mineral texture, a permanent baseline you work with rather than try to change.",
           "The tin-can infiltration test and hand-squeeze check (lesson 2) show how quickly water enters the bed and how much moisture the pores hold.",
           "Counting earthworms in a spadeful of moist soil (lesson 3) gauges how well fed and active the underground food web is.",
           "Checking the temperature, moisture, and smell of your compost heap (lesson 4) tells you whether microbes have enough air and water to finish breaking waste down.",
-          "The slake test, screwdriver probe, and spade slice (lesson 5) show whether soil crumbs hold together in water and whether a compacted pan is blocking roots.",
-          "Testing soil pH and noting whether older or newer leaves yellow first (lesson 6) help distinguish locked-up minerals from true shortages."
+          "The slake test, screwdriver probe, and spade slice (lesson 6) show whether soil crumbs hold together in water and whether a compacted pan is blocking roots.",
+          "Testing soil pH and noting whether older or newer leaves yellow first (lesson 7) help distinguish locked-up minerals from true shortages."
         ] },
         { "type": "text", "text": "Diagnosing a garden bed works best from the broadest physical conditions down to specific minerals.[^order] Water drainage, air in the pores, crumb structure, and soil life take priority because drowned, cold, or compacted roots cannot absorb fertilizer even when the soil is rich in nutrients. Across almost every garden problem, reducing digging, keeping the surface mulched, and adding compost do the heavy lifting." }
       ]

@@ -4,6 +4,7 @@
   "track": "core",
   "title": "Curved lines",
   "teaches": "Diodes and LEDs, their bent current curve, current limiting, rectifying and clipping",
+  "tease": "Two small parts in an overdrive pedal do almost nothing while the note is quiet. When it gets loud they round off its peaks, always at about the same voltage.",
   "parts": [
     {
       "title": "A one-way valve",
@@ -182,7 +183,7 @@
                 "question": "A silicon diode is conducting 1 mA. You push 10 mA through it instead. Its voltage...",
                 "options": ["rises a little, about 0.1 V", "rises ten times", "stays exactly the same"],
                 "answer": 0,
-                "why": "Past the knee the current grows roughly tenfold for every 0.06 to 0.1 V rise in forward voltage, so the drop stays nearly fixed."
+                "why": "Past the knee the current grows roughly tenfold for every 0.06 to 0.12 V rise in forward voltage, so the drop stays nearly fixed."
               },
               {
                 "question": "A green LED drops 2.2 V. On 5 V, for 10 mA, the resistor should be about...",

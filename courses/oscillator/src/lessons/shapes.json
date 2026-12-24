@@ -3,6 +3,7 @@
   "n": 2,
   "title": "Square, saw and their harmonics",
   "teaches": "Turning the timer's square wave into a ramp, and hearing and seeing the harmonics each one carries",
+  "tease": "The 555 has been playing two waves at once, and the speaker has been getting only one. The other is on the capacitor. It has the same pitch and sounds much closer to a flute.",
   "parts": [
     {
       "title": "Two pins, one note",

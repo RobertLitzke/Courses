@@ -3,6 +3,7 @@
   "n": 17,
   "title": "Counting clicks that arrive late",
   "teaches": "Event time and processing time, windows and watermarks, exactly-once effects by deduplication, and sketches for heavy hitters",
+  "tease": "A phone in a tunnel can hold an ad click for minutes or hours before it reconnects. Google had to charge for each click exactly once and still show advertisers their spending within seconds.",
   "parts": [
     {
       "title": "A bill for every click",

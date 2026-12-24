@@ -8,6 +8,7 @@
   ],
   "title": "Every night, all of history again",
   "teaches": "Deterministic replay, a job scheduler with leases and retries, a million tasks on a shared cluster (Borg), preemptible capacity, versioned datasets, and comparing results",
+  "tease": "A recorded game of Doom was a file of a few kilobytes with no pictures in it at all. Played back on a slightly different version of the game, the same recording sent the marine walking into walls.",
   "parts": [
     {
       "title": "Thirty-five tics a second",

@@ -9,6 +9,7 @@
   ],
   "title": "More data than the network can carry",
   "teaches": "Pipelines for instruments and fleets: filter at the source, upload or ship the disks, resumable chunked uploads, tiered storage, and a catalogue",
+  "tease": "Writing down everything the detectors at the Large Hadron Collider see would take about a petabyte every second. Roughly one crossing in 40,000 is ever saved, and the first cut is made within a few microseconds.",
   "parts": [
     {
       "title": "A petabyte a second, kept to a trickle",

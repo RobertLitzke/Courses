@@ -5,6 +5,7 @@
   "needs": ["rsus-espp"],
   "title": "Options and the AMT",
   "teaches": "How non-qualified and incentive stock options are taxed, the alternative minimum tax that incentive options can trigger, and the 83(b) election on early exercise",
+  "tease": "Your option lets you buy at $10 a share that now trades at $50. With one of the two kinds, you can use it, sell nothing, and end up with a tax bill larger than the shares are worth.",
   "parts": [
     {
       "title": "The right to buy",

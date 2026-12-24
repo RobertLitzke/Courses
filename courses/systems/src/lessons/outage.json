@@ -3,6 +3,7 @@
   "n": 23,
   "title": "One command, four hours",
   "teaches": "Blast radius, cells and shuffle sharding, static stability, safe changes, and dependency loops",
+  "tease": "An engineer at Amazon mistyped one input to a routine command in February 2017, and much of the web stopped working. For two hours Amazon could not even mark the service as down on its own status page.",
   "parts": [
     {
       "title": "A playbook in Virginia",

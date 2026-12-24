@@ -3,6 +3,7 @@
   "n": 13,
   "title": "The item that came back",
   "teaches": "Versions and vector clocks, merging conflicting writes, CRDTs and collaborative editing, consistency models, and CAP and PACELC",
+  "tease": "Your phone adds a kettle to the cart while your laptop takes out a book, and the two copies of the cart can't reach each other. When they meet again, four sensible rules give four different carts.",
   "summary": [
     "**Concurrent writes need a merge rule.** Last writer wins keeps the version with the later timestamp, silently discards the other and trusts physical clocks that can drift.",
     "**Vector clocks tell newer from concurrent.** Each version carries one counter per replica, and a version is newer only if every entry is at least as large and one is larger.",

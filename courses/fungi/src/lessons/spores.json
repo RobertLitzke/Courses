@@ -3,6 +3,7 @@
   "n": 4,
   "title": "Seven trillion spores",
   "teaches": "How fungi spread by spores, how gills launch them, and why most land close while a few cross oceans",
+  "tease": "Kick an old giant puffball and it lets out a cloud of brown smoke. If every grain in that cloud grew, the meadows would be buried in puffballs, and they plainly are not.",
   "summary": [
     "**Spores do a seed's job for fungi.** A spore is one or a few cells with a tough wall, a few thousandths of a millimetre across, that can start a new mycelium.",
     "**Fungi make spores in enormous numbers.** Buller estimated seven trillion from one giant puffball, and almost all of them die.",
@@ -15,7 +16,7 @@
       "blocks": [
         {"type": "text", "text": "The giant puffball, *Calvatia gigantea*, grows in late summer on meadows and field edges as a smooth white ball, often the size of a football and sometimes far bigger. As it ripens, its inside turns from firm white flesh to an olive-brown powder, and the skin cracks. Kick an old one and it lets out a cloud of brown smoke. The smoke is spores."},
         {"type": "diagram", "id": "photo", "caption": "A giant puffball in the grass, still white and firm inside.", "options": {"photo": "giant-puffball", "aspect": 1.33}},
-        {"type": "text", "text": "Early in the twentieth century A. H. Reginald Buller, a mycologist at the University of Manitoba in Winnipeg, counted how many. He weighed a ripe giant puffball, took small samples of the spore powder, and counted the spores in a diluted drop under the microscope: the whole puffball held about seven trillion, a seven followed by twelve zeros.[^buller] Each spore can in principle start a new fungus. If every one of them grew into a puffball that made seven trillion more, within two generations the puffballs, at a kilogram or so each, would weigh thousands of times as much as the Earth."},
+        {"type": "text", "text": "Early in the twentieth century A. H. Reginald Buller, a mycologist at the University of Manitoba in Winnipeg, counted how many. He weighed a ripe giant puffball, took small samples of the spore powder, and counted the spores in a diluted drop under the microscope: the whole puffball held about seven trillion, a seven followed by twelve zeros.[^buller] Each spore can in principle start a new fungus. If every one of them grew into a puffball that made seven trillion more, within two generations the puffballs, at a kilogram or so each, would weigh about eight times as much as the Earth."},
         {"type": "text", "text": "Meadows are not buried in puffballs because nearly all those spores die. They land somewhere too dry, too shaded, already taken, or simply on the wrong food. A mushroom does not aim its spores. It makes so many that a few land well."}
       ]
     },

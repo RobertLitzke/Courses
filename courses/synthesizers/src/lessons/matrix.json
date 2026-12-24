@@ -3,6 +3,7 @@
   "n": 15,
   "title": "The invisible patch cord",
   "teaches": "The modulation matrix: sources, destinations, amounts that go both ways, key tracking",
+  "tease": "The LFO's switch points at pitch or at the cutoff, never both. Some patches wobble in pitch and brightness together, at exactly the same speed, and there is only one LFO doing it.",
   "parts": [
     {
       "title": "One LFO, two jobs",

@@ -5,6 +5,7 @@
   "needs": ["portugal-two-countries"],
   "title": "Health, homes and heirs in Portugal",
   "teaches": "What health care costs an American in Portugal and what happens to Medicare, the taxes on buying, owning and selling a home, and what heirs pay",
+  "tease": "Private health insurance in Portugal costs far less than a US plan if you buy it at 50, and many insurers won't take you past 65 or 70. Timing matters for the house you leave behind in the US too.",
   "parts": [
     {
       "title": "The costs that aren't income tax",
@@ -41,11 +42,11 @@
       "blocks": [
         { "type": "text", "text": "Portugal has no inheritance tax as such. It charges stamp duty of 10 percent on assets in Portugal that pass by gift or on death, but a spouse, a partner of two years, children, grandchildren and parents are exempt.[^partner] A lifetime gift of real estate in Portugal pays a separate stamp duty of 0.8 percent of its tax value, even to close family; inheritance doesn't. Assets outside Portugal, such as US brokerage accounts and IRAs, aren't touched." },
         { "type": "diagram", "id": "scale", "caption": "Portuguese stamp duty on inheriting a flat in Lisbon worth €400,000, by who inherits it.", "options": { "title": "Tax on inheriting a €400,000 flat", "unit": "euros", "items": [
-          { "label": "Husband or wife", "value": 3200, "says": "€3,200", "color": "roth" },
-          { "label": "Partner of two years", "value": 3200, "says": "€3,200", "color": "roth" },
-          { "label": "Child or grandchild", "value": 3200, "says": "€3,200", "color": "roth" },
-          { "label": "Brother or sister", "value": 43200, "says": "€43,200", "color": "tax" },
-          { "label": "Niece, nephew or friend", "value": 43200, "says": "€43,200", "color": "tax" }
+          { "label": "Husband or wife", "value": 0, "says": "nothing", "color": "roth" },
+          { "label": "Partner of two years", "value": 0, "says": "nothing", "color": "roth" },
+          { "label": "Child or grandchild", "value": 0, "says": "nothing", "color": "roth" },
+          { "label": "Brother or sister", "value": 40000, "says": "€40,000", "color": "tax" },
+          { "label": "Niece, nephew or friend", "value": 40000, "says": "€40,000", "color": "tax" }
         ] } },
         { "type": "text", "text": "The US estate tax goes on applying to a citizen's whole estate wherever they live, but only above $15 million per person in 2026, so few households meet it. A Washington estate tax return depends on being **domiciled** in the state, having it as your permanent home, or on owning tangible property there; the Washington branch's lesson on the estate tax covers it." },
         { "type": "text", "text": "The bigger change than any tax is who inherits. Portuguese law reserves part of an estate, half to two thirds, for a spouse and children (or parents if there are no children), whatever a will says. By default the law of the country where someone lived applies, but an EU regulation lets a foreigner's will choose the law of their nationality instead, which for an American means the law of a US state.[^choice] A will made in Portugal that makes this choice explicitly avoids a fight over which law applies." },

@@ -3,6 +3,7 @@
   "n": 4,
   "title": "Pitch from a voltage",
   "teaches": "Controlling the pitch with a voltage instead of a knob, the idea behind every modular synth",
+  "tease": "A siren rises and falls with nobody turning a knob. You can wire one from two 555s, using the pin that has had only a small capacitor on it until now.",
   "parts": [
     {
       "title": "A knob nobody turns",

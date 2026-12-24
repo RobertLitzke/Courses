@@ -3,6 +3,7 @@
   "n": 103,
   "title": "Across a continent in a millisecond",
   "teaches": "Dijkstra and A*, contraction hierarchies, and customisable route planning: precomputing the network structure to re-weight roads quickly",
+  "tease": "Edsger Dijkstra worked out how to find the shortest route at a café table in 1956, without pencil or paper, in about twenty minutes. Across Western Europe his method takes seconds, and a map service has only milliseconds.",
   "branch": "maps",
   "needs": [
     "nearby",

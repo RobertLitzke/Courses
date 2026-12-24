@@ -3,6 +3,7 @@
   "n": 101,
   "title": "A map of the world in squares",
   "teaches": "Tile pyramids, tile counts across zoom levels, pre-rendering compared with rendering on demand, vector tiles, and versioned map updates",
+  "tease": "On MapQuest you clicked an arrow and the whole page loaded again. The map Google launched in 2005 slid along under your pointer, and drawing all of it in advance down to street level would have filled nearly 2 petabytes.",
   "branch": "maps",
   "needs": [
     "edge"

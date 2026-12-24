@@ -3,6 +3,7 @@
   "n": 104,
   "title": "Ninety-nine phones in a handcart",
   "teaches": "Turning phone positions into road speeds, map matching, windowing, privacy and spoofing, and predicting arrival times",
+  "tease": "The Berlin artist Simon Weckert pulled a red handcart down a nearly empty street, and route planners began sending drivers another way. Every position his phones reported was true.",
   "branch": "maps",
   "needs": [
     "routing",

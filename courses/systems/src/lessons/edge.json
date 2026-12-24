@@ -3,6 +3,7 @@
   "n": 19,
   "title": "A third of the evening's internet",
   "teaches": "Content delivery networks, caching at the edge, adaptive bitrate video, filling caches off-peak, and the cost of moving bytes",
+  "tease": "A million people watching in HD at 9 p.m. need 5 terabits every second. Netflix's answer began with building servers full of disks and giving them away to internet providers.",
   "parts": [
     {
       "title": "Open Connect",

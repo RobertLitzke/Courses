@@ -9,6 +9,7 @@
   ],
   "title": "Half a billion people, a few dozen engineers",
   "teaches": "A chat service: long-lived connections, delivery and read receipts, ordering in a conversation, message storage, presence and push",
+  "tease": "One WhatsApp server held more than two million connections open at once, each a phone waiting for its next message. Other phones were switched off, and their messages still had to arrive, in the order everyone else saw.",
   "parts": [
     {
       "title": "Nineteen billion dollars",

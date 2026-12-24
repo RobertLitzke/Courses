@@ -3,6 +3,7 @@
   "n": 8,
   "title": "Rebuilding the index on machines that fail",
   "teaches": "Map, shuffle and reduce; moving computation to the data; re-executing failed tasks; backup execution for stragglers",
+  "tease": "Google's index was built from more than 20 terabytes of web pages by a chain of computations, run again with every new crawl. Any job that took hours on most of the cluster would lose a machine before it finished.",
   "summary": [
     "**A MapReduce job is defined by two functions.** Map turns each record into key-value pairs, the library groups the pairs by key in the shuffle, and reduce turns each key's values into output.",
     "**Move the computation to the data.** Map tasks run on machines holding a replica of their input, because the network's root switches carry far less than the cluster's local disks can read.",

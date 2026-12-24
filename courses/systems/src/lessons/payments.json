@@ -3,6 +3,7 @@
   "n": 22,
   "title": "Charging a card exactly once",
   "teaches": "The two generals problem, idempotency keys, a double-entry ledger, the outbox, and reconciliation",
+  "tease": "A shop asks for a card to be charged $40, and thirty seconds later the connection drops with no reply. If it tries again the customer may pay twice, and if it gives up they may have paid for nothing.",
   "parts": [
     {
       "title": "The reply that never came",

@@ -4,6 +4,7 @@
   "track": "core",
   "title": "Every source has a resistor inside",
   "teaches": "Voltage dividers and pots, voltage sag under load, and measuring the resistance inside a source",
+  "tease": "Plug a guitar into a Fuzz Face and the pedal drags its signal down before doing anything to it. Players put that to use with the guitar's own volume knob, and the cause is hidden inside the pickup.",
   "parts": [
     {
       "title": "Splitting a voltage",

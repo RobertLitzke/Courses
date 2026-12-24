@@ -5,6 +5,7 @@
   "needs": ["orchid"],
   "title": "Mendel’s peas",
   "teaches": "How Gregor Mendel's counts of pea plants showed that traits are passed on as particles, one copy from each parent, why short plants vanish and come back in a quarter of the next generation, and what the short gene does",
+  "tease": "A friar in Brno crossed tall peas with short ones, and every one of the offspring was tall. He let those pollinate themselves, sowed the seeds and counted 1,064 plants. The short ones were back.",
   "parts": [
     {
       "title": "Short peas that came back",

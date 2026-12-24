@@ -3,6 +3,7 @@
   "n": 18,
   "title": "Breaking things on purpose",
   "teaches": "Timeouts, retries with backoff and jitter, retry storms, circuit breakers, bulkheads, load shedding, and Chaos Monkey",
+  "tease": "Netflix's engineers wrote a program that switched off their own live machines at random, in the middle of the working day. Its first version missed the kind of failure that most often brings large systems down.",
   "parts": [
     {
       "title": "Three days without DVDs",

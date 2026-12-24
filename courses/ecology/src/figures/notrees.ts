@@ -39,7 +39,7 @@ export const ZONES = [
 /** Which zone grows with `rain` cm a year, on the west or east side of the crest. */
 export function zoneFor(rain: number, east: boolean): number {
   if (!east && rain > 60) return 0;
-  if (rain > 45) return east && rain < 110 ? 1 : 0;
+  if (rain > 40) return east && rain < 110 ? 1 : 0;
   if (rain > 30) return 2;
   return 3;
 }
@@ -55,7 +55,7 @@ const PLACES: readonly [number, string][] = [[0, 'Seattle'], [90, 'Snoqualmie Pa
 /**
  * A marquee and a playground. What the reader should be able to work out: the
  * edge of the forest is a line of rain. Clouds off the ocean drop most of it
- * climbing the mountains; where the yearly total falls to about 45 cm the
+ * climbing the mountains; where the yearly total falls to about 40 cm the
  * trees stop, so changing the rain slides the edge. The ground and the chart
  * under it share one line of places.
  */

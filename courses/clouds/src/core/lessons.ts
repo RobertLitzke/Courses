@@ -179,6 +179,7 @@ interface LessonFile {
   n: number;
   title: string;
   teaches: string;
+  tease?: string;
   parts: unknown[];
   summary: string[];
   footnotes?: Record<string, { kind: string; title: string; text: string; glossary?: boolean | string }>;
@@ -194,6 +195,7 @@ function fromJson(file: LessonFile, clouds: GenusId[], more: { sky?: GenusId[]; 
     sky: more.sky ?? clouds,
     book: more.book ?? 'training',
     teaches: file.teaches,
+    ...(file.tease ? { tease: file.tease } : {}),
     parts: file.parts as Part[],
     summary: file.summary,
     footnotes: (file.footnotes ?? {}) as Footnotes,

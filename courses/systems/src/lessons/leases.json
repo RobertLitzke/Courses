@@ -3,6 +3,7 @@
   "n": 15,
   "title": "When every cache misses at once",
   "teaches": "Thundering herds and stale sets, leases, invalidation from the database's log, and caches across regions",
+  "tease": "An engineer at Facebook changed one configuration value in September 2010, and the site went down for about two and a half hours. Putting the old value back did not stop it.",
   "parts": [
     {
       "title": "Two and a half hours in September",

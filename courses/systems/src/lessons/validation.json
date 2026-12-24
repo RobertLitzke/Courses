@@ -11,6 +11,7 @@
   ],
   "title": "The numbers that quietly went wrong",
   "teaches": "Checking data before it is published: contracts and control totals, invariant and statistical checks, quarantine, write-audit-publish, and data SLIs",
+  "tease": "England's published Covid figures were missing 15,841 positive tests at the start of October 2020. The laboratories had sent the results and no program had reported an error. One check would have caught it on the first day.",
   "parts": [
     {
       "title": "Sixteen thousand missing results",

@@ -3,6 +3,7 @@
   "n": 14,
   "title": "Who pays for a tweet?",
   "teaches": "Fan-out on write and on read, the hybrid for accounts with millions of followers, and IDs that sort by time",
+  "tease": "Twitter's readers asked for 300,000 timelines a second in 2012, while its writers posted 5,000 tweets. Doing the work at the moment of posting saved a great deal, until someone with 30 million followers had something to say.",
   "summary": [
     "**Precompute for the dominant operation.** With reads outnumbering writes sixty to one, pushing each tweet into every follower's cached timeline costs far less than assembling timelines on every read.",
     "**Accounts with huge followings break fan-out on write.** One tweet from an account with 30 million followers means 30 million list inserts and minutes of replication lag.",

@@ -3,6 +3,7 @@
   "n": 20,
   "title": "A clock you can trust",
   "teaches": "Why wall clocks lie, two-phase commit and why it blocks, TrueTime's bounded uncertainty, and commit wait",
+  "tease": "On 30 June 2012 the world's clocks read 23:59:60, and Java and MySQL on thousands of servers jumped to 100% CPU. Google's machines never saw that second.",
   "parts": [
     {
       "title": "A second too many",

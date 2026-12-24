@@ -8,6 +8,7 @@
   ],
   "title": "Training and serving from the same facts",
   "teaches": "Feature stores: training and serving skew, point-in-time joins on availability time, offline and online stores, and logging against backfilling",
+  "tease": "A model that predicts delivery times can score well on past orders and do worse on live ones, with nothing obviously broken. Each input, such as the restaurant's average preparation time, has often been worked out by two separate programs.",
   "parts": [
     {
       "title": "The same number, computed twice",

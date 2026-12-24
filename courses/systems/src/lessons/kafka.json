@@ -3,6 +3,7 @@
   "n": 16,
   "title": "The log at the centre",
   "teaches": "Append-only partitioned logs, offsets and consumer groups, ordering by key, retention and replay, and why sequential disk I/O is fast",
+  "tease": "Every system at LinkedIn needed data from several of the others, and each connection was a pipeline someone had written by hand. Ten systems allow ninety of those, and each one breaks in its own way.",
   "parts": [
     {
       "title": "A pipeline for every pair",

@@ -3,6 +3,7 @@
   "n": 12,
   "title": "A shopping cart that never says no",
   "teaches": "Consistent hashing with virtual nodes, replicas along the ring, quorums (N, R, W), hinted handoff, and Merkle-tree repair",
+  "tease": "Amazon wanted shoppers to be able to add to their carts even while a tornado was destroying a datacenter. A system that must hear from a majority before it accepts a write can't promise that.",
   "summary": [
     "**Many ring points per server spread the load.** With one point per server a dead server's keys all land on one neighbour, and with a hundred points they spread over every server.",
     "**Quorums overlap when R + W > N.** Each key lives on the first N distinct servers clockwise on the ring, so a read from R replicas always meets a write acknowledged by W.",

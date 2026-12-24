@@ -4,6 +4,7 @@
   "track": "core",
   "title": "A small current steering a big one",
   "teaches": "Transistors and MOSFETs as switches, driving a relay, and the flyback diode",
+  "tease": "A small transistor can easily drive the coil of a relay. The danger comes at the moment it switches the coil off, when the transistor can be destroyed.",
   "parts": [
     {
       "title": "A valve worked by a trickle",

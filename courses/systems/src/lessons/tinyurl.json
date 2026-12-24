@@ -3,6 +3,7 @@
   "n": 3,
   "title": "A shorter link, a billion times",
   "teaches": "How to work out a system design on paper by defining requirements, estimating throughput and storage, specifying the API and data model, drawing the architecture, and generating short unique keys",
+  "tease": "Kevin Gilbertson wrote a small service in 2002 because long web addresses kept breaking across lines in email. Seven characters allow 3.5 trillion short codes, and picked at random, two links will share one far sooner than that number suggests.",
   "summary": [
     "**Estimates come before the architecture.** 100 million links a month is 40 writes a second and 3 TB over five years, so one database suffices and an in-memory cache takes the reads.",
     "**Random short codes collide sooner than expected.** By the birthday problem, collisions reach even odds after about 1.2 √N draws, only 2.2 million links among 3.5 trillion seven-character codes.",

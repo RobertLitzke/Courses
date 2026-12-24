@@ -5,6 +5,7 @@
   "needs": ["heterodyne"],
   "title": "Reading a sonogram",
   "teaches": "Frequency division and time expansion, the parts of a sonogram, and telling Washington's bats apart by the shape and pitch of their calls",
+  "tease": "Two small bats skim the same water a few seconds apart, and a detector set to 45 kHz ticks for both. They are probably different species, but the part of the call that would tell you is missing.",
   "summary": [
     "**Two methods bring the whole call into hearing.** Frequency division plays it live at a tenth of its pitch but loses loudness and harmonics, while time expansion records it and slows it tenfold.",
     "**A sonogram plots frequency against time.** Darker means louder, and a call is described by its characteristic frequency, its slope, its duration and the interval to the next call.",

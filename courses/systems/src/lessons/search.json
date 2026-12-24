@@ -9,6 +9,7 @@
   ],
   "title": "From crawl to suggestion",
   "teaches": "A web crawler (frontier, politeness, duplicates), an inverted index, and suggestions as you type",
+  "tease": "Fetching a billion web pages a month means about 400 every second, yet no single site should get more than about one request a second. Then the search box has to suggest an ending before you type the next letter.",
   "parts": [
     {
       "title": "Twenty-four million pages",

@@ -3,6 +3,7 @@
   "n": 7,
   "title": "A disk dies every day",
   "teaches": "Replication and re-replication, leases that pick a primary, checksums, at-least-once appends, and erasure coding",
+  "tease": "A new Google cluster typically lost about a thousand machines in its first year, and about twenty times a whole rack went offline together. Keeping three copies of a file was not enough by itself to save it.",
   "summary": [
     "**At scale, hardware failure is routine.** Ten thousand disks failing at 3% a year average nearly one dead disk a day, and a large cluster loses whole racks about twenty times a year.",
     "**Replicas belong in separate failure domains.** Three copies in one rack fail together when its switch or power supply dies, while copies in three racks survive any single rack failure.",

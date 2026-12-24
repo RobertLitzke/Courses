@@ -3,6 +3,7 @@
   "n": 102,
   "title": "Finding the nearest car",
   "teaches": "Cells and space-filling curves (geohash, quadtrees, S2, H3), a stream of location updates held in memory, and sharding by cell",
+  "tease": "Uber drivers' phones report their positions about every four seconds, and a rider expects to see the closest cars within one. Look up a car in Manhattan by latitude alone and you also get Spain, Turkey and northern China.",
   "branch": "maps",
   "needs": [
     "tiles",

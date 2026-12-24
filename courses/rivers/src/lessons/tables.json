@@ -5,6 +5,7 @@
   "needs": ["narrows"],
   "title": "Reading a tide table and a current table",
   "teaches": "Planning a beach walk at a minus tide and a crossing at slack water",
+  "tease": "On a few days each spring and summer the Sound draws back far enough at Constellation Park to bare a whole shelf of sea stars and anemones. The minute it happens is published more than a year ahead.",
   "summary": [
     "**Tide heights start from mean lower low water.** MLLW averages each day's lower low over 19 years, so on about half of all days the lower low falls below zero as a minus tide.",
     "**Charts use the same zero as tide tables.** Charted depth plus the table's height gives the depth now, so water is shallower than charted only at a minus tide, by a few feet at most.",

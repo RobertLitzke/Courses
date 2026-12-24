@@ -4,6 +4,7 @@
   "track": "core",
   "title": "Things that take time",
   "teaches": "Capacitors and RC time, coupling and filtering, the corner frequency, and inductors in brief",
+  "tease": "No current can cross the gap between two metal plates. Put a pair of them in the path of a guitar signal and the note comes out the other side anyway.",
   "parts": [
     {
       "title": "A bucket for charge",

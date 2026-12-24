@@ -3,6 +3,7 @@
   "n": 11,
   "title": "Who is in charge?",
   "teaches": "Agreement by majority (Paxos and Raft), leader leases, fencing tokens, and keeping the agreeing part small",
+  "tease": "GitHub's main East Coast datacenter lost a network link for 43 seconds in October 2018. The failover software made a valid decision, and cleaning up after it took 24 hours and 11 minutes.",
   "summary": [
     "**Two servers alone cannot elect a leader safely.** When the link between them fails, each sees the other stop responding and promotes itself, which is split brain.",
     "**A write commits once a majority holds it.** Any two majorities of a group overlap, so a five-server group survives two failures and a partitioned minority cannot commit anything.",

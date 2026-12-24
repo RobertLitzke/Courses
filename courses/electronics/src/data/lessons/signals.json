@@ -4,6 +4,7 @@
   "track": "core",
   "title": "Voltages that change",
   "teaches": "The scope, sine waves and frequency, and a signal as a wiggle riding on a steady voltage",
+  "tease": "Hold a meter on a guitar signal and you see a blur of numbers, or just their average. When nobody is playing, a 9 V pedal still holds that wire at 4.5 V.",
   "parts": [
     {
       "title": "A meter that draws",

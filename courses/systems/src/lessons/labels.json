@@ -7,6 +7,7 @@
   ],
   "title": "A million labels, and which are wrong",
   "teaches": "A labelling platform: the label record, guidelines and their versions, overlap and agreement, gold questions and audits, model pre-labels, and active learning",
+  "tease": "A decade of image models was ranked on ImageNet's 50,000 validation pictures. When researchers checked the answer key in 2021, they found 2,916 mistakes in it. What does a high score on that test show?",
   "parts": [
     {
       "title": "An answer key with mistakes in it",

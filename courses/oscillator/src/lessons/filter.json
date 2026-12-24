@@ -3,6 +3,7 @@
   "n": 3,
   "title": "A filter made of two parts",
   "teaches": "A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob",
+  "tease": "Straight off pin 3, the square wave is bright and hollow. One more resistor and one more capacitor make it round and mellow, though the setting that suits a low note leaves a high one dull.",
   "parts": [
     {
       "title": "A softer square",

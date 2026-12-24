@@ -3,6 +3,7 @@
   "n": 9,
   "title": "Seeing the picture before you take it",
   "teaches": "Backgrounds, light direction, framing and fieldcraft: the decisions made with your feet before any dial is turned",
+  "tease": "A mule deer stops in the meadow and gives you perhaps half a minute. There are two good pictures to be had, sixteen meters apart, and a bad one in between.",
   "parts": [
     {
       "title": "One deer, two pictures",
@@ -48,7 +49,7 @@
         },
         {
           "type": "text",
-          "text": "You change the background by moving. Step sideways and, seen past the subject, things just behind it hardly shift while things far behind it slide a long way; this is **parallax**,[^parallax] the same effect that makes fence posts race past a train window while far hills hardly move. With a deer at forty metres and a forest edge sixty metres beyond it, each metre you step moves the edge sixty centimetres across behind the deer. The sixteen metres between the two pictures at the start moved it almost ten metres, which is the whole difference between the two backgrounds."
+          "text": "You change the background by moving. Step sideways and, seen past the subject, things just behind it hardly shift while things far behind it slide a long way; this is **parallax**,[^parallax] the same effect that makes fence posts race past a train window while far hills hardly move. With a deer at forty metres and a forest edge sixty metres beyond it, each metre you step slides the forest edge a metre and a half past the deer. The sixteen metres between the two pictures at the start slid it twenty-four metres, which is the whole difference between the two backgrounds."
         },
         {
           "type": "interactive_diagram",

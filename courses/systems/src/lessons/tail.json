@@ -3,6 +3,7 @@
   "n": 9,
   "title": "Why the slowest machine sets the pace",
   "teaches": "Percentiles, how fanning out to many servers turns rare delays into common ones, and hedged requests",
+  "tease": "Each server behind one Google service answered within 10 ms, 99 times in 100. For requests that had to wait for all of the servers, that same figure was 140 ms.",
   "summary": [
     "**A fan-out request waits for the slowest server.** With n servers each slow with probability p, the request is slow with probability 1 − (1 − p)ⁿ, which is 63% for 100 servers at 1%.",
     "**One server's tail becomes a fan-out's median.** A leaf's 99th-percentile latency is roughly the median of a query that fans out to 100 leaves, so averages hide what users see.",

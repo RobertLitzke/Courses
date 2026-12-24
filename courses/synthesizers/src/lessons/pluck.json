@@ -7,6 +7,7 @@
   ],
   "title": "A string from a delay line",
   "teaches": "Physical models: Karplus and Strong’s plucked string, and struck bars and bells",
+  "tease": "Random noise has no pitch at all. Two researchers at Stanford published a trick in 1983 that turns a burst of it into a plucked string within a few hundredths of a second, on a very slow computer.",
   "parts": [
     {
       "title": "Not a filter sweep",

@@ -3,6 +3,7 @@
   "n": 21,
   "title": "Who may see this file?",
   "teaches": "Permissions as relation tuples, the \"new enemy\" problem and consistency tokens, and answering ten million checks a second",
+  "tease": "Drive, YouTube, Calendar and Maps all ask one service whether you may see something, more than ten million times a second. Remove someone from a document, and an answer only slightly out of date could show them what you write next.",
   "parts": [
     {
       "title": "One answer for every product",

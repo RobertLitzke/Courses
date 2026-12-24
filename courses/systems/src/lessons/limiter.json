@@ -8,6 +8,7 @@
   ],
   "title": "Saying no politely",
   "teaches": "Rate limits and load shedding: token buckets, sliding windows, shared counters, and where the limiter sits",
+  "tease": "A bakery's web shop and an airline can take card payments through the same Stripe servers. When one customer's script gets stuck retrying without a pause, everyone else is competing with it.",
   "parts": [
     {
       "title": "One API, many tenants",

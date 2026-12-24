@@ -4,6 +4,7 @@
   "track": "core",
   "title": "The dead circuit",
   "teaches": "Reading one circuit as a schematic and a board, and finding faults with a multimeter",
+  "tease": "Twenty points on a circuit board could hold the fault, and every part looks fine. With a meter and the schematic you can track it down in about five readings.",
   "parts": [
     {
       "title": "Two drawings of one circuit",

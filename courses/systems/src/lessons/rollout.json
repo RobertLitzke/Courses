@@ -8,6 +8,7 @@
   ],
   "title": "One update, 8.5 million screens",
   "teaches": "Shipping software and data to a fleet: staged rollouts behind health gates, A/B partitions that fall back, signed updates (TUF and Uptane), deltas and offline devices, compatible versions, and watching fleet health",
+  "tease": "CrowdStrike sent out a faulty file at 04:09 UTC on 19 July 2024 and replaced it 78 minutes later. By then about 8.5 million Windows computers were stuck, and none of them could stay up long enough to fetch the good one.",
   "parts": [
     {
       "title": "Seventy-eight minutes",

@@ -9,6 +9,7 @@
   ],
   "title": "A dataset everyone builds on",
   "teaches": "A versioned dataset from many sources: conflation and stable IDs, immutable versions and deltas, pinned consumers, lineage, deletion, and incremental updates checked by full rebuilds",
+  "tease": "LAION withdrew its list of 5.85 billion image links in December 2023, after a researcher reported links to illegal images in it. By then nobody could say which copies existed, or which models had been trained on them.",
   "parts": [
     {
       "title": "Five billion links, and which ones were used",

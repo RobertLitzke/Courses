@@ -5,6 +5,7 @@
   "needs": ["ultrasound"],
   "title": "Hearing the unhearable",
   "teaches": "How a heterodyne detector mixes a bat's call down into hearing, how to tune one, and how to build one on a breadboard",
+  "tease": "Ten centimeters from its mouth, a hunting bat can be as loud as a smoke alarm right beside your ear. The lake it flies over still sounds quiet to you, and a pocket box with a dial can change that.",
   "summary": [
     "**A heterodyne detector mixes the call down.** It multiplies the microphone's signal by its own tone, giving sum and difference frequencies, and a filter passes only differences under about 5 kHz.",
     "**A heterodyne detector hears a 10 kHz slice.** Only the band around the dial reaches the speaker, live, so two bats can sound alike while their calls differ.",

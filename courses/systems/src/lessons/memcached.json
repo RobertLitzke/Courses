@@ -3,6 +3,7 @@
   "n": 5,
   "title": "A cache in spare memory",
   "teaches": "Caching in front of a database, hit-rate arithmetic, invalidation, and consistent hashing",
+  "tease": "By 2003 LiveJournal had divided its writes among several databases, and they were busy again. Its web servers, dozens of them, had memory they weren't using.",
   "summary": [
     "**Database load is (1 − hit rate) of reads.** Raising the hit rate from 90% to 99% cuts database load to a tenth, so a database sized for misses fails when the cache does.",
     "**memcached is a pool of independent servers.** The servers know nothing of each other and keep no disk copies or replicas, the client hashes each key to pick a server, and with cache-aside the application fills the cache after a miss.",

@@ -3,6 +3,7 @@
   "n": 2,
   "title": "The link that took a website down",
   "teaches": "Request latency, why queueing delay grows sharply as a server nears full utilisation, and Little's law",
+  "tease": "A server in 1999 could handle 20 requests a second without strain. At 24 a second it did not get 20% slower. It stopped answering, with its processor not much busier than before.",
   "summary": [
     "**Queueing delay grows as 1/(1 − utilisation).** Under random arrivals, time at a server is twice the processing time at 50% utilisation, ten times at 90% and a hundred times at 99%.",
     "**Little's law links rate, latency and concurrency.** Requests in a stable system equal arrival rate times time spent, so rising delay fills thread pools and socket queues before the CPU runs out.",

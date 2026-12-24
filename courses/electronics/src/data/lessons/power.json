@@ -4,6 +4,7 @@
   "track": "core",
   "title": "Power, energy, and wire losses",
   "teaches": "Calculating power in watts and energy in watt-hours, keeping components within their thermal ratings, sizing cables for voltage drop, and protecting wires with fuses",
+  "tease": "A 60 W pump sits 20 m from its battery, joined to it by plain copper wire. Some of the voltage never reaches the pump, and the wire is warmer than it was.",
   "parts": [
     {
       "title": "Power and the rate of energy transfer",

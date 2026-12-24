@@ -3,6 +3,7 @@
   "n": 10,
   "title": "A sorted map for the whole web",
   "teaches": "Log-structured storage (memtable, SSTables, compaction, Bloom filters), splitting by key range, and choosing a row key",
+  "tease": "A disk in 2006 could manage about 100 writes a second to scattered places, or at least 50,000 small records a second in one long run. Google's products needed the scattered kind, across petabytes.",
   "summary": [
     "**Bigtable is a sorted map.** A value is found by row key, column and timestamp, rows are kept in key order, and only a single row can be changed atomically.",
     "**Log-structured storage makes every write sequential.** Each write is appended to a commit log and put in a sorted memtable, and a full memtable is written out whole as an immutable SSTable.",
