@@ -236,63 +236,86 @@ export function curtail(cutIn: number): { saved: number; lost: number } {
   return { saved, lost };
 }
 
-// What the reader should be able to work out: bats fly on calm nights and
-// electricity is made on windy ones, so holding the blades still in light
-// wind saves most of the bats for very little power.
+// What the reader should be able to judge: the hours bats fly and the hours
+// that make the power are different hours. Laid over one another the two humps
+// barely touch, so a farm can hold its blades still through most of the bats'
+// hump and give up only the thin edge of its own.
 export const turbineFigure = figure(['half'], (_ctx, t) => {
-  const f = LOOK.frame(W, 296, 5);
+  const f = LOOK.frame(W, 292, 4);
   const g = svg('g');
   f.svg.append(g);
   let cutIn = 3.5;
+  /** The stretch of light wind the question asks about. */
+  const ASKED = 6;
   const ax = chart({
-    x: 14, y: 66, w: 374, h: 158,
-    across: { from: 0, to: 16, marks: [0, 2, 4, 6, 8, 10, 12, 14, 16], name: 'wind speed at the rotor, m/s' },
+    x: 14, y: 62, w: 374, h: 158,
+    across: { from: 0, to: 18, marks: [0, 3, 6, 9, 12, 15, 18], name: 'wind speed at the rotor, m/s' },
     up: { from: 0, to: 1, marks: [] },
   });
-  const vs = Array.from({ length: 161 }, (_, i) => i / 10);
-  const windMax = windShare(7 / Math.SQRT2);
-  const raw = vs.map((v) => windShare(v) * batsAloft(v));
-  const peakBat = Math.max(...raw);
-  const bats = vs.map((v, i) => [v, (raw[i] / peakBat) * 0.85] as const);
+  const vs = Array.from({ length: 181 }, (_, i) => i / 10);
+  /** A hump scaled to its own peak: where in the wind's range each thing happens. */
+  const hump = (fn: (v: number) => number, top: number) => {
+    const raw = vs.map(fn);
+    const peak = Math.max(...raw);
+    return vs.map((v, i) => [v, (raw[i] / peak) * top] as const);
+  };
+  const bats = hump((v) => windShare(v) * batsAloft(v), 0.88);
+  const made = hump((v) => windShare(v) * power(v), 0.88);
+  const wind = hump(windShare, 0.5);
+  const flat = (pts: readonly (readonly [number, number])[]) => [[pts[0][0], 0], [pts[pts.length - 1][0], 0]] as const;
   const paint = () => {
     const c = curtail(cutIn);
-    const out = vs.map((v) => [v, power(v, cutIn) * 0.95] as const);
-    const flat = (pts: readonly (readonly [number, number])[]) => [[pts[0][0], 0], [pts[pts.length - 1][0], 0]] as const;
-    const turning = out.filter(([v]) => v >= cutIn - 0.01);
-    const risk = bats.filter(([v]) => v >= cutIn - 0.01);
-    const x = ax.X(cutIn);
-    const pct = (v: number, d = 0) => `${(v * 100).toFixed(d)}%`;
+    const edge = open() ? cutIn : ASKED;
+    const [x0, x] = [ax.X(3.5), ax.X(edge)];
+    const lost = c.lost / SEASON;
+    const [fat, cold] = [LOOK.deep(COL.fat), LOOK.deep(COL.cold)];
+    const part = (pts: readonly (readonly [number, number])[], a: number, b: number) => pts.filter(([v]) => v >= a - 0.01 && v <= b + 0.01);
+    const shade = (pts: readonly (readonly [number, number])[], color: string, alpha: number) => (pts.length > 1 ? ax.between(pts, flat(pts), color, alpha) : null);
     redraw(g,
-      svg('rect', { x: 14, y: 66, width: x - 14, height: 158, fill: COL.cold, opacity: 0.2 }),
       ...ax.ground,
-      // Bats in the wind while the blades turn: the ones at risk.
-      ax.between(risk, flat(risk), COL.bad, 0.45),
-      ax.between(turning, flat(turning), COL.fat, 0.2),
-      ax.curve(vs.map((v) => [v, (windShare(v) / windMax) * 0.9] as const), LOOK.deep(COL.water), 2, '6 4'),
-      ax.curve(out, LOOK.deep(COL.fat), 2.6),
+      svg('rect', { x: 14, y: 62, width: x - 14, height: 158, fill: COL.cold, opacity: 0.16 }),
+      ax.curve(wind, LOOK.deep(COL.water), 1.6, '5 4'),
+      shade(part(made, 3.5, 18), COL.fat, 0.3),
+      shade(part(bats, 0, 18), COL.bat, 0.16),
+      // While the blades turn, the bats still flying are at risk.
+      open() ? shade(part(bats, cutIn, 18), COL.bad, 0.5) : null,
+      // What standing still gives up.
+      shade(part(made, 3.5, edge), COL.cost, 0.75),
+      ax.curve(made, fat, 2.8),
       ax.curve(bats, COL.bat, 3),
-      svg('path', { d: `M${x},${66} V${224}`, stroke: LOOK.color.ink, 'stroke-width': 2.4 }),
-      LOOK.ink(x < 120 ? x + 6 : x, 60, `blades start at ${cutIn.toFixed(1)} m/s`, { anchor: x < 120 ? 'start' : 'middle' }),
-      LOOK.ink(x - 7, 82, cutIn < 4.4 ? 'still' : 'blades still', { anchor: 'end', color: LOOK.deep(COL.cold), edge: LOOK.paper[0] }),
+      svg('path', { d: `M${x0},62 V220`, stroke: LOOK.color.ink, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }),
+      svg('path', { d: `M${x},62 V220`, stroke: LOOK.color.ink, 'stroke-width': 2.4 }),
+      LOOK.ink(18, 76, 'held still', { color: cold }),
+      LOOK.ink(ax.X(2.8), 102, 'bats flying', { edge: LOOK.paper[0] }),
+      LOOK.ink(ax.X(12.3), 88, 'power being made', { color: fat, edge: LOOK.paper[0] }),
+      LOOK.soft(x0 + 2, 54, open() && cutIn < 6 ? '' : 'usual start', { anchor: 'end' }),
       ...(open() ? [
         LOOK.ink(12, 24, `${Math.round(c.saved * 100)}% of bats saved`, { as: 'title', color: LOOK.deep(c.saved >= 0.5 ? COL.good : COL.bat) }),
-        LOOK.ink(388, 24, `${c.lost < 0.0005 ? '0%' : pct(c.lost, c.lost < 0.01 ? 1 : 0)} of the year’s power lost`, { as: 'title', anchor: 'end' }),
-      ] : []),
-      ...key(14, 272, [{ text: 'bats at rotor height', color: COL.bat }, { text: 'turbine output', color: LOOK.deep(COL.fat) }]),
-      ...key(14, 289, [{ text: 'hours of wind', color: LOOK.deep(COL.water), as: 'dash' }, { text: 'bats flying while the blades turn', color: '#d58087', as: 'box' }]),
+        LOOK.ink(388, 24, `${c.lost < 0.0005 ? '0%' : `${(c.lost * 100).toFixed(1)}%`} of the year’s power lost`, { as: 'title', anchor: 'end' }),
+        LOOK.ink(x, 54, `start at ${cutIn.toFixed(1)}`, { anchor: 'middle' }),
+      ] : [LOOK.ink(12, 24, 'Which winds the bats fly in, which winds make the power'), LOOK.ink(x - 6, 54, 'proposed start')]),
+      ...key(14, 268, [{ text: 'power given up', color: '#c0714d', as: 'box' }, { text: 'how often each wind blows', color: LOOK.deep(COL.water), as: 'dash' }]),
+      ...(open() ? key(14, 285, [{ text: 'bats flying while the blades turn', color: '#a3607a', as: 'box' }]) : [LOOK.soft(14, 285, 'each curve drawn to its own peak')]),
     );
     if (!open()) return;
+    const some = lost < 0.02 ? 'almost none' : `about ${Math.round(lost * 100)}%`;
     f.readout.textContent = cutIn <= 3.6
-      ? 'Normal running: the blades turn from 3.5 m/s, just when most bats are flying. Raise the speed at which they start, on late-summer and autumn nights only.'
-      : `Starting at ${cutIn.toFixed(1)} m/s on migration-season nights: about ${pct(c.saved)} fewer bats killed, for ${pct(c.lost, c.lost < 0.01 ? 1 : 0)} of the year's power. The calm hours given up make little electricity, since output grows with the cube of wind speed.`;
+      ? 'Normal running: the blades start at 3.5 m/s, in the thick of the bats. Raise the starting speed and watch both shaded parts.'
+      : `Starting at ${cutIn.toFixed(1)} m/s saves about ${Math.round(c.saved * 100)}% of the bats for ${some} of the power made on those nights. The farm waits only in late summer and autumn, so over the year it gives up ${c.lost < 0.0095 ? 'less than 1%' : `about ${Math.round(c.lost * 100)}%`}.`;
     if (c.saved >= 0.5 && c.lost <= 0.011) t.done();
   };
   const s = slider('Speed the blades start at', 3.5, 8, 0.5, cutIn, (v) => `${v.toFixed(1)} m/s`, (v) => { cutIn = v; paint(); }, 'cost');
   f.controls.append(s.node);
   const open = guessFirst(t, f, {
-    ask: 'A wind farm raises the speed at which its blades start turning, from 3.5 to 6.5 m/s, but only on late-summer and autumn nights. How much of the year’s electricity does it give up?',
-    options: ['About 1%', 'About 10%', 'About a quarter'],
+    ask: 'Suppose the farm waits for a stronger wind, up to the solid line, on the nights the bats are about. How much of those nights’ power does it give up?',
+    version: 2,
+    options: ['A thin slice', 'About half', 'Most of it'],
     answer: 0,
+    why: [
+      'Most of the power hump lies in stronger winds than the proposed start. Only its thin leading edge is lost.',
+      'Half would mean the proposed start cut the power hump down the middle. It only clips the near edge.',
+      'Most of the bats fly in winds below the proposed start, but most of the power is made in winds above it.',
+    ],
     sliders: [s],
     after: () => paint(),
   });

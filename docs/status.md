@@ -11,9 +11,9 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Geology](#geology) | 1.3 released | 47 | 0 | 0 | 36 | 0 | 1 | 11 |
 | [Circuitry](#electronics) | 0.3 beta | 14 | 0 | 0 | 14 | 14 | 0 | 0 |
 | [Photography: Out of Auto](#photography) | 0.3 beta | 12 | 0 | 0 | 12 | 12 | 4 | 0 |
-| [Astronomy](#astronomy) | 0.4 beta | 25 | 43 | 0 | 11 | 25 | 0 | 0 |
-| [Ecology](#ecology) | 0.4 beta | 37 | 0 | 0 | 15 | 37 | 3 | 0 |
-| [Botany](#botany) | 0.4 beta | 33 | 0 | 0 | 25 | 33 | 3 | 0 |
+| [Astronomy](#astronomy) | 0.4 beta | 25 | 43 | 0 | 14 | 25 | 0 | 0 |
+| [Ecology](#ecology) | 0.4 beta | 37 | 0 | 0 | 18 | 37 | 3 | 0 |
+| [Botany](#botany) | 0.4 beta | 33 | 0 | 0 | 26 | 33 | 3 | 0 |
 | [Synthesizers](#synthesizers) | 0.5 beta | 30 | 0 | 0 | 30 | 30 | 0 | 0 |
 | [Money That Lasts](#finance) | 0.5 beta | 32 | 0 | 0 | 32 | 32 | 0 | 0 |
 | [Fungi](#fungi) | 0.5 beta | 25 | 0 | 0 | 25 | 25 | 0 | 0 |
@@ -21,10 +21,10 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Bats](#bats) | 0.4 beta | 15 | 0 | 0 | 15 | 15 | 2 | 0 |
 | [Systems at Scale](#systems) | 0.4 beta | 41 | 0 | 10 | 41 | 0 | 0 | 0 |
 | [Philosophy](#philosophy) | 0.5 beta | 42 | 0 | 0 | 1 | 0 | 1 | 40 |
-| [Fabric & Form](#textiles) | 0.4 beta | 50 | 0 | 0 | 36 | 0 | 4 | 14 |
+| [Fabric & Form](#textiles) | 0.4 beta | 50 | 0 | 0 | 37 | 0 | 4 | 13 |
 | [Light in the sky](#sky-light) | 0.2 beta | 5 | 0 | 0 | 2 | 0 | 1 | 3 |
 | [Plants into cloth](#plants-cloth) | 0.2 beta | 4 | 0 | 0 | 2 | 0 | 0 | 2 |
-| [Kitchen Theory](#cooking) | 0.5 beta | 47 | 0 | 0 | 4 | 0 | 0 | 43 |
+| [Kitchen Theory](#cooking) | 0.5 beta | 47 | 0 | 0 | 15 | 0 | 0 | 32 |
 | [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 23 | 0 | 0 | 31 |
 | [Xs and Os](#football) | 0.8 beta | 52 | 0 | 0 | 52 | 0 | 9 | 0 |
 | [Clocks in living things](#clocks) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
@@ -32,9 +32,9 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [The sky at 2000 mm](#big-zoom) | 0.2 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
 | [From rock to soil](#rock-soil) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [Old weather in the rocks](#old-weather) | 0.2 beta | 4 | 0 | 0 | 3 | 0 | 0 | 1 |
-| [Building an oscillator](#oscillator) | 0.2 beta | 4 | 0 | 0 | 1 | 0 | 0 | 3 |
+| [Building an oscillator](#oscillator) | 0.2 beta | 4 | 0 | 0 | 2 | 0 | 0 | 2 |
 | [The rot under the forest](#forest-floor) | 0.2 beta | 4 | 0 | 0 | 1 | 0 | 2 | 2 |
-| [Testing a theory](#testing) | 0.2 beta | 4 | 0 | 0 | 3 | 0 | 0 | 1 |
+| [Testing a theory](#testing) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 
 A course is in beta (version 0.x) until Rob releases it (1.0). The bar for asking him: every planned lesson written, and every lesson through the read-through, the Gemini copy edit, the fact check and its photos. Versions go up only when someone runs `npm run release` (tools/release.mjs), not with every change.
 
@@ -45,9 +45,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Geology | 1.3 released | 2026-12-24 | released; still to do: 36 to copy-edit, 1 awaiting photos |
 | Circuitry | 0.3 beta | 2026-12-24 | no: 14 to copy-edit, 14 to fact-check |
 | Photography: Out of Auto | 0.3 beta | 2026-12-24 | no: 12 to copy-edit, 12 to fact-check, 4 awaiting photos |
-| Astronomy | 0.4 beta | 2026-12-24 | no: 43 lessons to write, 11 to copy-edit, 25 to fact-check |
-| Ecology | 0.4 beta | 2026-12-24 | no: 15 to copy-edit, 37 to fact-check, 3 awaiting photos |
-| Botany | 0.4 beta | 2026-12-24 | no: 25 to copy-edit, 33 to fact-check, 3 awaiting photos |
+| Astronomy | 0.4 beta | 2026-12-24 | no: 43 lessons to write, 14 to copy-edit, 25 to fact-check |
+| Ecology | 0.4 beta | 2026-12-24 | no: 18 to copy-edit, 37 to fact-check, 3 awaiting photos |
+| Botany | 0.4 beta | 2026-12-24 | no: 26 to copy-edit, 33 to fact-check, 3 awaiting photos |
 | Synthesizers | 0.5 beta | 2026-12-24 | no: 30 to copy-edit, 30 to fact-check |
 | Money That Lasts | 0.5 beta | 2026-12-24 | no: 32 to copy-edit, 32 to fact-check |
 | Fungi | 0.5 beta | 2026-12-24 | no: 25 to copy-edit, 25 to fact-check |
@@ -55,10 +55,10 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Bats | 0.4 beta | 2026-12-24 | no: 15 to copy-edit, 15 to fact-check, 2 awaiting photos |
 | Systems at Scale | 0.4 beta | 2026-12-24 | no: 10 to read through, 41 to copy-edit |
 | Philosophy | 0.5 beta | 2026-12-24 | no: 1 to copy-edit, 1 awaiting photos |
-| Fabric & Form | 0.4 beta | 2026-12-24 | no: 36 to copy-edit, 4 awaiting photos |
+| Fabric & Form | 0.4 beta | 2026-12-24 | no: 37 to copy-edit, 4 awaiting photos |
 | Light in the sky | 0.2 beta | 2026-12-24 | no: 2 to copy-edit, 1 awaiting photos |
 | Plants into cloth | 0.2 beta | 2026-12-24 | no: 2 to copy-edit |
-| Kitchen Theory | 0.5 beta | 2026-12-24 | no: 4 to copy-edit |
+| Kitchen Theory | 0.5 beta | 2026-12-24 | no: 15 to copy-edit |
 | Rocks & Minerals | 0.5 beta | 2026-12-23 | no: 23 to copy-edit |
 | Xs and Os | 0.8 beta | 2026-12-23 | no: 52 to copy-edit, 9 awaiting photos |
 | Clocks in living things | 0.2 beta | 2026-12-24 | no: 4 to copy-edit, 1 awaiting photos |
@@ -66,9 +66,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | The sky at 2000 mm | 0.2 beta | 2026-12-24 | yes, for Rob to release |
 | From rock to soil | 0.2 beta | 2026-12-24 | no: 4 to copy-edit |
 | Old weather in the rocks | 0.2 beta | 2026-12-24 | no: 3 to copy-edit |
-| Building an oscillator | 0.2 beta | 2026-12-24 | no: 1 to copy-edit |
+| Building an oscillator | 0.2 beta | 2026-12-24 | no: 2 to copy-edit |
 | The rot under the forest | 0.2 beta | 2026-12-24 | no: 1 to copy-edit, 2 awaiting photos |
-| Testing a theory | 0.2 beta | 2026-12-24 | no: 3 to copy-edit |
+| Testing a theory | 0.2 beta | 2026-12-24 | no: 4 to copy-edit |
 
 ## Clouds <a id="clouds"></a>
 
@@ -211,11 +211,11 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Two shadows (`shadows`) |  | awaiting fact check |  | How a shadow measured the Earth, and how an angle measured the distance to the Sun. |
+| 1 | Two shadows (`shadows`) |  | awaiting Gemini review (queued 2026-12-24) | Fact check | How a shadow measured the Earth, and how an angle measured the distance to the Sun. |
 | 2 | Planets that loop backwards (`loops`) |  | awaiting Gemini review (queued 2026-12-23) | Fact check | Why planets sometimes run backwards across the sky, and why their orbits are ellipses. |
 | 3 | The falling Moon (`falling`) |  | awaiting fact check |  | Why the Moon goes round the Earth instead of falling down, and why orbits are ellipses. |
 | 4 | A planet found with a pen (`neptune`) |  | awaiting fact check |  | How small errors in Uranus's orbit revealed Neptune, and why the same trick failed for Mercury. |
-| 5 | How far are the stars? (`parallax`) |  | awaiting fact check |  | Why the stars should shift as the Earth moves, why nobody could see it, and how Bessel finally did. |
+| 5 | How far are the stars? (`parallax`) |  | awaiting Gemini review (queued 2026-12-24) | Fact check | Why the stars should shift as the Earth moves, why nobody could see it, and how Bessel finally did. |
 | 6 | What the stars are made of (`spectra`) |  | awaiting fact check |  | How dark lines in sunlight revealed the elements in the Sun, and found one that wasn't known on Earth. *Outline v2 adds the Doppler shift here (not written yet).* |
 | 7 | Why are there no green stars? (`colour`) |  | awaiting Gemini review (queued 2026-12-23) | Fact check | How a star's colour gives its temperature, and why no star looks green. |
 | 8 | A schoolteacher's number puzzle (`ladder`) |  | awaiting fact check |  | Why each kind of atom gives out and soaks up only certain colours: Balmer's pattern, Bohr's ladder, and the electron as a wave. |
@@ -224,7 +224,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 11 | What makes the Sun shine? (`sunshine`) |  | awaiting Gemini review (queued 2026-12-23) | Fact check | Why burning and shrinking can't power the Sun for long enough, and how fusing hydrogen into helium does. |
 | 12 | Clusters as clocks (`clusters`) |  | awaiting fact check |  | How a star's mass decides how long it lives, what happens when its core runs out of hydrogen, and how a cluster of stars tells its own age. |
 | 13 | Muons that live too long (`muons`) |  | awaiting Gemini review (queued 2026-12-23) | Fact check | Why light's speed is the same for everyone, why that makes moving clocks run slow, and how muons raining down a mountain prove it. |
-| 14 | The Sun bends starlight (`bending`) |  | awaiting fact check |  | How gravity slows time, why that makes things fall and bends light, and how Mercury, an eclipse and the satellites in your phone test it. |
+| 14 | The Sun bends starlight (`bending`) |  | awaiting Gemini review (queued 2026-12-24) | Fact check | How gravity slows time, why that makes things fall and bends light, and how Mercury, an eclipse and the satellites in your phone test it. |
 | 15 | Stars that shouldn't exist (`dead-stars`) |  | awaiting fact check |  | What holds up a dead star that has no fuel left, why a heavier white dwarf is smaller, and why no white dwarf can weigh more than about 1.4 Suns. |
 | 16 | Little green men (`pulsars`) |  | awaiting fact check |  | How a graduate student found a clock in the sky, how she and her colleagues ruled out aliens, and why it had to be a spinning star made of neutrons. |
 | 17 | Star stuff (`star-stuff`) |  | awaiting Gemini review (queued 2026-12-23) | Fact check | How stars build the elements, why fusion stops at iron, how heavy stars explode, and where the carbon, calcium and gold around you were made. |
@@ -295,7 +295,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 7 | The sea star experiment (`seastar`) |  | awaiting Gemini review (queued 2026-12-23) | Fact check | How one predator can keep many species on a shore, and what a keystone species is. |
 | 8 | Why is the world green? (`green`) |  | awaiting Gemini review (queued 2026-12-23) | Fact check | How a predator can protect plants it never eats, and why food chains flip in alternation. |
 | 9 | The ants that guard a tree (`acacia`) |  | awaiting fact check |  | What a mutualism is, what each partner pays, and how cheaters threaten it. |
-| 10 | Why big fierce animals are rare (`pyramid`) |  | awaiting fact check |  | How energy passes up a food chain, why most of it ends as heat, and why that keeps chains short and top predators few. |
+| 10 | Why big fierce animals are rare (`pyramid`) |  | awaiting Gemini review (queued 2026-12-24) | Fact check | How energy passes up a food chain, why most of it ends as heat, and why that keeps chains short and top predators few. |
 | 11 | The planet breathes (`breathes`) |  | awaiting Gemini review (queued 2026-12-24) | Fact check | Keeling’s curve, its yearly sawtooth and the carbon cycle as stocks and flows. |
 | 12 | The forest that was cut on purpose (`hubbard`) |  | awaiting fact check | Photos (1 photo parked in pending-photos.json) | Hubbard Brook, and how living plants hold a watershed’s nitrogen. |
 | 13 | A curtain across a lake (`curtain`) |  | awaiting fact check | Photos (1 photo parked in pending-photos.json) | Lake 226 and the nutrient that runs short. |
@@ -305,7 +305,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 17 | Humboldt’s mountain (`humboldt`) |  | awaiting Gemini review (queued 2026-12-23) | Fact check | Chimborazo, climate zones and why they move. |
 | 18 | Islands that refilled (`islands`) |  | awaiting Gemini review (queued 2026-12-23) | Fact check | Mangrove islets, arrivals, losses and the species-area rule. |
 | 19 | Half the Earth? (`half`) |  | awaiting fact check | Photos (1 photo parked in pending-photos.json) | Habitat loss, extinction debt and how much to protect. |
-| H1 | Eggs that broke (`eggs`) | People in the web | awaiting fact check |  | Peregrines, DDT and poisons that build up the food chain. |
+| H1 | Eggs that broke (`eggs`) | People in the web | awaiting Gemini review (queued 2026-12-24) | Fact check | Peregrines, DDT and poisons that build up the food chain. |
 | H2 | Arrivals (`arrivals`) | People in the web | awaiting fact check |  | Species carried to new places, and the few that take over. |
 | H3 | The cod that didn’t come back (`cod`) | People in the web | awaiting fact check |  | Harvesting a stock, and a fishery that collapsed. |
 | N1 | Trails that fade (`trails`) | Ants and other societies | awaiting Gemini review (queued 2026-12-23) | Fact check | How ants find the shortest path with no one in charge. |
@@ -316,7 +316,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | T3 | The otters came back (`otters`) | Tide pools of the Salish Sea | awaiting Gemini review (queued 2026-12-23) | Fact check | Sea otters on the outer coast of Washington. |
 | M1 | Survivors under the snow (`under-snow`) | Mount St Helens | awaiting Gemini review (queued 2026-12-23) | Fact check | What lived through the 1980 blast at Mount St Helens. |
 | M2 | Lupine on the pumice (`lupine`) | Mount St Helens | awaiting Gemini review (queued 2026-12-23) | Fact check | The first plants on the Pumice Plain. |
-| M3 | Spirit Lake (`spirit-lake`) | Mount St Helens | awaiting fact check |  | A lake that went dead and came back. |
+| M3 | Spirit Lake (`spirit-lake`) | Mount St Helens | awaiting Gemini review (queued 2026-12-24) | Fact check | A lake that went dead and came back. |
 | S1 | Why no trees? (`no-trees`) | The dry side | awaiting fact check |  | The shrub-steppe of the dry side. |
 | S2 | Cheatgrass and fire (`cheatgrass`) | The dry side | awaiting fact check |  | An annual grass that changed a fire cycle. |
 | S3 | The prairie under the wheat (`palouse`) | The dry side | awaiting Gemini review (queued 2026-12-23) | Fact check | The Palouse prairie and what is left of it. |
@@ -356,7 +356,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | K3 | Ten families to know (`families`) | Naming and keying plants | awaiting fact check |  | The signatures of ten flowering-plant families that make up much of what grows in a temperate field or garden, and how to tell grasses, sedges and rushes apart. |
 | K4 | The deadly look-alikes (`look-alikes`) | Naming and keying plants | awaiting Gemini review (queued 2026-12-23) | Fact check | Camas and death camas, and poison hemlock, water hemlock and Queen Anne's lace: how botanists tell them apart, and why this course gives no advice on eating wild plants. |
 | C1 | Mendel’s peas (`mendel`) | Crops and breeding | awaiting fact check |  | How Gregor Mendel's counts of pea plants showed that traits are passed on as particles, one copy from each parent, why short plants vanish and come back in a quarter of the next generation, and what the short gene does. |
-| C2 | Corn has no wild ancestor (`corn`) | Crops and breeding | awaiting fact check |  | How maize was made from teosinte, a Mexican grass that looks nothing like it, how George Beadle and later DNA showed it, and how a few genes made the biggest changes. |
+| C2 | Corn has no wild ancestor (`corn`) | Crops and breeding | awaiting Gemini review (queued 2026-12-24) | Fact check | How maize was made from teosinte, a Mexican grass that looks nothing like it, how George Beadle and later DNA showed it, and how a few genes made the biggest changes. |
 | C3 | Wheat on the Palouse (`wheat`) | Crops and breeding | awaiting Gemini review (queued 2026-12-23) | Fact check | How eastern Washington grows high wheat yields without irrigation: winter wheat and its need for cold, Orville Vogel's short wheats, storing water in fallow fields, and the soil it has cost. |
 | C4 | Every Red Delicious is one tree (`apples`) | Crops and breeding | awaiting Gemini review (queued 2026-12-23) | Fact check | Why an apple seed almost never grows the apple it came from, how grafting copies a tree by joining cambium to cambium, how rootstocks set a tree's size, and the apples of Washington. |
 | O1 | Snap traps and sticky leaves (`traps`) | Odd plants | awaiting Gemini review (queued 2026-12-23) | Fact check | Why plants of nitrogen-poor bogs catch insects, how a sundew tells food from grit, and how a Venus flytrap counts touches and snaps shut faster than water can move. |
@@ -631,7 +631,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 3 | How long did it take to spin a sail? (`spinning`) |  | done |  | Drafting, the spindle and the wheel, yarn count, and why spinning was the slowest step and mostly women's work. |
 | 4 | Why do jeans hold their shape while T-shirts stretch? (`structure`) |  | awaiting Gemini review (queued 2026-12-23) |  | Woven and knitted cloth: warp and weft, plain, twill and satin weaves, the four-shaft loom, and why loops stretch. |
 | 5 | Why does color wash out? (`dye`) |  | awaiting Gemini review (queued 2026-12-23) |  | Why most dyes fade, mordants and madder, indigo's vat chemistry, and printing with mordants and resists. |
-| 6 | Why was purple reserved for emperors? (`purple`) |  | done |  | Tyrian purple and its cost, and sumptuary laws from Rome and Byzantium to Ming China, Edo Japan, the Ottomans and late medieval and Tudor England. |
+| 6 | Why was purple reserved for emperors? (`purple`) |  | awaiting Gemini review (queued 2026-12-24) |  | Tyrian purple and its cost, and sumptuary laws from Rome and Byzantium to Ming China, Edo Japan, the Ottomans and late medieval and Tudor England. |
 | 7 | How long did China keep silk to itself? (`silk`) |  | done |  | Sericulture; silk as Han and Tang currency and tribute; why the secret and the single road are myths; Sogdian merchants; land and sea routes. |
 | 8 | How did Han weavers store a pattern? (`pattern`) |  | done |  | Pattern shafts as physical stored instructions; the Laoguanshan pattern looms; figured silk; drawlooms and the drawboy. |
 | 9 | Why are so many cloth words Arabic and Persian? (`words`) |  | done |  | Cotton's spread across the Islamic world and the Mediterranean; tiraz workshops; Damascus, Mosul, Fustat and Bursa; Turkey red. |
@@ -707,29 +707,29 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Why does restaurant food taste better than mine? (`taste`) |  | done |  | The five tastes, richness, chilli heat and aroma; the tongue map myth; what restaurant cooks add; tasting a dish to find what it lacks. |
-| 2 | When should you salt? (`salt`) |  | done |  | Osmosis and diffusion, why thick food takes so much longer, salting early or late, the 1 percent anchor and weighing your own pinch. |
+| 2 | When should you salt? (`salt`) |  | awaiting Gemini review (queued 2026-12-24) |  | Osmosis and diffusion, why thick food takes so much longer, salting early or late, the 1 percent anchor and weighing your own pinch. |
 | 3 | Why does a squeeze of lemon fix a heavy dish? (`acid`) |  | awaiting Gemini review (queued 2026-12-23) |  | The pH scale, the kitchen's acids, sourness against sweetness and richness, acid at the end to brighten or early to keep things firm, quick pickles. |
 | 4 | Why do spices go into hot oil first, and which fat do you use? (`fat`) |  | done |  | Fat as a solvent for aroma, blooming whole and ground spices, fat as richness, choosing a fat by heat and then by flavour, garlic stored in oil. |
-| 5 | Why do kombu and shiitake taste stronger together? (`umami`) |  | done |  | Glutamate and the nucleotides, synergy against simply adding more, everyday sources of umami, and MSG. |
+| 5 | Why do kombu and shiitake taste stronger together? (`umami`) |  | awaiting Gemini review (queued 2026-12-24) |  | Glutamate and the nucleotides, synergy against simply adding more, everyday sources of umami, and MSG. |
 | 6 | How do you rescue a dish that is too hot? (`chilli`) |  | done |  | Capsaicin and the heat receptor, mustard, wasabi and Sichuan pepper, why water does not cool chilli and milk does, rescuing a dish and adding heat in stages. |
 | 7 | Why do some herbs go in at the start, and why is crushed garlic sharper? (`aroma`) |  | done |  | Volatile aroma and heat, woody and tender herbs, whole and ground spices, toasting, and the enzyme reaction that makes cut garlic and onion sharp. |
-| 8 | Why does a thick piece take so much longer? (`heat`) |  | done |  | Conduction, convection and radiation, how fast water, steam, oil and air deliver heat, the square law for thickness and where it bends, and carry-over cooking. |
+| 8 | Why does a thick piece take so much longer? (`heat`) |  | awaiting Gemini review (queued 2026-12-24) |  | Conduction, convection and radiation, how fast water, steam, oil and air deliver heat, the square law for thickness and where it bends, and carry-over cooking. |
 | 9 | Why does food stick, and how hot is hot? (`pans`) |  | done |  | Hobs and pan materials, conductivity against heat capacity, seasoning, why food sticks and when it releases, and two pan heats with their cues: skating water for searing, foaming butter for gentle cooking. |
 | 10 | Why do my mushrooms go grey, and how do onions go brown? (`browning`) |  | awaiting Gemini review (queued 2026-12-24) |  | Water as the pan's thermostat, the Maillard reaction and its dependence on temperature and pH, crowding, when to salt, the fond and deglazing, and browning onions faster. |
 | 11 | Why does one tray roast and another steam? (`roasting`) |  | done |  | How an oven heats by air, radiation and the tray, tray colour and material, rack position, fans and air fryers, why a crowded tray steams, and cutting vegetables to finish together. |
-| 12 | Why does rice come out wet one day and burnt the next? (`water`) |  | done |  | Boiling, simmering and the 100 °C ceiling, where the water in a pot goes, rice by absorption plus evaporation, reducing, and how a rice cooker knows the rice is done. |
+| 12 | Why does rice come out wet one day and burnt the next? (`water`) |  | awaiting Gemini review (queued 2026-12-24) |  | Boiling, simmering and the 100 °C ceiling, where the water in a pot goes, rice by absorption plus evaporation, reducing, and how a rice cooker knows the rice is done. |
 | 13 | How do you build a soup, stew or curry? (`pot`) |  | done |  | Building a wet dish in layers: aromatics in fat, spices and pastes fried until the oil separates, deglazing, simmering with the lid on or off, adding each ingredient when it needs, and finishing off the heat. |
 | 14 | Why won't my beans soften? (`beans`) |  | done |  | Seed coats and pectin, old beans and hard water, soaking in salted water, acid and calcium keeping beans firm, baking soda, cooking kidney beans safely, and aquafaba. |
-| 15 | How does a pressure cooker cook chickpeas in 40 minutes? (`pressure`) |  | done |  | Boiling point and pressure, how much faster food cooks at 115 to 121 °C, what pressure suits and what it does not, altitude, and using a pressure cooker safely. |
+| 15 | How does a pressure cooker cook chickpeas in 40 minutes? (`pressure`) |  | awaiting Gemini review (queued 2026-12-24) |  | Boiling point and pressure, how much faster food cooks at 115 to 121 °C, what pressure suits and what it does not, altitude, and using a pressure cooker safely. |
 | 16 | Why does a stir-fry need a hot wok and small batches? (`wok`) |  | done |  | Heat capacity and recovery, burner power at home and in a restaurant, the wok's shape and zones, wok hei, cooking in batches with everything ready, and frying in a wok. |
-| 17 | Why do custards curdle? (`eggs`) |  | done |  | How heat sets egg proteins, the temperatures at which white and yolk set, time as well as temperature, custards and their curdling point, water baths and tempering, and eggs cooked safely. |
+| 17 | Why do custards curdle? (`eggs`) |  | awaiting Gemini review (queued 2026-12-24) |  | How heat sets egg proteins, the temperatures at which white and yolk set, time as well as temperature, custards and their curdling point, water baths and tempering, and eggs cooked safely. |
 | 18 | Why does broccoli go grey and soft? (`vegetables`) |  | done |  | Cell walls and pectin, chlorophyll turning olive with heat and acid, blanching and shocking, calcium and acid keeping vegetables firm, and potatoes that hold their shape. |
-| 19 | Why is my sauce lumpy, or thin? (`starch`) |  | done |  | Starch granules swelling in hot liquid, flour, cornflour and potato starch, roux and slurries, why lumps form, what thins a sauce, and risotto's starch. |
+| 19 | Why is my sauce lumpy, or thin? (`starch`) |  | awaiting Gemini review (queued 2026-12-24) |  | Starch granules swelling in hot liquid, flour, cornflour and potato starch, roux and slurries, why lumps form, what thins a sauce, and risotto's starch. |
 | 20 | Why is my tofu soggy, and why does crisp go soft? (`crisp`) |  | done |  | Crispness as a dry, glassy surface, water moving from a wet centre into a crisp crust, thin starch coats, what tofu is, why marinades barely get in, and what does flavour tofu. |
 | 21 | Why does mayonnaise hold, and how do you bring a split sauce back? (`emulsions`) |  | awaiting Gemini review (queued 2026-12-23) |  | Oil and water, emulsifiers in egg yolk, mustard and tahini, droplet size and pouring rate, rescuing a split sauce, vinaigrette and tahini sauce. |
 | 22 | Why does paneer hold its shape when mozzarella melts? (`cheese`) |  | done |  | Casein and calcium, cheeses set by acid and by rennet, which cheeses melt, stretch or hold, smooth cheese sauces with starch or sodium citrate, and yogurt in a hot curry. |
 | 23 | Can you make bread without kneading? (`bread`) |  | done |  | Yeast and fermentation, gluten from flour and water, time doing the work of kneading, hydration, tenderness in cakes and pastry, and baking soda and powder. |
-| 24 | Can you make a set dessert in an hour? (`dessert`) |  | done |  | What sets a dessert and how long each takes: agar, starch, chocolate, eggs and slow-setting fat; agar setting at room temperature; and what sugar does to a set. |
+| 24 | Can you make a set dessert in an hour? (`dessert`) |  | awaiting Gemini review (queued 2026-12-24) |  | What sets a dessert and how long each takes: agar, starch, chocolate, eggs and slow-setting fat; agar setting at room temperature; and what sugar does to a set. |
 | 25 | How do you get everything done at once? (`weeknight`) |  | awaiting Gemini review (queued 2026-12-23) |  | The critical path, hands-on time against cooking time, starting the longest task first, mise en place, and flavour bases kept ready in the freezer. |
 | 26 | How do you change a recipe and still have it work? (`adapt`) |  | done |  | Scaling a recipe up or down, what does not scale with the weights, substituting an ingredient by the job it does, the swaps that fail, and fixing a dish as it cooks. |
 | 27 | How do you cook once and eat well all week? (`meal-prep`) |  | done |  | Cooking components instead of whole meals, what keeps in the fridge or freezer and what must be made fresh, cooling and storing cooked food safely, and assembling something new each day. |
@@ -745,13 +745,13 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | C2 | Why do Indian recipes add spices three times? (`indian`) | Cuisines as systems | done |  | How heat and time change a spice, whole spices at the start, ground spices in the masala, a fresh finish, and the southern habit of tempering first. |
 | C3 | How does Italian cooking do so much with so little? (`italian`) | Cuisines as systems | done |  | A dish built around one ingredient, what each of a few ingredients does, parmesan as a seasoning, finishing pasta in its sauce, and cooking from the store cupboard. |
 | C4 | Why toast a dried chilli before soaking it? (`mexican`) | Cuisines as systems | done |  | Dried chillies and their flavours, toasting without burning, soaking, blending and frying a chilli sauce, and salsas raw and roasted. |
-| C5 | Why does so much Japanese food start with dashi? (`japanese`) | Cuisines as systems | done |  | Dashi in place of water, first and second dashi, one base of dashi, soy and mirin at different strengths, the order of seasoning in a simmered dish, and the drop lid. |
+| C5 | Why does so much Japanese food start with dashi? (`japanese`) | Cuisines as systems | awaiting Gemini review (queued 2026-12-24) |  | Dashi in place of water, first and second dashi, one base of dashi, soy and mirin at different strengths, the order of seasoning in a simmered dish, and the drop lid. |
 | C6 | Why is there no fish in fish-fragrant aubergine? (`sichuan`) | Cuisines as systems | done |  | Sichuan's named compound flavours, numbing and hot, buying and toasting Sichuan pepper, doubanjiang and red oil, and dry-frying. |
-| L1 | How do you keep the flavour with less salt? (`less-salt`) | Lighter | done |  | How quickly taste adapts to less salt, salt where the tongue meets it, umami, acid and aroma in place of salt, salt substitutes, and the salt already in the cupboard. |
+| L1 | How do you keep the flavour with less salt? (`less-salt`) | Lighter | awaiting Gemini review (queued 2026-12-24) |  | How quickly taste adapts to less salt, salt where the tongue meets it, umami, acid and aroma in place of salt, salt substitutes, and the salt already in the cupboard. |
 | L2 | How do you make a sauce creamy without cream? (`creamy`) | Lighter | done |  | What makes a sauce feel creamy, cashew cream, beans and starch, blended vegetables and the gluey potato, yogurt and silken tofu. |
 | L3 | How do you get crisp with less oil? (`less-oil`) | Lighter | done |  | What oil does in frying and what replaces it, drying first, a thin film of oil, contact heat, pre-browned crumbs, and using an air fryer well. |
 | L4 | What does sugar do in a dessert besides sweeten? (`less-sugar`) | Lighter | done |  | Sugar as a holder of water, a tenderiser, a browner, a foam and freezing aid and a preservative; which desserts take a cut and which do not; and sweetness from fruit, aroma and warmth. |
-| L5 | How do you build a filling bowl? (`protein-bowl`) | Lighter | done |  | What makes a meal filling, how much protein common foods bring, pairing legumes and grains, and a bowl built to last the afternoon. |
+| L5 | How do you build a filling bowl? (`protein-bowl`) | Lighter | awaiting Gemini review (queued 2026-12-24) |  | What makes a meal filling, how much protein common foods bring, pairing legumes and grains, and a bowl built to last the afternoon. |
 | L6 | How do you make takeaway at home, lighter? (`takeaway`) | Lighter | done |  | Why takeaway food is rich, keeping the oil that does a job, onions softened under a lid, fat put where it is tasted, the oven in place of the fryer, and a lighter curry and sweet and sour. |
 
 ## Rocks & Minerals <a id="rocks"></a>
@@ -937,7 +937,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | --- | --- | --- | --- | --- | --- |
 | 1 | A capacitor that fills and empties (`timer`) |  | done |  | A 555 timer charging and draining a capacitor, and why the resistor and capacitor set the pitch. |
 | 2 | Square, saw and their harmonics (`shapes`) |  | done |  | Turning the timer's square wave into a ramp, and hearing and seeing the harmonics each one carries. |
-| 3 | A filter made of two parts (`filter`) |  | done |  | A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob. |
+| 3 | A filter made of two parts (`filter`) |  | awaiting Gemini review (queued 2026-12-24) |  | A resistor and a capacitor as a low-pass filter on the square wave, and the corner frequency as the cutoff knob. |
 | 4 | Pitch from a voltage (`voltage`) |  | awaiting Gemini review (queued 2026-12-23) |  | Controlling the pitch with a voltage instead of a knob, the idea behind every modular synth. |
 
 ## The rot under the forest <a id="forest-floor"></a>
@@ -960,7 +960,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 1 | A planet found and a planet that wasn't (`vulcan`) |  | awaiting Gemini review (queued 2026-12-01) |  | Why a failed prediction never says which assumption failed, and sixty years of fixes for Mercury that each broke something else. |
 | 2 | A prediction that could have failed (`eclipse`) |  | awaiting Gemini review (queued 2026-12-01) |  | Popper's risky prediction, what the 1919 plates had to show and how the result was scored, and why an explained Mercury counted as much as a predicted eclipse. |
 | 3 | Saving a theory (`saving`) |  | awaiting Gemini review (queued 2026-12-01) |  | Ad hoc rescues, Lakatos's progressive and degenerating research programmes, Pluto as a prediction that came true by luck, and the probability view of why Neptune was a good bet and Vulcan a poor one. |
-| 4 | Unseen mass, again (`dark`) |  | done |  | Dark matter and modified gravity scored as rival research programs, the predictions each made before the data, and the tests that could settle it. |
+| 4 | Unseen mass, again (`dark`) |  | awaiting Gemini review (queued 2026-12-24) |  | Dark matter and modified gravity scored as rival research programs, the predictions each made before the data, and the tests that could settle it. |
 
 ## Encyclopedia
 

@@ -9,7 +9,7 @@ import { axes } from '../../../../models/diagram-art/src/axes';
 import type { Pt } from '../../../../models/diagram-art/src/lines';
 import { PACE, TRAIL, traffic, type Mover } from '../../../../models/diagram-art/src/traffic';
 import { DIAGRAM } from './diagram';
-import { animate, COL, figure, guessFirst, pick, player, slider, tint, type FigureContext, type Task } from './kit';
+import { animate, COL, figure, pick, player, slider, tint, type FigureContext, type Task } from './kit';
 import { deep, LOOK, TONE } from './look';
 
 // ---------------------------------------------------------------------------
@@ -40,90 +40,90 @@ export function edgeNumbers(s: number, k: number) {
   return { h, backbone, cost: backbone * 1e6 * TRANSIT };
 }
 
-const money = (d: number) => (d >= 1e6 ? `$${(d / 1e6).toFixed(1)} million` : `$${Math.round(d / 1000).toLocaleString('en-US')},000`);
+const money = (d: number) => (d < 1 ? 'nothing' : d < 1000 ? 'under $1,000' : d >= 1e6 ? `about $${(d / 1e6).toFixed(1)} million` : `about $${Math.round(d / 1000).toLocaleString('en-US')},000`);
 
-/** The delivery drawn under the chart: where each stands, and the roads between them. */
-const NET = { y: 292, origin: 44, cache: 214, homes: 352 };
+/** The delivery drawn under the grids: where each stands, and the roads between them. */
+const NET = { y: 246, origin: 44, cache: 214, homes: 352 };
 
+// What the reader should feel: a few titles carry most of an evening, and the
+// rest of the library buys very little more. The library and a hundred homes
+// stand side by side; the reader stocks shelves until nine homes in ten are
+// served, and sees that each doubling of the shelves wins the same handful of
+// homes. Goal 'ninety'.
 function cacheFigure(ctx: FigureContext, t: Task) {
-  const f = LOOK.frame(400, 346, 5);
+  const f = LOOK.frame(400, 300, 5);
   let s = 1;
-  let k = 1000;
-  let open = () => false;
-  const ax = axes(LOOK, {
-    x: 48, y: 32, w: 324, h: 160,
-    across: { from: 0, to: 4, marks: [[0, '1'], [1, '10'], [2, '100'], [3, '1,000'], [4, '10,000']], name: 'titles held at the edge, most watched first' },
-    up: { from: 0, to: 1, marks: [[0, '0%'], [0.25, '25%'], [0.5, '50%'], [0.75, '75%'], [1, '100%']], name: 'Share of views served at the edge' },
-  });
-  const [chart, net] = [svg('g'), svg('g')];
+  let k = 50;
+  const [grids, net] = [svg('g'), svg('g')];
   const cars = traffic();
   const place = (kind: 'store' | 'cache' | 'client', x: number, w: number, h: number) => {
     const b = block(kind, w, h, 0, DIAGRAM, DIAGRAM.fill![kind]).node;
     b.setAttribute('transform', `translate(${x} ${NET.y})`);
     return b;
   };
-  f.svg.append(...ax.ground, chart,
-    svg('rect', { x: 166, y: 244, width: 226, height: 96, fill: tint(TONE.ink, 0.05), stroke: TONE.soft, 'stroke-width': 1.2, 'stroke-dasharray': '6 4' }), LOOK.soft(174, 259, 'inside the internet provider'),
+  f.svg.append(grids,
+    svg('rect', { x: 166, y: 198, width: 226, height: 96, fill: tint(TONE.ink, 0.05), stroke: TONE.soft, 'stroke-width': 1.2, 'stroke-dasharray': '6 4' }), LOOK.soft(174, 213, 'inside the internet provider'),
     net, cars.node, place('store', NET.origin, 48, 34), place('cache', NET.cache, 48, 30), place('client', NET.homes, 48, 30),
-    LOOK.ink(NET.origin, 332, 'Origin', { anchor: 'middle' }), LOOK.ink(NET.homes, 332, 'Homes', { anchor: 'middle' }), LOOK.ink(NET.cache, 332, 'Edge cache', { anchor: 'middle' }));
-  const curveCache = new Map<number, Pt[]>();
-  const curve = (sk: number) => {
-    let c = curveCache.get(sk);
-    if (!c) {
-      // One pass: cumulative shares at log-spaced sizes.
-      const w: number[] = [];
-      let all = 0;
-      for (let i = 1; i <= TITLES; i++) all += (w[i] = 1 / Math.pow(i, sk));
-      c = [];
-      let acc = 0;
-      let next = 0;
-      for (let i = 1; i <= TITLES; i++) {
-        acc += w[i];
-        const x = Math.log10(i);
-        if (x >= next || i === TITLES) {
-          c.push([x, acc / all]);
-          next = x + 0.05;
-        }
-      }
-      curveCache.set(sk, c);
-    }
-    return c;
-  };
+    LOOK.ink(NET.origin, 286, 'Origin', { anchor: 'middle' }), LOOK.ink(NET.homes, 286, 'Homes', { anchor: 'middle' }), LOOK.ink(NET.cache, 286, 'Edge cache', { anchor: 'middle' }));
   let n = edgeNumbers(s, k);
+  let half = edgeNumbers(s, k / 2);
+  const [STEP, TOP, LIB, HOMES] = [12, 52, 12, 268];
+  const HOUSE = 'M1,10.6V5L5.5,1L10,5V10.6Z';
+  /** What the edge holds, what its last doubling added, and the rest. */
+  const PALE = '#8fd0d2';
   const paint = () => {
     n = edgeNumbers(s, k);
-    const x = Math.log10(k);
-    const known = open();
+    half = edgeNumbers(s, k / 2);
+    const parts: SVGElement[] = [LOOK.ink(LIB, 20, 'The library'), LOOK.soft(LIB, 36, '100 shelves of 100 titles'), LOOK.ink(HOMES, 20, '100 homes'), LOOK.soft(HOMES, 36, 'watching tonight')];
+    const shelves = k / 100;
+    const served = Math.round(n.h * 100);
+    const before = Math.round(half.h * 100);
+    for (let i = 0; i < 100; i++) {
+      const [x, y] = [(i % 10) * STEP, TOP + Math.floor(i / 10) * STEP];
+      parts.push(svg('rect', { x: LIB + x, y, width: 10.4, height: 10.4, fill: '#f7fafc', stroke: tint(TONE.ink, 0.35), 'stroke-width': 0.8 }));
+      // A shelf fills from the left: first what was there before the last doubling, then what it added.
+      const [a, b] = [Math.min(1, Math.max(0, shelves / 2 - i)), Math.min(1, Math.max(0, shelves - i))];
+      if (b > 0) parts.push(svg('rect', { x: LIB + x, y, width: 10.4 * b, height: 10.4, fill: PALE }));
+      if (a > 0) parts.push(svg('rect', { x: LIB + x, y, width: 10.4 * a, height: 10.4, fill: COL.cache }));
+      parts.push(svg('path', { d: HOUSE, transform: `translate(${HOMES + x} ${y - 0.6})`, fill: i < before ? COL.cache : i < served ? PALE : COL.data, 'fill-opacity': i < served ? 1 : 0.42 }));
+    }
+    const share = shelves < 10 ? Number(shelves.toPrecision(2)) : Math.round(shelves);
+    parts.push(
+      LOOK.ink(200, 72, `${share}%`, { as: 'figure', anchor: 'middle', color: deep('cache') }), LOOK.soft(200, 88, 'of the titles', { anchor: 'middle' }),
+      LOOK.ink(200, 118, `${served}%`, { as: 'figure', anchor: 'middle', color: deep('cache') }), LOOK.soft(200, 134, 'of the viewing', { anchor: 'middle' }),
+      svg('rect', { x: 150, y: 150, width: 10, height: 10, fill: PALE }), LOOK.soft(165, 159, 'added by the'), LOOK.soft(165, 173, 'last doubling'));
+    redraw(grids, ...parts);
     // How much each road carries: its width, on one scale.
     const wide = (tb: number) => 2 + (tb / PEAK_TBPS) * 22;
     redraw(net,
-      line(NET.origin + 26, NET.y, NET.cache - 26, NET.y, tint(COL.data, 0.3), known ? wide(n.backbone) : 2),
+      line(NET.origin + 26, NET.y, NET.cache - 26, NET.y, tint(COL.data, 0.3), wide(n.backbone)),
       line(NET.cache + 32, NET.y, NET.homes - 24, NET.y, tint(COL.cache, 0.3), wide(PEAK_TBPS)),
       LOOK.soft((NET.origin + 26 + 160) / 2, NET.y - 34, 'backbone', { anchor: 'middle' }),
-      LOOK.ink((NET.origin + 26 + 160) / 2, NET.y - 19, known ? `${n.backbone.toFixed(2)} Tb/s` : '? Tb/s', { anchor: 'middle', color: deep('data') }),
+      LOOK.ink((NET.origin + 26 + 160) / 2, NET.y - 19, `${n.backbone.toFixed(2)} Tb/s`, { anchor: 'middle', color: deep('data') }),
       LOOK.ink(286, NET.y - 18, `${PEAK_TBPS} Tb/s`, { anchor: 'middle', color: deep('cache') }));
-    if (!known) return redraw(chart, LOOK.soft(210, 96, 'Lock in a guess to see the curve.', { anchor: 'middle' }));
-    const right = x > 3.4;
-    redraw(chart,
-      ax.between(curve(s), curve(s).map(([a]): Pt => [a, 0]), COL.cache, 0.1), ax.curve(curve(s), COL.cache, 2.6),
-      ax.curve([[x, 0], [x, n.h], [0, n.h]], COL.cache, 1.3, '4 3'), ax.dot(x, n.h, COL.cache, 5.4),
-      LOOK.ink(ax.X(x) + (right ? -9 : 10), ax.Y(n.h) + 18, `${Math.round(n.h * 100)}%`, { as: 'title', anchor: right ? 'end' : 'start', color: deep('cache'), edge: '#eef3f7' }));
-    f.readout.textContent = `The ${k.toLocaleString('en-US')} most popular titles (${((k / TITLES) * 100).toFixed(k < 100 ? 1 : 0)}% of the catalogue) get ${Math.round(n.h * 100)}% of the views. The other ${Math.round((1 - n.h) * 100)}% cross the backbone: ${n.backbone.toFixed(2)} Tb/s at peak, about ${money(n.cost)} a month at an illustrative $${TRANSIT} per Mb/s.`;
-    if (t.goal === 'ninety' && s <= 1.0001 && n.h >= 0.9) t.done();
+    f.readout.textContent = `The ${k.toLocaleString('en-US')} most popular titles serve ${served} homes in 100. The less popular half of them won only ${served - before} of those. The other ${100 - served} are served across the backbone: for a million viewers, ${money(n.cost)} a month at an illustrative $${TRANSIT.toFixed(2)} per Mb/s.`;
+    if (t.goal === 'ninety' && s >= 0.9999 && s <= 1.0001 && served >= 90) t.done();
   };
   // Views on their way to the homes: teal from the edge, violet all the way from the origin.
   interface Trip { gone: number; far: boolean }
   let trips: Trip[] = [];
   let due = 0;
   let owed = 0;
+  // A title from the origin sets off early enough to pass the cache in a gap of its own.
+  const AHEAD = 4;
+  const SLOT = (NET.cache - NET.origin) / PACE / AHEAD;
+  const coming = Array.from({ length: AHEAD }, () => false);
   const drive = (dt: number) => {
-    if (!open()) return;
     if ((due -= dt) <= 0) {
-      due = 0.16;
+      due = Math.max(0, due + SLOT);
       owed += 1 - n.h;
       const far = owed >= 1;
-      if (far) owed -= 1;
-      trips.push({ gone: far ? 0 : NET.cache - NET.origin, far });
+      if (far) {
+        owed -= 1;
+        trips.push({ gone: 0, far });
+      }
+      coming.push(far);
+      if (!coming.shift()) trips.push({ gone: NET.cache - NET.origin, far: false });
     }
     trips = trips.filter((x) => (x.gone += dt * PACE) < NET.homes - NET.origin - 32);
     cars.draw(trips.map((x): Mover => ({ key: x, x: NET.origin + x.gone, y: NET.y, angle: 0, color: x.far ? COL.data : COL.cache, trail: Math.min(TRAIL, x.gone) })));
@@ -132,20 +132,13 @@ function cacheFigure(ctx: FigureContext, t: Task) {
     k = Math.round(v);
     paint();
   } });
-  const skew = slider('How steep popularity falls', 0.6, 1.4, 0.1, s, (v) => `s = ${v.toFixed(1)}`, (v) => {
+  const skew = slider('How steeply popularity falls', 0.6, 1.4, 0.1, s, (v) => `s = ${v.toFixed(1)}`, (v) => {
     s = Math.round(v * 10) / 10;
     paint();
   }, 'busy');
   f.controls.append(size.node, skew.node);
   animate(f.svg, ctx, drive);
   paint();
-  open = guessFirst(t, f, {
-    ask: `A provider's edge cache holds the 1,000 most popular of ${TITLES.toLocaleString('en-US')} titles: a tenth of the catalogue. Popularity falls off as 1/rank. What share of the evening's viewing can it serve?`,
-    options: ['About 10%', 'About 40%', 'About 75%'],
-    answer: 2,
-    sliders: [size, skew],
-    after: () => paint(),
-  });
   return f.node;
 }
 

@@ -97,18 +97,18 @@
         },
         {
           "type": "text",
-          "text": "Knowing ε, the rule for a commit is short. Choose the commit timestamp s no earlier than `TT.now().latest`, so it is not before the true time of the commit. Then wait, holding the locks and showing the result to nobody, until `TT.now().earliest` is after s, so s is certainly in the past on every clock. This is **commit wait**, and it takes about 2ε: when s is chosen, `TT.now().earliest` is 2ε below it, the width of the interval, and the clock must run that far before earliest passes s. Equally, s may be up to 2ε ahead of the true time of the commit, if the true time is at the bottom of the interval, and the wait covers exactly that. Guess how long that is with ε at 4 ms, then compare three rules."
+          "text": "Knowing ε, the rule for a commit is short. Choose the commit timestamp s no earlier than `TT.now().latest`, so it is not before the true time of the commit. Then wait, holding the locks and showing the result to nobody, until `TT.now().earliest` is after s, so s is certainly in the past on every clock. This is **commit wait**. In the figure, slide the clock's interval forward until no part of it is still before the stamp."
         },
         {
           "type": "interactive_diagram",
           "id": "spanner-truetime",
-          "caption": "T1 commits on a server with a fast clock, and a client observes the commit and immediately starts T2 on a server with a slow clock (each clock offset by 0.9 ε). The shaded bars show the TrueTime uncertainty intervals, using illustrative times.",
-          "task": "Estimate the commit wait duration, then identify the rule that preserves timestamp order when ε is 4 ms or greater",
+          "caption": "The bars are TrueTime's interval on T1's server, when T1 commits and when it is shown. T2 starts on another server as soon as T1 is shown, and its stamp is never before the true time. Red is where T2 could be stamped before T1. Illustrative times.",
+          "task": "Hold T1 back just long enough that T2 can't be stamped before it, with the clock's doubt at ± 4 ms or more",
           "goal": "ordered"
         },
         {
           "type": "text",
-          "text": "With local clocks, T2 can start after T1 is visible and still get the earlier stamp, which is last-writer-wins's error again. With TrueTime and no wait, the same can happen, because T1's stamp is up to 2ε ahead of the true time at which it was shown. Commit wait closes the gap: by the time anyone can see T1, every clock in the world reads past s1, so anything that starts afterwards is stamped later."
+          "text": "The interval has to move by its own width, so commit wait takes about 2ε. Shown with no wait, T1's stamp can be up to 2ε ahead of the true time, so T2 can start after T1 is visible and still get the earlier stamp. Stamping each transaction from its server's own clock fails in the same way, which is last-writer-wins's error again. Commit wait closes the gap: by the time anyone can see T1, every clock in the world reads past s1, so anything that starts afterwards is stamped later."
         },
         {
           "type": "text",

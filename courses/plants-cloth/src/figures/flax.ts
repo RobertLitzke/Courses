@@ -4,10 +4,12 @@
 // soft tissue round it, freeing it from the skin and the woody core; left too
 // long they split the bundle and weaken the fiber. Temperature sets the pace.
 // A model, with times typical of retting (about ten days at 20 °C, half that
-// in a 30 °C tank). Guess first; goal 'retted': a day when the fiber comes
-// away clean and still strong. For: working out why retting has one right
-// day: the bacteria first free the bundle, then start on it, and warmth
-// hurries both. The chart draws only the days the reader has let pass.
+// in a 30 °C tank). For: judging readiness the way a retter did, by snapping a
+// stem each day. Too soon and the core and skin cling to the fiber; too late
+// and the fiber itself comes to pieces. The reader lets days pass, looks at the
+// snapped stem, and lifts the flax out; only then come the verdict and the
+// chart of how clean and how strong the fiber was. Goal 'retted': lifted on a
+// day when the fiber comes away clean and still strong.
 //
 // 'angle': a fiber cell's wall, its cellulose strands wound at an angle to
 // the cell, pulled. If the strands themselves hardly stretch, the cell can
@@ -15,10 +17,10 @@
 // the little the strands stretch. Goal 'ends': a shallow-wound fiber pulled
 // until it breaks, and a steep-wound one stretched past 15 % in one piece.
 
-import { svg } from 'didactics/dom';
+import { el, svg } from 'didactics/dom';
 import { hexagon, redraw } from 'didactics/draw';
 import { axes } from '../../../../models/diagram-art/src/axes';
-import { COL, choices, figure, guessFirst, slider } from './kit';
+import { COL, choices, figure, slider } from './kit';
 import { cell, INK, LOOK, NIGHT, pen, stitch, strand, through, tug, wash } from './look';
 
 // ---- Retting -------------------------------------------------------------------
@@ -55,10 +57,41 @@ export const retFigure = figure(['retted'], (_ctx, t) => {
   f.svg.append(g);
   let pond = 1;
   let days = 0;
+  let lifted = false;
   const { ink, soft: quiet, deep } = LOOK;
   const chart = axes(LOOK, { x: 268, y: 74, w: 118, h: 70,
     across: { from: 0, to: 30, marks: [0, 10, 20, 30] }, up: { from: 0, to: 1, marks: [[0, '0'], [1, '100%']] } });
   const [CLEAN, STRONG] = [COL.good, '#a87f1c'];
+
+  /** A stem snapped over the fingers, at the right of the drawing: what still holds together, and what has come apart. */
+  const snapped = (clean: number, split: number): SVGElement[] => {
+    const [mx, my] = [312, 128];
+    // Along the fiber, from the left end to the right, with the bend in the middle.
+    const at = (u: number, off = 0): [number, number] => [240 + 144 * u, my - 34 * Math.abs(1 - 2 * u) + off];
+    const run = (a: number, b: number, off = 0, sway = 0) => `M${Array.from({ length: 13 }, (_, i) => { const u = a + ((b - a) * i) / 12; const [x, y] = at(u, off + sway * Math.sin(u * 23 + off)); return `${x.toFixed(1)},${y.toFixed(1)}`; }).join(' L')}`;
+    const fall = clean < 0.5 ? 0 : ((clean - 0.5) / 0.5) * 34;
+    const out: SVGElement[] = [];
+    // The core, snapped in two, letting go as the soft tissue is eaten.
+    for (const s of [-1, 1]) {
+      const [x, y] = at(s < 0 ? 0.24 : 0.76, 11 + fall);
+      const lean = s * (clean < 0.5 ? -25 : -25 + 20 * clean);
+      out.push(svg('g', { transform: `rotate(${lean.toFixed(1)} ${x} ${y})` }, svg('rect', { x: x - 34, y: y - 6, width: 68, height: 12, rx: 2, fill: COL.wood, stroke: INK, 'stroke-width': 1 }), pen(`M${x - 30},${y} h60`, 0.8, '#4b3521')));
+    }
+    // The fiber: one ribbon of strands, or loose hairs with a gap at the bend.
+    for (let k = 0; k < 6; k++) {
+      const off = (k - 2.5) * (2.4 + 1.6 * split);
+      const gap = split < 0.15 ? 0 : 0.05 + 0.1 * split + 0.05 * Math.sin(k * 5);
+      const part = (a: number, b: number) => { const d = run(a, b, off, split * 3.4); return [pen(d, 3.4, '#8a6a24'), pen(d, 2.1, COL.fibre)]; };
+      out.push(...(gap ? [...part(0, 0.5 - gap), ...part(0.5 + gap, 1)] : part(0, 1)));
+    }
+    // Skin and shreds of core that still cling.
+    const cling = Math.round((1 - clean) * 14);
+    if (clean < 0.75) out.push(svg('g', { opacity: (1 - clean).toFixed(2) }, svg('path', { d: run(0, 1, -10), fill: 'none', stroke: COL.leaf, 'stroke-width': 6, 'stroke-linejoin': 'round' })));
+    for (let i = 0; i < cling; i++) { const [x, y] = at(((i * 5) % 14 + 0.5) / 14, i % 2 ? 6 : -5); out.push(svg('rect', { x: x - 4, y: y - 2, width: 9, height: 4, rx: 1, fill: i % 2 ? COL.wood : COL.leaf, stroke: INK, 'stroke-width': 0.6, transform: `rotate(${(i * 37) % 60 - 30} ${x} ${y})` })); }
+    out.push(quiet(mx, 74, 'today’s stem, snapped', { anchor: 'middle' }), ink(240, 212, 'core'), ink(mx, 97, 'fiber', { anchor: 'middle', color: deep(COL.fibre) }),
+      pen(`M255,199 V${Math.min(194, at(0.24)[1] + 11 + fall).toFixed(0)}`, 1.1, LOOK.color.soft));
+    return out;
+  };
 
   const paint = () => {
     const temp = PONDS[pond].temp;
@@ -100,41 +133,40 @@ export const retFigure = figure(['retted'], (_ctx, t) => {
     const pct = (v: number) => `${Math.round(v * 100)}%`;
     const verdict = days === 0 ? 'fresh flax' : clean < 0.9 ? 'under-retted' : strength < 0.9 ? 'over-retted' : 'well retted';
     parts.push(ink(238, 24, PONDS[pond].name.split(',')[0]), quiet(386, 24, `${temp} °C`, { anchor: 'end' }),
-      LOOK.ink(238, 48, `Day ${days}`, { as: 'title' }), ink(386, 48, verdict, { anchor: 'end', color: verdict === 'well retted' ? deep(COL.good) : verdict === 'fresh flax' ? LOOK.color.soft : deep(COL.bad) }),
-      ...chart.ground, quiet(386, 177, 'days', { anchor: 'end' }),
+      LOOK.ink(238, 48, `Day ${days}`, { as: 'title' }), ink(386, 48, lifted ? verdict : '', { anchor: 'end', color: verdict === 'well retted' ? deep(COL.good) : verdict === 'fresh flax' ? LOOK.color.soft : deep(COL.bad) }),
+      ...(!lifted ? snapped(clean, split) : [...chart.ground, quiet(386, 177, 'days', { anchor: 'end' }),
       chart.curve(line((x) => retState(x).strength), STRONG, 2.8), chart.curve(line((x) => retState(x).clean), CLEAN, 2.8),
       chart.dot(days, strength, STRONG), chart.dot(days, clean, CLEAN),
       ink(238, 197, 'comes clean', { color: deep(CLEAN) }), ink(386, 197, pct(clean), { anchor: 'end', color: deep(CLEAN) }),
-      ink(238, 214, 'fiber strength', { color: deep(STRONG) }), ink(386, 214, pct(strength), { anchor: 'end', color: deep(STRONG) }));
+      ink(238, 214, 'fiber strength', { color: deep(STRONG) }), ink(386, 214, pct(strength), { anchor: 'end', color: deep(STRONG) })]));
     redraw(g, ...parts);
+    lift.disabled = lifted;
+    if (!lifted) {
+      f.readout.textContent = days === 0
+        ? 'Fresh flax, just sunk in the water. Let the days pass and look at a snapped stem each time. Lift the flax out when you judge the fiber will come away clean and whole.'
+        : clean < 0.3 ? 'You snap a stem. It cracks and bends, and skin, fiber and core stay stuck together.'
+          : clean < 0.9 ? 'You snap a stem. The core breaks, but pieces of it and shreds of skin hang on to the fiber.'
+            : strength < 0.9 ? 'You snap a stem. The core drops out, but the ribbon of fiber frays and pulls apart in your fingers.'
+              : 'You snap a stem. The core drops out, and the fiber hangs on in one whole ribbon.';
+      return;
+    }
     f.readout.textContent = days === 0
-      ? 'Fresh flax: the fiber bundle is held fast by the soft, pectin-glued tissue of the skin and phloem round it, and joined to the woody core.'
+      ? 'Too soon. In fresh flax the fiber bundle is held fast by the soft, pectin-glued tissue of the skin and phloem round it, and joined to the woody core.'
       : clean < 0.9
         ? 'Under-retted. The bacteria have eaten some of the soft tissue, but skin and pieces of woody core still cling to the bundle and would tear fiber away in scutching.'
         : strength < 0.9
           ? 'Over-retted. With the soft tissue gone, the bacteria have split the bundle into single cells and started on their cellulose walls. The fiber is weak and much of it will be short tow.'
-          : 'Well retted. The soft tissue is gone and the bundle comes away clean from the skin and the woody core, still whole and strong. Time to lift the flax out and dry it.';
+          : 'Well retted. The soft tissue is gone and the bundle comes away clean from the skin and the woody core, still whole and strong. Lay it out to dry.';
     if (days > 0 && wellRetted(retProgress(days, PONDS[pond].temp))) t.done();
   };
 
-  const temps = choices(PONDS.map((x) => x.name), (i) => { pond = i; paint(); });
+  const temps = choices(PONDS.map((x) => x.name), (i) => { pond = i; lifted = false; paint(); });
+  const lift = el('button.btn.btn-small', { type: 'button', onclick: () => { lifted = true; paint(); } }, 'Lift the flax out') as HTMLButtonElement;
+  const s = slider('Days in the water', { min: 0, max: 30, step: 0.5, value: 0, show: (v) => `${v}`, onInput: (v) => { days = v; lifted = false; paint(); }, color: 'microbe' });
   temps.pick(1);
-  const s = slider('Days in the water', { min: 0, max: 30, step: 0.5, value: 0, show: (v) => `${v}`, onInput: (v) => { days = v; paint(); }, color: 'microbe' });
-  f.controls.append(temps.node, s.node);
-  paint();
-  guessFirst(t, f, {
-    ask: 'In a summer river at about 20 °C, when should the flax come out?',
-    options: ['After 2 days', 'After about 10 days', 'After 5 weeks'],
-    answer: 1,
-    why: [
-      'After 2 days the bacteria have barely started on the soft tissue, so the fiber is still stuck to the stem.',
-      'About 10 days at 20 °C is typical of water retting: long enough to rot the soft tissue, not long enough to weaken the fiber.',
-      'After 5 weeks in warm water the bacteria would have gone on to split and weaken the fiber itself.',
-    ],
-    sliders: [s],
-    hidden: [temps.node],
-    after: () => paint(),
-  });
+  // The ponds are a setting, not a guess: without this the readout stands above the controls and pushes them about.
+  temps.node.classList.remove('fig-choices');
+  f.controls.append(temps.node, s.node, lift);
   return f.node;
 });
 

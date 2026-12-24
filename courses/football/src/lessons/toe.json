@@ -79,38 +79,60 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The change shows in the league's numbers. Before you look, guess what share of field goal attempts NFL kickers made in 1967."
+          "text": "The change shows in the league's numbers. Long kicks show it best, because they forgive the least. Use them to judge the season of 1967, when most kickers still came straight at the ball."
         },
         {
           "type": "interactive_diagram",
           "id": "scale-guess",
-          "caption": "League-wide field goal accuracy in 1967 and in 2013. Source: Pro Football Hall of Fame.",
+          "caption": "League-wide field goal accuracy, for all kicks and for long ones, then and now. Source: Pro Football Hall of Fame.",
           "goal": "guess",
-          "task": "Guess the 1967 figure first",
+          "task": "Judge 1967 against the other bars",
           "options": {
-            "title": "NFL field goals made",
+            "title": "Field goals made, of every 100 tried",
             "unit": "%",
             "items": [
               {
-                "label": "1967",
-                "value": 51,
-                "color": "steel"
+                "label": "All kicks, 2013",
+                "value": 86.5,
+                "says": "86.5%",
+                "color": "offense"
               },
               {
-                "label": "2013",
-                "value": 86.5,
+                "label": "50 yards or more, 2010 to 2018",
+                "value": 55.9,
+                "says": "55.9%",
                 "color": "offense"
+              },
+              {
+                "label": "All kicks, 1967",
+                "value": 51,
+                "says": "51%",
+                "color": "steel",
+                "bold": true
+              },
+              {
+                "label": "50 yards or more, 1960s",
+                "value": 13.1,
+                "says": "13.1%",
+                "color": "steel"
               }
             ],
             "guess": {
-              "item": 0,
-              "ask": "What share of field goal attempts were good in 1967?",
+              "item": 2,
+              "ask": "In 1967, how many of all the field goals tried were good, short and long together?",
               "options": [
-                51,
-                68,
-                79
+                "Nearly as many as in 2013",
+                "About half",
+                "About as few as the long ones of the 1960s"
+              ],
+              "answer": 1,
+              "why": [
+                "Today's kickers lose some accuracy at long range. The straight-on kickers lost most of theirs, and their short kicks strayed too.",
+                "Short kicks were easier than long ones, but a toe that hits a little off still sends the ball wide.",
+                "Most kicks were shorter than 50 yards, and those went in far more often."
               ]
-            }
+            },
+            "max": 100
           }
         },
         {

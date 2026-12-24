@@ -98,5 +98,78 @@
       "New figure black-hole-sky: check its caption, its task and the words in its readout. It is a playground with no guess.",
       "The dark disc 2.6 times as wide as the horizon is new here; Brighter than a galaxy says about two and a half times."
     ]
+  },
+  {
+    "lesson": "bending",
+    "added": "2026-12-24",
+    "what": "the GPS figure reworked: its task and caption, the paragraph after it, and the last summary and plate line",
+    "notes": [
+      "The guess is gone; do not put one back.",
+      "The figure shows a measured distance to one satellite, not a position. Keep the point that a clock error shared by all satellites mostly ends up in the time a phone works out, not the place (GPS World, “Inside the box: GPS and relativity”). Do not write that a phone’s position would drift 11 km a day.",
+      "The figure rounds the clock gains down to 45, 7 and 38, as the text does."
+    ]
+  },
+  {
+    "lesson": "loops",
+    "added": "2026-12-24",
+    "what": "the figure of Kepler’s circle reworked: its task and caption changed",
+    "notes": [
+      "The guess is gone; do not put one back.",
+      "The reader squeezes the circle until it meets Tycho’s points."
+    ]
+  },
+  {
+    "lesson": "missing-mass",
+    "added": "2026-12-24",
+    "what": "the ripples figure reworked: its task and caption changed",
+    "notes": [
+      "The guess is gone; do not put one back.",
+      "Two unnamed patches of the universe run forward to today; the reader says which has the dark matter. Nothing before the figure may name the left or right patch."
+    ]
+  },
+  {
+    "lesson": "parallax",
+    "added": "2026-12-24",
+    "what": "the aberration figure reworked: its task and caption changed",
+    "notes": [
+      "The guess is gone; do not put one back.",
+      "It now has two parts, rain and an umbrella, then starlight and a telescope."
+    ]
+  },
+  {
+    "lesson": "quasars",
+    "added": "2026-12-24",
+    "what": "the S2 figure reworked: its task and caption changed",
+    "notes": [
+      "The guess is gone; do not put one back.",
+      "Keep the sign ∗ in Sagittarius A∗ in the caption."
+    ]
+  },
+  {
+    "lesson": "shadows",
+    "added": "2026-12-24",
+    "what": "the half Moon figure reworked: its task changed",
+    "notes": [
+      "The guess is gone; do not put one back.",
+      "The reader opens the angle until the Sun reaches its real place, 390 Moon distances."
+    ]
+  },
+  {
+    "lesson": "sunshine",
+    "added": "2026-12-24",
+    "what": "the fuel figure reworked: its task and caption changed, the first sentence after it, and the sentence on how long a Sun of coal would last",
+    "notes": [
+      "The guess is gone; do not put one back.",
+      "The figure names fusion before the text explains it; the caption says that the next part does."
+    ]
+  },
+  {
+    "lesson": "muons",
+    "added": "2026-12-24",
+    "what": "the light clock figure reworked: its task changed",
+    "notes": [
+      "The guess is gone; do not put one back.",
+      "The task no longer gives away 87%; the reader finds it, and the paragraph after confirms it."
+    ]
   }
 ]

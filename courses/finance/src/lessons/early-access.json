@@ -44,19 +44,19 @@
         },
         {
           "type": "text",
-          "text": "The tax on each rung is low if there is little other income that year: a married couple with no other income converting $60,000 subtracts the $32,200 standard deduction and owes $2,840 on the rest in 2026, under 5 percent of the $60,000. The catch is the first five years, before any rung ripens, which have to be paid for with something else. Guess first, before the figure: how big a taxable account does a couple spending $60,000 a year need to avoid every penalty?"
+          "text": "The tax on each rung is low if there is little other income that year: a married couple with no other income converting $60,000 subtracts the $32,200 standard deduction and owes $2,840 on the rest in 2026, under 5 percent of the $60,000. The catch is the first five years, before any rung ripens, which have to be paid for with something else. The figure lays out the ladder for a couple who stop at 50 and spend $60,000 a year, with no taxable account to begin with. Find the smallest one that fills the gap before the first rung. Then have them stop at 45 instead, and see whether they need a bigger one."
         },
         {
           "type": "interactive_diagram",
           "id": "bridge",
           "caption": "A couple with $1.2 million in pre-tax accounts and $60,000 of Roth contributions converts a year's spending each year after stopping work, and pays for each year from ripe conversions, then Roth contributions, then a taxable account, then pre-tax money with the penalty. Real dollars (after inflation), 4 percent real growth.",
-          "task": "Guess, then find a taxable balance with no penalty years and one with some",
+          "task": "Just fill the gap, then have them stop five years earlier",
           "goal": "bridge",
           "aspect_ratio": 1.31
         },
         {
           "type": "text",
-          "text": "The first five years after stopping need roughly five years of spending from outside the pre-tax accounts: a taxable account, Roth contributions, cash, or part-time pay. For a couple spending $60,000, that is about $300,000, less what the Roth contributions cover. With it, the ladder takes over in year six and no penalty is ever paid. Without it, the gap years draw pre-tax money early, and the penalty falls on every dollar."
+          "text": "The first five years after stopping need roughly five years of spending from outside the pre-tax accounts: a taxable account, Roth contributions, cash, or part-time pay. For a couple spending $60,000, that is about $300,000, less what the Roth contributions cover. With it, the ladder takes over in year six and no penalty is ever paid. Stopping at 45 needs the same account as stopping at 50, because the wait for the first rung is five years either way; the ladder is what has to be longer. Without it, the gap years draw pre-tax money early, and the penalty falls on every dollar."
         },
         {
           "type": "text",

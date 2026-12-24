@@ -59,7 +59,7 @@
           "type": "interactive_diagram",
           "id": "battery-time",
           "caption": "A 12 V, 7 Ah battery and three loads",
-          "task": "Guess how long it runs the pump",
+          "task": "Judge whether the pump runs as long as the label says",
           "goal": "hours"
         },
         {

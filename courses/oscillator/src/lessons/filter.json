@@ -33,8 +33,8 @@
         {
           "type": "interactive_diagram",
           "id": "rc",
-          "caption": "A 220 Hz square from a 555 through an RC low-pass with C = 10 nF. The ghost bars are the harmonics going in, the green bars the harmonics coming out.",
-          "task": "Leave the cutoff knob alone and move the note across two octaves or more",
+          "caption": "A 220 Hz square from a 555 through an RC low-pass with C = 10 nF. The outlined bars are the harmonics going in, the green bars the harmonics coming out.",
+          "task": "Guess, then leave the cutoff knob alone and move the note across two octaves or more",
           "goal": "track"
         },
         {
@@ -48,7 +48,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A single RC stage rolls off gently. Even at three times the corner frequency, it still passes roughly a third of the incoming voltage, dulling a bright tone without ever closing it off completely. The synthesizer filters in *The buzz in your throat* slice much harder: [[Robert Moog]]'s classic transistor ladder filter cuts at 24 decibels per octave, four times the slope of one RC stage, because it cascades four identical low-pass stages."
+          "text": "A single RC stage rolls off gently. Even at three times the corner frequency, where the 3rd harmonic of the 220 Hz note sat at first, it still passes roughly a third of the incoming voltage, dulling a bright tone without ever closing it off completely. The synthesizer filters in *The buzz in your throat* slice much harder: [[Robert Moog]]'s classic transistor ladder filter cuts at 24 decibels per octave, four times the slope of one RC stage, because it cascades four identical low-pass stages."
         },
         {
           "type": "text",

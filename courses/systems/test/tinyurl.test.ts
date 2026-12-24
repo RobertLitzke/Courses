@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
-import { collisionChance, evenChance, expectedPairs, keySpace, shortenerEstimate } from '../src/figures/tinyurl';
-import { click, context, guess } from './helpers';
+import { collisionChance, dropCodes, evenChance, expectedPairs, keySpace, shortenerEstimate } from '../src/figures/tinyurl';
+import { click, context, guess, returning } from './helpers';
 
 describe('tinyurl: the numbers', () => {
   it('seven characters from 62 symbols make 3.5 trillion codes', () => {
@@ -33,15 +33,52 @@ describe('tinyurl: the numbers', () => {
   });
 });
 
+// Run the figures by hand: everything is on screen, and frames come when pumped.
+const frames: FrameRequestCallback[] = [];
+let clock = 0;
+globalThis.requestAnimationFrame = (cb) => frames.push(cb);
+globalThis.IntersectionObserver = class {
+  constructor(private cb: (e: { isIntersecting: boolean }[]) => void) {}
+  observe() { this.cb([{ isIntersecting: true }]); }
+  disconnect() {}
+} as unknown as typeof IntersectionObserver;
+const pump = (seconds: number) => {
+  clock = Math.max(clock, performance.now());
+  for (let i = 0; i < seconds * 20; i++) {
+    clock += 50;
+    for (const f of frames.splice(0)) f(clock);
+  }
+};
+
 describe('tinyurl: the figures', () => {
-  it('the keys figure is done once the guess is in', async () => {
+  it('a thousand codes clash with most of them still free', () => {
+    const runs = Array.from({ length: 400 }, (_, i) => dropCodes(1000, i + 1).length).sort((a, b) => a - b);
+    expect(runs[200]).toBeGreaterThan(evenChance(1000) - 6);
+    expect(runs[200]).toBeLessThan(evenChance(1000) + 6);
+    expect(runs[399]).toBeLessThan(200);
+  });
+
+  it('the keys figure is done once the codes have dropped to a clash', async () => {
     let done = false;
     const h = FIGURES['tinyurl-keys'](context(), 'guess');
     h.done!.then(() => (done = true));
-    guess(h.node, 'About 2 million');
+    guess(h.node, 'Very little of it');
+    await Promise.resolve();
+    expect(done).toBe(false);
+    pump(8);
     await Promise.resolve();
     expect(done).toBe(true);
+    expect(h.node.textContent).toContain('already taken');
     expect(h.node.textContent).toContain('2.2 million');
+  });
+
+  it('a guess kept from the older question, which had a fourth option, keeps its verdict', async () => {
+    for (const [kept, verdict] of [[1, 'right'], [3, 'wrong']] as const) {
+      const h = FIGURES['tinyurl-keys'](returning(kept), 'guess');
+      await Promise.resolve();
+      expect(h.node.querySelector(`.fig-verdict.${verdict}`)).toBeTruthy();
+      expect(h.node.textContent).not.toContain('undefined');
+    }
   });
 
   it('the api still builds', () => {

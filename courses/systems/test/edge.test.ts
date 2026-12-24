@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { edgeNumbers, hitRate, LADDER, pickRate, playback, T_END, TITLES } from '../src/figures/edge';
-import { click, context, guess, setSlider } from './helpers';
+import { click, context, setSlider } from './helpers';
 
 describe('edge: the steep curve', () => {
   it('a tenth of the catalogue serves about three quarters of the views', () => {
@@ -11,6 +11,10 @@ describe('edge: the steep curve', () => {
     expect(hitRate(TITLES, 1, 3700)).toBeLessThan(0.9);
     expect(hitRate(TITLES, 1, 3800)).toBeGreaterThan(0.9);
     expect(hitRate(TITLES, 1, TITLES)).toBeCloseTo(1, 10);
+  });
+
+  it('each doubling wins about seven homes in a hundred', () => {
+    for (const k of [100, 1000, 5000]) expect(100 * (hitRate(TITLES, 1, 2 * k) - hitRate(TITLES, 1, k))).toBeCloseTo(7.1, 0);
   });
 
   it('steeper popularity makes a small cache better', () => {
@@ -26,7 +30,10 @@ describe('edge: the steep curve', () => {
     let done = false;
     const h = FIGURES['edge-cache'](context(), 'ninety');
     h.done!.then(() => (done = true));
-    guess(h.node, 'About 75%');
+    setSlider(h.node, 0, 667);
+    await Promise.resolve();
+    expect(done).toBe(false);
+    expect(h.node.textContent).toContain('1,000 most popular titles serve 76 homes');
     // Log slider from 10 to 10,000 over 1000 positions; 5,000 titles is at 1000 × log(500)/log(1000).
     setSlider(h.node, 0, Math.round((1000 * Math.log(500)) / Math.log(1000)));
     await Promise.resolve();

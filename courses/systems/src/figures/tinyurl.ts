@@ -2,13 +2,13 @@
 // collide (the birthday problem), the API and the one table, and the finished
 // design with its read path and write path.
 
-import { svg } from 'didactics/dom';
+import { el, svg } from 'didactics/dom';
 import { line, redraw } from 'didactics/draw';
-import { axes } from '../../../../models/diagram-art/src/axes';
-import { glide } from '../../../../models/diagram-art/src/sheet';
+import { makeRng } from 'didactics/rng';
+import { PACE, TRAIL, traffic, type Mover } from '../../../../models/diagram-art/src/traffic';
 import { liveDiagram, statsLine, type PartSpec } from './diagram';
-import { card, code, deep, LIT, LOOK } from './look';
-import { COL, figure, guessFirst, named, pick, slider, tint } from './kit';
+import { card, code, deep, LIT, LOOK, TONE } from './look';
+import { animate, COL, figure, guessFirst, named, pick, reducedMotion, slider, tint, type Task } from './kit';
 
 /** How many codes `len` characters from an alphabet of `alpha` symbols can make. */
 export const keySpace = (alpha: number, len: number) => Math.pow(alpha, len);
@@ -30,61 +30,117 @@ export function shortenerEstimate(newPerMonth = 100e6, readsPerWrite = 100, byte
   return { writes, reads, rows, bytes: rows * bytesPerRow };
 }
 
-const say = (n: number) => (n >= 1e12 ? `${Number((n / 1e12).toPrecision(2))} trillion` : n >= 1e9 ? `${Number((n / 1e9).toPrecision(2))} billion` : n >= 1e6 ? `${Number((n / 1e6).toPrecision(2))} million` : n >= 1e3 ? `${Number((n / 1e3).toPrecision(2))} thousand` : `${Math.round(n)}`);
+/** A count in words: 2.2 million. */
+const words = (n: number) => (n >= 1e15 ? `${Number((n / 1e15).toPrecision(2))} quadrillion` : n >= 1e12 ? `${Number((n / 1e12).toPrecision(2))} trillion` : n >= 1e9 ? `${Number((n / 1e9).toPrecision(2))} billion` : n >= 1e6 ? `${Number((n / 1e6).toPrecision(2))} million` : Number(n.toPrecision(2)).toLocaleString('en-US'));
 
-const ALPHABETS = [10, 36, 62] as const;
+/** The supply on the board: small enough to see every code. */
+const SMALL = 1000;
+
+/** Codes drawn at random from `supply` until one comes up that is already out; that one is the last. */
+export function dropCodes(supply: number, seed: number): number[] {
+  const rng = makeRng(seed);
+  const out: number[] = [];
+  const taken = new Set<number>();
+  for (;;) {
+    const c = Math.floor(rng() * supply);
+    out.push(c);
+    if (taken.has(c)) return out;
+    taken.add(c);
+  }
+}
 
 export const FIGS = {
-  'tinyurl-keys': figure(['guess'], (_ctx, t) => {
-    const f = LOOK.frame(400, 262, 5);
-    const g = svg('g');
-    f.svg.append(g);
-    let alpha = 62;
+  // What the reader should feel: random codes start to clash while the supply
+  // is still almost untouched, because each new code can match any of those
+  // already out. A supply small enough to see whole, 1,000 codes, is filled at
+  // random until two match; earlier runs stay as marks under it. Goal 'guess'.
+  'tinyurl-keys': figure(['guess'], (ctx, task) => {
+    // Four options once, and the last meant half the supply: that is the third now.
+    const t: Task = { ...task, kept: task.kept === 3 ? 2 : task.kept };
+    const f = LOOK.frame(400, 340, 5);
+    const [ground, g] = [svg('g'), svg('g')];
+    const fall = traffic();
+    f.svg.append(ground, g, fall.node);
     let len = 7;
-    let links = 6e9;
-    let grown = 0;
-    const ax = axes(LOOK, {
-      x: 44, y: 34, w: 340, h: 176,
-      across: { from: 3, to: 13, marks: [3, 5, 7, 9, 11, 13].map((v) => [v, ['1,000', '100,000', '10 million', '1 billion', '100 billion', ''][(v - 3) / 2]] as const), name: 'codes handed out at random' },
-      up: { from: 0, to: 1, marks: [[0, '0%'], [0.5, '50%'], [1, '100%']], name: 'Chance that any two match' },
-    });
+    let seed = 7;
+    let run = dropCodes(SMALL, seed);
+    /** Codes let go so far, and how long this run has gone, s. */
+    let clock = -1;
+    const past: number[] = [];
+    let over = false;
+    const [ACROSS, CELL, TOP] = [40, 9.4, 44];
+    const seat = (code: number) => [12 + (code % ACROSS) * CELL + CELL / 2, TOP + Math.floor(code / ACROSS) * CELL + CELL / 2] as const;
+    const EACH = 0.09;
+    const MOUTH = 26;
+    const cells = (codes: readonly number[]) => codes.map((c) => { const [x, y] = seat(c); return `M${x - 4.1},${y - 4.1}h8.2v8.2h-8.2z`; }).join('');
+    redraw(ground, svg('path', { d: cells(Array.from({ length: SMALL }, (_, i) => i)), fill: '#f7fafc', stroke: tint(TONE.ink, 0.22), 'stroke-width': 0.7 }));
+    const landed = () => run.filter((c, i) => clock - i * EACH >= (seat(c)[1] - MOUTH) / PACE).length;
     const paint = () => {
-      const N = keySpace(alpha, len);
-      const half = evenChance(N);
-      const lx = Math.log10(links);
-      const parts: SVGElement[] = [...ax.ground, line(ax.X(3), ax.Y(0.5), ax.X(13), ax.Y(0.5), COL.busy, 1.3, { 'stroke-dasharray': '5 4' })];
-      if (open()) {
-        const curve = Array.from({ length: 1 + Math.round(400 * grown) }, (_, i) => [3 + i * 0.025, collisionChance(10 ** (3 + i * 0.025), N)] as const);
-        const hx = Math.log10(half);
-        const late = hx > 8;
-        const here = collisionChance(links, N);
-        const pairs = expectedPairs(links, N);
-        const side = lx > 8 ? 'end' : 'start';
-        parts.push(ax.curve(curve, COL.error, 2.6));
-        if (grown === 1) parts.push(
-          line(ax.X(hx), ax.Y(0.5), ax.X(hx), ax.Y(0), COL.error, 1.3, { 'stroke-dasharray': '4 3' }), ax.dot(hx, 0.5, COL.error),
-          line(ax.X(lx), ax.Y(0), ax.X(lx), ax.Y(1), COL.request, 1.6), ax.dot(lx, here, COL.request),
-          LOOK.ink(ax.X(hx) + (late ? -8 : 9), ax.Y(0.5) + (late ? -7 : 16), `even at ${say(half)}`, { anchor: late ? 'end' : 'start', color: deep('error'), edge: '#eef3f7' }),
-          LOOK.ink(ax.X(lx) + (side === 'end' ? -7 : 7), ax.Y(0) - 8, `${say(links)} links`, { anchor: side, color: deep('request'), edge: '#eef3f7' }));
-        f.readout.textContent = `${alpha}^${len} = ${say(N)} codes. Drawn at random, the chance that any two match reaches 50% after ${say(half)}. At ${say(links)} links: ${Math.round(here * 1000) / 10}% chance of at least one repeat, about ${pairs < 1 ? Number(pairs.toPrecision(1)) : say(pairs)} repeats expected.`;
+      const down = over ? run.length : landed();
+      const [sx, sw, sy] = [12, 376, 310];
+      const parts: SVGElement[] = [LOOK.ink(12, 22, 'A small supply: 1,000 codes'), LOOK.ink(388, 22, `${down} handed out`, { anchor: 'end', color: deep('request') }), svg('path', { d: cells(run.slice(0, down)), fill: COL.request })];
+      if (over) {
+        const [x, y] = seat(run[run.length - 1]);
+        parts.push(svg('rect', { x: x - 5.5, y: y - 5.5, width: 11, height: 11, fill: COL.error, stroke: '#ffffff', 'stroke-width': 1.4 }), svg('circle', { cx: x, cy: y, r: 13, fill: 'none', stroke: COL.error, 'stroke-width': 2.2 }),
+          svg('rect', { x: x > 320 ? x - 104 : x + 14, y: y - 8, width: 90, height: 16, fill: '#f7fafc' }),
+          LOOK.ink(x > 320 ? x - 18 : x + 18, y + 4, 'already taken', { anchor: x > 320 ? 'end' : 'start', color: deep('error'), edge: '#f7fafc' }));
       }
+      // Where each run's first clash came, along the whole supply.
+      parts.push(LOOK.soft(sx, sy - 12, past.length ? 'first clash in each run' : 'from the first code handed out'), LOOK.soft(388, sy - 12, 'to the last', { anchor: 'end' }), svg('rect', { x: sx, y: sy - 5, width: sw, height: 10, fill: '#f7fafc', stroke: TONE.soft, 'stroke-width': 1 }));
+      if (down) parts.push(svg('rect', { x: sx, y: sy - 5, width: (down / SMALL) * sw, height: 10, fill: tint(COL.request, 0.55) }));
+      for (const n of past) parts.push(line(sx + (n / SMALL) * sw, sy - 8, sx + (n / SMALL) * sw, sy + 8, COL.error, 2));
+      parts.push(LOOK.soft(200, sy + 22, 'half the supply', { anchor: 'middle' }), line(200, sy + 5, 200, sy + 10, TONE.soft, 1.3));
       redraw(g, ...parts);
     };
-    const reveal = glide((k) => { grown = k; paint(); }, 1);
-    const ab = named(pick(ALPHABETS.map((a) => (a === 10 ? '0–9' : a === 36 ? 'a–z 0–9' : 'a–z A–Z 0–9')), 2, (i) => { alpha = ALPHABETS[i]; paint(); }), 'Symbols:');
-    const ls = slider('Code length', 4, 10, 1, len, (v) => `${v} characters`, (v) => { len = v; paint(); }, 'data');
-    const ns = slider('Links handed out', { min: 1e3, max: 1e13, value: links, scale: 'log', show: say, onInput: (v) => { links = v; paint(); }, color: 'request' });
-    f.controls.append(ab.node, ls.node, ns.node);
+    const say = () => {
+      if (!open()) return;
+      const N = keySpace(62, len);
+      const half = evenChance(N);
+      f.readout.textContent = `${over ? `The first clash came with ${run.length} of 1,000 codes out. ` : ''}Real codes are no different: ${len} characters give ${words(N)}, and a clash is as likely as not once ${words(half)} are out, one code in every ${words(N / half)}.`;
+    };
+    const end = () => {
+      over = true;
+      clock = -1;
+      past.push(run.length);
+      fall.draw([]);
+      again.disabled = false;
+      paint();
+      say();
+      if (t.goal === 'guess') t.done();
+    };
+    const drop = () => {
+      over = false;
+      run = dropCodes(SMALL, seed++);
+      again.disabled = true;
+      if (reducedMotion()) return end();
+      clock = 0;
+      paint();
+      say();
+    };
+    const again = el('button.btn.btn-small', { type: 'button', onclick: drop }, 'Drop codes again') as HTMLButtonElement;
+    const size = slider('Length of a real code', 4, 10, 1, len, (v) => `${v} characters`, (v) => { len = v; say(); }, 'data');
+    f.controls.append(again, size.node);
+    let was = 0;
+    animate(f.svg, ctx, (dt) => {
+      if (clock < 0) return;
+      clock += dt;
+      const down = landed();
+      if (down >= run.length) return end();
+      if (down !== was) { was = down; paint(); }
+      fall.draw(run.flatMap((c, i): Mover[] => {
+        const gone = (clock - i * EACH) * PACE;
+        const [x, y] = seat(c);
+        return gone < 0 || MOUTH + gone >= y ? [] : [{ key: i, x, y: MOUTH + gone, angle: 90, color: COL.request, trail: Math.min(TRAIL, gone) }];
+      }));
+    });
     const open = guessFirst(t, f, {
-      ask: 'Seven characters from 62 symbols make 3.5 trillion codes. If each new link gets a code at random, after how many links is there an even chance that any two of them share a code?',
-      options: ['About 2,000', 'About 2 million', 'About 2 billion', 'About 1.7 trillion'],
+      ask: 'Codes are handed out at random, with no check whether one is already in use. How much of this supply will be gone when a new link first gets a code that another already has?',
+      // The second stays second: a right guess kept from the older question is still right.
+      options: ['Nearly all of it', 'Very little of it', 'About half'],
       answer: 1,
-      sliders: [ls, ns],
-      hidden: [ab.node],
-      after: () => {
-        reveal();
-        if (t.goal === 'guess') t.done();
-      },
+      sliders: [size],
+      hidden: [again],
+      after: drop,
     });
     paint();
     return f.node;

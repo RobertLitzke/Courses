@@ -1,0 +1,123 @@
+{
+  "title": "Guesses reworked: Astronomy",
+  "intro": "Nine figures whose question asked for a number the reader could only know or work out. Each now asks for something a reader can judge by looking, comparing or trying.",
+  "course": "astronomy",
+  "items": [
+    {
+      "course": "astronomy",
+      "lesson": "bending",
+      "id": "gps",
+      "title": "GPS without relativity",
+      "purpose": "Feel how much a few millionths of a second a day matter when light is the ruler, and that height pushes the clocks harder than speed, and the other way.",
+      "now": "No guess of a distance. A map with the measured distance to a satellite laid over it: switch off either correction, let time run, and watch where the distance ends.",
+      "states": [
+        "click('Correct for height');click('Correct for speed');set(0,540)",
+        "click('Correct for speed');set(0,1000)",
+        "click('Correct for speed');set(0,1000);click('Correct for speed');click('Correct for height')"
+      ]
+    },
+    {
+      "course": "astronomy",
+      "lesson": "loops",
+      "id": "squeeze",
+      "title": "Squeezing Kepler’s circle",
+      "purpose": "Feel how small a change of shape Kepler was after.",
+      "now": "No guess of a percentage. Squeeze the circle by hand until it meets Tycho’s points, then see the same orbit in its true shape, still a circle to the eye.",
+      "states": [
+        "set(0,0.2)",
+        "const ch=n=>f.querySelectorAll('input[type=range]')[n].dispatchEvent(new Event('change',{bubbles:true}));set(0,0.43);ch(0)",
+        "set(0,0.8)"
+      ]
+    },
+    {
+      "course": "astronomy",
+      "lesson": "missing-mass",
+      "id": "ripples",
+      "title": "Ripples into galaxies",
+      "purpose": "See that ordinary matter alone runs out of time to clump, and that dark matter wins by its head start.",
+      "now": "No percentage. Two unnamed patches of the universe run forward side by side above the chart; the reader says which has the dark matter.",
+      "states": [
+        "set(0,258)",
+        "set(0,820);click('Left')",
+        "set(0,1000)",
+        "set(0,1000);click('Right')"
+      ]
+    },
+    {
+      "course": "astronomy",
+      "lesson": "parallax",
+      "id": "aberration",
+      "title": "Tilted starlight",
+      "purpose": "Feel that a slant says how fast you go against how fast the thing you run through falls.",
+      "now": "No guess of a ratio. First run through rain until it comes straight down a tipped umbrella; then set light’s speed until the star’s circle matches Bradley’s.",
+      "states": [
+        "const ch=n=>f.querySelectorAll('input[type=range]')[n].dispatchEvent(new Event('change',{bubbles:true}));set(1,4);ch(1)",
+        "click('Starlight');set(2,2.5)",
+        "const ch=n=>f.querySelectorAll('input[type=range]')[n].dispatchEvent(new Event('change',{bubbles:true}));set(1,4);ch(1);click('Starlight');set(2,4);ch(2)"
+      ]
+    },
+    {
+      "course": "astronomy",
+      "lesson": "quasars",
+      "id": "s2",
+      "title": "S2 round the center",
+      "purpose": "Feel that the mass in the middle sets the pace, and how much of it S2 needs.",
+      "now": "No guess of a mass. Your star sets off with S2 round the mass you choose: add mass until both come home together.",
+      "states": [
+        "set(0,460)",
+        "const ch=n=>f.querySelectorAll('input[type=range]')[n].dispatchEvent(new Event('change',{bubbles:true}));set(0,544);ch(0);await wait(3500)",
+        "set(0,750)"
+      ]
+    },
+    {
+      "course": "astronomy",
+      "lesson": "shadows",
+      "id": "half-moon",
+      "title": "Aristarchus’s angle",
+      "purpose": "Feel that near a right angle each equal nudge sends the Sun much farther than the last.",
+      "now": "No guess of a multiple. Open the angle until the Sun reaches its real place; near the end one nudge misses by a hundred Moon distances.",
+      "states": [
+        "set(0,88)",
+        "set(0,89)",
+        "const ch=n=>f.querySelectorAll('input[type=range]')[n].dispatchEvent(new Event('change',{bubbles:true}));set(0,89.85);ch(0)",
+        "set(0,89.9)"
+      ]
+    },
+    {
+      "course": "astronomy",
+      "lesson": "sunshine",
+      "id": "fuel",
+      "title": "Fuel for the Sun",
+      "purpose": "Feel how far short burning and shrinking fall of the age of the Earth.",
+      "now": "No guess and no slider of shares. Try burning, shrinking and fusing: each leaves its bar beside the ages of things on Earth.",
+      "states": [
+        "click('Shrinking');await wait(900)",
+        "click('Shrinking');click('Fusing');await wait(1200)"
+      ]
+    },
+    {
+      "course": "astronomy",
+      "lesson": "muons",
+      "id": "light-clock",
+      "title": "A clock on a train",
+      "purpose": "Feel how late the effect comes: the clocks nearly agree until the train is very fast, then part quickly.",
+      "now": "No guess. Raise the train’s speed until its clock ticks half as often as the platform’s; 87% is what the reader finds.",
+      "states": [
+        "set(0,0.5);await wait(3000)",
+        "const ch=n=>f.querySelectorAll('input[type=range]')[n].dispatchEvent(new Event('change',{bubbles:true}));set(0,0.87);ch(0);await wait(3500)"
+      ]
+    },
+    {
+      "course": "testing",
+      "lesson": "dark",
+      "id": "wide-binaries",
+      "title": "Newton against MOND",
+      "purpose": "Feel that the two laws are one law until the pull is very weak, so only stars very far apart can test them.",
+      "now": "No guess of a distance. Pull the stars apart; MOND’s stars slowly pull ahead of Newton’s, and the curve is drawn as far as the reader has gone.",
+      "states": [
+        "set(0,3.4)",
+        "set(0,4.1)"
+      ]
+    }
+  ]
+}

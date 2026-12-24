@@ -8,7 +8,7 @@ import { redraw } from 'didactics/draw';
 import { runHousehold, type Household, type Strategy } from '../engine/household';
 import { RULES } from '../engine/rules';
 import { federalTax } from '../engine/tax';
-import { COL, figure, guessFirst, k, pct, slider, usd } from './kit';
+import { COL, figure, k, onStop, pct, slider, usd } from './kit';
 import { chart, LEFT, RIGHT, rule, runsOf, stepsOf } from './ledger';
 import { engrave, INK, LOOK } from './look';
 
@@ -20,62 +20,85 @@ const J = { status: 'joint' as const };
 /** The extra federal tax a conversion of `c` adds to a year with `gains` of long-term gains. */
 export const conversionCost = (c: number, gains: number) => federalTax({ pretax: c, gains }, J).total - federalTax({ gains }, J).total;
 
+/** Income, before the deduction, at the top of the 0 percent band for a couple's gains. */
+const BRIM = RULES.federal.standardDeduction.joint + RULES.federal.gains.zeroTop.joint;
+
 /**
- * What the reader should be able to work out: gains and a conversion compete
- * for the same low brackets, so the same conversion costs more on top of more gains.
+ * What the reader should be able to feel: a conversion goes in under the gains
+ * and lifts them, and the space under the line is shared. The reader converts
+ * until the gains touch it, for two sizes of gains; the figure works out what
+ * the next dollars cost.
  */
 export const fillFigure = figure(['fill'], (_ctx, t) => {
   const f = LOOK.frame(W, 306, 5);
   const g = svg('g');
   f.svg.append(g);
-  let c = 100_000;
+  let c = 20_000;
   let gains = 40_000;
-  let lowGains = false;
-  let highGains = false;
+  /** The gains for which the reader has filled the space to the line. */
+  const filled = new Set<number>();
+  const apart = () => filled.size > 1 && Math.max(...filled) - Math.min(...filled) >= 10_000;
   const max = 250_000;
+  const [foot, high, tall] = [252, 34, 240_000];
+  const Y = (v: number) => foot - (Math.min(v, tall) / tall) * (foot - high);
+  const [x, wide] = [92, 70];
+  const brackets = RULES.federal.brackets.joint;
+  const D = RULES.federal.standardDeduction.joint;
   const paint = () => {
-    const known = open();
-    const a = chart({ x: 42, y: 34, w: 332, h: 96, xmin: 0, xmax: max, ymin: 0, ymax: 60_000, xticks: [], yticks: [0, 20_000, 40_000, 60_000], yfmt: k, ylabel: 'Federal tax the conversion adds' });
-    const b = chart({ x: 42, y: 166, w: 332, h: 76, xmin: 0, xmax: max, ymin: 0, ymax: 0.4, xticks: [0, 50_000, 100_000, 150_000, 200_000, 250_000], yticks: [0, 0.2, 0.4], xfmt: k, yfmt: (v) => pct(v, 0), xlabel: 'Roth conversion this year', ylabel: 'Rate on the next $1,000 converted' });
-    const pts: [number, number][] = [];
-    const rate: [number, number][] = [];
-    for (let x = 0; x <= max; x += 1000) {
-      pts.push([x, conversionCost(x, gains)]);
-      if (x < max) rate.push([x, (conversionCost(x + 1000, gains) - conversionCost(x, gains)) / 1000]);
-    }
+    const top = c + gains;
+    const over = Math.min(gains, Math.max(0, top - BRIM));
     const cost = conversionCost(c, gains);
-    const now = (conversionCost(c + 1000, gains) - cost) / 1000;
-    const top12 = RULES.federal.brackets.joint[2][0] + RULES.federal.standardDeduction.joint;
+    const a = chart({ x: 226, y: 46, w: 156, h: 178, xmin: 0, xmax: max, ymin: 0, ymax: 0.4, xticks: [0, 100_000, 200_000], yticks: [0, 0.1, 0.2, 0.3, 0.4], xfmt: k, yfmt: (v) => pct(v, 0), xlabel: 'converted so far' });
+    const rate: [number, number][] = [];
+    for (let v = 0; v < c; v += 1000) rate.push([v, (conversionCost(v + 1000, gains) - conversionCost(v, gains)) / 1000]);
     const runs = runsOf(rate, 1000);
-    const plum = deep(COL.spending);
-    redraw(g, ...a.parts, ...b.parts,
-      ...(known ? [...b.inked(runs, COL.tax), b.path(stepsOf(runs), COL.tax, 2), a.path(pts, COL.tax)] : [ink(a.X(c) + 8, a.Y(0) - 14, '?', { as: 'title', color: plum })]),
-      a.post(top12), b.post(top12),
-      ink(a.X(top12) + (known ? -5 : 5), 48, 'top of the 12% bracket', { anchor: known ? 'end' : 'start', edge }),
-      ...(known ? [
-        a.drop(c, cost, plum), b.drop(c, now, plum), a.dot(c, cost, COL.spending, 5), b.dot(c, now, COL.spending, 4),
-        ink(Math.max(46, a.X(c) - 8), Math.max(64, a.Y(cost) - 9), usd(cost), { as: 'title', anchor: a.X(c) > 100 ? 'end' : 'start', color: plum, edge }),
-      ] : [a.post(c, plum)]),
-      soft(LEFT, 298, `A couple living on ${k(gains)} of long-term gains, plus the conversion`),
+    const said: SVGElement[] = [];
+    const parts: SVGElement[] = [ink(LEFT, 20, 'This year’s income'), ink(200, 20, 'Tax on each $1,000 converted')];
+    const block = (lo: number, hi: number, color: string, name: string, word: string) => {
+      const h = Y(lo) - Y(hi);
+      if (h < 0.5) return;
+      parts.push(svg('rect', { x, y: Y(hi), width: wide, height: h, fill: color }));
+      if (h > 16) said.push(ink(x + wide / 2, (Y(lo) + Y(hi)) / 2 + (h > 34 ? -3 : 4.5), h > 34 ? name : k(hi - lo), { anchor: 'middle', color: word, edge: color }));
+      if (h > 34) said.push(ink(x + wide / 2, (Y(lo) + Y(hi)) / 2 + 13, k(hi - lo), { anchor: 'middle', color: word, edge: color }));
+    };
+    block(0, c, COL.pretax, 'converted', '#ffffff');
+    block(c, top, COL.gains, 'gains', INK);
+    // The tax each slice pays, engraved beside it by its rate.
+    const strip = (lo: number, hi: number, r: number) => { if (hi > lo && r && Y(lo) - Y(hi) > 0.5) parts.push(engrave(x + wide + 3, Y(hi), 14, Y(lo) - Y(hi), COL.tax, r * 2)); };
+    brackets.forEach(([lo, r], i) => strip(D + lo, Math.min(c, i + 1 < brackets.length ? D + brackets[i + 1][0] : Infinity), r));
+    strip(Math.max(c, BRIM), top, 0.15);
+    parts.push(svg('rect', { x: x + wide + 3, y: Y(top), width: 14, height: foot - Y(top), fill: 'none', stroke: INK, 'stroke-width': 0.8 }));
+    if (top > tall) parts.push(svg('path', { d: `M${x - 3} ${high + 7}l19 -6 19 6 19 -6 22 6`, fill: 'none', stroke: LOOK.paper[0], 'stroke-width': 3 }));
+    const line = Y(BRIM);
+    parts.push(rule(LEFT, line, x + wide + 24, line, deep(COL.bad), '5 3', 1.6), rule(x - 6, foot, x + wide + 24, foot, INK, '', 1.2),
+      ink(LEFT, line - 22, 'gains here', { edge }), ink(LEFT, line - 7, 'pay 15%', { edge, color: deep(COL.bad) }),
+      ink(LEFT, line + 17, 'gains here', { edge }), ink(LEFT, line + 32, 'pay 0%', { edge }));
+    redraw(g, ...parts, ...said, ...a.parts,
+      ...a.inked(runs, COL.tax),
+      ...(runs.length ? [a.path(stepsOf(runs), COL.tax, 2.4), a.dot(c, runs[runs.length - 1][2], COL.spending, 5),
+        ink(Math.min(366, a.X(c)), a.Y(runs[runs.length - 1][2]) - 10, pct(runs[runs.length - 1][2], 0), { as: 'title', anchor: 'middle', color: deep(COL.spending), edge })] : []),
+      ink(LEFT, 290, `The conversion adds ${usd(cost)} of tax`, { as: 'title' }),
+      soft(RIGHT, 290, c ? `${pct(cost / c, 1)} of it` : '', { anchor: 'end' }),
     );
-    if (!known) return;
-    if (gains <= 10_000) lowGains = true;
-    if (gains >= 80_000) highGains = true;
-    f.readout.textContent = `Converting ${k(c)} with ${k(gains)} of gains: ${usd(cost)} of extra tax, ${pct(c ? cost / c : 0, 1)} of the conversion. The next $1,000 would cost ${usd(now * 1000)}`
-      + (now > 0.2 && c + RULES.federal.standardDeduction.joint < top12 ? ', more than the 12 percent bracket, because it pushes gains out of the 0 percent band.' : '.')
-      + (lowGains && highGains ? ' The gains and the conversion compete for the same low brackets.' : ' Now change the gains.');
-    if (lowGains && highGains) t.done();
+    const room = BRIM - top;
+    f.readout.textContent = !gains
+      ? `With no gains on top, converting ${k(c)} costs what the brackets say and no more: ${usd(cost)}.`
+      : over > 0
+        ? `The conversion has ${gains > BRIM ? 'lifted the gains further' : `lifted ${k(over)} of gains`} over the line, where they pay 15 percent. Each $1,000 converted now costs ${usd(conversionCost(c + 1000, gains) - cost)}: its own rate, and the gains it lifts.`
+        : room < 5_000
+          ? `The gains just touch the line. The last $5,000 converted cost ${usd(cost - conversionCost(c - 5000, gains))}; the next $5,000 would cost ${usd(conversionCost(c + 5000, gains) - cost)}, because it lifts gains over.${apart() ? ' More gains leave less room to convert.' : ' Now change the gains and fill it again.'}`
+          : `Converting ${k(c)} under ${k(gains)} of gains adds ${usd(cost)} of tax. The gains all still pay 0 percent, with room to lift them further.`;
+  };
+  const check = () => {
+    if (gains < 10_000 || c + gains > BRIM || BRIM - c - gains >= 5_000) return;
+    filled.add(gains);
+    paint();
+    if (apart()) t.done();
   };
   const sC = slider('Conversion', 0, max, 5_000, c, k, (v) => { c = v; paint(); }, 'pretax');
-  const sG = slider('Gains realized', 0, 120_000, 5_000, gains, k, (v) => { gains = v; paint(); }, 'gains');
+  const sG = slider('Gains on top', 0, 120_000, 5_000, gains, k, (v) => { gains = v; paint(); }, 'gains');
+  for (const s of [sC, sG]) onStop(s, check);
   f.controls.append(sC.node, sG.node);
-  const open = guessFirst(t, f, {
-    ask: 'A married couple lives on sales from a taxable account that realize $40,000 of long-term gains. They also convert $100,000 from an IRA to a Roth. How much federal tax does the conversion add?',
-    options: ['About $7,600', 'About $9,000', 'About $12,000'],
-    answer: 1,
-    sliders: [sC, sG],
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });

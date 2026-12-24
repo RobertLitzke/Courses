@@ -7,14 +7,18 @@ import { svg } from 'didactics/dom';
 import { line, redraw } from 'didactics/draw';
 import { count } from 'sysdiagram/numbers';
 import { bar, board, boardParts, key, panel, type Way } from './board-art';
-import { COL, figure, guessFirst, named, pick, slider, tint } from './kit';
+import { traffic, type Mover } from '../../../../models/diagram-art/src/traffic';
+import { animate, COL, figure, guessFirst, named, pick, slider } from './kit';
 import { compact } from './chat';
 import { deep, LOOK, TONE } from './look';
-import { buildTrie, complete, crawl, FRONTIERS, FRONTIER_NAMES, HOSTS, QUERY_LOG, scan, SEARCHES, suggestLoad, type SuggestChoices } from './search-model';
+import { buildTrie, complete, crawl, FRONTIERS, FRONTIER_NAMES, LiveCrawl, QUERY_LOG, scan, SEARCHES, suggestLoad, type SuggestChoices } from './search-model';
 
 export * from './search-model';
 
 const weight = (n: number) => Math.max(0, Math.min(1, (Math.log10(Math.max(n, 1)) - 4) / 2.5));
+
+/** The crawler's crew. */
+const FETCHERS = 200;
 
 /** The query log as rows of letters in the order of the alphabet: each row draws only the letters no row above it has. */
 const TRIE_ROWS = [...QUERY_LOG].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([q, n], i, all) => {
@@ -23,66 +27,107 @@ const TRIE_ROWS = [...QUERY_LOG].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([q,
 });
 
 export const FIGS = {
-  'search-frontier': figure(['polite'], (_ctx, t) => {
-    const f = LOOK.frame(400, 312, 3);
-    const g = svg('g');
-    f.svg.append(g);
+  // What the reader should feel: one slow door stops a whole crew when they all
+  // take work from one list, because each fetcher sooner or later draws a link
+  // to the big site and joins the line there. The guess is asked with the clock
+  // stopped as the first links are handed out: a fifth of the crew already
+  // stand at that door, and the rest are about to draw again. Goal 'polite'.
+  'search-frontier': figure(['polite'], (ctx, t) => {
+    const f = LOOK.frame(400, 322, 4);
+    const [g, back] = [svg('g'), svg('g')];
+    const crew = traffic();
+    f.svg.append(back, crew.node, g);
     let design = 0;
-    let fetchers = 200;
     let share = 0.2;
     let open = false;
-    const paint = () => {
-      // The shared queue is slow, and its rate settles only over a long crawl.
-      const r = crawl(FRONTIERS[design], fetchers, share, FRONTIERS[design] === 'fifo' && share > 0 ? 600 : 60);
-      const parts: SVGElement[] = [panel(12, 48, 376, 130)];
-      // The fetchers, a square for each, by how they spend their time.
-      const waiting = Math.round(fetchers * r.waiting);
-      parts.push(LOOK.ink(12, 20, `${fetchers} fetchers`, { as: 'title' }));
-      parts.push(...(open ? [...key(12, 40, `${fetchers - waiting} fetching`, COL.request), ...key(124, 40, `${waiting} waiting for a site`, COL.busy)] : [LOOK.soft(12, 40, 'each fetches one page at a time')]));
-      if (open) parts.push(LOOK.ink(388, 26, r.pages < 10 ? r.pages.toFixed(1) : count(r.pages), { as: 'figure', anchor: 'end', color: deep(r.pages > 300 ? 'answer' : 'busy') }), LOOK.soft(388, 41, 'pages a second', { anchor: 'end' }));
-      // As big as lets them all fit.
-      let across = 10;
-      while (Math.ceil(fetchers / across) * (366 / across) > 121) across++;
-      const step = 366 / across;
-      for (let i = 0; i < fetchers; i++)
-        parts.push(svg('rect', { x: 17 + (i % across) * step, y: 53 + Math.floor(i / across) * step, width: step - 2.2, height: step - 2.2, fill: !open ? tint(TONE.soft, 0.35) : i < fetchers - waiting ? COL.request : COL.busy }));
-      // What the sites feel, against the polite limit.
-      const X = (v: number) => 104 + (Math.min(v, 5) / 5) * 270;
-      const others = (r.pages - r.bigRate) / (HOSTS - 1);
-      parts.push(LOOK.ink(12, 204, 'Requests a second to one site', { as: 'title' }), svg('rect', { x: 104, y: 216, width: 284, height: 64, fill: '#ffffff', opacity: 0.42 }));
-      ([['The big site', r.bigRate], ['Any other site', others]] as const).forEach(([name, v], i) => {
-        const y = 221 + i * 30;
-        parts.push(LOOK.ink(98, y + 15, name, { anchor: 'end' }));
-        if (!open) return parts.push(LOOK.ink(112, y + 15, '?'));
-        const over = v > 1.05;
-        const off = v > 5;
-        parts.push(...bar(104, y, off ? 284 : X(v) - 104, 22, over ? 'error' : 'request', v < 0.1 ? '' : v.toFixed(v < 10 ? 1 : 0), 388));
-        if (v < 0.1) parts.push(LOOK.ink(X(1) + 6, y + 15.5, 'under 0.1', { color: deep('request') }));
-        // A bar too long for the drawing is cut through.
-        if (off) parts.push(svg('path', { d: `M330,${y + 25}l8,-28`, stroke: '#ffffff', 'stroke-width': 5 }));
-      });
-      parts.push(line(X(1), 212, X(1), 284, COL.answer, 2, { 'stroke-dasharray': '5 4' }), LOOK.ink(X(1), 298, 'polite: 1', { anchor: 'middle', color: deep('answer') }));
-      parts.push(LOOK.soft(388, 298, `${Math.round(share * 100)}% of links go to the big site`, { anchor: 'end' }));
-      redraw(g, ...parts);
-      if (open) {
-        const fair = r.bigRate <= 1.05;
-        f.readout.textContent = `${FRONTIER_NAMES[design]}: ${r.pages < 10 ? r.pages.toFixed(1) : count(r.pages)} pages a second, with fetchers waiting ${Math.round(r.waiting * 100)}% of the time. The big site gets ${r.bigRate.toFixed(1)} requests a second${fair ? '' : ', far over the polite rate'}.`;
-        if (FRONTIERS[design] === 'perhost' && r.pages > 300) t.done();
-      }
+    let live = new LiveCrawl(FRONTIERS[design], FETCHERS, share);
+    const [ACROSS, STEP, TOP] = [16, 11, 78];
+    /** Rows run there and back, so a line shuffles up without anyone crossing it. */
+    const seat = (x: number, i: number): [number, number] => {
+      const row = Math.floor(i / ACROSS);
+      const along = i % ACROSS;
+      return [x + 7.5 + (row % 2 ? ACROSS - 1 - along : along) * STEP, TOP + 9 + row * STEP];
     };
-    const designs = named(pick(FRONTIER_NAMES, 0, (i) => { design = i; paint(); }), 'Frontier:');
-    const fet = slider('Fetchers', 10, 500, 10, fetchers, (v) => `${v}`, (v) => { fetchers = v; paint(); }, 'request');
-    const sh = slider('Links to the big site', 0, 0.6, 0.05, share, (v) => `${Math.round(v * 100)}%`, (v) => { share = v; paint(); }, 'busy');
-    f.controls.append(designs.node, fet.node, sh.node);
+    /** Where each one stands at the big site when nobody lines up: the first free place, kept until it leaves. */
+    const stood = new Map<number, number>();
+    const X = (v: number) => 104 + (Math.min(v, 5) / 5) * 270;
+    redraw(back, panel(12, TOP, 181, 148), panel(207, TOP, 181, 148),
+      LOOK.ink(12, 72, '999 other sites'), LOOK.ink(207, 72, 'The big site'));
+    let settled = crawl('fifo', FETCHERS, share, 600);
+    const say = () => {
+      const r = settled;
+      const rate = r.pages < 10 ? r.pages.toFixed(0) : count(r.pages);
+      f.readout.textContent = FRONTIERS[design] === 'fifo'
+        ? (share === 0 ? `With no link to the big site nobody lines up, and the crew fetches ${rate} pages a second.` : `One shared list: once settled, about ${rate} pages a second. Each fetcher who leaves the line draws a new link, and sooner or later that link leads back to the big site.`)
+        : FRONTIERS[design] === 'perhost'
+          ? `A list for each site: a fetcher takes a link only from a site that is ready, so nobody stands in line. ${rate} pages a second, and the big site never gets more than one request a second.`
+          : `Nobody waits, and the crawl runs at ${rate} pages a second. The big site is asked ${r.bigRate.toFixed(0)} times a second, which looks like an attack.`;
+      if (FRONTIERS[design] === 'perhost' && r.pages > 300) t.done();
+    };
+    const draw = () => {
+      const line0 = live.fetchers.map((x, i) => ({ x, i })).filter(({ x }) => x.host === 0).sort((a, b) => a.x.start - b.x.start || a.i - b.i);
+      const rank = new Map(line0.map(({ i }, k) => [i, k]));
+      const rude = FRONTIERS[design] === 'none';
+      if (rude) {
+        for (const i of [...stood.keys()]) if (!rank.has(i)) stood.delete(i);
+        const taken = new Set(stood.values());
+        for (const i of rank.keys()) {
+          if (stood.has(i)) continue;
+          let k = 0;
+          while (taken.has(k)) k++;
+          taken.add(k);
+          stood.set(i, k);
+        }
+      } else stood.clear();
+      crew.draw(live.fetchers.map((x, i): Mover => {
+        const k = rude ? stood.get(i) : rank.get(i);
+        const [px, py] = k === undefined ? seat(12, i) : seat(207, k);
+        return { key: i, x: px, y: py, from: [px, py], k: 0.9, color: x.start > live.now ? COL.busy : rude && k !== undefined ? COL.error : COL.request };
+      }));
+      const waiting = live.fetchers.filter((x) => x.start > live.now).length;
+      const there = line0.length;
+      const rate = live.rate();
+      const parts: SVGElement[] = [
+        LOOK.ink(12, 24, `${FETCHERS} fetchers`, { as: 'title' }), ...key(12, 46, `${FETCHERS - waiting} fetching`, COL.request), ...key(124, 46, `${waiting} waiting`, COL.busy),
+        LOOK.soft(388, 72, rude ? `${there} at once` : 'one a second', { anchor: 'end' }),
+      ];
+      if (open) parts.push(LOOK.ink(388, 28, rate < 10 ? rate.toFixed(0) : count(rate), { as: 'figure', anchor: 'end', color: deep(rate > 300 ? 'answer' : 'busy') }), LOOK.soft(388, 46, 'pages a second', { anchor: 'end' }));
+      else parts.push(LOOK.soft(388, 28, 'the first links are out', { anchor: 'end' }), LOOK.soft(388, 44, 'and the clock is stopped', { anchor: 'end' }));
+      // What the big site feels, against the polite limit.
+      const v = open ? settled.bigRate : 1;
+      const over = v > 1.05;
+      const off = v > 5;
+      parts.push(LOOK.ink(12, 250, 'Requests a second to the big site'), svg('rect', { x: 104, y: 258, width: 284, height: 28, fill: '#ffffff', opacity: 0.42 }),
+        ...bar(104, 261, off ? 284 : X(v) - 104, 22, over ? 'error' : 'request', v.toFixed(v < 10 ? 1 : 0), 388),
+        ...(off ? [svg('path', { d: 'M330,286l8,-28', stroke: '#ffffff', 'stroke-width': 5 })] : []),
+        line(X(1), 254, X(1), 290, COL.answer, 2, { 'stroke-dasharray': '5 4' }), LOOK.ink(X(1), 305, 'polite: 1', { anchor: 'middle', color: deep('answer') }));
+      redraw(g, ...parts);
+    };
+    const again = () => {
+      const kind = FRONTIERS[design];
+      // The shared list is slow, and its rate settles only over a long crawl.
+      settled = crawl(kind, FETCHERS, share, kind === 'fifo' && share > 0 ? 600 : 60);
+      live = new LiveCrawl(kind, FETCHERS, share);
+      draw();
+      if (open) say();
+    };
+    const designs = named(pick(FRONTIER_NAMES, 0, (i) => { design = i; again(); }), 'Frontier:');
+    const sh = slider('Links to the big site', 0, 0.6, 0.05, share, (v) => `${Math.round(v * 100)}%`, (v) => { share = v; again(); }, 'busy');
+    f.controls.append(designs.node, sh.node);
     guessFirst(t, f, {
-      ask: 'One shared queue of URLs, 200 fetchers, at most one request a second to any site, and a fifth of the links found point at one big site. About how many pages a second does the crawl manage?',
-      options: ['About 400', 'About 100', 'About 5'],
+      ask: 'Each fetcher takes the next link from one shared list. Those drawn to the big site must wait their turn there; the others finish in half a second and draw again. A minute from now, what are most of the 200 doing?',
+      // In the order of the rates once asked for, so a guess kept from then still gets its own verdict.
+      options: ['Fetching, all over the web', 'Half fetching, half in line', 'Standing in line at the big site'],
       answer: 2,
-      sliders: [fet, sh],
+      sliders: [sh],
       hidden: [designs.node],
-      after: () => { open = true; paint(); },
+      after: () => { open = true; say(); },
     });
-    paint();
+    animate(f.svg, ctx, (dt) => {
+      if (open) live.run(dt);
+      draw();
+    });
+    draw();
     return f.node;
   }),
 

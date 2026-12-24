@@ -1,0 +1,190 @@
+{
+  "title": "Guesses a reader can judge: eight smaller courses",
+  "intro": "Fifteen figures whose question was a number to know or work out, reworked so the reader judges by looking, comparing or trying.",
+  "items": [
+    {
+      "course": "textiles",
+      "lesson": "gin",
+      "id": "cotton-belt",
+      "title": "How far north cotton grows",
+      "purpose": "Feel that the length of the season without frost draws the edge of the cotton country, then compare it with where cotton was grown.",
+      "now": "No guess. The reader moves a line north past strips showing each place’s season, until they fall short of what cotton needs; then the climate, 1860 and today.",
+      "states": [
+        "set(0,33)",
+        "set(0,37);click('Draw the line here')",
+        "set(0,37);click('Draw the line here');click('Add 1860')"
+      ]
+    },
+    {
+      "course": "textiles",
+      "lesson": "warm",
+      "id": "loft",
+      "title": "Air that keeps you warm",
+      "purpose": "Feel how little still air keeps a person warm, and that the layer has to match the cold.",
+      "now": "No guess. The reader thickens the layer until the seated person stops shivering; too thick and they sweat.",
+      "states": [
+        "set(1,-10);set(0,30)",
+        "set(1,-10);set(0,55)"
+      ]
+    },
+    {
+      "course": "textiles",
+      "lesson": "shrink",
+      "id": "prickle",
+      "title": "Why some wool prickles",
+      "purpose": "Feel that a few thick fibers make a cloth itch, so the average must sit well below the thickness that pokes.",
+      "now": "No guess. The reader swaps finer wool against the skin until it stops prickling; fiber ends poke or bend, counted out of forty.",
+      "states": [
+        "set(0,27)",
+        "set(0,21)"
+      ]
+    },
+    {
+      "course": "textiles",
+      "lesson": "recycled",
+      "id": "reshred",
+      "title": "Shredded cotton in a good yarn",
+      "purpose": "Feel how soon short fibers spoil a good yarn.",
+      "now": "No guess. The reader tips in shredded cotton until the yarn breaks, then finds the most it will carry.",
+      "states": [
+        "set(0,0.5)",
+        "set(0,0.5);set(0,0.25)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "hotspot",
+      "id": "plume",
+      "title": "The speed of the Pacific plate",
+      "purpose": "Feel how slowly a plate moves, and that its islands still record it.",
+      "now": "No guess. The reader sets the speed until the model’s volcanoes land on the dated ones, told against how fast nails and hair grow.",
+      "states": [
+        "set(0,5)",
+        "set(0,9)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "osceola",
+      "id": "lahar",
+      "title": "A lahar down the White River",
+      "purpose": "Feel what more mud does: farther, then up out of the canyon.",
+      "now": "No coin toss. Rings mark the towns standing on the old mud; the reader sends more until all four are reached.",
+      "states": [
+        "set(1,240)",
+        "set(0,560);set(1,240)",
+        "set(0,800);set(1,240)"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "power",
+      "id": "battery-time",
+      "title": "How long a battery runs a pump",
+      "purpose": "Feel that a battery’s label is a promise about one drain: draw more and it empties sooner.",
+      "now": "The guess asks whether the pump runs as long as the label says; two arrows show the label’s 1 amp and the pump’s draw. The hours come after.",
+      "states": [
+        "click('No, for less');click('Lock it in')",
+        "click('No, for less');click('Lock it in');click('LED lights')"
+      ]
+    },
+    {
+      "course": "electronics",
+      "lesson": "amplifiers",
+      "id": "gain",
+      "title": "The wave at the collector",
+      "purpose": "Follow one rise at the base through to the collector.",
+      "now": "The guess asks only for the shape, with the wave going in on the scope. The gain comes after.",
+      "states": [
+        "click('Upside down');click('Lock it in')",
+        "click('Upside down');click('Lock it in');set(0,1)"
+      ]
+    },
+    {
+      "course": "oscillator",
+      "lesson": "filter",
+      "id": "rc",
+      "title": "A filter that stays put",
+      "purpose": "Feel that a fixed filter dulls a high note more than a low one.",
+      "now": "The filtered bars and the curve show from the start; the guess asks what a higher note will sound like.",
+      "states": [
+        "click('It gets duller');click('Lock it in')",
+        "click('It gets duller');click('Lock it in');set(1,0);set(1,1000)"
+      ]
+    },
+    {
+      "course": "oscillator",
+      "lesson": "voltage",
+      "id": "cv",
+      "title": "A voltage that sets the note",
+      "purpose": "Feel why a lower control voltage gives a higher note.",
+      "now": "The lower levels are dashed on the scope before the guess; the options are up, down or the same, each with its reason.",
+      "states": [
+        "click('Up: each climb is shorter');click('Lock it in')",
+        "click('Up: each climb is shorter');click('Lock it in');set(0,3.83)"
+      ]
+    },
+    {
+      "course": "old-weather",
+      "lesson": "shadow-stone",
+      "id": "caliche",
+      "title": "A rain gauge in fossil soil",
+      "purpose": "Feel that rain pushes the white layer down, so its depth is a rain gauge.",
+      "now": "No guess. The reader raises the rain until the layer sits where it was found; the chart draws only what they have tried.",
+      "states": [
+        "set(0,380)",
+        "set(0,840)"
+      ]
+    },
+    {
+      "course": "plants-cloth",
+      "lesson": "flax",
+      "id": "ret",
+      "title": "When to lift the flax",
+      "purpose": "Judge readiness by snapping a stem, as a retter did.",
+      "now": "No guess. A snapped stem each day; the reader lifts the flax out, and only then sees the verdict and the chart.",
+      "states": [
+        "set(0,5)",
+        "set(0,10)",
+        "set(0,10);click('Lift the flax out')",
+        "set(0,20)"
+      ]
+    },
+    {
+      "course": "rock-soil",
+      "lesson": "clay",
+      "id": "leaching",
+      "title": "Digging for lime",
+      "purpose": "Feel rain carry the lime out of the soil.",
+      "now": "No guess. The reader digs in wetter and wetter places until the lime is gone; the line of places keeps what they found.",
+      "states": [
+        "set(0,390)",
+        "set(0,440)",
+        "set(0,440);set(0,1000)"
+      ]
+    },
+    {
+      "course": "shores",
+      "lesson": "sunk",
+      "id": "marsh",
+      "title": "Mud that fills its own hole",
+      "purpose": "Feel that mud fills the deep part fast and then slows by itself.",
+      "now": "The guess asks when the mud piles up fastest; steps mark each ten years of it. The drop slider is gone.",
+      "states": [
+        "click('At first, while it lies deep');click('Lock it in');set(1,40)",
+        "click('At first, while it lies deep');click('Lock it in');set(1,60);click('Clear bay');set(1,100)"
+      ]
+    },
+    {
+      "course": "textiles",
+      "lesson": "purple",
+      "id": "scale-guess",
+      "title": "How much dye is in a snail?",
+      "purpose": "Feel how little dye a snail holds, and so why purple was for emperors.",
+      "now": "The guess asks how much dye forty buckets of snails gave, in words. The bar for one gram comes after.",
+      "states": [
+        "click('Less than a teaspoon');click('Lock it in');await wait(1200)"
+      ]
+    }
+  ]
+}

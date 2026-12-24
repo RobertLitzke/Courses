@@ -7,7 +7,7 @@ import { svg } from 'didactics/dom';
 import { line, redraw } from 'didactics/draw';
 import { RULES } from '../engine/rules';
 import { federalTax, marginalRate, type Status } from '../engine/tax';
-import { COL, figure, guessFirst, k, pct, slider, usd } from './kit';
+import { COL, figure, k, onStop, pct, slider, usd } from './kit';
 import { chart, key, LEFT, runsOf, stepsOf } from './ledger';
 import { engrave, INK, LOOK } from './look';
 import { pick } from './plot';
@@ -36,19 +36,21 @@ const cut = (slices: readonly Slice[], a: number, b: number): Slice[] =>
   slices.map(([lo, hi, r]): Slice => [Math.max(lo, a), Math.min(hi, b), r]).filter(([lo, hi]) => hi > lo);
 
 /**
- * What the reader should be able to work out: which rate each dollar of gains
- * meets, by seeing where it lands once ordinary income is stacked under it.
+ * What the reader should be able to feel: gains fill an empty 0 percent band
+ * first, and that band has a brim. Pour them in up to it, then put ordinary
+ * income underneath and see the same gains lifted over it. No guess: the reader
+ * brings the gains to the line by eye and the figure works out the tax.
  * The engraving is the rate: bare paper is untaxed, and twice the rate is twice the ink.
  */
 export const stackFigure = figure(['stack'], (_ctx, t) => {
   const { ink, soft } = LOOK;
-  const f = LOOK.frame(W, 280, 4);
+  const f = LOOK.frame(W, 280, 5);
   const g = svg('g');
   f.svg.append(g);
   let status: Status = 'joint';
   let ordinary = 0;
-  let gains = 120_000;
-  let moved = 0;
+  let gains = 40_000;
+  let full = false;
   const [left, wide] = [12, 376];
   const paint = () => {
     const b = bands(status);
@@ -90,12 +92,10 @@ export const stackFigure = figure(['stack'], (_ctx, t) => {
     block(0, ordinary, COL.pretax, 'ordinary');
     block(ordinary, total, COL.gains, 'gains');
     if (total > max) parts.push(svg('path', { d: `M${left + wide - 7} ${y - 1}l8 7-8 7 8 7-8 8`, fill: 'none', stroke: LOOK.paper[0], 'stroke-width': 3 }), soft(left + wide, y + 58, `on to ${k(total)}`, { anchor: 'end', edge }));
-    if (open()) {
-      row([...cut(b.ordinary, 0, ordinary), ...cut(b.gains, ordinary, total)], y + 28, 13, () => '');
-      const at0 = Math.max(0, Math.min(total, z) - ordinary);
-      const words = !gains ? 'no gains' : at0 === gains ? `all ${k(gains)} of gains at 0%` : at0 ? `gains: ${k(at0)} at 0%, ${k(gains - at0)} above it` : 'no gains left in the 0% band';
-      parts.push(ink(left, 268, `Federal tax ${usd(r.total)}`, { as: 'title' }), soft(left + wide, 268, words, { anchor: 'end' }));
-    } else parts.push(ink(left, 268, 'Federal tax ?', { as: 'title' }));
+    row([...cut(b.ordinary, 0, ordinary), ...cut(b.gains, ordinary, total)], y + 28, 13, () => '');
+    const at0 = Math.max(0, Math.min(total, z) - ordinary);
+    const words = !gains ? 'no gains' : at0 >= gains ? `all ${k(gains)} of gains at 0%` : at0 ? `gains: ${k(at0)} at 0%, ${k(gains - at0)} above it` : 'no gains left in the 0% band';
+    parts.push(ink(left, 268, `Federal tax ${usd(r.total)}`, { as: 'title' }), soft(left + wide, 268, words, { anchor: 'end' }));
     // The scale.
     parts.push(soft(left, y + 58, `${k(b.deduction)} deducted`, { edge }), soft(X(z) - 2, y + 58, `${k(z)}: top of 0% gains`, { edge }));
     const axis = 217;
@@ -103,25 +103,27 @@ export const stackFigure = figure(['stack'], (_ctx, t) => {
     const step = status === 'joint' ? 80_000 : 40_000;
     for (let v = 0; v <= max; v += step) parts.push(line(X(v), axis, X(v), axis + 4, INK, 1), soft(X(v), axis + 17, k(v), { anchor: v === 0 ? 'start' : v === max ? 'end' : 'middle' }));
     redraw(g, ...parts);
-    if (!open()) return;
     const mo = marginalRate({ pretax: ordinary, gains }, 'pretax', { status }, 1000);
     const mg = marginalRate({ pretax: ordinary, gains }, 'gains', { status }, 1000);
-    f.readout.textContent = `Federal tax ${usd(r.total)}: ${usd(r.ordinaryTax)} on ordinary income, ${usd(r.gainsTax)} on gains${r.niit ? `, ${usd(r.niit)} surtax` : ''}. That is ${pct(total ? r.total / total : 0, 1)} of income. `
-      + `The next $1,000 of ordinary income would cost ${pct(mo, 0)}; of gains, ${pct(mg, 0)}.`;
-    if (moved === 3) t.done();
+    const lifted = gains && ordinary ? gains - at0 - Math.max(0, gains - z) : 0;
+    f.readout.textContent = r.total === 0
+      ? (z - total > 5_000 ? `${usd(total)} coming in and no federal tax. The 0 percent band still has room for ${k(z - total)} of gains.`
+        : `The 0 percent band is full to the line: ${usd(total)} coming in and no federal tax. ${ordinary ? '' : 'Now put some ordinary income underneath.'}`)
+      : `Federal tax ${usd(r.total)}, ${pct(r.total / total, 1)} of income: ${usd(r.ordinaryTax)} on ordinary income, ${usd(r.gainsTax)} on gains${r.niit ? `, ${usd(r.niit)} surtax` : ''}. `
+        + (lifted > 0 ? `The ordinary income lifted ${k(lifted)} of gains over the line. ` : '')
+        + `The next $1,000 would cost ${pct(mo, 0)} as ordinary income, ${pct(mg, 0)} as gains.`;
+  };
+  // Full first, by gains alone; then gains that fitted on their own are lifted over the line.
+  const check = () => {
+    const z = bands(status).gains[0][1];
+    if (!ordinary && gains <= z && z - gains < 12_000) full = true;
+    if (full && gains && gains <= z && ordinary + gains > z) t.done();
   };
   const chips = pick(NAMES, 0, (i) => { status = STATUS[i]; paint(); });
-  const sO = slider('Ordinary income', 0, 250_000, 5_000, ordinary, k, (v) => { ordinary = v; moved |= 1; paint(); }, 'pretax');
-  const sG = slider('Long-term gains', 0, 250_000, 5_000, gains, k, (v) => { gains = v; moved |= 2; paint(); }, 'gains');
-  f.controls.append(chips.node, sO.node, sG.node);
-  const open = guessFirst(t, f, {
-    ask: 'A married couple has no wages and lives on $120,000 a year of long-term capital gains and qualified dividends. How much federal income tax do they owe in 2026?',
-    options: ['Nothing', 'About $6,000', 'About $18,000'],
-    answer: 0,
-    sliders: [sO, sG],
-    buttons: chips.buttons,
-    after: () => paint(),
-  });
+  const sO = slider('Ordinary income', 0, 250_000, 5_000, ordinary, k, (v) => { ordinary = v; paint(); }, 'pretax');
+  const sG = slider('Long-term gains', 0, 250_000, 5_000, gains, k, (v) => { gains = v; paint(); }, 'gains');
+  for (const x of [sO, sG]) onStop(x, check);
+  f.controls.append(chips.node, sG.node, sO.node);
   paint();
   return f.node;
 });

@@ -73,22 +73,22 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Once heat reaches the surface, conduction moves it inward by the same mathematics that governed salt diffusion in lesson 2, only about a hundred times faster. The time required to heat the middle grows with the square of the distance from the surface: double the thickness and heating takes four times as long; triple it and it takes nine times."
+          "text": "Once heat reaches the surface, conduction moves it inward by the same mathematics that governed salt diffusion in lesson 2, only about a hundred times faster. It starts fast at the surface and slows as it goes deeper."
         },
         {
           "type": "text",
-          "text": "The figure below heats a room-temperature slab of potato from both faces in boiling water. The slice shows its temperature from face to face when you lift it out, and the curve tracks the centre before and after it leaves the pot. After your guess, a second chart gives the time each thickness needs, with a dot for yours. Make a guess before running it."
+          "text": "The figure below heats two room-temperature slices of potato in the same boiling water, one 1 cm thick and one 2 cm, both cut open to show how far the heat has come in from the faces. The curves track the two middles before and after they leave the pot. Judge the thick slice by eye first; then a second chart gives the time each thickness needs, with a dot for yours."
         },
         {
           "type": "interactive_diagram",
           "id": "heat-bench",
-          "caption": "A slice of potato in boiling water, then lifted out to rest in the air. The slice is drawn to scale. Color runs from cold blue through amber to hot red.",
+          "caption": "Two slices of potato in boiling water, then lifted out to rest in the air. The slices are drawn to scale. Color runs from cold blue through amber to hot red.",
           "task": "Get the center of a slice 2 cm or thicker to 90 °C",
           "goal": "through"
         },
         {
           "type": "text",
-          "text": "To bring the centre to 90 °C (194 °F), a 1 cm slab takes about 3 minutes, a 2 cm slab about 11 and a 4 cm slab about 45. A slab heats through two flat faces, whereas a chunk or whole potato absorbs heat from every side at once, so its centre warms two to three times sooner than a slab of the same thickness. Even so, the square law still governs it: a chunk twice as wide takes about four times as long, which is why potatoes for mash or stew get cut down to matching pieces before going into the pot."
+          "text": "To bring the centre to 90 °C (194 °F), a 1 cm slab takes about 3 minutes, a 2 cm slab about 11 and a 4 cm slab about 45. The time grows with the square of the thickness: double it and heating takes four times as long; triple it and it takes nine times. A slab heats through two flat faces, whereas a chunk or whole potato absorbs heat from every side at once, so its centre warms two to three times sooner than a slab of the same thickness. Even so, the **square law** still governs it: a chunk twice as wide takes about four times as long, which is why potatoes for mash or stew get cut down to matching pieces before going into the pot."
         },
         {
           "type": "text",

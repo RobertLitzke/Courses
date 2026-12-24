@@ -19,7 +19,7 @@
       ]
     },
     {
-      "title": "Thousands of snails a gram",
+      "title": "Mounds of crushed snails",
       "blocks": [
         {
           "type": "text",
@@ -41,40 +41,50 @@
         {
           "type": "interactive_diagram",
           "id": "scale-guess",
-          "caption": "Based on chemist Paul Friedländer's 1909 experiment, in which he extracted pure dye from murex snails himself.",
-          "task": "Guess the snails in a gram of dye",
+          "caption": "Based on chemist Paul Friedländer's 1909 experiment, in which he extracted pure dye from murex snails himself. A bucket is taken to hold about 300 snails.",
+          "task": "Guess how much dye 40 buckets of snails gave",
           "goal": "guess",
           "options": {
-            "title": "Snails",
+            "title": "How much dye is in a snail?",
             "unit": "snails",
-            "log": true,
             "items": [
               {
-                "label": "A full bucket of snails",
+                "label": "A full bucket",
                 "value": 300,
                 "color": "soft"
               },
               {
-                "label": "Snails for 1 g of pure purple dye",
+                "label": "Friedländer’s catch",
+                "value": 12000,
+                "color": "soft"
+              },
+              {
+                "label": "Snails for one gram",
                 "value": 9000,
                 "color": "purple",
-                "says": "about 9,000 snails for a single gram"
+                "says": "about 9,000, or 30 buckets"
               }
             ],
             "guess": {
-              "item": 1,
-              "ask": "A bucket holds about 300 snails. How many snails does it take to make one gram of pure purple dye?",
+              "item": 2,
+              "ask": "In 1909 a chemist cut the glands from 12,000 snails, 40 buckets of them, and drew out all the pure dye. How much did he end up with?",
               "options": [
-                100,
-                900,
-                9000
+                "Enough to fill a cup",
+                "A few spoonfuls",
+                "Less than a teaspoon"
+              ],
+              "answer": 2,
+              "why": [
+                "A cupful would have made purple a cheap dye. The gland is a small part of each snail, and most of what is in it is not dye.",
+                "A spoonful from 40 buckets would still be more than he found.",
+                "He got 1.4 grams, well under a teaspoon, from 40 buckets of snails. That is why crushed shells lie in mounds where the dyers worked."
               ]
             }
           }
         },
         {
           "type": "text",
-          "text": "In 1909, chemist Paul Friedländer processed 12,000 snails to yield just 1.4 grams of pure dye, roughly 9,000 snails per gram. Coloring a single heavy robe deeply took tens of thousands of snails, and the richest shades were double-dyed. Ancient price lists reflect that astronomical labor. In 301 AD, Emperor Diocletian issued a price edict trying to halt inflation across the Roman Empire; stone copies recovered at cities in Turkey such as Aphrodisias cap a Roman pound of silk dyed in the finest purple at 150,000 denarii, compared with 72,000 denarii for a pound of gold. Weight for weight, top-grade purple silk cost roughly twice as much as gold."
+          "text": "Friedländer’s 12,000 snails yielded just 1.4 grams of pure dye, roughly 9,000 snails per gram. Coloring a single heavy robe deeply took tens of thousands of snails, and the richest shades were double-dyed. Ancient price lists reflect that astronomical labor. In 301 AD, Emperor Diocletian issued a price edict trying to halt inflation across the Roman Empire; stone copies recovered at cities in Turkey such as Aphrodisias cap a Roman pound of silk dyed in the finest purple at 150,000 denarii, compared with 72,000 denarii for a pound of gold. Weight for weight, top-grade purple silk cost roughly twice as much as gold."
         }
       ]
     },

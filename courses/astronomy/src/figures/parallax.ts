@@ -4,7 +4,8 @@
 import { svg } from 'didactics/dom';
 import { line, redraw } from 'didactics/draw';
 import { sky, tip, wedge } from './atlas';
-import { COL, figure, guessFirst, sig, slider } from './kit';
+import { stir } from '../../../../models/diagram-art/src/stage';
+import { big, COL, figure, guessFirst, onStop, pills, sig, slider } from './kit';
 import { BRASS, edge, GOLD, INKS, LOOK, orb, plate, starMark, sunHalo } from './look';
 
 const W = 400;
@@ -113,32 +114,97 @@ export const parallaxFigure = figure(['bessel'], (_ctx, t) => {
 
 // ---- Bradley's aberration: running through starlight --------------------------------------------
 
-/** The Earth's speed round the Sun, km a second. */
-const EARTH_KMS = 29.8;
 /** The tilt Bradley measured, arcseconds. */
 export const BRADLEY = 20.5;
 /** The telescope's tilt, arcseconds, if light is `ratio` times as fast as the Earth. */
 export const tilt = (ratio: number) => (Math.atan(1 / ratio) * 180 * 3600) / Math.PI;
 
-// What it is for: working out light's speed from a tilt: the faster light is
-// than the Earth, the less a telescope must lean to keep the light in its tube.
-export const aberrationFigure = figure(['speed'], (_ctx, t) => {
+/** How fast big raindrops fall, meters a second, and how far the reader's umbrella is tipped, degrees: the slant of rain met at half that speed. */
+const RAIN = 8;
+const TIPPED = (Math.atan(0.5) * 180) / Math.PI;
+/** The slant of rain, degrees, for someone running at `v` meters a second. */
+export const rainSlant = (v: number) => (Math.atan(v / RAIN) * 180) / Math.PI;
+
+// What it is for: feeling that a slant says how fast you go against how fast
+// the thing you run through falls. First in the rain, where the reader runs
+// until it comes straight down a tipped umbrella; then in starlight, which
+// must fall ten thousand times as fast as the Earth moves to slant as little
+// as Bradley saw. The figure does the arithmetic.
+export const aberrationFigure = figure(['speed'], (ctx, t) => {
   const H = 290;
-  const f = LOOK.frame(W, H, 7, LOOK.dusk);
+  const f = LOOK.frame(W, H, 6, LOOK.dusk);
   const g = svg('g');
   const [x, top, L] = [112, 56, 156];
   const [cx, cy, PER] = [302, 140, 2.2];
-  f.svg.append(
-    sky(W, H, 7, 16), svg('clipPath', { id: 'tube-room' }, svg('rect', { x: 0, y: 34, width: 204, height: H - 34 })),
+  const blue = LOOK.lit(COL.hot);
+  const starlight = svg('g', {},
     LOOK.cream(14, 24, 'A telescope, carried right', { as: 'title' }), LOOK.cream(386, 24, 'A star’s year', { as: 'title', anchor: 'end' }),
     line(14, 226, 190, 226, LOOK.lit(COL.earth), 3),
     line(14, 246, 60, 246, INKS.cream, 1.6), tip(66, 246, 0, INKS.cream), LOOK.cream(74, 250, 'the Earth moves'),
     svg('circle', { cx, cy, r: BRADLEY * PER, fill: 'none', stroke: INKS.cream, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }),
-    line(286, 246, 304, 246, INKS.cream, 1.4, { 'stroke-dasharray': '5 4' }), LOOK.cream(310, 250, 'Bradley’s'), LOOK.pale(386, 266, `radius ${BRADLEY}″`, { anchor: 'end' }), g,
-  );
+    line(286, 246, 304, 246, INKS.cream, 1.4, { 'stroke-dasharray': '5 4' }), LOOK.cream(310, 250, 'Bradley’s'), LOOK.pale(386, 266, `radius ${BRADLEY}″`, { anchor: 'end' }));
+  const rain = svg('g', {},
+    LOOK.cream(14, 24, 'Standing in the rain', { as: 'title' }), LOOK.cream(386, 24, 'As you run through it', { as: 'title', anchor: 'end' }),
+    svg('clipPath', { id: 'rain-left' }, svg('rect', { x: 14, y: 40, width: 150, height: 186 })), svg('clipPath', { id: 'rain-right' }, svg('rect', { x: 180, y: 40, width: 206, height: 186 })),
+    svg('rect', { x: 14, y: 40, width: 150, height: 186, fill: '#000000', opacity: 0.16 }), svg('rect', { x: 180, y: 40, width: 206, height: 186, fill: '#000000', opacity: 0.16 }),
+    line(14, 226, 164, 226, INKS.cream, 2.4), line(180, 226, 386, 226, INKS.cream, 2.4));
+  f.svg.append(sky(W, H, 7, 16), svg('clipPath', { id: 'tube-room' }, svg('rect', { x: 0, y: 34, width: 204, height: H - 34 })), starlight, rain, g);
+
+  let stage = 0;
+  let speed = 1;
   /** log10 of light's speed over the Earth's. */
   let lg = 0.3;
-  const paint = () => {
+  let kept = false;
+  let home = false;
+  /** How far the drops have fallen, in the drawing's units. */
+  let fallen = 0;
+  const dry = () => Math.abs(rainSlant(speed) - TIPPED) < 1.6;
+  const near = () => Math.abs(tilt(10 ** lg) - BRADLEY) < 1;
+  const drops: SVGElement[] = [];
+
+  /** Someone under an umbrella tipped `lean` degrees forward; `run` 0 to 1 is how long a stride. */
+  const walker = (px: number, lean: number, stride: number) => {
+    const [hx, hy] = [px + 4 + stride * 5, 176];
+    const step = 5 + stride * 13;
+    const r = (lean * Math.PI) / 180;
+    const [ux, uy] = [hx + 10 + 62 * Math.sin(r), 194 - 62 * Math.cos(r)];
+    return [
+      svg('path', { d: `M${px},204L${px + step},225M${px},204L${px - step},${225 - stride * 5}M${px},204L${hx - 1},184M${hx - 2},189L${hx + 10},194`, fill: 'none', stroke: INKS.cream, 'stroke-width': 4, 'stroke-linecap': 'round' }),
+      svg('circle', { cx: hx, cy: hy - 1, r: 6.5, fill: INKS.cream }),
+      line(hx + 10, 194, ux, uy, GOLD, 2.4),
+      svg('path', { d: 'M-40,14C-34,-12 34,-12 40,14Q30,7 20,14Q10,7 0,14Q-10,7 -20,14Q-30,7 -40,14Z', transform: `translate(${ux.toFixed(1)},${uy.toFixed(1)}) rotate(${lean.toFixed(1)})`, fill: GOLD, stroke: LOOK.dusk[0], 'stroke-width': 1 }),
+    ];
+  };
+  const paintRain = () => {
+    const slant = rainSlant(speed);
+    const r = (slant * Math.PI) / 180;
+    /** Streaks falling at `a` radians from straight down, toward the left. */
+    const sheetOf = (x0: number, x1: number, a: number, clip: string) => {
+      const d: string[] = [];
+      for (let q = x0 - 10; q < x1 + 200 * Math.tan(a) + 10; q += 17) { const y = 34 - ((q * 7) % 38); d.push(`M${q},${y}L${(q - (230 - y) * Math.tan(a)).toFixed(1)},230`); }
+      const p = svg('path', { d: d.join(''), fill: 'none', stroke: blue, 'stroke-width': 1.8, 'stroke-linecap': 'round', opacity: 0.75, 'stroke-dasharray': '16 22', 'stroke-dashoffset': (-fallen).toFixed(1), 'clip-path': `url(#${clip})` });
+      drops.push(p);
+      return p;
+    };
+    drops.length = 0;
+    // The way the rain comes, along the umbrella's shaft or across it.
+    const [ex, ey] = [316, 212];
+    const long = 140;
+    redraw(g,
+      sheetOf(14, 164, 0, 'rain-left'), ...walker(82, 0, 0),
+      sheetOf(180, 386, r, 'rain-right'), ...walker(262, TIPPED, Math.min(1, speed / 6)),
+      line(ex + long * Math.sin(r), ey - long * Math.cos(r), ex, ey, INKS.cream, 1.8), tip(ex, ey, 90 + slant, INKS.cream, 7),
+      line(218, 246, 218 + 9 * speed + 1, 246, INKS.cream, 1.6), tip(226 + 9 * speed, 246, 0, INKS.cream),
+      LOOK.cream(14, 250, 'it falls straight down'), LOOK.cream(180, 250, 'you'),
+      LOOK.cream(180, 272, dry() ? 'straight down the shaft' : slant < TIPPED ? 'steeper than the shaft' : 'flatter than the shaft', { color: GOLD }),
+    );
+    f.readout.textContent = dry()
+      ? `The rain comes straight down the shaft and you stay dry. The slant says how your speed compares with the rain’s: you run half as fast as it falls. Now try starlight.`
+      : slant < TIPPED
+        ? `${speed < 0.05 ? 'Standing still, you meet rain that falls straight down.' : 'You run into the falling rain, so it seems to slant toward you.'} The umbrella is tipped farther than that, so the rain still comes in ${speed < 0.05 ? 'over it' : 'behind it'}. Run faster.`
+        : 'Now you run so fast that the rain comes in under the front of the umbrella. The faster you go against the rain, the more it slants. Slow down a little.';
+  };
+  const paintStar = () => {
     const ratio = 10 ** lg;
     const arcsec = tilt(ratio);
     const say = arcsec >= 3600 ? `${(arcsec / 3600).toFixed(1)}°` : `${arcsec >= 100 ? Math.round(arcsec).toLocaleString('en-US') : arcsec.toFixed(1)}″`;
@@ -167,25 +233,39 @@ export const aberrationFigure = figure(['speed'], (_ctx, t) => {
       svg('circle', { cx, cy, r: 2.6, fill: INKS.cream }),
       LOOK.cream(cx, 47, off ? `radius ${say}, off the scale` : `radius ${say}`, { anchor: 'middle', color: GOLD }),
     );
-    const kms = ratio * EARTH_KMS;
-    const near = Math.abs(arcsec - BRADLEY) < 0.6;
-    const fmt = (v: number) => (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1));
-    f.readout.textContent = `If light is ${fmt(ratio)} times as fast as the Earth (${fmt(kms)} km a second), the telescope must lean ${arcsec >= 3600 ? `${(arcsec / 3600).toFixed(1)}°` : `${arcsec.toFixed(1)}″`} into the motion, and every star swings round a circle of that radius each year. ${near ? `That matches Bradley. Light from the Sun would take ${Math.round((1.496e8 / kms) / 60)} minutes ${Math.round((1.496e8 / kms) % 60)} seconds to reach us.` : arcsec > BRADLEY ? 'Too slow: the circle is bigger than Bradley’s.' : 'Too fast: the circle is smaller than Bradley’s.'}`;
-    if (near && t.goal === 'speed') t.done();
+    const fmt = (v: number) => (v >= 100 ? big(Number(v.toPrecision(2))) : v.toFixed(1));
+    f.readout.textContent = near()
+      ? `That matches Bradley. Light outruns the Earth as a rocket leaving for the Moon outruns someone strolling: about 10,000 times. The Earth goes 30 km a second, so light goes about 300,000${kept ? ', and sunlight takes some 8 minutes to reach us.' : '. Now go back and run in the rain.'}`
+      : arcsec > BRADLEY
+        ? `${ratio < 4 ? 'If light fell only a few times as fast as we move, like that rain, a telescope would have to lean like the umbrella.' : `If light were ${fmt(ratio)} times as fast as the Earth, the telescope would have to lean ${say}.`} Every star would swing round a circle bigger than Bradley’s. Light must fall faster.`
+        : `Too fast. The light hardly slants at all, and the star’s circle is smaller than the one Bradley saw.`;
   };
-  const s = slider('Speed of light, compared with the Earth', 0.3, 5, 0.005, lg, (v) => `${fmt10(v)} times`, (v) => { lg = v; paint(); }, 'light');
-  f.controls.append(s.node);
+  const paint = () => {
+    rain.style.display = stage ? 'none' : '';
+    starlight.style.display = stage ? '' : 'none';
+    f.svg.setAttribute('aria-label', stage ? 'A telescope carried sideways through falling starlight has to lean forward to keep the light in its tube; beside it, the small circle a star traces in a year.' : 'Rain falls straight down on someone standing. For someone running it slants toward them, and their umbrella is tipped forward to meet it.');
+    if (stage) paintStar(); else paintRain();
+  };
+  const settle = () => {
+    if (!stage && dry()) kept = true;
+    if (stage && near()) home = true;
+    paint();
+    if (kept && home && t.goal === 'speed') t.done();
+  };
+  const falling = stir(f.svg, ctx, (dt) => {
+    if (stage) return;
+    fallen = (fallen + dt * 190) % 3800;
+    for (const d of drops) d.setAttribute('stroke-dashoffset', (-fallen).toFixed(1));
+  }, 4);
+  const sv = slider('How fast you run', 0, 8, 0.1, speed, (v) => (v < 0.05 ? 'standing still' : `${v.toFixed(1)} m/s`), (v) => { speed = v; paint(); falling.wake(); }, 'hot');
+  const sl = slider('Light’s speed against ours', 0.3, 4.6, 0.005, lg, (v) => `${fmt10(v)} times`, (v) => { lg = v; paint(); }, 'light');
+  const pick = pills('You run through', { options: ['Rain', 'Starlight'], value: 0, onInput: (i) => { stage = i; show(); paint(); falling.wake(); }, color: 'light' });
+  const show = () => { sv.node.style.display = stage ? 'none' : ''; sl.node.style.display = stage ? '' : 'none'; };
+  onStop(sv, settle);
+  onStop(sl, settle);
+  f.controls.append(pick.node, sv.node, sl.node);
+  show();
   paint();
-  guessFirst(t, f, {
-    ask: 'Bradley found every star swinging once a year round a little circle, 20.5 seconds of arc from its middle. Roughly how many times faster than the Earth must light be? Guess first.',
-    options: ['About 100 times', 'About 10,000 times', 'About a million times'],
-    answer: 1, reveal: 'done',
-    sliders: [s],
-    after: (guess) => {
-      paint();
-      f.readout.textContent = `You guessed ${['about 100', 'about 10,000', 'about a million'][guess]} times. Set light’s speed until the star’s yearly circle matches Bradley’s.`;
-    },
-  });
   return f.node;
 });
 

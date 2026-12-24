@@ -27,8 +27,13 @@ describe('flax', () => {
   });
   it('reaches its goals', async () => {
     const ret = FIGURES.ret(context(), 'retted');
-    guess(ret.node, 'After about 10 days');
+    setSlider(ret.node, 0, 4);
+    click(ret.node, 'Lift the flax out');
+    expect(ret.node.textContent).toContain('Under-retted');
     setSlider(ret.node, 0, 10);
+    expect(ret.node.textContent).not.toContain('Well retted');
+    click(ret.node, 'Lift the flax out');
+    expect(ret.node.textContent).toContain('Well retted');
     await expect(ret.done).resolves.toBeUndefined();
 
     const angle = FIGURES.angle(context(), 'ends');

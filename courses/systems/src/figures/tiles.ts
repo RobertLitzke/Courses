@@ -4,6 +4,7 @@
 
 import { svg } from 'didactics/dom';
 import { line, redraw } from 'didactics/draw';
+import { glide } from '../../../../models/diagram-art/src/sheet';
 import { axes } from '../../../../models/diagram-art/src/axes';
 import { boardParts, key } from './board-art';
 import { COL, figure, guessFirst, named, pick, slider, tint } from './kit';
@@ -40,7 +41,7 @@ export function sayBytes(b: number): string {
   return `${b >= 100 ? Math.round(b) : Number(b.toPrecision(2))} ${units[i]}`;
 }
 
-const sayMetres = (m: number) => (m >= 1000 ? `${Number((m / 1000).toPrecision(3))} km` : m >= 1 ? `${Number(m.toPrecision(2))} m` : `${Math.round(m * 100)} cm`);
+const sayMetres = (m: number) => (m >= 1000 ? `${Number((m / 1000).toPrecision(3))} km` : m >= 1 ? `${Number(m.toPrecision(2))} m` : `${Number((m * 100).toPrecision(2))} cm`);
 
 /** The tile holding a point: Web Mercator, as Google Maps and OpenStreetMap number them. */
 export function tileOf(lat: number, lon: number, z: number): { x: number; y: number } {
@@ -52,57 +53,123 @@ export function tileOf(lat: number, lon: number, z: number): { x: number; y: num
 }
 
 // ---------------------------------------------------------------------------
-// The pyramid.
+// The pyramid. What the reader should feel: quartering a square again and
+// again passes from a sticky note to a city sooner than anyone expects. Each
+// zoom's tiles are laid side by side at the size they have on a screen, beside
+// something known, drawn to the same scale. The reader may go down to zoom 10
+// (a football field) before judging what zoom 18 covers. Goal 'deep'.
+
+/** A tile's side on a desktop screen, m: 256 pixels at 96 to the inch. */
+export const TILE_M = (TILE_PX / 96) * 0.0254;
+/** How wide the sheet is with every tile of zoom z laid side by side, m. */
+export const sheetSide = (z: number) => TILE_M * 2 ** z;
+
+/** Known things, each drawn 1 unit long, the longer way, about the origin's floor; the zooms they stand beside. */
+const KNOWN: readonly { name: string; size: string; m: number; to: number; tall?: boolean; high?: number; d: string; lines?: string }[] = [
+  { name: 'a playing card', size: '9 cm', m: 0.089, to: 3, high: 0.71, d: 'M0,0h1v-.71h-1z' },
+  { name: 'a chair', size: '90 cm', m: 0.9, to: 4, tall: true, d: 'M0,0V-1H.08V-.53H.5V0H.43V-.42H.08V0Z' },
+  { name: 'a person', size: '1.7 m', m: 1.7, to: 6, tall: true, d: 'M.13,0V-.45H.1V-.8H.4V-.45H.37V0H.27V-.42H.23V0ZM.25,-1a.085,.085 0 1 1 -.001,0Z' },
+  { name: 'a city bus', size: '12 m', m: 12, to: 9, d: 'M0,-.05h1v-.21h-1zM.16,-.05a.045,.045 0 1 0 .09,0zM.74,-.05a.045,.045 0 1 0 .09,0z', lines: 'M.06,-.2H.94' },
+  { name: 'a football field', size: '110 m', m: 110, to: 13, d: 'M0,0h1v-.445h-1z', lines: 'M.083,0v-.445M.5,0v-.445M.917,0v-.445' },
+  { name: 'the Golden Gate Bridge', size: '2.7 km', m: 2737, to: 17, d: 'M0,0h1v-.02h-1zM.262,.02h.015v-.12h-.015zM.73,.02h.015v-.12h-.015z', lines: 'M.12,-.02L.27,-.1Q.5,.05 .737,-.1L.88,-.02' },
+  // Its outline from ten or so points on the shore, north to the right.
+  { name: 'Manhattan', size: '21.6 km', m: 21600, to: 20, d: 'M0,-.08L.03,-.1L.13,-.13L.24,-.13L.33,-.11L.52,-.1L.67,-.1L.82,-.09L.92,-.1L1,-.07L.98,-.03L.87,-.03L.75,.01L.65,.02L.57,.03L.47,.03L.38,.04L.28,.06L.2,.07L.11,.05L.05,-.02Z' },
+];
+/** What the sheet would cover, in words. */
+const COVERS = ['a sticky note', 'a paperback book', 'a dinner plate', 'a chessboard', 'a small table', 'a king-size bed', 'the floor of a big bedroom', 'the floor of a small house', 'a tennis court', 'three basketball courts', 'a football field', 'four football fields', 'a big stadium and its plaza', 'Disneyland', 'a village', 'Central Park and half as much again', 'a small town', 'Manhattan with room to spare', 'Manhattan five times over', 'the city of Los Angeles', 'the state of Delaware'] as const;
+const ASK_AT = 10;
 
 const pyramidFigure = figure(['deep'], (_ctx, t) => {
-  const f = LOOK.frame(400, 262, 4);
+  const f = LOOK.frame(400, 330, 4);
   const g = svg('g');
   f.svg.append(g);
-  let z = 2;
+  let z = ASK_AT;
   let open = false;
-  const A = axes(LOOK, { x: 252, y: 40, w: 138, h: 172,
-    across: { from: -0.6, to: 20.6, marks: [0, 5, 10, 15, 20], name: 'zoom' },
-    up: { from: 1, to: 2e12, log: true, marks: [[1, '1'], [1e3, '1,000'], [1e6, '1 M'], [1e9, '1 B'], [1e12, '1 T']] } });
+  let cut = 1;
+  let deepest = ASK_AT;
+  const A = axes(LOOK, { x: 252, y: 40, w: 138, h: 104,
+    across: { from: -0.6, to: 20.6, marks: [0, 5, 10, 15, 20] },
+    up: { from: 1, to: 3e14, log: true, marks: [[1, '1'], [1e3, '1,000'], [1e6, '1 M'], [1e9, '1 B'], [1e12, '1 T']] } });
   // Seattle, to show which tile holds a place.
   const SEA = { lat: 47.6, lon: -122.33 };
   const paint = () => {
-    const [S, x0, y0] = [178, 12, 40];
+    const [S, x0, y0] = [122, 12, 40];
     const parts: SVGElement[] = [LOOK.ink(x0, 17, 'The world in squares'), LOOK.soft(x0, 32, 'from 85° N to 85° S'), LOOK.ink(208, 17, 'Tiles at each zoom'), LOOK.soft(208, 32, 'each line 1,000 times the last'),
       svg('rect', { x: x0, y: y0, width: S, height: S, fill: '#f7fafc', stroke: TONE.ink, 'stroke-width': 1.3 })];
     const shown = Math.min(z, 6);
     const n = 2 ** shown;
+    const cell = S / n;
     for (let i = 1; i < n; i++) {
-      const p = (i / n) * S;
-      const w = shown > 4 ? 0.5 : 1;
-      parts.push(line(x0 + p, y0, x0 + p, y0 + S, TONE.soft, w), line(x0, y0 + p, x0 + S, y0 + p, TONE.soft, w));
+      const p = i * cell;
+      // The newest cuts grow out from the middle of each old tile, so one is seen to become four.
+      if (i % 2 && z <= 6 && cut < 1) {
+        let d = '';
+        for (let k = 0; k < n / 2; k++) {
+          const mid = (2 * k + 1) * cell;
+          d += `M${x0 + p},${y0 + mid - cell * cut}v${2 * cell * cut}M${x0 + mid - cell * cut},${y0 + p}h${2 * cell * cut}`;
+        }
+        parts.push(svg('path', { d, stroke: TONE.ink, 'stroke-width': 1.4 }));
+      } else parts.push(line(x0 + p, y0, x0 + p, y0 + S, TONE.soft, shown > 4 ? 0.5 : 1), line(x0, y0 + p, x0 + S, y0 + p, TONE.soft, shown > 4 ? 0.5 : 1));
     }
     // The tile that holds the place, ringed when it is too small to see.
     const tile = tileOf(SEA.lat, SEA.lon, shown);
-    const [tx, ty] = [x0 + (tile.x / n) * S, y0 + (tile.y / n) * S];
-    parts.push(svg('rect', { x: tx, y: ty, width: S / n, height: S / n, fill: tint(COL.data, 0.5), stroke: COL.data, 'stroke-width': 1.6 }));
-    if (shown > 3) parts.push(svg('circle', { cx: tx + S / n / 2, cy: ty + S / n / 2, r: 13, fill: 'none', stroke: COL.data, 'stroke-width': 1.6 }));
+    const [tx, ty] = [x0 + tile.x * cell, y0 + tile.y * cell];
+    parts.push(svg('rect', { x: tx, y: ty, width: cell, height: cell, fill: tint(COL.data, 0.5), stroke: COL.data, 'stroke-width': 1.6 }));
+    if (shown > 3) parts.push(svg('circle', { cx: tx + cell / 2, cy: ty + cell / 2, r: 11, fill: 'none', stroke: COL.data, 'stroke-width': 1.6 }));
     const real = tileOf(SEA.lat, SEA.lon, z);
     parts.push(LOOK.ink(x0, y0 + S + 17, `Seattle: tile ${z}/${real.x}/${real.y}`, { color: deep('data') }));
-    if (z > 6) parts.push(LOOK.soft(x0, y0 + S + 32, `Drawn at zoom 6: each holds ${say(4 ** (z - 6))}`));
+    if (z > 6) parts.push(LOOK.soft(141, y0 + S - 15, 'drawn at'), LOOK.soft(141, y0 + S - 1, 'zoom 6'));
     parts.push(...A.ground);
-    // Until the guess is in, only the zooms already drawn have a bar.
-    for (let k = 0; k <= (open ? 20 : z); k++) parts.push(svg('rect', { x: A.X(k) - 2.6, y: A.Y(tilesAt(k)) - 1, width: 5.2, height: A.Y(1) - A.Y(tilesAt(k)) + 1, fill: k === z ? COL.data : tint(COL.data, 0.38) }));
-    if (open) parts.push(LOOK.ink(Math.min(382, A.X(z) + 4), Math.max(A.Y(1e12) - 6, A.Y(tilesAt(z)) - 7), say(tilesAt(z)), { anchor: z > 9 ? 'end' : 'middle', color: deep('data'), edge: '#eef3f7' }));
-    else parts.push(LOOK.ink(330, 132, '?', { as: 'figure', anchor: 'middle', color: deep('data') }));
+    // A bar for each zoom the reader has been to.
+    for (let k = 0; k <= deepest; k++) parts.push(svg('rect', { x: A.X(k) - 2.6, y: A.Y(tilesAt(k)) - 1, width: 5.2, height: A.Y(1) - A.Y(tilesAt(k)) + 1, fill: k === z ? COL.data : tint(COL.data, 0.38) }));
+    parts.push(LOOK.ink(Math.min(386, A.X(z) + 4), A.Y(tilesAt(z)) - 7, say(tilesAt(z)), { anchor: z > 8 ? 'end' : 'middle', color: deep('data'), edge: '#eef3f7' }));
+
+    // The same tiles side by side at the size they have on a screen, next to something known.
+    const side = sheetSide(z);
+    const by = KNOWN.find((k) => z <= k.to)!;
+    const BOX = 76;
+    const unit = BOX / side;
+    const [bx, base] = [12, 308];
+    parts.push(line(12, 194, 388, 194, tint(TONE.ink, 0.25), 1), LOOK.ink(12, 212, 'Laid side by side, as big as on a screen'),
+      svg('rect', { x: bx, y: base - BOX, width: BOX, height: BOX, fill: tint(COL.data, 0.35), stroke: COL.data, 'stroke-width': 1.6 }),
+      LOOK.ink(bx + BOX / 2, base - BOX / 2 + 4, sayMetres(side), { anchor: 'middle' }));
+    const long = by.m * unit;
+    const ox = bx + BOX + 16;
+    const thing = (d: string, fill: string, stroke = 'none') => svg('path', { d, fill, stroke, 'stroke-width': 1.2, 'vector-effect': 'non-scaling-stroke', transform: `translate(${ox} ${base - (by.name === 'Manhattan' ? 0.07 * long : 0)}) scale(${long})` });
+    parts.push(thing(by.d, TONE.soft));
+    if (by.lines) parts.push(thing(by.lines, 'none', by.name === 'the Golden Gate Bridge' ? TONE.soft : '#ffffff'));
+    // Words go above it, or beside it when it stands too high.
+    const beside = by.tall || (by.high ?? 0) * long > 58;
+    const wx = beside ? ox + long * (by.tall ? 0.5 : 1) + 12 : ox;
+    const wy = beside ? base - 18 : 234;
+    parts.push(LOOK.ink(wx, wy, by.name), LOOK.soft(wx, wy + 15, `${by.size} ${by.tall ? 'tall' : 'long'}, to the same scale`));
     redraw(g, ...parts);
-    f.readout.textContent = `Zoom ${z}: ${(2 ** z).toLocaleString('en-US')} × ${(2 ** z).toLocaleString('en-US')} = ${say(tilesAt(z))} tiles. One pixel covers ${sayMetres(metresPerPixel(z))} at the equator. Every tile from zoom 0 to ${z} at 20 KB each would take ${sayBytes(tilesTo(z) * 20_000)}.`;
-    if (z >= 18) t.done();
+    if (open) f.readout.textContent = `Zoom ${z}: laid side by side, the tiles would cover ${COVERS[z]}. That is ${say(tilesAt(z))} tile${z ? 's' : ''}, each pixel showing ${sayMetres(metresPerPixel(z))} of ground.${z > 9 ? ` Kept with every zoom above it, at 20 KB a tile: ${sayBytes(tilesTo(z) * 20_000)}.` : ''}`;
   };
-  const zoom = slider('Zoom', 0, 20, 1, z, (v) => `${v}`, (v) => { z = v; paint(); }, 'data');
+  const split = glide((k) => { cut = k; paint(); }, 0.4);
+  const zoom = slider('Zoom', 0, 20, 1, z, (v) => `${v}`, (v) => {
+    const deeper = v === z + 1;
+    z = v;
+    deepest = Math.max(deepest, z);
+    if (deeper && z <= 6) split();
+    else { cut = 1; paint(); }
+    if (open && z >= 18) t.done();
+  }, 'data');
+  zoom.input.max = String(ASK_AT);
   f.controls.append(zoom.node);
-  paint();
   guessFirst(t, f, {
-    ask: 'At zoom 18 one pixel covers about 60 cm, enough to see lanes on a road. How many tiles cover the world at that zoom?',
-    options: ['About 69 million', 'About 69 billion', 'About 69 trillion'],
+    ask: 'Slide from zoom 0 to 10 and watch the tiles laid side by side grow from a sticky note to a football field. Zoom 18, close enough to see the lanes of a road, is eight more steps. What would its tiles cover?',
+    // In the order of the counts once asked for, so a guess kept from then still gets its own verdict.
+    options: ['A stadium', 'A city', 'A continent'],
     answer: 1,
-    sliders: [zoom],
-    after: () => { open = true; paint(); },
+    sliders: [],
+    after: () => {
+      open = true;
+      zoom.input.max = '20';
+      zoom.set(z);
+    },
   });
+  zoom.set(z);
   return f.node;
 });
 

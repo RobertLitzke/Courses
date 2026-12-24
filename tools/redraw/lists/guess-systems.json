@@ -1,0 +1,135 @@
+{
+  "title": "Guesses a reader can judge: Systems at Scale",
+  "intro": "Ten figures that asked for a number now ask for something a reader can see, compare or try.",
+  "course": "systems",
+  "items": [
+    {
+      "course": "systems",
+      "lesson": "slashdot",
+      "id": "slashdot-queue",
+      "title": "A line that turns into a wall",
+      "purpose": "Feel that the line outside a server hardly shows for most of the range, then runs away well before the server is full.",
+      "now": "The guess at a percentage is gone. The reader turns up the load and the chart is drawn as they go, on an even scale, up to a dashed line at ten times the work.",
+      "states": [
+        "set(0,37);await wait(600)",
+        "set(0,46);await wait(600)"
+      ]
+    },
+    {
+      "course": "systems",
+      "lesson": "tinyurl",
+      "id": "tinyurl-keys",
+      "title": "Codes until the first clash",
+      "purpose": "Feel that random codes start to clash while nearly all of the supply is still free.",
+      "now": "Asks how much of the supply will be gone, not how many codes. Codes then fall at random onto a board of 1,000 until one is already taken.",
+      "states": [
+        "click('Very little of it');click('Lock it in');await wait(900)",
+        "click('About half');click('Lock it in');await wait(5200)",
+        "click('Very little of it');click('Lock it in');for(let i=0;i<4;i++){await wait(7500);if(i<3)click('Drop codes again')}"
+      ]
+    },
+    {
+      "course": "systems",
+      "lesson": "gfs",
+      "id": "gfs-estimate",
+      "title": "A list that fits in one machine",
+      "purpose": "Feel that the size of a chunk decides whether one machine can keep track of everything.",
+      "now": "The guess at gigabytes is gone. The reader makes the chunks bigger and watches the list shrink from 100 racks of servers to a quarter of one.",
+      "states": [
+        "set(0,1);await wait(700)",
+        "set(0,3);await wait(700)",
+        "set(0,4);await wait(700)"
+      ]
+    },
+    {
+      "course": "systems",
+      "lesson": "tail",
+      "id": "tail-fan",
+      "title": "Rare for one, usual for a hundred",
+      "purpose": "Feel that a delay that is rare for one machine is the usual case for a query that waits for a hundred.",
+      "now": "The reader watches queries go by and says how often one is held up, in words. Percentages come after.",
+      "states": [
+        "await wait(5000)",
+        "click('More often than not');click('Lock it in');await wait(9000)"
+      ]
+    },
+    {
+      "course": "systems",
+      "lesson": "leases",
+      "id": "leases-herd",
+      "title": "The crowd that keeps itself going",
+      "purpose": "Judge whether a crowd that slows the database will clear or feed itself.",
+      "now": "The clock stops at 50 ms with the first answer due and the crowd in view, and the question is what happens next. It then plays on, and the curve is drawn as it goes.",
+      "states": [
+        "click('The crowd keeps itself going');click('Lock it in');await wait(3000)",
+        "click('The crowd keeps itself going');click('Lock it in');click('Leases on');set(0,2000);await wait(700)"
+      ]
+    },
+    {
+      "course": "systems",
+      "lesson": "chaos",
+      "id": "chaos-amplify",
+      "title": "Five layers of trying again",
+      "purpose": "Feel that retries at every layer multiply, and that one layer, the top one, is enough.",
+      "now": "The guess and the log chart are gone. The reader turns retries on a layer at a time, watches the calls multiply down the chain, then cuts them back.",
+      "states": [
+        "click('Prices');click('Stock');await wait(1800)",
+        "['Web','API','Orders','Prices','Stock'].forEach(click);await wait(900)",
+        "['Web','API','Orders','Prices','Stock'].forEach(click);await wait(2500)",
+        "['Web','API','Orders','Prices','Stock'].forEach(click);await wait(300);['API','Orders','Prices','Stock'].forEach(click);await wait(1800)"
+      ]
+    },
+    {
+      "course": "systems",
+      "lesson": "edge",
+      "id": "edge-cache",
+      "title": "A few shelves for most homes",
+      "purpose": "Feel that a few titles carry most of the viewing, and that every doubling after that wins only a handful more homes.",
+      "now": "The guess is gone. The library's shelves stand beside 100 homes, and the reader stocks the cache until 90 are served, with the last doubling in a lighter teal.",
+      "states": [
+        "set(0,667);await wait(500)",
+        "set(0,870);await wait(500)"
+      ]
+    },
+    {
+      "course": "systems",
+      "lesson": "spanner",
+      "id": "spanner-truetime",
+      "title": "Waiting out the clock's doubt",
+      "purpose": "Feel why a doubtful clock must move by the whole width of its doubt before later is certain.",
+      "now": "The guess and the three rules are gone. The reader slides the clock's bar forward until no part of it is before the stamp.",
+      "states": [
+        "set(0,4)",
+        "set(0,8)",
+        "set(1,9);set(0,18)"
+      ]
+    },
+    {
+      "course": "systems",
+      "lesson": "tiles",
+      "id": "tiles-pyramid",
+      "title": "From a sticky note to a city",
+      "purpose": "Feel how fast quartering grows: ten zooms make a football field, eight more a city.",
+      "now": "Asks what the tiles would cover, not how many billions there are. The reader tries zooms 0 to 10 first, with the tiles laid beside something known at the same scale.",
+      "states": [
+        "set(0,4);await wait(500)",
+        "click('A city');click('Lock it in');set(0,14);await wait(500)",
+        "click('A city');click('Lock it in');set(0,18);await wait(500)"
+      ]
+    },
+    {
+      "course": "systems",
+      "lesson": "search",
+      "id": "search-frontier",
+      "title": "Two hundred fetchers and one door",
+      "purpose": "Judge what a crew that shares one list ends up doing when one site is slow to let them in.",
+      "now": "Asks where the fetchers end up, not a rate. They then line up at the big site in real time.",
+      "states": [
+        "click('Standing in line at the big site');click('Lock it in');await wait(2500)",
+        "click('Standing in line at the big site');click('Lock it in');await wait(14000)",
+        "click('Standing in line at the big site');click('Lock it in');click('A queue per host');await wait(3000)",
+        "click('Standing in line at the big site');click('Lock it in');click('One queue, impolite');await wait(3000)"
+      ]
+    }
+  ]
+}

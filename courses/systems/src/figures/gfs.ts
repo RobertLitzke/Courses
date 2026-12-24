@@ -3,10 +3,11 @@
 // often the master is asked), and the memory the metadata needs.
 
 import { svg } from 'didactics/dom';
-import { line, redraw } from 'didactics/draw';
+import { redraw } from 'didactics/draw';
 import { block } from 'sysdiagram/block';
 import { DIAGRAM, liveDiagram, type PartSpec } from './diagram';
-import { COL, figure, guessFirst, slider, tint, toggles } from './kit';
+import { glide } from '../../../../models/diagram-art/src/sheet';
+import { COL, figure, slider, tint, toggles } from './kit';
 import { card, code, deep, LOOK, TONE } from './look';
 import { Busy } from './slashdot';
 
@@ -34,6 +35,10 @@ export function say(n: number): string {
 const sayCount = (n: number) => (n >= 1e9 ? `${Number((n / 1e9).toPrecision(2))} billion` : n >= 1e6 ? `${Number((n / 1e6).toPrecision(2))} million` : Math.round(n).toLocaleString('en-US'));
 
 const BLOCKS = [4e3, 64e3, 1e6, 16e6, 64e6, 256e6];
+const PETABYTE = 1e15;
+/** Memory of an ordinary server in 2003, bytes, and how many stood in a rack. */
+export const SERVER_2003 = 4e9;
+const RACK = 40;
 
 export const FIGS = {
   'gfs-tables': () => {
@@ -104,54 +109,59 @@ export const FIGS = {
     return d.f.node;
   }),
 
+  // What the reader should feel: the list of chunks shrinks as the chunks grow,
+  // from a hall of machines to a corner of one. They grow the chunks until one
+  // server holds the list, and the figure does the sum. Goal 'guess' (its old name).
   'gfs-estimate': figure(['guess'], (_ctx, t) => {
-    const f = LOOK.frame(400, 262, 4);
+    const f = LOOK.frame(400, 316, 4);
     const g = svg('g');
     f.svg.append(g);
-    let data = 1e15;
-    const [x0, x1, lo, hi] = [62, 386, 6, 16];
-    const X = (b: number) => x0 + ((Math.log10(b) - lo) / (hi - lo)) * (x1 - x0);
-    const paint = () => {
-      const parts: SVGElement[] = [LOOK.ink(12, 18, `Master memory for ${say(data)}, by block size`), svg('rect', { x: x0, y: 44, width: x1 - x0, height: 174, fill: '#ffffff', opacity: 0.4 })];
-      for (const [v, s] of [[1e6, '1 MB'], [1e9, '1 GB'], [1e12, '1 TB'], [1e15, '1 PB']] as const) parts.push(line(X(v), 44, X(v), 218, TONE.ink, 0.8, { opacity: 0.2 }), LOOK.soft(X(v), 235, s, { anchor: 'middle' }));
-      for (const [v, s] of [[4e9, 'a 2003 server'], [1e12, 'a big 2026 server']] as const) parts.push(line(X(v), 40, X(v), 218, TONE.ink, 1.3, { 'stroke-dasharray': '5 4' }), LOOK.soft(X(v) + (v < 1e11 ? 12 : -12), 37, s, { anchor: v < 1e11 ? 'end' : 'start' }));
-      BLOCKS.forEach((b, i) => {
-        const y = 48 + i * 28;
-        const m = metadata(data, b).memory;
-        const own = b === 64e6;
-        parts.push(LOOK.ink(x0 - 8, y + 16, say(b), { anchor: 'end', as: own ? 'name' : 'note', color: own ? deep('leader') : TONE.soft }));
-        // The larger blocks would give the guess away: each is a quarter of the one before.
-        if (!open() && b >= 16e6) {
-          parts.push(LOOK.ink(x0 + 6, y + 17, '?', { as: 'title', color: deep('leader') }));
-          return;
-        }
-        const w = Math.max(2, X(Math.max(m, 1e6)) - x0);
-        const inside = w > 270;
-        parts.push(
-          svg('rect', { x: x0, y: y + 3, width: w, height: 18, fill: own ? COL.leader : tint(COL.leader, 0.5) }),
-          LOOK.ink(x0 + w + (inside ? -6 : 6), y + 16.5, say(m), { anchor: inside ? 'end' : 'start', color: inside ? '#ffffff' : deep('leader'), edge: inside ? 'none' : '#eef3f7' }));
-      });
-      parts.push(LOOK.soft(x1, 254, 'memory, each line 1,000 times the last', { anchor: 'end' }));
-      redraw(g, ...parts);
-      if (open()) {
-        const m = metadata(data, 64e6);
-        f.readout.textContent = `${say(data)} ÷ 64 MB = ${sayCount(m.chunks)} chunks × 64 bytes = ${say(m.memory)} of master memory. In 4 KB blocks the same data needs ${say(metadata(data, 4e3).memory)}.`;
-      }
+    let chunk = BLOCKS[0];
+    let shown = metadata(PETABYTE, chunk).memory / SERVER_2003;
+    let from = shown;
+    /** The hall: a hundred racks of forty servers, each server a small square. */
+    const [COLS, CW, CH, TOP] = [20, 3.7, 3, 66];
+    const place = (i: number) => {
+      const rack = Math.floor(i / RACK);
+      const k = i % RACK;
+      return [13 + (rack % COLS) * 18.9 + (k % 4) * CW, TOP + Math.floor(rack / COLS) * 34 + Math.floor(k / 4) * CH] as const;
     };
-    const ds = slider('Data stored', { min: 1e14, max: 1e17, value: data, scale: 'log', show: (v) => say(Number(v.toPrecision(2))), onInput: (v) => { data = v; paint(); }, color: 'data' });
-    f.controls.append(ds.node);
-    const open = guessFirst(t, f, {
-      ask: 'The master keeps under 64 bytes for each 64 MB chunk. About how much memory does it need for a petabyte of files?',
-      options: ['About 1 GB', 'About 100 GB', 'About 10 TB'],
-      answer: 0,
-      sliders: [ds],
-      after: () => {
-        paint();
-        if (t.goal === 'guess') t.done();
-      },
-    });
+    const cells = (n: number) => Array.from({ length: n }, (_, i) => { const [x, y] = place(i); return `M${x.toFixed(1)},${y}h3v2.3h-3z`; }).join('');
+    const racks = Array.from({ length: 100 }, (_, r) => { const [x, y] = place(r * RACK); return svg('rect', { x: x - 1.6, y: y - 1.6, width: 17, height: 32.4, fill: '#f7fafc', stroke: tint(TONE.ink, 0.35), 'stroke-width': 0.8 }); });
+    const empty = svg('path', { d: cells(4000), fill: tint(TONE.ink, 0.16) });
+    f.svg.insertBefore(svg('g', {}, ...racks, empty), g);
+    const paint = () => {
+      const { chunks, memory } = metadata(PETABYTE, chunk);
+      const need = memory / SERVER_2003;
+      const whole = Math.ceil(shown - 1e-9);
+      const parts: SVGElement[] = [
+        LOOK.ink(12, 32, need > 40.5 ? `${Math.round(need / RACK)} racks of servers` : need > 1 ? `${Math.round(need)} servers` : need === 1 ? 'One server, full' : need > 0.1 ? 'A quarter of one server' : 'A sliver of one server', { as: 'figure', color: deep('leader') }),
+        LOOK.soft(12, 50, 'to hold the list of a petabyte’s chunks in memory'),
+        svg('path', { d: cells(Math.min(4000, whole)), fill: COL.leader }),
+      ];
+      // Too small to find on its own, one server is ringed.
+      if (whole <= 1) parts.push(svg('circle', { cx: 14.5, cy: TOP + 1.2, r: 8, fill: 'none', stroke: COL.leader, 'stroke-width': 1.8 }));
+      // One server's memory, close up.
+      const [x, y, w, h] = [128, 258, 260, 26];
+      const full = Math.min(1, shown);
+      parts.push(LOOK.ink(12, y + 11, 'One server'), LOOK.soft(12, y + 26, 'its memory'),
+        svg('rect', { x, y, width: w, height: h, fill: '#f7fafc' }), svg('rect', { x, y, width: w * full, height: h, fill: COL.leader }),
+        svg('rect', { x, y, width: w, height: h, fill: 'none', stroke: TONE.ink, 'stroke-width': 1.3 }),
+        LOOK.ink(full > 0.6 ? x + w / 2 : x + w * full + 8, y + 17.5, need > 1 ? 'full, and the list goes on' : need === 1 ? 'full: no room for file names' : `the list, ${say(memory)}`, { anchor: full > 0.6 ? 'middle' : 'start', color: full > 0.6 ? '#ffffff' : deep('leader') }),
+        LOOK.soft(12, 307, 'each small square is a server of 2003 with 4 GB'));
+      redraw(g, ...parts);
+      f.readout.textContent = `In ${say(chunk)} pieces a petabyte is ${sayCount(chunks)} chunks. At a line of 64 bytes for each, the list takes ${say(memory)}. `
+        + (need > 1 ? 'One server cannot keep it all in memory.' : need === 1 ? 'It just fits, with no room left for anything else.' : `That is less than the memory of a phone today${chunk > 64e6 ? ', but most files would now be a single chunk, on only three machines' : ''}.`);
+    };
+    const ease = glide((k) => { shown = from * (metadata(PETABYTE, chunk).memory / SERVER_2003 / from) ** k; paint(); }, 0.5);
+    const size = slider('Chunk size', { steps: BLOCKS, value: chunk, show: say, onInput: (v) => {
+      chunk = v;
+      from = shown;
+      ease();
+      if (t.goal === 'guess' && metadata(PETABYTE, chunk).memory < SERVER_2003) t.done();
+    }, color: 'data' });
+    f.controls.append(size.node);
     paint();
     return f.node;
   }),
 };
-

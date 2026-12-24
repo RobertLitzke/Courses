@@ -4,9 +4,9 @@
 import { el, svg } from 'didactics/dom';
 import { line, redraw } from 'didactics/draw';
 import { slider as logSlider } from 'didactics/figure';
-import { cellSize, heightRamp, hillshade, loadRelief, mapKey, mapLabels, mapView, reliefFor, rgb, type Relief } from 'didactics/maps';
+import { cellSize, heightRamp, hillshade, loadRelief, mapLabels, mapView, reliefFor, rgb, type Relief } from 'didactics/maps';
 import { asset } from '../asset';
-import { COL, figure, frame, guessFirst, player, slider } from './kit';
+import { COL, figure, frame, player, slider } from './kit';
 import { INK, LOOK } from './look';
 import { cellOf } from './mapkit';
 
@@ -83,6 +83,8 @@ export function inundation(r: Relief, v: number): Float32Array {
   return at;
 }
 
+const START = 'Old mud lies in the ground under all four towns. Let this lahar go and see which of them it reaches. Then send more mud.';
+
 /** Speed of the lahar's front, km/h, at `km` from the summit: fast on the mountain, slower on the lowland. */
 const frontKmh = (km: number) => (km < 30 ? 70 : km < 60 ? 45 : 30);
 const frontHours = (km: number) => {
@@ -91,14 +93,16 @@ const frontHours = (km: number) => {
   return h;
 };
 
-// What it is for: seeing that how far a lahar gets depends on its volume, and
-// that one the size of the Osceola reaches where people live now.
+// What it is for: feeling what more mud does. A small lahar stays in the
+// canyon and stops; a bigger one runs farther, and only a very big one climbs
+// out of the canyon onto the flat land beside it. The old mud lies under all
+// four towns (rings on the strip), so the reader adds mud until the lahar
+// explains it. Enumclaw, on a bench above the river, is the last to go.
 export const laharFigure = figure(['reached'], (ctx, t) => {
   const holder = el('div', {}, el('p.map-note', {}, 'Loading the map…'));
   const f = frame({ drawing: holder, lines: 4 });
-  let vol = 0.1; // km³
+  let vol = 0.02; // km³
   let mins = 0;
-  let isOpen: () => boolean = () => false;
   let relief: Relief | null = null;
   /** The cells around each town, so a lahar that keeps to the canyon below a town has not buried it. */
   let near: number[][] = [];
@@ -108,7 +112,7 @@ export const laharFigure = figure(['reached'], (ctx, t) => {
   const cache = new Map<number, Float32Array>();
   const marks = svg('g');
   // The same run laid out straight, so the front can be read against the towns.
-  const strip = LOOK.still(400, 92);
+  const strip = LOOK.still(400, 82);
   const [X0, X1, Y] = [14, 386, 46];
   const X = (km: number) => X0 + ((X1 - X0) * Math.min(km, LENGTH)) / LENGTH;
   const tide = svg('g');
@@ -123,12 +127,17 @@ export const laharFigure = figure(['reached'], (ctx, t) => {
     return k;
   });
   strip.svg.append(tide);
+  /** Why a lahar that has stopped leaves some of the old mud unexplained. */
+  const why = (hit: readonly { name: string }[]) => (hit.some((h) => h.name === 'Kent')
+    ? 'Enumclaw stands above the canyon, and the mud passed below it. More would spill over.'
+    : 'It has spread thin and set. Something bigger laid the old mud farther on.');
   const paint = () => {
     const front = ((): number => {
       let km = 0;
       while (frontHours(km + 1) * 60 <= mins && km < 140) km++;
       return km;
     })();
+    if (mins === 0) f.readout.textContent = START;
     if (!relief || !view || !shade || !ramp) return;
     const key = Math.round(vol * 100);
     let at = cache.get(key);
@@ -149,31 +158,25 @@ export const laharFigure = figure(['reached'], (ctx, t) => {
       ...TOWNS.flatMap((tw, k) => {
         const [x, over] = [X(townKm[k]), buried[k]];
         const up = k % 2 === 1;
-        return [line(x, Y - (up ? 15 : 7), x, Y + (up ? 7 : 15), over ? RED : INK, 1.8), LOOK.ink(x, up ? Y - 20 : Y + 28, `${tw.name} ${Math.round(townKm[k])}`, { anchor: x > 340 ? 'end' : 'middle', color: over ? RED : INK })];
+        return [svg('circle', { cx: x, cy: Y, r: 5.4, fill: over ? RED : '#fffaf0', stroke: over ? '#fffaf0' : '#6b4a2c', 'stroke-width': over ? 1.4 : 2.6 }), line(x, Y - (up ? 15 : -6), x, Y + (up ? -6 : 15), over ? RED : INK, 1.8), LOOK.ink(x, up ? Y - 20 : Y + 28, `${tw.name} ${Math.round(townKm[k])}`, { anchor: x > 340 ? 'end' : 'middle', color: over ? RED : INK })];
       }),
-      LOOK.ink(X0, 18, mins === 0 ? 'km from the summit' : shown >= END ? `front past Kent, ${LENGTH} km` : `front at ${Math.round(shown)} km${front > reach ? ', stopped' : ''}`, { as: 'title' }),
-      LOOK.soft(X0, Y + 28, 'Rainier 0'),
+      LOOK.ink(X0, 18, mins === 0 ? 'Rings: old mud' : shown >= END ? `front past Kent, ${LENGTH} km` : `front at ${Math.round(shown)} km${front > reach ? ', stopped' : ''}`, { as: 'title' }),
+      LOOK.soft(X0, Y + 28, 'Rainier 0 km'),
     );
     const hit = TOWNS.filter((_, k) => buried[k]);
     const names = mapLabels(view, [{ lon: -121.76, lat: 46.853, text: 'Mount Rainier', side: 'left' as const }, ...TOWNS.map((tw) => ({ lon: tw.at[0], lat: tw.at[1], text: tw.name, side: 'right' as const, color: hit.includes(tw) ? '#c0392b' : undefined }))]);
     for (const n of names) if (n.tagName === 'text') n.style.fontSize = '13px';
     redraw(marks, ...names);
-    if (!isOpen()) return;
     f.readout.textContent = mins === 0
-      ? `A collapse of ${vol} km³ of Rainier’s weakened rock, mixed with water and snow, starts down the White River. Play the minutes.`
-      : shown >= END ? `${mins} minutes: the front has run past Kent, about ${LENGTH} km from the summit, where this path ends. It has buried ${hit.map((h) => h.name).join(', ')}.` : `${mins} minutes: the front is ${Math.round(shown)} km down the valley${front > reach ? `, where it has stopped: ${vol} km³ spreads thin after about ${Math.round(reach)} km` : ''}. ${hit.length ? `It has buried ${hit.map((h) => h.name).join(', ')}.` : 'No town buried yet.'}`;
-    if (vol >= 3.7 && hit.some((h) => h.name === 'Auburn') && t.goal === 'reached') t.done();
+      ? START
+      : hit.length === TOWNS.length ? `${mins} minutes: all four towns are buried. To reach Enumclaw the mud had to fill the canyon and spill over. The Osceola was bigger still, 3.8 km³: more than Lake Washington holds.`
+        : `${mins} minutes: ${hit.length ? `the mud has buried ${hit.map((h) => h.name).join(', ').replace(/, ([^,]*)$/, ' and $1')}` : 'no town is buried yet'}. ${front <= reach ? `The front is ${Math.round(shown)} km down the valley and still moving.` : why(hit)}`;
+    if (hit.length === TOWNS.length && t.goal === 'reached') t.done();
   };
-  const vs = logSlider('Lahar volume', { value: vol, min: 0.01, max: 4, scale: 'log', step: 0.01, show: (v) => `${v} km³`, onInput: (v) => { vol = v; paint(); }, color: COL.mud });
+  const vs = logSlider('How much mud', { value: vol, min: 0.01, max: 4, scale: 'log', step: 0.01, show: (v) => `${v} km³`, onInput: (v) => { vol = v; paint(); }, color: COL.mud });
   const ms = slider('Minutes', 0, 240, 1, 0, (v) => `${v}`, (v) => { mins = v; paint(); }, 'old');
-  isOpen = guessFirst(t, f, {
-    ask: 'About 5,600 years ago a lahar of nearly 4 km³ swept down from Rainier. Auburn is more than 90 km down the valley from the summit. Did it get that far? Guess first.',
-    options: ['Yes', 'No, it stopped in the mountains'],
-    answer: 0, reveal: 'done',
-    sliders: [vs, ms],
-    after: () => paint(),
-  });
   f.controls.append(vs.node, player(ms, ctx, { seconds: 14 }).node, ms.node);
+  paint();
   t.waitFor(
     reliefFor((p) => loadRelief(asset(p)), 'maps/rainier').then((r) => {
       relief = r;
@@ -188,7 +191,10 @@ export const laharFigure = figure(['reached'], (ctx, t) => {
       ramp = heightRamp(r);
       view = mapView(r, { alt: 'A shaded relief map from Mount Rainier north-west to Auburn and Kent. A brown lahar spreads from the summit down the White River valley and out over the lowland around Enumclaw and Auburn.' });
       view.svg.append(marks);
-      holder.replaceChildren(view.node, mapKey([{ text: 'Lahar', color: '#8a6d4e' }]), strip.node, el('p.map-credit', {}, `Heights: ${r.meta.credit}. Lahar footprint from the LAHARZ method (Iverson and others, 1998), simplified.`));
+      // The land south of Rainier is left off the foot of the map, so that map, strip, sliders and readout fit one phone screen.
+      const crop = el('div', {}, view.node);
+      crop.style.cssText = `overflow:hidden;aspect-ratio:400 / ${Math.round(view.h * 0.91)};`;
+      holder.replaceChildren(crop, strip.node, el('p.map-credit', {}, `Heights: ${r.meta.credit}. Mud: LAHARZ (Iverson and others, 1998), simplified.`));
       paint();
     }).catch(() => holder.replaceChildren(el('p.map-note', {}, 'The map could not be loaded here.'))),
   );

@@ -3,8 +3,8 @@
 
 import { svg } from 'didactics/dom';
 import { line, redraw } from 'didactics/draw';
-import { tip } from './atlas';
-import { big, COL, figure, guessFirst, sig, slider } from './kit';
+import { glide } from '../../../../models/diagram-art/src/sheet';
+import { big, COL, figure, pills, sig } from './kit';
 import { BRASS, edge, INKS, LOOK } from './look';
 
 const W = 400;
@@ -23,58 +23,58 @@ export const FUELS = [
 
 const say = (yr: number) => (yr >= 1e9 ? `${sig(yr / 1e9, 2)} billion years` : yr >= 1e6 ? `${sig(yr / 1e6, 2)} million years` : `${big(Number(yr.toPrecision(2)))} years`);
 
-// What it is for: working out which fuel could have kept the Sun shining as long
-// as the Earth has been here: only one passes that line.
+/** A span of years on a scale where the Earth's age is one day. */
+export function asDay(years: number): string {
+  const sec = (years / 4.55e9) * 86400;
+  return sec < 0.95 ? 'about a tenth of a second' : sec < 5400 ? `${Math.round(sec / 60)} minutes` : `${sig(sec / 86400, 2)} days`;
+}
+
+// What it is for: feeling how far short the first two fuels fall. The reader
+// sets the Sun going on each and sees how far along the Earth's history it
+// gets: only one passes the age of the Earth. No sum, and no share of the mass
+// to guess; the figure gives that afterward.
 export const fuelFigure = figure(['fusion'], (_ctx, t) => {
-  const H = 258;
-  const f = LOOK.frame(W, H, 6);
+  const H = 314;
+  const f = LOOK.frame(W, H, 5);
   const g = svg('g');
-  let logF = Math.log10(FUELS[0].f);
   const [x0, x1, lo, hi] = [14, 386, 2, 11];
+  const [rule, rows] = [174, [54, 95, 136]];
   const yx = (yr: number) => x0 + ((Math.log10(yr) - lo) / (hi - lo)) * (x1 - x0);
-  const ages: [number, string, number][] = [[5000, 'written history', 152], [1e8, 'Kelvin’s Earth, 100 million', 172], [5.4e8, 'first shelly fossils, 540 million', 193], [4.55e9, 'age of the Earth, 4.55 billion', 214]];
+  const ages: [number, string, number][] = [[5000, 'written history', 224], [1e8, 'Kelvin’s Earth, 100 million', 243], [5.4e8, 'first shelly fossils, 540 million', 262], [4.55e9, 'age of the Earth, 4.55 billion', 281]];
+  const earth = LOOK.deep(COL.earth);
   f.svg.append(
-    svg('rect', { x: x0, y: 72, width: x1 - x0, height: 26, fill: '#ffffff', opacity: 0.5 }),
-    edge(x0, x1, 102, (x1 - x0) / 9),
-    ...Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).filter((p) => p % 2 === 0).map((p) => LOOK.soft(yx(10 ** p), 123, p >= 9 ? `${10 ** (p - 9)} billion` : p >= 6 ? `${10 ** (p - 6)} million` : big(10 ** p), { anchor: p === lo ? 'start' : 'middle' })),
-    ...ages.map(([at, name, y]) => LOOK.ink(at < 1e6 ? yx(at) : yx(at) - 6, y, name, { anchor: at < 1e6 ? 'middle' : 'end' })), g,
+    ...rows.map((y) => svg('rect', { x: x0, y: y + 7, width: x1 - x0, height: 18, fill: '#ffffff', opacity: 0.5 })),
+    edge(x0, x1, rule, (x1 - x0) / 9),
+    ...Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).filter((p) => p % 2 === 0).map((p) => LOOK.soft(yx(10 ** p), rule + 21, p >= 9 ? `${10 ** (p - 9)} billion` : p >= 6 ? `${10 ** (p - 6)} million` : big(10 ** p), { anchor: p === lo ? 'start' : 'middle' })),
+    ...ages.map(([at, name, y]) => (at < 1e6 ? LOOK.ink(yx(at), y, name, { anchor: 'middle' }) : LOOK.ink(yx(at) - 6, y, name, { anchor: 'end', ...(at > 1e9 ? { color: earth } : {}) }))),
+    LOOK.soft(x0, 304, 'years: each length of the scale is ten times the last'), g,
   );
-  /** The fuels tried so far, marked where they got to. */
-  const tried = new Set<number>();
-  const short = ['burning', 'shrinking', 'fusion'];
-  const paint = () => {
-    const share = 10 ** logF;
+  let pick = 0;
+  /** The fuels tried so far: their bars stay. */
+  const tried = new Set([0]);
+  const names = ['Burning coal', 'Shrinking', 'Fusing hydrogen'];
+  /** `k` is how far the new bar has grown. */
+  const draw = (k: number) => redraw(g,
+    LOOK.ink(x0, 26, `The Sun lasts ${say(lasts(FUELS[pick].f))}`, { as: 'title' }),
+    ...[...tried].map((i) => svg('rect', { x: x0, y: rows[i] + 7, width: (yx(lasts(FUELS[i].f)) - x0) * (i === pick ? k : 1), height: 18, fill: COL.sun, 'fill-opacity': i === pick ? 1 : 0.55, stroke: INKS.ink, 'stroke-width': 0.8 })),
+    // Each age carried up from its name through the bars: the lines the Sun has to pass.
+    ...ages.flatMap(([at, , y]) => {
+      const style: Record<string, string> = at > 1e9 ? {} : { 'stroke-dasharray': '3 3' };
+      return [line(yx(at), 48, yx(at), rule, at > 1e9 ? earth : INKS.soft, at > 1e9 ? 2.4 : 1, style), line(yx(at), rule + 26, yx(at), at < 1e6 ? y - 13 : y + 3, at > 1e9 ? earth : INKS.soft, at > 1e9 ? 2.4 : 1, style)];
+    }),
+    ...rows.map((y, i) => LOOK.ink(x0, y + 1, names[i], { ...(i === pick ? { color: BRASS } : {}), edge: LOOK.paper[0] })),
+  );
+  const grow = glide(draw, 0.9);
+  const tell = () => {
+    const { f: share } = FUELS[pick];
     const yr = lasts(share);
-    const end = Math.max(x0 + 2, Math.min(x1, yx(yr)));
-    FUELS.forEach((fu, i) => { if (Math.abs(Math.log10(fu.f) - logF) < 0.15) tried.add(i); });
-    redraw(g,
-      svg('rect', { x: x0, y: 72, width: end - x0, height: 26, fill: COL.sun, stroke: INKS.ink, 'stroke-width': 0.8 }),
-      // Each age carried up from its name to the bar: the lines it has to pass.
-      ...ages.map(([at, , y]) => line(yx(at), at < 1e6 ? y - 13 : y + 2, yx(at), 129, at > 1e9 ? LOOK.deep(COL.earth) : INKS.soft, at > 1e9 ? 2.2 : 1, at > 1e9 ? {} : { 'stroke-dasharray': '3 3' })),
-      line(yx(4.55e9), 66, yx(4.55e9), 108, LOOK.deep(COL.earth), 2.2),
-      LOOK.ink(x0, 26, `The Sun lasts ${say(yr)}`, { as: 'title' }),
-      ...[...tried].flatMap((i) => [tip(yx(lasts(FUELS[i].f)), 71, 90, BRASS, 6), LOOK.ink(yx(lasts(FUELS[i].f)) + (i === 2 ? 8 : 0), 57, short[i], { anchor: 'middle', color: BRASS })]),
-      LOOK.soft(x0, 244, 'years: each mark is ten times the last'),
-    );
-    const near = FUELS.find((fu) => Math.abs(Math.log10(fu.f) - logF) < 0.15);
-    f.readout.textContent = `Turning ${share < 1e-6 ? `${sig(share * 1e9, 2)} billionths` : share < 1e-3 ? `${sig(share * 1e6, 2)} millionths` : `${sig(share * 100, 2)}%`} of its mass into light${near ? ` (${near.name})` : ''}, the Sun shines for ${say(yr)}. ${yr < 4.55e9 ? 'Not enough: the Earth is 4.55 billion years old, and the Sun must be older.' : 'Enough, with room to spare.'}`;
-    if (share >= 6.5e-4 && t.goal === 'fusion') t.done();
+    const part = share < 1e-6 ? 'less than a billionth' : share < 1e-4 ? `${sig(share * 1e6, 2)} millionths` : `${sig(share * 100, 1)}%`;
+    f.readout.textContent = `${pick === 0 ? 'A Sun of burning coal' : pick === 1 ? 'A shrinking Sun' : 'A Sun fusing the hydrogen in its core, an idea from 1920,'} lasts ${say(yr)}. If the Earth’s age were one day, that would be ${asDay(yr)}. ${['It could have been shining only since people began to write.', 'It could have been shining only since long after the dinosaurs died out.', 'It outlasts the Earth so far, with as long again to run.'][pick]} It turns ${part} of the Sun’s mass into light.`;
+    if (tried.size === FUELS.length && t.goal === 'fusion') t.done();
   };
-  const s = slider('Share of the Sun’s mass turned into light', -10, -2, 0.02, logF, (v) => {
-    const x = 10 ** v;
-    return x < 1e-6 ? `${sig(x * 1e9, 2)} billionths` : x < 1e-3 ? `${sig(x * 1e6, 2)} millionths` : `${sig(x * 100, 2)}%`;
-  }, (v) => { logF = v; paint(); }, 'sun');
+  const s = pills('Fuel', { options: ['Burning', 'Shrinking', 'Fusing'], value: 0, onInput: (i) => { pick = i; tried.add(i); grow(); tell(); }, color: 'sun' });
   f.controls.append(s.node);
-  paint();
-  guessFirst(t, f, {
-    ask: 'Eddington’s idea: four hydrogen atoms become one helium atom, and 0.7% of their mass becomes light. Only the core, about a tenth of the Sun, is hot enough. How long can the Sun shine? Guess first.',
-    options: ['Less than the age of the Earth', 'About the age of the Earth', 'About twice the age of the Earth'],
-    answer: 2, reveal: 'done',
-    sliders: [s],
-    after: () => {
-      paint();
-      f.readout.textContent = `${f.readout.textContent} Slide up through shrinking to fusion.`;
-    },
-  });
+  draw(1);
+  tell();
   return f.node;
 });

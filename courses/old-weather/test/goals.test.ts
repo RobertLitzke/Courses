@@ -30,8 +30,10 @@ describe('the figures\' goals', () => {
 
   it('caliche: matched at 40 cm', async () => {
     const h = FIGURES.caliche(context(), 'matched');
-    guess(h.node, 'About 400 mm');
-    setSlider(h.node, 0, 370);
+    setSlider(h.node, 0, 700);
+    expect(h.node.textContent).toContain('it took less rain');
+    setSlider(h.node, 0, 380);
+    expect(h.node.textContent).toContain('sits where it was found');
     expect(await settled(h.done)).toBe(true);
   });
 

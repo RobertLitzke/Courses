@@ -22,6 +22,9 @@ export function setSlider(node: HTMLElement, n: number, value: number): void {
   input.dispatchEvent(new Event('input'));
 }
 
+/** A context that remembers what an earlier visit kept, such as the option once guessed. */
+export const returning = (kept: unknown) => ({ ...context(), memo: { restored: true, kept, keep: () => {} } });
+
 /** Click the button whose text is `text`. */
 export const click = (node: HTMLElement, text: string) => {
   const b = [...node.querySelectorAll('button')].find((x) => x.textContent?.trim() === text);

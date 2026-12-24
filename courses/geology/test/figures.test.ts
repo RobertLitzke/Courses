@@ -197,9 +197,11 @@ describe('figures', () => {
 
   it('lesson 12: the Pacific plate moves about 9 cm a year', async () => {
     const plume = FIGURES.plume(context(), 'speed');
-    guess(plume.node, 'About 10 cm a year');
+    expect(plume.node.textContent).toContain('as fast as your fingernails grow is too slow');
     setSlider(plume.node, 0, 9);
+    plume.node.querySelector('input[type=range]')!.dispatchEvent(new Event('change'));
     await expect(plume.done).resolves.toBeUndefined();
+    expect(plume.node.textContent).toContain('faster than your fingernails grow and slower than your hair');
     const ice = FIGURES['gondwana-ice'](context(), 'hub');
     await ice.ready;
     guess(ice.node, 'Spread out from one centre');

@@ -42,14 +42,14 @@
         {
           "type": "interactive_diagram",
           "id": "floods-discharge",
-          "caption": "The water that passes one spot on the bank in one second, drawn as a block: the river's cross-section, pushed downstream as far as the water moves in a second. Sliders set the width and depth in metres and the speed in metres a second; the discharge is written above the block.",
-          "task": "Guess how many times more water the flood carries, then set its depth and speed to check",
+          "caption": "The water that passes one spot on the bank in one second, drawn as a block: the river's cross-section, pushed downstream as far as the water moves in a second. Sliders set the width and depth in metres and the speed in metres a second. The row of boxes under it is the water a flood brings each second, and it fills as the river carries more.",
+          "task": "Stretch the river until it carries the whole flood. Can one slider do it alone?",
           "goal": "flood",
           "aspect_ratio": 1.89
         },
         {
           "type": "text",
-          "text": "At 40 metres wide, 1 metre deep and 1 metre a second, the river carries 40 × 1 × 1 = 40 m³/s. At 3 metres deep and 2.5 metres a second it carries 40 × 3 × 2.5 = 300 m³/s, seven and a half times as much, because the two increases multiply. Depth and speed do rise together: deeper water drags less on its bed for each litre, so it flows faster. And a real river widens as it rises too, until it leaves its banks and spreads across its **floodplain**, the flat valley floor beside it that it covers in floods. A rise that looks modest from the bank can mean many times the water."
+          "text": "No one slider can do it, but two or three together can, without any of them moving to its end, because the increases multiply. At 40 metres wide, 1 metre deep and 1 metre a second, the river carries 40 × 1 × 1 = 40 m³/s. Make it 3 metres deep and 2.5 metres a second and it carries the flood: 40 × 3 × 2.5 = 300 m³/s, seven and a half times as much. Depth and speed do rise together: deeper water drags less on its bed for each litre, so it flows faster. And a real river widens as it rises too, until it leaves its banks and spreads across its **floodplain**, the flat valley floor beside it that it covers in floods. A rise that looks modest from the bank can mean many times the water."
         }
       ]
     },
@@ -144,19 +144,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "After a big flood, people living beside the river often hear it called a \"100-year flood\", and many take that to mean the next one is a century away. It means something else. A **100-year flood** is a flood so large that in any one year it has a 1 in 100 chance of being equalled or exceeded at that place. The years do not take turns: a river has no memory of last year's flood, and next year's chance is 1 in 100 again."
+          "text": "After a big flood, people living beside the river often hear it called a \"100-year flood\", and many take that to mean the next one is a century away. It means something else. A **100-year flood** is a flood so large that in any one year it has a 1 in 100 chance of being equalled or exceeded at that place. The years do not take turns: a river has no memory of last year's flood, and next year's chance is 1 in 100 again. To see what that adds up to, follow a hundred houses at once, all of them by different rivers, for the length of a mortgage."
         },
         {
           "type": "interactive_diagram",
           "id": "floods-dice",
-          "caption": "A century of years at one river, each a roll of a 100-sided die: a 1 is a 100-year flood. Each of the first three rows is a 30-year mortgage. Play one century, roll new ones, or roll a thousand at once to see the long-run share of mortgages with a flood.",
-          "task": "Guess the chance over a 30-year mortgage, then roll at least three centuries",
+          "caption": "A hundred houses, each on its own river, at the edge of the 100-year floodplain (nearer the water the chance is higher). Each year is one roll of a 100-sided die for every house: a 1 is a 100-year flood, and the house turns blue. Roll another hundred, or ten thousand at once, to see the long-run share. A model of chance, not of any real place.",
+          "task": "Judge how many will have flooded, then run the 30 years",
           "goal": "roll",
           "aspect_ratio": 1.69
         },
         {
           "type": "text",
-          "text": "Over 30 years, the chance of getting through without one is 0.99 multiplied by itself 30 times, about 74 percent, so the chance of at least one is about 26 percent: one mortgage in four. That is why a federally backed mortgage on a house in the mapped 100-year floodplain, the zone the Federal Emergency Management Agency draws, comes with a requirement to buy flood insurance."
+          "text": "The count comes out near a quarter because each year adds only a house or so, but there are 30 of them. For one house, the chance of getting through 30 years without a flood is 0.99 multiplied by itself 30 times, about 74 percent, so the chance of at least one is about 26 percent: one house in four. That is why a federally backed mortgage on a house in the mapped 100-year floodplain, the zone the Federal Emergency Management Agency draws, comes with a requirement to buy flood insurance."
         },
         {
           "type": "text",

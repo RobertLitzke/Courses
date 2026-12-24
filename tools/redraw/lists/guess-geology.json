@@ -1,0 +1,33 @@
+{
+  "title": "Guesses a reader can judge: Geology",
+  "intro": "Two figures whose question was a number to know or work out, reworked so the reader judges by looking and trying.",
+  "course": "geology",
+  "items": [
+    {
+      "course": "geology",
+      "lesson": "hotspot",
+      "id": "plume",
+      "title": "The speed of the Pacific plate",
+      "purpose": "Feel how slowly a plate moves, and that its islands still record it.",
+      "now": "No guess. The reader sets the speed until the model’s volcanoes land on the dated ones, told against how fast nails and hair grow.",
+      "states": [
+        "set(0,5)",
+        "const ch=n=>f.querySelectorAll('input[type=range]')[n].dispatchEvent(new Event('change',{bubbles:true}));set(0,9);ch(0)",
+        "set(0,11)"
+      ]
+    },
+    {
+      "course": "geology",
+      "lesson": "osceola",
+      "id": "lahar",
+      "title": "A lahar down the White River",
+      "purpose": "Feel what more mud does: farther, then up out of the canyon.",
+      "now": "No coin toss. Rings mark the towns standing on the old mud; the reader sends more until all four are reached.",
+      "states": [
+        "set(1,240)",
+        "set(0,560);set(1,240)",
+        "set(0,800);set(1,240)"
+      ]
+    }
+  ]
+}

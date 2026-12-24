@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
-import { atLeastOne, century, discharge, FLOOD, hydrograph, mortgages, rating, twoOrMore } from '../src/figures/floods';
+import { atLeastOne, discharge, FIRST_RIVER, FLOOD, FLOOD_FLOW, houses, hydrograph, rating, twoOrMore, wetBy } from '../src/figures/floods';
 import { click, context, guess, setSlider } from './helpers';
 
 const start = { rain: 150, soil: 0.85, freezing: 1000, snow: true, paved: 0.05 };
@@ -41,17 +41,25 @@ describe('lesson 2, floods', () => {
     expect(atLeastOne(0.01, 30)).toBeCloseTo(0.26, 2);
     expect(twoOrMore(0.01, 10)).toBeCloseTo(0.0043, 4);
     let hit = 0;
-    for (let s = 0; s < 2000; s++) hit += mortgages(century(s)).filter(Boolean).length;
-    expect(hit / 6000).toBeGreaterThan(0.23);
-    expect(hit / 6000).toBeLessThan(0.29);
+    for (let s = 0; s < 200; s++) hit += wetBy(houses(s), 30);
+    expect(hit / 20000).toBeGreaterThan(0.24);
+    expect(hit / 20000).toBeLessThan(0.28);
   });
 
-  it('the discharge figure is done at flood depth and speed', async () => {
+  it('no one slider carries the flood; the flood’s own depth and speed do', async () => {
+    for (const [w, d, v] of [[120, 1, 1], [40, 6, 1], [40, 1, 4]]) expect(discharge(w, d, v)).toBeLessThan(FLOOD_FLOW);
+    expect(discharge(80, 2, 2) / FIRST_RIVER).toBe(8); // twice each way is enough
     const h = FIGURES['floods-discharge'](context(), 'flood');
     const done = finished(h);
-    guess(h.node, 'About 7 or 8 times');
+    setSlider(h.node, 1, 6);
+    expect(h.node.textContent).toContain('That slider is at its end');
+    expect(await done()).toBe(false);
     setSlider(h.node, 1, 3);
     setSlider(h.node, 2, 2.5);
+    expect(h.node.textContent).toContain('7.5 times the first river');
+    // A narrower river still adds up: half as wide, six times as deep, four times as fast.
+    setSlider(h.node, 0, 20); setSlider(h.node, 1, 6); setSlider(h.node, 2, 4);
+    expect(h.node.textContent).toContain('0.5 times as wide, 6 times as deep and 4 times as fast make 12 times the first river');
     expect(await done()).toBe(true);
   });
 
@@ -63,11 +71,16 @@ describe('lesson 2, floods', () => {
     expect(await done()).toBe(true);
   });
 
-  it('the dice are done after three centuries', async () => {
+  it('the first hundred houses: one wet in a year, about a quarter in thirty', async () => {
     const h = FIGURES['floods-dice'](context(), 'roll');
     const done = finished(h);
-    guess(h.node, 'About 1 in 4');
-    click(h.node, 'Roll 1,000 centuries');
+    expect(h.node.textContent).toContain('1 of 100 houses flooded');
+    guess(h.node, 'About a quarter of them');
+    expect(await done()).toBe(false);
+    setSlider(h.node, 0, 30);
+    expect(h.node.textContent).toContain('26 of 100 houses flooded');
     expect(await done()).toBe(true);
+    click(h.node, 'Roll 10,000 more');
+    expect(h.node.textContent).toContain('10,100 houses');
   });
 });

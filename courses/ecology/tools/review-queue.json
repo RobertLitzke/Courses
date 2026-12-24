@@ -139,9 +139,38 @@
   {
     "lesson": "breathes",
     "added": "2026-12-24",
-    "what": "the new figure `earth-breath` in \"Barrow and the South Pole\": its caption, its task, the sentence before it and its readouts",
+    "what": "the new figure `earth-breath` in \"Barrow and the South Pole\": its caption, its task, the sentence before it and its readouts; and the 'scale-guess' figure's question and the paragraphs on each side of it",
     "notes": [
-      "A globe whose carbon dioxide is worked out from the flows. The rest of the lesson is as reviewed."
+      "A globe whose carbon dioxide is worked out from the flows. The rest of the lesson is as reviewed.",
+      "The figure used to ask for a number; it now asks what can be judged from the screen and the text above it.",
+      "Do not state the answer to its question before the figure. The numbers come after it."
+    ]
+  },
+  {
+    "lesson": "eggs",
+    "added": "2026-12-24",
+    "what": "the 'magnify' figure's question and the paragraphs around it, reordered so the measurements come after the figure",
+    "notes": [
+      "The figure used to ask for a number; it now asks what can be judged from the screen and the text above it.",
+      "Do not state the answer to its question before the figure. The numbers come after it."
+    ]
+  },
+  {
+    "lesson": "spirit-lake",
+    "added": "2026-12-24",
+    "what": "the 'spirit' figure's question and the paragraphs on each side of it",
+    "notes": [
+      "The figure used to ask for a number; it now asks what can be judged from the screen and the text above it.",
+      "Do not state the answer to its question before the figure. The numbers come after it."
+    ]
+  },
+  {
+    "lesson": "pyramid",
+    "added": "2026-12-24",
+    "what": "the 'pyramid' figure's question, caption and labels, and one sentence after it",
+    "notes": [
+      "The figure used to ask for a number; it now asks what can be judged from the screen and the text above it.",
+      "Do not state the answer to its question before the figure. The numbers come after it."
     ]
   }
 ]

@@ -5,7 +5,7 @@
 import { svg } from 'didactics/dom';
 import { redraw, type P } from 'didactics/draw';
 import { axes } from '../../../../models/diagram-art/src/axes';
-import { COL, figure, guessFirst, sig, slider } from './kit';
+import { COL, figure, sig, slider } from './kit';
 import { GLAZE, GOLD, INK, LOOK, halo } from './look';
 
 const W = 400;
@@ -73,23 +73,24 @@ export const speedUp = (au: number) => Math.sqrt(mondBoost(au)) - 1;
 /** Orbital speed, km/s, under Newton. */
 export const newtonSpeed = (au: number) => Math.sqrt((G * PAIR * SUN) / (au * AU)) / 1000;
 
-// What the reader should work out: the pull between two stars has to get very
-// weak before the two laws part, and that takes thousands of AU.
+// What it is for: feeling that the two laws are one law until the pull is very
+// weak, so only stars very far apart can test them. The reader pulls the stars
+// apart and watches MOND's stars pull ahead of Newton's.
 export const wideBinaryFigure = figure(['parted'], (_ctx, t) => {
   const H = 330;
-  const f = LOOK.frame(W, H, 4, LOOK.dusk);
+  const f = LOOK.frame(W, H, 5, LOOK.dusk);
   const g = svg('g');
   const FAR = Math.log10(30000);
   let lg = 2;
-  let guessed = false;
+  /** The farthest apart the reader has had them: the curve is drawn that far. */
+  let far = 2;
   const au = () => 10 ** lg;
+  const say = (d: number) => Number(d.toPrecision(2)).toLocaleString('en-US');
   const plot = axes(LOOK, { x: 48, y: 210, w: 336, h: 82, dusk: true,
     across: { from: 100, to: 30000, log: true, marks: [[100, '100 AU'], [1000, '1,000 AU'], [10000, '10,000 AU']] },
     up: { from: 0, to: 0.22, marks: [[0, '0'], [0.1, '10%'], [0.2, '20%']] } });
   const [mond, newton] = [LOOK.lit(COL.law), LOOK.lit(COL.newton)];
   f.svg.append(...plot.ground, LOOK.cream(14, 196, 'How much faster MOND says they orbit than Newton'), g);
-  const curve: P[] = [];
-  for (let l = 2; l <= FAR + 1e-9; l += 0.02) curve.push([10 ** l, speedUp(10 ** l)]);
   const threshold = Math.sqrt((G * PAIR * SUN) / A0) / AU;
   // The orbit, seen at a slant: its size stands for the log of the distance.
   const [cx, cy] = [200, 88];
@@ -99,43 +100,36 @@ export const wideBinaryFigure = figure(['parted'], (_ctx, t) => {
     const rx = 30 + ((lg - 2) / (FAR - 2)) * 120;
     const at = (deg: number, r = rx): P => { const a = (deg * Math.PI) / 180; return [cx + r * Math.cos(a), cy + r * 0.34 * Math.sin(a)]; };
     // After one whole turn by Newton's law his star is back at the start, and MOND's has gone on past it.
-    const ahead = guessed ? 360 * up : 0;
+    const ahead = 360 * up;
+    far = Math.max(far, lg);
+    const curve = Array.from({ length: 80 }, (_, i): P => { const l = 2 + ((far - 2) * i) / 79; return [10 ** l, speedUp(10 ** l)]; });
     const start = [160, 340];
     const star = ([x, y]: P, r: number) => [halo(x, y, r * 4, GOLD, 1.2), svg('circle', { cx: x, cy: y, r, fill: '#ffe2a0' })];
     const run = (from: number) => svg('path', { d: `M${at(from).join(',')} ${Array.from({ length: 16 }, (_, i) => `L${at(from + (ahead * (i + 1)) / 16).map((n) => n.toFixed(1)).join(',')}`).join(' ')}`, fill: 'none', stroke: mond, 'stroke-width': 2.6 });
     redraw(g,
       svg('ellipse', { cx, cy, rx, ry: rx * 0.34, fill: 'none', stroke: INK.pale, 'stroke-width': 1, opacity: 0.7 }),
-      ...(guessed ? start.flatMap((a) => [run(a), svg('circle', { cx: at(a)[0], cy: at(a)[1], r: 7, fill: '#0f1a42', stroke: newton, 'stroke-width': 2 })]) : []),
+      ...start.flatMap((a) => [run(a), svg('circle', { cx: at(a)[0], cy: at(a)[1], r: 7, fill: '#0f1a42', stroke: newton, 'stroke-width': 2 })]),
       ...start.flatMap((a, i) => star(at(a + ahead), 5.4 - i * 0.8)),
-      LOOK.cream(200, 24, `two stars, ${Math.round(d).toLocaleString('en-US')} AU apart`, { as: 'title', anchor: 'middle' }),
-      ...(guessed ? [
-        LOOK.cream(14, 160, 'After one full turn by Newton’s law'),
+      LOOK.cream(200, 24, `two stars, ${say(d)} AU apart`, { as: 'title', anchor: 'middle' }),
+      LOOK.cream(14, 160, 'After one full turn by Newton’s law'),
         svg('circle', { cx: 252, cy: 156, r: 6, fill: 'none', stroke: newton, 'stroke-width': 2 }), LOOK.cream(263, 160, 'Newton', { color: newton }),
         svg('path', { d: 'M316,156 h18', stroke: mond, 'stroke-width': 2.6 }), LOOK.cream(340, 160, 'MOND', { color: mond }),
         svg('path', { d: `M${plot.X(threshold).toFixed(1)},210 V292`, stroke: INK.pale, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }),
         LOOK.pale(plot.X(threshold) - 6, 222, 'pull = Milgrom’s threshold', { anchor: 'end' }),
         plot.curve(curve, mond), plot.curve([[100, 0], [30000, 0]], newton),
-        LOOK.cream(382, plot.Y(0) - 7, 'Newton', { anchor: 'end', color: newton }), LOOK.cream(382, plot.Y(speedUp(30000)) + 18, 'MOND', { anchor: 'end', color: mond }),
-        plot.dot(d, up, mond, 6),
-      ] : []));
-    if (!guessed) return;
-    f.readout.textContent = `${Math.round(d).toLocaleString('en-US')} AU apart, they orbit at about ${sig(newtonSpeed(d) * 1000, 2)} meters a second by Newton. MOND says ${up < 0.005 ? 'the same' : `${sig(up * 100, 2)}% faster`}. ${up > 0.1 ? 'This is where the test lives: Gaia can measure differences of this size for thousands of pairs.' : 'Too small a difference to measure here.'}`;
+        LOOK.cream(382, plot.Y(0) - 7, 'Newton', { anchor: 'end', color: newton }), ...(far > 4.2 ? [LOOK.cream(382, plot.Y(speedUp(30000)) + 18, 'MOND', { anchor: 'end', color: mond })] : []),
+        plot.dot(d, up, mond, 6));
+    const apart = `${say(d)} AU apart, ${Number((Number(d.toPrecision(2)) / 30).toPrecision(d < 1000 ? 1 : 2))} times Neptune’s distance from the Sun`;
+    f.readout.textContent = up < 0.01
+      ? `The stars are ${apart}. After a full turn both laws put them in the same places, because the pull between them is still strong. Pull them farther apart.`
+      : up <= 0.1
+        ? `The stars are ${apart}. MOND’s are starting to pull ahead, ${sig(up * 100, 2)}% faster than Newton’s. The pull between them is getting near Milgrom’s threshold.`
+        : `The stars are ${apart}. Their pull is now so weak that the laws part: MOND’s stars run ${sig(up * 100, 2)}% faster than Newton’s ${sig(newtonSpeed(d) * 1000, 2)} meters a second. Gaia can test that on thousands of pairs.`;
     if (up > 0.1 && t.goal === 'parted') t.done();
   };
-  const s = slider('How far apart the stars are', 2, Math.log10(30000), 0.01, lg, (v) => `${Math.round(10 ** v).toLocaleString('en-US')} AU`, (v) => { lg = v; paint(); }, 'law');
+  const s = slider('How far apart the stars are', 2, Math.log10(30000), 0.01, lg, (v) => `${say(10 ** v)} AU`, (v) => { lg = v; paint(); }, 'law');
   f.controls.append(s.node);
   paint();
-  guessFirst(t, f, {
-    ask: 'Two Sun-like stars orbit each other. How far apart must they be before Newton and MOND disagree about their speed by more than a few percent? Guess first.',
-    options: ['About 100 AU, Pluto’s distance and a bit more', 'A few thousand AU', 'More than a light year, about 63,000 AU'],
-    answer: 1,
-    sliders: [s],
-    after: (guess) => {
-      guessed = true;
-      paint();
-      f.readout.textContent = `${guess === 1 ? 'Right. ' : ''}Move the stars apart until MOND says they orbit more than 10% faster than Newton does.`;
-    },
-  });
   return f.node;
 });
 

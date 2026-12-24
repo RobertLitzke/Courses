@@ -77,7 +77,7 @@ describe('lesson 10: sea level under the king tides', () => {
 describe('lesson 10: the goals', () => {
   it('scale-guess: Olympia', async () => {
     const f = build('scale-guess', 'guess', blockOptions('scale-guess', 'olympia'));
-    guess(f.node, '14.6 ft');
+    guess(f.node, "Well past Tacoma's: it grows again");
     await settle();
     expect(f.done()).toBe(true);
   });

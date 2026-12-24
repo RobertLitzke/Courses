@@ -91,16 +91,16 @@ describe('waves: the goals', () => {
     expect(done).toBe(true);
   });
 
-  it('ebb: guess, then run the ebb until the waves break', async () => {
+  it('ebb: run the ebb until the waves break, at a walking pace', async () => {
     const f = FIGURES['waves-ebb'](context(), 'break');
     let done = false;
     void f.done?.then(() => (done = true));
-    guess(f.node, 'Two or three knots');
     setSlider(f.node, 0, 2);
     await tick();
     expect(done).toBe(false);
     setSlider(f.node, 0, 2.8);
     await tick();
     expect(done).toBe(true);
+    expect(f.node.textContent).toContain('walking pace');
   });
 });

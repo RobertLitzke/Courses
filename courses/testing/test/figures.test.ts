@@ -83,8 +83,9 @@ describe('lesson figures', () => {
     expect(speedUp(300)).toBeLessThan(0.01);
     expect(speedUp(20000)).toBeGreaterThan(0.15);
     const f = FIGURES['wide-binaries'](context(), 'parted');
-    guess(f.node, 'A few thousand AU');
+    expect(f.node.textContent).toContain('the same places');
     setSlider(f.node, 0, 4);
+    expect(f.node.textContent).toContain('the laws part');
     await expect(f.done).resolves.toBeUndefined();
   });
 });

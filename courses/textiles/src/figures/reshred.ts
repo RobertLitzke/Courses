@@ -4,16 +4,17 @@
 // fibre length of about 25 mm for a fine, strong yarn, so a blend can hold
 // only as much short recycled fibre as keeps the mean above that. Round,
 // illustrative numbers; real limits depend on the yarn and the machine.
-// An everyday figure: the reader should be able to work out how the short
-// fibers pull the average down, and how much of them a yarn can carry. The
-// fibers stand in order of length, the way a mill's lab lays out a sample.
-// Goal 'blend': a guess first, then a blend that spins and one that does not.
+// What it is for: feeling how soon short fibers spoil a good yarn. The reader
+// tips shredded cotton into new cotton until the yarn breaks, then backs off to
+// the most it will carry. The fibers stand in order of length, the way a mill's
+// lab lays out a sample, over the yarn they make.
+// Goal 'blend': a yarn broken, then the largest share that still holds.
 
 import { svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
 import { axes } from '../../../../models/diagram-art/src/axes';
 import { rnd } from './cloth-art';
-import { COL, figure, guessFirst, slider } from './kit';
+import { COL, figure, slider } from './kit';
 import { linen, LOOK, stitch, strand } from './look';
 import { lit } from './pieces';
 
@@ -42,18 +43,19 @@ export const reshredFigure = figure(['blend'], (_ctx, t) => {
   const [tan, olive] = [lit(COL.fibre, { up: true }), lit(COL.recycled, { up: true })];
   const a = axes(LOOK, { x: 30, y: 62, w: 354, h: 150, across: { from: 0, to: N, marks: [] }, up: { from: 0, to: 36, marks: [0, 10, 20, 30], name: `${N} fibers from the blend, longest first, mm` } });
   f.svg.append(linen(W, H), tan.defs, olive.defs, ...a.ground, g);
-  let share = 0.5;
+  let share = 0;
   let passes = 1;
-  let opened = false;
-  const seen = new Set<'yes' | 'no'>();
+  let broken = false;
 
   const paint = () => {
     const L = blendLength(share, passes);
     const ok = L >= NEED;
+    /** One more step of the slider would break it. */
+    const most = ok && blendLength(share + 0.05, passes) < NEED;
     const [mine, need] = [LOOK.deep(COL.you), LOOK.color.ink];
     const near = Math.abs(a.Y(L) - a.Y(NEED)) < 15;
     const parts: SVGElement[] = [
-      LOOK.ink(16, 25, ok ? 'Spins into fine yarn' : 'Too short to spin well', { as: 'title', color: ok ? LOOK.deep(COL.good) : LOOK.deep(COL.bad) }),
+      LOOK.ink(16, 25, ok ? (share ? 'The yarn holds' : 'New cotton, a good yarn') : 'The yarn breaks', { as: 'title', color: ok ? LOOK.deep(COL.good) : LOOK.deep(COL.bad) }),
       LOOK.ink(384, 25, `average ${L.toFixed(1)} mm`, { anchor: 'end', color: mine }),
       ...fibers(share, passes).map(({ mm, old }, i) => svg('rect', { x: (a.X(i) + 1.2).toFixed(1), y: a.Y(mm).toFixed(1), width: 5, height: (a.Y(0) - a.Y(mm)).toFixed(1), rx: 2.4, fill: old ? olive.url : tan.url })),
       svg('line', { x1: 30, y1: a.Y(L), x2: 384, y2: a.Y(L), stroke: '#ffffff', 'stroke-width': 4.4 }), svg('line', { x1: 30, y1: a.Y(L), x2: 384, y2: a.Y(L), stroke: COL.you, 'stroke-width': 2.6 }),
@@ -62,7 +64,7 @@ export const reshredFigure = figure(['blend'], (_ctx, t) => {
       ...(near ? [] : [LOOK.ink(381, a.Y(L) + 16, 'average of this blend', { anchor: 'end', color: mine, edge: '#f1f3ee' })]),
       svg('rect', { x: 30, y: 220, width: 11, height: 11, rx: 2, fill: COL.fibre }), LOOK.soft(46, 230, `new cotton, ${STAPLE} mm`),
       svg('rect', { x: 196, y: 220, width: 11, height: 11, rx: 2, fill: COL.recycled }), LOOK.soft(212, 230, `shredded, about ${shredded(passes).toFixed(0)} mm`),
-      LOOK.ink(16, 258, ok ? 'The yarn: even and firm' : 'The yarn: weak and hairy'),
+      LOOK.ink(16, 258, ok ? 'The yarn: even and firm' : 'The yarn: its short fibers slide apart'),
     ];
     // The yarn it makes: the shorter the fibers, the more it thins, swells and sheds loose ends.
     const poor = Math.max(0, Math.min(1, (NEED - L) / 10));
@@ -80,27 +82,27 @@ export const reshredFigure = figure(['blend'], (_ctx, t) => {
     const body = strand('M16,282 H384', 13, share > 0.5 ? COL.recycled : COL.fibre);
     const clip = `yarn-${++clips}`;
     body.setAttribute('clip-path', `url(#${clip})`);
-    parts.push(svg('clipPath', { id: clip }, svg('path', { d: `M${[...top, ...foot].join('L')}Z` })), body);
+    // Broken, it parts in the middle, its fibers drawn out of each end.
+    const gap = ok ? 0 : 20 + 26 * poor;
+    const [l, r] = [200 - gap / 2, 200 + gap / 2];
+    const outline = `M${[...top, ...foot].join('L')}Z`;
+    parts.push(svg('defs', {}, svg('clipPath', { id: `${clip}b` }, svg('rect', { x: 0, y: 262, width: l, height: 40 }), svg('rect', { x: r, y: 262, width: W - r, height: 40 })), svg('clipPath', { id: clip, 'clip-path': `url(#${clip}b)` }, svg('path', { d: outline }))), body);
+    if (!ok) for (let i = 0; i < 9; i++) for (const [x, s] of [[l, 1], [r, -1]] as const) parts.push(svg('path', { d: `M${x - s * 6},${277 + i * 1.3} q${s * 6},0 ${s * (9 + rnd(i + 40) * 8)},${(i - 4) * 2}`, fill: 'none', stroke: i % 3 ? COL.recycled : COL.fibre, 'stroke-width': 1.5, 'stroke-linecap': 'round' }));
     redraw(g, ...parts);
     f.readout.textContent = share === 0
-      ? 'New cotton alone: the fibers are long enough to overlap and grip each other, so the yarn is even and strong.'
+      ? 'New cotton alone: its fibers are long enough to overlap and grip each other. Tip in shredded cotton until the yarn breaks.'
       : ok
-      ? `${Math.round(share * 100)}% recycled fiber, shredded ${passes === 1 ? 'once' : `${passes} times`}, leaves the blend long enough to spin. The new cotton carries the short fibers.`
-      : `With ${Math.round(share * 100)}% shredded fiber at about ${shredded(passes).toFixed(0)} mm, the blend is too short. Short fibers slip past each other, so the yarn is weak and hairy.`;
-    if (opened) { seen.add(ok ? 'yes' : 'no'); if (seen.size === 2) t.done(); }
+      ? most ? `This is the most it will carry: ${passes === 1 ? 'about one fiber in four can be' : `about ${Math.round(share * 100)}% can be`} cotton shredded ${passes === 1 ? 'once' : `${passes} times`}. The long new fibers hold the short ones.`
+        : `${Math.round(share * 100)}% shredded cotton, and the long new fibers still hold the short ones. ${broken ? 'Find the most it will carry.' : 'Tip in more.'}`
+      : `With ${Math.round(share * 100)}% shredded fiber at about ${shredded(passes).toFixed(0)} mm, too few fibers reach far enough to grip. The yarn turns hairy and pulls apart. Take some back out.`;
+    if (!ok) broken = true;
+    else if (broken && most) t.done();
   };
 
-  const sS = slider('Recycled fiber in the blend', { min: 0, max: 1, step: 0.05, value: share, show: (v) => `${Math.round(v * 100)}%`, onInput: (v) => { share = v; paint(); }, color: 'recycled' });
+  const sS = slider('Shredded cotton in the blend', { min: 0, max: 1, step: 0.05, value: share, show: (v) => `${Math.round(v * 100)}%`, onInput: (v) => { share = v; paint(); }, color: 'recycled' });
   const sP = slider('Times shredded', { min: 1, max: 3, step: 1, value: passes, show: (v) => `${v}`, onInput: (v) => { passes = v; paint(); }, color: 'fibre' });
   f.controls.append(sS.node, sP.node);
   paint();
-  guessFirst(t, f, {
-    ask: 'About how much of a fine cotton yarn can be made of cotton shredded once from old clothes?',
-    options: ['Almost all of it', 'About a quarter', 'Under 1%'],
-    answer: 1,
-    sliders: [sS, sP],
-    after: () => { opened = true; paint(); },
-  });
   return f.node;
 });
 let clips = 0;

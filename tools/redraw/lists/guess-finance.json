@@ -1,0 +1,203 @@
+{
+  "title": "Guesses a reader can judge: Money",
+  "intro": "Fourteen guesses at a dollar figure or a rate, turned into something to pour, slide, fill or compare by eye.",
+  "course": "finance",
+  "items": [
+    {
+      "course": "finance",
+      "lesson": "brackets",
+      "id": "stack",
+      "title": "Gains poured into the bands",
+      "marquee": false,
+      "purpose": "Feel that gains fill an empty 0 percent band first, and that ordinary income put underneath lifts the same gains over its brim.",
+      "now": "The guess at the tax is gone. The reader pours gains up to the line by eye, then puts ordinary income under them; the tax and rates follow.",
+      "states": [
+        "set(0,130000);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}))",
+        "set(0,130000);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}));set(1,60000);f.querySelectorAll('input[type=range]')[1].dispatchEvent(new Event('change',{bubbles:true}))"
+      ]
+    },
+    {
+      "course": "finance",
+      "lesson": "options",
+      "id": "amt",
+      "title": "The second tax",
+      "marquee": false,
+      "purpose": "Feel that tax can fall due when nothing was sold, because a second tax climbs behind the first as options are exercised.",
+      "now": "The regular tax stands still behind a dashed line and the minimum tax grows toward it. The reader goes past it, sees tax owed on shares nobody sold, and comes back to the last gain that is free. The room in dollars shows only then.",
+      "states": [
+        "set(0,100000);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}));set(0,30000);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}))",
+        "set(0,100000);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}))",
+        "set(0,30000);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}));set(1,600000);f.querySelectorAll('input[type=range]')[1].dispatchEvent(new Event('change',{bubbles:true}))"
+      ]
+    },
+    {
+      "course": "finance",
+      "lesson": "filling-brackets",
+      "id": "fill",
+      "title": "A conversion under the gains",
+      "marquee": false,
+      "purpose": "See that a conversion lifts the gains above it, so the two share the space under one line.",
+      "now": "The year's income is one pile. The reader converts until the gains touch the line, for two sizes of gains. The rate chart draws itself as they convert, and its shaded area is the tax, which replaces the old curve of the total.",
+      "states": [
+        "set(0,90000);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}))",
+        "set(0,90000);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}));set(1,80000);f.querySelectorAll('input[type=range]')[1].dispatchEvent(new Event('change',{bubbles:true}));set(0,50000);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}))",
+        "set(0,120000);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}))"
+      ]
+    },
+    {
+      "course": "finance",
+      "lesson": "flexible-spending",
+      "id": "rules",
+      "title": "Never empty, never enough",
+      "marquee": false,
+      "purpose": "Feel that a rule that can't run out can still leave too little to live on.",
+      "now": "The guess at the worst year is gone. The thirty years play from 1966, with what there is to live on each year as a share of the first; then other rules go through the same years.",
+      "states": [
+        "set(0,14)",
+        "set(0,30)",
+        "set(0,30);click('Guardrails');click('VPW');click('Fixed')"
+      ]
+    },
+    {
+      "course": "finance",
+      "lesson": "medicare",
+      "id": "irmaa",
+      "title": "Stairs, not a slope",
+      "marquee": false,
+      "purpose": "See that the surcharge is a staircase, so the first dollar over a line brings the whole jump.",
+      "now": "The staircase is drawn as the reader drags income across it. The jump under the first dollar over each line is marked. No guess.",
+      "states": [
+        "set(0,219000)",
+        "set(0,280000);set(0,360000);set(0,300000)",
+        "set(0,219000);set(0,300000);set(0,360000);set(0,780000)"
+      ]
+    },
+    {
+      "course": "finance",
+      "lesson": "coast",
+      "id": "part-time",
+      "title": "When part-time pay is worth most",
+      "marquee": false,
+      "purpose": "Feel that the same pay is worth more than itself while savings are exposed, and less late on.",
+      "now": "The ten working years slide along the retirement. Two bars on one scale compare the pay with the spending it buys, and the reader finds where they are level. The years-worked slider made room for when the work begins.",
+      "states": [
+        "set(0,8);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}))",
+        "set(0,17);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}))",
+        "set(0,30);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}))"
+      ]
+    },
+    {
+      "course": "finance",
+      "lesson": "long-retirement",
+      "id": "horizon",
+      "title": "Twenty more years",
+      "marquee": false,
+      "purpose": "Judge that twenty more years cost little, because the money earns while it waits.",
+      "now": "The question is how far the worst start falls toward a line that shrinks in step with the years, not a rate. The worst start's spending over thirty years and over the chosen horizon stand as two bars.",
+      "states": [
+        "click('Much less than halfway');click('Lock it in')",
+        "click('Much less than halfway');click('Lock it in');set(0,50)"
+      ]
+    },
+    {
+      "course": "finance",
+      "lesson": "portugal-residency",
+      "id": "pt-tax",
+      "title": "One pension, two countries",
+      "marquee": false,
+      "purpose": "See the same pile under two countries' rates and judge which pays more by how much of it is inked.",
+      "now": "Two piles of the same pension, engraved by rate, in place of a dollar guess. The tax appears afterward as a block on the pile's own scale.",
+      "states": [
+        "click('Portugal, by far');click('Lock it in')",
+        "click('Portugal, by far');click('Lock it in');set(0,30000)",
+        "click('Portugal, by far');click('Lock it in');set(0,150000)"
+      ]
+    },
+    {
+      "course": "finance",
+      "lesson": "savings-rate",
+      "id": "years",
+      "title": "Two ways to the finish line",
+      "marquee": false,
+      "purpose": "Feel that saving more is the strong lever and return the weak one.",
+      "now": "A finish line at 31 years, reached twice: by sliding down the curve, and by pulling the whole curve down.",
+      "states": [
+        "set(0,0.27)",
+        "set(0,0.27);set(0,0.2);set(1,0.07)",
+        "set(0,0.6)"
+      ]
+    },
+    {
+      "course": "finance",
+      "lesson": "social-security",
+      "id": "formula",
+      "title": "Whose check shrinks more",
+      "marquee": false,
+      "purpose": "See that missing years come off the top of a person's earnings, where a high earner's dollars bought least.",
+      "now": "Two people in place of one. What each loses lies under the slice it comes from, and the checks appear after the guess.",
+      "states": [
+        "click('The $60,000 earner’s');click('Lock it in')",
+        "click('The $60,000 earner’s');click('Lock it in');set(1,35)",
+        "click('The $60,000 earner’s');click('Lock it in');set(1,12)"
+      ]
+    },
+    {
+      "course": "finance",
+      "lesson": "asset-location",
+      "id": "location",
+      "title": "Move the bonds",
+      "marquee": false,
+      "purpose": "Feel that the same funds end as a larger pile when each sits in the right account, and that the gain is a slice of the pile.",
+      "now": "The reader swaps the bonds between accounts in two brackets and sees where the placement is worth more, against the best so far. Same model, now with every mixture between the two extremes.",
+      "states": [
+        "set(0,1)",
+        "set(0,0);set(0,1);click('12% bracket');set(0,0)"
+      ]
+    },
+    {
+      "course": "finance",
+      "lesson": "early-access",
+      "id": "bridge",
+      "title": "The ladder and its gap",
+      "marquee": false,
+      "purpose": "See the years before the first rung ripens and how much other money fills them.",
+      "now": "Opens with the ladder laid out and no taxable account, so the gap stands in red. The reader grows the account until it just fills it, then finds that stopping five years earlier needs no more.",
+      "states": [
+        "set(0,120000);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}))",
+        "set(0,240000);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}))",
+        "set(0,600000);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}))",
+        "set(0,240000);f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}));set(1,45);f.querySelectorAll('input[type=range]')[1].dispatchEvent(new Event('change',{bubbles:true}))"
+      ]
+    },
+    {
+      "course": "finance",
+      "lesson": "wa-taxes",
+      "id": "wa-gains",
+      "title": "Which sales count",
+      "marquee": false,
+      "purpose": "Judge which of a year's sales the tax can reach, and that even those pay only past a large deduction.",
+      "now": "The reader taps the sales; then the shares' gain slides past the deduction. The federal and Washington bars are kept. The list of exemptions now follows the figure.",
+      "states": [
+        "click('Shares');click('The house')",
+        "click('Shares');click('Lock it in')",
+        "click('The house');click('Shares');click('Lock it in');set(0,1600000)",
+        "click('Shares');click('Lock it in');set(0,200000)"
+      ]
+    },
+    {
+      "course": "finance",
+      "lesson": "wa-estate",
+      "id": "wa-estate",
+      "title": "Two trays",
+      "marquee": false,
+      "purpose": "See an exclusion as a tray only its owner's money can fill, left empty when everything goes to the survivor.",
+      "now": "Two trays side by side in place of two bars. The question is whose is wasted; the tax for the other plan stays beside this one's.",
+      "states": [
+        "click('The first to die’s');click('Lock it in')",
+        "click('Neither');click('Lock it in');click('Trust at first death')",
+        "click('Neither');click('Lock it in');click('Trust at first death');set(0,12000000)",
+        "click('Neither');click('Lock it in');set(0,2000000)"
+      ]
+    }
+  ]
+}

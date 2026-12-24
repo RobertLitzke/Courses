@@ -82,19 +82,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The hardest part of the design is assigning every new link a short code that no other link uses. Using the 62 alphanumeric characters (`a` to `z`, `A` to `Z` and `0` to `9`), a seven-character string yields 62⁷ possible codes, or about 3.5 trillion. Six billion links consume less than 0.2% of this keyspace. The simplest approach is to pick seven characters at random for each new link. To see if that works, we need to calculate how soon two links will randomly pick the same code."
+          "text": "The hardest part of the design is assigning every new link a short code that no other link uses. Using the 62 alphanumeric characters (`a` to `z`, `A` to `Z` and `0` to `9`), a seven-character string yields 62⁷ possible codes, or about 3.5 trillion. Six billion links consume less than 0.2% of this keyspace. The simplest approach is to pick seven characters at random for each new link. Whether that works depends on how soon two links pick the same code by chance. Try it first with a supply small enough to see all of, 1,000 codes."
         },
         {
           "type": "interactive_diagram",
           "id": "tinyurl-keys",
-          "caption": "The probability of at least one collision among randomly chosen codes, plotted against the number of codes generated. Change the alphabet size and code length to see how the curve shifts.",
+          "caption": "Each square is one of 1,000 possible codes. Links take codes at random until one takes a code that is already in use. The red marks underneath show how much of the supply had gone when that happened in each run.",
           "goal": "guess",
-          "task": "Estimate how many random codes we can generate before the chance of any collision among them reaches 50%.",
+          "task": "Say how much of the supply is gone when two links first share a code, then watch it happen.",
           "aspect_ratio": 1.86
         },
         {
           "type": "text",
-          "text": "It takes about 2.2 million codes. This is the **birthday problem**. In a room of 23 people there is a 50% chance that two share a birthday, even though there are 365 days in a year, because collision probability depends on the number of pairs, and 23 people form 253 pairs. Across N possible codes, the chance that any two of them match reaches 50% after about 1.2 √N codes; √(3.5 trillion) is 1.87 million, giving roughly 2.2 million codes. In general, n random selections produce about n² / (2N) collisions, so across 6 billion links a purely random scheme would generate (6 × 10⁹)² / (7 × 10¹²), or about 5.1 million collisions. Therefore, the application server must check every random code before returning it, inserting the new row only if that primary key does not already exist and generating a fresh code if it does. Because the database enforces uniqueness on the primary key during insertion, and because the keyspace is 99.8% empty, a collision retry is rarely needed. Random generation with database retries is simple and works well."
+          "text": "With seven characters, two links are as likely as not to share a code after about 2.2 million links, when 99.9999% of the codes are still free. This is the **birthday problem**. In a room of 23 people there is a 50% chance that two share a birthday, even though there are 365 days in a year, because collision probability depends on the number of pairs, and 23 people form 253 pairs. Across N possible codes, the chance that any two of them match reaches 50% after about 1.2 √N codes; √(3.5 trillion) is 1.87 million, giving roughly 2.2 million codes. In general, n random selections produce about n² / (2N) collisions, so across 6 billion links a purely random scheme would generate (6 × 10⁹)² / (7 × 10¹²), or about 5.1 million collisions. Therefore, the application server must check every random code before returning it, inserting the new row only if that primary key does not already exist and generating a fresh code if it does. Because the database enforces uniqueness on the primary key during insertion, and because the keyspace is 99.8% empty, a collision retry is rarely needed. Random generation with database retries is simple and works well."
         },
         {
           "type": "text",

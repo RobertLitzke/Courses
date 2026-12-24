@@ -61,8 +61,10 @@ function profileStill() {
 }
 
 // ---------------------------------------------------------------------------
-// 2. What it is for: add a creek up panel by panel and see that the deep middle
-// carries most of it. Tap a point to change its depth.
+// 2. What it is for: see that a creek's middle carries more than both its sides
+// together, though it is only a third of the width: the panels there are the
+// tallest and the water in them is the fastest. Both are drawn before the
+// guess. Tap a point to change its depth.
 
 const sectionFig = figure(['storm'], (_ctx, t) => {
   const f = LOOK.frame(W, 268, 5);
@@ -93,12 +95,15 @@ const sectionFig = figure(['storm'], (_ctx, t) => {
       ...STATIONS.flatMap((s, i) => [
         ...(i ? [rule(X(s - PANEL / 2), level, X(s - PANEL / 2), bedAt(X(s - PANEL / 2)), '#ffffff', 1.4)] : []),
         rule(X(s), level, X(s), bedAt(X(s)), INK.ink, i === at ? 3 : 1.1),
+        // How far the water in each panel runs in a second, while there is room above the creek for it.
+        rise < 6 && sec.v[i] > 0.02 ? arrow(X(s), level - 24, X(s), level - 24 - 36 * (sec.v[i] / Math.max(...sec.v)), orange, 2.6) : null,
         open() ? ink(X(s), level - 8, `${Math.round(share(i))}%`, { anchor: 'middle', color: blue, ...(i === 2 || i === 3 ? { as: 'title' as const } : {}), ...EDGE }) : null,
         svg('circle', { cx: X(s), cy: 234, r: 11, fill: i === at ? INK.ink : '#ffffff', stroke: INK.ink, 'stroke-width': 1.2 }),
         ink(X(s), 238, String(i + 1), { anchor: 'middle', ...(i === at ? { color: '#ffffff' } : {}) }),
       ]),
       run([[X(1), 194], [X(1), 200], [X(2), 200], [X(2), 194]], INK.ink, 1.3), ink(X(1.5), 214, 'middle third', { anchor: 'middle', edge: SAND }),
-      soft(200, 261, 'tap a point to set its depth', { anchor: 'middle' }),
+      ...(rise < 6 ? [ink(50, 60, 'speed', { color: orange })] : []),
+      ...(open() ? [soft(200, 261, 'tap a point to set its depth', { anchor: 'middle' })] : [ink(X(0.5), 214, 'side', { anchor: 'middle', edge: SAND }), ink(X(2.5), 214, 'side', { anchor: 'middle', edge: SAND })]),
       ...STATIONS.map((s, i) => {
         const hit = box(X(s - PANEL / 2), 40, wide, 204, '#000000', { 'fill-opacity': 0, role: 'button', tabindex: 0, 'aria-label': `Point ${i + 1}, ${depths[i]} cm`, 'aria-pressed': String(i === at), style: 'cursor:pointer' });
         hit.addEventListener('click', () => choose(i));
@@ -108,10 +113,9 @@ const sectionFig = figure(['storm'], (_ctx, t) => {
     );
     if (!open()) return;
     const times = summer ? sec.total / summer : 0;
-    f.readout.textContent = `Panel by panel: ${sec.area.toFixed(2)} m² of water, ${sec.total.toFixed(2)} m³/s (${Math.round(sec.total * 1000)} liters a second, ${cfs(sec.total)} cfs). `
-      + `The middle third carries ${Math.round(sec.middle * 100)}%. `
-      + `The quick rule, 0.8 × speed × width × mean depth, gives ${sec.quick.toFixed(2)} m³/s. `
-      + (times > 1.05 ? `That is ${times.toFixed(1)} times the summer flow.` : '');
+    f.readout.textContent = `Panel by panel: ${sec.area.toFixed(2)} m² of water, ${sec.total.toFixed(2)} m³/s (${Math.round(sec.total * 1000)} liters a second, ${cfs(sec.total)} cfs)${times > 1.05 ? `, ${times.toFixed(1)} times the summer flow` : ''}. `
+      + `The middle third carries ${Math.round(sec.middle * 100)}%${sec.middle > 0.505 ? ', more than both sides together' : ''}. `
+      + `The quick rule, 0.8 × speed × width × mean depth, gives ${sec.quick.toFixed(2)} m³/s.`;
     if (rise >= 20 && time <= 8) t.done();
   };
   const dep = slider('Depth at the point', 0, 60, 1, depths[at], (v) => `${v} cm`, (v) => { depths[at] = v; paint(); }, 'water');
@@ -120,8 +124,9 @@ const sectionFig = figure(['storm'], (_ctx, t) => {
   const tm = slider('Orange over 10 m', 4, 60, 0.5, time, (v) => `${v} s`, (v) => { time = v; paint(); }, 'flow');
   f.controls.append(dep.node, up.node, tm.node);
   const open = guessFirst(t, f, {
-    ask: 'In this creek, what share of the water goes through the middle third of its width?',
-    options: ['About a third', 'About half', 'About two thirds'],
+    ask: 'Panels 3 and 4 are the middle third of the creek’s width; the sides are the other two thirds. Each arrow is how far that panel’s water runs in a second. Which carries more of the creek?',
+    // In the order an earlier save knows them: the middle has a third, half, two thirds.
+    options: ['The sides together', 'The two are about even', 'The middle third'],
     answer: 2,
     sliders: [dep, up, tm],
     after: () => paint(),
@@ -131,16 +136,18 @@ const sectionFig = figure(['storm'], (_ctx, t) => {
 });
 
 // ---------------------------------------------------------------------------
-// 3. What it is for: turn a height of water into a flow with a curve measured
-// by hand, and see the curve go wrong when a flood moves the gravel.
+// 3. What it is for: feel that each foot a river rises adds more water than the
+// foot below it, by comparing two water levels in the channel; then read a
+// height as a flow from a curve measured by hand, and see the curve go wrong
+// when a flood moves the gravel. Until the guess only the low measurements show.
 
 const ratingFig = figure(['rating'], (_ctx, t) => {
-  const f = LOOK.frame(W, 344, 4);
+  const f = LOOK.frame(W, 326, 4);
   const g = svg('g');
   f.svg.append(g);
   let [h, shifted, high, sawShift] = [4, false, false, false];
   const a = axes(LOOK, {
-    x: 52, y: 146, w: 326, h: 156,
+    x: 52, y: 146, w: 326, h: 138,
     across: { from: 2, to: 20, marks: [2, 5, 8, 11, 14, 17, 20], name: 'stage, feet' },
     up: { from: 0, to: 30000, marks: [0, 10000, 20000, 30000] },
   });
@@ -149,6 +156,8 @@ const ratingFig = figure(['rating'], (_ctx, t) => {
   const chan = between([[-20, 22], [0, 22], [28, 21], [40, 14], [52, 2.6], [60, 2], [86, 2.4], [96, 14], [108, 15], [136, 16], [160, 16]]);
   const M = 2.75;
   const sy = (ft: number) => 104 - ft * 3.6;
+  /** The water's surface at a stage, bank to bank. */
+  const levelAt = (ft: number): [Pt, Pt] => { let [l, e] = [200, 200]; while (l > 0 && chan(l / M - 4) < ft) l--; while (e < W && chan(e / M - 4) < ft) e++; return [[l, sy(ft)], [e, sy(ft)]]; };
   const paint = () => {
     const r = shifted ? SHIFTED : RIVER;
     const q = rate(r, h);
@@ -157,12 +166,13 @@ const ratingFig = figure(['rating'], (_ctx, t) => {
       ...[h, h - 5, h - 10].filter((z) => z > 2).map((z) => box(56, sy(z), W, 112 - sy(z), COL.water, { opacity: 0.28 })),
       ...soil((x) => sy(chan(x / M - 4)), 0, W, 116, { fill: SAND, every: 6 }),
       // Only where the ground is under it.
-      rule(...((): [number, number, number, number] => { let [l, e] = [200, 200]; while (l > 0 && chan(l / M - 4) < h) l--; while (e < W && chan(e / M - 4) < h) e++; return [l, sy(h), e, sy(h)]; })(), blue, 2.4),
+      run(levelAt(h), blue, 2.4),
+      ...(open() ? [] : [run(levelAt(8), blue, 2, { 'stroke-dasharray': '5 3' }), ink(320, sy(8) + 4, 'up to 8 ft?', { color: blue, edge: SAND }), rule(levelAt(8)[1][0] + 4, sy(8), 316, sy(8), blue, 1)]),
       ink(12, 18, 'At the gauge'), ink(388, 18, `stage ${h.toFixed(1)} ft`, { as: 'title', anchor: 'end', color: blue }),
       ink(12, 136, 'Discharge, cubic feet a second'),
       ...a.ground,
-      ...(shifted ? [a.curve(curveOf(RIVER), INK.soft, 1.6, '5 3'), a.curve(curveOf(SHIFTED), INK.ink, 2.6)] : [a.curve(curveOf(RIVER), INK.ink, 2.6)]),
-      ...MEASURED.map(([s, v]) => a.dot(s, v, INK.ink, 3.8)), ...(shifted ? MEASURED_AFTER.map(([s, v]) => a.dot(s, v, orange, 4.6)) : []),
+      ...(shifted ? [a.curve(curveOf(RIVER), INK.soft, 1.6, '5 3'), a.curve(curveOf(SHIFTED), INK.ink, 2.6)] : open() ? [a.curve(curveOf(RIVER), INK.ink, 2.6)] : []),
+      ...MEASURED.filter(([s]) => open() || s < 4).map(([s, v]) => a.dot(s, v, INK.ink, 3.8)), ...(shifted ? MEASURED_AFTER.map(([s, v]) => a.dot(s, v, orange, 4.6)) : []),
       ...(open() ? [rule(a.X(h), a.Y(0), a.X(h), a.Y(Math.min(q, 30000)), blue, 1.4), rule(a.X(2), a.Y(Math.min(q, 30000)), a.X(h), a.Y(Math.min(q, 30000)), blue, 1.4), a.dot(h, Math.min(q, 30000), blue, 5.6)] : []),
       svg('circle', { cx: 66, cy: 160, r: 3.8, fill: INK.ink }), soft(76, 164, 'measured by hand'),
       ...(shifted ? [svg('circle', { cx: 66, cy: 178, r: 4.4, fill: orange }), soft(76, 182, 'measured after the flood'), ...key(58, 200, 'the old curve', INK.soft, { dash: true })] : []),
@@ -175,15 +185,16 @@ const ratingFig = figure(['rating'], (_ctx, t) => {
         ? q > 0
           ? `With the gravel bar built up, the old curve would say ${Math.round(old).toLocaleString('en-US')} cfs, ${Math.round((old / q - 1) * 100)}% too much, until a hydrographer measures again.`
           : `The built-up gravel now holds the water back below ${SHIFTED.e} ft, but the old curve would still say ${Math.round(old)} cfs.`
-        : `That is ${(q / rate(RIVER, 4)).toFixed(1)} times the flow at 4 ft. Each dot is a day a hydrographer measured the flow by hand.`);
+        : `${h === 4 ? '' : `That is ${(q / rate(RIVER, 4)).toFixed(1)} times the flow at 4 ft${h > 6 ? ': more water in the channel, and all of it moving faster' : ''}. `}Each dot is a day a hydrographer measured the flow by hand.`);
     if (high && sawShift) t.done();
   };
   const s = slider('Stage', 2.5, 20, 0.1, h, (v) => `${v.toFixed(1)} ft`, (v) => { h = v; paint(); }, 'water');
   const sh = toggles(['After a flood: gravel bar built up'], [false], (v) => { shifted = v[0]; paint(); });
   f.controls.append(s.node, sh.node);
   const open = guessFirst(t, f, {
-    ask: 'The river at this gauge rises from 4 ft to 8 ft. How does its discharge change?',
-    options: ['About double', 'About eight times', 'The same added for every foot'],
+    ask: 'The river rises from 4 ft on the gauge to 8 ft, the dashed line. Compare the water in the channel at the two levels, and how freely it can run. What happens to the discharge?',
+    // In the order an earlier save knows them.
+    options: ['It about doubles', 'It goes up many times over', 'Each foot adds the same amount'],
     answer: 1,
     sliders: [s],
     buttons: sh.buttons,

@@ -5,7 +5,9 @@ import { isDiagram } from 'didactics/blocks';
 import { emptyProgress } from 'didactics/progress';
 import { circular, escape, loop, shot } from '../src/figures/cannon';
 import { marsMiss } from '../src/figures/loops';
-import { tilt } from '../src/figures/parallax';
+import { rainSlant, tilt } from '../src/figures/parallax';
+import { asDay, FUELS, lasts } from '../src/figures/sunshine';
+import { sunFarther } from '../src/figures/shadows';
 import { FIGURES } from '../src/figures';
 import { NEPTUNE_AT } from '../src/figures/neptune';
 import { WRITTEN } from '../src/lessons';
@@ -16,6 +18,12 @@ function setSlider(node: HTMLElement, n: number, value: number): void {
   const input = node.querySelectorAll('input[type=range]')[n] as HTMLInputElement;
   input.value = String(value);
   input.dispatchEvent(new Event('input'));
+}
+
+/** Set a slider and let go of it, as a figure that counts only where the reader stops needs. */
+function stopAt(node: HTMLElement, n: number, value: number): void {
+  setSlider(node, n, value);
+  node.querySelectorAll('input[type=range]')[n].dispatchEvent(new Event('change'));
 }
 
 const click = (node: HTMLElement, text: string) => {
@@ -48,8 +56,13 @@ describe('figures', () => {
     setSlider(flat.node, 1, 4600);
     await expect(flat.done).resolves.toBeUndefined();
     const moon = FIGURES['half-moon'](context(), 'true-angle');
-    guess(moon.node, 'About twenty times farther, near 400');
-    setSlider(moon.node, 0, 89.85);
+    // Each degree nearer a right angle moves the Sun farther than the last.
+    expect(sunFarther(89) - sunFarther(88)).toBeGreaterThan(2 * (sunFarther(88) - sunFarther(87)));
+    stopAt(moon.node, 0, 89.9);
+    expect(moon.node.textContent).toContain('Too far');
+    stopAt(moon.node, 0, 89.85);
+    expect(moon.node.textContent).toContain('390 Moon distances');
+    expect(moon.node.textContent).toContain('about 20 times as far');
     await expect(moon.done).resolves.toBeUndefined();
   });
 
@@ -63,9 +76,11 @@ describe('figures', () => {
     setSlider(e.node, 0, 0.6);
     await expect(e.done).resolves.toBeUndefined();
     const sq = FIGURES.squeeze(context(), 'ellipse');
-    guess(sq.node, 'Less than 1 percent');
     expect(Math.max(...marsMiss(0).map(Math.abs))).toBeGreaterThan(7);
-    setSlider(sq.node, 0, 0.43);
+    stopAt(sq.node, 0, 0.8);
+    expect(sq.node.textContent).toContain('Too far');
+    stopAt(sq.node, 0, 0.43);
+    expect(sq.node.textContent).toContain('meets every point');
     await expect(sq.done).resolves.toBeUndefined();
   });
 
@@ -104,8 +119,13 @@ describe('figures', () => {
     setSlider(p.node, 0, Math.round((Math.log(11.4 / 2) / Math.log(50)) * 1000));
     await expect(p.done).resolves.toBeUndefined();
     const ab = FIGURES.aberration(context(), 'speed');
-    guess(ab.node, 'About 10,000 times');
-    setSlider(ab.node, 0, Math.log10(10060));
+    // Rain first: running half as fast as it falls, it comes down the tipped umbrella. Then starlight.
+    expect(rainSlant(4)).toBeCloseTo(26.6, 1);
+    stopAt(ab.node, 1, 4);
+    expect(ab.node.textContent).toContain('you stay dry');
+    click(ab.node, 'Starlight');
+    stopAt(ab.node, 2, Math.log10(10060));
+    expect(ab.node.textContent).toContain('matches Bradley');
     await expect(ab.done).resolves.toBeUndefined();
     expect(tilt(300000 / 29.8)).toBeCloseTo(20.5, 0);
   });
@@ -143,12 +163,28 @@ describe('figures', () => {
 
   it('lesson 10: fusion lasts long enough, and the Sun keeps itself steady', async () => {
     const f = FIGURES.fuel(context(), 'fusion');
-    guess(f.node, 'About twice the age of the Earth');
-    setSlider(f.node, 0, -3.14);
+    expect(FUELS.map((x) => lasts(x.f) > 4.55e9)).toEqual([false, false, true]);
+    expect(asDay(lasts(FUELS[1].f))).toBe('10 minutes');
+    click(f.node, 'Shrinking');
+    click(f.node, 'Fusing');
+    expect(f.node.textContent).toContain('outlasts the Earth');
     await expect(f.done).resolves.toBeUndefined();
     const th = FIGURES.thermostat(context(), 'steady');
     setSlider(th.node, 0, 0.1);
     click(th.node, 'The star can swell');
     await expect(th.done).resolves.toBeUndefined();
+  });
+
+  it('a guess kept from before the rework does no harm', async () => {
+    for (const [id, goal] of [['half-moon', 'true-angle'], ['squeeze', 'ellipse'], ['aberration', 'speed'], ['fuel', 'fusion'], ['light-clock', 'clock'], ['gps', 'gps'], ['s2', 'mass'], ['ripples', 'galaxies']] as const) {
+      const keep = () => {};
+      const f = FIGURES[id]({ ...context(), memo: { kept: 2, keep } } as unknown as ReturnType<typeof context>, goal);
+      let met = false;
+      void f.done!.then(() => (met = true));
+      await new Promise((r) => setTimeout(r, 0));
+      expect(met, id).toBe(false);
+      expect(f.node.textContent, id).not.toContain('Your guess');
+      expect(f.node.querySelector('input[type=range]:disabled'), id).toBeNull();
+    }
   });
 });

@@ -131,25 +131,43 @@ describe('figures', () => {
     await expect(m.done).resolves.toBeUndefined();
   });
 
-  it('lesson 3: a third gets through, notes across two octaves, four stages, and the flute', async () => {
+  it('lesson 3: a higher note gets duller, notes across two octaves, four stages, and the flute', async () => {
     const f = FIGURES.rc(context(), 'track');
-    guess(f.node, 'About a third');
+    guess(f.node, 'It gets duller');
     setSlider(f.node, 1, 0);
     setSlider(f.node, 1, 1000);
     await expect(f.done).resolves.toBeUndefined();
     const s = FIGURES.rc(context(), 'steep');
-    guess(s.node, 'About half');
-    click(s.node, 'Four in a row');
+    click(s.node, 'Four');
     await expect(s.done).resolves.toBeUndefined();
     const m = FIGURES.rc(context(), 'match', { target: { r: 39.8e3, stages: 4, note: 220, name: 'flute' } });
-    click(m.node, 'Four in a row');
+    click(m.node, 'Four');
     setSlider(m.node, 0, logPos(39.8e3, 1e3, 100e3));
     await expect(m.done).resolves.toBeUndefined();
   });
 
+  it('cv: a guess kept from the old question is not taken for an answer to this one', async () => {
+    for (const kept of [0, 3]) {
+      const f = FIGURES.cv({ ...context(), memo: { kept, keep: () => {}, restored: false } } as never, 'octave');
+      await new Promise((ok) => setTimeout(ok));
+      expect(f.node.textContent).toContain('Does the note go up or down?');
+      expect(f.node.textContent).not.toContain('Your guess was');
+    }
+  });
+
+  it('rc: a guess kept from the old question is not taken for an answer to this one', async () => {
+    for (const kept of [0, 2]) {
+      const f = FIGURES.rc({ ...context(), memo: { kept, keep: () => {}, restored: false } } as never, 'track');
+      await new Promise((ok) => setTimeout(ok));
+      expect(f.node.textContent).toContain('What happens to its sound?');
+      expect(f.node.textContent).not.toContain('Your guess was');
+    }
+  });
+
   it('lesson 4: an octave up from pin 5, both slow waves, and the two-tone siren', async () => {
     const c = FIGURES.cv(context(), 'octave');
-    guess(c.node, 'Up more than an octave');
+    guess(c.node, 'Up: each climb is shorter');
+    expect(c.node.textContent).toContain('Your guess was right');
     setSlider(c.node, 0, 3.83);
     await expect(c.done).resolves.toBeUndefined();
     const s = FIGURES.siren(context(), 'both');

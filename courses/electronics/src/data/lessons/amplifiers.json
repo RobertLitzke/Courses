@@ -31,13 +31,13 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Now let a small wiggle into the base through a coupling capacitor, and take the collector's wiggle out through another."
+          "text": "Now let a small wiggle into the base through a coupling capacitor, and take the collector's wiggle out through another. When the base rises a little, the transistor lets more current through, and all of it has come down through Rc from the 9 V supply. More current through a resistor means more voltage lost across it."
         },
         {
           "type": "interactive_diagram",
           "id": "gain",
           "caption": "The stage you biased, with a 1 kHz wiggle in and a scope on the output",
-          "task": "Guess, then turn the input up until it clips",
+          "task": "Guess the shape that comes out, then turn the input up until it clips",
           "goal": "clip"
         }
       ]

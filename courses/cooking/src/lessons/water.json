@@ -46,7 +46,7 @@
           "type": "interactive_diagram",
           "id": "scale-guess",
           "caption": "One cup (185 g) of long-grain white rice cooked in one and a half cups (360 ml) of water, in a pot 16 to 18 cm (6 to 7 in) across with a lid. Rough figures: the steam depends on the pot.",
-          "task": "Guess the hidden bar",
+          "task": "Judge where the water went, then see the amounts",
           "goal": "guess",
           "options": {
             "title": "Water, ml",
@@ -71,11 +71,20 @@
             ],
             "guess": {
               "item": 1,
-              "ask": "How much of the water does the rice itself take in?",
+              "also": [
+                2
+              ],
+              "ask": "One cup of dry rice comes out as about three cups of cooked rice, from under a lid. Where did the water go?",
               "options": [
-                90,
-                240,
-                360
+                "Mostly into the rice",
+                "Half into the rice, half off as steam",
+                "Mostly off as steam"
+              ],
+              "answer": 0,
+              "why": [
+                "The swollen grains hold most of it. The steam that slips past the lid is the smaller share.",
+                "The lid keeps most of the steam in, and the grains have swelled to about three times their size.",
+                "The lid keeps most of the steam in, and the grains have swelled to about three times their size."
               ]
             }
           }

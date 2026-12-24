@@ -33,7 +33,7 @@
           "type": "interactive_diagram",
           "id": "scale-guess",
           "caption": "Rough temperatures at which egg proteins set, and where a custard thickens and curdles. Each also depends on how long the egg stays there.",
-          "task": "Guess the hidden bar",
+          "task": "Judge the hidden bar against the yolk's",
           "goal": "guess",
           "options": {
             "title": "Setting temperature, °C",
@@ -72,14 +72,24 @@
               }
             ],
             "guess": {
-              "item": 5,
-              "ask": "At what temperature does a custard of eggs, milk and sugar curdle?",
+              "item": 4,
+              "also": [
+                5
+              ],
+              "ask": "Stir egg into milk and sugar, and its proteins float farther apart. Next to a yolk on its own, when does this custard thicken?",
               "options": [
-                72,
-                88,
-                96
+                "At a lower temperature",
+                "At the same temperature: it is the same egg",
+                "At a higher temperature"
+              ],
+              "answer": 2,
+              "why": [
+                "Milk and sugar thin the egg out, which makes it harder to set, not easier.",
+                "It is the same protein, but there is less of it in each spoonful to meet and link up.",
+                "The proteins have to meet to link up, and milk keeps them apart. Only about 8 °C hotter, the mesh wrings itself dry and the custard curdles."
               ]
-            }
+            },
+            "max": 100
           }
         },
         {

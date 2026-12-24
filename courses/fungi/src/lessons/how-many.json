@@ -21,14 +21,6 @@
         {
           "type": "text",
           "text": "The world's fungi have been named one at a time since Linnaeus, each with a description and a specimen kept in a fungarium.[^fungarium] The total stands at about 150,000 kinds, and grows by a few thousand a year. That is fewer than the named beetles. Yet almost every mycologist believes that most fungi are still unnamed, and the question is by how much."
-        },
-        {
-          "type": "interactive_diagram",
-          "id": "tally",
-          "caption": "The kinds of fungi named so far, against an estimate from the ratio of fungi to plants, and how long naming the rest would take.",
-          "task": "Try a higher naming rate",
-          "goal": "estimate",
-          "aspect_ratio": 2.1
         }
       ]
     },
@@ -37,7 +29,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1991 David Hawksworth, a mycologist and lichen specialist, made the first careful estimate. Britain and Ireland are unusually well studied: generations of amateurs and professionals have recorded their fungi for two hundred years. There, the known kinds of fungi outnumber the native vascular plants by about six to one. If the world had the same ratio, it would hold about 1.5 million kinds of fungi, roughly twenty times the number then named.[^ratio]"
+          "text": "In 1991 David Hawksworth, a mycologist and lichen specialist, made the first careful estimate. Britain and Ireland are unusually well studied: generations of amateurs and professionals have recorded their fungi for two hundred years. There, the known kinds of fungi outnumber the native vascular plants by about six to one. Hawksworth's step was to ask what the rest of the world would look like if it held fungi in the same proportion."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "tally",
+          "caption": "Kinds of fungi beside kinds of plants, in Britain and Ireland and in the world. Brown is named, dotted is not. The world's plants are today's count of about 380,000.",
+          "task": "Raise the world's fungi to match Britain and Ireland, then speed up the naming",
+          "goal": "estimate",
+          "aspect_ratio": 1.2
+        },
+        {
+          "type": "text",
+          "text": "Fewer plants had been counted in 1991, so Hawksworth's own figure was lower: about 1.5 million kinds of fungi, roughly twenty times the number then named.[^ratio]"
         },
         {
           "type": "text",

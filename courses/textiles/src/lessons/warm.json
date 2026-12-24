@@ -31,7 +31,7 @@
           "type": "interactive_diagram",
           "id": "loft",
           "caption": "Heat flowing from skin at 34 °C through a layer of insulation to the air outside. A seated person makes about 58 watts of heat per square metre of skin. The layer is taken to conduct heat about one and a half times as well as still air, allowing for its fibres.",
-          "task": "Guess, then keep a seated person warm at −10 °C or colder",
+          "task": "Thicken the layer until the person stops shivering, at −10 °C or colder",
           "goal": "warm"
         },
         {

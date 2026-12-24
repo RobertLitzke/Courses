@@ -11,7 +11,7 @@ import { erwinTotal, ERWIN } from '../src/figures/kinds';
 import { kindsOn, shore } from '../src/figures/seastar';
 import { chain } from '../src/figures/otters';
 import { acacia, bestReward } from '../src/figures/acacia';
-import { standing, supported } from '../src/figures/pyramid';
+import { patches, standing, supported } from '../src/figures/pyramid';
 import { tube } from '../src/figures/gause';
 import { averages } from '../src/figures/lynx';
 import { delayed, island } from '../src/figures/reindeer';
@@ -192,7 +192,11 @@ describe('figures', () => {
     expect(standing(365)[0]).toBeGreaterThan(standing(365)[1]);
     expect(standing(3)[0]).toBeLessThan(standing(3)[1]);
     const p = FIGURES.pyramid(context(), 'five');
-    guess(p.node, 'About 10');
+    // Snake to hawk is the same jump as mouse to snake.
+    const [mouse, snake, hawk] = patches(0.1);
+    expect(hawk / snake).toBeCloseTo(snake / mouse, 5);
+    guess(p.node, 'Outline C');
+    expect(p.node.querySelector('.fig-verdict.right')).not.toBeNull();
     setSlider(p.node, 0, 0.2);
     await expect(p.done).resolves.toBeUndefined();
     const s = FIGURES.standing(context(), 'flip');

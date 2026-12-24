@@ -46,13 +46,13 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A basic crawler keeps one queue of URLs to fetch, called the **frontier**, and a pool of fetchers that each take the next URL, download the page, add its links to the back of the queue, and repeat. Being polite means waiting a second between requests to the same site, so a fetcher whose next URL belongs to a recently visited site has to wait. Links are not spread evenly across the web. Because a large site links mostly to itself, a high proportion of discovered URLs point to a handful of hosts. Predict what that distribution does to this simple design."
+          "text": "A basic crawler keeps one queue of URLs to fetch, called the **frontier**, and a pool of fetchers that each take the next URL, download the page, add its links to the back of the queue, and repeat. Being polite means waiting a second between requests to the same site, so a fetcher whose next URL belongs to a recently visited site has to wait. Links are not spread evenly across the web. Because a large site links mostly to itself, a high proportion of discovered URLs point to a handful of hosts. The figure stops the clock just after 200 fetchers have each taken their first URL from the shared queue. Predict where they will be a minute later."
         },
         {
           "type": "interactive_diagram",
           "id": "search-frontier",
-          "caption": "A crawl of a thousand sites, one of them big. Each fetch takes half a second, and a polite crawler waits a second between requests to one site. Rates are measured once the crawl has settled.",
-          "task": "Guess, then find a frontier that is both fast and polite",
+          "caption": "A crawl of a thousand sites, one of them big, at its real speed. Each square is a fetcher, on the side of the site it is asking. Each fetch takes half a second, and a polite crawler waits a second between requests to one site.",
+          "task": "Say where the fetchers end up, then find a frontier that is both fast and polite",
           "goal": "polite"
         },
         {

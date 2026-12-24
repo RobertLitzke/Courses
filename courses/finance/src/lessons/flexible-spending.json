@@ -27,19 +27,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The simplest flexible rule spends a fixed share of whatever the balance is each January. A portfolio spent this way can never run out, because each year takes only a fraction of what remains. University endowments use a smoothed version of this rule.[^endowment] The cost is that spending follows the markets all the way down. Guess before you look."
+          "text": "The simplest flexible rule spends a fixed share of whatever the balance is each January. A portfolio spent this way can never run out, because each year takes only a fraction of what remains. University endowments use a smoothed version of this rule.[^endowment] So what could go wrong? In the figure, retire in 1966, the start that sank the fixed rule, and play the years with that rule. Then put the other rules, which the next part explains, through the same years."
         },
         {
           "type": "interactive_diagram",
           "id": "rules",
-          "caption": "A $1,000,000 portfolio in 60 percent shares and 40 percent bonds, spent by the rule you choose, for thirty years from the year you choose. Above: each year's spending. Below: the balance. Dashed: the fixed 4 percent rule from the same start.",
-          "task": "Guess, then compare four of the rules",
+          "caption": "A $1,000,000 portfolio in 60 percent shares and 40 percent bonds, spent by the rule you choose, for thirty years from the year you choose. Above: what there is to live on each year. Below: the balance. Dashed: the fixed 4 percent rule from the same start.",
+          "task": "Play all thirty years by the percent rule, then try three others",
           "goal": "rules",
           "aspect_ratio": 1.26
         },
         {
           "type": "text",
-          "text": "Set at 4 percent of the balance, starting from $1,000,000 and so $40,000 in the first year, the percent rule never failed from 1966, but it paid $20,000 or less every year from 1978 to 1982, bottoming at about $15,000, under 40 percent of the $40,000 it began with. It took until the 1990s to get back above $30,000. Most households can't cut that deep, and the ones that could didn't need much of the money to begin with. A rule that never fails by letting income collapse has moved the risk, not removed it."
+          "text": "The money lasts, and the spending gives way instead. Set at 4 percent of the balance, starting from $1,000,000 and so $40,000 in the first year, the percent rule never failed from 1966, but it paid $20,000 or less every year from 1978 to 1982, bottoming at about $15,000, under 40 percent of the $40,000 it began with. It took until the 1990s to get back above $30,000. Most households can't cut that deep, and the ones that could didn't need much of the money to begin with. A rule that never fails by letting income collapse has moved the risk, not removed it."
         }
       ]
     },

@@ -3,6 +3,7 @@
 
 import { svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
+import { glide } from '../../../../models/diagram-art/src/sheet';
 import { block, deep, path, rule } from './chart';
 import { big, COL, figure, guessFirst, slider, toggles } from './kit';
 import { LIT, LOOK } from './look';
@@ -14,7 +15,7 @@ const W = 400;
 export const PLANTS = 10_000;
 /** The least energy a level needs to keep a breeding population going, in the same units. */
 export const ENOUGH = 5;
-const NAMES = ['Plants', 'Plant-eaters', 'Meat-eaters', 'Meat-eaters’ hunters', 'A fifth level'];
+const NAMES = ['Plants', 'Plant-eaters: mice', 'Meat-eaters: snakes', 'Their hunters: hawks', 'A fifth level'];
 const COLORS = [COL.plant, COL.prey, COL.predator, COL.heat, COL.rose];
 
 /** Energy reaching each of five levels when `share` passes up at each step. */
@@ -25,17 +26,53 @@ export const supported = (share: number) => levels(share).filter((e) => e >= ENO
 
 const amount = (v: number) => (v >= 10 ? big(v) : v < 0.1 ? 'under 0.1' : v.toFixed(1));
 
+/** The meadow that grows a kilo of each animal in a year, as the side of a square: mice, snakes, hawks, a fifth level. */
+export const patches = (share: number) => [1, 2, 3, 4].map((i) => MOUSE * share ** (-(i - 1) / 2));
+const MOUSE = 13;
+const MEADOW = { x: 8, y: 28, w: 384, h: 158 };
+/** The squares offered for the hawk: twice the snakes' ground, four times, and ten. */
+const OFFERED = [2, 4, 10].map((k) => MOUSE * Math.sqrt(10 * k));
+const TUFTS = Array.from({ length: 90 }, (_, i) => [MEADOW.x + 6 + ((i * 0.7549) % 1) * (MEADOW.w - 12), MEADOW.y + 8 + ((i * 0.5698 + 0.3) % 1) * (MEADOW.h - 14)] as const);
+let made = 0;
+
 /**
- * What the reader should be able to work out: why chains stop at four or five
- * levels. Each step's pale wedge is the share that leaves as heat, so the bar
- * above it is all that is left to live on. Until the guess is in, only the two
- * levels the question gives are drawn.
+ * What the reader should feel: each step up the chain needs a far bigger piece
+ * of ground, so a hunter of hunters needs so much that chains stop at four or
+ * five levels. On top, the meadow that grows a kilo of each animal; the guess
+ * is which square a hawk needs, judged from the jump between the first two.
+ * Under it, the same thing as energy: each step's pale wedge is the share that
+ * leaves as heat, so the bar above it is all that is left to live on.
  */
 export const pyramidFigure = figure(['five'], (_ctx, t) => {
-  const f = LOOK.frame(W, 262, 3);
+  const f = LOOK.frame(W, 410, 3);
   const g = svg('g');
-  f.svg.append(g);
+  const clip = `meadow-${++made}`;
+  f.svg.append(svg('clipPath', { id: clip }, svg('rect', { x: MEADOW.x, y: MEADOW.y, width: MEADOW.w, height: MEADOW.h, rx: 4 })), g);
   let share = 0.1;
+  /** How far the hawk's square and the fifth have grown out, 0 to 1. */
+  let grown = 0;
+  const meadow = (known: boolean): SVGElement[] => {
+    const { ink, soft } = LOOK;
+    const [x, floor] = [MEADOW.x + 5, MEADOW.y + MEADOW.h - 5];
+    const square = (s: number, color: string, extra: Record<string, string | number>) => svg('rect', { x, y: floor - s, width: s, height: s, stroke: color, 'stroke-width': 2.2, ...extra });
+    const sides = patches(share);
+    const edge = { edge: '#dfe9c8' };
+    const drawn = sides.map((s, i) => (i < 2 ? s : sides[1] + (s - sides[1]) * grown)).slice(0, known ? 4 : 2);
+    const off = sides[3] > MEADOW.h - 6;
+    return [
+      ink(8, 19, 'Meadow that grows a kilo of each, from above'),
+      block(MEADOW.x, MEADOW.y, MEADOW.w, MEADOW.h, '#dfe9c8', { rx: 4 }),
+      svg('path', { d: TUFTS.map(([a, b]) => `M${a.toFixed(1)} ${b.toFixed(1)}l-2 -5m2 5l0 -6m0 6l2 -5`).join(''), stroke: COL.plant, 'stroke-width': 0.8, fill: 'none', opacity: 0.45 }),
+      svg('g', { 'clip-path': `url(#${clip})` }, ...drawn.map((s, i) => square(s, deep(COLORS[i + 1]), { fill: COLORS[i + 1], 'fill-opacity': i === 3 ? 0.08 : 0.24 })).reverse()),
+      ...(known ? [] : OFFERED.flatMap((s, i) => [square(s, LOOK.color.ink, { fill: 'none', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }), ink(x + s + 5, floor - s + 11, 'ABC'[i], edge)])),
+      ink(x + sides[0] + 5, floor - 2, 'mouse', edge),
+      ink(x + sides[1] + 5, floor - sides[1] + 11, 'snake', edge),
+      ...(known && grown === 1 ? [
+        ...(sides[2] < 330 ? [ink(x + sides[2] + 5, floor - Math.min(MEADOW.h - 8, sides[2]) + 11, 'hawk', edge)] : [ink(MEADOW.x + MEADOW.w - 8, floor - 22, 'hawk: far past the edge', { anchor: 'end', ...edge })]),
+        off ? soft(MEADOW.x + MEADOW.w - 8, floor - 4, 'a fifth level: past the edge', { anchor: 'end', ...edge }) : ink(x + sides[3] + 5, floor - sides[3] + 11, 'a fifth level', edge),
+      ] : []),
+    ];
+  };
   const paint = () => {
     const { ink, soft } = LOOK;
     const e = levels(share);
@@ -43,41 +80,50 @@ export const pyramidFigure = figure(['five'], (_ctx, t) => {
     const known = open();
     const cx = 122;
     const wide = (v: number) => Math.max(2.4, (v / PLANTS) * 224);
-    const high = 25;
+    const high = 21;
     redraw(g,
-      soft(392, 20, 'ends as heat each year', { anchor: 'end', color: deep(COL.heat) }),
+      ...meadow(known),
+      ink(8, 208, 'Energy, year by year'),
+      soft(392, 208, 'ends as heat each year', { anchor: 'end', color: deep(COL.heat) }),
       ...e.flatMap((v, i) => {
-        const y = 204 - i * 45;
+        const y = 361 - i * 35.5;
         const w = wide(v);
         const alive = v >= ENOUGH;
         const x = cx + w / 2 + 8;
-        if (!known && i > 1) return [ink(x - w / 2 + 8, y + 17, `${NAMES[i]}: ?`, { color: LOOK.color.soft })];
+        if (!known && i > 1) return [ink(x - w / 2 + 8, y + 17, `${NAMES[i]} ?`, { color: LOOK.color.soft })];
         const next = e[i + 1];
         return [
           ...(next !== undefined && alive && (known || i === 0) ? [
-            path(`M${cx - w / 2},${y} L${cx + w / 2},${y} L${cx + wide(next) / 2},${y - 20} L${cx - wide(next) / 2},${y - 20} Z`, COL.heat, { opacity: 0.16 }),
+            path(`M${cx - w / 2},${y} L${cx + w / 2},${y} L${cx + wide(next) / 2},${y - 14.5} L${cx - wide(next) / 2},${y - 14.5} Z`, COL.heat, { opacity: 0.16 }),
             soft(392, y - 5, big(v - next), { anchor: 'end', color: deep(COL.heat) }),
           ] : []),
           block(cx - w / 2, y, w, high, COLORS[i], { rx: 1.5, opacity: alive ? 0.92 : 0.3 }),
-          ink(x, y + (i ? 10 : 5), NAMES[i], alive ? {} : { color: LOOK.color.soft }),
-          soft(x, y + (i ? 24 : 19), alive ? `${amount(v)} units` : `${amount(v)}: too little to live on`),
+          ink(x, y + (i ? 8 : 5), NAMES[i], alive ? {} : { color: LOOK.color.soft }),
+          soft(x, y + (i ? 21 : 19), alive ? `${amount(v)} units` : `${amount(v)}: too little to live on`),
         ];
       }),
-      rule(10, 229.5, 392, 229.5, LOOK.color.ink, 1.2),
-      soft(10, 250, `Widths to scale. A level needs ${ENOUGH} units to live on.`),
+      rule(10, 382.5, 392, 382.5, LOOK.color.ink, 1.2),
+      soft(10, 402, `Widths to scale. A level needs ${ENOUGH} units to live on.`),
     );
     if (!open()) return;
-    f.readout.textContent = `With ${Math.round(share * 100)}% passed up at each step, ${big(PLANTS)} units of plant become ${e.slice(1, 4).map((v) => (v >= 10 ? big(v) : v.toFixed(1))).join(', then ')}. ${n} level${n === 1 ? '' : 's'} can live on it; the rest ends as heat.`;
+    f.readout.textContent = `With ${Math.round(share * 100)}% passed up at each step, a kilo of hawk takes ${big(Math.round(share ** -2))} times the meadow of a kilo of mouse. ${n} level${n === 1 ? '' : 's'} can live on it; the rest ends as heat.`;
     if (n >= 5) t.done();
   };
   const s = slider('Share passed up each step', 0.02, 0.25, 0.01, share, (v) => `${Math.round(v * 100)}%`, (v) => { share = v; paint(); }, 'heat');
   f.controls.append(s.node);
+  const grow = glide((k) => { grown = k; paint(); }, 0.9);
   const open = guessFirst(t, f, {
-    ask: `Plants capture ${big(PLANTS)} units of energy a year, and each step up passes on a tenth. How much reaches the fourth level, the hunters of meat-eaters?`,
-    options: ['About 5,000', 'About 1,000', 'About 10'],
+    ask: 'The smallest square of meadow grows a kilo of mouse in a year. Snakes eat mice, so a kilo of snake takes the next square. A hawk eats snakes, and as much is lost on the way. Which outline grows a kilo of hawk?',
+    options: ['Outline A', 'Outline B', 'Outline C'],
     answer: 2,
+    version: 2,
+    why: [
+      'A is only a little wider than the snake’s square. The snake’s is three times as wide as the mouse’s, and the same loss calls for the same jump.',
+      'B is twice as wide as the snake’s square. The snake’s is three times as wide as the mouse’s, and the same loss calls for the same jump.',
+      'From mouse to snake the square grew three times as wide. The same loss again calls for the same jump again.',
+    ],
     sliders: [s],
-    after: () => paint(),
+    after: () => grow(),
   });
   paint();
   return f.node;

@@ -1,13 +1,13 @@
 // Lesson 2, Clay made from feldspar: kaolinite and smectite edge on (a still),
 // and a soil profile under more or less rain along a Washington transect,
 // with the depth of its lime and its pH (a model after Jenny's Great Plains
-// survey), guessed first.
+// survey), dug place by place.
 
 import { svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { smooth } from '../../../../models/diagram-art/src/lines';
-import { figure, guessFirst, slider } from './kit';
+import { figure, slider } from './kit';
 import { grit, LOOK, pathOf, torn } from './look';
 
 const W = 400;
@@ -79,10 +79,15 @@ export function topsoilPH(rain: number): number {
 /** The rainfall, in mm, above which the model has no lime in the top 150 cm. */
 export const NO_LIME = (150 + 45) / 0.33;
 
+// What it is for: feeling rain carry the lime away. The reader digs the same
+// silt in wetter and wetter places, watches the lime sink out of reach, and
+// finds about where it goes; what they have dug is marked on the line of places.
 export const leachingFigure = figure(['transect'], (_ctx, t) => {
   const f = LOOK.frame(W, 316, 4, LOOK.dusk);
   let rain = 210;
   const seen = new Set<string>();
+  /** The wettest place dug that had lime, and the driest that had none. */
+  let [last, first] = [210, Infinity];
   const [X, Y, wide, px] = [48, 34, 206, 1.24];
   const DEPTH = 150; // cm drawn
   const floor = Y + DEPTH * px;
@@ -109,9 +114,11 @@ export const leachingFigure = figure(['transect'], (_ctx, t) => {
     const lime = limeDepth(rain);
     const ph = topsoilPH(rain);
     const near = PLACES.reduce((a, b) => (Math.abs(Math.log(b.rain / rain)) < Math.abs(Math.log(a.rain / rain)) ? b : a));
+    const place = near.name.startsWith('Olympics') ? 'the Olympics' : near.name;
+    if (lime !== null) last = Math.max(last, rain); else first = Math.min(first, rain);
     top.setAttribute('d', pathOf(torn([[X, Y], [X + wide, Y], [X + wide, Y + 27], [X, Y + 27]], 3, 2.6)));
     top.setAttribute('opacity', Math.max(0.3, Math.min(0.75, rain / 1200)).toFixed(2));
-    const parts: SVGElement[] = [LOOK.cream(X, 22, `${Math.round(rain).toLocaleString('en-US')} mm of rain a year`, { as: 'title', color: blue })];
+    const parts: SVGElement[] = [LOOK.cream(X, 22, `Near ${place}`, { as: 'title', color: blue })];
     // The rain soaking in: it stops where the lime lies, or runs out at the bottom.
     const stop = lime === null ? DEPTH * px + 22 : Math.max(16, lime * px - 4);
     const n = Math.max(2, Math.min(9, Math.round(rain / 130)));
@@ -131,29 +138,20 @@ export const leachingFigure = figure(['transect'], (_ctx, t) => {
     parts.push(LOOK.cream(388, 22, `Topsoil pH ${ph.toFixed(1)}`, { anchor: 'end', as: 'title' }),
       LOOK.pale(X + wide / 2, floor + 36, lime === null ? 'water drains out, with the calcium' : 'the water stops part way down', { anchor: 'middle' }),
       svg('rect', { x: 312, y: py, width: 8, height: PH(4) - py - 2, rx: 4, fill: plum }), svg('circle', { cx: 316, cy: py, r: 7, fill: cream, stroke: '#1e150d', 'stroke-width': 2 }),
+      svg('path', { d: `M${R(210)},282H${R(last)}`, stroke: '#fffaf0', 'stroke-width': 5, 'stroke-linecap': 'round' }),
+      ...(first < Infinity ? [svg('path', { d: `M${R(first)},282H${R(3500)}`, stroke: '#8a5a34', 'stroke-width': 5, 'stroke-linecap': 'round' })] : []),
       svg('circle', { cx: R(rain), cy: 282, r: 6, fill: blue, stroke: '#1e150d', 'stroke-width': 1.8 }));
     redraw(g, ...parts);
-    if (!open()) return;
     seen.add(near.name);
     f.readout.textContent = lime !== null
-      ? `Near ${near.name}: ${Math.round(rain)} mm soaks only part way down before roots and the summer draw it back. Calcium stays, held on the clay and as lime at about ${Math.round(lime)} cm. Topsoil pH about ${ph.toFixed(1)}.`
-      : `Near ${near.name.replace(/^Olympics.*/, 'the Olympics')}: ${Math.round(rain).toLocaleString('en-US')} mm drains right through, carrying calcium and magnesium away. Hydrogen and aluminum take their place, and the pH falls to about ${ph.toFixed(1)}.`;
-    if (seen.has('Yakima') && seen.has('Olympics, west side')) t.done();
+      ? `The rain soaks only part way down before roots and the summer draw it back, and the lime it carried stays at about ${Math.round(lime)} cm. ${lime < 60 ? 'Try somewhere wetter.' : 'It is nearly out of reach.'}`
+      : first > 700
+        ? 'No lime here, but you jumped a long way. Go back toward the drier places and find where it runs out.'
+        : `No lime: the rain drains right through and takes calcium and magnesium with it. ${seen.has('Olympics, west side') ? `It ran out with a little more rain than Pullman gets, about ${Math.round(first / 10) * 10} mm. ${ph < 5.5 ? `Here the soil has turned sour, pH ${ph.toFixed(1)}.` : 'More rain than that turns the soil sour.'}` : 'You have found about where it ends. Go on to the Olympics and watch the pH.'}`;
+    if (first <= 700 && seen.has('Olympics, west side')) t.done();
   };
-  const rs = slider('Rain each year', { min: 150, max: 3500, value: rain, scale: 'log', show: (v) => `${Math.round(v)} mm`, onInput: (v) => { rain = v; paint(); }, color: 'water' });
+  const rs = slider('Dig where the rain is', { min: 150, max: 3500, value: rain, scale: 'log', show: (v) => `${Math.round(v).toLocaleString('en-US')} mm a year`, onInput: (v) => { rain = v; paint(); }, color: 'water' });
   f.controls.append(rs.node);
-  const open = guessFirst(t, f, {
-    ask: 'Soils formed in the same silt, from dry Yakima west to the Olympic rainforest. Above roughly what yearly rainfall is there no lime left in the top meter and a half?',
-    options: ['About 300 mm', 'About 600 mm', 'About 1,500 mm'],
-    answer: 1,
-    why: [
-      'At 300 mm the water still stops within the top meter, and the lime layer is there to dig into, as around Ritzville.',
-      'Around 600 mm, a little more than Pullman gets on the eastern Palouse, the lime has been leached below 150 cm or out of the soil altogether. Jenny found a similar limit on the Great Plains.',
-      'Seattle gets about 950 mm, and its soils have no lime and are acid, so the limit lies well below 1,500 mm.',
-    ],
-    sliders: [rs],
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });

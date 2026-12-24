@@ -2,7 +2,10 @@
 // runs from the web servers to the cache and on to the database, with a chart
 // of the queries under it. What the reader should work out: the database
 // shares its time, so every reader sent to it delays the one query that would
-// refill the cache; a lease sends one. Goal 'calm'.
+// refill the cache, and the herd feeds itself; a lease sends one. The guess is
+// made with the clock stopped at 50 ms: the first answer is due and not in, the
+// crowd is ten times what the database can take, and readers are still coming.
+// Goal 'calm'.
 
 import { svg } from 'didactics/dom';
 import { line, redraw } from 'didactics/draw';
@@ -19,12 +22,15 @@ import { herd, herdText, many, sec, type HerdRun } from './leases';
 /** Where the three machines stand, all at one height. */
 const STAND = { web: 46, cache: 196, db: 344, y: 112 };
 
+/** When the first query would have come back from a database with room for it, ms: the guess is asked here. */
+const DUE = 50;
+
 function herdFigure(ctx: FigureContext, t: Task) {
   const f = LOOK.frame(400, 346, 4);
   const g = svg('g');
   let reads = 20000;
   let leases = false;
-  let now = 0;
+  let now = DUE;
   let runs = { off: herd({ reads, leases: false }), on: herd({ reads, leases: true }) };
   const ax = axes(LOOK, {
     x: 52, y: 196, w: 330, h: 106,
@@ -64,13 +70,15 @@ function herdFigure(ctx: FigureContext, t: Task) {
       LOOK.soft(388, 79, 'a square is 1,000', { anchor: 'end' }),
       LOOK.ink(STAND.cache, 164, missing ? (leases && now >= 1 ? 'missing; 1 lease given' : 'the key is missing') : 'holds the key', { ...middle, color: deep(missing ? 'error' : 'cache') }),
     ];
-    if (!open()) return redraw(g, ...parts, LOOK.soft(217, 240, 'Lock in a guess to see the run.', middle));
-    const series = (h: HerdRun) => h.inflight.map((v, ms): Pt => [ms, Math.max(0.6, v)]).filter((_, ms) => ms % 5 === 0);
-    const [off, on] = [ax.curve(series(runs.off), COL.error, leases ? 1.4 : 2.8), ax.curve(series(runs.on), COL.answer, leases ? 2.8 : 1.4)];
-    const dead = Math.min(1950, Number.isFinite(runs.off.refilledAt) ? runs.off.refilledAt : 1950);
-    parts.push(...(leases ? [off, on] : [on, off]),
-      LOOK.ink(ax.X(dead) - 4, ax.Y(runs.off.peak) + 18, 'leases off', { anchor: 'end', color: deep('error'), edge: '#eef3f7' }), LOOK.ink(ax.X(120), ax.Y(1) - 6, 'leases on: 1 query', { color: deep('answer'), edge: '#eef3f7' }),
+    // The run is drawn as far as it has gone; the other way of doing it stays behind, thin, once it has been seen.
+    const series = (h: HerdRun, to = 2000) => h.inflight.map((v, ms): Pt => [ms, Math.max(0.6, v)]).filter((_, ms) => ms % 5 === 0 && ms <= to);
+    const over = Math.min(1950, Number.isFinite(runs.off.refilledAt) ? runs.off.refilledAt : 1950);
+    parts.push(line(52, ax.Y(100), 382, ax.Y(100), COL.busy, 1.3, { 'stroke-dasharray': '6 4' }), LOOK.soft(380, ax.Y(100) + 14, 'full speed up to here: 100', { anchor: 'end', color: deep('busy'), edge: '#eef3f7' }));
+    if (leases) parts.push(ax.curve(series(runs.off), COL.error, 1.4), over < 500 ? LOOK.ink(ax.X(over) + 14, ax.Y(runs.off.peak) + 4, 'leases off', { color: deep('error'), edge: '#eef3f7' }) : LOOK.ink(ax.X(over) - 4, ax.Y(runs.off.peak) + 18, 'leases off', { anchor: 'end', color: deep('error'), edge: '#eef3f7' }),
+      LOOK.ink(ax.X(120), ax.Y(1) - 6, 'leases on: 1 query', { color: deep('answer'), edge: '#eef3f7' }));
+    parts.push(ax.curve(series(r, now), leases ? COL.answer : COL.error, 2.8), ax.dot(Math.min(now, 2000), Math.max(0.6, inDb), leases ? COL.answer : COL.error),
       line(ax.X(now), 196, ax.X(now), 302, COL.clock, 1.6, { 'stroke-dasharray': '4 3' }));
+    if (!open()) return redraw(g, ...parts, LOOK.ink(ax.X(now) + 10, 214, 'now: 50 ms. The first answer is due.', { color: deep('clock'), edge: '#eef3f7' }));
     redraw(g, ...parts);
     f.readout.textContent = herdText(r, leases);
     if (t.goal === 'calm' && leases && now >= 1900) t.done();
@@ -109,7 +117,7 @@ function herdFigure(ctx: FigureContext, t: Task) {
     runs = { off: herd({ reads, leases: false }), on: herd({ reads, leases: true }) };
     paint();
   } });
-  const time = slider('Time', 0, 2000, 2, 0, (v) => sec(v), (v) => {
+  const time = slider('Time', 0, 2000, 2, DUE, (v) => sec(v), (v) => {
     now = v;
     paint();
   }, 'clock');
@@ -121,12 +129,13 @@ function herdFigure(ctx: FigureContext, t: Task) {
   f.controls.append(mode.node, play.node, time.node, rate.node);
   paint();
   open = guessFirst(t, f, {
-    ask: 'The key is read 20,000 times a second; refilling it takes a 50 ms query; the database runs 100 queries at full speed. With no leases, how long is the key missing?',
-    options: ['About 50 ms', 'About half a second', 'Tens of seconds'],
+    ask: 'The key expired 50 ms ago, and on a quiet database the first answer would be back by now. Instead 1,000 queries share a database built for 100, and more readers keep coming. What happens next?',
+    // In the order of the times once asked for, so a guess kept from then still gets its own verdict.
+    options: ['The first answer lands and it clears', 'It holds steady, then clears', 'The crowd keeps itself going'],
     answer: 2,
     sliders: [time, rate],
     hidden: [mode.node],
-    after: () => paint(),
+    after: () => { paint(); play.play(); },
   });
   return f.node;
 }

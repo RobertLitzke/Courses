@@ -50,13 +50,13 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Savoury umami from glutamate gives food the same round fullness as salt while carrying far less sodium. **MSG** (monosodium glutamate) is about 12 percent sodium by weight compared with table salt's 39 percent, and because MSG crystals pack less densely, a level teaspoon delivers roughly a fifth of the sodium of a teaspoon of fine salt. Swapping a fraction of your salt for a pinch of MSG keeps soups and stews tasting properly seasoned on much less sodium (lesson 5). Parmesan, miso, tomato paste and soy sauce all supply glutamate too, though miso and soy bring substantial salt along with them."
+          "text": "Savoury umami from glutamate gives food the same round fullness as salt. In table salt, each sodium is paired with a chloride only about half as heavy again. In **MSG** (monosodium glutamate), each sodium is joined to a glutamate more than six times its weight, and the long, narrow crystals lie loosely in the spoon, with more air between them than grains of fine salt have."
         },
         {
           "type": "interactive_diagram",
           "id": "scale-guess",
           "caption": "Sodium in one level teaspoon of each, in milligrams. Rounded figures; brands vary.",
-          "task": "Guess the hidden bar",
+          "task": "Judge the hidden bar against the salt's",
           "goal": "guess",
           "options": {
             "title": "Sodium in a teaspoon",
@@ -86,14 +86,24 @@
             ],
             "guess": {
               "item": 1,
-              "ask": "A level teaspoon of fine salt holds about 2,300 mg of sodium. Roughly how much does a teaspoon of MSG hold?",
+              "ask": "You swap a level teaspoon of fine salt for a level teaspoon of MSG. How much of the sodium is left?",
               "options": [
-                450,
-                1200,
-                2300
+                "Nearly all of it",
+                "About half",
+                "Less than a quarter"
+              ],
+              "answer": 2,
+              "why": [
+                "MSG does carry sodium, but the sodium is a small part of it.",
+                "Sodium is a much smaller share of MSG than of salt, and the loose crystals leave room for air as well.",
+                "Most of its weight is glutamate, and the loose crystals leave room for air."
               ]
             }
           }
+        },
+        {
+          "type": "text",
+          "text": "By weight MSG is about 12 percent sodium, against table salt's 39 percent, and a level teaspoon of it brings roughly a fifth of the sodium. Swapping a fraction of your salt for a pinch of MSG keeps soups and stews tasting properly seasoned on much less sodium (lesson 5). Parmesan, miso, tomato paste and soy sauce all supply glutamate too, though miso and soy bring substantial salt along with them."
         },
         {
           "type": "text",

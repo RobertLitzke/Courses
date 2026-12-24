@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { darcyFlow, DARCY_AREA, exchange, flowWords, GRAINS, reachInflow, slopeAtCreek } from '../src/figures/baseflow';
-import { context, guess, setSlider } from './helpers';
+import { blockOptions, context, guess, setSlider } from './helpers';
 
 const build = (id: string, goal?: string) => {
   let done = false;
@@ -66,5 +66,16 @@ describe('the figures reach their goals', () => {
 
   it('baseflow-pores builds', () => {
     expect(FIGURES['baseflow-pores'](context()).node.querySelector('svg')).toBeTruthy();
+  });
+});
+
+describe('how fast groundwater goes', () => {
+  it('is slowest of the four to put in order, behind an hour hand and a snail', () => {
+    const o = blockOptions('scale-guess', 'baseflow') as { items: { label: string; value: number }[]; guess: { items: number[] } };
+    const asked = o.guess.items.map((i) => o.items[i]);
+    expect(asked[0].label).toMatch(/clean sand/);
+    asked.forEach((x, i) => i && expect(x.value).toBeGreaterThan(asked[i - 1].value * 2));
+    // A 10 cm hour hand goes round twice a day.
+    expect(asked[1].value).toBeCloseTo(2 * 2 * Math.PI * 0.1, 1);
   });
 });

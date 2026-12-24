@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { PERIODS } from '../src/figures/silk-routes';
 import { cropHeight, worldMap } from '../src/figures/world';
-import { click, context, guess, setSlider } from './helpers';
+import { blockOptions, click, context, guess, setSlider } from './helpers';
 import { OTHERS } from '../src/figures/hours';
 import { MOTIFS, holesPunched, shaftsNeeded } from '../src/figures/pattern-loom';
 import { knotsFor } from '../src/figures/khipu';
@@ -12,7 +12,7 @@ import { ROUTES, voyage } from '../src/figures/monsoon';
 import { hoursProblems } from '../src/figures/hours';
 import { hoursWith, idle, output, startWorkers } from '../src/figures/workshop';
 import { PRESETS, jennyReturn } from '../src/figures/jenny-pays';
-import { grows } from '../src/figures/cotton-belt';
+import { COTTON_DAYS, EDGE, frostFree, grows, PLACES } from '../src/figures/cotton-belt';
 import { seriesProblems } from '../src/figures/series';
 import { load, output as loomOutput } from '../src/figures/looms';
 import { BAND, bodies } from '../src/figures/bodies';
@@ -156,9 +156,18 @@ describe('the cotton belt', () => {
     expect(grows(-85, 37.5)).toBe(false);
     expect(grows(-102, 33)).toBe(false);
   });
+  it('has every lowland strip south of the edge reach the notch, and every one north of it fall short', () => {
+    for (const [lon, lat] of PLACES) if (lat !== 35.6) expect(frostFree(lon, lat) >= COTTON_DAYS, `${lon},${lat}`).toBe(lat < EDGE);
+    // Near station normals (1991 to 2020): Paducah 203, Wilmington 244, Topeka 191.
+    expect(Math.abs(frostFree(-88.8, 37.1) - 203)).toBeLessThan(15);
+    expect(Math.abs(frostFree(-77.9, 34.3) - 244)).toBeLessThan(15);
+    expect(Math.abs(frostFree(-95.6, 39.1) - 191)).toBeLessThan(15);
+  });
   it('is done once both overlays are seen', async () => {
     const h = FIGURES['cotton-belt'](context(), 'overlay');
-    guess(h.node, 'To about the Tennessee and Kentucky border');
+    setSlider(h.node, 0, 37);
+    click(h.node, 'Draw the line here');
+    expect(h.node.textContent).toContain('Your line fits.');
     click(h.node, 'Add 1860');
     click(h.node, 'Add today');
     await expect(h.done).resolves.toBeUndefined();
@@ -216,11 +225,12 @@ describe('the prickle figure', () => {
     // The fiber ends drawn on the skin prick in the same share as the fleece.
     expect(sample(27).filter((um) => um <= 30).length / 40).toBeCloseTo(comfort(27), 1);
   });
-  it('is done after a guess and a soft and a scratchy wool', async () => {
+  it('is done when finer wool stops prickling, not while the average fiber merely bends', async () => {
     const h = FIGURES.prickle(context(), 'soft');
-    guess(h.node, 'About 21 µm');
-    setSlider(h.node, 0, 18);
-    setSlider(h.node, 0, 30);
+    setSlider(h.node, 0, 28);
+    expect(h.node.textContent).toContain('the thick ones still itch');
+    setSlider(h.node, 0, 21);
+    expect(h.node.textContent).toContain('This wool feels soft');
     await expect(h.done).resolves.toBeUndefined();
   });
 });
@@ -238,11 +248,13 @@ describe('the loft figure', () => {
     expect(heatLoss(10, 0)).toBeGreaterThan(MET);
     expect(heatLoss(20, 0)).toBeLessThan(MET);
   });
-  it('is done after a guess and a warm layer at -10 °C', async () => {
+  it('is done with a layer that stops the shivering at -10 °C, and too thick a one is too hot', async () => {
     const h = FIGURES.loft(context(), 'warm');
-    guess(h.node, 'About 2 cm');
-    setSlider(h.node, 1, -15);
-    setSlider(h.node, 0, 35);
+    expect(h.node.textContent).toContain('Shivering');
+    setSlider(h.node, 1, -10);
+    setSlider(h.node, 0, 60);
+    expect(h.node.textContent).toContain('Too hot');
+    setSlider(h.node, 0, 30);
     await expect(h.done).resolves.toBeUndefined();
   });
 });
@@ -277,6 +289,17 @@ describe('the rain figure', () => {
   });
 });
 
+describe('the snails in a gram of dye', () => {
+  it('asks how much dye forty buckets gave', async () => {
+    const h = FIGURES['scale-guess'](context(), 'guess', blockOptions('scale-guess'));
+    expect(h.node.textContent).not.toContain('about 9,000');
+    guess(h.node, 'Less than a teaspoon');
+    expect(h.node.textContent).toContain('about 9,000');
+    expect(h.node.textContent).toContain('1.4 grams');
+    await expect(h.done).resolves.toBeUndefined();
+  });
+});
+
 describe('the reshred figure', () => {
   it('lets about a quarter of once-shredded cotton spin', () => {
     expect(maxShare(1)).toBeGreaterThan(0.2);
@@ -285,10 +308,12 @@ describe('the reshred figure', () => {
     // The fibers drawn average what the readout says.
     expect(fibers(0.5, 1).reduce((a, f) => a + f.mm, 0) / 48).toBeCloseTo(blendLength(0.5, 1), 5);
   });
-  it('is done after a guess and a blend that spins and one that does not', async () => {
+  it('is done once the yarn has broken and the most it will carry is found', async () => {
     const h = FIGURES.reshred(context(), 'blend');
-    guess(h.node, 'About a quarter');
-    setSlider(h.node, 0, 0.2);
+    setSlider(h.node, 0, 0.5);
+    expect(h.node.textContent).toContain('The yarn breaks');
+    setSlider(h.node, 0, 0.25);
+    expect(h.node.textContent).toContain('the most it will carry');
     await expect(h.done).resolves.toBeUndefined();
   });
 });

@@ -42,7 +42,7 @@ describe('tail: the figures', () => {
     h.done!.then(() => (done = true));
     await Promise.resolve();
     expect(done).toBe(false);
-    guess(h.node, 'About 63%');
+    guess(h.node, 'More often than not');
     await Promise.resolve();
     expect(done).toBe(true);
     expect(h.node.textContent).toContain('63%');

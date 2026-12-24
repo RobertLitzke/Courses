@@ -77,14 +77,14 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 2003, a local file system typically stored files in blocks of 4 KB, and a few used 64 KB. GFS's 64 MB chunk size is 16,384 times larger than 4 KB, chosen to protect the master's memory. The master keeps all its metadata tables in RAM so that every lookup is a fast memory reference and no request waits on a disk read. According to the paper, each chunk requires less than 64 bytes of master memory."
+          "text": "In 2003, a local file system typically stored files in blocks of 4 KB, and a few used 64 KB. GFS's 64 MB chunk size is 16,384 times larger than 4 KB, chosen to protect the master's memory. The master keeps all its metadata tables in RAM so that every lookup is a fast memory reference and no request waits on a disk read. According to the paper, each chunk requires less than 64 bytes of master memory, about as much as one line of text. The figure starts with a petabyte of files cut into the 4 KB blocks of an ordinary disk."
         },
         {
           "type": "interactive_diagram",
           "id": "gfs-estimate",
-          "caption": "Master memory for the metadata, at under 64 bytes a block, on a scale where each gridline is a thousand times the last. Guess first.",
+          "caption": "A hall of 4,000 servers from 2003, 40 to a rack, each with 4 GB of memory, as much as a 32-bit processor could easily address and twice what the paper's own test machines had. The colored ones are full of nothing but the master's list of a petabyte's chunks, at 64 bytes for each.",
           "goal": "guess",
-          "task": "Guess how much master memory a petabyte of files needs in 64 MB chunks.",
+          "task": "Make the chunks bigger until one server can hold the whole list with room to spare.",
           "aspect_ratio": 1.86
         },
         {

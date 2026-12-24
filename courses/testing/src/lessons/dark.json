@@ -93,8 +93,8 @@
         {
           "type": "interactive_diagram",
           "id": "wide-binaries",
-          "caption": "Two stars with a total mass of one and a half Suns, and how much faster MOND says they orbit than Newton does, at each distance apart.",
-          "task": "Make a prediction, then find where the two laws part",
+          "caption": "Two stars of one and a half Suns in all, after one full turn, by each law (not to scale). Below, how much faster MOND says they orbit at each distance you have tried.",
+          "task": "Pull the stars apart until the two laws clearly disagree",
           "goal": "parted",
           "aspect_ratio": 1.82
         },

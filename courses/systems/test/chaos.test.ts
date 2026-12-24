@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
-import { amplification, Breaker, retryRun, steady, type Guards } from '../src/figures/chaos';
-import { click, context, guess, setSlider } from './helpers';
+import { Breaker, callsDown, retryRun, steady, type Guards } from '../src/figures/chaos';
+import { click, context, setSlider } from './helpers';
 
 const slow: Guards = { rps: 1000, slowMs: 3000, timeout: false, retries: false, breaker: false, bulkhead: false };
 
@@ -65,17 +65,28 @@ describe('chaos: a slow dependency', () => {
 });
 
 describe('chaos: retries', () => {
-  it('three tries at five layers is 243', () => {
-    expect(amplification(3, 5, true)).toBe(243);
-    expect(amplification(3, 5, false)).toBe(3);
+  it('each layer that retries multiplies the calls below it by three', () => {
+    expect(callsDown([true, true, true, true, true])).toEqual([1, 3, 9, 27, 81, 243]);
+    expect(callsDown([true, false, false, false, false])).toEqual([1, 3, 3, 3, 3, 3]);
+    expect(callsDown([false, false, false, false, true])).toEqual([1, 1, 1, 1, 1, 3]);
+    expect(callsDown([false, false, false, false, false])[5]).toBe(1);
   });
 
-  it('the amplification figure is done after the guess and a change of tries', async () => {
+  it('the chain is done once all five layers have retried and only the top one still does', async () => {
     let done = false;
     const h = FIGURES['chaos-amplify'](context(), 'multiply');
     h.done!.then(() => (done = true));
-    guess(h.node, '243');
-    setSlider(h.node, 0, 4);
+    // The top layer alone, before the heap has been seen, is not enough.
+    click(h.node, 'Web');
+    for (const l of ['API', 'Orders', 'Prices', 'Stock']) click(h.node, l);
+    expect(h.node.textContent).toContain('243 calls to the database');
+    for (const l of ['Web', 'API', 'Orders', 'Prices']) click(h.node, l);
+    await Promise.resolve();
+    // Only the bottom layer: three calls, but a packet lost higher up is not covered.
+    expect(done).toBe(false);
+    expect(h.node.textContent).toContain('dropped above Stock still fails');
+    click(h.node, 'Web');
+    click(h.node, 'Stock');
     await Promise.resolve();
     expect(done).toBe(true);
   });

@@ -1,13 +1,13 @@
 // Lesson 14, The Sun bends starlight: the path on which a carried watch ticks
-// the most is the path a thrown ball takes; GPS clocks gaining from height and
-// losing from speed; and stills of the 1919 star shifts and an Einstein ring.
+// the most is the path a thrown ball takes; how far out the distance to a GPS
+// satellite comes when its clock is left uncorrected; and stills of the 1919 star shifts and an Einstein ring.
 
 import { svg } from 'didactics/dom';
 import { arrow, line, redraw } from 'didactics/draw';
 import { axes } from '../../../../models/diagram-art/src/axes';
 import { glowLine, type Pt } from '../../../../models/diagram-art/src/lines';
 import { galaxy, sky } from './atlas';
-import { COL, figure, guessFirst, sig, slider } from './kit';
+import { big, COL, figure, guessFirst, player, sig, slider, toggles } from './kit';
 import { GOLD, INKS, LINES, LOOK, orb, starMark } from './look';
 
 const W = 400;
@@ -111,67 +111,103 @@ export const bestPathFigure = figure(['best'], (_ctx, t) => {
 
 // ---- GPS clocks (live) ----------------------------------------------------------------------
 
-export const gpsFigure = figure(['gps'], (_ctx, t) => {
-  const f = LOOK.frame(W, 262, 4, LOOK.dusk);
-  const g = svg('g');
-  let km = 0;
-  let kms = 0;
-  let guessed = false;
-  const [ex, ey, er] = [78, 142, 11];
-  /** Millionths of a second a day, along the bars. */
-  const bx = (us: number) => 236 + us * 2.4;
+/** A GPS satellite: km above the ground, and km a second. */
+const GPS = { km: 20200, kms: 3.87 };
+/** How far out the measured distance to a satellite is, meters, `hours` after its clock was last set right, if these effects are left in: too short (a fast clock, from height) positive. */
+export const drift = (hours: number, left: { height: boolean; speed: boolean }) =>
+  (((left.height ? heightGain(GPS.km) : 0) - (left.speed ? speedLoss(GPS.kms) : 0)) * 1e-6 * C * hours) / 24;
+
+// What it is for: feeling how much a few millionths of a second matter when
+// light is the ruler, and that height and speed push the clocks opposite ways,
+// height much the harder. The reader switches a correction off and watches the
+// measured distance to a satellite end in the wrong part of town. It shows a
+// distance, not a position: an error all satellites share, a phone solves out
+// along with the time, so the place it gives would not drift like this.
+export const gpsFigure = figure(['gps'], (ctx, t) => {
+  const H = 308;
+  const f = LOOK.frame(W, H, 5);
+  const [town, g] = [svg('g', { 'clip-path': 'url(#gps-town)' }), svg('g')];
+  /** The map: its top and foot, and where you really are on it. The satellite is off to the upper right. */
+  const [y0, y1, cx, cy] = [36, 208, 192, 134];
+  const bx = (us: number) => 170 + us * 3.2;
+  const [green, red, rose] = [LOOK.deep(COL.good), LOOK.deep(COL.bad), LOOK.deep(COL.model)];
   f.svg.append(
-    sky(W, 262, 27, 8),
-    LOOK.cream(14, 24, 'Gained or lost in a day', { as: 'title' }), LOOK.pale(14, 41, 'against a clock on the ground, in millionths of a second'),
-    svg('path', { d: [-30, -20, -10, 10, 20, 30, 40, 50].map((u) => `M${bx(u)},66v130`).join(''), stroke: LINES.night, 'stroke-width': 0.8, opacity: 0.35 }),
-    svg('path', { d: `M${bx(0)},60v142`, stroke: INKS.cream, 'stroke-width': 1.3 }),
-    LOOK.pale(bx(0), 216, '0', { anchor: 'middle' }), LOOK.pale(bx(-30), 216, '−30', { anchor: 'middle' }), LOOK.pale(bx(50), 216, '+50', { anchor: 'middle' }),
-    g,
+    svg('clipPath', { id: 'gps-town' }, svg('rect', { x: 0, y: y0, width: W, height: y1 - y0 })), town,
+    LOOK.ink(14, 232, 'The satellites’ clocks, in millionths of a second a day'),
+    LOOK.ink(14, 254, 'height'), LOOK.ink(14, 274, 'speed'), LOOK.ink(14, 294, 'left in'), g,
   );
-  const paint = () => {
-    const up = heightGain(km);
-    const down = speedLoss(kms);
-    const net = up - down;
-    // The Earth and the clock's height, to scale.
-    const sr = er * (1 + km / 6371);
-    const at: Pt = [ex + sr * 0.71, ey - sr * 0.71];
-    const parts: SVGElement[] = [
-      svg('circle', { cx: ex, cy: ey, r: sr, fill: 'none', stroke: INKS.pale, 'stroke-width': 1, 'stroke-dasharray': '3 3' }),
-      orb(ex, ey, er, COL.earth, -50), LOOK.pale(ex, ey + 28, 'Earth', { anchor: 'middle', edge: LOOK.dusk[0] }),
-      ...(kms > 0 ? [arrow(at[0], at[1], at[0] - 3 - 4.2 * kms, at[1] - 3 - 4.2 * kms, LOOK.lit(COL.bad), 1.6)] : []),
-      starMark(at[0], at[1], 5, { night: true }),
-    ];
-    const bar = (y: number, us: number, color: string, text: string) => {
-      parts.push(svg('rect', { x: Math.min(bx(0), bx(us)), y: y + 6, width: Math.abs(bx(us) - bx(0)), height: 14, fill: color }), LOOK.cream(bx(0) + 6, y, `${text}: ${us >= 0 ? '+' : '−'}${sig(Math.abs(us), 2)}`, { edge: LOOK.dusk[0] }));
-    };
-    bar(78, up, LOOK.lit(COL.good), 'from height');
-    bar(122, -down, LOOK.lit(COL.bad), 'from speed');
-    bar(166, net, GOLD, 'together');
-    const off = (Math.abs(net) * 1e-6 * C) / 1000;
-    if (guessed) parts.push(LOOK.cream(14, 247, `Position out by ${sig(off, 3)} km after a day, uncorrected`, { color: GOLD, edge: LOOK.dusk[1] }));
-    redraw(g, ...parts);
-    if (!guessed) return;
-    const gps = Math.abs(km - 20200) < 1000 && Math.abs(kms - 3.87) < 0.3;
-    f.readout.textContent = gps
-      ? `That is a GPS satellite: ${sig(up, 2)} µs gained from height, ${sig(down, 2)} lost from speed, about ${Math.round(net)} µs a day ahead. Engineers set the satellites’ clocks slow before launch to cancel it.`
-      : `Raise the clock and it runs faster; speed it up and it runs slower. A GPS satellite is 20,200 km up, moving at 3.9 km a second.`;
-    if (gps && t.goal === 'gps') t.done();
+  let hours = 1 / 60;
+  let fixed = { height: true, speed: true };
+  /** Which effects the reader has seen by themselves, after most of a day. */
+  const alone = new Set<string>();
+  const when = (h: number) => {
+    const min = h * 60;
+    const one = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'}`;
+    return min < 59.5 ? one(Math.round(min), 'minute') : one(Math.round(h), 'hour');
   };
-  const sh = slider('Height above the ground', 0, 36000, 100, km, (v) => `${Math.round(v).toLocaleString('en-US')} km`, (v) => { km = v; paint(); }, 'good');
-  const sv = slider('Speed', 0, 8, 0.01, kms, (v) => `${sig(v, 2)} km/s`, (v) => { kms = v; paint(); }, 'bad');
-  f.controls.append(sh.node, sv.node);
+  const far = (m: number) => (m >= 995 ? `${sig(m / 1000, 2)} km` : `${big(Number(m.toPrecision(2)))} m`);
+  const paint = () => {
+    const left = { height: !fixed.height, speed: !fixed.speed };
+    const off = drift(hours, left);
+    const size = Math.abs(off);
+    const way = off > 0 ? 'short' : 'long';
+    // The map draws back as time goes by, by the most the distance could be out, so the two effects can be compared.
+    const view = Math.max(130, 2.75 * drift(hours, { height: true, speed: false }));
+    const u = W / view;
+    const parts: SVGElement[] = [svg('rect', { x: 0, y: y0, width: W, height: y1 - y0, fill: '#dfe5da' })];
+    const roads: SVGElement[] = [];
+    // Streets every 100 m, main roads every kilometer, highways every ten: each fades as it gets too small to see.
+    for (const [gap, wide, least] of [[100, 7, 1], [1000, 9, 2.2], [10000, 11, 3.4]] as const) {
+      const shown = Math.max(0, Math.min(1, (gap * u - 7) / 16));
+      if (!shown) continue;
+      const d: string[] = [];
+      const n = Math.ceil(300 / (gap * u)) + 1;
+      for (let k = -n; k <= n; k++) d.push(`M${(k * gap * u).toFixed(1)},-320V320`, `M-320,${((k + 0.37) * gap * u).toFixed(1)}H320`);
+      const w = Math.max(least, wide * u);
+      roads.push(svg('path', { d: d.join(''), stroke: '#93a0a8', 'stroke-width': w + 1.6, opacity: shown }), svg('path', { d: d.join(''), stroke: gap === 10000 ? '#f3d58a' : '#ffffff', 'stroke-width': w, opacity: shown }));
+    }
+    parts.push(svg('g', { transform: `translate(${cx},${cy}) rotate(12)` }, ...roads));
+    // Where the measured distance ends: short of you with a fast clock, beyond you with a slow one.
+    parts.push(line(cx, cy, 392, cy - 200 * 0.364, INKS.soft, 1.2, { 'stroke-dasharray': '2 4' }), arrow(362, cy - 170 * 0.364, 392, cy - 200 * 0.364, INKS.soft, 1.6), LOOK.soft(388, 54, 'to a satellite', { anchor: 'end', edge: '#ffffff' }));
+    const [dx, dy] = [off * u * 0.94, -off * u * 0.342];
+    if (size * u > 3) parts.push(line(cx, cy, cx + dx, cy + dy, rose, 1.8, { 'stroke-dasharray': '5 4' }));
+    parts.push(
+      svg('circle', { cx: cx + dx, cy: cy + dy, r: 15, fill: rose, opacity: 0.2 }), svg('circle', { cx: cx + dx, cy: cy + dy, r: 7, fill: rose, stroke: '#ffffff', 'stroke-width': 2 }),
+      svg('circle', { cx, cy, r: 9.5, fill: 'none', stroke: INKS.ink, 'stroke-width': 2.4 }),
+      LOOK.ink(cx + (off >= 0 ? -15 : 15), cy + 22, 'you', { anchor: off >= 0 ? 'end' : 'start', edge: '#ffffff' }),
+    );
+    if (size * u > 20) parts.push(LOOK.ink(cx + dx + (off > 0 ? 6 : -10), cy + dy + (off > 0 ? 27 : 28), 'measured to here', { anchor: off > 0 ? 'middle' : 'end', color: rose, edge: '#ffffff' }));
+    const ruler = [20, 50, 100, 200, 500, 1000, 2000, 5000].filter((m) => m * u < 100).pop() ?? 20;
+    parts.push(svg('rect', { x: 0, y: y1 - 28, width: ruler * u + 30, height: 28, fill: '#f8fafc', opacity: 0.85 }), svg('path', { d: `M14,${y1 - 13}v5h${(ruler * u).toFixed(1)}v-5`, fill: 'none', stroke: INKS.ink, 'stroke-width': 1.6 }), LOOK.ink(14, y1 - 15, far(ruler)));
+    redraw(town, ...parts);
+
+    const [up, down] = [heightGain(GPS.km), speedLoss(GPS.kms)];
+    const net = (left.height ? up : 0) - (left.speed ? down : 0);
+    const row = (y: number, us: number, color: string, on: boolean, words: string) => [
+      svg('rect', { x: Math.min(bx(0), bx(us)), y, width: Math.max(0.01, Math.abs(bx(us) - bx(0))), height: 12, fill: on ? color : 'none', stroke: color, 'stroke-width': 1.3, ...(on ? {} : { 'stroke-dasharray': '3 3' }) }),
+      LOOK.ink(Math.max(bx(0), bx(us)) + 7, y + 10, words, { color }),
+    ];
+    redraw(g,
+      LOOK.ink(14, 24, size < 0.5 ? 'The distance ends at you' : `The distance is ${far(size)} too ${way}`, { as: 'title', ...(size < 0.5 ? {} : { color: rose }) }),
+      LOOK.soft(386, 24, `after ${when(hours)}`, { anchor: 'end' }),
+      ...row(244, up, green, left.height, left.height ? `+${Math.trunc(up)}, fast` : 'corrected'), ...row(264, -down, red, left.speed, left.speed ? `−${Math.trunc(down)}, slow` : 'corrected'),
+      ...row(284, net, INKS.ink, true, Math.abs(net) < 0.5 ? '0' : `${net > 0 ? '+' : '−'}${Math.trunc(Math.abs(net))}`),
+      line(bx(0), 240, bx(0), 300, INKS.ink, 1.3),
+    );
+    const day = hours > 20;
+    if (day && left.height !== left.speed) alone.add(left.height ? 'height' : 'speed');
+    const place = size < 5 ? 'still on your road' : size < 60 ? 'just off your road' : size < 900 ? `${size < 150 ? 'a street' : `${Math.round(size / 100)} streets`} away` : size < 4000 ? 'in another part of town' : 'in another town';
+    f.readout.textContent = alone.size === 2 && left.height !== left.speed
+      ? `Height matters more. In a day it puts the distance out by ${far(drift(24, { height: true, speed: false }))}, and speed by only ${far(-drift(24, { height: false, speed: true }))}, the other way. Engineers set the clocks slow before launch by the difference, about ${Math.trunc(up - down)} millionths of a second a day.`
+      : size < 0.5
+        ? 'With both effects corrected, the satellites’ clocks keep time with yours, and the distance comes out right all day. Now switch a correction off.'
+        : `${left.height && left.speed ? 'Neither effect is' : left.height ? 'The height is not' : 'The speed is not'} corrected. After ${when(hours)} the clocks are ${size / C * 1e6 < 0.95 ? 'less than a millionth of a second' : `${sig((size / C) * 1e6, 2)} millionths of a second`} ${off > 0 ? 'fast' : 'slow'}. Light goes ${far(size)} in that time, so the distance comes out too ${way} and ends ${place}.`;
+    if (alone.size === 2 && t.goal === 'gps') t.done();
+  };
+  const chips = toggles(['Correct for height', 'Correct for speed'], [true, true], ([height, speed]) => { fixed = { height, speed }; paint(); });
+  const s = slider('Time without a reset', { min: 1 / 60, max: 24, scale: 'log', value: hours, show: when, onInput: (v) => { hours = v; paint(); }, color: 'model' });
+  f.controls.append(chips.node, player(s, ctx, { seconds: 7 }).node, s.node);
   paint();
-  guessFirst(t, f, {
-    ask: 'GPS works by timing signals from satellites. If nobody corrected their clocks for relativity, how far off would your position drift in a day? Guess first.',
-    options: ['A few centimetres', 'About ten kilometres', 'Not at all'],
-    answer: 1,
-    sliders: [sh, sv],
-    after: (guess) => {
-      guessed = true;
-      paint();
-      f.readout.textContent = `${guess === 1 ? 'Right. ' : ''}Put a clock where a GPS satellite is, 20,200 km up, moving at 3.9 km a second, and see each effect.`;
-    },
-  });
   return f.node;
 });
 

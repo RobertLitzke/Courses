@@ -7,9 +7,9 @@ import { redraw } from 'didactics/draw';
 import { simulate, starts } from '../engine/history';
 import { RULES } from '../engine/rules';
 import { federalTax, irmaa } from '../engine/tax';
-import { COL, figure, guessFirst, k, pct, slider, usd } from './kit';
-import { chart, key, LEFT, rows, stepsOf } from './ledger';
-import { LOOK } from './look';
+import { COL, figure, k, onStop, pct, slider, usd } from './kit';
+import { bar, chart, LEFT, RIGHT, rows, rule, stepsOf } from './ledger';
+import { INK, LOOK } from './look';
 
 const W = 400;
 const { ink, soft, deep } = LOOK;
@@ -57,55 +57,54 @@ export const survivorFigure = figure(['survivor'], (_ctx, t) => {
   return f.node;
 });
 
-/** What the reader should be able to work out: that the surcharge goes up in steps, so one dollar over a line costs the whole step. */
+/**
+ * What the reader should be able to feel: the surcharge is a staircase, not a
+ * slope. It is drawn as the reader drags income across it, so each line is
+ * walked over and the jump is seen under one more dollar.
+ */
 export const irmaaFigure = figure(['irmaa'], (_ctx, t) => {
   const f = LOOK.frame(W, 276, 4);
   const g = svg('g');
   f.svg.append(g);
   let magi = 200_000;
-  const seen = new Set<number>();
+  /** The furthest the reader has gone: the stairs are drawn to there. */
+  let far = magi;
   const max = 800_000;
+  const lines = RULES.medicare.irmaa.joint.map(([above]) => above);
   const paint = () => {
-    const known = open();
+    far = Math.max(far, magi);
     const a = chart({ x: 42, y: 34, w: 332, h: 176, xmin: 150_000, xmax: max, ymin: 0, ymax: 15_000, xticks: [200_000, 400_000, 600_000, 800_000], yticks: [0, 5_000, 10_000, 15_000], xfmt: k, yfmt: k, xlabel: 'the couple’s MAGI two years earlier', ylabel: 'Medicare surcharge a year, both of them' });
-    const edges = [150_000, ...RULES.medicare.irmaa.joint.map(([above]) => above), max];
+    const edges = [150_000, ...lines, max];
     const flats = edges.slice(1).map((to, i): [number, number, number] => [edges[i], to, 2 * irmaa(to, 'joint').yearly]);
-    const now = 2 * irmaa(magi, 'joint').yearly;
-    const step = flats.findIndex(([, to]) => to >= magi && to < max);
+    const { tier, yearly } = irmaa(magi, 'joint');
+    const now = 2 * yearly;
     const plum = deep(COL.spending);
     const right = magi > 560_000;
+    const jump = tier ? flats[tier][2] - flats[tier - 1][2] : 0;
+    const walked = flats.filter(([p]) => p < far).map(([p, q, v]): [number, number, number] => [p, Math.min(q, far), v]);
     redraw(g, ...a.parts,
-      ...(known ? [
-        a.path(stepsOf(flats), COL.health, 3),
-        // What the next step would cost.
-        ...(step >= 0 ? [
-          a.path([[flats[step][1], flats[step][2]], [flats[step][1], flats[step + 1][2]]], COL.bad, 4),
-          ink(a.X(flats[step][1]) + (right ? -8 : 9), (a.Y(flats[step][2]) + a.Y(flats[step + 1][2])) / 2 + (right ? -2 : 5), `next step +${usd(flats[step + 1][2] - flats[step][2])}`, { anchor: right ? 'end' : 'start', color: deep(COL.bad), edge }),
-        ] : []),
-        a.drop(magi, now, plum),
-        a.dot(magi, now, COL.spending, 5),
-        ink(right ? a.X(magi) - (step >= 0 ? 6 : 0) : Math.max(47 + usd(now).length * 8.6, a.X(magi) - 8), a.Y(now) + (right && step >= 0 ? 21 : -10), usd(now), { as: 'title', anchor: 'end', color: plum, edge }),
-      ] : [a.drop(218_000, 15_000, plum), ink(a.X(218_000) + 8, a.Y(6_500), 'over $218,000: ?', { as: 'title', color: plum })]),
+      a.path(stepsOf(walked), COL.health, 3),
+      // The step the couple last went up, and what the dollar over it cost.
+      ...(tier ? [
+        a.path([[flats[tier][0], flats[tier - 1][2]], [flats[tier][0], flats[tier][2]]], COL.bad, 4),
+        // On the first step the jump is the whole surcharge, written at the dot.
+        ...(tier > 1 ? [ink(a.X(flats[tier][0]) - 8, (a.Y(flats[tier - 1][2]) + a.Y(flats[tier][2])) / 2 - 4, `+${usd(jump)}`, { anchor: 'end', color: deep(COL.bad), edge })] : []),
+      ] : []),
+      a.drop(magi, now, plum),
+      a.dot(magi, now, COL.spending, 5),
+      ink(right ? a.X(magi) : a.X(magi) + 9, a.Y(now) + (right ? (tier === lines.length ? 38 : 21) : tier ? 19 : -10), usd(now), { as: 'title', anchor: right ? 'end' : 'start', color: plum, edge }),
+      ...(far < 420_000 ? [soft(a.X(780_000), a.Y(12_700), 'drawn as you go', { anchor: 'end' })] : []),
       soft(LEFT, 268, `On top of the standard premium, $${RULES.medicare.partB.toFixed(2)} a month each in 2026`),
     );
-    if (!known) return;
-    const tier = irmaa(magi, 'joint').tier;
-    seen.add(tier);
-    const rows = RULES.medicare.irmaa.joint;
-    const next = rows.find(([above]) => above >= magi);
-    f.readout.textContent = (tier ? `At ${k(magi)}, tier ${tier}: ${usd(now)} a year more for the two of them. ` : `At ${k(magi)}, below the first step: no surcharge. `)
-      + (next ? `The next step is at ${k(next[0])}; a dollar over it costs ${usd(2 * 12 * (next[1] + next[2]) - now)} more.` : 'This is the top tier.');
-    if (seen.size >= 3) t.done();
+    const next = lines[tier];
+    f.readout.textContent = tier
+      ? `${k(magi)}: ${usd(now)} a year more for the two of them. The first dollar over ${usd(lines[tier - 1])} brought ${usd(jump)} of it at a stroke. `
+        + (next ? `The next line is at ${k(next)}.` : 'There are no more lines above this one.')
+      : `${k(magi)}: no surcharge. The first line is ${next - magi ? `${k(next - magi)} further on.` : 'one dollar further on.'}`;
+    if (lines.filter((v) => far > v).length >= 3) t.done();
   };
   const sM = slider('MAGI', 150_000, max, 1_000, magi, k, (v) => { magi = v; paint(); }, 'pretax');
   f.controls.append(sM.node);
-  const open = guessFirst(t, f, {
-    ask: 'A married couple on Medicare had MAGI of $218,000 two years ago. If it had been $219,000, how much more would they pay for Medicare this year?',
-    options: ['About $20', 'About $2,300', 'About $9,000'],
-    answer: 1,
-    sliders: [sM],
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });
@@ -114,9 +113,9 @@ const HORIZON = 45;
 const STOCKS = 0.6;
 const memo = new Map<string, number>();
 
-/** The highest constant real spending, work income included, that lasted every start over 45 years from $1 million, with `income` a year for the first `years`. */
-export function safeWithWork(income: number, years: number): number {
-  const key = `${income}:${years}`;
+/** The highest constant real spending, work income included, that lasted every start over 45 years from $1 million, with `income` a year for `years` years, the first of them `from` years after leaving full-time work. */
+export function safeWithWork(income: number, years: number, from = 0): number {
+  const key = `${income}:${years}:${from}`;
   const hit = memo.get(key);
   if (hit != null) return hit;
   const ss = starts(HORIZON);
@@ -124,7 +123,7 @@ export function safeWithWork(income: number, years: number): number {
   let hi = 0.15;
   for (let i = 0; i < 22; i++) {
     const mid = (lo + hi) / 2;
-    const ok = ss.every((s) => simulate({ start: s, years: HORIZON, stocks: STOCKS, rule: { kind: 'constant', rate: mid }, income: (y) => (y < years ? income : 0) }).ranOut < 0);
+    const ok = ss.every((s) => simulate({ start: s, years: HORIZON, stocks: STOCKS, rule: { kind: 'constant', rate: mid }, income: (y) => (y >= from && y < from + years ? income : 0) }).ranOut < 0);
     if (ok) lo = mid;
     else hi = mid;
   }
@@ -133,45 +132,63 @@ export function safeWithWork(income: number, years: number): number {
   return v;
 }
 
-/** What the reader should be able to work out: how much a few years of small pay raise spending for the whole of a long retirement. */
+/** How long the part-time work in the figure lasts. */
+export const STINT = 10;
+
+/** The extra spending over the whole 45 years that ten years of pay buys, as a multiple of the pay itself. */
+export const worthOfWork = (income: number, from: number): number => ((safeWithWork(income, STINT, from) - safeWithWork(0, 0)) * HORIZON) / (income * STINT);
+
+/**
+ * What the reader should be able to feel: the same pay is worth more than
+ * itself early on, because the savings it spares have decades to grow, and less
+ * than itself late on. The bars show the worst start, 1966, whose savings sank
+ * lowest 9 to 16 years in, so pay does most for it if it starts about year 8;
+ * 94 of the 108 starts did better with the pay at once.
+ * Two bars on one scale, the pay and what it buys; the reader slides the ten
+ * years of work later until the bars are level.
+ */
 export const partTimeFigure = figure(['part-time'], (_ctx, t) => {
-  const f = LOOK.frame(W, 246, 5);
+  const f = LOOK.frame(W, 262, 5);
   const g = svg('g');
   f.svg.append(g);
   let income = 20_000;
-  let years = 10;
-  const seen = new Set<string>();
+  let from = 0;
   const paint = () => {
     const none = safeWithWork(0, 0);
-    const work = safeWithWork(income, years);
-    const known = open();
-    const max = Math.max(60_000, Math.ceil(work / 20_000) * 20_000);
+    const work = safeWithWork(income, STINT, from);
+    const pay = income * STINT;
+    const times = worthOfWork(income, from);
+    const extra = pay * times;
+    const X = (y: number) => LEFT + (y / HORIZON) * (RIGHT - LEFT);
+    const wide = 300;
+    const level = LEFT + wide / 2;
     redraw(g,
-      ink(LEFT, 21, 'Spending that lasted 45 years from every start'),
-      ...rows([
-        { name: 'No work', sub: '$1 million alone, 60% in shares', color: COL.spending, slips: [{ value: none, color: COL.spending }], say: usd(none) },
-        { name: 'Part-time work', sub: `${k(income)} a year for ${years} years`, color: COL.wages, slips: [{ value: none, color: COL.spending }, { value: work - none, color: COL.wages }], say: work - none > 1 ? `${usd(work)}, ${usd(work - none)} more` : usd(work), hide: !known },
-      ], { top: 48, max, step: 52, wide: 225 }),
-      ...key(196, [[LEFT, { text: 'from savings alone', color: COL.spending, box: true }], [180, { text: 'added by the work', color: COL.wages, box: true }]]),
-      soft(LEFT, 219, 'Real dollars a year, for life. Pay counts as spending while'), soft(LEFT, 235, 'it lasts.'),
+      ink(LEFT, 21, 'Forty-five years on $1 million, ten of them working'),
+      svg('rect', { x: X(0), y: 32, width: X(HORIZON) - X(0), height: 24, fill: 'none', stroke: INK, 'stroke-width': 1 }),
+      svg('rect', { x: X(from), y: 32, width: X(STINT) - X(0), height: 24, fill: COL.wages }),
+      ink((X(from) + X(from + STINT)) / 2, 48.5, k(income), { anchor: 'middle', color: '#ffffff' }),
+      ...[0, 10, 20, 30, 40].map((y) => soft(X(y), 71, y ? `year ${y}` : 'start', { anchor: y ? 'middle' : 'start' })),
+      ink(LEFT, 98, 'Pay earned, in all'),
+      ...bar(LEFT, 105, 22, [{ value: pay, color: COL.wages }], wide / 2 / pay),
+      ink(level + 7, 121, usd(pay), { color: deep(COL.wages), edge }),
+      ink(LEFT, 148, 'Extra spending it buys, in all 45 years', { edge }),
+      ...bar(LEFT, 155, 22, [{ value: extra, color: COL.spending }], wide / 2 / pay),
+      ink(LEFT + Math.max(extra / pay, 1) * (wide / 2) + 7, 171, usd(extra), { color: deep(COL.spending), edge }),
+      rule(level, 102, level, 131, INK, '4 3', 1.4), rule(level, 152, level, 182, INK, '4 3', 1.4),
+      ink(LEFT, 215, `${usd(work)} a year for life`, { as: 'title' }),
+      soft(RIGHT, 215, `${usd(none)} with no work`, { anchor: 'end' }),
+      soft(LEFT, 237, 'Real spending that lasted 45 years from every US start,'), soft(LEFT, 252, '60% in shares. Pay counts as spending while it lasts.'),
     );
-    if (!known) return;
-    seen.add(`${income}:${years}`);
-    f.readout.textContent = work - none < 1 ? `With no pay, spending stays at what the savings alone could stand: ${usd(none)} a year.` : `Earning ${usd(income * years)} in all raises the spending that lasted every start by ${usd(work - none)} a year, for all 45 years: ${usd((work - none) * HORIZON)} more over a lifetime. `
-      + 'The pay arrives in the years when a bad sequence does the most harm.';
-    if (seen.size >= 3) t.done();
+    f.readout.textContent = `Working ${from ? `from year ${from}` : 'straight away'}, ${usd(pay)} of pay buys ${usd(extra)} of extra spending, ${times.toFixed(1)} times itself. `
+      + (times > 1.12 ? (from < 4 ? 'The savings it spares have decades left to grow.' : 'The start that sets the limit, 1966, sank lowest in years 9 to 16, so pay about then helps it most.')
+        : times >= 0.88 ? 'The bars are level: this late, the pay is worth about itself and no more.'
+          : 'It comes too late to help much: the savings it spares have less time left to grow.');
   };
-  const sI = slider('Earned a year', 0, 50_000, 5_000, income, k, (v) => { income = v; paint(); }, 'wages');
-  const sY = slider('For the first', 0, 20, 1, years, (v) => `${v} years`, (v) => { years = v; paint(); }, 'balance');
-  f.controls.append(sI.node, sY.node);
-  const open = guessFirst(t, f, {
-    ask: 'From $1 million, the highest spending that lasted 45 years from every US start was about $32,700 a year. Earning $20,000 a year for the first ten years raises it by about how much a year, for life?',
-    options: ['About $2,000', 'About $7,000', 'About $20,000'],
-    answer: 1,
-    sliders: [sI, sY],
-    after: () => paint(),
-  });
+  const check = () => { if (from > 0 && Math.abs(worthOfWork(income, from) - 1) < 0.12) t.done(); };
+  const sF = slider('Work begins', 0, 35, 1, from, (v) => (v ? `after ${v} years` : 'straight away'), (v) => { from = v; paint(); }, 'balance');
+  const sI = slider('Earned a year', 5_000, 35_000, 5_000, income, k, (v) => { income = v; paint(); }, 'wages');
+  for (const x of [sF, sI]) onStop(x, check);
+  f.controls.append(sF.node, sI.node);
   paint();
   return f.node;
 });
-

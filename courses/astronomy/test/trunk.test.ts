@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { emptyProgress } from 'didactics/progress';
 import { FIGURES } from '../src/figures';
-import { arcGain, heightGain, realPeak, speedLoss } from '../src/figures/bending';
+import { arcGain, drift, heightGain, realPeak, speedLoss } from '../src/figures/bending';
 import { dwarfRadius, electronSpeed, teaspoon } from '../src/figures/dead-stars';
 import { breakup, CRAB, DWARF, NEUTRON } from '../src/figures/pulsars';
 import { cell, madeBy, SOURCES, stagesBegun } from '../src/figures/star-stuff';
@@ -14,7 +14,7 @@ import { ageFromRate, HUBBLE_1929, TODAY } from '../src/figures/running';
 import { flicker, period, QUASAR_SIZE, S2 } from '../src/figures/quasars';
 import { glowTemp } from '../src/figures/dark-night';
 import { covered } from '../src/figures/olbers';
-import { ripplesToday, seenSpeed, totalSpeed } from '../src/figures/missing-mass';
+import { darkAt, fallenAt, plainAt, ripplesToday, seenSpeed, totalSpeed } from '../src/figures/missing-mass';
 import { brightnessVsCoasting, history } from '../src/figures/speeding';
 import { sizeAt } from '../src/figures/beginning';
 import { lifetime, starAt } from '../src/figures/clusters';
@@ -27,6 +27,12 @@ function setSlider(node: HTMLElement, n: number, value: number): void {
   const input = node.querySelectorAll('input[type=range]')[n] as HTMLInputElement;
   input.value = String(value);
   input.dispatchEvent(new Event('input'));
+}
+
+/** Set a slider and let go of it, as a figure that counts only where the reader stops needs. */
+function stopAt(node: HTMLElement, n: number, value: number): void {
+  setSlider(node, n, value);
+  node.querySelectorAll('input[type=range]')[n].dispatchEvent(new Event('change'));
 }
 
 const click = (node: HTMLElement, text: string) => {
@@ -75,8 +81,10 @@ describe('trunk lessons', () => {
     expect(survivors(0.995, false)).toBeLessThan(40);
     expect(Math.abs(survivors(0.995, true) - SEA) / SEA).toBeLessThan(0.08);
     const c = FIGURES['light-clock'](context(), 'clock');
-    guess(c.node, 'About half as fast');
-    setSlider(c.node, 0, 0.87);
+    setSlider(c.node, 0, 0.5);
+    expect(c.node.textContent).toContain('only beginning to part');
+    stopAt(c.node, 0, 0.87);
+    expect(c.node.textContent).toContain('half as often');
     await expect(c.done).resolves.toBeUndefined();
     const m = FIGURES['muon-rain'](context(), 'count');
     click(m.node, 'Moving clocks slow');
@@ -95,9 +103,18 @@ describe('trunk lessons', () => {
     setSlider(b.node, 0, 4.9);
     await expect(b.done).resolves.toBeUndefined();
     const g = FIGURES.gps(context(), 'gps');
-    guess(g.node, 'About ten kilometres');
-    setSlider(g.node, 0, 20200);
-    setSlider(g.node, 1, 3.87);
+    // Uncorrected, 11 km a day; and height matters more than speed, the other way.
+    expect(drift(24, { height: true, speed: true }) / 1000).toBeCloseTo(11.5, 0);
+    expect(drift(24, { height: true, speed: false })).toBeGreaterThan(-5 * drift(24, { height: false, speed: true }));
+    setSlider(g.node, 0, 1000);
+    expect(g.node.textContent).toContain('The distance ends at you');
+    click(g.node, 'Correct for height');
+    click(g.node, 'Correct for speed');
+    expect(g.node.textContent).toContain('another town');
+    click(g.node, 'Correct for height');
+    click(g.node, 'Correct for speed');
+    click(g.node, 'Correct for height');
+    expect(g.node.textContent).toContain('Height matters more');
     await expect(g.done).resolves.toBeUndefined();
   });
 
@@ -183,8 +200,11 @@ describe('trunk lessons', () => {
     setSlider(q.node, 0, Math.log10(QUASAR_SIZE));
     await expect(q.done).resolves.toBeUndefined();
     const s2 = FIGURES.s2(context(), 'mass');
-    guess(s2.node, 'A few million Suns');
-    setSlider(s2.node, 0, 4.3);
+    // The slider runs on a log scale from 0.1 to 100 million Suns, in thousandths.
+    stopAt(s2.node, 0, 900);
+    expect(s2.node.textContent).toContain('too hard');
+    stopAt(s2.node, 0, 544);
+    expect(s2.node.textContent).toContain('come home together');
     await expect(s2.done).resolves.toBeUndefined();
   });
 
@@ -203,6 +223,19 @@ describe('trunk lessons', () => {
     await expect(a.done).resolves.toBeUndefined();
   });
 
+  it('the ripples figure says why the wrong patch is wrong, and is not finished by it', async () => {
+    const p = FIGURES.ripples(context(), 'galaxies');
+    let met = false;
+    void p.done!.then(() => (met = true));
+    setSlider(p.node, 0, 1000);
+    click(p.node, 'Left');
+    await new Promise((r) => setTimeout(r, 0));
+    expect(p.node.textContent).toContain('Not that one');
+    expect(met).toBe(false);
+    click(p.node, 'Right');
+    await expect(p.done).resolves.toBeUndefined();
+  });
+
   it('lesson 23: seen mass gives a falling curve, a halo flattens it, and ripples need dark matter', async () => {
     expect(seenSpeed(100)).toBeLessThan(seenSpeed(13) * 0.6);
     expect(Math.abs(totalSpeed(100, 1) - totalSpeed(20, 1))).toBeLessThan(30);
@@ -213,8 +246,16 @@ describe('trunk lessons', () => {
     setSlider(r.node, 0, 1);
     await expect(r.done).resolves.toBeUndefined();
     const p = FIGURES.ripples(context(), 'galaxies');
-    guess(p.node, 'No: they would be only about 1% denser today');
-    setSlider(p.node, 0, 0.84);
+    expect(plainAt(13.8e9)).toBeCloseTo(0.011, 3);
+    expect(darkAt(13.8e9)).toBeGreaterThan(1);
+    // Dark matter had its head start by the afterglow; ordinary matter falls in afterward and catches up.
+    expect(darkAt(380000)).toBeGreaterThan(50 * plainAt(380000));
+    expect(fallenAt(13.8e9) / darkAt(13.8e9)).toBeGreaterThan(0.99);
+    // Too early to tell; then the wrong patch; then the right one, today.
+    click(p.node, 'Right');
+    expect(p.node.textContent).toContain('too early');
+    setSlider(p.node, 0, 1000);
+    expect(p.node.textContent).toContain('five-sixths of it dark');
     await expect(p.done).resolves.toBeUndefined();
   });
 

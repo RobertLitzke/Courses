@@ -23,13 +23,21 @@ describe('S1 cedar', () => {
     expect(waterTable(30, 0.5)).toBeGreaterThan(15);
   });
 
+  it('before the guess the seep figure draws the higher water, but not the answer', () => {
+    const words = FIGURES['cedar-seep'](context(), 'double').node.textContent ?? '';
+    expect(words).toMatch(/dashed line, twice as high/);
+    const feet = FIGURES['cedar-seep'](context('imperial'), 'double').node.textContent ?? '';
+    expect(feet).toMatch(/65 ft.*130 ft|130 ft.*65 ft/s);
+    expect(words).not.toMatch(/4×|steeper slope/);
+  });
+
   it('the seep figure is done once the reservoir is raised to 40 m after the guess', async () => {
     for (const units of ['metric', 'imperial'] as const) {
       const f = FIGURES['cedar-seep'](context(units), 'double');
-      guess(f.node, 'About four times as much');
+      guess(f.node, 'It far more than doubles');
       setSlider(f.node, 0, 40);
       await expect(f.done).resolves.toBeUndefined();
-      expect(f.node.querySelector('.fig-readout')?.textContent).toMatch(/squared/);
+      expect(f.node.querySelector('.fig-readout')?.textContent).toMatch(/4 times what .* a taller wet face, and a steeper slope/);
     }
   });
 });

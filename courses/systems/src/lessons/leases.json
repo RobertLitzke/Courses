@@ -39,18 +39,18 @@
         },
         {
           "type": "text",
-          "text": "The database does not maintain its speed. As we saw in lesson 2, queueing latency grows without bound as a server nears 100% utilisation. Suppose the database can execute 100 concurrent queries at full speed, giving a throughput of 2,000 queries a second. Given more than 100 concurrent queries, it shares its CPU time evenly among them, so with 1,000 queries in flight each runs at a tenth of its normal speed, a scheduling model called **processor sharing**.[^ps] The herd generates 20,000 queries a second. The first query, whose completion will refill the cache and end the herd, now shares the database with hundreds and then thousands of duplicate queries, and every query slows down as more arrive. Higher database latency extends the cache miss window, and a longer miss window allows more duplicate queries to arrive. Make a guess before you run the simulation."
+          "text": "The database does not maintain its speed. As we saw in lesson 2, queueing latency grows without bound as a server nears 100% utilisation. Suppose the database can execute 100 concurrent queries at full speed, giving a throughput of 2,000 queries a second. Given more than 100 concurrent queries, it shares its CPU time evenly among them, so with 1,000 queries in flight each runs at a tenth of its normal speed, a scheduling model called **processor sharing**.[^ps] The herd generates 20,000 queries a second. The first query, whose completion will refill the cache and end the herd, now has to share the database with every duplicate that joins it. The figure stops the clock 50 ms after the key expires, when a quiet database would have answered. Decide how it goes on before you let it run."
         },
         {
           "type": "interactive_diagram",
           "id": "leases-herd",
           "caption": "A hot key expires. The database model shares its CPU time among concurrent queries, so a large herd increases the latency of the query that would refill the cache. Illustrative numbers.",
-          "task": "Guess, then turn leases on and play the two seconds through",
+          "task": "Say what the crowd does next, then turn leases on and play it through",
           "goal": "calm"
         },
         {
           "type": "text",
-          "text": "At 2,000 reads a second the herd reaches 100 queries and the key is back in the cache in 50 ms. At 4,000 reads a second it reaches about 270 queries and takes 70 ms. At 10,000 reads a second it reaches several thousand queries and takes over 500 ms. At 20,000 reads a second the first query takes about 40 seconds to finish, and in that time the herd grows to hundreds of thousands of queries. The system tips from normal operation into overload across a tenfold increase in read throughput, and the threshold is the point where the rate of cache misses exceeds the database's maximum throughput."
+          "text": "The crowd keeps itself going. Every query that joins slows the one that would refill the cache, the key stays missing for longer, and more queries join. Whether this happens depends on how fast readers arrive. At 2,000 reads a second the herd reaches 100 queries and the key is back in the cache in 50 ms. At 4,000 reads a second it reaches about 270 queries and takes 70 ms. At 10,000 reads a second it reaches several thousand queries and takes over 500 ms. At 20,000 reads a second the first query takes about 45 seconds to finish, and in that time the herd grows to hundreds of thousands of queries. The system tips from normal operation into overload across a tenfold increase in read throughput, and the threshold is the point where the rate of cache misses exceeds the database's maximum throughput."
         },
         {
           "type": "text",

@@ -204,14 +204,14 @@
         {
           "type": "interactive_diagram",
           "id": "cedar-seep",
-          "caption": "A model of the moraine, in section: the reservoir on the left, the gravel bank, and springs where the water comes out at the foot of the far side. One slider sets how high the reservoir stands against the bank, the other what the bank is made of. The flow is figured for a bank 1.5 km thick from reservoir to springs and 3 km long along the shore; the real moraine's size and makeup are only roughly known.",
-          "task": "Guess how much more seeps through, then raise the reservoir from 20 m to 40 m",
+          "caption": "A model of the moraine, in section: the reservoir on the left, the gravel bank, and springs where the water comes out at the foot of the far side. One slider sets how high the reservoir stands against the bank, the other what the bank is made of. Each box in the square is as much as seeps through at the starting level. The flow is figured for a bank 1.5 km thick from reservoir to springs and 3 km long along the shore; the real moraine's size and makeup are only roughly known.",
+          "task": "Judge what twice the height does to the seepage, then raise the reservoir to see",
           "goal": "double",
           "aspect_ratio": 1.7
         },
         {
           "type": "text",
-          "text": "The answer surprises most people. Picture the bank in the figure, with the reservoir against one face and the springs at the foot of the other. The push is how far the water table drops between the two, over the width of the bank; with the springs at the bottom, that drop is just the depth of the reservoir, so twice the depth means twice the push. The water flows through the soaked gravel below the water table, and on the reservoir side that soaked layer is as thick as the water is deep, so twice the depth also means twice the area to flow through. Darcy's law multiplies the two: twice times twice is four times as much seepage.[^dupuit] A test of the reservoir at a low level could look reassuring and still say little about the reservoir full. The other slider changes the ground: each step toward coarser gravel multiplies the seepage by ten or more."
+          "text": "Twice the depth, four times the seepage: the two sides of the square in the figure say why. The push is how far the water table drops between the two, over the width of the bank; with the springs at the bottom, that drop is just the depth of the reservoir, so twice the depth means twice the push. The water flows through the soaked gravel below the water table, and on the reservoir side that soaked layer is as thick as the water is deep, so twice the depth also means twice the area to flow through. Darcy's law multiplies the two: twice times twice is four times as much seepage.[^dupuit] A test of the reservoir at a low level could look reassuring and still say little about the reservoir full. The other slider changes the ground: each step toward coarser gravel multiplies the seepage by ten or more."
         },
         {
           "type": "text",
@@ -366,7 +366,7 @@
     "dupuit": {
       "kind": "technical",
       "title": "Dupuit's rule",
-      "text": "The French engineer Jules Dupuit worked out in 1863 how water flows through a level bed of gravel with the water table as its top. With springs at the foot of the far side, the flow goes as the square of the water's depth at the high side. The figure uses his rule."
+      "text": "The French engineer Jules Dupuit worked out in 1863 how water flows through a level bed of gravel with the water table as its top. With springs at the foot of the far side, the flow goes as the square of the water's depth at the high side. The figure uses his rule. If the gravel went on far below the springs, much of it would be soaked already, and doubling the water's height would come nearer to doubling the flow."
     },
     "moncton": {
       "kind": "digression",

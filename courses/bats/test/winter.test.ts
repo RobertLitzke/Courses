@@ -54,14 +54,16 @@ describe('lesson 7: the winter fat budget', () => {
 
   it('the fat figure is done once a bat with white-nose runs out', async () => {
     const f = FIGURES['fat-budget'](context(), 'starve');
-    guess(f.node, 'In February');
+    guess(f.node, 'The short wakings');
+    expect(f.node.textContent).toContain('Your guess was right');
     click(f.node, 'White-nose');
+    setSlider(f.node, 0, 190);
     await expect(f.done).resolves.toBeUndefined();
   });
 
   it('the fat figure is not done for a healthy bat', async () => {
     const f = FIGURES['fat-budget'](context(), 'starve');
-    guess(f.node, 'It lasts until spring');
+    guess(f.node, 'The long torpor');
     setSlider(f.node, 1, 3);
     let done = false;
     void f.done!.then(() => (done = true));
@@ -71,7 +73,11 @@ describe('lesson 7: the winter fat budget', () => {
 
   it('the scale guess and the spread timeline build from the lesson', async () => {
     const s = FIGURES['scale-guess'](context(), 'guess', own('scale-guess'));
-    guess(s.node, '108 mg of fat');
+    for (const stretch of ['A day in torpor', 'A week in torpor', 'A month in torpor', 'One waking, a few hours']) {
+      [...s.node.querySelectorAll('button')].find((b) => b.textContent!.includes(stretch))!.click();
+    }
+    click(s.node, 'Show the bars');
+    expect(s.node.textContent).toContain('One waking outweighs the whole month');
     await expect(s.done).resolves.toBeUndefined();
     const tl = FIGURES['timeline-live'](context(), 'end', own('timeline-live'));
     expect(tl.node.textContent).toBeTruthy();

@@ -185,7 +185,7 @@
           "id": "scale-guess",
           "caption": "How often NFL offenses passed in 2024, by down and yards to go. Sacks and scrambles count as passes; plays with the game already decided (one team's chance of winning above 90 percent) are left out. Source: nflverse play-by-play, regular season.",
           "goal": "guess",
-          "task": "Guess first and ten first",
+          "task": "Judge first and ten against the other downs",
           "options": {
             "title": "Share of plays that were passes, NFL 2024",
             "unit": "%",
@@ -224,13 +224,24 @@
             ],
             "guess": {
               "item": 0,
-              "ask": "On first and ten, what share of plays were passes?",
+              "ask": "First and ten: a long way to go, but two or three more tries to get there. What do offenses call?",
               "options": [
-                34,
-                49,
-                66
-              ]
-            }
+                "Mostly runs, as on 2nd and short",
+                "About as many runs as passes",
+                "Mostly passes, as on 3rd and long"
+              ],
+              "answer": 1,
+              "why": [
+                "Nothing forces a run with ten yards to go, and a defense that expected one could crowd the line.",
+                "Neither play is forced, so an offense mixes them, and the defense has to respect both.",
+                "Nothing forces a pass with tries in hand, and a defense that expected one could rush the quarterback."
+              ],
+              "mark": {
+                "value": 50,
+                "label": "half"
+              }
+            },
+            "max": 100
           }
         },
         {

@@ -56,12 +56,20 @@ describe('F2 creek maths', () => {
 
 describe('F2 figures reach their goals', () => {
   it('section: guess, then the storm', async () => {
-    const done = await reach('gauge-section', 'storm', (n) => { guess(n, 'About two thirds'); setSlider(n, 1, 20); setSlider(n, 2, 8); });
+    const done = await reach('gauge-section', 'storm', (n) => { guess(n, 'The middle third'); setSlider(n, 1, 20); setSlider(n, 2, 8); });
     expect(done()).toBe(true);
   });
 
+  it('rating: only low measurements show before the guess, so the answer cannot be read off', () => {
+    const n = FIGURES['gauge-rating'](context(), 'rating').node;
+    const dots = () => n.querySelectorAll('svg circle').length;
+    const before = dots();
+    guess(n, 'It goes up many times over');
+    expect(dots()).toBeGreaterThan(before + 5);
+  });
+
   it('rating: guess, 8 ft, and the shifted curve', async () => {
-    const done = await reach('gauge-rating', 'rating', (n) => { guess(n, 'About eight times'); setSlider(n, 0, 8.5); click(n, 'After a flood: gravel bar built up'); });
+    const done = await reach('gauge-rating', 'rating', (n) => { guess(n, 'It goes up many times over'); setSlider(n, 0, 8.5); click(n, 'After a flood: gravel bar built up'); });
     expect(done()).toBe(true);
   });
 

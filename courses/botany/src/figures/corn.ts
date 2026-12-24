@@ -1,8 +1,10 @@
 // Lesson C2, Corn has no wild ancestor: teosinte turned into maize one trait
-// at a time, each change set by one or a few genes.
+// at a time, each change set by one or a few genes. First the field that told
+// Beadle how many.
 
 import { svg } from 'didactics/dom';
 import { redraw, type P } from 'didactics/draw';
+import { makeRng } from 'didactics/rng';
 import { words } from '../../../../models/diagram-art/src/type';
 import { COL, figure, guessFirst, toggles } from './kit';
 import { cell, INK, LOOK } from './look';
@@ -90,7 +92,44 @@ function ear(naked: boolean, stays: boolean, rows: boolean): SVGElement[] {
   return out;
 }
 
-/** What the reader should work out: a few changes, each to one part of the plant, are enough to make maize out of a grass nobody would take for it. */
+/** Beadle's field: he counted about one grandchild in this many like each grandparent. */
+export const FIELD = 500;
+
+/** Five hundred grandchildren of the cross, small. All but two are something in between. */
+function field(): SVGElement[] {
+  const rng = makeRng(11);
+  const [cols, x0, y0, dx, dy] = [25, 22, 62, 14.8, 10.7];
+  const [maize, wild] = [6 * cols + 17, 14 * cols + 6];
+  const at = (k: number): P => [x0 + (k % cols) * dx, y0 + Math.floor(k / cols) * dy];
+  let green = '';
+  for (let k = 0; k < FIELD; k++) {
+    if (k === maize || k === wild) continue;
+    const [x, y] = at(k);
+    // Two or three stems, none of them as tall as maize or as many as teosinte's.
+    const n = 2 + Math.floor(rng() * 2);
+    for (let i = 0; i < n; i++) green += `M${x.toFixed(1)},${(y + 4).toFixed(1)}l${((i - (n - 1) / 2) * 3.4).toFixed(1)},${(-5 - rng() * 2.5).toFixed(1)}`;
+  }
+  const [mx, my] = at(maize);
+  const [wx, wy] = at(wild);
+  const ring = (x: number, y: number) => svg('circle', { cx: x, cy: y - 2, r: 15, fill: LOOK.paper[0], stroke: INK, 'stroke-width': 1.6 });
+  return [
+    svg('path', { d: green, stroke: COL.leaf, 'stroke-width': 1.3, 'stroke-linecap': 'round', fill: 'none', opacity: 0.75 }),
+    ring(mx, my), ring(wx, wy),
+    // Maize: one stalk, one big ear. Teosinte: a bush of thin stems.
+    svg('path', { d: `M${mx},${my + 9}V${my - 13}M${mx},${my + 3}q-6,-6 -8,-2M${mx},${my - 3}q-6,-6 -8,-2`, stroke: COL.leaf, 'stroke-width': 2, 'stroke-linecap': 'round', fill: 'none' }),
+    svg('ellipse', { cx: mx + 4, cy: my - 1, rx: 2.8, ry: 6, fill: GOLD, stroke: INK, 'stroke-width': 0.8, transform: `rotate(14 ${mx + 4} ${my - 1})` }),
+    svg('path', { d: [-9, -6, -3, 0, 3, 6, 9].map((d) => `M${wx},${wy + 9}q${d * 0.3},-10 ${d},${-17 + Math.abs(d) * 0.5}`).join(''), stroke: COL.leaf, 'stroke-width': 1.5, 'stroke-linecap': 'round', fill: 'none' }),
+    LOOK.ink(mx + 20, my + 2, 'like maize', { edge: LOOK.paper[0] }), LOOK.ink(wx + 20, wy + 2, 'like teosinte', { edge: LOOK.paper[0] }),
+  ];
+}
+
+/**
+ * What the reader should be able to judge: how rarely a grandchild takes after
+ * one grandparent all through tells how many genes set the two apart. One gene
+ * would send back a quarter of the field and hundreds would send back none; a
+ * rare plant or two means a handful. Then a few changes, each to one part of
+ * the plant, make maize out of a grass nobody would take for it.
+ */
 export const cornFigure = figure(['maize'], (_ctx, t) => {
   const f = LOOK.frame(W, 300, 4);
   const g = svg('g');
@@ -99,9 +138,15 @@ export const cornFigure = figure(['maize'], (_ctx, t) => {
   let on = [false, false, false, false];
   let last = -1;
   const paint = () => {
-    const shown = open();
-    const [stalk, naked, stays, rows] = shown ? on : [false, false, false, false];
-    const n = [stalk, naked, stays, rows].filter(Boolean).length;
+    if (!open()) {
+      redraw(g,
+        words(12, 24, `${FIELD} grandchildren`, { as: 'title', color: INK, edge: 'none' }), soft(12, 42, 'of one maize plant crossed with one teosinte'),
+        ...field(),
+        soft(12, 290, 'as often as Beadle found them; every other plant is a mixture'));
+      return;
+    }
+    const [stalk, naked, stays, rows] = on;
+    const n = on.filter(Boolean).length;
     redraw(g,
       ...plant(stalk, rows), ...ear(naked, stays, rows),
       words(12, 24, n === 4 ? 'Maize' : n ? 'Part way' : 'Teosinte', { as: 'title', color: INK, edge: 'none' }), ink(388, 22, 'One ear, close up', { anchor: 'end' }),
@@ -109,19 +154,23 @@ export const cornFigure = figure(['maize'], (_ctx, t) => {
       ink(296, 262, `${naked ? 'bare kernels' : 'kernels in stony cases'}`, { anchor: 'middle' }), soft(296, 278, `${rows ? 'many rows' : 'one row a side'}${stays ? ', stays whole' : ', falls apart'}`, { anchor: 'middle' }),
       soft(388, 294, 'not to scale', { anchor: 'end' }),
     );
-    if (!shown) return;
     f.readout.textContent = last < 0
-      ? 'Teosinte: a bushy grass with many small ears, each a single row of five to twelve hard-cased kernels that fall apart when ripe. Turn on the changes one at a time.'
+      ? 'Beadle put it at four or five genes. This is teosinte: a bushy grass whose small ears, one row of hard-cased kernels each, fall apart when ripe. Turn on the changes one at a time.'
       : on[last] ? `${TRAITS[last].says}` : `Back to the teosinte form of this trait.`;
     if (on.every(Boolean)) t.done();
   };
   const sw = toggles(TRAITS.map((x) => x.name), on, (s) => { last = s.findIndex((v, i) => v !== on[i]); on = s; paint(); });
   f.controls.append(sw.node);
   const open = guessFirst(t, f, {
-    ask: 'Teosinte looks nothing like maize. When George Beadle crossed the two and grew thousands of their grandchildren, how many genes did he estimate made most of the difference?',
-    options: ['Four or five', 'Hundreds', 'Just one'],
+    ask: 'Two plants in this field of 500 look just like a grandparent. How many genes, then, make most of the difference between maize and teosinte?',
+    version: 2,
+    options: ['A handful', 'Hundreds', 'Just one'],
     answer: 0,
-    reveal: 'done',
+    why: [
+      'A plant looks like maize all through only if it drew the maize form of every gene. With a handful to draw, that is rare but it happens.',
+      'With hundreds of genes to draw, no plant in the field would get them all, and none would look like a grandparent.',
+      'With one gene, a quarter of the field would look like maize, just as a quarter of Mendel’s pea grandchildren were short.',
+    ],
     sliders: [],
     buttons: sw.buttons,
     after: () => paint(),

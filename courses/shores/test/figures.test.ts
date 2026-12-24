@@ -76,6 +76,15 @@ describe('figures', () => {
     await expect(lift.done).resolves.toBeUndefined();
   });
 
+  it('marsh: a guess kept from the old question is not taken for an answer to this one', async () => {
+    for (const kept of [0, 2]) {
+      const f = FIGURES.marsh({ ...context(), memo: { kept, keep: () => {}, restored: false } } as never, 'compare');
+      await new Promise((ok) => setTimeout(ok));
+      expect(f.node.textContent).toContain('When will the mud pile up fastest?');
+      expect(f.node.textContent).not.toContain('Your guess was');
+    }
+  });
+
   it('lesson 3: glacial silt rebuilds a 2 m drop in about the 17 years of Portage, a clear bay takes a century', async () => {
     const low = yearsTo(LOW_MARSH, 2, GLACIAL);
     const high = yearsTo(HIGH_MARSH, 2, GLACIAL);
@@ -83,11 +92,12 @@ describe('figures', () => {
     expect(high).toBeLessThan(20);
     expect(yearsTo(HIGH_MARSH, 1, CLEAR)).toBeGreaterThan(60);
     const marsh = FIGURES.marsh(context(), 'compare');
-    guess(marsh.node, 'Within about 20 years');
-    setSlider(marsh.node, 2, 60);
-    expect(marsh.node.textContent).toMatch(/high marsh returns in year/);
-    setSlider(marsh.node, 1, CLEAR);
-    setSlider(marsh.node, 2, 60);
+    guess(marsh.node, 'At first, while it lies deep');
+    expect(marsh.node.textContent).toContain('Your guess was right');
+    setSlider(marsh.node, 1, 60);
+    expect(marsh.node.textContent).toMatch(/High marsh returned in year/);
+    setSlider(marsh.node, 0, 1);
+    setSlider(marsh.node, 1, 60);
     await expect(marsh.done).resolves.toBeUndefined();
   });
 

@@ -4,7 +4,7 @@ import { isDiagram } from 'didactics/blocks';
 import { FIGURES } from '../src/figures';
 import { cover, gift, hoursAt, STARVE_GRAMS, survival, weightAt, year } from '../src/figures/diets';
 import { WRITTEN } from '../src/lessons';
-import { click, context, guess, setSlider } from './helpers';
+import { click, context, setSlider } from './helpers';
 
 /** A block's options from this lesson (other lessons may use the same live chart). */
 const ownOptions = (id: string) => {
@@ -53,9 +53,12 @@ describe('lesson 9, Blood, nectar and fruit', () => {
     expect(cover(210, 20, { ...birds, tree: true })).toBeGreaterThan(cover(210, 20, birds));
   });
 
-  it('the sharing figure: guess, then pay back with cheats for a year', async () => {
+  it('the sharing figure: two roosts, then pay back with cheats for a year', async () => {
     const f = FIGURES['vampire-share'](context(), 'cheats');
-    guess(f.node, 'Fewer than one in five');
+    setSlider(f.node, 0, 365);
+    // The roost that never shares ends the year far smaller.
+    expect(f.node.textContent).toMatch(/7 of 30 alive without sharing, 30 with it/);
+    setSlider(f.node, 0, 0);
     click(f.node, 'Pay back');
     click(f.node, 'Add six cheats');
     setSlider(f.node, 0, 365);

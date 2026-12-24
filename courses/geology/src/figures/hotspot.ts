@@ -7,7 +7,7 @@ import { line, redraw, type P } from 'didactics/draw';
 import { cellSize, fromCell, hillshade, loadRelief, mapView, reliefFor, type Relief } from 'didactics/maps';
 import { asset } from '../asset';
 import { axes } from '../../../../models/diagram-art/src/axes';
-import { COL, figure, frame, guessFirst, player, slider } from './kit';
+import { COL, figure, frame, player, slider } from './kit';
 import { INK, LOOK } from './look';
 import { arrow, tuck } from './pieces';
 
@@ -65,8 +65,13 @@ function alongChain(km: number): P {
 /** The bend, million years ago. */
 const BEND = 47;
 
-// What it is for: working out how fast the plate moves from the ages and
-// distances of its volcanoes. The map shows it as places, the chart as a slope.
+/** A speed the reader has met, for a plate going `cm` centimeters a year. */
+const asFast = (cm: number) => (cm < 3 ? 'slower than your fingernails grow' : cm <= 5 ? 'as fast as your fingernails grow' : cm < 7.5 ? 'faster than your fingernails grow' : cm < 12 ? 'faster than your fingernails grow and slower than your hair' : cm <= 17 ? 'as fast as your hair grows' : 'faster than your hair grows');
+
+// What it is for: feeling how slowly a plate moves, and that the islands still
+// record it. The reader sets the speed until the model's volcanoes land on the
+// dated ones; the speed is told as something that grows on the reader, then in
+// centimeters. The map shows it as places, the chart as a slope.
 export const plumeFigure = figure(['speed'], (_ctx, t) => {
   const H = 344;
   const f = LOOK.frame(W, H, 5);
@@ -135,22 +140,15 @@ export const plumeFigure = figure(['speed'], (_ctx, t) => {
     redraw(g, ...parts);
     const kauai = distance(CHAIN[5]);
     const ok = cm >= 8 && cm <= 10.5;
-    f.readout.textContent = `At ${cm.toFixed(1)} cm a year, a volcano built over the plume moves ${Math.round(cm * 10)} km in a million years, which makes Kauaʻi ${(kauai / (cm * 10)).toFixed(1)} million years old (measured: 5.1). ${ok ? 'The dots fit as far as Midway. Past the bend they overshoot, because before 47 million years ago the plume itself was drifting south.' : cm < 8 ? 'Too slow: each red dot falls short of the volcano of its age, so the model’s islands are too old for their distance.' : 'Too fast: each red dot runs past the volcano of its age, so the model’s islands are too young for their distance.'}`;
-    if (ok && t.goal === 'speed') t.done();
+    f.readout.textContent = ok
+      ? `It fits as far as Midway, at ${cm.toFixed(1)} cm a year: ${asFast(cm)}. A snail covers that in a minute or two. Past the bend the dots overshoot, because until 47 million years ago the plume itself drifted south.`
+      : `A plate moving ${asFast(cm)} is too ${cm < 8 ? 'slow' : 'fast'}. Each red dot ${cm < 8 ? 'falls short of' : 'runs past'} the volcano of its age, and Kauaʻi would be ${(kauai / (cm * 10)).toFixed(kauai / (cm * 10) < 10 ? 1 : 0)} million years old, not 5.1. ${cm < 8 ? 'Speed it up' : 'Slow it down'} until the lines between them vanish.`;
   };
   const sp = slider('Plate speed', 1, 20, 0.1, cm, (v) => `${v.toFixed(1)} cm a year`, (v) => { cm = v; paint(); }, 'heat');
+  // It counts where the reader stops, not as they pass it.
+  sp.input.addEventListener('change', () => { if (cm >= 8 && cm <= 10.5 && t.goal === 'speed') t.done(); });
   f.controls.append(sp.node);
   paint();
-  guessFirst(t, f, {
-    ask: 'Kauaʻi is about 540 km from Kīlauea along the chain and about 5 million years old. How fast must the Pacific plate be moving? Guess first.',
-    options: ['About 1 mm a year', 'About 10 cm a year', 'About 10 m a year'],
-    answer: 1, reveal: 'done',
-    sliders: [sp],
-    after: (guess) => {
-      paint();
-      f.readout.textContent = `You guessed ${['about 1 mm a year', 'about 10 cm a year', 'about 10 m a year'][guess]}. Set the plate’s speed so the model’s volcanoes (red dots) land on the real ones (circles).`;
-    },
-  });
   return f.node;
 });
 

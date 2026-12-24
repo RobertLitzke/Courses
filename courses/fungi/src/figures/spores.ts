@@ -6,7 +6,7 @@ import { svg } from 'didactics/dom';
 import { arrow, line, redraw } from 'didactics/draw';
 import { span } from '../../../../models/diagram-art/src/type';
 import { drop, floor, notes, spore } from './pieces';
-import { COL, figure, guessFirst, slider } from './kit';
+import { COL, figure, slider } from './kit';
 import { INK, LOOK, mushroom, stipple } from './look';
 
 const W = 400;
@@ -114,8 +114,12 @@ export function escape(deg: number): number {
   return (clear(GILL.shot) + clear(GILL.gap - GILL.shot)) / 2;
 }
 
+// What the reader should be able to feel: how little it takes. Gills are such
+// deep, narrow slots that a lean nobody would notice on the mushroom already
+// drops most of its spores onto a gill. The reader tilts the cap and watches
+// both: the slot, magnified, and the whole mushroom at the same angle.
 export const gillFigure = figure(['tilt'], (_ctx, t) => {
-  const f = LOOK.frame(W, 234, 4);
+  const f = LOOK.frame(W, 246, 4);
   const g = svg('g');
   f.svg.append(g);
   let tilt = 0;
@@ -161,26 +165,22 @@ export const gillFigure = figure(['tilt'], (_ctx, t) => {
       LOOK.ink(388, 74, `${Math.round(share * 100)}%`, { as: 'figure', anchor: 'end' }),
       LOOK.ink(388, 91, 'fall clear', { anchor: 'end' }),
       LOOK.soft(388, 31, `tilt ${tilt}°`, { anchor: 'end' }),
-      ...(tilt ? [] : notes(388, 122, ['two gills, edge on,', 'stretched sideways'], { anchor: 'end' })),
-      LOOK.soft(388, 227, `each shot ${GILL.shot} mm off its gill`, { anchor: 'end', edge: LOOK.paper[1] }),
+      // The whole mushroom at the same angle, beside one standing straight.
+      mushroom(334, 196, 76, { lean: tilt }),
+      svg('path', { d: 'M334,194 V106', stroke: INK.ink, 'stroke-width': 1.2, 'stroke-dasharray': '3 4' }),
+      svg('path', { d: 'M296,197 H372', stroke: COL.wood, 'stroke-width': 1.5 }),
+      LOOK.ink(388, 213, 'the same tilt', { anchor: 'end' }),
+      LOOK.soft(388, 238, `two gills, edge on, stretched sideways; each spore shot ${GILL.shot} mm`, { anchor: 'end' }),
     );
-    if (!open()) return;
     f.readout.textContent = tilt === 0
-      ? 'Hanging straight, every spore shot into the gap falls clear and drops out below the cap.'
+      ? 'Hanging straight, every spore shot into the gap falls clear below the cap. Lean the mushroom until most of them land on a gill instead.'
       : share > 0.5
-        ? `At ${tilt}° the gills lean into the falling spores. Those shot from the overhanging face land back on their own gill: ${Math.round(share * 100)}% still fall clear.`
-        : `At ${tilt}° most spores land on a gill: only ${Math.round(share * 100)}% fall clear. A mushroom knocked over bends its stem upward within hours to bring its gills back to vertical.`;
-    if (tilt >= 4 && share < 0.5) t.done();
+        ? `The gills now lean into the falling spores, and those shot from the overhanging face land back on their own gill. ${Math.round(share * 100)}% still fall clear.`
+        : `${tilt <= 6 ? `Only ${tilt}°, a lean you would hardly notice on the mushroom, and` : `At ${tilt}°`} most of the spores land on a gill: ${Math.round(share * 100)}% fall clear. The slot is so deep and narrow that a small tilt closes it.`;
+    if (share < 0.5) t.done();
   };
-  const ts = slider('Tilt of the cap', 0, 20, 1, tilt, (v) => `${v}°`, (v) => { tilt = v; paint(); }, 'cap');
+  const ts = slider('Tilt of the cap', 0, 12, 1, tilt, (v) => `${v}°`, (v) => { tilt = v; paint(); }, 'cap');
   f.controls.append(ts.node);
-  const open = guessFirst(t, f, {
-    ask: 'Gills are about 8 mm deep with gaps under a millimeter wide. How far can a cap tilt before most of its spores hit a gill?',
-    options: ['A few degrees', 'About 20 degrees', 'About 45 degrees'],
-    answer: 0,
-    sliders: [ts],
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });

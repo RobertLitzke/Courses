@@ -92,8 +92,8 @@
    "purpose": "Work out how the number of tiles grows, four times at each zoom, and why the deepest zooms are nearly all of them.",
    "now": "The count climbs on a chart with a real scale, hidden until the guess is in. Before, the chart gave the answer away.",
    "states": [
-    "click('About 69 billion');click('Lock it in');set(0,18);await wait(300)",
-    "click('About 69 billion');click('Lock it in');set(0,5);await wait(300)"
+    "set(0,4);await wait(500)",
+    "click('A city');click('Lock it in');set(0,18);await wait(500)"
    ]
   },
   {
@@ -306,9 +306,9 @@
    "purpose": "Work out why one shared queue makes every fetcher wait on the big site, and why a queue for each host does not.",
    "now": "Every fetcher is a square, blue at work or amber waiting, so the 198 idle ones are seen at once. Two bars compare the big site with the polite rate.",
    "states": [
-    "click('About 5');click('Lock it in');await wait(300)",
-    "click('About 5');click('Lock it in');click('A queue per host')",
-    "click('About 5');click('Lock it in');click('One queue, impolite')"
+    "click('Standing in line at the big site');click('Lock it in');await wait(2500)",
+    "click('Standing in line at the big site');click('Lock it in');await wait(14000)",
+    "click('Standing in line at the big site');click('Lock it in');click('A queue per host');await wait(3000)"
    ]
   },
   {

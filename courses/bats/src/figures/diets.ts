@@ -1,13 +1,13 @@
 // Lesson 9, Blood, nectar and fruit: why a gift of blood costs a vampire bat
-// less time than it gives (a still), a roost of vampires sharing or not
-// sharing over a year, and fruit bats' seeds regrowing a cleared patch.
+// less time than it gives (a still), two roosts of vampires side by
+// side, one sharing and one not, over a year, and fruit bats' seeds regrowing a cleared patch.
 
 import { svg } from 'didactics/dom';
 import { arrow, redraw } from 'didactics/draw';
 import { makeRng, shuffle } from 'didactics/rng';
-import { COL, figure, guessFirst, named, pick, player, slider, toggles, type FigureFactory } from './kit';
+import { COL, figure, pick, player, slider, toggles, type FigureFactory } from './kit';
 import { LOOK } from './look';
-import { chart, key } from './parts';
+import { chart, key, roosting } from './parts';
 import { seedFigure } from './seeds';
 
 const W = 400;
@@ -194,102 +194,98 @@ export function survival(rule: ShareRule, cheats: boolean, runs = 40): { honest:
   return { honest: h / hn, cheats: cn ? c / cn : 0, young: y / yn };
 }
 
-/** A roosting bat, wings folded, hanging head down with its middle at (x, y). */
-const roosting = (x: number, y: number, k: number, fill: string, edge: string, w: number): SVGElement =>
-  svg('path', { d: 'M0,-10 C6,-9 8,0 5,6 L5.4,12 L1.8,9.4 Q0,10.2 -1.8,9.4 L-5.4,12 L-5,6 C-8,0 -6,-9 0,-10 Z', transform: `translate(${x} ${y}) scale(${k})`, fill, stroke: edge, 'stroke-width': w / k, 'stroke-linejoin': 'round' });
-
-// What the reader should be able to work out: sharing keeps nearly every bat
-// alive, and only a rule that remembers who gave can share without feeding
-// the cheats.
+// What the reader should be able to judge: two roosts with the same bad luck
+// come out of a year so differently that a shared mouthful is what keeps a
+// vampire alive, and only a rule that remembers who gave can share without
+// feeding the cheats. The roost that never shares stands beside the other all
+// the way through.
 export const shareFigure = figure(['cheats'], (ctx, t) => {
-  const f = LOOK.frame(W, 286, 6);
+  const H = 330;
+  const f = LOOK.frame(W, H, 4);
   const g = svg('g');
   f.svg.append(g);
-  let rule: ShareRule = 'never';
+  let rule: ShareRule = 'kin';
   let cheats = false;
   let night = 0;
   const runs = new Map<string, Night[]>();
   const means = new Map<string, ReturnType<typeof survival>>();
-  const key2 = () => `${rule}${cheats}`;
-  const run = () => {
-    if (!runs.has(key2())) runs.set(key2(), year(rule, cheats, 7919));
-    return runs.get(key2())!;
+  const run = (r: ShareRule, c: boolean) => {
+    const k = `${r}${c}`;
+    if (!runs.has(k)) runs.set(k, year(r, c, 7919));
+    return runs.get(k)!;
   };
   const mean = () => {
-    if (!means.has(key2())) means.set(key2(), survival(rule, cheats));
-    return means.get(key2())!;
+    const k = `${rule}${cheats}`;
+    if (!means.has(k)) means.set(k, survival(rule, cheats));
+    return means.get(k)!;
   };
   const ax = chart({
-    x: 224, y: 52, w: 156, h: 158,
-    across: { from: 0, to: 365, marks: [0, 120, 240, 365], name: 'nights' },
-    up: { from: 0, to: 1, marks: [[0, '0%'], [0.5, '50%'], [1, '100%']], name: 'adults alive' },
+    x: 46, y: 222, w: 330, h: 66,
+    across: { from: 0, to: 365, marks: [0, 90, 180, 270, 365] },
+    up: { from: 0, to: 1, marks: [[0, '0%'], [0.5, '50%'], [1, '100%']] },
   });
-  // The roost: a row for each family, the young bat at the end of its row.
-  const at = (i: number) => [24 + (i % 5) * 33, 56 + Math.floor(i / 5) * 31] as const;
-  const paint = () => {
-    const nights = run();
-    const now = nights[night];
-    const bats = roostOf(cheats);
-    const honest = bats.map((b, i) => (!b.cheat && !b.young ? i : -1)).filter((i) => i >= 0);
-    const cheatIds = bats.map((b, i) => (b.cheat ? i : -1)).filter((i) => i >= 0);
-    const share = (ids: number[], k: number) => (ids.length ? ids.filter((i) => nights[k].alive[i]).length / ids.length : 0);
-    const upTo = nights.slice(0, night + 1);
-    const pts = (ids: number[]) => upTo.map((_, k) => [k, share(ids, k)] as const).filter((_, k) => k % 3 === 0 || k === night);
-    const gifts = now.gifts.map(([a, b]) => {
-      const [x1, y1] = at(a);
-      const [x2, y2] = at(b);
-      const d = Math.hypot(x2 - x1, y2 - y1) || 1;
-      return arrow(x1 + ((x2 - x1) / d) * 10, y1 + ((y2 - y1) / d) * 10, x2 - ((x2 - x1) / d) * 12, y2 - ((y2 - y1) / d) * 12, COL.blood, 2.6);
-    });
-    redraw(g,
-      LOOK.ink(12, 25, `Night ${night}`, { as: 'title' }),
-      LOOK.soft(176, 25, `${now.alive.filter(Boolean).length} of 30 alive`, { anchor: 'end' }),
-      // The beam each family hangs from.
-      ...[0, 1, 2, 3, 4, 5].map((r) => svg('path', { d: `M12,${44.5 + r * 31} H172`, stroke: COL.rock, 'stroke-width': 2, opacity: 0.55, 'stroke-linecap': 'round' })),
+  /** A roost from `x0`: a row for each family, its young bat at the end. */
+  const roost = (x0: number, title: string, bats: readonly Vampire[], now: Night) => {
+    const at = (i: number) => [x0 + 16 + (i % 5) * 34, 47 + Math.floor(i / 5) * 25] as const;
+    return [
+      LOOK.ink(x0, 20, title),
+      LOOK.soft(x0 + 176, 20, `${now.alive.filter(Boolean).length} of 30`, { anchor: 'end' }),
+      ...[0, 1, 2, 3, 4, 5].map((r) => svg('path', { d: `M${x0},${36.5 + r * 25} H${x0 + 174}`, stroke: COL.rock, 'stroke-width': 2, opacity: 0.55, 'stroke-linecap': 'round' })),
       ...bats.map((b, i) => {
         const [x, y] = at(i);
-        if (!now.alive[i]) return svg('path', { d: `M${x - 5},${y - 5} l10,10 m0,-10 l-10,10`, stroke: LOOK.color.soft, 'stroke-width': 1.8, 'stroke-linecap': 'round', opacity: 0.75 });
-        const k = b.young ? 0.72 : 1;
-        return roosting(x, y - (b.young ? 2 : 0), k, b.cheat ? LOOK.paper[0] : COL.bat, now.hungry[i] ? COL.cost : COL.bat, now.hungry[i] ? 3.4 : 1.6);
+        if (!now.alive[i]) return svg('path', { d: `M${x - 4.5},${y - 5} l9,9 m0,-9 l-9,9`, stroke: LOOK.color.soft, 'stroke-width': 1.8, 'stroke-linecap': 'round', opacity: 0.75 });
+        return roosting(x, y - (b.young ? 2 : 0), b.young ? 0.64 : 0.88, b.cheat ? LOOK.paper[0] : COL.bat, now.hungry[i] ? COL.cost : COL.bat, now.hungry[i] ? 3.2 : 1.6);
       }),
-      ...gifts,
+      ...now.gifts.map(([a, b]) => {
+        const [x1, y1] = at(a);
+        const [x2, y2] = at(b);
+        const d = Math.hypot(x2 - x1, y2 - y1) || 1;
+        return arrow(x1 + ((x2 - x1) / d) * 9, y1 + ((y2 - y1) / d) * 9, x2 - ((x2 - x1) / d) * 11, y2 - ((y2 - y1) / d) * 11, COL.blood, 2.6);
+      }),
+    ];
+  };
+  const paint = () => {
+    const [none, some] = [run('never', false), run(rule, cheats)];
+    const [plain, bats] = [roostOf(false), roostOf(cheats)];
+    const pts = (nights: readonly Night[], who: (b: Vampire) => boolean, list: readonly Vampire[]) => {
+      const ids = list.map((b, i) => (who(b) ? i : -1)).filter((i) => i >= 0);
+      return nights.slice(0, night + 1).map((n, k) => [k, ids.filter((i) => n.alive[i]).length / ids.length] as const).filter((_, k) => k % 3 === 0 || k === night);
+    };
+    const never = LOOK.deep(COL.cost);
+    redraw(g,
+      ...roost(12, 'Never shares', plain, none[night]),
+      ...roost(212, ['', 'Feeds kin', 'Pays back', 'Feeds everyone'][RULES.indexOf(rule)], bats, some[night]),
+      LOOK.ink(46, 212, `adults alive, night ${night}`),
       ...ax.ground,
-      ax.curve(pts(honest), COL.bat, 2.8),
-      cheats ? ax.curve(pts(cheatIds), COL.noise, 2.6, '6 4') : null,
-      LOOK.soft(12, 243, 'a row is a family, the'), LOOK.soft(12, 257, 'small one its young'),
-      ...key(12, 278, [
-        { text: 'honest', color: COL.bat },
+      ax.curve(pts(none, (b) => !b.young, plain), never, 2.6),
+      ax.curve(pts(some, (b) => !b.young && !b.cheat, bats), COL.bat, 2.8),
+      cheats ? ax.curve(pts(some, (b) => b.cheat, bats), COL.noise, 2.6, '6 4') : null,
+      ...key(12, H - 6, [
+        { text: 'never', color: never }, { text: 'shares', color: COL.bat },
         ...(cheats ? [{ text: 'cheats, hollow', color: COL.noise, as: 'dash' as const }] : []),
         { text: 'unfed', color: COL.cost, as: 'ring' },
-        { text: 'gift of blood', color: COL.blood },
+        ...(cheats ? [] : [{ text: 'gift of blood', color: COL.blood }]),
       ], { gap: 7 }),
     );
-    if (!open()) return;
     const m = mean();
     const pct = (v: number) => `${Math.round(v * 100)}%`;
-    const head = `${RULE_NAMES[RULES.indexOf(rule)]}, night ${night}: ${now.alive.filter(Boolean).length} of 30 alive, ${now.gifts.length} gift${now.gifts.length === 1 ? '' : 's'} tonight.`;
-    const end = night === 0
-      ? ' Press Play to run the year.'
+    const left = none[night].alive.filter(Boolean).length;
+    const right = some[night].alive.filter(Boolean).length;
+    f.readout.textContent = night === 0
+      ? 'Two roosts of thirty, six families in rows, the small bat its young. Each bat misses a meal as often in one as in the other. Press Play.'
       : night < 365
-      ? ' Play on to the end of the year.'
-      : ` Averaged over 40 roosts a year: ${pct(m.honest)} of honest adults survive${cheats ? `, ${pct(m.cheats)} of cheats` : ''}, ${pct(m.young)} of young.${rule === 'never' ? ' Two missed nights in a row kill a bat.' : rule === 'everyone' && cheats ? ' The cheats take and never pay, and do as well as anyone.' : rule === 'payback' && cheats ? ' Once the old debts run out, no bat gives to a cheat, and a cheat starves as if nobody shared.' : rule === 'kin' ? ' Families keep their own alive, cheats included.' : ''}`;
-    f.readout.textContent = head + end;
+        ? `Night ${night}: ${left} alive where nobody shares, ${right} where they do. Two missed nights in a row kill a bat that gets no help.`
+        : !cheats
+          ? `A year on: ${left} of 30 alive without sharing, ${right} with it. Over many such years about ${pct(survival('never', false).honest)} of adults get through alone. Now add six cheats, who take and never give.`
+          : rule === 'everyone' ? `The cheats take and never pay, and do as well as anyone: ${pct(m.cheats)} of them get through a year.`
+            : rule === 'kin' ? `Families keep their own alive, cheats included: ${pct(m.cheats)} of cheats get through a year. Try another rule.`
+              : `Cheats lose here: ${pct(m.cheats)} get through a year, against ${pct(m.honest)} of the rest. Once old debts run out, no bat owes a cheat a meal.`;
     if (night >= 365 && rule === 'payback' && cheats && m.cheats < m.honest) t.done();
   };
-  const rules = named(pick(RULE_NAMES, 0, (i) => { rule = RULES[i]; paint(); }), 'Rule:');
+  const rules = pick(RULE_NAMES.slice(1), 0, (i) => { rule = RULES[i + 1]; paint(); });
   const cheatChip = toggles(['Add six cheats'], [false], (on) => { cheats = on[0]; paint(); });
   const ns = slider('Night', 0, 365, 1, night, (v) => `${v}`, (v) => { night = v; paint(); }, 'bat');
-  const play = player(ns, ctx, { seconds: 14 });
-  f.controls.append(rules.node, cheatChip.node, play.node, ns.node);
-  const open = guessFirst(t, f, {
-    ask: 'On any night about one adult vampire in fourteen fails to find blood, and two hungry nights in a row kill it. If no bat ever shared, how many adults would still be alive after a year?',
-    options: ['Nearly all', 'About half', 'Fewer than one in five'],
-    answer: 2,
-    sliders: [ns],
-    buttons: [...rules.buttons, ...cheatChip.buttons],
-    hidden: [rules.node, cheatChip.node, play.node],
-    after: () => paint(),
-  });
+  f.controls.append(rules.node, cheatChip.node, player(ns, ctx, { seconds: 14 }).node, ns.node);
   paint();
   return f.node;
 });

@@ -31,13 +31,13 @@
         },
         {
           "type": "text",
-          "text": "Two things want the space: Roth conversions and long-term gains. Gains are taxed at 0 percent only while taxable income stays under the $98,900 line, the top of the 0 percent band, and lesson 7 showed that ordinary income goes underneath and pushes them out. So a couple living on gains who also converts pays twice for the same space: 12 percent on the conversion, plus 15 percent on each dollar of gains pushed up. Guess, then see it."
+          "text": "Two things want the space: Roth conversions and long-term gains. Gains are taxed at 0 percent only while taxable income stays under the $98,900 line, the top of the 0 percent band, and lesson 7 showed that ordinary income goes underneath and pushes them out. So a couple living on gains who also converts pays twice for the same space: 12 percent on the conversion, plus 15 percent on each dollar of gains pushed up. In the figure the conversion goes in under the gains. Convert until the gains touch the line, then see how much room is left when the gains are larger or smaller."
         },
         {
           "type": "interactive_diagram",
           "id": "fill",
-          "caption": "A married couple living on long-term gains from a taxable account converts some pre-tax money to a Roth. Above: the federal tax the conversion adds. Below: the rate on the next $1,000 converted. The dashed line is the top of the 12 percent bracket.",
-          "task": "Guess, then try small and large gains",
+          "caption": "A married couple living on long-term gains from a taxable account converts some pre-tax money to a Roth. Left: the year's income, with the tax on each slice engraved beside it. The dashed line is the top of the 0 percent band for gains. Right: the tax on each $1,000 as it is converted; the shaded area is all the tax the conversion adds.",
+          "task": "Convert until the gains touch the line, for two sizes of gains",
           "goal": "fill",
           "aspect_ratio": 1.31
         },

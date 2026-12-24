@@ -9,7 +9,7 @@ import { makeRng } from 'didactics/rng';
 import { axes } from '../../../../models/diagram-art/src/axes';
 import type { Pt } from '../../../../models/diagram-art/src/lines';
 import { galaxy, sky, tip } from './atlas';
-import { COL, figure, guessFirst, sig, slider } from './kit';
+import { big, COL, figure, guessFirst, pills, player, sig, slider } from './kit';
 import { GOLD, INKS, LOOK, plate } from './look';
 
 const W = 400;
@@ -109,65 +109,126 @@ export const rotationFigure = figure(['flat'], (_ctx, t) => {
 /** How much denser than average the ripples are today, starting from one part in 100,000 in the afterglow, with `dark` the share of matter that is dark (a simplified model: ordinary ripples grow in step with the universe's size, 1,100 times; dark matter's had a head start). */
 export const ripplesToday = (dark: number) => 1e-5 * 1100 * (1 + 199 * (dark / 0.84) ** 2);
 
-// What it is for: working out that ordinary matter alone had too little time to
-// clump, and that matter light can't push on had a head start.
-export const ripplesFigure = figure(['galaxies'], (_ctx, t) => {
-  const H = 286;
-  const f = LOOK.frame(W, H, 5, LOOK.dusk);
-  const g = svg('g');
-  const c = axes(LOOK, { x: 88, y: 62, w: 298, h: 172, dusk: true, across: { from: 1e4, to: 13.8e9, log: true, marks: [[1e4, '10,000'], [380000, '380,000'], [3e7, '30 million'], [13.8e9, '']], name: 'years after the start' }, up: { from: 1e-6, to: 10, log: true, marks: [[1e-5, '1 in 100,000'], [1e-2, '1 in 100'], [1, 'double']] } });
-  f.svg.append(
-    sky(W, H, 14, 0), LOOK.cream(14, 24, 'How much denser the dense patches are', { as: 'title' }), LOOK.pale(14, 41, 'than the average, each step many times the last'),
-    ...c.ground, LOOK.pale(386, 252, 'today', { anchor: 'end' }),
-    svg('path', { d: `M88,${c.Y(1)}H386`, stroke: GOLD, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }), LOOK.cream(94, c.Y(1) - 7, 'dense enough: galaxies form', { color: GOLD }),
-    svg('path', { d: `M${c.X(380000)},62V234`, stroke: INKS.pale, 'stroke-width': 1, 'stroke-dasharray': '3 4' }), LOOK.pale(c.X(380000) + 6, 226, 'the afterglow'), g,
-  );
-  let dark = 0;
-  let guessed = false;
-  const paint = () => {
-    // Ordinary matter: held flat by light's push until the afterglow, then growing with the universe's size (as time to the two-thirds).
-    const grow = (d0: number, from: number): Pt[] => Array.from({ length: 60 }, (_, i) => {
-      const y = 10 ** (Math.log10(from) + ((Math.log10(13.8e9) - Math.log10(from)) * i) / 59);
-      return [y, Math.min(10, d0 * (y / from) ** (2 / 3))];
-    });
-    const plain: Pt[] = [[1e4, 1e-5], [380000, 1e-5], ...(guessed ? grow(1e-5, 380000) : [])];
-    const parts: SVGElement[] = [c.curve(plain, INKS.cream, 2)];
-    if (guessed) parts.push(LOOK.cream(382, c.Y(1e-5 * (4e7 / 380000) ** (2 / 3)) + 18, 'ordinary matter alone', { anchor: 'end', edge: LOOK.dusk[0] }), c.dot(13.8e9, plain[plain.length - 1][1], INKS.cream));
-    else parts.push(c.dot(380000, 1e-5, INKS.cream));
-    if (dark > 0) {
-      // Dark matter ignores light's push, so its clumps grow from early on, and ordinary matter falls into them after the afterglow.
-      const boost = 1 + 199 * (dark / 0.84) ** 2;
-      const blue = LOOK.lit(COL.hot);
-      const start = Math.max(1e4, 380000 / boost ** 1.5);
-      const pts: Pt[] = [[start, 1e-5], ...grow(1e-5, start).filter(([y]) => y <= 380000), ...grow(1e-5 * boost, 380000)];
-      const end = pts[pts.length - 1][1];
-      parts.push(c.curve(pts, blue, 2.8), c.dot(13.8e9, end, blue, 5.5));
-      parts.push(LOOK.cream(c.X(3e6), c.Y(1e-5 * boost * (3e6 / 380000) ** (2 / 3)) - 9, 'with dark matter', { anchor: 'end', color: blue, edge: LOOK.dusk[0] }));
-      if (end >= 1) parts.push(galaxy(352, 49, 13, GOLD, 0.5, -20), galaxy(326, 52, 8, INKS.cream, 0.6, 40), galaxy(376, 54, 7, INKS.cream, 0.4, 10));
+/** Years after the start when the afterglow set out, and now. */
+const FREED = 380000;
+const TODAY = 13.8e9;
+/** How much denser than average the dense patches are, `y` years after the start (a simplified picture): ordinary matter by itself, dark matter, and ordinary matter falling into dark matter's clumps. */
+export const plainAt = (y: number) => 1e-5 * Math.max(1, (y / FREED) ** (2 / 3));
+export const darkAt = (y: number) => {
+  // From about 50,000 years on, matter outweighs light, and clumps grow in step with the universe's size; before that, slowly.
+  const at = (v: number) => (ripplesToday(0.84) / 1100) * (v / FREED) ** (2 / 3);
+  return y > 5e4 ? at(y) : at(5e4) * (y / 5e4) ** 0.3;
+};
+export const fallenAt = (y: number) => (y <= FREED ? 1e-5 : Math.max(1e-5, darkAt(y) * (1 - (FREED / y) ** (2 / 3))));
+
+/** The web matter gathers into: knots, and the threads between them, on a patch 1 by 0.68. */
+const KNOTS: Pt[] = [[0.16, 0.16], [0.5, 0.1], [0.86, 0.2], [0.34, 0.4], [0.7, 0.42], [0.12, 0.56], [0.5, 0.6], [0.88, 0.6]];
+const THREADS = [[0, 1], [1, 2], [0, 3], [1, 3], [1, 4], [2, 4], [3, 5], [3, 6], [4, 6], [4, 7], [6, 7], [5, 6]] as const;
+/** Grains of matter: where each starts, on an even scatter, and where on the web it would fall to. */
+const GRAINS = (() => {
+  const rnd = makeRng(23);
+  const out: { from: Pt; to: Pt }[] = [];
+  for (let r = 0; r < 13; r++) for (let c = 0; c < 19; c++) {
+    const from: Pt = [(c + 0.5 + (rnd() - 0.5) * 0.7) / 19, ((r + 0.5 + (rnd() - 0.5) * 0.7) / 13) * 0.68];
+    let [best, to]: [number, Pt] = [9, from];
+    for (const [i, j] of THREADS) {
+      const [a, b] = [KNOTS[i], KNOTS[j]];
+      const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+      const k = Math.max(0, Math.min(1, ((from[0] - a[0]) * dx + (from[1] - a[1]) * dy) / (dx * dx + dy * dy)));
+      const d = Math.hypot(from[0] - a[0] - k * dx, from[1] - a[1] - k * dy);
+      // Along a thread, matter drains toward its nearer end.
+      const run = k < 0.5 ? k ** 1.5 * 1.2 : 1 - (1 - k) ** 1.5 * 1.2;
+      if (d < best) [best, to] = [d, [a[0] + run * dx + (rnd() - 0.5) * 0.035, a[1] + run * dy + (rnd() - 0.5) * 0.035]];
     }
-    redraw(g, ...parts);
-    if (!guessed) return;
-    const today = ripplesToday(dark);
-    const ok = today >= 1;
-    f.readout.textContent = ok
-      ? `With ${Math.round(dark * 100)}% of matter dark, the ripples have grown enough to collapse into galaxies by today. The measured share is about 84%. (This is a simplified picture of the growth.)`
-      : `With ${Math.round(dark * 100)}% of matter dark, today’s dense patches are only ${sig(today * 100, 2)}% denser than average. No galaxies, no stars, no us. Add dark matter.`;
-    if (ok && t.goal === 'galaxies') t.done();
+    out.push({ from, to });
+  }
+  return out;
+})();
+
+// What it is for: seeing that ordinary matter alone runs out of time to clump,
+// and that dark matter wins by its head start: it was already gathering while
+// light still held ordinary matter smooth. Two patches of the same universe run
+// forward side by side, unnamed, and the reader says which one has the dark
+// matter: the one that clumps while light still shines through everything.
+export const ripplesFigure = figure(['galaxies'], (ctx, t) => {
+  const H = 346;
+  const f = LOOK.frame(W, H, 5, LOOK.dusk);
+  const [gold, blue] = [GOLD, LOOK.lit(COL.hot)];
+  const g = svg('g');
+  const c = axes(LOOK, { x: 88, y: 210, w: 298, h: 92, dusk: true, across: { from: 1e4, to: TODAY, log: true, marks: [[1e4, '10,000'], [FREED, '380,000'], [3e7, '30 million'], [TODAY, '']], name: 'years after the start' }, up: { from: 3e-6, to: 6, log: true, marks: [[1e-5, '1 in 100,000'], [1e-2, '1 in 100'], [1, 'double']] } });
+  /** The two patches, `PW` wide, their left edges here. */
+  const PW = 180;
+  const [left, right, top] = [14, 206, 44];
+  const panel = (x: number) => svg('rect', { x, y: top, width: PW, height: PW * 0.68, fill: '#000000', opacity: 0.3 });
+  const speck = (x: number, i: number, color: string) => ({ x, i, node: svg('circle', { r: 1.7, fill: color, opacity: 0.85 }) });
+  // On the right five grains in six are dark matter, colored once the reader has named the patch.
+  const specks = [...GRAINS.map((_, i) => speck(left, i, INKS.cream)), ...GRAINS.map((_, i) => speck(right, i, INKS.cream))];
+  const names = svg('g');
+  const lit = svg('g', { opacity: 0 }, ...KNOTS.flatMap(([a, b], i) => [galaxy(right + a * PW, top + b * PW, i % 3 ? 8 : 11, gold, 0.5, i * 47)]));
+  f.svg.append(
+    sky(W, H, 14, 0),
+    names,
+    panel(left), panel(right), ...specks.map((s) => s.node), lit,
+    ...c.ground, LOOK.cream(14, 194, 'How much denser the dense parts are than average'), LOOK.pale(386, 320, 'today', { anchor: 'end' }),
+    svg('path', { d: `M88,${c.Y(1)}H386`, stroke: gold, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }), LOOK.cream(94, c.Y(1) + 15, 'dense enough for galaxies', { color: gold }),
+    svg('path', { d: `M${c.X(FREED)},210V302`, stroke: INKS.pale, 'stroke-width': 1, 'stroke-dasharray': '3 4' }), g,
+  );
+  let year = 1e4;
+  /** The reader's answer: 0 can't tell, 1 the left patch, 2 the right. Once right, the patches keep their names. */
+  let pick = 0;
+  let named = false;
+  let seen = false;
+  /** Before this, too little has happened to tell the patches apart. */
+  const EARLY = 1e5;
+  const when = (y: number) => (y >= 13.7e9 ? 'today' : y >= 1e9 ? `${sig(y / 1e9, 2)} billion years` : y >= 1e6 ? `${sig(y / 1e6, 2)} million years` : `${big(Number(y.toPrecision(2)))} years`);
+  const paint = () => {
+    const [plain, dark, fell] = [plainAt(year), darkAt(year), fallenAt(year)];
+    // While the ripples are slight, matter has moved in step with how dense they are.
+    const moved = (d: number) => Math.min(1, d / 1.9);
+    for (const s of specks) {
+      const { from, to } = GRAINS[s.i];
+      const k = moved(s.x === left ? plain : s.i % 6 ? dark : fell);
+      s.node.setAttribute('cx', (s.x + (from[0] + (to[0] - from[0]) * k) * PW).toFixed(2));
+      s.node.setAttribute('cy', (top + (from[1] + (to[1] - from[1]) * k) * PW).toFixed(2));
+    }
+    lit.setAttribute('opacity', Math.max(0, Math.min(1, (dark - 0.9) / 0.6)).toFixed(2));
+    const upTo = (fn: (y: number) => number): Pt[] => Array.from({ length: 70 }, (_, i) => { const y = 1e4 * (year / 1e4) ** (i / 69); return [y, fn(y)]; });
+    const other = named ? blue : INKS.cream;
+    for (const s of specks) if (s.x === right && s.i % 6) s.node.setAttribute('fill', other);
+    redraw(names,
+      LOOK.cream(left, 22, named ? 'Ordinary matter alone' : 'The left patch', { as: 'title' }), LOOK.cream(right, 22, named ? 'With dark matter' : 'The right patch', { as: 'title', color: other }),
+      LOOK.pale(right, 38, named ? 'five-sixths of it dark' : 'one of them has dark matter'));
+    redraw(g,
+      ...(named ? [c.curve(upTo(fallenAt), INKS.cream, 1.6, '4 4')] : []), c.curve(upTo(plainAt), INKS.cream, 2.4), c.curve(upTo(darkAt), other, 2.8),
+      c.dot(year, plain, INKS.cream), c.dot(year, dark, other, 5.5),
+      LOOK.cream(c.X(year) > 330 ? 382 : c.X(year) + 9, c.Y(1e-5) - 7, named ? 'ordinary matter alone' : 'left patch', { anchor: c.X(year) > 330 ? 'end' : 'start', edge: LOOK.dusk[0] }),
+      ...(c.X(year) < 250 ? [LOOK.cream(c.X(year) + 9, c.Y(dark) + 4, named ? 'dark matter' : 'right patch', { color: other, edge: LOOK.dusk[0] })] : []),
+    );
+    f.readout.textContent = pick && !named
+      ? year < EARLY
+        ? 'It is too early to tell: both patches are still smooth. Let time run, and watch the chart as well.'
+        : 'Not that one. The left patch stayed smooth until light let go of it, as ordinary matter does. Which patch was clumping while light still pushed ordinary matter about?'
+      : !named
+        ? year < 3.4e5
+          ? `${when(year)} after the start. Light fills space and pushes ordinary matter about, which keeps it from clumping. It can’t push dark matter. Which patch has some?`
+          : year < 4.4e5
+            ? 'The afterglow sets out, and light lets go of ordinary matter, so from now on that can clump too. One patch on the chart started long before. Which has the dark matter?'
+            : `${year >= 13.7e9 ? 'Today' : `${when(year)} after the start`}. ${dark < 0.25 ? 'The dense parts are growing in both patches, but one began long before the other.' : 'One patch has drawn together, and the other still looks smooth.'} Which has the dark matter?`
+        : year < 13.7e9
+          ? `Yes, the right one. Light couldn’t push its dark matter, so that began to clump early. ${year < FREED ? 'Ordinary matter must wait for light to let go.' : 'Ordinary matter falls into the clumps (dashed) and catches up.'} ${seen ? '' : 'Run on to today.'}`
+          : 'Today. On the right the clumps have become galaxies, strung along a web. On the left ordinary matter alone is only about 1% denser in one place than another. It started too late: no galaxies, no stars, nobody to look.';
+    if (named && seen && t.goal === 'galaxies') t.done();
   };
-  const s = slider('Share of matter that is dark', 0, 0.9, 0.01, dark, (v) => `${Math.round(v * 100)}%`, (v) => { dark = v; paint(); }, 'hot');
-  f.controls.append(s.node);
+  /** Names the patches if the answer is right and there has been something to judge it by. */
+  const judge = () => {
+    if (year >= 13.7e9) seen = true;
+    if (pick === 2 && year >= EARLY) named = true;
+    paint();
+  };
+  const s = slider('Time', { min: 1e4, max: TODAY, scale: 'log', value: year, show: when, onInput: (v) => { year = v; judge(); }, color: 'light' });
+  const which = pills('Dark matter', { options: ['?', 'Left', 'Right'], value: 0, onInput: (i) => { pick = i; judge(); }, color: 'light' });
+  f.controls.append(player(s, ctx, { seconds: 9 }).node, s.node, which.node);
   paint();
-  guessFirst(t, f, {
-    ask: 'The afterglow’s ripples are one part in 100,000. Gravity makes them grow in step with the universe’s size, which has grown 1,100 times since. Enough to make galaxies? Guess first.',
-    options: ['Yes, easily', 'No: they would be only about 1% denser today', 'They would have faded away'],
-    answer: 1,
-    sliders: [s],
-    after: (guess) => {
-      guessed = true;
-      paint();
-      f.readout.textContent = `${guess === 1 ? 'Right. ' : ''}One part in 100,000, times 1,100, is about one percent. Add matter that light can’t push around, and see what it takes to make galaxies.`;
-    },
-  });
   return f.node;
 });
 

@@ -3,7 +3,7 @@
 // flattening the year at The Dalles.
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
-import { BORDER, CELILO, DAMS, damsBy, freeKm, natural, naturalYear, regulate, surface, TODAY, yearVolume } from '../src/figures/celilo';
+import { BORDER, CELILO, DAMS, damsBy, freeKm, natural, naturalYear, regulate, STRETCHES, surface, TODAY, yearVolume } from '../src/figures/celilo';
 import { context, guess, setSlider } from './helpers';
 
 describe('the stair of reservoirs', () => {
@@ -32,13 +32,34 @@ describe('the stair of reservoirs', () => {
     expect(damsBy(1975)).toHaveLength(DAMS.length);
   });
 
-  it('reaches its end once the guess is in and the years are played', async () => {
+  const tap = (node: HTMLElement, from: string) => [...node.querySelectorAll('[role=button]')].find((x) => x.getAttribute('aria-label')?.startsWith(`The river from ${from} to`))!.dispatchEvent(new Event('click'));
+
+  it('is done when every dam is filled and the Hanford Reach is found', async () => {
     const h = FIGURES['celilo-stair'](context(), 'end');
-    guess(h.node, 'Less than a tenth');
-    setSlider(h.node, 0, 1975);
-    expect(h.node.textContent).toContain('still run free');
-    await expect(h.done).resolves.toBeUndefined();
+    let done = false;
+    void h.done!.then(() => (done = true));
+    const now = async () => { await Promise.resolve(); await Promise.resolve(); return done; };
+    tap(h.node, 'McNary'); // too soon: the river is not yet a stair
+    expect(await now()).toBe(false);
+    setSlider(h.node, 0, 11);
+    expect(h.node.textContent).not.toContain('Hanford');
+    tap(h.node, 'the sea'); // the tidal river
+    expect(await now()).toBe(false);
+    expect(h.node.textContent).toContain('rises and falls with the tide');
+    tap(h.node, 'Wells');
+    expect(await now()).toBe(false);
+    expect(h.node.textContent).toMatch(/lake behind Wells is flat and reaches the foot of Chief Joseph/);
+    tap(h.node, 'McNary');
+    expect(await now()).toBe(true);
+    expect(h.node.textContent).toContain('Hanford Reach');
+    expect(h.node.textContent).toContain('less than a tenth');
   });
+
+  it('McNary’s is the only lake that stops short of the next dam by more than a few km', () => {
+    const free = STRETCHES.map((s) => { let n = 0; for (let km = s.from; km < s.to; km += 1) if (surface(km + 0.5, 1975) - natural(km + 0.5) < 0.05) n += 1; return n; });
+    STRETCHES.forEach((s, i) => (s.dam.name === 'McNary' ? expect(free[i]).toBeGreaterThan(60) : expect(free[i], s.dam.name).toBeLessThan(5)));
+  });
+
 });
 
 describe('storage and the year', () => {

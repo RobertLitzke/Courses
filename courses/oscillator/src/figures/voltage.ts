@@ -3,9 +3,10 @@
 // second, slow 555 driving pin 5 for a siren or a vibrato (its scene is in
 // siren.ts).
 //
-// For 'cv': working out why a lower voltage gives a higher note. The scope
-// shows the same 12 milliseconds whatever the note, so shorter climbs crowd
-// together, and the pitch curve is kept back until the guess is made.
+// For 'cv': feeling why a lower voltage gives a higher note, by watching what
+// the capacitor has to climb. The levels it would run between are drawn before
+// the guess; the scope shows the same 12 milliseconds whatever the note, so
+// shorter climbs crowd together. The pitch curve is kept back until then.
 
 import { el, svg } from 'didactics/dom';
 import { line, redraw } from 'didactics/draw';
@@ -49,6 +50,8 @@ export const cvFigure = figure(['octave'], (ctx, t) => {
         { v: seen(outAt), color: COL.out, width: 1.6, faint: true },
         { v: seen(capAt), color: COL.cap, width: 2.6 },
       ], { levels: [lo], time: '12 ms across' }),
+      ...(shown ? [] : [3, 1.5].map((v) => line(48, y5 + ((OWN - v) / VCC) * 122, 354, y5 + ((OWN - v) / VCC) * 122, COL.cv, 1.8, { 'stroke-dasharray': '5 4' }))),
+      ...(shown ? [] : [LOOK.ink(358, y5 + (4.5 / VCC) * 122 + 4, '1.5 V', { color: LOOK.deep(COL.cv) })]),
       line(48, y5, 354, y5, COL.cv, 2.4),
       LOOK.ink(358, y5 + 4, `${hi.toFixed(1)} V`, { color: LOOK.deep(COL.cv) }),
       ...names(12, 153, [{ text: 'capacitor', color: COL.cap }, { text: 'pin 3', color: COL.out }, { text: 'pin 5', color: COL.cv }]),
@@ -67,17 +70,17 @@ export const cvFigure = figure(['octave'], (ctx, t) => {
   const row = el('div.chips', {}, speak.node);
   f.controls.append(row, s.node);
   const open = guessFirst(t, f, {
-    ask: 'Pin 5 sits at 6 V, two thirds of the battery, where the chip holds it by itself. Pull it down to 3 V. What happens to the note?',
-    options: ['Up less than an octave', 'Up exactly an octave', 'Up more than an octave', 'Down'],
+    ask: 'The capacitor climbs to pin 5’s line, drops to half of it, and climbs again. Pull the line down from 6 V to 3 V, and it runs between the dashed lines instead. Does the note go up or down?',
+    options: ['Down: half the voltage, half the speed', 'The same: nothing else has changed', 'Up: each climb is shorter'],
     answer: 2,
     why: [
-      'With R2 small, almost the whole cycle is filling, and filling gets much quicker, so the note rises further than that.',
-      'Halving the levels does not halve the time: the capacitor also fills faster when the levels are far below the battery.',
-      'The capacitor has half as far to climb, and it climbs faster because the levels are now far below the 9 V it is filling toward.',
-      'Lower levels mean a shorter climb, so the note goes up.',
+      'The battery still fills the capacitor from 9 V. Only the line it climbs to has come down.',
+      'The capacitor and resistors are the same, but the distance between the two levels is not.',
+      'A shorter climb is over sooner, so more of them fit in each second. The climb is steeper there too, so the note rises by more than an octave.',
     ],
     sliders: [s],
     hidden: [row],
+    version: 2,
     after: () => paint(),
   });
   paint();

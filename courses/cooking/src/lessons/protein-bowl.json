@@ -42,7 +42,7 @@
           "type": "interactive_diagram",
           "id": "scale-guess",
           "caption": "Protein in an ordinary portion, in grams. Rounded from food tables; tofu and yogurt vary most by brand.",
-          "task": "Guess the hidden bar",
+          "task": "Put them in order, then see the amounts",
           "goal": "guess",
           "options": {
             "title": "Protein in a portion",
@@ -81,13 +81,20 @@
               }
             ],
             "guess": {
-              "item": 2,
-              "ask": "Two eggs bring about 12 g of protein. How much does a 150 g portion of cooked lentils bring?",
-              "options": [
+              "order": "down",
+              "items": [
+                2,
+                3,
                 4,
-                13,
-                30
-              ]
+                5
+              ],
+              "ask": "Some of these can carry a bowl; others are mostly starch and water. Which brings the most protein, and which the least?",
+              "ends": [
+                "most",
+                "least"
+              ],
+              "near": 1.3,
+              "why": "Lentils and eggs come close to a tie with tofu and yogurt, and any of the four anchors a bowl. Quinoa has a name for protein, but cooked it brings about half as much, and rice less again."
             }
           }
         },

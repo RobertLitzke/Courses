@@ -1,0 +1,231 @@
+{
+  "title": "Guesses to judge by eye: Kitchen, Ecology, Football, Olympia",
+  "intro": "Eighteen guesses that asked for a number, asked again so the answer can be seen or reasoned.",
+  "course": "cooking",
+  "items": [
+    {
+      "course": "cooking",
+      "lesson": "umami",
+      "id": "scale-guess",
+      "title": "Free glutamate in five foods",
+      "purpose": "Judge how much free glutamate a food holds from what has been done to it: ripened, fermented, aged, dried.",
+      "now": "Put the items in order by eye; then the bars grow and what was out of place moves home.",
+      "states": [
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"Fresh peas\"); T(\"Ripe tomatoes\")",
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"Fresh peas\"); T(\"Parmesan aged two years\"); T(\"Ripe tomatoes\"); T(\"Soy sauce\"); T(\"Dried kombu\"); click('Show the bars'); await wait(3200)",
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"Fresh peas\"); T(\"Ripe tomatoes\"); T(\"Soy sauce\"); T(\"Parmesan aged two years\"); T(\"Dried kombu\"); click('Show the bars'); await wait(3200)"
+      ]
+    },
+    {
+      "course": "cooking",
+      "lesson": "japanese",
+      "id": "scale-guess",
+      "title": "How strong each mix is",
+      "purpose": "Feel why a sauce that is dipped is strong and one that is drunk is mild.",
+      "now": "Put the items in order by eye; then the bars grow and what was out of place moves home.",
+      "states": [
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"Dipping sauce for cold soba or tempura\"); T(\"Hot broth for udon or soba\")",
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"Simmering liquid for kabocha\"); T(\"Hot broth for udon or soba\"); T(\"Dipping sauce for cold soba or tempura\"); click('Show the bars'); await wait(3200)",
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"Dipping sauce for cold soba or tempura\"); T(\"Hot broth for udon or soba\"); T(\"Simmering liquid for kabocha\"); click('Show the bars'); await wait(3200)"
+      ]
+    },
+    {
+      "course": "cooking",
+      "lesson": "less-salt",
+      "id": "scale-guess",
+      "title": "Sodium in a teaspoon of MSG",
+      "purpose": "See that a spoon of MSG brings a small part of the sodium of a spoon of salt.",
+      "now": "The hidden bar is judged in words against what is on the screen.",
+      "states": [
+        "click(\"Nearly all of it\"); click('Lock it in'); await wait(1500)",
+        "click(\"Less than a quarter\"); click('Lock it in'); await wait(1500)"
+      ]
+    },
+    {
+      "course": "cooking",
+      "lesson": "dessert",
+      "id": "scale-guess",
+      "title": "Which dessert sets first",
+      "purpose": "Judge how soon a dessert is ready from how cold it has to get and how thick it is.",
+      "now": "Put the items in order by eye; then the bars grow and what was out of place moves home.",
+      "states": [
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"Mango and agar, small cups on the counter\"); T(\"Chocolate pots, small cups in the fridge\")",
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"Mango and agar, small cups on the counter\"); T(\"Crème caramel, chilled to turn out\"); T(\"Chocolate pots, small cups in the fridge\"); T(\"Cornflour pudding, a bowl in the fridge\"); T(\"Tall baked cheesecake, in the fridge\"); click('Show the bars'); await wait(3200)",
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"Mango and agar, small cups on the counter\"); T(\"Chocolate pots, small cups in the fridge\"); T(\"Cornflour pudding, a bowl in the fridge\"); T(\"Crème caramel, chilled to turn out\"); T(\"Tall baked cheesecake, in the fridge\"); click('Show the bars'); await wait(3200)"
+      ]
+    },
+    {
+      "course": "cooking",
+      "lesson": "pressure",
+      "id": "scale-guess",
+      "title": "Beans from La Paz to the pressure cooker",
+      "purpose": "Feel how steeply a little more heat shortens the cooking.",
+      "now": "The hidden bar is judged in words against what is on the screen.",
+      "states": [
+        "click(\"A little less than at sea level\"); click('Lock it in'); await wait(1500)",
+        "click(\"A third as long or less\"); click('Lock it in'); await wait(1500)"
+      ]
+    },
+    {
+      "course": "cooking",
+      "lesson": "starch",
+      "id": "scale-guess",
+      "title": "Where cornflour thickens",
+      "purpose": "Read from two pans at one heat that cornflour needs nearly a boil.",
+      "now": "The hidden bar is judged in words against what is on the screen.",
+      "states": [
+        "click(\"At the same heat as potato starch; it only needs longer\"); click('Lock it in'); await wait(1500)",
+        "click(\"Well above the heat of these pans\"); click('Lock it in'); await wait(1500)"
+      ]
+    },
+    {
+      "course": "cooking",
+      "lesson": "eggs",
+      "id": "scale-guess",
+      "title": "Where a custard thickens",
+      "purpose": "See why milk and sugar push the setting of egg to a higher heat, and how close curdling lies behind it.",
+      "now": "The hidden bar is judged in words against what is on the screen.",
+      "states": [
+        "click(\"At a lower temperature\"); click('Lock it in'); await wait(1500)",
+        "click(\"At a higher temperature\"); click('Lock it in'); await wait(1500)"
+      ]
+    },
+    {
+      "course": "cooking",
+      "lesson": "protein-bowl",
+      "id": "scale-guess",
+      "title": "Protein in a portion",
+      "purpose": "Know which portions anchor a filling bowl, and that quinoa is not one of them.",
+      "now": "Put the items in order by eye; then the bars grow and what was out of place moves home.",
+      "states": [
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"150 g cooked lentils\"); T(\"2 eggs\")",
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"2 eggs\"); T(\"150 g cooked lentils\"); T(\"150 g cooked quinoa\"); T(\"150 g cooked rice\"); click('Show the bars'); await wait(3200)",
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"150 g cooked lentils\"); T(\"2 eggs\"); T(\"150 g cooked quinoa\"); T(\"150 g cooked rice\"); click('Show the bars'); await wait(3200)"
+      ]
+    },
+    {
+      "course": "cooking",
+      "lesson": "water",
+      "id": "scale-guess",
+      "title": "Where the rice water goes",
+      "purpose": "Feel that the rice drinks most of the water and the steam takes the smaller share.",
+      "now": "The hidden bar is judged in words against what is on the screen.",
+      "states": [
+        "click(\"Half into the rice, half off as steam\"); click('Lock it in'); await wait(1500)",
+        "click(\"Mostly into the rice\"); click('Lock it in'); await wait(1500)"
+      ]
+    },
+    {
+      "course": "ecology",
+      "lesson": "breathes",
+      "id": "scale-guess",
+      "title": "Stores of carbon",
+      "purpose": "Judge which store of carbon is the biggest from how deep it goes and how long it has been filling, and see how small the living part is.",
+      "now": "Put the items in order by eye; then the bars grow and what was out of place moves home.",
+      "states": [
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"The deep ocean\"); T(\"Soils\")",
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"The deep ocean\"); T(\"Living plants\"); T(\"Soils\"); click('Show the bars'); await wait(3200)",
+        "const T=(x)=>{const b=[...f.querySelectorAll('.chip')].find((e)=>e.textContent.replace(/^\\d+\\. /,'')===x); if(!b) throw Error('no '+x); b.click();}; T(\"The deep ocean\"); T(\"Soils\"); T(\"Living plants\"); click('Show the bars'); await wait(3200)"
+      ]
+    },
+    {
+      "course": "football",
+      "lesson": "chess",
+      "id": "scale-guess",
+      "title": "Passes on first and ten",
+      "purpose": "See why first and ten is the down a defense can read least.",
+      "now": "The hidden bar is judged in words against what is on the screen.",
+      "states": [
+        "click(\"Mostly passes, as on 3rd and long\"); click('Lock it in'); await wait(1500)",
+        "click(\"About as many runs as passes\"); click('Lock it in'); await wait(1500)"
+      ]
+    },
+    {
+      "course": "football",
+      "lesson": "toe",
+      "id": "scale-guess",
+      "title": "Field goals in 1967",
+      "purpose": "Place the straight-on kickers of 1967 between today’s kickers and the long kicks of their own time.",
+      "now": "The hidden bar is judged in words against what is on the screen.",
+      "states": [
+        "click(\"About as few as the long ones of the 1960s\"); click('Lock it in'); await wait(1500)",
+        "click(\"About half\"); click('Lock it in'); await wait(1500)"
+      ]
+    },
+    {
+      "course": "rivers",
+      "lesson": "olympia",
+      "id": "scale-guess",
+      "title": "The tide at the end of the Sound",
+      "purpose": "See that the tide grows again in the shallow South Sound.",
+      "now": "The hidden bar is judged in words against what is on the screen.",
+      "states": [
+        "click(\"Short of Tacoma's: the tide tires on the way in\"); click('Lock it in'); await wait(1500)",
+        "click(\"Well past Tacoma's: it grows again\"); click('Lock it in'); await wait(1500)"
+      ]
+    },
+    {
+      "course": "cooking",
+      "lesson": "heat",
+      "id": "heat-bench",
+      "title": "A slice twice as thick, in the pot",
+      "purpose": "Feel that twice as thick takes far more than twice as long, by seeing how little the thick slice’s middle has warmed when the thin one is done.",
+      "now": "Two slices cut open side by side; the guess is made from what they look like.",
+      "states": [
+        "click(\"Much more than twice as long\"); click('Lock it in'); await wait(1500)",
+        "click(\"Twice as long, for twice the thickness\"); click('Lock it in'); await wait(1500); set(1,607)",
+        "click(\"Much more than twice as long\"); click('Lock it in'); await wait(1500); set(0,5); set(1,789)"
+      ]
+    },
+    {
+      "course": "cooking",
+      "lesson": "salt",
+      "id": "salt-bench",
+      "title": "A slice twice as thick, salted",
+      "purpose": "Feel that twice as thick takes far more than twice as long, by seeing that salt has not reached the thick slice’s middle when the thin one is half-salted.",
+      "now": "Two slices cut open side by side; the guess is made from what they look like.",
+      "states": [
+        "click(\"Much more than twice as long\"); click('Lock it in'); await wait(1500)",
+        "click(\"Much more than twice as long\"); click('Lock it in'); await wait(1500); set(1,767)",
+        "click(\"Much more than twice as long\"); click('Lock it in'); await wait(1500); set(0,4); set(1,985)"
+      ]
+    },
+    {
+      "course": "ecology",
+      "lesson": "eggs",
+      "id": "magnify",
+      "title": "Where the poison ends up",
+      "purpose": "Feel that a poison the body keeps gathers toward the top of the chain.",
+      "now": "Asks which kilo holds the most; then the dots gather row by row.",
+      "states": [
+        "click(\"The bird, which eats nothing but fish\"); click('Lock it in'); await wait(1500); await wait(900)",
+        "click(\"The bird, which eats nothing but fish\"); click('Lock it in'); await wait(1500); set(0,0.2)"
+      ]
+    },
+    {
+      "course": "ecology",
+      "lesson": "spirit-lake",
+      "id": "spirit",
+      "title": "What has to run out",
+      "purpose": "Work out that the oxygen returns when the dead matter the bacteria eat has run down.",
+      "now": "Asks what must go first; the dead matter joins the chart with the answer.",
+      "states": [
+        "click(\"The drowned soil, bark and needles in the water\"); click('Lock it in'); await wait(1500)",
+        "click(\"The raft of logs lying on the water\"); click('Lock it in'); await wait(1500); set(0,80)"
+      ]
+    },
+    {
+      "course": "ecology",
+      "lesson": "pyramid",
+      "id": "pyramid",
+      "title": "How much meadow a hawk needs",
+      "purpose": "Feel that each step up needs a far bigger piece of ground, so chains stop at four or five levels.",
+      "now": "A meadow from above; the hawk’s square is judged from the jump between mouse and snake.",
+      "states": [
+        "click(\"Outline C\"); click('Lock it in'); await wait(1500)",
+        "click(\"Outline C\"); click('Lock it in'); await wait(1500); set(0,0.2)",
+        "click(\"Outline A\"); click('Lock it in'); await wait(1500); set(0,0.05)"
+      ]
+    }
+  ]
+}

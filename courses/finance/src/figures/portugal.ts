@@ -6,13 +6,13 @@ import { svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
 import { RULES } from '../engine/rules';
 import { federalTax, portugalPensionTax } from '../engine/tax';
-import { COL, figure, guessFirst, k, pct, slider, usd } from './kit';
-import { key, LEFT, rows, type Slip } from './ledger';
-import { LOOK } from './look';
+import { asked, COL, figure, guessFirst, k, pct, slider, usd } from './kit';
+import { key, LEFT, RIGHT, rows, rule, type Slip } from './ledger';
+import { engrave, INK, LOOK } from './look';
 import { pick } from './plot';
 
 const W = 400;
-const { ink, soft } = LOOK;
+const { ink, soft, deep } = LOOK;
 const FX = RULES.portugal.eurPerDollar;
 const eurk = (n: number) => `€${n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : Math.round(n / 1000) + 'k'}`;
 
@@ -22,44 +22,86 @@ export const usPensionTax = (dollars: number, joint: boolean) => federalTax({ pr
 /** Portugal's tax on the same pension income, in dollars. */
 export const ptPensionTaxUsd = (dollars: number, joint: boolean) => portugalPensionTax(dollars * FX, joint) / FX;
 
-/** What the reader should be able to work out: how much more of the same pension Portugal takes, and that the gap widens with income. */
+type Layer = readonly [from: number, to: number, rate: number];
+
+/** A year's pension in dollars, cut into the layers each country taxes, from the bottom: the deduction at 0 percent, then the rates. */
+export function layers(country: 'us' | 'pt', dollars: number, joint: boolean): Layer[] {
+  const people = joint ? 2 : 1;
+  const status = joint ? 'joint' : 'single';
+  const { standardDeduction, brackets } = RULES.federal;
+  const p = RULES.portugal;
+  const free = country === 'us' ? standardDeduction[status] : (people * p.pensionDeduction) / FX;
+  const steps: (readonly [number, number])[] = country === 'us' ? brackets[status].map(([lo, r]) => [lo, r])
+    // A couple's income is halved and taxed twice, so each bracket is twice as deep; the solidarity surcharge starts inside them.
+    : [...new Set([...p.brackets, ...p.solidarity].map(([lo]) => lo))].sort((x, y) => x - y).map((lo) => {
+      const at = (list: readonly (readonly number[])[]) => list.reduce((r, [from, rate]) => (lo >= from ? rate : r), 0);
+      return [(lo * people) / FX, at(p.brackets) + at(p.solidarity)];
+    });
+  return ([[0, free, 0], ...steps.map(([lo, r], i): Layer => [free + lo, i + 1 < steps.length ? free + steps[i + 1][0] : Infinity, r])] as Layer[])
+    .map(([lo, hi, r]): Layer => [lo, Math.min(hi, dollars), r]).filter(([lo, hi]) => hi > lo);
+}
+
+/**
+ * What the reader should be able to see: the same pile of pension under two
+ * countries' rates. Bare paper is untaxed and the closer the lines the higher
+ * the rate, so the darker pile is the one that pays more, and a reader can judge
+ * it before any number is given.
+ */
 export const ptTaxFigure = figure(['pt-tax'], (_ctx, t) => {
-  const f = LOOK.frame(W, 232, 5);
+  const f = LOOK.frame(W, 284, 6);
   const g = svg('g');
   f.svg.append(g);
   let income = 60_000;
   let joint = true;
   const seen = new Set<string>();
+  const [high, foot, wide] = [70, 222, 92];
   const paint = () => {
     const us = usPensionTax(income, joint);
     const pt = ptPensionTaxUsd(income, joint);
-    const max = Math.max(20_000, Math.ceil(Math.max(us, pt) / 10_000) * 10_000);
-    const share = (v: number) => (income ? v / income : 0);
-    const row = (name: string, sub: string, v: number, color: string, hide = false) => ({ name, sub, color, hide, slips: [{ value: v, color, rate: share(v) }], say: `${usd(v)}, ${pct(share(v), 1)}` });
+    const known = open();
+    const Y = (v: number) => foot - (v / income) * (foot - high);
+    const pile = (x: number, name: string, list: readonly Layer[], tax: number, color: string) => {
+      const out: SVGElement[] = [ink(x, 61, name)];
+      let last = Infinity;
+      for (const [lo, hi, r] of list) {
+        const [y, h] = [Y(hi), Y(lo) - Y(hi)];
+        if (r) out.push(engrave(x, y, wide, h, color, Math.min(0.9, r * 1.8)));
+        out.push(svg('rect', { x, y, width: wide, height: h, fill: 'none', stroke: INK, 'stroke-width': 0.8 }));
+        const mid = Math.min(foot - 5, y + h / 2 + 4.5);
+        // The rates stand beside the pile, as many as there is room for.
+        if (last - mid >= 14) { out.push(soft(x + wide + 7, mid, r ? pct(r, r * 1000 % 10 ? 1 : 0) : 'untaxed')); last = mid; }
+      }
+      if (known) {
+        const h = Math.max(1.5, Y(0) - Y(tax));
+        out.push(svg('rect', { x: x + wide + 60, y: foot - h, width: 18, height: h, fill: color }),
+          ink(x, foot + 21, `takes ${usd(tax)}`, { as: 'title', color: deep(color) }));
+      } else out.push(ink(x, foot + 21, 'takes ?', { as: 'title' }));
+      return out;
+    };
     redraw(g,
-      ink(LEFT, 21, `Income tax on ${usd(income)} of IRA and 401(k) withdrawals`),
-      ...rows([
-        row('United States', joint ? 'federal, married jointly' : 'federal, single', us, COL.tax),
-        row('Portugal', joint ? 'IRS, joint filing' : 'IRS, single', pt, COL.portugal, !open()),
-      ], { top: 48, max, step: 52, wide: 268 }),
-      soft(LEFT, 187, `In euros: ${eurk(income * FX)} of pension${open() ? `, ${eurk(pt * FX)} of tax` : ''}, at about $${(1 / FX).toFixed(2)} a euro.`),
-      soft(LEFT, 203, 'Portugal: each pensioner’s deduction, then 2026 brackets.'),
-      soft(LEFT, 219, 'Washington has no income tax.'),
+      ink(LEFT, 21, `The same ${usd(income)} pension, ${joint ? 'a couple' : 'a single person'}`),
+      soft(LEFT, 37, 'The closer the lines, the higher the rate'),
+      ...pile(LEFT, 'In the United States', layers('us', income, joint), us, COL.tax),
+      ...pile(212, 'In Portugal', layers('pt', income, joint), pt, COL.portugal),
+      rule(LEFT, foot, RIGHT, foot, INK, '', 1.2),
+      ...(known ? [soft(LEFT, foot + 38, `${pct(us / income, 1)} of it`), soft(212, foot + 38, `${pct(pt / income, 1)} of it`)] : []),
+      soft(LEFT, 277, `${eurk(income * FX)} at about $${(1 / FX).toFixed(2)} a euro. Rates and deductions for 2026.`),
     );
-    if (!open()) return;
+    if (!known) return;
     seen.add(income < 50_000 ? 'low' : income > 120_000 ? 'high' : 'mid');
-    f.readout.textContent = `On ${usd(income)}, Portugal takes ${usd(pt)} and the US ${usd(us)}`
-      + (pt > us ? `: Portugal's tax is ${(pt / Math.max(1, us)).toFixed(1)} times as large, mostly because its brackets climb much faster.` : '.')
-      + ' An American resident in Portugal owes both, less credits, so in practice pays about the larger.';
+    f.readout.textContent = (us < 1 ? `The US takes nothing from ${usd(income)} and Portugal ${usd(pt)}`
+      : `Portugal takes ${(pt / us).toFixed(1)} times what the US does: ${usd(pt)} against ${usd(us)}`)
+      + '. The US leaves a thick untaxed layer at the bottom; Portugal’s is thin, and its rates climb faster.'
+      + ' An American living in Portugal owes both, less credits, so in practice pays about the larger.';
     if (seen.size >= 2) t.done();
   };
   const chips = pick(['Married couple', 'Single'], 0, (i) => { joint = i === 0; paint(); });
   const sI = slider('Pension income', 20_000, 200_000, 5_000, income, k, (v) => { income = v; paint(); }, 'pretax');
   f.controls.append(chips.node, sI.node);
-  const open = guessFirst(t, f, {
-    ask: 'A married couple, both retired, live on $60,000 a year of withdrawals from their IRAs. The US federal tax on that is $2,840. If they lived in Portugal, roughly how much would Portugal’s income tax be?',
-    options: ['About the same', 'About three times as much', 'About ten times as much'],
-    answer: 1,
+  const open = guessFirst(asked(t, 3), f, {
+    ask: 'Each pile is the same couple’s $60,000 of IRA withdrawals. Look at how much of each is bare paper and how dark the rest is. Which country takes more?',
+    options: ['The United States', 'Portugal, by a little', 'Portugal, by far'],
+    answer: 2,
     sliders: [sI],
     buttons: chips.buttons,
     after: () => paint(),

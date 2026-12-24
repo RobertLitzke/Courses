@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { herd, narration, regionOutcome, regionScript, staleSetScript } from '../src/figures/leases';
-import { click, context, guess, setSlider } from './helpers';
+import { click, context, guess, returning, setSlider } from './helpers';
 
 describe('leases: the herd', () => {
   it('a small herd ends in one query time; it grows by readers times refill time', () => {
@@ -34,7 +34,7 @@ describe('leases: the herd', () => {
     let done = false;
     const h = FIGURES['leases-herd'](context(), 'calm');
     h.done!.then(() => (done = true));
-    guess(h.node, 'Tens of seconds');
+    guess(h.node, 'The crowd keeps itself going');
     setSlider(h.node, 0, 2000);
     await Promise.resolve();
     expect(done).toBe(false);
@@ -42,6 +42,17 @@ describe('leases: the herd', () => {
     setSlider(h.node, 0, 1950);
     await Promise.resolve();
     expect(done).toBe(true);
+  });
+});
+
+describe('leases: a guess from before the question changed', () => {
+  it('keeps its own verdict', async () => {
+    // The third option was right then and is now.
+    const right = FIGURES['leases-herd'](returning(2), 'calm');
+    const wrong = FIGURES['leases-herd'](returning(0), 'calm');
+    await Promise.resolve();
+    expect(right.node.querySelector('.fig-verdict.right')).toBeTruthy();
+    expect(wrong.node.querySelector('.fig-verdict.wrong')).toBeTruthy();
   });
 });
 

@@ -1,16 +1,16 @@
 // Lesson 5, Twenty million voices: an evening emergence spreading over the
 // weather radar (a time lapse), the Doppler shift built from wavefronts
-// (moving source, moving listener, an echo), a horseshoe bat lowering its call
-// to keep the echo in its acoustic fovea, and two bats jamming each other.
+// (moving source, moving listener, an echo), a horseshoe bat whose call the reader
+// tunes to keep the echo in its acoustic fovea, and two bats jamming each other.
 
 import { svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
 import { stir } from '../../../../models/diagram-art/src/stage';
 import { pathOf } from '../../../../models/diagram-art/src/lines';
-import { COL, figure, guessFirst, pick, player, slider, toggles, type FigureFactory } from './kit';
+import { COL, figure, pick, player, slider, toggles, type FigureFactory } from './kit';
 import { SOUND } from './buzz';
 import { chirp, DEEP, LOOK, NIGHT } from './look';
-import { batSide, front, mothTop, para, redrawInPlace, tick } from './parts';
+import { batAbove, batSide, front, mothTop, para, redrawInPlace, tick } from './parts';
 
 const W = 400;
 
@@ -116,72 +116,81 @@ export const wavesFigure = figure(['all'], (ctx, t) => {
 
 // ---- Doppler compensation -------------------------------------------------------
 
-// What the reader should be able to work out: the bat hears one narrow band
-// far better than any other, so it lowers its call by as much as flying
-// raises the echo, and the echo lands back in the band.
+// What the reader should be able to feel: flying squeezes the echo's crests
+// together, so a bat that wants its echo on the one note it hears best must
+// call lower, and lower still the faster it goes. The reader is the bat: they
+// tune the call until the echo lands, at one speed and then at another.
 export const compensationFigure = figure(['fovea'], (_ctx, t) => {
-  const f = LOOK.frame(W, 254, 3);
+  const f = LOOK.frame(W, 302, 4);
   const g = svg('g');
   f.svg.append(g);
   let speed = 5;
-  let lower = false;
-  let sawMiss = false;
+  let call: number = FOVEA.centre;
+  const caught: number[] = [];
   const LO = 78000;
   const HI = 88000;
   const X = (hz: number) => 18 + ((hz - LO) / (HI - LO)) * 364;
-  const BASE = 204;
+  const BASE = 252;
   // How sharply the ear is tuned: a broad low hump, and the fovea's tall narrow peak.
   const keen = (hz: number) => 0.18 * Math.exp(-(((hz - 82000) / 5000) ** 2)) + 0.82 * Math.exp(-(((hz - FOVEA.centre) / (FOVEA.half * 1.2)) ** 2));
   const curve: [number, number][] = [];
-  for (let hz = LO; hz <= HI; hz += 25) curve.push([X(hz), BASE - keen(hz) * 122]);
+  for (let hz = LO; hz <= HI; hz += 25) curve.push([X(hz), BASE - keen(hz) * 112]);
+  /** Crests of a sound along a lane, their spacing changed ten times as much as the pitch is, so the eye can see it. */
+  const lane = (hz: number, y: number, color: string, o = 1) => {
+    const gap = 14 / (1 + (10 * (hz - FOVEA.centre)) / FOVEA.centre);
+    let d = '';
+    for (let x = 362; x > 176; x -= gap) d += `M${x.toFixed(1)},${y - 8}v16`;
+    return svg('path', { d, stroke: color, 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: o });
+  };
+  const good = LOOK.deep(COL.good);
+  const bad = LOOK.deep(COL.bad);
   const paint = () => {
-    const call = lower ? compensatedCall(FOVEA.centre, speed) : FOVEA.centre;
     const echo = echoPitch(call, speed);
     const hit = inFovea(echo);
-    const good = LOOK.deep(COL.good);
-    const bad = LOOK.deep(COL.bad);
     const [a, b] = [X(call), X(echo)];
     const [low, high] = [X(FOVEA.centre - FOVEA.half), X(FOVEA.centre + FOVEA.half)];
     redraw(g,
-      svg('rect', { x: low - 1, y: 62, width: high - low + 2, height: BASE - 62, fill: COL.echo, opacity: 0.28 }),
+      // The same sounds as crests: what goes out, what comes back, and what the ear is built for.
+      LOOK.ink(12, 26, 'call, going out', { color: DEEP.call }), lane(call, 22, COL.call),
+      LOOK.ink(12, 53, 'echo, coming back', { color: hit ? DEEP.echo : bad }), lane(echo, 49, hit ? COL.echo : COL.bad),
+      LOOK.soft(12, 80, 'the note it hears best'), lane(FOVEA.centre, 76, LOOK.color.soft, 0.75),
+      batAbove(160, 36, 0.62, 0, false), svg('rect', { x: 368, y: 10, width: 14, height: 52, fill: COL.rock }),
+      LOOK.ink(12, 116, 'how keenly the bat hears each pitch'),
+      svg('rect', { x: low - 1, y: 136, width: high - low + 2, height: BASE - 136, fill: COL.echo, opacity: 0.28 }),
       svg('path', { d: `${pathOf(curve)}L${X(HI)},${BASE}L${X(LO)},${BASE}Z`, fill: COL.bat, opacity: 0.1 }),
       svg('path', { d: pathOf(curve), fill: 'none', stroke: LOOK.color.soft, 'stroke-width': 1.8 }),
       svg('path', { d: `M18,${BASE} H382`, stroke: LOOK.color.ink, 'stroke-width': 1.3 }),
       ...[78, 80, 82, 84, 86, 88].flatMap((k) => [svg('path', { d: `M${X(k * 1000)},${BASE} v5`, stroke: LOOK.color.ink, 'stroke-width': 1.2 }), LOOK.soft(X(k * 1000), BASE + 19, `${k}`, { anchor: 'middle' })]),
       LOOK.soft(382, BASE + 36, 'pitch, kHz', { anchor: 'end' }),
-      LOOK.ink(12, 22, 'how keenly the bat hears each pitch'),
-      LOOK.ink((low + high) / 2, 56, 'fovea', { anchor: 'middle', color: DEEP.echo }),
-      ...(open() ? [
-        chirp([[a, BASE - 2], [a, 132]], COL.call, 3.4),
-        LOOK.ink(a - 9, 140, `call ${(call / 1000).toFixed(1)}`, { anchor: a < 70 ? 'start' : 'end', color: DEEP.call, edge: LOOK.paper[0] }),
-        chirp([[b, BASE - 2], [b, 100]], hit ? COL.echo : COL.bad, 3.4),
-        LOOK.ink(b + 10, 106, `echo ${(echo / 1000).toFixed(2)}`, { color: hit ? DEEP.echo : bad, edge: LOOK.paper[0], anchor: b > 320 ? 'middle' : 'start' }),
-        speed > 0 ? svg('path', { d: `M${a + 5},${BASE - 26} H${b - 6} m-6,-4.5 l6,4.5 l-6,4.5`, fill: 'none', stroke: LOOK.color.ink, 'stroke-width': 1.6 }) : null,
-        LOOK.ink(388, 42, hit ? '✓ echo in the fovea' : '✕ echo misses the fovea', { anchor: 'end', color: hit ? good : bad }),
-      ] : []),
+      LOOK.ink((low + high) / 2, 132, 'fovea', { anchor: 'middle', color: DEEP.echo }),
+      chirp([[a, BASE - 2], [a, 196]], COL.call, 3.4),
+      LOOK.ink(a < 50 ? a + 9 : a - 9, 204, 'call', { anchor: a < 50 ? 'start' : 'end', color: DEEP.call, edge: LOOK.paper[0] }),
+      chirp([[b, BASE - 2], [b, 164]], hit ? COL.echo : COL.bad, 3.4),
+      LOOK.ink(b > 345 ? b - 10 : b + 10, 170, 'echo', { anchor: b > 345 ? 'end' : 'start', color: hit ? DEEP.echo : bad, edge: LOOK.paper[0] }),
+      b - a > 14 ? svg('path', { d: `M${a + 5},${BASE - 26} H${b - 6} m-6,-4.5 l6,4.5 l-6,4.5`, fill: 'none', stroke: LOOK.color.ink, 'stroke-width': 1.6 }) : null,
+      LOOK.ink(388, 116, hit ? '✓ echo in the fovea' : '✕ echo misses', { anchor: 'end', color: hit ? good : bad }),
     );
-    if (!open()) return;
-    if (!hit && speed >= 2) sawMiss = true;
-    const off = Math.round(echo - FOVEA.centre);
-    f.readout.textContent = lower
-      ? `Flying at ${speed} m/s, the bat calls at ${(call / 1000).toFixed(2)} kHz, ${((FOVEA.centre - call) / 1000).toFixed(2)} kHz below its usual note, and the echo comes back at ${(echo / 1000).toFixed(2)} kHz, in its sharpest hearing.`
-      : speed === 0
-        ? 'Hanging still, the bat calls at 83 kHz and the echo of anything still comes back at 83 kHz, in the fovea.'
-        : `Flying at ${speed} m/s and calling at 83 kHz, the echo comes back ${off} Hz higher, outside a band only a few hundred hertz wide. Tap Lower the call.`;
-    if (sawMiss && lower && hit && speed >= 2) t.done();
+    const drop = (FOVEA.centre - call) / 1000;
+    const below = `${Math.abs(drop).toFixed(1)} kHz ${drop >= 0 ? 'below' : 'above'} its usual note`;
+    f.readout.textContent = speed === 0
+      ? hit ? 'Hanging still, the bat gets back the note it sent. Now let it fly.' : 'Hanging still, the bat gets back the note it sent, so any change to the call is a miss.'
+      : hit
+        ? `At ${speed} m/s, calling ${below} puts the echo squarely in the fovea.${caught.length < 2 ? ' Change the speed and find the call again.' : ' The faster it flies, the lower it has to call.'}`
+        : echo > FOVEA.centre
+          ? `At ${speed} m/s the echo comes back squeezed, higher than the note the bat hears best. Change the call until the echo’s crests match the gray ones.`
+          : 'Too far: now the echo comes back lower than the note the bat hears best.';
+  };
+  // Only a call the reader stops at counts, not one passed on the way.
+  const settle = () => {
+    if (speed < 2 || !inFovea(echoPitch(call, speed)) || caught.some((v) => Math.abs(v - speed) < 1)) return;
+    caught.push(speed);
+    paint();
+    if (caught.length >= 2) t.done();
   };
   const s = slider('Bat speed', 0, 8, 0.5, speed, (v) => `${v} m/s`, (v) => { speed = v; paint(); }, 'bat');
-  const comp = toggles(['Lower the call'], [false], (on) => { lower = on[0]; paint(); });
-  f.controls.append(s.node, comp.node);
-  const open = guessFirst(t, f, {
-    ask: 'A horseshoe bat flies toward a wall at 5 m/s and calls at 83 kHz. Where does the echo come back?',
-    options: ['At 83 kHz, unchanged', 'About 83.2 kHz', 'About 85.4 kHz'],
-    answer: 2,
-    sliders: [s],
-    buttons: comp.buttons,
-    hidden: [comp.node],
-    after: () => paint(),
-  });
+  const c = slider('The bat’s call', 78, 84, 0.1, call / 1000, (v) => `${v.toFixed(1)} kHz`, (v) => { call = Math.round(v * 10) * 100; paint(); }, 'call');
+  for (const x of [s, c]) x.node.addEventListener('change', settle);
+  f.controls.append(s.node, c.node);
   paint();
   return f.node;
 });

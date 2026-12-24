@@ -6,5 +6,23 @@
     "notes": [
       "Change nothing else in the lesson."
     ]
+  },
+  {
+    "lesson": "filter",
+    "added": "2026-12-24",
+    "what": "the figure `rc`: its task, question and readouts, and the text beside it",
+    "notes": [
+      "Reworked so the reader can judge the answer: the guess asks what a higher note sounds like through the same filter; the second use of the figure no longer asks.",
+      "Keep the facts and numbers; do not put the answer back before the figure."
+    ]
+  },
+  {
+    "lesson": "voltage",
+    "added": "2026-12-24",
+    "what": "the figure `cv`: its task, question and readouts, and the text beside it",
+    "notes": [
+      "Reworked so the reader can judge the answer: the guess asks up, down or the same, each with its reason.",
+      "Keep the facts and numbers; do not put the answer back before the figure."
+    ]
   }
 ]

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { mm1Quantile } from 'sysdiagram/queueing';
 import { inFlight, measureServer, REQUEST, slowdown } from '../src/figures/slashdot';
-import { context, guess, setSlider } from './helpers';
+import { context, setSlider } from './helpers';
 
 // Run the live diagrams by hand: every figure is on screen, and frames come when pumped.
 const frames: FrameRequestCallback[] = [];
@@ -47,11 +47,10 @@ describe('slashdot: the figures', () => {
     expect(FIGURES['slashdot-request'](context()).node.textContent).toContain('TLS 1.3');
   });
 
-  it('the queue is done once the guess is in and the load is at 90%', async () => {
+  it('the queue is done once the average time is ten times the work', async () => {
     let done = false;
     const h = FIGURES['slashdot-queue'](context(), 'ninety');
     h.done!.then(() => (done = true));
-    guess(h.node, '50% busy');
     setSlider(h.node, 0, 40);
     await Promise.resolve();
     expect(done).toBe(false);

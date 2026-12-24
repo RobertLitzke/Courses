@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
-import { masterLoad, metadata, say } from '../src/figures/gfs';
-import { click, context, guess, setSlider } from './helpers';
+import { masterLoad, metadata, say, SERVER_2003 } from '../src/figures/gfs';
+import { click, context, setSlider } from './helpers';
 
 // Run the live diagrams by hand: every figure is on screen, and frames come when pumped.
 const frames: FrameRequestCallback[] = [];
@@ -73,11 +73,16 @@ describe('gfs: the figures', () => {
     expect(done).toBe(true);
   });
 
-  it('the estimate is done once the guess is in', async () => {
+  it('the list of chunks fits in one server, with room, from 64 MB chunks', async () => {
+    expect(metadata(1e15, 4e3).memory / SERVER_2003).toBe(4000);
     let done = false;
     const h = FIGURES['gfs-estimate'](context(), 'guess');
     h.done!.then(() => (done = true));
-    guess(h.node, 'About 1 GB');
+    // At 16 MB it fills the server to the last byte.
+    setSlider(h.node, 0, 3);
+    await Promise.resolve();
+    expect(done).toBe(false);
+    setSlider(h.node, 0, 4);
     await Promise.resolve();
     expect(done).toBe(true);
     expect(h.node.textContent).toContain('16 million chunks');

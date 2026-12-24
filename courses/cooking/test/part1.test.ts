@@ -19,8 +19,12 @@ describe('the salt bench', () => {
   });
   it('is done after a guess and a 2 cm slice salted through to half', async () => {
     const h = FIGURES['salt-bench'](context(), 'through');
-    guess(h.node, 'About 10 hours');
-    setSlider(h.node, 0, 2);
+    // The evidence for the answer: when the thin slice is half-salted, the thick one's middle has almost none.
+    const words = [...h.node.querySelectorAll('text')].map((x) => x.textContent).join(' ');
+    expect(words).toMatch(/1 cm: middle 50%/);
+    expect(words).toMatch(/2 cm: middle 4%/);
+    guess(h.node, 'Much more than twice as long');
+    expect(h.node.querySelector('.fig-verdict.right')).not.toBeNull();
     const time = h.node.querySelectorAll('input[type=range]')[1] as HTMLInputElement;
     setSlider(h.node, 1, Number(time.max));
     await expect(h.done).resolves.toBeUndefined();
@@ -39,10 +43,25 @@ describe('the heat bench', () => {
   });
   it('is done after a guess and a 2 cm slice cooked through', async () => {
     const h = FIGURES['heat-bench'](context(), 'through');
-    guess(h.node, 'About 11 minutes');
-    setSlider(h.node, 0, 2);
+    const words = [...h.node.querySelectorAll('text')].map((x) => x.textContent).join(' ');
+    expect(words).toMatch(/1 cm: middle 9\d °C/);
+    expect(words).toMatch(/2 cm: middle 46 °C/);
+    guess(h.node, 'Much more than twice as long');
+    expect(h.node.querySelector('.fig-verdict.right')).not.toBeNull();
+    expect(h.node.querySelector('.fig-readout')!.textContent).toMatch(/4 times as long/);
     const time = h.node.querySelectorAll('input[type=range]')[1] as HTMLInputElement;
     setSlider(h.node, 1, Number(time.max));
     await expect(h.done).resolves.toBeUndefined();
+  });
+});
+
+describe('guesses kept from before the questions changed', () => {
+  it('marks nothing for an old pick, and asks the new question', async () => {
+    for (const id of ['salt-bench', 'heat-bench']) {
+      const h = FIGURES[id]({ ...context(), memo: { restored: true, kept: 1, keep: () => {} } }, 'through');
+      await new Promise((r) => setTimeout(r, 0));
+      expect(h.node.querySelector('.fig-verdict'), id).toBeNull();
+      expect(h.node.querySelectorAll('.chip'), id).toHaveLength(3);
+    }
   });
 });

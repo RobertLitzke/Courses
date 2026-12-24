@@ -119,6 +119,9 @@ export const biasFigure = figure(['centre'], (ctx, t) => {
 
 // ---------------------------------------------------------------------------
 // Gain: a small wiggle in, a bigger one out, upside down.
+// What it is for: following one rise at the base through to the collector. More
+// current pulls the collector down, so the wave comes out upside down; how many
+// times bigger it is comes after, as the payoff.
 
 const WINDOW_AMP = 0.003;
 
@@ -141,16 +144,15 @@ export const gainFigure = figure(['clip'], (ctx, t) => {
   amp.r2.ohms = r2For(re0);
   amp.sig.wave.amp = vin0;
   const gainNow = amp.rc.ohms / re0;
-  const out = (v: number) => volts(Math.round(v * 100) / 100);
 
   const paint = () => {
     if (!guessed) {
-      scr.hide('Guess first');
+      const [going] = capture(amp.parts, [(s) => s.v.in], { window: WINDOW_AMP, n: 240, settled: true, settle: 0.002 });
+      scr.draw([{ volts: going, colour: IN, label: 'in' }]);
       sch.show(solve(amp.parts));
-      f.readout.textContent = `The stage from before, biased near 4.7 V, with Rc = 4.7 kΩ and Re = ${ohms(re0)}. A ${volts(vin0)} peak signal comes in through a coupling capacitor to the base.`;
+      f.readout.textContent = 'The stage from before, with its collector resting about halfway up. Follow one rise of the small wave: the base goes up, more current runs down through Rc, and the collector does what?';
       return;
     }
-    scr.hide(null);
     const [vin, vout] = capture(amp.parts, [(s) => s.v.in, (s) => s.v.out], { window: WINDOW_AMP, n: 240, settled: true, settle: 0.002 });
     scr.draw([{ volts: vout, colour: COL.voltage, label: 'out' }, { volts: vin, colour: IN, ghost: true, label: 'in' }]);
     sch.show(solve(amp.parts));
@@ -167,20 +169,20 @@ export const gainFigure = figure(['clip'], (ctx, t) => {
   };
   // A flash card's options, worked out from its own Re and input, in an order of its own.
   const cardChoices = rnd ? shuffle([
-    { right: true, text: `About ${out(vin0 * gainNow)} each way, upside down`, reply: `Correct: the collector swings Rc / Re = ${gainNow.toFixed(1)} times as far as the base, and the opposite way.` },
-    { text: `${volts(vin0)}, the same as went in`, reply: `The current through Re wiggles with the base, and the same current flows through Rc, ${gainNow.toFixed(1)} times larger, so the collector swings ${gainNow.toFixed(1)} times as far.` },
-    { text: `About ${out(vin0 * gainNow)} each way, the same way up`, reply: 'More current through Rc pulls the collector down, so the output is upside down.' },
-    { text: `About ${out(vin0 * gainNow * 10)} each way, upside down`, reply: `That is a gain of ${(gainNow * 10).toFixed(0)}. The ratio Rc / Re sets it at about ${gainNow.toFixed(1)}.` },
+    { right: true, text: 'Bigger, and upside down', reply: `Correct: the collector swings Rc / Re = ${gainNow.toFixed(1)} times as far as the base, and the opposite way.` },
+    { text: 'The same size, and upside down', reply: `The current through Re wiggles with the base, and the same current flows through Rc, ${gainNow.toFixed(1)} times larger, so the collector swings ${gainNow.toFixed(1)} times as far.` },
+    { text: 'Bigger, and the same way up', reply: 'More current through Rc pulls the collector down, so the output is upside down.' },
+    { text: 'Bigger, and cut flat at the top and bottom', reply: `The collector rests about halfway, and a wave ${gainNow.toFixed(1)} times as big still fits. A bigger input would be cut.` },
   ], rnd) : null;
   const q = guess({
-    question: 'What comes out?',
-    options: cardChoices ? cardChoices.map((c) => c.text) : ['About 0.47 V each way, upside down', '0.1 V, the same as went in', 'About 4.7 V each way'],
+    question: cardChoices ? 'What comes out?' : 'What shape comes out of the collector?',
+    options: cardChoices ? cardChoices.map((c) => c.text) : ['Upside down', 'The same way up', 'Cut flat at the top and bottom'],
     answer: cardChoices ? cardChoices.findIndex((c) => 'right' in c) : 0,
     t,
     replies: cardChoices ? cardChoices.map((c) => c.reply) : [
-      'Correct: the collector swings about 4.7 times as far as the base, and in the opposite direction.',
-      'The emitter follows the base wiggle, which makes the current through Re wiggle by the same proportion. That current flows through Rc too, which is 4.7 times larger than Re.',
-      'A 4.7 V peak output from a 0.1 V input would be a gain of 47. The ratio Rc / Re sets the gain here at about 4.7.',
+      'Correct. When the base goes up, more current runs through Rc and pulls the collector down.',
+      'The base goes up, but the extra current it lets through drops more voltage across Rc, so the collector goes down.',
+      'The collector rests halfway with room on both sides, and this wave is too small to reach either end. A bigger one would be cut.',
     ],
     onLock: () => {
       guessed = fresh = true;
@@ -198,7 +200,7 @@ export const gainFigure = figure(['clip'], (ctx, t) => {
   return f.node;
 }, {
   card: {
-    front: 'A common-emitter stage with Rc = 4.7 kΩ, a given Re and a small sine wave in. What comes out? Guess, then turn the input up until it clips.',
+    front: 'A common-emitter stage with Rc = 4.7 kΩ, a given Re and a small sine wave in. What does the wave at the collector look like? Guess, then turn the input up until it clips.',
     back: 'The input swung Rc / Re times as far and upside down: the current through Re follows the base, and the same current through Rc pulls the collector the other way. Too big an input clips against the supply or saturation.',
   },
 });

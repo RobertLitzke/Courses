@@ -108,6 +108,10 @@ export function batAbove(x: number, y: number, k = 1, turn = 0, dusk = true): SV
     svg('path', { d: 'M6,1.6L4.6,5.4L9,2.8ZM6,-1.6L4.6,-5.4L9,-2.8Z', fill: '#c9afe0' }));
 }
 
+/** A roosting bat, wings folded, hanging head down with its middle at (x, y). */
+export const roosting = (x: number, y: number, k: number, fill: string, edge: string, w: number): SVGElement =>
+  svg('path', { d: 'M0,-10 C6,-9 8,0 5,6 L5.4,12 L1.8,9.4 Q0,10.2 -1.8,9.4 L-5.4,12 L-5,6 C-8,0 -6,-9 0,-10 Z', transform: `translate(${x} ${y}) scale(${k})`, fill, stroke: edge, 'stroke-width': w / k, 'stroke-linejoin': 'round' });
+
 /** A moth, wings spread, 30 across at `k` 1. */
 export const mothTop = (x: number, y: number, k = 1, dusk = false): SVGElement => {
   const w = dusk ? NIGHT.moth : COL.moth;

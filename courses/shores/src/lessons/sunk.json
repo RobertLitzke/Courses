@@ -52,16 +52,16 @@
           "text": "Turnagain Arm's water runs opaque gray with **glacial flour**, bedrock ground to fine silt by glaciers in the surrounding Chugach and Kenai mountains.[^flour] As incoming tidewater spreads across a flat and pauses at slack high tide, suspended silt settles out before the ebb drains away, adding a thin film of mud from a fraction of a millimeter to several millimeters thick on each tide."
         },
         {
-          "type": "text",
-          "text": "Deposition speed depends directly on elevation. Ground sunk far below high tide sits under deep, silt-laden water for hours on every single tide, accumulating mud rapidly. As the mudflat builds upward, fewer tides reach it, flooding lasts for shorter spans under shallower water, and annual buildup slows down. Once the surface nears the highest tides, only a handful of tides per month wash over it and deposition virtually halts. The sunken basin therefore fills fastest when deepest and tapers off right inside the elevation belt where marsh plants thrive."
-        },
-        {
           "type": "interactive_diagram",
           "id": "marsh",
-          "caption": "A drowned meadow's surface after an earthquake drops it, and the tide that lays mud on it. The deeper the surface lies below high tide, the more mud each year brings; as it rises, the mud slows. Bare mud turns to low marsh and then high marsh as the surface climbs. A model.",
-          "task": "Guess, then run the years with a lot of mud and with little",
+          "caption": "A drowned meadow's surface after an earthquake drops it, and the tide that lays mud on it. Bare mud turns to low marsh and then high marsh as the surface climbs. A model.",
+          "task": "Guess, then run the years in a glacial inlet and in a clear bay",
           "goal": "compare",
           "aspect_ratio": 1.45
+        },
+        {
+          "type": "text",
+          "text": "Deposition speed depends directly on elevation. Ground sunk far below high tide sits under deep, silt-laden water for hours on every single tide, accumulating mud rapidly. As the mudflat builds upward, fewer tides reach it, flooding lasts for shorter spans under shallower water, and annual buildup slows down. Once the surface nears the highest tides, only a handful of tides per month wash over it and deposition virtually halts. The sunken basin therefore fills fastest when deepest and tapers off right inside the elevation belt where marsh plants thrive."
         },
         {
           "type": "text",

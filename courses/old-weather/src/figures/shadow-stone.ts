@@ -7,7 +7,7 @@ import { segmented } from 'didactics/ui';
 import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
 import { PACE } from '../../../../models/diagram-art/src/traffic';
 import { air, drops, GROUND, H, land, paintRange, PEAK, UP, W } from './heavy-art';
-import { COL, figure, frame, guessFirst, slider } from './kit';
+import { COL, figure, frame, slider } from './kit';
 import { LOOK, slab, wind } from './look';
 
 // ---- Caliche: how deep the soil's carbonate sits -------------------------------
@@ -34,10 +34,15 @@ export function depthFromRain(p: number): number | null {
 const DEEP = 150;
 const WET = 1400;
 
+// What it is for: feeling that rain pushes the white layer down, so its depth is
+// a rain gauge. The reader raises the rain until the layer sits where it was
+// found at John Day, and the chart beside it draws only the rains they have
+// tried, so the gauge is theirs.
 export const calicheFigure = figure(['matched'], (_ctx, t) => {
   const f = LOOK.frame(W, 278, 4);
-  let rain = 300;
-  let open = false;
+  let rain = 150;
+  /** The rains tried so far. */
+  const tried = [150, 150];
   const [top, per] = [48, 1.24]; // drawing units per cm
   const Y = (cm: number) => top + cm * per;
   const X = (mm: number) => 226 + (mm / WET) * 162;
@@ -64,54 +69,39 @@ export const calicheFigure = figure(['matched'], (_ctx, t) => {
     }
     // The spread of the fit, about 150 mm of rain either way, as depth.
     const spread = (mm: number): [number, number] => [depthFromRain(Math.max(150, mm - 150)) ?? DEEP, Math.min(DEEP, depthFromRain(mm + 150) ?? DEEP)];
-    if (d !== null) {
+    if (d !== null && d <= DEEP) {
       const [lo, hi] = spread(rain);
       parts.push(
         svg('rect', { x, y: Y(lo), width: w, height: Math.max(2, Y(hi) - Y(lo)), fill: '#fffaf0', opacity: 0.3 }),
         slab(x, Y(d) - 6, w, 12, '#fdf8ea', 12),
         ...Array.from({ length: 13 }, (_, i) => svg('circle', { cx: x + 6 + i * 9.8, cy: Y(d) + ((i * 5) % 9) - 4, r: 2.4 + (i % 3) * 0.7, fill: '#ffffff', stroke: '#cbbf9f', 'stroke-width': 0.7 })),
         LOOK.ink(x + w / 2, Y(d) + 24, `carbonate at ${Math.round(d)} cm`, { anchor: 'middle', edge: '#f4e6d2' }));
-    } else parts.push(svg('rect', { x: x + 6, y: Y(92), width: w - 12, height: 38, fill: LOOK.paper[0], opacity: 0.92 }), LOOK.ink(x + w / 2, Y(92) + 16, 'no carbonate:', { anchor: 'middle' }), LOOK.soft(x + w / 2, Y(92) + 31, 'rain washes it out', { anchor: 'middle' }));
-    // The gauge itself, on the same scale of depth: shown once the guess is in.
+    } else parts.push(svg('rect', { x: x + 6, y: Y(92), width: w - 12, height: 38, fill: LOOK.paper[0], opacity: 0.92 }), LOOK.ink(x + w / 2, Y(92) + 16, d === null ? 'no carbonate:' : 'carbonate lies', { anchor: 'middle' }), LOOK.soft(x + w / 2, Y(92) + 31, d === null ? 'rain washes it out' : 'below this pit', { anchor: 'middle' }));
+    // The gauge itself, on the same scale of depth, as far as the reader has tried it.
     parts.push(svg('rect', { x: X(0), y: Y(0), width: X(WET) - X(0), height: DEEP * per, fill: '#ffffff', opacity: 0.4 }), LOOK.ink(X(0), 40, 'Layer’s depth by rain'));
-    if (open) {
-      const mm = Array.from({ length: 27 }, (_, i) => 150 + i * 25);
+    {
+      const upTo = Math.min(tried[1], rainFromDepth(DEEP)); // where the curve leaves the pit
+      const mm = [...Array.from({ length: 31 }, (_, i) => 150 + i * 25).filter((v) => v < upTo), upTo];
       const line = (pts: (readonly [number, number])[]) => pts.map(([a, b]) => `${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(' ');
       parts.push(
         svg('polygon', { points: line([...mm.map((v) => [v, spread(v)[0]] as const), ...mm.map((v) => [v, spread(v)[1]] as const).reverse()]), fill: '#c8a97a', opacity: 0.45 }),
         svg('polyline', { points: line(mm.map((v) => [v, depthFromRain(v) ?? DEEP] as const)), fill: 'none', stroke: ink, 'stroke-width': 2.4 }),
-        svg('rect', { x: X(900), y: Y(0), width: X(WET) - X(900), height: DEEP * per, fill: '#b0603c', opacity: 0.28 }), LOOK.soft(X(1150), Y(66), 'none', { anchor: 'middle' }), LOOK.soft(X(1150), Y(66) + 14, 'left', { anchor: 'middle' }),
-        svg('line', { x1: x, y1: Y(40), x2: X(WET), y2: Y(40), stroke: LOOK.deep(COL.soil), 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }), LOOK.ink(X(WET), Y(40) - 6, 'John Day: 40 cm', { anchor: 'end', color: LOOK.deep(COL.soil), edge: '#f4e6d2' }),
-        ...(d === null ? [] : [svg('path', { d: `M${X(rain)},${Y(DEEP)}V${Y(d)}`, stroke: blue, 'stroke-width': 1.4 }), svg('circle', { cx: X(rain), cy: Y(d), r: 5, fill: blue, stroke: '#fff', 'stroke-width': 1.4 })]));
-    } else parts.push(LOOK.ink(X(WET / 2), Y(84), '?', { as: 'figure', anchor: 'middle', color: LOOK.deep(COL.soil) }));
+        ...(tried[1] <= 900 ? [] : [svg('rect', { x: X(900), y: Y(0), width: X(WET) - X(900), height: DEEP * per, fill: '#b0603c', opacity: 0.28 }), LOOK.soft(X(1150), Y(66), 'none', { anchor: 'middle' }), LOOK.soft(X(1150), Y(66) + 14, 'left', { anchor: 'middle' })]),
+        svg('line', { x1: x, y1: Y(40), x2: X(WET), y2: Y(40), stroke: LOOK.deep(COL.soil), 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }), LOOK.ink(X(WET), Y(40) - 6, 'found here', { anchor: 'end', color: LOOK.deep(COL.soil), edge: '#f4e6d2' }),
+        ...(d === null || d > DEEP ? [] : [svg('path', { d: `M${X(rain)},${Y(DEEP)}V${Y(d)}`, stroke: blue, 'stroke-width': 1.4 }), svg('circle', { cx: X(rain), cy: Y(d), r: 5, fill: blue, stroke: '#fff', 'stroke-width': 1.4 })]));
+    }
     parts.push(...([[0, '0'], [500, '500'], [1000, '1,000 mm']] as const).flatMap(([v, s]) => [svg('line', { x1: X(v), y1: Y(DEEP), x2: X(v), y2: Y(DEEP) + 5, stroke: ink, 'stroke-width': 1.2 }), LOOK.soft(X(v), Y(DEEP) + 18, s, { anchor: 'middle' })]));
     redraw(g, ...parts);
-    if (!open) return;
     f.readout.textContent = d === null
       ? 'Above about 900 to 1,000 mm a year, water drains right through and carries the dissolved calcium away. A deep red soil with no carbonate marks a wet climate, but cannot say how wet.'
-      : `Water soaks to about ${Math.round(d)} cm before the dry season pulls it back up and out, and the calcium carbonate it carried is left there. Wetter years push the layer deeper; drier ones bring it up.`;
-    if (open && d !== null && Math.abs(d - 40) < 6 && t.goal === 'matched') t.done();
+      : Math.abs(d - 40) < 6
+        ? `The layer sits where it was found at John Day. About ${Math.round(rain / 10) * 10} mm of rain a year would put it there, close to what dry Spokane gets now and less than half of Seattle’s.`
+        : `Water soaks to about ${Math.round(d)} cm before the dry season pulls it back up, and the white carbonate it carried is left there. ${d < 40 ? 'The fossil layer lies deeper: it took more rain.' : 'The fossil layer lies higher: it took less rain.'}`;
+    if (d !== null && Math.abs(d - 40) < 6 && t.goal === 'matched') t.done();
   };
-  const rs = slider('Rain', 150, 1400, 10, rain, (v) => `${Math.round(v)} mm a year`, (v) => { rain = v; paint(); }, 'water');
+  const rs = slider('Rain', 150, 1400, 10, rain, (v) => `${Math.round(v)} mm a year`, (v) => { rain = v; tried[1] = Math.max(tried[1], v); paint(); }, 'water');
   f.controls.append(rs.node);
   paint();
-  guessFirst(t, f, {
-    ask: 'A fossil soil at John Day has its carbonate layer 40 cm below the old surface. About how much rain fell there each year? Guess, then set the rain to match.',
-    options: ['About 400 mm', 'About 800 mm', 'Over 1,500 mm'],
-    answer: 0,
-    sliders: [rs],
-    reveal: 'done',
-    why: [
-      'A carbonate layer 40 cm down marks a dry climate, roughly 400 mm a year: semi-arid grassland or scrub.',
-      'At around 800 mm the water soaks well over a metre down before the carbonate is left behind.',
-      'In climates that wet, no carbonate stays in the soil at all: the rain washes it out.',
-    ],
-    after: () => {
-      open = true;
-      paint();
-      f.readout.textContent = 'Move the rain until the carbonate layer sits 40 cm down.';
-    },
-  });
   return f.node;
 });
 

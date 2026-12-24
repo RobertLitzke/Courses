@@ -40,13 +40,13 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The chart gives typical free glutamate in milligrams per 100 g. One bar is hidden; guess it before you see it."
+          "text": "Put these five foods in order by the free glutamate in them before you see the amounts. Ask of each one how far its proteins have been broken down, and how much water is left to dilute what came loose."
         },
         {
           "type": "interactive_diagram",
           "id": "scale-guess",
           "caption": "Free glutamate in some everyday foods, milligrams per 100 g. Values are typical; each food varies with ripeness, age and brand.",
-          "task": "Guess the hidden bar",
+          "task": "Put them in order, then see the amounts",
           "goal": "guess",
           "options": {
             "title": "Free glutamate, mg per 100 g",
@@ -59,9 +59,13 @@
               { "label": "Dried kombu", "value": 2200, "color": "aroma" }
             ],
             "guess": {
-              "item": 3,
-              "ask": "How much free glutamate is in 100 g of parmesan aged two years?",
-              "options": [160, 600, 1600, 5000]
+              "order": "up",
+              "ask": "Which has the least free glutamate, and which the most?",
+              "ends": [
+                "least",
+                "most"
+              ],
+              "why": "Fresh peas still have their proteins whole. Tomatoes have ripened, soy sauce has fermented for months but is mostly water, and the parmesan aged for two years as it dried. Kombu is glutamate-rich kelp with the water gone."
             }
           }
         },

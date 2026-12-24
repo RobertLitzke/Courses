@@ -1,5 +1,5 @@
 // C1, The falls that went under: the Columbia from Canada to the sea turned
-// into a stair of reservoirs (a time lapse of the dams, 1930 to 1975); Celilo
+// into a stair of reservoirs (the dams filled one by one, and the one stretch of river left between them); Celilo
 // Falls at low water, in the June flood and under the lake (a still); and what
 // storage does to the year's hydrograph at The Dalles (live, guess first).
 
@@ -60,7 +60,10 @@ const NATURAL: readonly Pt[] = [
   ...DAMS.slice(0, 2).map((d): Pt => [d.km, d.tail]),
   [CELILO.km - 1, CELILO.below],
   [CELILO.km + 1, CELILO.above],
-  ...DAMS.slice(2).map((d): Pt => [d.km, d.tail]),
+  ...DAMS.slice(2, 4).map((d): Pt => [d.km, d.tail]),
+  // The head of McNary's lake, at Richland: the Hanford Reach runs the 82 km (51 miles) from here to Priest Rapids.
+  [557, 104],
+  ...DAMS.slice(4).map((d): Pt => [d.km, d.tail]),
   [BORDER, 393],
 ];
 
@@ -90,7 +93,7 @@ export function surface(km: number, year: number): number {
 /** Kilometres of river between Bonneville's site and the border still running free of a reservoir in `year`. */
 export function freeKm(year: number, from = DAMS[0].km): number {
   let free = 0;
-  for (let km = from; km < BORDER; km += 1) if (surface(km + 0.5, year) - natural(km + 0.5) < 0.5) free += 1;
+  for (let km = from; km < BORDER; km += 1) if (surface(km + 0.5, year) - natural(km + 0.5) < 0.05) free += 1;
   return free;
 }
 
@@ -108,21 +111,34 @@ const EVENTS: Record<number, string> = {
   1968: 'John Day, the last step between the Gorge and the Snake.',
 };
 
-// What it is for: work out how little of the river still runs, by watching
-// each lake reach back to the foot of the next dam. The bar under the chart
-// adds the free stretches up, on the same scale of kilometers.
+/** The dams in the order they filled, and the stretch of river above each: up to the next dam, or the border. */
+export const FILLED = [...DAMS].sort((a, b) => a.year - b.year);
+export const STRETCHES = DAMS.map((d, i) => ({ dam: d, from: d.km, to: DAMS[i + 1]?.km ?? BORDER, above: DAMS[i + 1]?.name }));
+/** The dam whose lake stops short of the next one: the Hanford Reach lies above it. */
+const SHORT_LAKE = 'McNary';
+
+// What it is for: see a river turn into a stair of lakes, and find the one
+// place where a river is left. The reader fills the dams one by one, then
+// hunts for the stretch whose surface still slopes along the old river. The bar
+// under the chart, on the same scale, adds it up once it is found.
 export const stairFigure = figure(['end'], (ctx, t) => {
-  const f = LOOK.frame(W, 306, 4);
-  const g = svg('g');
-  f.svg.append(g);
+  const f = LOOK.frame(W, 334, 4);
+  const [g, taps] = [svg('g'), svg('g')];
+  f.svg.append(g, taps);
   const { ink, soft, deep } = LOOK;
   const [blue, works, orange] = [COL.water, COL.works, COL.flow].map(deep);
-  const ax = axes(LOOK, { x: 40, y: 50, w: 338, h: 165, across: { from: 0, to: 1210, marks: [[0, 'sea'], [200, '200 km'], 400, 600, 800, [1000, '1,000'], [1199, 'border']] }, up: { from: 0, to: 420, marks: [0, 100, 200, 300, 400] } });
+  const ax = axes(LOOK, { x: 40, y: 50, w: 338, h: 193, across: { from: 0, to: 1210, marks: [[0, 'sea'], [200, '200 km'], 400, 600, 800, [1000, '1,000'], [1199, 'border']] }, up: { from: 0, to: 420, marks: [0, 100, 200, 300, 400] } });
   const nat: Pt[] = [];
   for (let km = 0; km <= BORDER; km += 2) nat.push([km, natural(km)]);
   const labels: Record<string, [number, number, 'start' | 'middle' | 'end']> = { Bonneville: [17, -40, 'end'], 'The Dalles': [6, -62, 'end'], McNary: [0, -30, 'middle'], 'Grand Coulee': [-8, -4, 'end'] };
-  let year = 1930;
+  let filled = 0;
+  let found = !!t.restored;
+  /** The stretch last tapped, when it was the wrong one; TIDAL is the river below Bonneville. */
+  let wrong = -1;
+  const TIDAL = STRETCHES.length;
+  const all = () => filled === DAMS.length;
   const paint = () => {
+    const year = filled ? FILLED[filled - 1].year : 1930;
     const pts: Pt[] = [];
     for (let km = 0; km <= BORDER; km += 2) pts.push([km, surface(km, year)]);
     const built = damsBy(year);
@@ -130,48 +146,63 @@ export const stairFigure = figure(['end'], (ctx, t) => {
     const free = freeKm(year);
     // The free stretches between Bonneville and the border, as runs of km.
     const runs: [number, number][] = [];
-    for (let km = DAMS[0].km; km < BORDER; km += 1) if (surface(km + 0.5, year) - natural(km + 0.5) < 0.5) { const last = runs[runs.length - 1]; if (last && last[1] === km) last[1] = km + 1; else runs.push([km, km + 1]); }
+    for (let km = DAMS[0].km; km < BORDER; km += 1) if (surface(km + 0.5, year) - natural(km + 0.5) < 0.05) { const last = runs[runs.length - 1]; if (last && last[1] === km) last[1] = km + 1; else runs.push([km, km + 1]); }
     const long = runs.filter(([p, q]) => q - p > 3);
+    const miss = STRETCHES[wrong];
     redraw(g,
-      ink(12, 20, 'Meters above the sea'), ink(388, 21, String(year), { as: 'title', anchor: 'end' }),
-      ...key(40, 38, 'before the dams', blue, { dash: true }), ...key(182, 38, 'with the dams so far', blue, { line: true }),
+      ink(12, 20, 'Meters above the sea'), ink(388, 21, filled ? String(year) : 'before the dams', { as: 'title', anchor: 'end' }),
+      ...key(40, 38, 'the old river', blue, { dash: true }), ...key(182, 38, 'the water now', blue, { line: true }),
       ...ax.ground,
       tints(pts.map(([x, y]) => [ax.X(x), ax.Y(y)]), ax.Y(0), [100, 200, 300].map(ax.Y), COL.water),
-      ax.between(pts, nat, COL.water, 0.34),
+      ax.between(pts, nat, COL.water, 0.62),
       ax.curve(nat, blue, 1.3, '4 3'),
+      ...(miss ? [box(ax.X(miss.from), ax.Y(420), ax.X(miss.to) - ax.X(miss.from), ax.Y(0) - ax.Y(420), COL.works, { opacity: 0.2 })] : []),
       ...built.map((d) => box(ax.X(d.km) - 2.6, ax.Y(d.pool) - 3, 5.2, ax.Y(d.tail) - ax.Y(d.pool) + 6, COL.works, { stroke: '#ffffff', 'stroke-width': 0.7 })),
       ...built.filter((d) => d.named).flatMap((d) => { const [dx, dy, anchor] = labels[d.name]; const [x, y] = [ax.X(d.km), ax.Y(d.pool)]; return [...(d.name === 'Grand Coulee' ? [] : [rule(x, y + dy + 4, x, y - 4, works, 1)]), ink(x + dx, y + dy, d.name, { anchor, color: works, edge: LOOK.paper[0] })]; }),
       // Celilo: a dot on the old river, open once it is drowned.
       rule(ax.X(CELILO.km) + 3, ax.Y(CELILO.above) + 4, ax.X(CELILO.km) + 16, ax.Y(12) - 5, INK.ink, 1),
       svg('circle', { cx: ax.X(CELILO.km), cy: ax.Y(CELILO.above), r: 5, fill: drowned ? '#ffffff' : COL.flow, stroke: drowned ? orange : '#ffffff', 'stroke-width': 1.8 }),
       ink(ax.X(CELILO.km) + 19, ax.Y(9), drowned ? 'Celilo Falls, under the lake' : 'Celilo Falls', { color: orange, edge: '#e3eef0' }),
-      ...(year >= 1959 ? [rule(ax.X(560), ax.Y(76), ax.X(639), ax.Y(76), orange, 3), ink(ax.X(645), ax.Y(76) + 4, 'Hanford Reach', { color: orange, edge: '#e3eef0' })] : []),
-      ...(open() ? [
-        ink(12, 262, 'Still running free above the tide'), ink(ax.X(BORDER), 262, `${big(free)} km`, { anchor: 'end', color: blue }),
-        box(ax.X(DAMS[0].km), 270, ax.X(BORDER) - ax.X(DAMS[0].km), 14, COL.works, { opacity: 0.32 }),
-        ...long.map(([p, q]) => box(ax.X(p), 270, ax.X(q) - ax.X(p), 14, COL.water)),
-        soft(ax.X(DAMS[0].km) - 6, 281, 'tide below', { anchor: 'end' }), ...key(ax.X(DAMS[0].km) - 4, 300, 'free river', COL.water), ...key(ax.X(DAMS[0].km) + 92, 300, 'a reservoir', '#d3bfcf'),
-      ] : []),
-      ...(open() ? [] : [soft(ax.X(1210), 258, 'km from the mouth', { anchor: 'end' })]),
+      ...(found && year >= 1959 ? [rule(ax.X(565), ax.Y(78), ax.X(639), ax.Y(78), orange, 3), ink(ax.X(645), ax.Y(78) + 4, 'Hanford Reach', { color: orange, edge: '#e3eef0' })] : []),
+      ...(found ? [
+        ink(12, 290, 'Still a river, above the tide'), ink(ax.X(BORDER), 290, `${big(free)} km`, { anchor: 'end', color: blue }),
+        box(ax.X(DAMS[0].km), 298, ax.X(BORDER) - ax.X(DAMS[0].km), 14, COL.works, { opacity: 0.32 }),
+        ...long.map(([p, q]) => box(ax.X(p), 298, ax.X(q) - ax.X(p), 14, COL.water)),
+        soft(ax.X(DAMS[0].km) - 6, 309, 'tide below', { anchor: 'end' }), ...key(ax.X(DAMS[0].km) - 4, 328, 'free river', COL.water), ...key(ax.X(DAMS[0].km) + 92, 328, 'a reservoir', '#d3bfcf'),
+      ] : [
+        soft(ax.X(1210), 286, 'km from the mouth', { anchor: 'end' }),
+        ...(all() ? [ink(12, 308, 'One stretch is still a river.', { as: 'title' }), ink(12, 326, 'Tap it on the chart.')] : []),
+      ]),
     );
-    if (!open()) return;
-    const news = Object.entries(EVENTS).filter(([y]) => Number(y) <= year).pop();
-    const n = built.length;
-    f.readout.textContent = `${news ? `${news[0]}: ${news[1]} ` : 'Before the dams: rapids and falls the whole way, and salmon running to Canada. '}${n} dam${n === 1 ? '' : 's'}; ${big(free)} of the ${big(BORDER - DAMS[0].km)} km above the tide still run free.`;
-    if (year >= 1968) t.done();
+    taps.style.display = all() && !found ? '' : 'none';
+    const last = FILLED[filled - 1];
+    const left = Math.round((100 * free) / (BORDER - DAMS[0].km));
+    f.readout.textContent = all() && !found
+      ? wrong === TIDAL
+        ? 'Below Bonneville the water runs free, but this far down it rises and falls with the tide. Look above that dam, for water that still slopes.'
+        : miss
+        ? `No: the lake behind ${miss.dam.name} is flat and reaches ${miss.above ? `the foot of ${miss.above}` : 'the border'}. A river slopes. Look for water that still follows the old dashed line.`
+        : 'All 11 dams hold water, and lake after lake reaches the foot of the next dam. One stretch still slopes the way the old river did. Where is it?'
+      : found && all()
+        ? `The Hanford Reach: McNary’s lake runs out below it, and Priest Rapids stands above it. It is ${big(free)} km of river, out of the ${big(BORDER - DAMS[0].km)} km between the tide and the border: less than a tenth.`
+        : `${last ? `${last.year}: ${EVENTS[last.year]}` : 'Before the dams: rapids and falls the whole way, and salmon running to Canada. Fill the dams one by one.'}${found && filled ? ` ${left}% of the river above the tide still runs free.` : ''}`;
   };
-  const years = slider('Year', 1930, 1975, 1, year, (v) => `${v}`, (v) => { year = v; paint(); }, 'works');
-  const play = player(years, ctx, { seconds: 14 });
-  f.controls.append(play.node, years.node);
-  const open = guessFirst(t, f, {
-    ask: 'Above the reach of the tide, the Columbia in the United States runs about 960 km. How much of it still runs free of a reservoir today?',
-    options: ['About half', 'About a quarter', 'Less than a tenth'],
-    answer: 2,
-    reveal: 'done',
-    sliders: [years],
-    buttons: [play.node],
-    after: () => paint(),
+  [...STRETCHES, { dam: { name: 'the sea' }, from: 0, to: DAMS[0].km, above: DAMS[0].name }].forEach((s, i) => {
+    const hit = box(ax.X(s.from), ax.Y(420), ax.X(s.to) - ax.X(s.from), ax.Y(0) - ax.Y(420), '#000000', { 'fill-opacity': 0, role: 'button', tabindex: 0, 'aria-label': `The river from ${s.dam.name} to ${s.above ?? 'the border'}`, style: 'cursor:pointer' });
+    const tap = () => {
+      if (!all() || found) return;
+      found = s.dam.name === SHORT_LAKE;
+      wrong = found ? -1 : i;
+      paint();
+      if (found) t.done();
+    };
+    hit.addEventListener('click', tap);
+    hit.addEventListener('keydown', (e) => { if (e instanceof KeyboardEvent && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(); } });
+    taps.append(hit);
   });
+  const dams = slider('Dams filled', 0, DAMS.length, 1, 0, (v) => `${v} of ${DAMS.length}`, (v) => { filled = v; wrong = -1; paint(); }, 'works');
+  const play = player(dams, ctx, { seconds: 14 });
+  f.controls.append(play.node, dams.node);
   paint();
   return f.node;
 });

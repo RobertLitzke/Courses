@@ -1,6 +1,6 @@
 // Lesson 21, Brighter than a galaxy: a flickering source, smeared by the time
-// light takes to cross it; and S2's orbit round the centre of our galaxy, timed
-// for the central mass the reader chooses.
+// light takes to cross it; and S2 going once round the center of our galaxy,
+// raced by a star round the mass the reader chooses.
 
 import { svg } from 'didactics/dom';
 import { line, redraw } from 'didactics/draw';
@@ -8,7 +8,8 @@ import { makeRng } from 'didactics/rng';
 import { axes } from '../../../../models/diagram-art/src/axes';
 import { pathOf, type Pt } from '../../../../models/diagram-art/src/lines';
 import { sky } from './atlas';
-import { figure, guessFirst, sig, slider } from './kit';
+import { stir } from '../../../../models/diagram-art/src/stage';
+import { big, figure, guessFirst, onStop, sig, slider } from './kit';
 import { GOLD, INKS, LINES, LOOK } from './look';
 
 const W = 400;
@@ -131,67 +132,79 @@ function at(year: number, p: number): [number, number] {
   return [Math.cos(e) - S2.e, Math.sqrt(1 - S2.e ** 2) * Math.sin(e)];
 }
 
-export const s2Figure = figure(['mass'], (_ctx, t) => {
-  const f = LOOK.frame(W, 284, 4, LOOK.dusk);
+// What it is for: feeling that the mass in the middle sets the pace, and how
+// much of it this takes. S2 goes once round; a star round the reader's mass
+// sets off with it. Add mass until the two come home together: four million
+// Suns, at a point where nothing shines.
+export const s2Figure = figure(['mass'], (ctx, t) => {
+  const f = LOOK.frame(W, 284, 5, LOOK.dusk);
   const g = svg('g');
-  let millions = 1;
-  let guessed = false;
-  const years = Array.from({ length: 31 }, (_, i) => 1994 + i);
-  // The ellipse on the page: long axis across, the centre of mass near the right end.
+  let millions = 0.2;
+  const lap = period(S2.mass);
+  // The ellipse on the page: long axis across, the center of mass near the right end.
   const k = 184;
   const [ox, oy] = [364, 150];
   const px = ([a, b]: [number, number]): Pt => [ox + a * k, oy + b * k];
+  /** Where a star is `years` after its closest pass, on a lap of `p` years. */
+  const spot = (years: number, p: number) => px(at(S2.peri + years, p));
   const ring = Array.from({ length: 201 }, (_, i) => { const e = (i / 200) * Math.PI * 2; return px([Math.cos(e) - S2.e, Math.sqrt(1 - S2.e ** 2) * Math.sin(e)]); });
-  const [near, away] = [px(at(2018.4, period(S2.mass))), px(at(2010.4, period(S2.mass)))];
+  const [near, away] = [spot(0, lap), spot(lap / 2, lap)];
   const nep = (30 / S2.a) * k;
   f.svg.append(
-    sky(W, 284, 23, 18), LOOK.cream(14, 24, 'S2, year by year, 1994 to 2024', { as: 'title' }),
-    svg('circle', { cx: 19, cy: 43, r: 2.8, fill: INKS.cream }), LOOK.pale(28, 47, 'measured'), svg('circle', { cx: 109, cy: 43, r: 5, fill: 'none', stroke: GOLD, 'stroke-width': 1.6 }), LOOK.pale(120, 47, 'with the mass you choose'),
+    sky(W, 284, 23, 18), LOOK.cream(14, 24, 'S2, once round: 2002 to 2018', { as: 'title' }),
+    svg('circle', { cx: 19, cy: 43, r: 2.8, fill: INKS.cream }), LOOK.pale(28, 47, 'S2, year by year'), svg('circle', { cx: 139, cy: 43, r: 5, fill: GOLD }), LOOK.pale(150, 47, 'a star round your mass'),
     svg('path', { d: pathOf(ring), fill: 'none', stroke: LINES.night, 'stroke-width': 1 }),
     svg('circle', { cx: ox, cy: oy, r: 9, fill: GOLD, opacity: 0.22 }), svg('circle', { cx: ox, cy: oy, r: 4, fill: '#000000', stroke: GOLD, 'stroke-width': 1.6 }),
     LOOK.cream(ox - 14, oy + 5, 'Sagittarius A*', { anchor: 'end', color: GOLD, edge: LOOK.dusk[0] }),
-    LOOK.pale(near[0] + 8, 246, 'closest, 2018', { anchor: 'end' }), svg('path', { d: `M${near[0]},233V${near[1] + 6}`, stroke: INKS.pale, 'stroke-width': 1 }),
-    LOOK.pale(away[0] + 14, away[1] + 4, 'furthest, 2010'),
+    LOOK.pale(near[0] + 8, 246, 'closest', { anchor: 'end' }), svg('path', { d: `M${near[0]},233V${near[1] + 10}`, stroke: INKS.pale, 'stroke-width': 1 }),
+    LOOK.pale(away[0] + 16, away[1] + 4, 'farthest, 2010'),
     svg('circle', { cx: 24, cy: 262, r: nep, fill: 'none', stroke: INKS.cream, 'stroke-width': 1.3 }), LOOK.pale(37, 266, 'Neptune’s orbit, to the same scale'),
     g,
   );
+  /** How far through S2's own lap the two have run, 0 to 1. At rest S2 is home. */
+  let ran = 1;
+  const ok = () => Math.abs(millions / S2.mass - 1) < 0.15;
+  const amount = (v: number) => (v < 1 ? `${big(Number((v * 1e6).toPrecision(2)))} Suns` : `${sig(v, 2)} million Suns`);
   const paint = () => {
     const p = period(millions);
-    const parts: SVGElement[] = [];
-    const hits: SVGElement[] = [];
-    for (const y of years) {
-      const [is, would] = [px(at(y, period(S2.mass))), px(at(y, p))];
-      hits.push(svg('circle', { cx: would[0], cy: would[1], r: 5, fill: 'none', stroke: GOLD, 'stroke-width': 1.6 }), svg('circle', { cx: is[0], cy: is[1], r: 2.8, fill: INKS.cream }));
-    }
-    // One year picked out: where it was in 2010, and where your mass would have put it.
-    const would = px(at(2010.4, p));
-    if (Math.hypot(would[0] - away[0], would[1] - away[1]) > 12) parts.push(
-      svg('path', { d: pathOf([away, would]), stroke: GOLD, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }),
-      LOOK.cream(would[0] + (would[0] < 200 ? 14 : -10), would[1] + (would[1] > 150 ? -10 : 22), 'yours, 2010', { color: GOLD, anchor: would[0] < 200 ? 'start' : 'end', edge: LOOK.dusk[0] }),
-      svg('circle', { cx: would[0], cy: would[1], r: 5, fill: GOLD }),
+    const years = ran * lap;
+    const laps = years / p;
+    const [is, yours] = [spot(years, lap), spot(years, p)];
+    // The way yours has come: the whole ring once it has been round.
+    // Points close together near the closest pass, where the star is fastest.
+    const share = Math.min(1, laps);
+    const way = [...Array.from({ length: 121 }, (_, i) => i / 120 - Math.sin((i / 60) * Math.PI) / (2 * Math.PI)).filter((q) => q < share), share].map((q) => spot(q * p, p));
+    redraw(g,
+      svg('path', { d: pathOf(way), fill: 'none', stroke: GOLD, 'stroke-width': 4, opacity: 0.45 }),
+      ...Array.from({ length: Math.floor(years) + 1 }, (_, y) => { const [x, y1] = spot(y, lap); return svg('circle', { cx: x, cy: y1, r: 2.8, fill: INKS.cream }); }),
+      svg('circle', { cx: is[0], cy: is[1], r: 9.5, fill: 'none', stroke: INKS.cream, 'stroke-width': 1.8 }), svg('circle', { cx: is[0], cy: is[1], r: 3.4, fill: INKS.cream }),
+      svg('circle', { cx: yours[0], cy: yours[1], r: 13, fill: GOLD, opacity: 0.25 }), svg('circle', { cx: yours[0], cy: yours[1], r: 6, fill: GOLD }),
+      ...(ran === 1 ? [
+        LOOK.cream(near[0] + 4, near[1] - 18, 'S2 is home', { anchor: 'end', edge: LOOK.dusk[0] }),
+        LOOK.cream(200, 196, ok() ? 'and so is yours' : laps > 1 ? `yours is on lap ${Math.floor(laps) + 1}` : laps < 0.4 ? 'yours is still on its way out' : laps < 0.6 ? 'yours is about halfway round' : 'yours is on its way back', { anchor: 'middle', color: GOLD, edge: LOOK.dusk[0] }),
+      ] : []),
     );
-    parts.push(...hits);
-    redraw(g, ...parts);
-    if (!guessed) return;
-    const ok = Math.abs(millions / S2.mass - 1) < 0.08;
-    f.readout.textContent = ok
-      ? `${sig(millions, 2)} million Suns: one lap every ${sig(p, 3)} years, and the rings sit on the measured dots. Nothing in the middle shines. It is a black hole.`
-      : `With ${sig(millions, 2)} million Suns in the middle, S2 would go round every ${sig(p, 3)} years. The measured lap is 16 years. ${p > 16.05 ? 'More mass.' : 'Less mass.'}`;
-    if (ok && t.goal === 'mass') t.done();
+    f.readout.textContent = ok()
+      ? `The two come home together. It takes about ${sig(millions, 2)} million Suns to swing a star round that fast, and nothing shines at the point where all that mass must be. It is a black hole.`
+      : laps < 1
+        ? `${amount(millions)} pull too weakly. In the 16 years S2 takes to come home, a star round that much mass is ${laps < 0.4 ? 'still on its way out' : laps < 0.6 ? 'only about halfway round' : 'still on its way back'}. Its lap would take ${sig(p, 2)} years. Add mass.`
+        : `${amount(millions)} pull too hard. In the 16 years S2 takes to come home, a star round that much mass is already on lap ${Math.floor(laps) + 1}. Its lap would take ${sig(p, 2)} years. Take mass away.`;
   };
-  const s = slider('Mass at the centre', 0.5, 10, 0.05, millions, (v) => `${sig(v, 2)} million Suns`, (v) => { millions = v; paint(); }, 'light');
+  const s = slider('Mass at the center', { min: 0.1, max: 100, scale: 'log', value: millions, show: amount, onInput: (v) => { millions = v; ran = 1; paint(); }, color: 'light' });
+  // When the reader lets go, both set off from the closest pass and run S2's lap.
+  const run = stir(f.svg, ctx, (dt) => {
+    if (ran >= 1) return;
+    ran = Math.min(1, ran + dt / 2.4);
+    run.wake();
+    paint();
+  });
+  onStop(s, () => {
+    ran = 0;
+    if (!run.wake()) ran = 1;
+    paint();
+    if (ok() && t.goal === 'mass') t.done();
+  });
   f.controls.append(s.node);
   paint();
-  guessFirst(t, f, {
-    ask: 'S2 goes round an empty-looking point every 16 years, on an orbit about thirty times as wide as Neptune’s. How heavy is the point? Guess first.',
-    options: ['About as heavy as the Sun', 'A few million Suns', 'A few billion Suns'],
-    answer: 1,
-    sliders: [s],
-    after: (guess) => {
-      guessed = true;
-      paint();
-      f.readout.textContent = `${guess === 1 ? 'Right. ' : ''}Set the central mass until your predicted positions land on the measured ones.`;
-    },
-  });
   return f.node;
 });

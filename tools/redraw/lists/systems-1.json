@@ -52,8 +52,8 @@
    "purpose": "Work out how soon random codes repeat: after about the square root of the number of codes, not half of them.",
    "now": "The chart is larger and its even-chance point is marked with a dot and its number, clear of the other labels.",
    "states": [
-    "click('About 2 billion');click('Lock it in');await wait(1300)",
-    "click('About 2 million');click('Lock it in');set(0,5);set(1,30);await wait(500)"
+    "click('Very little of it');click('Lock it in');await wait(900)",
+    "click('About half');click('Lock it in');await wait(5200)"
    ]
   },
   {
@@ -181,8 +181,8 @@
    "purpose": "Work out that the size of a block decides whether the metadata fits in one machine.",
    "now": "The two server marks now run through the bars, and the rows near the answer stay hidden until you guess; before, the rows above and below gave it away.",
    "states": [
-    "click('About 1 GB');click('Lock it in')",
-    "click('About 10 TB');click('Lock it in');set(0,1e17)"
+    "set(0,1);await wait(700)",
+    "set(0,4);await wait(700)"
    ]
   },
   {
@@ -249,8 +249,8 @@
    "purpose": "Work out that a query waiting on 100 leaves is usually slow, though each leaf rarely is.",
    "now": "The leaves light up on the night stage so the late ones stand out, and the strip of finished queries fills in only after you guess.",
    "states": [
-    "click('About 63%');click('Lock it in');await wait(3000)",
-    "click('About 1%');click('Lock it in');set(0,20);await wait(9000)"
+    "await wait(5000)",
+    "click('More often than not');click('Lock it in');await wait(9000)"
    ]
   },
   {

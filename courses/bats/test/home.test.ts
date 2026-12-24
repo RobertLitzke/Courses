@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { isDiagram } from 'didactics/blocks';
 import { FIGURES } from '../src/figures';
-import { curtail, dist, FLIGHTS, homeHeading, PLACES, power, straightness } from '../src/figures/home';
+import { curtail, dist, FLIGHTS, homeHeading, PLACES, power, SEASON, straightness } from '../src/figures/home';
 import { WRITTEN } from '../src/lessons';
 import { click, context, guess, setSlider } from './helpers';
 
@@ -45,6 +45,9 @@ describe('lesson 10, The way home', () => {
     expect(six.saved).toBeGreaterThan(five.saved);
     expect(six.lost).toBeLessThanOrEqual(0.01);
     expect(curtail(3.5).saved).toBeCloseTo(0);
+    // At the line the question draws: most of the bats, a thin slice of the season's power.
+    expect(curtail(6).saved).toBeGreaterThan(0.75);
+    expect(curtail(6).lost / SEASON).toBeLessThan(0.1);
   });
 
   it('the GPS figure: guess, then play all four flights', async () => {
@@ -68,7 +71,8 @@ describe('lesson 10, The way home', () => {
 
   it('the turbine figure: guess, then save half the bats', async () => {
     const f = FIGURES['turbine-cutin'](context(), 'half');
-    guess(f.node, 'About 1%');
+    guess(f.node, 'A thin slice');
+    expect(f.node.textContent).toContain('Your guess was right');
     setSlider(f.node, 0, 5.5);
     await expect(f.done).resolves.toBeUndefined();
   });

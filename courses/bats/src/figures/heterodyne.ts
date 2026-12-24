@@ -1,7 +1,7 @@
 // Lesson L1, Hearing the unhearable: how a heterodyne bat detector mixes a
 // call down into hearing. A live detector (tune the dial; a Myotis call
 // sweeps past; the beat comes out of the speaker), a guess first on what a
-// steady 83 kHz call sounds like with the dial at 80, and the detector as a
+// call held on one note sounds like, and the detector as a
 // block diagram (a still).
 
 import { svg } from 'didactics/dom';
@@ -9,7 +9,7 @@ import { arrow, redraw, type P } from 'didactics/draw';
 import { stir } from '../../../../models/diagram-art/src/stage';
 import { pathOf } from '../../../../models/diagram-art/src/lines';
 import { COL, figure, type FigureFactory, guessFirst, named, pick, slider } from './kit';
-import { chirp, LOOK } from './look';
+import { chirp, DEEP, LOOK } from './look';
 import { para, redrawInPlace } from './parts';
 import { playButton, type Call } from './sound';
 
@@ -208,38 +208,47 @@ export const HORSESHOE = { cf: 83, dur: 50, tailTo: 68, tail: 3 } as const;
 /** What a detector set to `lo` plays for a steady call at `cf`: a tone of the difference, or nothing outside the window. */
 export const cfTone = (cf: number, lo: number, band = BAND): number | null => (beat(cf, lo) <= band ? beat(cf, lo) : null);
 
-// What the reader should be able to work out: a steady call comes out as a
-// steady whistle as high as the call is far from the dial, so it sinks to
-// nothing when the two match.
+// What the reader should be able to judge: the speaker plays the gap between
+// the call and the dial. A call that holds one note keeps one gap, so it comes
+// out as one even whistle, and closing the gap lowers it to nothing. The gap is
+// drawn before the guess, the same width all along the call.
 export const steadyFigure = figure(['zero'], (_ctx, t) => {
   const f = LOOK.frame(W, 282, 4);
   const g = svg('g');
   f.svg.append(g);
   let lo = 80;
-  const [T0, T1, top, h] = [40, 372, 46, 112];
+  const [T0, T1, top, h] = [40, 372, 40, 126];
+  const [LOW, HIGH] = [73, 93]; // the slice of pitches shown, kHz
   const tx = (ms: number) => T0 + (ms / 60) * (T1 - T0);
-  const fy = (k: number) => top + h - ((k - 60) / 40) * h;
+  const fy = (k: number) => top + h - ((k - LOW) / (HIGH - LOW)) * h;
   const good = LOOK.deep(COL.good);
   const rule = (d: string, a: number, w = 0.8) => svg('path', { d, stroke: LOOK.color.ink, 'stroke-width': w, opacity: a });
   const paint = () => {
     const tone = cfTone(HORSESHOE.cf, lo);
-    const call: P[] = [[tx(2), fy(78)], [tx(4), fy(HORSESHOE.cf)], [tx(4 + HORSESHOE.dur), fy(HORSESHOE.cf)], [tx(4 + HORSESHOE.dur + HORSESHOE.tail), fy(HORSESHOE.tailTo)]];
-    const [hi, low] = [fy(Math.min(100, lo + BAND)), fy(Math.max(60, lo - BAND))];
+    const call: P[] = [[tx(2), fy(78)], [tx(4), fy(HORSESHOE.cf)], [tx(4 + HORSESHOE.dur), fy(HORSESHOE.cf)], [tx(4 + HORSESHOE.dur + HORSESHOE.tail * ((HORSESHOE.cf - LOW) / (HORSESHOE.cf - HORSESHOE.tailTo))), fy(LOW)]];
+    const [hi, low] = [fy(Math.min(HIGH, lo + BAND)), fy(Math.max(LOW, lo - BAND))];
     const WAVE = 238;
-    const under = Math.abs(lo - HORSESHOE.cf) < 4 ? lo < HORSESHOE.cf : lo < 94;
+    const under = Math.abs(lo - HORSESHOE.cf) < 4 ? lo < HORSESHOE.cf : lo < 88;
     const say = (text: string, color = LOOK.color.soft) => LOOK.ink(206, WAVE - 9, text, { anchor: 'middle', color });
     redraw(g,
       LOOK.ink(12, 26, 'The call on a sonogram, kHz'),
       svg('rect', { x: T0, y: top, width: T1 - T0, height: h, fill: '#ffffff', opacity: 0.4 }),
       svg('rect', { x: T0, y: hi, width: T1 - T0, height: low - hi, fill: COL.good, opacity: 0.24 }),
-      ...[60, 70, 80, 90, 100].flatMap((k) => [rule(`M${T0},${fy(k)} H${T1}`, k === 60 ? 0.8 : 0.16, k === 60 ? 1.3 : 0.8), LOOK.soft(T0 - 6, fy(k) + 4, `${k}`, { anchor: 'end' })]),
+      rule(`M${T0},${top + h} H${T1}`, 0.8, 1.3),
+      ...[75, 80, 85, 90].flatMap((k) => [rule(`M${T0},${fy(k)} H${T1}`, 0.16), LOOK.soft(T0 - 6, fy(k) + 4, `${k}`, { anchor: 'end' })]),
       ...[0, 20, 40, 60].flatMap((ms) => [rule(`M${tx(ms)},${top + h} v5`, 0.8, 1.2), LOOK.soft(tx(ms), top + h + 19, ms === 60 ? '60 ms' : `${ms}`, { anchor: 'middle' })]),
       svg('path', { d: `M${T0},${fy(lo)} H${T1}`, stroke: LOOK.color.ink, 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }),
       chirp(call, COL.call, 4),
+      // The gap between the two, measured four times along the call.
+      ...(Math.abs(HORSESHOE.cf - lo) >= 1.5 ? [14, 25, 36, 47].map((ms) => {
+        const [x, y1, y2, way] = [tx(ms), fy(HORSESHOE.cf), fy(lo), lo < HORSESHOE.cf ? 1 : -1];
+        return svg('path', { d: `M${x},${y1 + 5 * way} V${y2 - 1.5 * way} m-4,${-4 * way} l4,${4 * way} l4,${-4 * way}`, fill: 'none', stroke: good, 'stroke-width': 2.2 });
+      }) : []),
+      LOOK.ink(tx(55), fy(HORSESHOE.cf) - 6, 'call', { color: DEEP.call, edge: LOOK.paper[0] }),
       LOOK.ink(T0 + 34, fy(lo) + (under ? 16 : -6), `dial ${lo}`, { edge: LOOK.paper[0] }),
       LOOK.ink(12, 208, 'Out of the speaker'), LOOK.soft(388, 208, '2 ms of it', { anchor: 'end' }),
       svg('path', { d: `M${T0},${WAVE} H${T1}`, stroke: LOOK.color.ink, 'stroke-width': 0.8, opacity: 0.3 }),
-      ...(!open() ? [say('? make your guess first')]
+      ...(!open() ? [say('? it plays the gap between call and dial')]
         : tone === null ? [say('silence: the call is outside the window')]
           : tone < 0.25 ? [say('almost nothing: zero beat', good)]
             : [scope(T0, T1, WAVE, tone, 1, good), LOOK.ink(T1, 272, `a steady whistle at ${tone.toFixed(1)} kHz`, { anchor: 'end', color: good })]),
@@ -249,10 +258,10 @@ export const steadyFigure = figure(['zero'], (_ctx, t) => {
       ? `With the dial at ${lo} kHz, the steady part of the call is more than ${BAND} kHz away. Only the brief falling tail might flick through the window.`
       : tone < 0.25
         ? 'Dial and call agree: the difference is close to zero, the whistle sinks to a flutter and stops. This "zero beat" is how a listener reads a constant-frequency call to a fraction of a kilohertz.'
-        : `${HORSESHOE.cf} minus ${lo} is ${tone.toFixed(1)} kHz: a steady whistle for the ${HORSESHOE.dur} ms of the call, with a quick chirp at the end as the tail falls through the window. Turn the dial toward the call and the whistle drops.`;
+        : `The gap is ${tone.toFixed(1)} kHz, a note you can hear: an even whistle for the ${HORSESHOE.dur} ms of the call, with a quick chirp at the end as the tail falls through the window. Turn the dial toward the call and the whistle drops.`;
     if (tone !== null && tone < 0.25) t.done();
   };
-  const dial = slider('Dial', 70, 95, 0.5, lo, (v) => `${v} kHz`, (v) => { lo = v; paint(); }, 'ink');
+  const dial = slider('Dial', 74, 92, 0.5, lo, (v) => `${v} kHz`, (v) => { lo = v; paint(); }, 'ink');
   const listen = playButton('Listen, real time', () => {
     const tone = cfTone(HORSESHOE.cf, lo);
     const tail: Sweep = { start: HORSESHOE.cf, end: HORSESHOE.tailTo, dur: HORSESHOE.tail, bend: 1 };
@@ -265,9 +274,16 @@ export const steadyFigure = figure(['zero'], (_ctx, t) => {
   listen.disabled = true;
   f.controls.append(dial.node, listen);
   const open = guessFirst(t, f, {
-    ask: `A horseshoe bat holds a steady ${HORSESHOE.cf} kHz for ${HORSESHOE.dur} ms at a time. With the detector's dial at 80 kHz, what comes out of the speaker?`,
-    options: ['A steady whistle, about 3 kHz', 'A dry click on each call', 'Nothing: 83 kHz is out of hearing', 'A whistle that slides down'],
+    ask: `The bat holds one note, and the dial is set a little below it. The speaker plays the gap between the two (green arrows). What do you hear on each call?`,
+    version: 2,
+    options: ['One even whistle', 'A dry click', 'Silence', 'A whistle that slides down'],
     answer: 0,
+    why: [
+      'The gap is the same width from one end of the call to the other, so the note it makes stays the same too.',
+      'A click comes from a call that sweeps past the dial and is gone. This one stays beside it.',
+      'The call itself is far too high to hear, but the gap is small, and a small gap is a low note.',
+      'To slide, the gap would have to narrow as the call goes on. It keeps the same width.',
+    ],
     sliders: [dial],
     buttons: [listen],
     hidden: [listen],

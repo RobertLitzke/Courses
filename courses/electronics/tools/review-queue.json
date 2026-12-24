@@ -166,5 +166,23 @@
     "notes": [
       "Change nothing else in the lesson."
     ]
+  },
+  {
+    "lesson": "power",
+    "added": "2026-12-24",
+    "what": "the figure `battery-time`: its task, question and readouts, and the text beside it",
+    "notes": [
+      "Reworked so the reader can judge the answer: the guess asks whether the pump runs as long as the label says.",
+      "Keep the facts and numbers; do not put the answer back before the figure."
+    ]
+  },
+  {
+    "lesson": "amplifiers",
+    "added": "2026-12-24",
+    "what": "the figure `gain`: its task, question and readouts, and the text beside it",
+    "notes": [
+      "Reworked so the reader can judge the answer: the guess asks only for the shape of the wave; two sentences added before the figure on what more current does across Rc. The flash card’s options changed to match.",
+      "Keep the facts and numbers; do not put the answer back before the figure."
+    ]
   }
 ]

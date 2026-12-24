@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
-import { trueTime, twoPcOutcome, twoPcScript, type TwoPcOptions } from '../src/figures/spanner';
-import { click, context, guess, setSlider } from './helpers';
+import { commitWait, twoPcOutcome, twoPcScript, type TwoPcOptions } from '../src/figures/spanner';
+import { click, context, setSlider } from './helpers';
 
 const cases: TwoPcOptions[] = [
   { crash: false, paxos: false },
@@ -45,35 +45,24 @@ describe('spanner: two-phase commit', () => {
 });
 
 describe('spanner: TrueTime', () => {
-  it('without a wait, clocks misorder once their skew outgrows the 2 ms gap; commit wait orders for any ε', () => {
-    // Skew between the servers is 1.8 ε, so the gap of 2 ms hides it below about 1.1 ms.
-    expect(trueTime(0.5, 'clock').ordered).toBe(true);
-    for (const eps of [2, 4, 7, 10]) {
-      expect(trueTime(eps, 'clock').ordered).toBe(false);
-      expect(trueTime(eps, 'tt').ordered).toBe(false);
-    }
-    for (const eps of [0.5, 1, 4, 7, 10]) {
-      const w = trueTime(eps, 'wait');
-      expect(w.ordered).toBe(true);
-      expect(w.wait).toBeCloseTo(2 * eps, 10);
+  it('order is certain once the wait is the whole width of the doubt', () => {
+    for (const eps of [1, 4, 7, 10]) {
+      expect(commitWait(eps, 0).overlap).toBe(2 * eps);
+      expect(commitWait(eps, 2 * eps - 0.5).safe).toBe(false);
+      expect(commitWait(eps, 2 * eps).safe).toBe(true);
     }
   });
 
-  it('at ε = 4 ms the wait is 8 ms', () => {
-    expect(trueTime(4, 'wait').wait).toBeCloseTo(8, 10);
-    expect(trueTime(4, 'tt').wait).toBe(0);
-  });
-
-  it('the figure is done with commit wait at ε of 4 ms', async () => {
+  it('the figure is done when the bar has just cleared the stamp, not before and not long after', async () => {
     let done = false;
     const h = FIGURES['spanner-truetime'](context(), 'ordered');
     h.done!.then(() => (done = true));
-    guess(h.node, 'About 8 ms');
-    click(h.node, 'TrueTime, no wait');
+    setSlider(h.node, 0, 7.5);
+    setSlider(h.node, 0, 20);
     await Promise.resolve();
     expect(done).toBe(false);
-    click(h.node, 'TrueTime with commit wait');
-    setSlider(h.node, 0, 5);
+    expect(h.node.textContent).toContain('certain since 8 ms');
+    setSlider(h.node, 0, 8);
     await Promise.resolve();
     expect(done).toBe(true);
   });

@@ -7,7 +7,7 @@ import { arrow, line, redraw } from 'didactics/draw';
 import { smooth, type Pt } from '../../../../models/diagram-art/src/lines';
 import { stir } from '../../../../models/diagram-art/src/stage';
 import { bar } from './atlas';
-import { COL, figure, guessFirst, sig, slider } from './kit';
+import { COL, figure, onStop, sig, slider } from './kit';
 import { BRASS, edge, INKS, LOOK } from './look';
 
 const W = 400;
@@ -31,25 +31,28 @@ export function survivors(v: number, einstein: boolean): number {
 
 // ---- The light clock (live) ---------------------------------------------------------------
 
+// What it is for: feeling how late the effect comes. At speeds that would take
+// the train round the Earth twice in a second the two clocks still nearly
+// agree; then the light's slanted path stretches quickly and the train's clock
+// falls behind. The reader looks for the speed at which it ticks half as often.
 export const lightClockFigure = figure(['clock'], (ctx, t) => {
   const f = LOOK.frame(W, 322, 5);
   const g = svg('g');
   /** The two mirrors of each clock, one above the other. */
   const [m0, m1] = [58, 108];
   const [n0, n1] = [148, 198];
-  const [x0, x1] = [24, 376];
+  const [x0, x1] = [18, 384];
   f.svg.append(
     LOOK.ink(14, 24, 'The platform’s own clock', { as: 'title' }),
     LOOK.soft(14, 41, 'Light goes straight up and down, as riders see on the train.'),
     LOOK.ink(14, 138, 'The train’s clock, from the platform', { as: 'title' }),
-    LOOK.ink(14, 226, 'Ticks while the platform’s clock ticks 10 times'),
+    LOOK.ink(14, 226, 'Ticks for the platform’s 10'),
     edge(100, 330, 283, 23),
     LOOK.soft(14, 301, 'Each traveler’s own watch ticks normally. Only the comparison'),
     LOOK.soft(14, 316, 'differs. One tick is one trip up and down.'),
     g,
   );
-  let v = 0.3;
-  let guessed = false;
+  let v = 0.1;
   /** How far the light has gone since the two set off together, in the drawing's units. */
   let gone = 75;
   const tall = m1 - m0;
@@ -57,6 +60,8 @@ export const lightClockFigure = figure(['clock'], (ctx, t) => {
   const high = (d: number, leg: number) => { const k = (d / leg) % 2; return k < 1 ? k : 2 - k; };
   const pulse = (x: number, y: number) => svg('g', {}, svg('circle', { cx: x, cy: y, r: 10, fill: COL.light, opacity: 0.28 }), svg('circle', { cx: x, cy: y, r: 5.5, fill: COL.light, stroke: INKS.ink, 'stroke-width': 1.2 }));
   const mirrors = (x: number, a: number, b: number, half: number, on = 1) => svg('path', { d: `M${x - half},${a - 3}h${half * 2}M${x - half},${b + 3}h${half * 2}`, stroke: INKS.ink, 'stroke-width': 4, opacity: on });
+  /** The train's clock makes about half the platform's ticks. */
+  const half = () => Math.abs(1 / slowing(v) - 0.5) < 0.025;
   const paint = () => {
     const k = slowing(v);
     // Each leg climbs `tall` and runs tall·v/√(1−v²) along: true shapes, so the slant is the real slant.
@@ -96,14 +101,18 @@ export const lightClockFigure = figure(['clock'], (ctx, t) => {
     parts.push(
       LOOK.ink(14, 247, 'platform'), bar(bx, 235, bw, 15, 1, INKS.soft), tick(235), LOOK.ink(bx + bw + 8, 247, '10'),
       LOOK.ink(14, 269, 'train'), bar(bx, 257, bw, 15, 1 / k, COL.light), tick(257), LOOK.ink(bx + bw + 8, 269, sig(10 / k, 3)),
+      line(bx + bw / 2, 230, bx + bw / 2, 278, LOOK.deep(COL.bad), 1.8, { 'stroke-dasharray': '4 3' }), LOOK.ink(bx + bw / 2, 226, 'half', { anchor: 'middle', color: LOOK.deep(COL.bad), edge: LOOK.paper[0] }),
     );
     redraw(g, ...parts);
-    if (!guessed) return;
-    f.readout.textContent = `At ${Math.round(v * 100)}% of light’s speed the light’s slanted path is ${sig(k, 3)} times as long as the straight one, and light’s speed is the same for both watchers. So the platform sees the train’s clock tick once for every ${sig(k, 3)} of its own.`;
-    if (v >= 0.86 && t.goal === 'clock') {
-      f.readout.textContent += ' At 87% it is half speed.';
-      t.done();
-    }
+    const at = `At ${Math.round(v * 100)}% of light’s speed`;
+    const ticks10 = `${sig(10 / k, 3)} times to the platform’s 10`;
+    f.readout.textContent = v < 0.005
+      ? 'The train is standing still, and the two clocks tick together.'
+      : v < 0.6
+        ? `${at} the train ${v < 0.12 ? 'is far faster than any rocket' : `could circle the Earth ${v < 0.21 ? 'about once' : `${Math.round((v * 299792) / 40000)} times`} in a second`}, and the clocks ${v < 0.45 ? 'still nearly agree' : 'are only beginning to part'}: its clock ticks ${ticks10}. The light’s slanted path is only a little longer than the straight one.`
+        : half()
+          ? `${at} the light’s slanted path is twice as long as the straight one. Light goes at the same speed for both watchers, so the train’s clock ticks half as often as the platform’s.`
+          : `${at} the slanted path is ${sig(k, 2)} times as long as the straight one, so the train’s clock ticks ${ticks10}. ${v < 0.86 ? 'Now each little gain in speed costs it more.' : 'Past half, and falling fast: at light’s own speed it would stop.'}`;
   };
   const s = slider('Train’s speed, share of light’s', 0, 0.99, 0.01, v, (x) => `${Math.round(x * 100)}%`, (x) => {
     v = x;
@@ -120,19 +129,9 @@ export const lightClockFigure = figure(['clock'], (ctx, t) => {
     run.wake();
     paint();
   });
+  onStop(s, () => { if (half() && t.goal === 'clock') t.done(); });
   f.controls.append(s.node);
   paint();
-  guessFirst(t, f, {
-    ask: 'A train passes at 87% of the speed of light. Seen from the platform, how fast does the clock on the train tick? Guess first.',
-    options: ['Almost normally', 'About half as fast', 'It stops'],
-    answer: 1,
-    sliders: [s],
-    after: (guess) => {
-      guessed = true;
-      paint();
-      f.readout.textContent = `${guess === 1 ? 'Right. ' : ''}Speed the train up and watch the light’s path from the platform. Take it to 87%.`;
-    },
-  });
   return f.node;
 });
 

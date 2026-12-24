@@ -6,7 +6,7 @@ import { svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
 import { RULES } from '../engine/rules';
 import { amt, federalTax } from '../engine/tax';
-import { COL, figure, guessFirst, k, pct, slider, usd } from './kit';
+import { COL, figure, k, onStop, pct, slider, usd } from './kit';
 import { key, LEFT, RIGHT, rows, rule } from './ledger';
 import { INK, LOOK } from './look';
 import { pick } from './plot';
@@ -72,58 +72,62 @@ export function freeSpread(wages: number): number {
 }
 
 /**
- * What the reader should be able to work out: how large a spread can be
- * exercised before the minimum tax passes the regular one, which is the tax
- * the household would otherwise pay.
+ * What the reader should be able to feel: tax can fall due when nothing was
+ * sold, because a second tax is climbing up behind the first. The regular tax
+ * stands still while options are exercised and the minimum tax grows; the room
+ * left is the gap between two bars. The reader goes past it, to see tax owed on
+ * shares nobody sold, and comes back to the last gain that is free.
  */
 export const amtFigure = figure(['amt'], (_ctx, t) => {
   const f = LOOK.frame(W, 292, 4);
   const g = svg('g');
   f.svg.append(g);
   let wages = 300_000;
-  let spread = 100_000;
-  const seen = new Set<string>();
+  let spread = 0;
+  let found = false;
+  /** Whether the reader has stopped where tax is owed. */
+  let owed = false;
   const paint = () => {
     const r = amt(wages, spread, 'joint');
-    const max = Math.max(50_000, Math.ceil(Math.max(r.regular, r.tentative) / 50_000) * 50_000);
-    const known = open();
+    const max = Math.max(75_000, Math.ceil((Math.max(r.regular, r.tentative) * 1.02) / 25_000) * 25_000);
     const free = freeSpread(wages);
-    const S = (v: number) => LEFT + (Math.min(v, 500_000) / 500_000) * (RIGHT - LEFT - 14);
+    const S = (v: number) => LEFT + (Math.min(v, 300_000) / 300_000) * (RIGHT - LEFT - 14);
     const y = 218;
     const over = r.amt > 0;
+    const wide = 290;
+    const mark = LEFT + (r.regular / max) * wide;
     redraw(g,
-      ink(LEFT, 21, `A couple earning ${k(wages)} exercise a ${k(spread)} spread`),
+      ink(LEFT, 21, `A couple earning ${k(wages)} exercise options, and sell nothing`),
       ...rows([
-        { name: 'Regular tax', sub: 'the spread isn’t counted', color: COL.tax, slips: [{ value: r.regular, color: COL.tax, rate: r.regular / wages }], say: usd(r.regular), hide: !known },
-        { name: 'Minimum tax', sub: 'the spread counted', color: COL.tax, slips: [{ value: Math.min(r.regular, r.tentative), color: COL.tax, rate: r.tentative / (wages + spread) }, { value: r.amt, color: COL.bad }], say: usd(r.tentative), hide: !known },
-      ], { top: 46, max, step: 52, wide: 304, scale: known }),
-      ...(known ? [
-        ink(LEFT, 201, 'Spread exercised', { edge }),
-        svg('rect', { x: S(0), y, width: S(free) - S(0), height: 14, fill: COL.gains }),
-        svg('rect', { x: S(0), y, width: S(500_000) - S(0), height: 14, fill: 'none', stroke: INK, 'stroke-width': 1 }),
-        ink(RIGHT, 201, `no AMT up to ${k(Math.floor(free / 1000) * 1000)}`, { anchor: 'end', color: deep(COL.gains), edge }),
-        rule(S(spread), y - 5, S(spread), y + 19, over ? COL.bad : INK, '', 3),
-        ...[0, 250_000, 500_000].map((v) => soft(S(v), y + 32, k(v), { anchor: v === 0 ? 'start' : v === 500_000 ? 'end' : 'middle' })),
-      ] : []),
+        { name: 'Regular tax', sub: 'doesn’t count the options', color: COL.tax, slips: [{ value: r.regular, color: COL.tax, rate: r.regular / wages }], say: usd(r.regular) },
+        { name: 'Minimum tax', sub: 'counts them', color: COL.tax, slips: [{ value: Math.min(r.regular, r.tentative), color: COL.tax, rate: r.tentative / (wages + spread) }, { value: r.amt, color: COL.bad }], say: over ? `+${usd(r.amt)}` : '' },
+      ], { top: 46, max, step: 52, wide }),
+      // What they pay anyway: the line the minimum tax has to pass.
+      rule(mark, 53, mark, 131, INK, '4 3', 1.4),
+      ...(!over && r.regular > r.tentative ? [ink(mark + 7, 121, `${usd(r.regular - r.tentative)} below it`, { edge })] : []),
+      ink(LEFT, 201, 'Gain on the options exercised', { edge }),
+      ...(found ? [svg('rect', { x: S(0), y, width: S(free) - S(0), height: 14, fill: COL.gains }), ink(RIGHT, 201, `no AMT up to ${k(Math.floor(free / 1000) * 1000)}`, { anchor: 'end', color: deep(COL.gains), edge })] : []),
+      svg('rect', { x: S(0), y, width: S(300_000) - S(0), height: 14, fill: 'none', stroke: INK, 'stroke-width': 1 }),
+      rule(S(spread), y - 5, S(spread), y + 19, over ? COL.bad : INK, '', 3),
+      ...[0, 100_000, 200_000, 300_000].map((v) => soft(S(v), y + 32, k(v), { anchor: v === 0 ? 'start' : v === 300_000 ? 'end' : 'middle' })),
       soft(LEFT, 268, 'They pay the larger. 2026 AMT exemption $140,200 for'), soft(LEFT, 283, 'a couple, then 26 and 28 percent.'),
     );
-    if (!known) return;
-    seen.add(r.amt > 0 ? 'amt' : 'none');
-    f.readout.textContent = r.amt > 0
-      ? `The AMT adds ${usd(r.amt)} this year, ${pct(r.amt / spread, 0)} of the spread, though no shares were sold. Much of it comes back later as a credit.`
-      : `No AMT: the minimum tax, ${usd(r.tentative)}, is below the regular tax. This much spread can be exercised this year without paying more.`;
-    if (seen.size >= 2) t.done();
+    f.readout.textContent = over
+      ? `They sold nothing, and still owe ${usd(r.amt)} more this year: the minimum tax, ${usd(r.tentative)}, has passed the regular one. Much of the extra comes back later as a credit.`
+      : spread > 0 && free - spread < 5_000
+        ? `The minimum tax has just about caught up. A gain of ${k(spread)} is as much as they can exercise this year without paying more.${owed ? '' : ' Now go well past it, and see what they owe.'}`
+        : `${spread ? `Exercising a gain of ${k(spread)} costs no extra tax` : 'Nothing exercised yet'}. The minimum tax is ${usd(r.regular - r.tentative)} below the regular tax, so there is room before it catches up.`;
   };
+  const check = () => {
+    const free = freeSpread(wages);
+    if (amt(wages, spread, 'joint').amt > 5_000) owed = true;
+    if (spread > 0 && spread <= free && free - spread < 5_000) { found = true; paint(); }
+    if (found && owed) t.done();
+  };
+  const sP = slider('Gain exercised', 0, 300_000, 5_000, spread, k, (v) => { spread = v; paint(); }, 'gains');
   const sW = slider('Wages', 100_000, 800_000, 10_000, wages, k, (v) => { wages = v; paint(); }, 'wages');
-  const sP = slider('Spread at exercise', 0, 500_000, 5_000, spread, k, (v) => { spread = v; paint(); }, 'gains');
-  f.controls.append(sW.node, sP.node);
-  const open = guessFirst(t, f, {
-    ask: 'A married couple earning $300,000 exercise incentive stock options worth $100,000 more than the exercise price, and keep the shares. What extra federal tax do they owe for the year?',
-    options: ['None: nothing was sold', 'About $18,000', 'About $37,000'],
-    answer: 1,
-    sliders: [sW, sP],
-    after: () => paint(),
-  });
+  for (const x of [sP, sW]) onStop(x, check);
+  f.controls.append(sP.node, sW.node);
   paint();
   return f.node;
 });

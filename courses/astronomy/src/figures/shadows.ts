@@ -7,7 +7,7 @@ import { line, redraw, type P } from 'didactics/draw';
 import { axes } from '../../../../models/diagram-art/src/axes';
 import { pathOf } from '../../../../models/diagram-art/src/lines';
 import { tip, wedge } from './atlas';
-import { big, COL, figure, guessFirst, sig, slider } from './kit';
+import { big, COL, figure, guessFirst, onStop, sig, slider } from './kit';
 import { BRASS, edge, INKS, LOOK, orb, sunHalo } from './look';
 
 const W = 400;
@@ -182,63 +182,73 @@ export const flatFigure = figure(['ruled-out'], (_ctx, t) => {
 /** How many times farther the Sun is than the Moon, if the angle between them at half Moon is `a` degrees. */
 export const sunFarther = (a: number) => 1 / Math.cos(rad(a));
 
-// What it is for: working out why this angle is so hard to use: near 90° the
-// two lines of sight are almost parallel, and a hair's difference sends the
-// Sun twenty times farther.
+/** The true angle at half Moon, degrees; written 89.85 in the lesson and on the slider. */
+const TRUE_ANGLE = 89.853;
+
+// What it is for: feeling why this angle is so hard to use. The reader opens the
+// angle until the Sun reaches its real place. Each nudge turns the line of sight
+// by the same hair's breadth and sends the Sun much farther than the last, so
+// near the end the smallest slip misses by a hundred Moon distances or more.
 export const halfMoonFigure = figure(['true-angle'], (_ctx, t) => {
-  const H = 274;
-  const f = LOOK.frame(W, H, 6);
+  const H = 296;
+  const f = LOOK.frame(W, H, 5);
   const g = svg('g');
   const [x, my, ey] = [48, 72, 130];
+  const [brick, foot] = [LOOK.deep(COL.planet), 226];
   /** The scale: Moon distances along the foot. */
   const at = (n: number) => 14 + (n / 600) * 372;
+  /** Where the sight line from the Earth leaves the page at `a` degrees. */
+  const leaves = (a: number) => ey - (392 - x) / Math.tan(rad(a));
   f.svg.append(
     LOOK.ink(14, 24, 'At half Moon, the angles as they are', { as: 'title' }),
     line(x, my, x, ey, INKS.ink, 1.8),
     svg('path', { d: `M${x},${my + 14}h14v-14`, fill: 'none', stroke: INKS.soft, 'stroke-width': 1.2 }),
+    line(x, ey, 392, leaves(87), brick, 1.3, { 'stroke-dasharray': '3 4' }), LOOK.ink(388, leaves(87) - 8, 'Aristarchus’s line, 87°', { anchor: 'end', color: brick }),
     LOOK.ink(14, 178, 'So the Sun is this far off'),
-    edge(14, 386, 208, 31), ...[0, 100, 200, 300, 400, 500, 600].map((n) => LOOK.soft(at(n), 231, String(n), { anchor: n === 0 ? 'start' : n === 600 ? 'end' : 'middle' })),
-    LOOK.soft(386, 248, 'times as far as the Moon', { anchor: 'end' }),
-    line(at(19), 204, at(19), 216, LOOK.deep(COL.planet), 2.4), LOOK.soft(at(19) - 4, 248, 'Aristarchus: 19', { color: LOOK.deep(COL.planet) }), svg('path', { d: `M${at(19)},217V237`, stroke: LOOK.deep(COL.planet), 'stroke-width': 1 }),
-    g, LOOK.soft(14, 266, 'The Earth, the Moon and the Sun are drawn too large.'),
+    edge(14, 386, foot, 31), ...[0, 100, 200, 300, 400, 500, 600].map((n) => LOOK.soft(at(n), foot + 23, String(n), { anchor: n === 0 ? 'start' : n === 600 ? 'end' : 'middle' })),
+    LOOK.soft(386, foot + 40, 'times as far as the Moon', { anchor: 'end' }),
+    svg('path', { d: `M${at(19)},${foot - 6}V${foot + 29}`, stroke: brick, 'stroke-width': 1.6 }), LOOK.soft(at(19) - 4, foot + 40, 'Aristarchus: 19', { color: brick }),
+    g, LOOK.soft(14, H - 9, 'The Earth, the Moon and the Sun are drawn too large.'),
   );
+  const real = sunFarther(TRUE_ANGLE);
+  f.svg.append(line(at(real), 194, at(real), foot + 6, INKS.ink, 1.3, { 'stroke-dasharray': '4 3' }), LOOK.ink(at(real), 190, 'the real Sun', { anchor: 'middle' }));
   let a = 87;
+  const there = () => Math.abs(a - 89.85) < 0.01;
   const paint = () => {
-    const n = sunFarther(a);
-    // True angles: where the Earth's line of sight meets the Moon's, if that is on the page.
-    const sx = x + (ey - my) * Math.tan(rad(a));
-    const near = sx < 372;
-    const right = near ? sx : 392;
-    const ry = ey - (right - x) / Math.tan(rad(a));
+    const n = there() ? real : sunFarther(a);
     const m = at(Math.min(600, n));
+    const times = n < 100 ? sig(n, 2) : big(Number(n.toPrecision(2)));
+    // Each whole degree gained is a hop along the scale, and the last part of one is another.
+    const stops = [87, ...[88, 89].filter((d) => d < a - 0.01), ...(a > 87.01 ? [a] : [])];
+    const hops = stops.slice(1).map((d, i) => {
+      const [p, q] = [at(sunFarther(stops[i])), at(Math.min(600, d === a ? n : sunFarther(d)))];
+      return svg('path', { d: `M${p},${foot - 9}Q${(p + q) / 2},${foot - 9 - Math.min(46, 12 + (q - p) * 0.3)} ${q},${foot - 9}`, fill: 'none', stroke: INKS.ink, 'stroke-width': 1.8 });
+    });
     redraw(g,
       wedge(x, ey, 34, 0, a, COL.light, 0.4),
-      line(x, my, right, my, BRASS, 1.8),
-      line(x, ey, right, ry, BRASS, 1.8, { 'stroke-dasharray': '7 4' }),
-      ...(near ? [sunHalo(sx, my, 10), svg('circle', { cx: sx, cy: my, r: 10, fill: COL.sun, stroke: INKS.ink, 'stroke-width': 0.8 }), LOOK.ink(sx, my - 18, 'Sun', { anchor: 'middle' })]
-        : [tip(396, my, 0, BRASS), tip(396, ry, -(90 - a), BRASS), LOOK.ink(388, my - 10, 'to the Sun, off the page', { anchor: 'end' })]),
+      line(x, my, 392, my, BRASS, 1.8), line(x, ey, 392, leaves(a), BRASS, 1.8),
+      tip(396, my, 0, BRASS), tip(396, leaves(a), -(90 - a), BRASS), LOOK.ink(388, my - 10, 'to the Sun, off the page', { anchor: 'end' }),
       orb(x, my, 9, '#d9d6cd', 90), LOOK.ink(x + 16, my - 10, 'half Moon'),
       orb(x, ey, 10, COL.earth, 60), LOOK.ink(x, ey + 26, 'Earth', { anchor: 'middle' }),
       LOOK.ink(x + 50, ey + 24, `${a.toFixed(2)}°`, { as: 'title', edge: LOOK.paper[0] }),
-      svg('rect', { x: 14, y: 199, width: m - 14, height: 6, fill: COL.sun }),
-      tip(m, 199, 90, INKS.ink, 7),
-      LOOK.ink(386, 178, `${n < 100 ? sig(n, 2) : big(n)} times`, { as: 'title', anchor: 'end', color: BRASS }),
+      svg('rect', { x: 14, y: foot - 7, width: m - 14, height: 6, fill: COL.sun }), ...hops,
+      LOOK.ink(386, 178, `${times} times`, { as: 'title', anchor: 'end', color: BRASS }),
     );
-    f.readout.textContent = `If the angle at Earth between the half Moon and the Sun is ${a.toFixed(2)}°, the Sun is ${n < 100 ? sig(n, 2) : big(n)} times as far away as the Moon, and since the two look the same size in the sky, ${n < 100 ? sig(n, 2) : big(n)} times as wide.${a >= 89.8 ? ' This is the true angle.' : a <= 87.05 && a >= 86.95 ? ' This is what Aristarchus measured.' : ''}`;
-    if (a >= 89.8 && t.goal === 'true-angle') t.done();
+    f.readout.textContent = a < 87.01
+      ? 'This is what Aristarchus measured, and it leaves the Sun far short of its real place. Open the angle by a degree. Is that a third of the way there?'
+      : a <= 88.01
+        ? `The line of sight has hardly turned, and the Sun has moved from 19 to ${times} Moon distances. Open the angle again by as much.`
+        : a <= 89.01
+          ? `The Sun is ${times} times as far as the Moon now. Each degree moves it farther than the one before, though the line of sight turns no more. How much is left?`
+          : there()
+            ? `There it is: 89.85°. The line of sight has turned by about two fingers’ width at arm’s length, and the Sun has gone from 19 to ${times} Moon distances, about ${Math.round(n / 19.1)} times as far. One nudge either way misses by a hundred or more.`
+            : a > 89.85
+              ? `Too far. The Sun is ${times} times as far as the Moon, well past its real place, and you turned the line of sight by less than you could see.`
+              : `Now a twentieth of a degree matters: the Sun is ${times} times as far as the Moon. The closer to a right angle, the farther each nudge sends it.`;
   };
-  const s = slider('Angle between the half Moon and the Sun', 80, 89.9, 0.05, a, (v) => `${v.toFixed(2)}°`, (v) => { a = v; paint(); }, 'sun');
+  const s = slider('Angle from half Moon to Sun', 87, 89.9, 0.05, a, (v) => `${v.toFixed(2)}°`, (v) => { a = v; paint(); }, 'sun');
+  onStop(s, () => { if (there() && t.goal === 'true-angle') t.done(); });
   f.controls.append(s.node);
   paint();
-  guessFirst(t, f, {
-    ask: 'Aristarchus measured 87°, which puts the Sun 19 times as far as the Moon. The true angle is 89.85°, less than three degrees more. With the true angle, how far is the Sun? Guess first.',
-    options: ['A little farther, about 20 Moon distances', 'Twice as far, about 40', 'About twenty times farther, near 400'],
-    answer: 2, reveal: 'done',
-    sliders: [s],
-    after: () => {
-      paint();
-      f.readout.textContent = `${f.readout.textContent} Push the angle toward 90°.`;
-    },
-  });
   return f.node;
 });

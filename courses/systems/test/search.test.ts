@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
-import { buildTrie, complete, crawl, QUERY_LOG, scan, suggestLoad } from '../src/figures/search';
+import { buildTrie, complete, crawl, LiveCrawl, QUERY_LOG, scan, suggestLoad } from '../src/figures/search';
 import { click, context, guess } from './helpers';
 
 describe('search: the frontier', () => {
@@ -29,6 +29,26 @@ describe('search: the frontier', () => {
     const r = crawl('none', 200, 0.2);
     expect(r.pages).toBeGreaterThan(380);
     expect(r.bigRate).toBeGreaterThan(60);
+  });
+});
+
+describe('search: the crawl as watched', () => {
+  const after = (design: 'fifo' | 'perhost' | 'none', s: number) => {
+    const c = new LiveCrawl(design, 200, 0.2);
+    for (let t = 0; t < s; t += 0.05) c.run(0.05);
+    return c;
+  };
+  const inLine = (c: LiveCrawl) => c.fetchers.filter((f) => f.host === 0 && f.start > c.now).length;
+  it('about a fifth of the crew starts at the big site, and nearly all of it ends there', () => {
+    const start = new LiveCrawl('fifo', 200, 0.2).fetchers.filter((f) => f.host === 0).length;
+    expect(start).toBeGreaterThan(25);
+    expect(start).toBeLessThan(55);
+    expect(inLine(after('fifo', 60))).toBeGreaterThan(180);
+  });
+  it('agrees with the settled rates', () => {
+    expect(after('perhost', 10).rate() / 400).toBeCloseTo(1, 0.9);
+    expect(inLine(after('perhost', 10))).toBe(0);
+    expect(after('fifo', 60).rate()).toBeLessThan(20);
   });
 });
 
@@ -70,7 +90,7 @@ describe('search: the figures', () => {
     let done = false;
     const h = FIGURES['search-frontier'](context(), 'polite');
     h.done!.then(() => (done = true));
-    guess(h.node, 'About 5');
+    guess(h.node, 'Standing in line at the big site');
     click(h.node, 'A queue per host');
     await Promise.resolve();
     expect(done).toBe(true);

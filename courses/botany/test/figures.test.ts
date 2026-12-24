@@ -465,7 +465,8 @@ describe('figures', () => {
   });
   it('lesson C2: all four changes turn teosinte into maize', async () => {
     const c = FIGURES.corn(context(), 'maize');
-    guess(c.node, 'Four or five');
+    guess(c.node, 'A handful');
+    expect(c.node.textContent).toContain('four or five genes');
     for (const n of ['One main stalk', 'Naked kernels', 'Ear stays whole', 'Many rows']) click(c.node, n);
     await expect(c.done).resolves.toBeUndefined();
   });

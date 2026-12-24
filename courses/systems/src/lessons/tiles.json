@@ -40,14 +40,14 @@
         {
           "type": "interactive_diagram",
           "id": "tiles-pyramid",
-          "caption": "The tiles at each zoom. The square on the left shows the grid up to zoom 6 and the tile that holds Seattle; the bars count the tiles at each zoom, and each line on the scale stands for a thousand times the count of the line below it.",
-          "task": "Guess, then go down to zoom 18",
+          "caption": "The square on the left shows the grid up to zoom 6 and the tile that holds Seattle. The bars count the tiles at each zoom you have reached, and each line stands for a thousand times the line below it. Underneath, all of a zoom's tiles are laid side by side, each 6.8 cm across as on a desktop screen. The ground a pixel shows is measured at the equator.",
+          "task": "Say what the tiles of zoom 18 would cover, then go down to it",
           "goal": "deep",
           "aspect_ratio": 1.92
         },
         {
           "type": "text",
-          "text": "Zoom 18 alone has 4^18 tiles, which is about 69 billion tiles, and every zoom from 0 to 18 together totals about 92 billion tiles. The sum is a third more than the deepest level alone, because each level holds a quarter as many tiles as the next deeper one. At 20 KB per tile, a typical size for a compressed map image, pre-rendering all of them would take nearly 2 petabytes of storage, even before counting the zoom levels beyond 18 that phones now use. Rendering every tile at every zoom in advance is therefore impractical."
+          "text": "Laid side by side, the tiles of zoom 18 would cover Manhattan five times over. Zoom 18 alone has 4^18 tiles, which is about 69 billion tiles, and every zoom from 0 to 18 together totals about 92 billion tiles. The sum is a third more than the deepest level alone, because each level holds a quarter as many tiles as the next deeper one. At 20 KB per tile, a typical size for a compressed map image, pre-rendering all of them would take nearly 2 petabytes of storage, even before counting the zoom levels beyond 18 that phones now use. Rendering every tile at every zoom in advance is therefore impractical."
         }
       ]
     },

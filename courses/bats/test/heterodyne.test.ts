@@ -47,7 +47,8 @@ describe('lesson L1: the heterodyne detector', () => {
 
   it('the steady call: guess, then find zero beat', async () => {
     const f = FIGURES['het-steady'](context(), 'zero');
-    guess(f.node, 'A steady whistle, about 3 kHz');
+    guess(f.node, 'One even whistle');
+    expect(f.node.textContent).toContain('Your guess was right');
     setSlider(f.node, 0, 83);
     await expect(f.done).resolves.toBeUndefined();
   });

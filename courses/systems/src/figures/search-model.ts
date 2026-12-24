@@ -90,6 +90,46 @@ export function crawl(design: Frontier, fetchers: number, bigShare: number, seco
   return { pages: pages / half, bigRate: big / half, waiting: waitTime / (fetchers * half), backlog: 0 };
 }
 
+/** One fetcher, and the page it has now: which host (0 is the big site), and when its turn there starts and ends, s. */
+export interface Fetcher { host: number; start: number; end: number }
+
+/** The same crawl a moment at a time, to watch: every fetcher takes its first URL at 0. */
+export class LiveCrawl {
+  now = 0;
+  /** When each page of the last few seconds was finished. */
+  finished: number[] = [];
+  readonly fetchers: Fetcher[];
+  private ready = new Float64Array(HOSTS);
+  private head = 0;
+  private rng: () => number;
+  constructor(private design: Frontier, fetchers: number, public bigShare: number, seed = 3) {
+    this.rng = makeRng(seed);
+    this.fetchers = Array.from({ length: fetchers }, () => this.take(0));
+  }
+  private take(at: number): Fetcher {
+    const host = this.design === 'perhost' ? this.head++ % HOSTS : this.rng() < this.bigShare ? 0 : 1 + Math.floor(this.rng() * (HOSTS - 1));
+    const start = this.design === 'none' ? at : Math.max(at, this.ready[host]);
+    this.ready[host] = start + POLITE_S;
+    return { host, start, end: start + FETCH_S };
+  }
+  run(dt: number): void {
+    this.now += dt;
+    for (;;) {
+      let next = 0;
+      this.fetchers.forEach((f, i) => { if (f.end < this.fetchers[next].end) next = i; });
+      const at = this.fetchers[next].end;
+      if (at > this.now) break;
+      this.finished.push(at);
+      this.fetchers[next] = this.take(at);
+    }
+    this.finished = this.finished.filter((t) => t > this.now - 4);
+  }
+  /** Pages finished a second, lately. */
+  rate(): number {
+    return this.finished.length / Math.max(FETCH_S, Math.min(4, Math.floor(this.now / FETCH_S) * FETCH_S));
+  }
+}
+
 // ---------------------------------------------------------------------------
 // The trie of completions.
 

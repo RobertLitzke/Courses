@@ -39,51 +39,73 @@
         {"type": "interactive_diagram", "id": "baseflow-darcy", "caption": "Darcy's column: water runs down through a metre of sand, pushed by the drop in head between the gauge above the sand and the gauge below it. The plot shows the flow out of the bottom. Choose the grain and set the drop.", "task": "Guess, then set the drop to 2 m", "goal": "double", "aspect_ratio": 1.74},
         {"type": "text", "text": "Darcy's result was that simple. The flow is proportional to the drop in head across the sand, and inversely proportional to the sand's thickness: double the drop and the flow doubles, double the thickness and it halves. A wider pipe passes more, in proportion to its area. And each material has its own number for how easily water passes through it, its **hydraulic conductivity**, written K. In symbols, flow = K × area × drop in head ÷ thickness. This is **Darcy's law**, and every groundwater calculation since rests on it.[^law]"},
         {"type": "text", "text": "Switch the grain chips from gravel to clay. Water passes through clean gravel about ten million times more easily than through clay. Clay is porous, often more so than sand, but its pores are so small that the water clings to the flakes and barely moves.[^clay] That is why a layer of clay or till can hold up the water in the sand above it, or seal in an aquifer below."},
-        {"type": "text", "text": "**How fast is groundwater?** The water table usually slopes gently, a metre or so of drop in every hundred metres. Put that slope into Darcy's law for clean sand, with K about a ten-thousandth of a metre a second, and divide by the share of the ground that is open pore, about a third, since the water only moves through the pores. It creeps along at about a third of a metre a day, roughly 100 metres a year. Rain that soaks in two kilometres from a river can take twenty years to reach it. The river carries the same water two kilometres in under an hour."},
+        {"type": "text", "text": "**How fast is groundwater?** The water table usually slopes gently, a metre or so of drop in every hundred metres. That is a hundredth of the push in Darcy's column, and every drop has to thread its way between the grains. Picture that water setting off beside an hour hand, a snail and the river it is bound for."},
         {
           "type": "interactive_diagram",
           "id": "scale-guess",
-          "caption": "How far water moves in a day: typical groundwater for a water table sloping 1 metre in 100, and a lowland river for comparison. Each step on the scale is ten times the last; real aquifers vary several times either way.",
-          "task": "Guess how far water moves through clean sand in a day",
+          "caption": "How far each thing gets in a day: groundwater where the water table slopes 1 metre in 100, the tip of a clock hand 10 centimetres long, a snail that never stops to rest, and a lowland river. Each step on the scale is ten times the last. Real aquifers vary several times either way.",
+          "task": "Put them in order, slowest first",
           "goal": "guess",
           "options": {
-            "title": "How far water moves in a day",
+            "title": "How far in a day",
             "unit": "m",
             "log": true,
+            "textLines": 5,
             "items": [
-              {
-                "label": "Groundwater in silty sand",
-                "value": 0.003,
-                "color": "ground"
-              },
               {
                 "label": "Groundwater in clean sand",
                 "value": 0.3,
-                "color": "ground"
+                "color": "ground",
+                "bold": true
+              },
+              {
+                "label": "The tip of a clock’s hour hand",
+                "value": 1.3,
+                "color": "soft"
+              },
+              {
+                "label": "A garden snail",
+                "value": 80,
+                "color": "leaf",
+                "says": "about 80 m"
+              },
+              {
+                "label": "A lowland river",
+                "value": 50000,
+                "color": "water",
+                "says": "about 50 km"
+              },
+              {
+                "label": "Groundwater in silty sand",
+                "value": 0.003,
+                "color": "ground",
+                "says": "3 mm"
               },
               {
                 "label": "Groundwater in clean gravel",
                 "value": 30,
                 "color": "ground"
-              },
-              {
-                "label": "A lowland river",
-                "value": 50000,
-                "color": "water"
               }
             ],
             "guess": {
-              "item": 1,
-              "ask": "How many metres does groundwater move in a day through clean sand?",
-              "options": [
-                0.03,
-                0.3,
-                30
-              ]
+              "order": "up",
+              "items": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "ends": [
+                "slowest",
+                "fastest"
+              ],
+              "ask": "All four keep moving for a day. Which gets the least far, and which the farthest?",
+              "why": "In clean sand, water moves too slowly to see: slower than an hour hand. A snail would leave it far behind. Coarse gravel, with its wide pores, lets it go a hundred times faster, though still behind the snail."
             }
           },
           "aspect_ratio": 1.6
-        }
+        },
+        {"type": "text", "text": "To put a number on it, put that slope into Darcy's law for clean sand, with K about a ten-thousandth of a metre a second, and divide by the share of the ground that is open pore, about a third, since the water only moves through the pores. It creeps along at about a third of a metre a day, roughly 100 metres a year. Rain that soaks in two kilometres from a river can take twenty years to reach it. The river carries the same water two kilometres in under an hour."}
       ]
     },
     {

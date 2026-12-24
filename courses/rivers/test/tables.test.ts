@@ -94,14 +94,15 @@ describe('F1 figures reach their goals', () => {
 
   it('current: a slack in each channel', async () => {
     const r = await reach('tables-current', 'slack', (n) => {
-      guess(n, 'Under an hour');
+      expect(n.textContent).not.toMatch(/minutes|hours\./);
       const s = slackWindow(CHANNELS[0], SATURDAY, 12.6);
       setSlider(n, 0, Math.round(((s[0] + s[1]) / 2) * 20) / 20);
-      click(n, 'A wide inlet (model)');
+      click(n, 'A wide inlet');
       const t = slackWindow(CHANNELS[1], SATURDAY, 11.9);
       setSlider(n, 0, Math.round(((t[0] + t[1]) / 2) * 20) / 20);
     });
     expect(r.done()).toBe(true);
+    expect(r.node.textContent).not.toContain('find a slack to fill this in');
   });
 
   it('week: guess, then step to Saturday and others', async () => {

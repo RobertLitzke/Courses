@@ -1,0 +1,131 @@
+{
+  "title": "Guesses to judge by eye: Rivers",
+  "intro": "Figures that asked for a number, reworked so the answer can be seen or tried.",
+  "course": "rivers",
+  "items": [
+    {
+      "course": "rivers",
+      "lesson": "cedar",
+      "id": "cedar-seep",
+      "title": "When the reservoir doubles",
+      "marquee": false,
+      "purpose": "Feel that a deeper reservoir leaks far more than its depth suggests, because the wet face gets taller and the slope that drives the water gets steeper, both at once.",
+      "now": "The higher water and its path to the springs are drawn dashed before the guess, which asks whether the seepage doubles or far more than doubles. The answer builds up as a square of boxes: wider for more wet gravel, taller for a steeper slope.",
+      "states": [
+        "click('It far more than doubles'); click('Lock it in')",
+        "click('It far more than doubles'); click('Lock it in'); set(0,40)",
+        "click('It far more than doubles'); click('Lock it in'); set(0,60)"
+      ]
+    },
+    {
+      "course": "rivers",
+      "lesson": "celilo",
+      "id": "celilo-stair",
+      "title": "A stair of lakes",
+      "marquee": false,
+      "purpose": "See a river turn into a stair of flat lakes, and find the one stretch that still slopes like a river.",
+      "now": "No share to guess. The dams fill one by one; then the reader taps the stretch that is still a river, and the bar adds up how little is left.",
+      "states": [
+        "set(0,6)",
+        "set(0,11)",
+        "set(0,11); f.querySelector('[aria-label=\"The river from Wells to Chief Joseph\"]').dispatchEvent(new MouseEvent('click'))",
+        "set(0,11); f.querySelector('[aria-label=\"The river from McNary to Priest Rapids\"]').dispatchEvent(new MouseEvent('click'))"
+      ]
+    },
+    {
+      "course": "rivers",
+      "lesson": "floods",
+      "id": "floods-discharge",
+      "title": "Carry the flood",
+      "marquee": false,
+      "purpose": "Feel how a river carries many times more water without any one thing about it growing that much.",
+      "now": "The guess is gone. The flood is a row of boxes to fill by stretching the river; no one slider can fill it alone.",
+      "states": [
+        "set(1,6)",
+        "set(1,3); set(2,2.5)",
+        "set(0,80); set(1,2); set(2,2)",
+        "set(0,120); set(1,6); set(2,4)"
+      ]
+    },
+    {
+      "course": "rivers",
+      "lesson": "floods",
+      "id": "floods-dice",
+      "title": "A hundred houses",
+      "marquee": false,
+      "purpose": "Feel what a 1 in 100 chance each year adds up to over 30 years.",
+      "now": "A hundred houses, one of them flooded in the first year, run through a mortgage. The wet ones can be counted.",
+      "states": [
+        "click('About a quarter of them'); click('Lock it in'); set(0,14)",
+        "click('About a quarter of them'); click('Lock it in'); set(0,30)",
+        "click('About a quarter of them'); click('Lock it in'); set(0,30); click('Roll 10,000 more')"
+      ]
+    },
+    {
+      "course": "rivers",
+      "lesson": "gauge",
+      "id": "gauge-section",
+      "title": "A creek, panel by panel",
+      "marquee": false,
+      "purpose": "See that a creek carries more in its deep, fast middle third than in both sides together.",
+      "now": "Asks which part carries more, with the depth and speed of each panel drawn before the guess.",
+      "states": [
+        "click('The middle third'); click('Lock it in')",
+        "click('The middle third'); click('Lock it in'); set(1,20); set(2,8)"
+      ]
+    },
+    {
+      "course": "rivers",
+      "lesson": "gauge",
+      "id": "gauge-rating",
+      "title": "From height to flow",
+      "marquee": false,
+      "purpose": "Feel that each foot a river rises adds more water than the foot below it, then read a height as a flow.",
+      "now": "The two water levels are compared in the channel, and the curve above the low measurements waits for the guess.",
+      "states": [
+        "click('It goes up many times over'); click('Lock it in')",
+        "click('It goes up many times over'); click('Lock it in'); set(0,8)",
+        "click('It goes up many times over'); click('Lock it in'); set(0,8); click('After a flood: gravel bar built up')"
+      ]
+    },
+    {
+      "course": "rivers",
+      "lesson": "tables",
+      "id": "tables-current",
+      "title": "How long is slack?",
+      "marquee": false,
+      "purpose": "Feel how short the slow water is in a fast pass, and how long in a wide inlet.",
+      "now": "No guess. Finding a slack in each channel fills in its slow water on one clock, so the two can be compared.",
+      "states": [
+        "set(0,12.6)",
+        "set(0,12.6); click('A wide inlet'); set(0,11.9)"
+      ]
+    },
+    {
+      "course": "rivers",
+      "lesson": "waves",
+      "id": "waves-ebb",
+      "title": "Waves against the ebb",
+      "marquee": false,
+      "purpose": "Watch easy waves crowd, steepen and break as the current against them grows, at no more than a walking pace.",
+      "now": "No knots to guess: raise the ebb until the crests topple.",
+      "states": [
+        "set(0,2)",
+        "set(0,2.8)"
+      ]
+    },
+    {
+      "course": "rivers",
+      "lesson": "baseflow",
+      "id": "scale-guess",
+      "title": "How fast is groundwater?",
+      "marquee": false,
+      "purpose": "Feel how slowly water creeps through sand: slower than the tip of an hour hand, far behind a snail.",
+      "now": "No meters to guess: groundwater is put in order with an hour hand, a snail and a river, then the distances are drawn.",
+      "states": [
+        "click('Groundwater in clean sand'); click('The tip of a clock’s hour hand'); click('A garden snail'); click('A lowland river'); click('Show the bars'); await wait(3000)",
+        "click('The tip of a clock’s hour hand'); click('Groundwater in clean sand'); click('A garden snail'); click('A lowland river'); click('Show the bars'); await wait(3000)"
+      ]
+    }
+  ]
+}

@@ -31,6 +31,16 @@ function jacket(points: string) {
 
 // ---------------------------------------------------------------------------
 // Watts and watt-hours: how long does a battery run a load?
+// What it is for: feeling that a battery's label is a promise about one
+// particular drain. Seven amp-hours is seven hours at one amp; a load that
+// draws more empties it sooner, and one that draws less makes it last.
+
+/** Two taps drawn to one scale before the guess: what the label counts on, and what the load takes. */
+const tap = (y: number, name: string, a: number, color: string) => {
+  const wide = 15 * a;
+  return [svg('path', { d: `M139,${y - wide / 2} H196 V${y - wide / 2 - 6} L${214},${y} L196,${y + wide / 2 + 6} V${y + wide / 2} H139 Z`, fill: color }),
+    LOOK.ink(224, y - 2, amps(a)), LOOK.soft(224, y + 14, name)];
+};
 
 const LOADS = [
   { name: 'LED lights', watts: 5 },
@@ -77,7 +87,7 @@ export const batteryTimeFigure = figure(['hours'], (_ctx, t) => {
       svg('rect', { x: X, y: Y, width: W, height: H, fill: '#f8fbf1' }),
       ...(revealed ? slices(w, hours) : [
         svg('rect', { x: X, y: Y, width: W, height: H, fill: COL.power, 'fill-opacity': 0.6 }),
-        LOOK.ink(270, 142, '?', { as: 'figure', anchor: 'middle' }),
+        ...tap(88, 'the label: 7 hours of this', 1, '#8a9a90'), ...tap(150, 'what the pump draws', w / 12, COL.power),
       ]),
       svg('rect', { x: X, y: Y, width: W, height: H, rx: 6, fill: 'none', stroke: INK, 'stroke-width': 2.4 }),
       svg('rect', { x: X + 20, y: Y - 10, width: 18, height: 10, fill: INK }),
@@ -85,20 +95,21 @@ export const batteryTimeFigure = figure(['hours'], (_ctx, t) => {
       plate(Y + 58, '12 V x 7 Ah'),
       plate(Y + 76, '= 84 Wh'),
       LOOK.ink(170, 34, `${LOADS[load].name}: ${w} W`, { as: 'title' }),
-      LOOK.soft(170, 52, `draws ${amps(w / 12)} at 12 V`));
+      ...(revealed ? [LOOK.soft(170, 52, `draws ${amps(w / 12)} at 12 V`)] : []));
+    row.style.display = revealed ? '' : 'none';
     row.replaceChildren(...LOADS.map((l, k) => el('button.chip', { type: 'button', className: k === load ? 'chip on' : 'chip', disabled: !revealed, onclick: () => { load = k; paint(); } }, l.name)));
     f.readout.textContent = !revealed
-      ? 'The battery is labeled 12 V and 7 Ah. How long will it run the 20 W pump?'
-      : `${q.reply()} 12 V x 7 Ah is 84 watt-hours of stored energy. A ${w} W load runs for 84 / ${w} = ${hours.toFixed(1)} hours. Watts measure the rate of energy use, while watt-hours measure the total energy stored.`;
+      ? 'The label says 7 Ah: this battery can give 1 amp for 7 hours. The arrows set that 1 amp beside what the pump draws.'
+      : `${q.reply()} The ${LOADS[load].name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} ${load === 0 ? 'last' : 'lasts'} about ${hours < 2 ? 'an hour and a half' : `${Math.round(hours)} hours`}: 12 V x 7 Ah is 84 watt-hours, and ${load === 0 ? 'they use' : 'it uses'} ${w} of them each hour. ${load === 0 ? 'They draw' : 'It draws'} ${load === 0 ? 'less' : 'more'} than the label’s 1 amp, so ${load === 0 ? 'they run longer' : 'it runs for less'} than 7 hours.`;
   };
   const q = guess({
-    question: 'How long will it run the 20 W pump?',
-    options: ['About 4 hours', 'About 7 hours', 'About 20 hours'],
+    question: 'Will the pump run for 7 hours, as the label says?',
+    options: ['No, for less', 'Yes, for about 7', 'It will run longer'],
     answer: 0,
     replies: [
-      'Correct.',
-      'A 7 Ah battery runs a 1 A load for 7 hours, whereas this 20 W pump draws about 1.67 A at 12 V.',
-      'That confuses power in watts with running time. The battery holds 84 Wh of energy, and a 20 W pump uses 20 Wh each hour.',
+      'Right.',
+      'Seven hours is for a load of 1 amp, and the pump draws more.',
+      'The pump draws more than 1 amp, so it empties the battery sooner.',
     ],
     onLock: () => {
       revealed = true;

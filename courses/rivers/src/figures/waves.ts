@@ -313,11 +313,15 @@ export function ebbSteepness(U: number): number {
   return (EBB_WAVE.height * r.height) / (deepLength(EBB_WAVE.period) * r.length);
 }
 
+// What it is for: watch the same easy waves crowd together, stand taller and
+// break as the current against them grows, and find that it takes no more than
+// a walking pace. The reader raises the ebb until they break; nothing to guess.
+
 /** The wind, on the dark ground. */
 const WIND = '#cdebc2';
 
 export const ebbFigure = figure(['break'], (ctx, t) => {
-  const f = LOOK.frame(W, 292, 4, LOOK.dusk);
+  const f = LOOK.frame(W, 292, 5, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
   const { cream, pale } = LOOK;
@@ -370,14 +374,13 @@ export const ebbFigure = figure(['break'], (ctx, t) => {
       cream(12, 227, `${breaking ? 'breaking at ' : ''}${H.toFixed(1)} m high, ${Math.round(L)} m long`), pale(12, 285, 'flat'), pale(388, 285, 'steeper', { anchor: 'end' }),
       cream(388, 227, `${breaking ? 'would be' : 'steepness'} 1 in ${Math.round(1 / Math.min(steep, 1))}`, { anchor: 'end', color: breaking ? '#ffb199' : INK.cream }),
       box(g0, 238, g1 - g0, 16, '#000000', { opacity: 0.25 }), box(g0, 238, S(steep) - g0, 16, breaking ? NIGHT.flow : NIGHT.salt),
-      ...(open() ? [rule(S(BREAK_STEEPNESS), 232, S(BREAK_STEEPNESS), 262, INK.cream, 1.8, { 'stroke-dasharray': '4 3' }), cream(S(BREAK_STEEPNESS), 276, '1 in 7: waves break', { anchor: 'middle' })] : []),
+      rule(S(BREAK_STEEPNESS), 232, S(BREAK_STEEPNESS), 262, INK.cream, 1.8, { 'stroke-dasharray': '4 3' }), cream(S(BREAK_STEEPNESS), 276, '1 in 7: waves break', { anchor: 'middle' }),
     );
     redraw(g, ...parts);
-    if (!open()) return;
     f.readout.textContent = ebb === 0
-      ? `Slack water: a 4-second sea ${EBB_WAVE.height} m high and ${Math.round(L0)} m long, one in ${Math.round(1 / steep)} steep. Run the ebb against it.`
+      ? `Slack water: low waves ${Math.round(L0)} m apart, an easy sea. The wind will stay as it is. Run the ebb against them and watch the crests.`
       : breaking
-        ? `Against ${ebb.toFixed(1)} knots of ebb the waves are ${Math.round(r.length * 100)}% as long and would grow ${r.height.toFixed(1)} times higher: steeper than about one in seven, so the crests topple first. The same wind on slack water made an easy sea.`
+        ? `Breaking, against an ebb of ${ebb.toFixed(1)} knots: only a ${ebb < 3 ? 'walking' : 'brisk walking'} pace. The waves are squeezed to ${Math.round(r.length * 100)}% of their length and pushed up past the steepest a wave can stand, about one in seven, so the crests topple. The wind has not changed.`
         : `Against ${ebb.toFixed(1)} knots of ebb the waves keep their period but shorten to ${Math.round(r.length * 100)}% of their length, and grow ${r.height.toFixed(1)} times higher to carry the same energy. One in ${Math.round(1 / steep)} steep.`;
     if (breaking) t.done();
   };
@@ -385,13 +388,6 @@ export const ebbFigure = figure(['break'], (ctx, t) => {
   f.svg.addEventListener('pointerdown', () => waves.wake());
   const cur = slider('Ebb current', 0, 3, 0.1, 0, (v) => `${v.toFixed(1)} kn`, (v) => { ebb = Math.round(v * 10) / 10; paint(); waves.wake(); }, 'flow');
   f.controls.append(cur.node);
-  const open = guessFirst(t, f, {
-    ask: 'A 4-second sea, 0.8 m high, runs into an ebb flowing against it. How fast must the ebb run before the waves begin to break?',
-    options: ['Under half a knot', 'Two or three knots', 'About ten knots'],
-    answer: 1,
-    sliders: [cur],
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });

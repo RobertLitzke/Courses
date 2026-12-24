@@ -31,18 +31,17 @@
         },
         {
           "type": "text",
-          "text": "Twenty degrees sounds modest until you see how steeply cooking chemistry accelerates with heat. As a rule of thumb, the reactions that dissolve pectin and soften starch and protein run roughly twice as fast for every 10 °C rise, so food at 120 °C softens about four times faster than at 100 °C. Make a guess before revealing the hidden bar below."
+          "text": "Twenty degrees sounds modest until you see how steeply cooking chemistry accelerates with heat. As a rule of thumb, the reactions that dissolve pectin and soften starch and protein run roughly twice as fast for every 10 °C rise. The chart starts high in the Andes, comes down to the sea, and then puts the lid on."
         },
         {
           "type": "interactive_diagram",
           "id": "scale-guess",
-          "caption": "Rough cooking times for soaked chickpeas until tender. Pressure times leave out the 10 to 20 minutes the cooker takes to come up to pressure and release it. The scale is logarithmic: each step is ten times the last.",
-          "task": "Guess the hidden bar",
+          "caption": "Rough cooking times for soaked chickpeas until tender. Pressure times leave out the 10 to 20 minutes the cooker takes to come up to pressure and release it.",
+          "task": "Judge the hidden time against the pot at sea level",
           "goal": "guess",
           "options": {
             "title": "Minutes until tender",
             "unit": "min",
-            "log": true,
             "items": [
               {
                 "label": "Simmered in La Paz, about 88 °C",
@@ -60,32 +59,40 @@
                 "color": "water"
               },
               {
-                "label": "Electric pressure cooker, about 117 °C",
+                "label": "Electric pressure cooker, 117 °C",
                 "value": 15,
                 "color": "hot",
                 "bold": true
               },
               {
-                "label": "Hob-top pressure cooker, about 121 °C",
+                "label": "Hob-top pressure cooker, 121 °C",
                 "value": 12,
                 "color": "hot"
               }
             ],
             "guess": {
               "item": 3,
-              "ask": "About how long do soaked chickpeas take in an electric pressure cooker?",
+              "also": [
+                4
+              ],
+              "ask": "From La Paz to sea level the pot gets 12 °C hotter. An electric pressure cooker adds 17 °C more. How long do the chickpeas take in it?",
               "options": [
-                4,
-                15,
-                35,
-                60
+                "A little less than at sea level",
+                "About half as long",
+                "A third as long or less"
+              ],
+              "answer": 2,
+              "why": [
+                "12 °C took more than half the time off between La Paz and the sea. Another 17 °C does far more than trim it.",
+                "The first 10 °C does that much, and there are 7 °C more to go.",
+                "Each 10 °C about halves the time, and beans gain a little more than that."
               ]
             }
           }
         },
         {
           "type": "text",
-          "text": "Real bean times come out a little shorter than the doubling rule predicts, because the softening of beans speeds up more steeply with temperature than the rule assumes. Unsoaked chickpeas finish in about 40 minutes at high pressure, soaked ones in about 15."
+          "text": "By the doubling rule, food at 120 °C softens about four times faster than at 100 °C. Real bean times come out a little shorter still, because the softening of beans speeds up more steeply with temperature than the rule assumes. Unsoaked chickpeas finish in about 40 minutes at high pressure, soaked ones in about 15."
         }
       ]
     },

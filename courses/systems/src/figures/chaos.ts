@@ -8,8 +8,9 @@ import { makeRng } from 'didactics/rng';
 import { line, redraw } from 'didactics/draw';
 import { axes } from '../../../../models/diagram-art/src/axes';
 import type { Pt } from '../../../../models/diagram-art/src/lines';
-import { COL, figure, guessFirst, pick, slider, type Task } from './kit';
-import { deep, LOOK } from './look';
+import { PACE, TRAIL, traffic, type Mover } from '../../../../models/diagram-art/src/traffic';
+import { animate, COL, figure, named, pick, reducedMotion, tint, toggles, type FigureContext, type Task } from './kit';
+import { deep, LOOK, TONE } from './look';
 
 // ---------------------------------------------------------------------------
 // The API server: a pool of threads, each held for as long as its request
@@ -132,53 +133,106 @@ export function chaosText(s: Steady, breaker: Breaker['state'] | null): string {
 }
 
 // ---------------------------------------------------------------------------
-// Retries multiply down a chain: with r tries at each of d layers, one call at
-// the top can become r^d at the bottom.
+// Retries multiply down a chain. What the reader should feel: each layer that
+// tries again multiplies everything the layers above it already sent, so
+// retries that look harmless one at a time bury the service at the bottom; and
+// one layer, the top one, is enough. The reader turns layers on until all five
+// retry, sees the heap, then gets it back down while a dropped packet is still
+// survived. Goal 'multiply'.
 
-export const amplification = (tries: number, depth: number, everyLayer: boolean) => (everyLayer ? tries ** depth : tries);
+/** Tries a layer makes of a call that keeps failing: the first and two more. */
+export const TRIES = 3;
+export const LAYERS = ['Web', 'API', 'Orders', 'Prices', 'Stock'] as const;
 
-function amplifyFigure(t: Task) {
-  const f = LOOK.frame(400, 300, 4);
-  const g = svg('g');
-  let tries = 3;
-  const ax = axes(LOOK, {
-    x: 54, y: 34, w: 324, h: 214,
-    across: { from: 0.7, to: 6.3, marks: [1, 2, 3, 4, 5, 6], name: 'layers of services in the chain' },
-    up: { from: 1, to: 20000, log: true, marks: [1, 10, 100, 1000, 10000], name: 'Calls at the bottom, for one at the top' },
-  });
-  f.svg.append(...ax.ground, g);
-  let open = () => false;
+/** Calls that reach each layer, and last the database, for one request: `on` says which layers try again. */
+export function callsDown(on: readonly boolean[]): number[] {
+  const out = [1];
+  for (const retries of on) out.push(out[out.length - 1] * (retries ? TRIES : 1));
+  return out;
+}
+
+function amplifyFigure(ctx: FigureContext, t: Task) {
+  const f = LOOK.frame(400, 312, 4);
+  const [g, heaps] = [svg('g'), svg('g')];
+  const cars = traffic();
+  f.svg.append(g, heaps, cars.node);
+  let on: boolean[] = LAYERS.map(() => false);
+  let buried = false;
+  /** One call in eight units, 34 to a row: 243 of them still show as single squares. */
+  const [CELL, ACROSS, LEFT] = [8, 34, 116];
+  const TOP = [18, 53, 88, 123, 158, 206];
+  const seat = (row: number, i: number): Pt => [LEFT + (i % ACROSS) * CELL + CELL / 2, TOP[row] + Math.floor(i / ACROSS) * CELL + CELL / 2];
+  /** Seconds into the fall; a row sets off once the one above has landed. */
+  let clock = Infinity;
+  const STEP = 0.35;
+  const leaves = (row: number) => (row - 1) * STEP;
   const paint = () => {
-    if (!open()) return redraw(g, LOOK.soft(216, 146, 'Lock in a guess to see the chart.', { anchor: 'middle' }));
-    const ds = [1, 2, 3, 4, 5, 6];
-    const run = (every: boolean) => ds.map((d): Pt => [d, amplification(tries, d, every)]);
-    const [every, top] = [run(true), run(false)];
-    const v = amplification(tries, 5, true);
-    const low = tries <= 2;
-    redraw(g,
-      ax.curve(top, COL.answer), ...top.map(([d, n]) => ax.dot(d, n, COL.answer)),
-      ...(tries > 1 ? [ax.curve(every, COL.error), ...every.map(([d, n]) => ax.dot(d, n, COL.error, d === 5 ? 6 : 4.4))] : []),
-      // Each layer multiplies the one before.
-      ...(tries > 1 ? every.map(([d, n]) => LOOK.ink(ax.X(d) - 8, ax.Y(n) - 9, n.toLocaleString('en-US'), { anchor: d === 1 ? 'middle' : 'end', color: deep('error'), as: d === 5 ? 'title' : 'name', edge: '#eef3f7' })) : []),
-      ...(tries > 1 ? [LOOK.ink(70, low ? 64 : 56, 'retries at every layer', { color: deep('error') })] : []),
-      // With one try there are no retries, and the two lines are the same line, on the axis.
-      LOOK.ink(372, ax.Y(tries) + (tries > 1 ? 19 : -12), tries > 1 ? 'retries only at the top' : 'no retries: one call', { anchor: 'end', color: deep('answer') }));
-    f.readout.textContent = `${tries} ${tries === 1 ? 'try' : 'tries'} at each of 5 layers: up to ${v.toLocaleString('en-US')} call${v === 1 ? '' : 's'} at the bottom for one request. Retrying only at the top: ${tries}.${tries > 1 ? ` A bottom service that is struggling sees its load multiplied by ${v.toLocaleString('en-US')} at the worst moment.` : ''}`;
+    const calls = callsDown(on);
+    const parts: SVGElement[] = [];
+    calls.forEach((_n, row) => {
+      const last = row === LAYERS.length;
+      const y = TOP[row];
+      parts.push(svg('rect', { x: LEFT - 4, y: y - 4, width: ACROSS * CELL + 8, height: last ? 74 : 32, fill: last ? tint(COL.error, 0.08) : '#f7fafc', 'fill-opacity': last ? 1 : 0.7, stroke: last ? COL.error : tint(TONE.ink, 0.25), 'stroke-width': 1 }));
+      const words = last ? 'Database' : LAYERS[row];
+      parts.push(LOOK.ink(12, y + 9, words), last ? LOOK.soft(12, y + 24, 'failing', { color: deep('error') }) : LOOK.soft(12, y + 23, on[row] ? 'tries 3 times' : 'tries once', on[row] ? { color: deep('busy') } : {}));
+    });
+    const n = calls[LAYERS.length];
+    parts.push(LOOK.ink(12, 302, `${n} ${n === 1 ? 'call' : 'calls'} to the database`, { as: 'title', color: deep(n > 9 ? 'error' : 'request') }), LOOK.soft(388, 302, 'for 1 request at the top', { anchor: 'end' }));
+    redraw(g, ...parts);
+    f.readout.textContent = n === 1 ? 'No layer retries. One dropped packet anywhere on the way down fails the whole request.'
+      : n === TRIES ? (on[0] ? `Only Web retries, and it sends the whole request again, so a packet dropped anywhere below it is survived. The database gets ${TRIES} calls${buried ? ' instead of 243' : ''}.`
+        : `Only ${LAYERS[on.indexOf(true)]} retries. The database gets ${TRIES} calls, but a packet dropped above ${LAYERS[on.indexOf(true)]} still fails the whole request.`)
+        : n === 243 ? 'Each layer only ever tries a call 3 times, yet the database gets 243 while it is already failing. Now cut that back to 3, and still survive one dropped packet anywhere.'
+          : `${on.filter(Boolean).length} layers retry. Each one multiplies everything sent by the layers above it, so the database gets ${n} calls.`;
   };
-  const s = slider('Tries at each layer', 1, 5, 1, tries, (v) => String(v), (v) => {
-    tries = v;
+  /** Up to this many calls each falls as a mark of its own. More than that blur, so they come down in lines that stack from the bottom. */
+  const FEW = 9;
+  /** Squares at rest are one path a row; those still falling are marks of their own. */
+  const move = () => {
+    const calls = callsDown(on);
+    const falling: Mover[] = [];
+    redraw(heaps, ...calls.map((n, row) => {
+      const gone = row ? clock - leaves(row) : Infinity;
+      let d = '';
+      if (row && n > FEW) {
+        const lines = Math.ceil(n / ACROSS);
+        const start = seat(row - 1, calls[row - 1] - 1)[1];
+        for (let i = 0; i < n; i++) {
+          const down = (gone - (lines - 1 - Math.floor(i / ACROSS)) * 0.11) * PACE;
+          const [x, y] = seat(row, i);
+          if (down > 0) d += `M${x - 3.3},${(Math.min(y, start + down) - 3.3).toFixed(2)}h6.6v6.6h-6.6z`;
+        }
+      } else for (let i = 0; i < n && gone > 0; i++) {
+        const to = seat(row, i);
+        const from = row ? seat(row - 1, Math.floor(i / (n / calls[row - 1]))) : to;
+        const long = Math.hypot(to[0] - from[0], to[1] - from[1]);
+        // They set off one after another, so a heap arrives as a stream.
+        const way = (gone - (i / n) * 0.45) * PACE;
+        if (way < 0) continue;
+        if (way >= long) d += `M${to[0] - 3.3},${to[1] - 3.3}h6.6v6.6h-6.6z`;
+        else falling.push({ key: `${row}.${i}`, x: from[0] + ((to[0] - from[0]) * way) / long, y: from[1] + ((to[1] - from[1]) * way) / long, angle: (Math.atan2(to[1] - from[1], to[0] - from[0]) * 180) / Math.PI, color: row === LAYERS.length ? COL.error : COL.request, trail: Math.min(TRAIL, way), k: 0.8 });
+      }
+      return svg('path', { d, fill: row === LAYERS.length ? '#d9705f' : COL.request });
+    }));
+    cars.draw(falling);
+  };
+  const chips = named(toggles([...LAYERS], on, (now) => {
+    on = now;
+    clock = 0;
+    buried ||= on.every(Boolean);
     paint();
-    if (t.goal === 'multiply') t.done();
-  }, 'error');
-  f.controls.append(s.node);
-  paint();
-  open = guessFirst(t, f, {
-    ask: 'A request passes through five layers of services, and each layer tries every call up to 3 times. If the bottom service is failing, how many calls can reach it for one request at the top?',
-    options: ['3', '15', '243'],
-    answer: 2,
-    sliders: [s],
-    after: () => paint(),
+    if (reducedMotion()) clock = Infinity;
+    move();
+    if (t.goal === 'multiply' && buried && on[0] && on.filter(Boolean).length === 1) t.done();
+  }), 'Layers that retry:');
+  f.controls.append(chips.node);
+  animate(f.svg, ctx, (dt) => {
+    if (clock > 4) return;
+    clock += dt;
+    move();
   });
+  paint();
+  move();
   return f.node;
 }
 
@@ -271,6 +325,6 @@ function jitterFigure(t: Task) {
 }
 
 export const FIGS = {
-  'chaos-amplify': figure(['multiply'], (_ctx, t) => amplifyFigure(t)),
+  'chaos-amplify': figure(['multiply'], (ctx, t) => amplifyFigure(ctx, t)),
   'chaos-jitter': figure(['jitter'], (_ctx, t) => jitterFigure(t)),
 };

@@ -499,7 +499,7 @@ describe('lesson 9', () => {
 
   it('gains about Rc over Re, then clips', async () => {
     const fig = FIGURES.gain(ctx(), 'clip');
-    click(chip(fig.node, 'About 0.47 V each way, upside down'));
+    click(chip(fig.node, 'Upside down'));
     click([...fig.node.querySelectorAll('button')].find((b) => b.textContent === 'Lock it in')!);
     expect(fig.node.textContent).toMatch(/a voltage gain of 4\.\d/);
     set(fig.node.querySelector('input')!, 1);

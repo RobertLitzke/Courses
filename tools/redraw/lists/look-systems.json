@@ -22,7 +22,7 @@
    "purpose": "Work out that time at a server is its work divided by the share of time it stands free: small for most of the range, very long near the end.",
    "was": "The question asks when the average time doubles, but the chart drew the median and not the average. It showed its curves before the guess, and its words were under 11 px.",
    "now": "The chart draws the average and the slowest 1 in 100, with the waiting shaded above the 20 ms of work. The curves draw themselves in after the guess. The median and the measured values are in the readout and the dots, and the line outside the server is counted.",
-   "states": ["click('75% busy');click('Lock it in');await wait(1500)", "click('50% busy');click('Lock it in');set(0,45);await wait(1500)", "click('50% busy');click('Lock it in');set(0,49);await wait(1500)"]
+   "states": ["set(0,37);await wait(600)", "set(0,46);await wait(600)", "set(0,49);await wait(600)"]
   }
  ]
 }

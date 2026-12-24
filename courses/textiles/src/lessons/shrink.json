@@ -64,18 +64,18 @@
         },
         {
           "type": "text",
-          "text": "At the surface of a knitted or woven cloth, many fibre ends stick out. When they press against skin, a thin fibre bends out of the way, but a fibre thicker than about 30 microns is stiff enough to press into the skin and set off the nerve endings that sense pain and itch. Wool researchers found that most people feel this **prickle** once more than about 5 percent of the fibre ends in a cloth are thicker than 30 microns. Since the fibres in any fleece vary in thickness around their average, the average has to be well below 30 microns, around 21 or less, to keep the thick ones rare."
+          "text": "At the surface of a knitted or woven cloth, many fibre ends stick out. When they press against skin, a thin fibre bends out of the way, but a fibre thicker than about 30 microns is stiff enough to press into the skin and set off the nerve endings that sense pain and itch. Wool researchers found that most people feel this **prickle** once more than about 5 percent of the fibre ends in a cloth are thicker than 30 microns. The fibres in any fleece vary in thickness around their average, so a fleece can prickle even when its average fibre is fine enough to bend."
         },
         {
           "type": "interactive_diagram",
           "id": "prickle",
-          "caption": "The spread of fibre diameters in a fleece, and the share thick enough to prick. Every fleece is given a typical spread: its fibres differ from the mean by about a quarter of the mean.",
-          "task": "Guess, then find a mean diameter that feels soft and one that prickles",
+          "caption": "Forty fiber ends from one fleece against the skin, and below them the spread of thickness they come from. Every fleece is given a typical spread: its fibers differ from the average by about a quarter of it.",
+          "task": "Swap in finer wool until it stops prickling",
           "goal": "soft"
         },
         {
           "type": "text",
-          "text": "That is why merino, a breed developed in Spain and later raised in huge numbers in Australia, is prized for clothing worn next to the skin. **Cashmere** comes not from sheep but from the soft undercoat that goats grow under their coarse outer hair, especially in the cold highlands of Mongolia and northern China. It is about 15 to 19 microns across and has to be combed out or sorted by hand from the coarse hair, which is why it is expensive. The wool industry now measures and sells wool by its diameter, and the finest merino sells for several times the price of coarse wool."
+          "text": "The average has to come down to around 21 microns or less before the thick ones are rare enough. That is why merino, a breed developed in Spain and later raised in huge numbers in Australia, is prized for clothing worn next to the skin. **Cashmere** comes not from sheep but from the soft undercoat that goats grow under their coarse outer hair, especially in the cold highlands of Mongolia and northern China. It is about 15 to 19 microns across and has to be combed out or sorted by hand from the coarse hair, which is why it is expensive. The wool industry now measures and sells wool by its diameter, and the finest merino sells for several times the price of coarse wool."
         }
       ]
     },

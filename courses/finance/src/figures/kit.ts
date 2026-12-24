@@ -1,6 +1,7 @@
 // The colours that always mean the same thing, in every figure and in the
 // text ([[words|key]]), and the figure kit with them filled in.
 
+import type { Slider, Task } from 'didactics/figure';
 import { courseKit } from 'didactics/kit';
 
 export * from 'didactics/figure';
@@ -70,3 +71,18 @@ export const pct = (r: number, d = 1) => `${(r * 100).toFixed(d)}%`;
 
 /** Euros, rounded: €40,000. */
 export const eur = (n: number) => `€${Math.round(n).toLocaleString('en-US')}`;
+
+/**
+ * The task as a figure's new question sees it. A guess is kept as a number, the
+ * option picked, and an earlier reader's number answers the question that stood
+ * here before. So guesses at a new question are kept `base` higher, and any other
+ * number is left out: the reader is asked afresh and nothing is marked wrong.
+ */
+export const asked = (t: Task, options: number, base = 10): Task => ({
+  ...t,
+  kept: typeof t.kept === 'number' && t.kept >= base && t.kept < base + options ? t.kept - base : undefined,
+  keep: (v) => t.keep(typeof v === 'number' ? v + base : v),
+});
+
+/** Runs when the reader lets go of a slider, so a place passed on the way does not count. */
+export const onStop = (s: Slider, check: () => void) => s.input.addEventListener('change', check);

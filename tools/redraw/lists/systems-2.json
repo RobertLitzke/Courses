@@ -132,8 +132,8 @@
    "purpose": "Work out why a hot key stays missing: every query sent to the database slows the one that would refill it.",
    "now": "Reads now travel at a steady pace, and the queries pile up as squares over the database.",
    "states": [
-    "click('Tens of seconds');click('Lock it in');set(0,600);await wait(900)",
-    "click('Tens of seconds');click('Lock it in');click('Leases on');set(0,1000);await wait(900)"
+    "click('The crowd keeps itself going');click('Lock it in');await wait(3000)",
+    "click('The crowd keeps itself going');click('Lock it in');click('Leases on');set(0,2000);await wait(700)"
    ]
   },
   {
@@ -240,8 +240,8 @@
    "purpose": "Work out that tries at each layer multiply, and that trying again only at the top does not.",
    "now": "The chart is larger, and each layer's number stands at its point.",
    "states": [
-    "click('243');click('Lock it in')",
-    "click('243');click('Lock it in');set(0,1)"
+    "click('Prices');click('Stock');await wait(1800)",
+    "['Web','API','Orders','Prices','Stock'].forEach(click);await wait(900)"
    ]
   },
   {
@@ -264,8 +264,8 @@
    "purpose": "Work out why a cache of a tenth of the titles serves most of the viewing, and what is left for the backbone.",
    "now": "The backbone is now as wide as the traffic it carries, and views run along it at a steady pace.",
    "states": [
-    "click('About 75%');click('Lock it in');await wait(900)",
-    "click('About 75%');click('Lock it in');set(0,100);await wait(900)"
+    "set(0,667);await wait(500)",
+    "set(0,870);await wait(500)"
    ]
   },
   {
@@ -301,9 +301,9 @@
    "purpose": "Work out why a commit must wait about twice the clock's error before anyone sees it.",
    "now": "The clock's doubt, the wait and both timestamps now stand over one time line, so you can see the order come right.",
    "states": [
-    "click('About 8 ms');click('Lock it in');click('TrueTime, no wait')",
-    "click('About 8 ms');click('Lock it in');click('TrueTime with commit wait')",
-    "click('About 8 ms');click('Lock it in');click('TrueTime with commit wait');set(0,10)"
+    "set(0,4)",
+    "set(0,8)",
+    "set(1,9);set(0,18)"
    ]
   },
   {

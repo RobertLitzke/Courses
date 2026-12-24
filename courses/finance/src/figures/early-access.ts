@@ -6,9 +6,9 @@
 import { svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
 import { federalTax } from '../engine/tax';
-import { COL, figure, guessFirst, k, slider, usd } from './kit';
+import { COL, figure, k, onStop, slider, usd } from './kit';
 import { chart, key, LEFT } from './ledger';
-import { engrave, LOOK } from './look';
+import { engrave, INK, LOOK } from './look';
 
 const W = 400;
 export const SEASON = 5;
@@ -31,6 +31,8 @@ export interface Bridge {
   conversionTax: number;
   /** Years in which some spending had to come from pre-tax money with the penalty. */
   gapYears: number;
+  /** What is left of the taxable account at 60. */
+  left: number;
 }
 
 /**
@@ -79,7 +81,7 @@ export function bridge(stop: number, spend: number, taxable: number, basis: numb
     bs *= 1 + R;
     pt = Math.max(0, pt) * (1 + R);
   }
-  return { years, penalty, conversionTax, gapYears: years.filter((y) => y.from.penalty > 1).length };
+  return { years, penalty, conversionTax, gapYears: years.filter((y) => y.from.penalty > 1).length, left: tx };
 }
 
 const SOURCES: readonly { key: Source; name: string; color: string }[] = [
@@ -90,9 +92,11 @@ const SOURCES: readonly { key: Source; name: string; color: string }[] = [
 ];
 
 /**
- * What the reader should be able to work out: how much other money the first
- * five years take, because each conversion can be spent only five years on.
- * Every conversion is drawn with a line to the year it pays for.
+ * What the reader should be able to see: a ladder's first rung is five years
+ * up. Every conversion is drawn with a line to the year it pays for, the years
+ * before the first of them stand in penalty red, and the reader grows the
+ * taxable account until it just covers them. Then the same account is tried with
+ * an earlier stop: the gap is five years whenever it starts.
  */
 export const bridgeFigure = figure(['bridge'], (_ctx, t) => {
   const f = LOOK.frame(W, 306, 4);
@@ -100,23 +104,23 @@ export const bridgeFigure = figure(['bridge'], (_ctx, t) => {
   f.svg.append(g);
   let stop = 50;
   let spend = 60_000;
-  let taxable = 150_000;
+  let taxable = 0;
   const basis = 60_000;
   const pretax = 1_200_000;
-  let sawGap = false;
-  let sawNone = false;
+  /** The ages of stopping for which the account just filled the gap. */
+  const fitted = new Set<number>();
+  const apart = () => fitted.size > 1 && Math.max(...fitted) - Math.min(...fitted) >= 5;
   const paint = () => {
     const b = bridge(stop, spend, taxable, basis, pretax);
-    const known = open();
-    const { ink, soft, deep } = LOOK;
+    const { soft, ink, deep } = LOOK;
     const [x0, wide, y0, high] = [46, 340, 34, 126];
-    const a = chart({ x: x0, y: y0, w: wide, h: high, xmin: 40, xmax: ACCESS, ymin: 0, ymax: 100_000, yticks: [0, 50_000, 100_000], yfmt: k, ylabel: 'Where each year’s spending comes from, until 60' });
+    const a = chart({ x: x0, y: y0, w: wide, h: high, xmin: 40, xmax: ACCESS, ymin: 0, ymax: 125_000, yticks: [0, 50_000, 100_000], yfmt: k, ylabel: 'Where each year’s spending comes from, until 60' });
     const bw = wide / (ACCESS - 40);
     const { X, Y } = a;
     const parts: SVGElement[] = [...a.parts];
     const floor = y0 + high;
     const low = floor + 40;
-    if (known) for (const y of b.years) {
+    for (const y of b.years) {
       let top = 0;
       for (const s of SOURCES) {
         const v = y.from[s.key];
@@ -132,7 +136,7 @@ export const bridgeFigure = figure(['bridge'], (_ctx, t) => {
     const green = deep(COL.roth);
     for (const y of b.years) {
       const cx = X(y.age) + bw / 2;
-      if (known && y.age + SEASON < ACCESS && y.converted > 1) {
+      if (y.age + SEASON < ACCESS && y.converted > 1) {
         const first = y.age === stop;
         parts.push(svg('path', { d: `M${cx} ${low}L${cx + SEASON * bw} ${floor + 3}`, stroke: green, 'stroke-width': first ? 2 : 0.9, fill: 'none' }));
       }
@@ -140,30 +144,33 @@ export const bridgeFigure = figure(['bridge'], (_ctx, t) => {
     }
     for (let age = 40; age <= ACCESS; age += 5) parts.push(soft(X(age) + (age < ACCESS ? bw / 2 : 0), low + 25, age === 40 ? 'age 40' : String(age), { anchor: age === ACCESS ? 'end' : 'middle' }));
     if (stop > 42) parts.push(soft((X(40) + X(stop)) / 2, Y(50_000) - 5, 'working', { anchor: 'middle', edge: LOOK.paper[0] }));
-    if (!known) parts.push(ink((X(stop) + X(60)) / 2, Y(50_000), '?', { as: 'figure', anchor: 'middle' }));
+    // The years nothing converted has ripened for yet.
+    if (stop + SEASON < ACCESS) {
+      const [l, r, y] = [X(stop) + 1, X(stop + SEASON) - 1, Y(spend) - 8];
+      parts.push(svg('path', { d: `M${l} ${y + 5}V${y}H${r}V${y + 5}`, fill: 'none', stroke: INK, 'stroke-width': 1.3 }), ink(Math.min(312, (l + r) / 2), y - 6, b.gapYears ? 'no rung yet' : justEnough() ? 'the gap, filled' : `filled, ${k(b.left)} to spare at 60`, { anchor: 'middle', edge: LOOK.paper[0] }));
+    }
     parts.push(...key(254, [[LEFT, { text: 'taxable account', color: COL.taxable, box: true }], [186, { text: 'Roth contributions', color: '#8fc4b0', box: true }]]),
       ...key(274, [[LEFT, { text: 'conversion, ripe', color: COL.roth, box: true }], [186, { text: 'pre-tax, with penalty', color: COL.bad, lines: true }]]),
-      ...key(294, [[LEFT, { text: known ? 'converted that year; the lines run to the year it can be spent' : 'converted that year', color: COL.pretax, box: true }]]));
+      ...key(294, [[LEFT, { text: 'converted that year; the lines run to the year it can be spent', color: COL.pretax, box: true }]]));
     redraw(g, ...parts);
-    if (!known) return;
-    if (b.gapYears) sawGap = true;
-    else sawNone = true;
-    f.readout.textContent = `Stopping at ${stop}, spending ${k(spend)} a year, with ${k(taxable)} taxable and ${k(basis)} of Roth contributions: `
-      + (b.gapYears ? `${b.gapYears} ${b.gapYears === 1 ? 'year needs' : 'years need'} pre-tax money early, costing ${usd(b.penalty)} in penalties. ` : 'no penalties at all. ')
-      + `Converting ${k(spend)} a year costs ${usd(b.conversionTax / b.years.length)} a year in federal tax.`;
-    if (sawGap && sawNone) t.done();
+    const just = justEnough();
+    f.readout.textContent = b.gapYears
+      ? `With ${k(taxable)} in the taxable account, ${b.gapYears} ${b.gapYears === 1 ? 'year has' : 'years have'} to be paid from pre-tax money early, at a cost of ${usd(b.penalty)} in penalties. Every rung after the gap is free of them.`
+      : just ? `No penalties: ${k(taxable)} just fills the gap, with ${k(basis)} of Roth contributions. ${apart() ? 'The age of stopping makes no difference: the first rung is always five years up.' : 'If they stopped five years earlier, would it still be enough? Try it.'}`
+      : `No penalties: ${k(taxable)} is more than the gap needs, with ${k(basis)} of Roth contributions. Converting ${k(spend)} a year costs ${usd(b.years[0].tax)} a year in federal tax.`;
   };
+  /** The gap is filled, and would not be with $20,000 less. */
+  const justEnough = () => taxable >= 20_000 && !bridge(stop, spend, taxable, basis, pretax).gapYears && bridge(stop, spend, taxable - 20_000, basis, pretax).gapYears > 0;
   const sS = slider('Stop work at', 40, 57, 1, stop, String, (v) => { stop = v; paint(); }, 'balance');
-  const sP = slider('Spending', 40_000, 100_000, 5_000, spend, k, (v) => { spend = v; paint(); }, 'spending');
+  const sP = slider('Spending', 40_000, 100_000, 5_000, spend, k, (v) => { spend = v; fitted.clear(); paint(); }, 'spending');
   const sT = slider('Taxable account', 0, 600_000, 10_000, taxable, k, (v) => { taxable = v; paint(); }, 'taxable');
-  f.controls.append(sS.node, sP.node, sT.node);
-  const open = guessFirst(t, f, {
-    ask: 'A couple stops work at 50 and starts converting $60,000 a year from their 401(k) to a Roth. How many years must they live on other money before the first conversion can be spent without penalty?',
-    options: ['None', 'Five', 'Nine and a half'],
-    answer: 1,
-    sliders: [sS, sP, sT],
-    after: () => paint(),
+  for (const x of [sT, sS, sP]) onStop(x, () => {
+    if (!justEnough()) return;
+    fitted.add(stop);
+    paint();
+    if (apart()) t.done();
   });
+  f.controls.append(sT.node, sS.node, sP.node);
   paint();
   return f.node;
 });

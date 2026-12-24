@@ -39,10 +39,12 @@ export function lake(load: number): { oxygen: number[]; matter: number[] } {
 }
 
 /**
- * What the reader should be able to work out: the lake stays airless while
- * there is dead matter left to feed bacteria, so its oxygen returns only as
- * that is used up, in years. The two are drawn on one chart, and the fish come
- * back when the oxygen passes what trout need.
+ * What the reader should be able to work out: air feeds oxygen into the lake
+ * all along, and the bacteria take it for as long as there is dead matter left
+ * to eat, so it is the dead matter that has to run out. The guess asks which
+ * thing must go first; the dead matter joins the chart once it is in. Then the
+ * years play, one curve falling as the other climbs, and the fish come back
+ * when the oxygen passes what trout need.
  */
 export const spiritFigure = figure(['clear'], (ctx, t) => {
   const f = LOOK.frame(W, 262, 4);
@@ -62,17 +64,16 @@ export const spiritFigure = figure(['clear'], (ctx, t) => {
     redraw(g,
       ink(8, 20, 'Oxygen', { color: deep(COL.water) }),
       soft(8, 35, 'mg per liter'),
-      ink(392, 20, 'Dead matter', { anchor: 'end', color: EARTH }),
-      soft(392, 35, '% of what the blast left', { anchor: 'end' }),
+      ...(open() ? [ink(392, 20, 'Dead matter', { anchor: 'end', color: EARTH }), soft(392, 35, '% of what the blast left', { anchor: 'end' })] : []),
       ...a.ground,
-      ...[[0, '0'], [5, '100'], [10, '200']].map(([v, w]) => soft(361, a.Y(v as number) + 4, w as string, { color: EARTH })),
+      ...(open() ? [[0, '0'], [5, '100'], [10, '200']] : []).map(([v, w]) => soft(361, a.Y(v as number) + 4, w as string, { color: EARTH })),
       ...a.ridge(run.oxygen.slice(0, m + 1).map((v, i) => [yr(i), v] as const), COL.water),
       a.level(FISH, deep(COL.sea)),
       soft(a.X(1990.3) - 3, a.Y(FISH) + 16, 'enough for trout', { anchor: 'end', color: deep(COL.sea) }),
-      a.curve(matter, EARTH, 2, '6 3'),
+      ...(open() ? [a.curve(matter, EARTH, 2, '6 3')] : []),
       a.dot(yr(m), run.oxygen[m], COL.water),
       ...(enough ? [shape('fish', a.X(yr(m)) - 24, a.Y(run.oxygen[m] / 2) - 4, 30, deep(COL.sea))] : []),
-      ...key(32, 245, [{ text: 'oxygen', color: COL.water }, { text: 'dead matter, food for bacteria', color: EARTH, as: 'dash' }]),
+      ...key(32, 245, [{ text: 'oxygen', color: COL.water }, ...(open() ? [{ text: 'dead matter, food for bacteria', color: EARTH, as: 'dash' as const }] : [])]),
     );
     if (!open()) return;
     const o = run.oxygen[m];
@@ -87,9 +88,15 @@ export const spiritFigure = figure(['clear'], (ctx, t) => {
   const ls = slider('Dead matter dumped in the lake', 0.5, 2, 0.1, load, (v) => `${v.toFixed(1)}×`, (v) => { load = v; paint(); }, 'soil');
   f.controls.append(play.node, ms.node, ls.node);
   const open = guessFirst(t, f, {
-    ask: 'In May 1980 Spirit Lake filled with shattered forest and its oxygen ran out. How long before it held enough oxygen for fish again?',
-    options: ['A few months', 'A few years', 'A century'],
+    ask: 'Oxygen from the air goes into the lake every day and is gone at once. What has to go away before it can build up again?',
+    options: ['The raft of logs lying on the water', 'The drowned soil, bark and needles in the water', 'The rotten-egg gas'],
     answer: 1,
+    version: 2,
+    why: [
+      'The logs still float there today, and the oxygen came back all the same.',
+      'The bacteria use the oxygen to eat the dead matter. Once that runs low, so does their appetite for oxygen.',
+      'The gas is made where the oxygen is already gone. It is a sign of the trouble, not the cause.',
+    ],
     sliders: [ms, ls],
     buttons: [play.node],
     after: () => paint(),

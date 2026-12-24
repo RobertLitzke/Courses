@@ -12,6 +12,12 @@ export function setSlider(node: HTMLElement, n: number, value: number): void {
   input.dispatchEvent(new Event('input'));
 }
 
+/** Set a slider and let go of it there. */
+export function stopAt(node: HTMLElement, n: number, value: number): void {
+  setSlider(node, n, value);
+  node.querySelectorAll('input[type=range]')[n].dispatchEvent(new Event('change'));
+}
+
 export const click = (node: HTMLElement, text: string) => {
   const b = [...node.querySelectorAll('button')].find((x) => x.textContent?.trim() === text);
   if (!b) throw new Error(`no button "${text}" among ${[...node.querySelectorAll('button')].map((x) => x.textContent?.trim()).join(' | ')}`);

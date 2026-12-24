@@ -55,8 +55,8 @@
       "title": "Relativity in your pocket",
       "blocks": [
         {"type":"text","text":"If this all sounds remote, check your phone's map. GPS works by timing radio signals from satellites 20,200 kilometres up, each carrying an atomic clock. Your phone works out how far away each satellite is from how long its signal took, at the speed of light, and a billionth of a second of error is thirty centimetres."},
-        {"type":"interactive_diagram","id":"gps","caption":"A clock in orbit against a clock on the ground: what it gains in a day from being higher, and loses from moving fast.","task":"Make a prediction, then put a clock where a GPS satellite is","goal":"gps","aspect_ratio":1.75},
-        {"type":"text","text":"Both kinds of relativity are at work. Up there, gravity is weaker, so the satellites' clocks run faster, by about 45 millionths of a second a day. They also move at nearly 4 kilometres a second, so special relativity slows them by about 7. Together they gain about 38 millionths of a second a day, and light covers about 11 kilometres in that time. Without the correction, your position would drift by kilometres every day. The engineers set the satellites' clocks to tick very slightly slow before launch, so that in orbit they keep time with the ground. Every time you find your way with a phone, you are using Einstein's theory of gravity."}
+        {"type":"interactive_diagram","id":"gps","caption":"The distance your phone measures to one satellite, laid over an invented town. It ought to end where you are; it is out by how far light goes in the time the satellite’s clock is wrong. The map draws back as time goes by.","task":"Leave out one correction at a time, let a day go by, and see which one matters more","goal":"gps","aspect_ratio":1.75},
+        {"type":"text","text":"Both kinds of relativity are at work. Up there, gravity is weaker, so the satellites' clocks run faster, by about 45 millionths of a second a day. They also move at nearly 4 kilometres a second, so special relativity slows them by about 7. Together they gain about 38 millionths of a second a day, and light covers about 11 kilometres in that time. Without the correction, the measured distance to every satellite would go wrong by that much more each day. An error that all the satellites share can be caught: your phone has no atomic clock, so it listens to at least four satellites and works out the time as well as the place, and a shared error ends up almost entirely in the time. GPS time would then be wrong by 38 millionths of a second more each day, and phone networks and power grids are kept in step by it to about a millionth. The engineers set the satellites' clocks to tick very slightly slow before launch, so that in orbit they keep time with the ground. Every time you find your way with a phone, you are using Einstein's theory of gravity."}
       ]
     },
     {
@@ -77,7 +77,7 @@
     "**Clocks run slower deeper in gravity.** In 1959, Pound and Rebka measured that tiny difference between the top and bottom of a 22.5-meter tower.",
     "**Uneven time rates produce the pull of gravity.** A thrown ball follows the path along which a watch carried with it ticks the most.",
     "**General relativity explains Mercury and bent starlight.** It accounted for Mercury's extra 43 seconds of arc per century and twice Einstein's first predicted bending, which the 1919 eclipse roughly confirmed.",
-    "**GPS depends on both theories of relativity.** Without corrections, satellite clocks would gain about 38 millionths of a second daily, producing about 11 km of position error."
+    "**GPS depends on both theories of relativity.** Without corrections, satellite clocks would gain about 38 millionths of a second daily, putting every measured distance to a satellite out by about 11 km."
   ],
   "journal": [],
   "footnotes": {
@@ -102,7 +102,7 @@
       "**Clocks lower down run slower.** For slow-moving things, that difference in time is what gravity is.",
       "**A falling thing follows the path on which a clock carried with it ticks the most.**",
       "**Gravity bends light.** Stars beside the eclipsed Sun are seen pushed outward, more near its edge, and the same theory gives Mercury's extra 43 seconds of arc per century.",
-      "**GPS corrects for both theories of relativity.** Uncorrected, satellite clocks would gain about 38 millionths of a second a day, about 11 km of error."
+      "**GPS corrects for both theories of relativity.** Uncorrected, satellite clocks would gain about 38 millionths of a second a day, the time light takes to go about 11 km."
     ]
   }
 }

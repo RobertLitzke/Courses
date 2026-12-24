@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
-import { metresPerPixel, plan, REQUEST_MIX, tileOf, tilesAt, tilesTo } from '../src/figures/tiles';
+import { metresPerPixel, plan, REQUEST_MIX, sheetSide, tileOf, tilesAt, tilesTo } from '../src/figures/tiles';
 import { context, guess, setSlider } from './helpers';
 
 describe('tiles: the pyramid', () => {
@@ -15,6 +15,10 @@ describe('tiles: the pyramid', () => {
   it('a pixel is 157 km at zoom 0 and 60 cm at zoom 18', () => {
     expect(metresPerPixel(0) / 1000).toBeCloseTo(156.5, 0);
     expect(metresPerPixel(18)).toBeCloseTo(0.6, 1);
+  });
+  it('laid side by side, zoom 10 is a football field and zoom 18 Manhattan five times over', () => {
+    expect(sheetSide(10)).toBeCloseTo(69.4, 0);
+    expect(sheetSide(18) ** 2 / 59.1e6).toBeCloseTo(5.3, 0);
   });
   it('numbers tiles as the web maps do', () => {
     expect(tileOf(0, 0, 1)).toEqual({ x: 1, y: 1 });
@@ -44,7 +48,11 @@ describe('tiles: the figures', () => {
     let done = false;
     const h = FIGURES['tiles-pyramid'](context(), 'deep');
     h.done!.then(() => (done = true));
-    guess(h.node, 'About 69 billion');
+    // Before the guess the slider stops at zoom 10.
+    setSlider(h.node, 0, 18);
+    await Promise.resolve();
+    expect(done).toBe(false);
+    guess(h.node, 'A city');
     setSlider(h.node, 0, 12);
     await Promise.resolve();
     expect(done).toBe(false);

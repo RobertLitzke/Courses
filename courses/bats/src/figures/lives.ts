@@ -1,13 +1,13 @@
 // Lesson 8, Long lives, slow births: lifespan against body mass for ground
-// mammals, bats and birds (guess first where a 7 g bat falls); how fast a bat
-// colony and a mouse population recover from a loss; and rabies in plain
+// mammals, bats and birds (slide a ground mammal up the line until it lasts as
+// long as a 7 g bat); a bat colony and a mouse colony racing back from a loss; and rabies in plain
 // numbers (a still).
 
 import { svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
-import { COL, figure, type FigureFactory, guessFirst, slider, toggles } from './kit';
+import { COL, figure, type FigureFactory, guessFirst, player, slider, toggles } from './kit';
 import { DEEP, LOOK } from './look';
-import { chart, key, para, type KeyItem } from './parts';
+import { chart, key, para, roosting, type KeyItem } from './parts';
 
 const W = 400;
 
@@ -59,69 +59,84 @@ export const times = (a: Animal) => a[2] / expected(a[1]);
 /** The geometric mean of `times` over a group. */
 export const meanTimes = (g: readonly Animal[]) => Math.exp(g.reduce((s, a) => s + Math.log(times(a)), 0) / g.length);
 
-// What the reader should be able to work out: size predicts how long a ground
-// mammal lives, and bats break the rule by several times. Birds do too, which
-// points at flight.
+/** Ground mammals to say a weight by, in kg. */
+const HEFT: readonly (readonly [string, number])[] = [
+  ['a shrew', 0.008], ['a house mouse', 0.02], ['a hamster', 0.1], ['a brown rat', 0.3], ['a squirrel', 0.6], ['a rabbit', 1.8], ['a cat', 4], ['a raccoon', 8],
+  ['a sheepdog', 20], ['a wolf', 40], ['a deer', 75], ['a brown bear', 220], ['a horse', 450], ['a giraffe', 900], ['a hippopotamus', 1600], ['an elephant', 4000],
+];
+export const heft = (kg: number) => HEFT.reduce((best, h) => (Math.abs(Math.log(h[1] / kg)) < Math.abs(Math.log(best[1] / kg)) ? h : best))[0];
+
+/** Whether a ground mammal of `kg` is expected to live about as long as `a` did. */
+export const lasts = (kg: number, a: Animal) => Math.abs(Math.log(expected(kg) / a[2])) <= 0.09;
+
+const mass = (kg: number) => (kg < 1 ? `${Number((kg * 1000).toPrecision(2))} g` : `${Number(kg.toPrecision(2)).toLocaleString('en-US')} kg`);
+
+// What the reader should be able to feel: how far out of line a bat is. Size
+// sets how long a ground mammal lasts, so ask how big one has to be to last as
+// long as a 7 g bat: the reader slides it up the line and passes everything
+// from mice to wolves on the way. Then the other bats and the birds show the
+// one bat is no freak, which points at flight.
 export const lifespanFigure = figure(['placed'], (_ctx, t) => {
   const f = LOOK.frame(W, 292, 4);
   const g = svg('g');
   f.svg.append(g);
   let birds = false;
   let odd = false;
+  let kg = 0.007;
+  let found = false;
   const brandt = BATS[0];
   const ax = chart({
     x: 40, y: 34, w: 348, h: 196,
     across: { from: 0.0025, to: 6300, marks: [[0.01, '10 g'], [0.1, '100 g'], [1, '1 kg'], [10, '10 kg'], [100, '100 kg'], [1000, '1 t']], name: 'body mass', log: true },
     up: { from: 2, to: 150, marks: [2, 5, 10, 20, 50, 100], name: 'longest known life, years', log: true },
   });
-  const line = [0.0025, 6300].map((kg) => [kg, expected(kg)] as const);
+  const line = [0.0025, 6300].map((m) => [m, expected(m)] as const);
   const EDGE = LOOK.paper[0];
   const paint = () => {
-    const shown = open();
     const name = (a: Animal, color: string, dx = 8, dy = 4, anchor?: 'end' | 'middle') => LOOK.ink(ax.X(a[1]) + dx, ax.Y(a[2]) + dy, a[0], { color, anchor, edge: EDGE });
     const all = (list: readonly Animal[], color: string, r: number) => list.map((a) => ax.dot(a[1], a[2], color, r));
     const bx = ax.X(brandt[1]);
-    const [bird, noise] = [LOOK.deep(COL.bird), LOOK.deep(COL.noise)];
-    const items: KeyItem[] = [{ text: 'ground mammals', color: COL.data, as: 'dot' }, ...(shown ? [{ text: 'bats', color: COL.call, as: 'dot' } as KeyItem] : []), ...(shown && birds ? [{ text: 'birds', color: COL.bird, as: 'dot' } as KeyItem] : []), { text: 'line', color: COL.model, as: 'dash' }];
+    const [bird, noise, model] = [LOOK.deep(COL.bird), LOOK.deep(COL.noise), LOOK.deep(COL.model)];
+    const [x, y] = [ax.X(kg), ax.Y(expected(kg))];
+    const items: KeyItem[] = [{ text: 'ground mammals', color: COL.data, as: 'dot' }, { text: 'bats', color: COL.call, as: 'dot' }, ...(birds ? [{ text: 'birds', color: COL.bird, as: 'dot' } as KeyItem] : []), { text: 'line', color: COL.model, as: 'dash' }];
     redraw(g,
       ...ax.ground,
       ax.curve(line, COL.model, 2, '7 5'),
       ...all(GROUND, COL.data, 4),
-      name(GROUND[1], LOOK.color.soft, -2, 20),
       name(GROUND[13], LOOK.color.soft, 8, -11, 'end'),
-      ...(shown ? [
-        svg('path', { d: `M${bx},${ax.Y(expected(brandt[1]))} V${ax.Y(brandt[2]) + 7}`, stroke: COL.call, 'stroke-width': 1.6 }),
-        ...all(BATS, COL.call, 5),
-        name(brandt, DEEP.call, -2, -11),
-        LOOK.ink(bx + 5, ax.Y(7.2), `× ${Math.round(times(brandt))}`, { color: DEEP.call, edge: EDGE }),
-      ] : [
-        svg('rect', { x: bx - 7, y: 34, width: 14, height: 196, fill: COL.call, opacity: 0.2 }),
-        LOOK.ink(bx + 13, ax.Y(76), 'Brandt’s bat, 7 g:', { color: DEEP.call }), LOOK.ink(bx + 13, ax.Y(76) + 16, 'how high?', { color: DEEP.call }),
-      ]),
-      ...(shown && birds ? [...all(BIRDS, COL.bird, 4.4), name(BIRDS[5], bird, -9, -4, 'end')] : []),
-      ...(shown && odd ? [...all(ODD, COL.noise, 5), ...LOOK.tag([ax.X(ODD[0][1]) , ax.Y(ODD[0][2]) + 5], [ax.X(0.032), ax.Y(11)], ODD[0][0], [], { color: noise }), name(ODD[1], noise, -10, 5, 'end')] : []),
+      ...(found ? all(BATS, COL.call, 5) : [ax.dot(brandt[1], brandt[2], COL.call, 5.5)]),
+      name(brandt, DEEP.call, -2, -11),
+      // The ground mammal in hand, and how long one its size is expected to last.
+      svg('path', { d: `M${Math.min(x, bx)},${y} H${Math.max(x, bx)}`, stroke: model, 'stroke-width': 1.6, 'stroke-dasharray': '2 4', 'stroke-linecap': 'round' }),
+      svg('circle', { cx: x, cy: y, r: 7.5, fill: '#ffffff', stroke: model, 'stroke-width': 3 }),
+      LOOK.ink(x > 300 ? 388 : x + 4, y > 190 ? y - 14 : y + 26, `${heft(kg)}: ${Math.round(expected(kg))} years`, { color: model, edge: EDGE, anchor: x > 300 ? 'end' : 'start' }),
+      ...(birds ? [...all(BIRDS, COL.bird, 4.4), name(BIRDS[5], bird, -9, -4, 'end')] : []),
+      ...(odd ? [...all(ODD, COL.noise, 5), ...LOOK.tag([ax.X(ODD[0][1]), ax.Y(ODD[0][2]) + 5], [ax.X(0.032), ax.Y(11)], ODD[0][0], [], { color: noise }), name(ODD[1], noise, -10, 5, 'end')] : []),
       ...key(40, 284, items, { gap: 22 }),
     );
-    if (!shown) return;
-    const b = meanTimes(BATS);
-    f.readout.textContent = odd
-      ? `The naked mole-rat lives underground in guarded colonies, and people live in groups that protect them: two other animals that are seldom killed by predators, both far above the line.`
-      : birds
-        ? `Birds sit above the line too, about ${meanTimes(BIRDS).toFixed(1)} times it on average. Flight is the thing bats and birds share.`
-        : `Brandt's bat reaches 41 years, about ${Math.round(times(brandt))} times what the line gives a 7 g mammal. The bats here average ${b.toFixed(1)} times the line; a mouse falls a little below it.`;
-    t.done();
+    f.readout.textContent = !found
+      ? lasts(kg, brandt) ? 'About level with the bat.'
+        : expected(kg) < brandt[2]
+          ? `On the line, a ground mammal the weight of ${heft(kg)} lasts about ${Math.round(expected(kg))} years. The bat outlasts it. Go bigger.`
+          : `On the line, a ground mammal the weight of ${heft(kg)} outlasts the bat. Come back down a little.`
+      : odd
+        ? 'The naked mole-rat lives underground in guarded colonies, and people live in groups that protect them: two other animals that are seldom killed by predators, both far above the line.'
+        : birds
+          ? `Birds sit above the line too, about ${meanTimes(BIRDS).toFixed(1)} times it on average. Flight is the thing bats and birds share.`
+          : `Only a ground mammal of about 220 kg, some 30,000 times its weight, lasts as long as the bat. The bat lived ${Math.round(times(brandt))} times what the line gives its size. The other bats average ${meanTimes(BATS).toFixed(1)} times.`;
   };
-  const which = toggles(['Add birds', 'Add two odd ones out'], [false, false], (on) => { birds = on[0]; odd = on[1]; paint(); });
-  f.controls.append(which.node);
-  const open = guessFirst(t, f, {
-    ask: "The dashed line is how long a ground mammal of each size can live. How long can a 7 g Brandt's bat live?",
-    options: ['About 4 years, on the line', 'About 10 years', 'About 40 years'],
-    answer: 2,
-    sliders: [],
-    buttons: which.buttons,
-    hidden: [which.node],
-    after: () => paint(),
+  const size = slider('Size of a ground mammal', { value: kg, min: 0.007, max: 4000, scale: 'log', show: mass, onInput: (v) => { kg = v; paint(); }, color: 'model' });
+  // Only a size the reader stops at counts, not one passed on the way.
+  size.node.addEventListener('change', () => {
+    if (found || !lasts(kg, brandt)) return;
+    found = true;
+    which.node.style.display = '';
+    paint();
+    t.done();
   });
+  const which = toggles(['Add birds', 'Add two odd ones out'], [false, false], (on) => { birds = on[0]; odd = on[1]; paint(); });
+  which.node.style.display = 'none';
+  f.controls.append(size.node, which.node);
   paint();
   return f.node;
 });
@@ -178,64 +193,110 @@ export function mouseMonths(loss: number): number {
   return m;
 }
 
-// What the reader should be able to work out: one pup a year caps how fast a
-// colony can grow, near 10% a year, so a big loss takes decades to mend and a
-// few extra deaths a year are enough that it never does.
-export const colonyFigure = figure(['fail'], (_ctx, t) => {
-  const f = LOOK.frame(W, 264, 4);
+/** The mice as a share of a full colony, `m` months after the loss. */
+export function mice(loss: number, m: number): number {
+  let n = 1 - loss;
+  for (let k = 0; k < Math.min(m, 600); k++) n += 0.8 * n * (1 - n);
+  return n;
+}
+
+/** The bad winter that hits both colonies. */
+const LOSS = 0.9;
+
+// What the reader should be able to feel: the same blow is over in months for
+// mice and lasts a bat colony a working lifetime, because a bat has one pup a
+// year. A colony that mends so slowly has no slack: a few more deaths a year
+// and it never comes back. Both colonies are lanes of animals, so the race is
+// seen before it is read off the chart.
+export const colonyFigure = figure(['fail'], (ctx, t) => {
+  const f = LOOK.frame(W, 326, 4);
   const g = svg('g');
   f.svg.append(g);
   let pups = 1;
-  let loss = 0.9;
   let extra = 0;
-  const ax = chart({
-    x: 48, y: 34, w: 340, h: 166,
-    across: { from: 0, to: COLONY.years, marks: [0, 10, 20, 30, 40, 50, 60], name: 'years' },
-    up: { from: 0, to: 1.12, marks: [[0, '0%'], [0.5, '50%'], [1, '100%']], name: 'colony, share of its old size' },
-  });
   const at = COLONY.lossAt;
+  const LAST = COLONY.years - at;
+  let after = 0; // years since the loss
+  const ax = chart({
+    x: 48, y: 118, w: 340, h: 144,
+    across: { from: 0, to: COLONY.years, marks: [0, 10, 20, 30, 40, 50].map((y) => [y + at, `${y}`] as const), name: 'years after the loss' },
+    up: { from: 0, to: 1.12, marks: [[0, '0%'], [0.5, '50%'], [1, '100%']], name: 'share of the old size' },
+  });
+  /** A mouse on its feet, nose to the right, 26 across. */
+  const mouse = (x: number, y: number, on: boolean) => {
+    const line = on ? '#5f566b' : LOOK.color.soft;
+    return svg('g', { transform: `translate(${x} ${y})`, fill: on ? '#9a90a3' : 'none', stroke: line, 'stroke-width': on ? 1.2 : 1, 'stroke-linejoin': 'round', opacity: on ? 1 : 0.4 },
+      svg('path', { d: 'M-8,6 C-15,7 -15,-1 -11,-5', fill: 'none', 'stroke-linecap': 'round' }),
+      svg('path', { d: 'M-8,7 C-12,-1 -6,-7 1,-6 C6,-6 10,-2 13,3 C13,5 11,7 8,7 Z' }),
+      svg('circle', { cx: 3, cy: -6, r: 3.6 }),
+      ...(on ? [svg('circle', { cx: 8, cy: -0.5, r: 1.1, fill: line, stroke: 'none' })] : []));
+  };
   const paint = () => {
-    const run = colony(pups, loss, extra);
-    const mouse = mouseMonths(loss);
-    const mice: (readonly [number, number])[] = [[0, 1], [at, 1], [at, 1 - loss], [at + Math.max(mouse, 1) / 12, 0.9], [at + 1.5, 1], [COLONY.years, 1]];
+    const run = colony(pups, LOSS, extra);
     const back = recovery(run);
     const r = growthRate(pups);
     const good = LOOK.deep(COL.good);
     const fungus = LOOK.deep(COL.fungus);
+    const months = mouseMonths(LOSS);
+    const bats = run[at + after];
+    const mouseShare = mice(LOSS, after * 12);
+    const home = open() && back !== null && after >= back;
     const x = back === null ? 0 : ax.X(at + back);
-    const pts = run.slice(0, open() ? run.length : at + 1).map((v, y) => [y, v] as const);
+    const pts = run.slice(0, at + after + 1).map((v, y) => [y, v] as const);
+    const TOP: (readonly [number, number])[] = [[0, 1], [at, 1], [at, 1 - LOSS]];
+    const miceLine = after ? [...TOP, ...Array.from({ length: 12 }, (_, m) => [at + (m + 1) / 12, mice(LOSS, m + 1)] as const), [at + after, 1] as const] : TOP;
+    /** Ten places, each a tenth of the colony. */
+    const lane = (y: number, share: number, draw: (x: number, y: number, on: boolean) => SVGElement) => Array.from({ length: 10 }, (_, k) => draw(68 + k * 34, y, k < Math.round(Math.min(1, share) * 10)));
     redraw(g,
+      LOOK.ink(12, 28, 'mice'), ...lane(24, mouseShare, mouse),
+      LOOK.ink(12, 70, 'bats'), ...lane(65, bats, (px, py, on) => svg('g', { opacity: on ? 1 : 0.35 }, roosting(px, py, 1.4, on ? COL.bat : 'none', on ? COL.bat : LOOK.color.soft, on ? 1.2 : 0.9))),
       ...ax.ground,
-      svg('path', { d: `M${ax.X(at)},${ax.Y(1)} V${ax.Y(1 - loss)}`, stroke: COL.fungus, 'stroke-width': 9, opacity: 0.45 }),
-      ax.curve(mice, LOOK.color.soft, 1.8, '6 4'),
-      // Before the guess, only the years up to the loss: the recovery is the answer.
-      open() ? ax.between(pts, [[0, 0], [COLONY.years, 0]], COL.bat, 0.12) : null,
+      svg('path', { d: `M${ax.X(at)},${ax.Y(1)} V${ax.Y(1 - LOSS)}`, stroke: COL.fungus, 'stroke-width': 9, opacity: 0.45 }),
+      ax.curve(miceLine, LOOK.color.soft, 1.8, '6 4'),
+      after ? ax.between(pts, [[0, 0], [at + after, 0]], COL.bat, 0.12) : null,
       ax.curve(pts, COL.bat, 3),
-      LOOK.ink(ax.X(at) + 14, ax.Y(0.8), `loss of ${Math.round(loss * 100)}%`, { color: fungus }),
-      open() && back !== null ? svg('path', { d: `M${ax.X(at)},${ax.Y(0.06)} H${x} M${ax.X(at)},${ax.Y(0.06) - 4} v8 M${x},${ax.Y(0.06) - 4} v8`, stroke: good, 'stroke-width': 1.6 }) : null,
-      open() && back !== null ? LOOK.ink(x > 330 ? x - 8 : Math.max(x + 10, ax.X(at) + 40), x > 330 ? ax.Y(0.12) : ax.Y(0.03), `${back} years`, { color: good, anchor: x > 330 ? 'end' : 'start', edge: LOOK.paper[0] }) : null,
-      open() && back !== null ? ax.dot(at + back, run[at + back], COL.good, 5.5) : null,
-      ...key(48, 254, [{ text: 'bat colony', color: COL.bat }, { text: 'mice after the same loss', color: LOOK.color.soft, as: 'dash' }]),
+      LOOK.ink(ax.X(at) + 14, ax.Y(0.82), 'both lose nine in ten', { color: fungus }),
+      home ? svg('path', { d: `M${ax.X(at)},${ax.Y(0.06)} H${x} M${ax.X(at)},${ax.Y(0.06) - 4} v8 M${x},${ax.Y(0.06) - 4} v8`, stroke: good, 'stroke-width': 1.6 }) : null,
+      home ? LOOK.ink(x > 330 ? x - 8 : Math.max(x + 10, ax.X(at) + 40), x > 330 ? ax.Y(0.13) : ax.Y(0.03), `${back} years`, { color: good, anchor: x > 330 ? 'end' : 'start', edge: LOOK.paper[0] }) : null,
+      home ? ax.dot(at + back!, run[at + back!], COL.good, 5.5) : null,
+      ...key(48, 318, [{ text: 'bat colony', color: COL.bat }, { text: 'mouse colony', color: LOOK.color.soft, as: 'dash' }]),
     );
     if (!open()) return;
     const fails = extra >= r;
-    const next = extra === 0 ? ' Now raise the extra deaths each year until it never comes back.' : '';
+    const now = `${Math.round(bats * 100)}%`;
+    const next = extra === 0 ? ' Now raise the extra deaths until the colony never comes back.' : '';
     f.readout.textContent = fails
-      ? `The colony can add at most ${Math.round(r * 100)}% a year, and ${Math.round(extra * 100)}% more die every year: it dwindles away however long you wait.`
-      : back === null
-        ? `With ${pups} pup${pups === 1 ? '' : 's'} a year and ${Math.round(extra * 100)}% extra deaths, the colony is still below 90% after ${COLONY.years - COLONY.lossAt} years. Mice are back in ${mouse} months.${next}`
-        : `Back to 90% after ${back} years${extra > 0 ? `, settling lower because of the extra deaths` : ''}. Mice, with litters every month, are back in ${mouse} month${mouse === 1 ? '' : 's'}.${next}`;
+      ? `Even at its best this colony adds ${Math.round(r * 100)} bats a year for every 100. Losing ${Math.round(extra * 100)} more in every 100, it dwindles however long you wait.`
+      : after === 0
+        ? 'The day after. Press Play and watch the two lanes.'
+        : after < 5 && back !== null && after < back
+          ? `Year ${after}: the mice were back within ${months} months. The bats stand at ${now} of their old number.`
+          : back === null
+            ? `Year ${after}: the colony stands at ${now} of its old size. With ${Math.round(extra * 100)}% extra deaths a year it never gets back to 90%.${after < LAST ? '' : ' A little more and it dies out.'}`
+            : home
+              ? `The bats took ${back} years to get back to nine tenths of their old number. The mice took ${months} months.${next}`
+              : `Year ${after}: the mice are long back. The bats stand at ${now} of their old number.`;
     if (fails) t.done();
   };
-  const ps = slider('Pups per female a year', 1, 4, 0.5, pups, (v) => `${v}`, (v) => { pups = v; paint(); }, 'bat');
-  const ls = slider('One bad winter kills', 0, 0.95, 0.05, loss, (v) => `${Math.round(v * 100)}%`, (v) => { loss = v; paint(); }, 'fungus');
-  const xs = slider('Then extra deaths each year', 0, 0.2, 0.01, extra, (v) => `${Math.round(v * 100)}%`, (v) => { extra = v; paint(); }, 'cost');
-  f.controls.append(ps.node, ls.node, xs.node);
+  const ps = slider('Pups per female a year', 1, 4, 0.5, pups, (v) => `${v}`, (v) => { pups = v; whole(); }, 'bat');
+  const ys = slider('Years after the loss', 0, LAST, 1, after, (v) => `${v}`, (v) => { after = v; paint(); }, 'ink');
+  const xs = slider('Extra deaths each year', 0, 0.2, 0.01, extra, (v) => `${Math.round(v * 100)}%`, (v) => { extra = v; whole(); }, 'cost');
+  const play = player(ys, ctx, { seconds: 12 });
+  /** A change to the colony shows its whole future at once. */
+  const whole = () => { play.pause(); if (after < LAST) ys.set(LAST); paint(); };
+  f.controls.append(play.node, ys.node, ps.node, xs.node);
   const open = guessFirst(t, f, {
-    ask: 'A colony of little brown bats, one pup a year each, loses 90% of its members in one bad winter. Then the disease is gone. How long until it is back to 90% of its old size?',
-    options: ['A few years', 'About ten years', 'Several decades'],
+    ask: 'A bad winter kills nine in ten of each colony. Mice have a litter every month and soon fill their colony again. On the day they do, how are the bats?',
+    version: 2,
+    options: ['Nearly back too', 'About halfway back', 'Hardly any better'],
     answer: 2,
-    sliders: [ps, ls, xs],
+    why: [
+      'To keep up, a bat would need young every month. It has one pup a year.',
+      'Halfway would take several good summers. The mice are done before the bats have had one.',
+      'The mice need only months. By then the bats have had one season’s pups at most, one to a mother.',
+    ],
+    sliders: [ps, ys, xs],
+    hidden: [play.node],
     after: () => paint(),
   });
   paint();

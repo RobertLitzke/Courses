@@ -88,19 +88,19 @@
         },
         {
           "type": "text",
-          "text": "In 2005, Oregon geologist Gregory Retallack calibrated carbonate depth against annual rainfall across hundreds of modern soils. Scatter remains substantial:[^royer] estimates carry roughly ±150 millimeters of uncertainty, carbonate takes thousands of years to accumulate, and buried fossil soils must be corrected for compaction under overlying rock. As a rough guide, carbonate sitting 40 centimeters down corresponds to around 400 millimeters of annual rain (semi-arid), while carbonate a meter deep points to roughly 650 millimeters."
+          "text": "In 2005, Oregon geologist Gregory Retallack calibrated carbonate depth against annual rainfall across hundreds of modern soils. Scatter remains substantial:[^royer] estimates carry roughly ±150 millimeters of uncertainty, carbonate takes thousands of years to accumulate, and buried fossil soils must be corrected for compaction under overlying rock. One of the fossil soils at John Day has its white layer 40 centimeters below the old surface."
         },
         {
           "type": "interactive_diagram",
           "id": "caliche",
-          "caption": "A soil profile under a chosen rainfall. The white band is the carbonate layer; the pale band around it is the spread of Retallack's fit. The chart beside it has the same scale of depth.",
-          "task": "Guess the rainfall for a carbonate layer 40 cm down, then set the rain to match",
+          "caption": "A soil profile under a chosen rainfall. The white band is the carbonate layer; the pale band around it is the spread of Retallack's fit. The chart beside it has the same scale of depth and fills in as you try more rain.",
+          "task": "Raise the rain until the white layer sits where it was found, 40 cm down",
           "goal": "matched",
           "aspect_ratio": 1.74
         },
         {
           "type": "text",
-          "text": "John Day preserves hundreds of stacked fossil soils (**paleosols**) because repeated Cascade ashfalls buried each land surface before a new soil developed atop it. Retallack and his students, including Erick Bestland and Nathan Sheldon, mapped the shift upward through time: deep red, clay-rich, carbonate-free soils in the Clarno resembling modern tropical soils give way to paler, thinner soils with shallower carbonate bands. The sharpest jump lands near 34 million years ago.[^eot]"
+          "text": "As a rough guide, carbonate 40 centimeters down means around 400 millimeters of rain a year (semi-arid), and carbonate a meter down roughly 650 millimeters. John Day preserves hundreds of stacked fossil soils (**paleosols**) because repeated Cascade ashfalls buried each land surface before a new soil developed atop it. Retallack and his students, including Erick Bestland and Nathan Sheldon, mapped the shift upward through time: deep red, clay-rich, carbonate-free soils in the Clarno resembling modern tropical soils give way to paler, thinner soils with shallower carbonate bands. The sharpest jump lands near 34 million years ago.[^eot]"
         },
         {
           "type": "text",

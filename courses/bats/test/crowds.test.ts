@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { FIGURES } from '../src/figures';
 import { byMovingListener, compensatedCall, density, echoPitch, emerged, fromMovingSource, inFovea, overlap } from '../src/figures/crowds';
-import { click, context, guess, setSlider } from './helpers';
+import { click, context, setSlider, settle } from './helpers';
 
 describe('lesson 5, twenty million voices', () => {
   it('shifts pitch for a moving source, a moving listener, and twice for an echo', () => {
@@ -34,6 +34,20 @@ describe('lesson 5, twenty million voices', () => {
     expect(density(40, 200)).toBeGreaterThan(0);
   });
 
+  it('the bat has to find its call at two speeds, and stop on it', async () => {
+    const c = FIGURES['crowds-compensation'](context(), 'fovea');
+    let done = false;
+    void c.done!.then(() => (done = true));
+    // Passing the right call on the way, or finding it at one speed, is not enough.
+    setSlider(c.node, 1, 80.6);
+    settle(c.node, 1, 78);
+    expect(c.node.textContent).toContain('Too far');
+    settle(c.node, 1, 80.6);
+    expect(c.node.textContent).toContain('squarely in the fovea');
+    await new Promise((r) => setTimeout(r, 5));
+    expect(done).toBe(false);
+  });
+
   it('reaches its goals', async () => {
     const r = FIGURES['crowds-radar'](context(), 'end');
     setSlider(r.node, 0, 240);
@@ -45,9 +59,9 @@ describe('lesson 5, twenty million voices', () => {
     await expect(w.done).resolves.toBeUndefined();
 
     const c = FIGURES['crowds-compensation'](context(), 'fovea');
-    guess(c.node, 'About 85.4 kHz');
-    setSlider(c.node, 0, 5);
-    click(c.node, 'Lower the call');
+    settle(c.node, 1, 80.6);
+    settle(c.node, 0, 8);
+    settle(c.node, 1, 79.2);
     await expect(c.done).resolves.toBeUndefined();
 
     const j = FIGURES['crowds-jam'](context(), 'clear');

@@ -89,6 +89,9 @@ export function simulateFan(o: FanSetup): FanResult {
 
 const pct = (v: number) => (v >= 0.995 ? `${Math.round(v * 1000) / 10}%` : v < 0.1 ? `${Math.round(v * 1000) / 10}%` : `${Math.round(v * 100)}%`);
 
+/** Draws whose first dozen queries are held up about as often as they are in the long run, for a guess made by watching. */
+const FAIR = 114;
+
 interface FanState {
   n: number;
   p: number;
@@ -100,11 +103,11 @@ interface FanState {
  * query at a time played in slow motion (each leaf turns green when it
  * answers, amber while it is late), and a strip of the last queries' times.
  */
-function fanDrawing(ctx: FigureContext, st: () => FanState, strip: () => boolean) {
+function fanDrawing(ctx: FigureContext, st: () => FanState, seed: number) {
   const f = LOOK.frame(400, 318, 4, LOOK.dusk);
   const g = svg('g');
   f.svg.append(g);
-  const rng = makeRng(11);
+  const rng = makeRng(seed);
   let leaves = oneQuery(rng, st().n, st().p, st().hedgeAfter);
   let clock = 0;
   let pause = 0;
@@ -153,7 +156,7 @@ function fanDrawing(ctx: FigureContext, st: () => FanState, strip: () => boolean
     const waiting = leaves.filter((l) => l.t > clock).length;
     // Most frames only the count of milliseconds changes; the rest is drawn again when a leaf answers.
     const said = finished ? `answered in ${duration(done)}` : `waiting, ${Math.round(clock)} ms`;
-    const now = [n, waiting, clock > 15, s.hedgeAfter !== null && clock >= s.hedgeAfter, s.hedgeAfter, recent.length, recent[recent.length - 1], finished, strip()].join();
+    const now = [n, waiting, clock > 15, s.hedgeAfter !== null && clock >= s.hedgeAfter, s.hedgeAfter, recent.length, recent[recent.length - 1], finished].join();
     if (now === drawn) {
       if (status.textContent !== said) status.textContent = said;
       return;
@@ -182,8 +185,7 @@ function fanDrawing(ctx: FigureContext, st: () => FanState, strip: () => boolean
     const LX = (ms: number) => sx0 + (Math.log10(Math.max(4, Math.min(1000, ms)) / 4) / Math.log10(250)) * (sx1 - sx0);
     parts.push(LOOK.cream(sx0 - 4, sy - 18, 'Each finished query'), LOOK.pale(sx1, sy - 18, 'ms, log scale', { anchor: 'end' }), line(sx0, sy, sx1, sy, TONE.cream, 1.3));
     for (const v of [5, 10, 20, 50, 100, 200, 500, 1000]) parts.push(line(LX(v), sy, LX(v), sy + 5, TONE.cream, 1.3), LOOK.pale(LX(v), sy + 19, v >= 1000 ? '1 s' : `${v}`, { anchor: 'middle' }));
-    if (strip()) recent.forEach((v, i) => parts.push(svg('circle', { cx: LX(v), cy: sy - 7, r: 4.4, fill: v >= 50 ? LIT.busy : LIT.answer, stroke: '#0f1830', 'stroke-width': 1, opacity: 0.35 + (0.65 * (i + 1)) / recent.length })));
-    else parts.push(LOOK.pale(sx1, sy - 5, 'shown after your guess', { anchor: 'end' }));
+    recent.forEach((v, i) => parts.push(svg('circle', { cx: LX(v), cy: sy - 7, r: 4.4, fill: v >= 50 ? LIT.busy : LIT.answer, stroke: '#0f1830', 'stroke-width': 1, opacity: 0.35 + (0.65 * (i + 1)) / recent.length })));
     redraw(g, ...parts);
   };
   paint();
@@ -192,20 +194,25 @@ function fanDrawing(ctx: FigureContext, st: () => FanState, strip: () => boolean
 
 export const FIGS = {
   'tail-fan': figure(['guess'], (ctx, t: Task) => {
+    // What the reader should feel: a thing that is rare for one machine is the
+    // usual case for a query that needs a hundred. Queries play from the start,
+    // so the guess is judged by watching a few of them.
     const s: FanState = { n: 100, p: 0.01, hedgeAfter: null };
     let guessed = false;
-    const d = fanDrawing(ctx, () => s, () => guessed);
+    const d = fanDrawing(ctx, () => s, FAIR);
     const tell = () => {
       if (!guessed) return;
       const share = slowShare(s.n, s.p);
-      d.f.readout.textContent = `${s.n} leaves, each slow ${pct(s.p)} of the time: ${pct(share)} of queries wait for at least one slow leaf (1 − ${(1 - s.p).toFixed(3)} to the power ${s.n}).`;
+      const often = share > 0.97 ? 'nearly every query' : share > 0.72 ? 'most queries' : share > 0.55 ? 'more than half of all queries' : share > 0.45 ? 'about half of all queries' : share > 0.2 ? 'a good share of queries' : share > 0.05 ? 'some queries' : 'hardly any query';
+      d.f.readout.textContent = `A leaf is slow ${s.p >= 0.01 ? `${Math.round(s.p * 100)} time${s.p >= 0.015 ? 's' : ''} in 100` : `${Math.round(s.p * 1000)} time${s.p >= 0.0015 ? 's' : ''} in 1,000`}. ${s.n === 1 ? 'A query that needs only one leaf is' : `Yet with ${s.n} leaves to wait for, ${often} ${share > 0.97 || share <= 0.05 ? 'meets' : 'meet'} a slow one:`} ${s.n === 1 ? 'slow just as rarely' : share > 0.9995 ? 'more than 99.9%' : pct(share)}.`;
     };
     const n = slider('Leaves per query', { min: 1, max: 200, step: 1, value: s.n, show: (x) => `${x}`, color: 'request', onInput: (v) => { s.n = v; d.restart(); tell(); } });
     const p = slider('Chance a leaf is slow', { steps: [0.001, 0.002, 0.005, 0.01, 0.02, 0.05], value: s.p, show: (x) => pct(x), color: 'busy', onInput: (v) => { s.p = v; d.restart(); tell(); } });
     d.f.controls.append(n.node, p.node);
     guessFirst(t, d.f, {
-      ask: 'A query waits for 100 leaves, and each leaf is slow one time in a hundred. What share of queries wait for at least one slow leaf?',
-      options: ['About 1%', 'About 10%', 'About 63%', 'About 99%'],
+      ask: 'Any one leaf is late only one time in a hundred. Watch a few queries, each waiting for 100 of them. How often is a query held up by a late leaf?',
+      // In the order of the shares once asked for, so a guess kept from then still gets its own verdict.
+      options: ['Hardly ever', 'Now and then', 'More often than not', 'Every time'],
       answer: 2,
       sliders: [n, p],
       after: () => {
@@ -228,7 +235,7 @@ export const FIGS = {
         : `Second copy after ${after} ms: 99th percentile ${duration(stats.p99)} (${duration(base.p99)} without), ${pct(stats.slow)} of queries take 50 ms or more, for ${pct(stats.extra)} more leaf requests.`;
       if (t.goal === 'hedge' && s.hedgeAfter !== null && stats.p99 < 50 && stats.extra < 0.05) t.done();
     };
-    const d = fanDrawing(ctx, () => s, () => true);
+    const d = fanDrawing(ctx, () => s, 11);
     const recompute = () => {
       s.hedgeAfter = chips.state()[0] ? after : null;
       stats = simulateFan({ ...s });

@@ -48,8 +48,8 @@
       "title": "Gills that hang straight",
       "blocks": [
         {"type": "text", "text": "Gills multiply a mushroom's spore-making surface many times over: a cap with a few hundred gills has the area of a sheet of paper or more packed under it, and it can shed billions of spores in a few days. The price is precision. The gaps between gills are under a millimetre wide and the gills several millimetres deep, so a falling spore has a narrow, deep slot to fall down."},
-        {"type": "interactive_diagram", "id": "gills", "caption": "Two gills seen edge on, magnified, with spores shot from each face and then falling. Tilt the cap. A model; the drawing is stretched sideways, to fit.", "task": "Guess, then tilt until most spores are caught", "goal": "tilt", "aspect_ratio": 1.87},
-        {"type": "text", "text": "So mushrooms keep their gills vertical. A stem grows upward against gravity and holds the cap level, so its gills hang straight down. Knock a mushroom over and within hours its stem bends near the top to bring the cap level again. Mushrooms with tubes under the cap instead of gills, such as the spongy-capped boletes, face the same problem, and their tubes hang just as straight."}
+        {"type": "interactive_diagram", "id": "gills", "caption": "Two gills seen edge on, magnified, with spores shot from each face and then falling, and the whole mushroom leaning by the same angle. A model; the gills are stretched sideways, to fit.", "task": "Tilt the cap until most of its spores land on a gill", "goal": "tilt", "aspect_ratio": 1.87},
+        {"type": "text", "text": "A lean too slight to notice is enough to spoil the crop, so mushrooms keep their gills vertical. A stem grows upward against gravity and holds the cap level, so its gills hang straight down. Knock a mushroom over and within hours its stem bends near the top to bring the cap level again. Mushrooms with tubes under the cap instead of gills, such as the spongy-capped boletes, face the same problem, and their tubes hang just as straight."}
       ]
     },
     {

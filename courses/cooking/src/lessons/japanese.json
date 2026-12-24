@@ -37,7 +37,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Soy sauce supplies salt, dark colour and extra glutamate. **Mirin**, a sweet seasoning brewed from glutinous rice, adds mellow sweetness, gloss and a touch of alcohol; simmer it for a minute first if you want to soften its sharp alcoholic edge.[^mirin] Combine those two with dashi and you get an entire family of Japanese sauces that differ mainly in dilution: concentrated for a dipping sauce (since only part of each noodle meets it) and far lighter for a hot broth you drink from the bowl."
+          "text": "Soy sauce supplies salt, dark colour and extra glutamate. **Mirin**, a sweet seasoning brewed from glutinous rice, adds mellow sweetness, gloss and a touch of alcohol; simmer it for a minute first if you want to soften its sharp alcoholic edge.[^mirin] Combine those two with dashi and you get an entire family of Japanese sauces that differ mainly in how much dashi dilutes them."
         },
         {
           "type": "text",
@@ -47,7 +47,7 @@
           "type": "interactive_diagram",
           "id": "scale-guess",
           "caption": "Parts of dashi for each part of soy sauce, with roughly as much mirin as soy. Typical home ratios; cooks and regions vary.",
-          "task": "Guess the hidden bar",
+          "task": "Put them in order of strength, then see the mixes",
           "goal": "guess",
           "options": {
             "title": "Dashi per part of soy sauce",
@@ -71,15 +71,20 @@
               }
             ],
             "guess": {
-              "item": 1,
-              "ask": "A hot noodle broth is drunk rather than dipped. Roughly how many parts of dashi go with each part of soy?",
-              "options": [
-                4,
-                10,
-                25
-              ]
+              "order": "up",
+              "ask": "Which is mixed strongest? Think how much of it goes down with each bite.",
+              "ends": [
+                "strongest",
+                "mildest"
+              ],
+              "near": 1.35,
+              "why": "A noodle takes only a little dipping sauce, so that is strong. A hot broth is drunk by the bowl, and a simmering liquid soaks into the pumpkin, so both are mild."
             }
           }
+        },
+        {
+          "type": "text",
+          "text": "Only part of each noodle meets a dipping sauce, and only for a moment, so it is mixed strong. A hot broth is drunk from the bowl and has to be pleasant by the mouthful, so it takes two or three times as much dashi."
         }
       ]
     },

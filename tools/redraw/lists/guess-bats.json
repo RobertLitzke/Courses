@@ -1,0 +1,145 @@
+{
+ "title": "Guesses you can judge: Bats, Botany and Fungi",
+ "intro": "Each question can now be answered by looking, comparing or trying.",
+ "items": [
+  {
+   "course": "bats",
+   "lesson": "crowds",
+   "id": "crowds-compensation",
+   "title": "Tuning the call",
+   "purpose": "Feel that flying squeezes the echo upward, so the bat has to call lower, and lower still the faster it goes, to hear it on its best note.",
+   "now": "No guess. The reader is the bat: they lower the call until the echo’s crests match the note it hears best, at two speeds.",
+   "states": [
+    "set(1,80.6); f.querySelectorAll('input[type=range]')[1].dispatchEvent(new Event('change',{bubbles:true}));",
+    "set(1,80.6); f.querySelectorAll('input[type=range]')[1].dispatchEvent(new Event('change',{bubbles:true})); set(0,8);",
+    "set(1,80.6); f.querySelectorAll('input[type=range]')[1].dispatchEvent(new Event('change',{bubbles:true})); set(0,8); set(1,79.2); f.querySelectorAll('input[type=range]')[1].dispatchEvent(new Event('change',{bubbles:true}));"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "heterodyne",
+   "id": "het-steady",
+   "title": "A steady call through a detector",
+   "purpose": "Judge from the gap between call and dial, the same width all along, that the speaker gives one even whistle, and that closing the gap silences it.",
+   "now": "The kHz are out of the question and the options; the gap the speaker plays is drawn as arrows before the guess.",
+   "states": [
+    "click('A dry click'); click('Lock it in');",
+    "click('One even whistle'); click('Lock it in'); set(0,83);"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "diets",
+   "id": "vampire-share",
+   "title": "Two roosts through a year",
+   "purpose": "Judge, by watching two roosts with the same luck, that shared blood keeps vampires alive, and that only a roost that remembers who gave starves its cheats.",
+   "now": "No count to guess. A roost that never shares stands beside the one whose rule the reader sets.",
+   "states": [
+    "set(0,120)",
+    "set(0,365)",
+    "click('Add six cheats'); click('Pay back'); set(0,365)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "home",
+   "id": "turbine-cutin",
+   "title": "Blades that wait for the wind",
+   "purpose": "Judge from two humps that the winds bats fly in are not the winds that make the power, so waiting costs a farm very little.",
+   "now": "The bats’ hours lie over the hours that make the power, and the question is which hump the line cuts.",
+   "states": [
+    "click('A thin slice'); click('Lock it in');",
+    "click('A thin slice'); click('Lock it in'); set(0,6)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "lives",
+   "id": "lifespan",
+   "title": "How big to last as long?",
+   "purpose": "Feel how far out of line a bat is: to last as long as a 7 g bat a ground mammal has to be the size of a bear.",
+   "now": "No years to guess. The reader slides a ground mammal up the line until it lasts as long as the bat; the other bats and birds come after.",
+   "states": [
+    "set(0,480)",
+    "set(0,775); f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}));",
+    "set(0,775); f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true})); click('Add birds'); click('Add two odd ones out')"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "lives",
+   "id": "colony-recovery",
+   "title": "Bats and mice after the same loss",
+   "purpose": "Feel that one pup a year turns a blow mice shrug off in months into decades, and leaves no room for extra deaths.",
+   "now": "A race between two colonies, drawn as lanes of animals; the question is where the bats are when the mice are home. The loss is fixed, and a time slider plays the race.",
+   "states": [
+    "click('Hardly any better'); click('Lock it in'); set(0,1)",
+    "click('Hardly any better'); click('Lock it in'); set(0,55)",
+    "click('Hardly any better'); click('Lock it in'); set(2,0.12)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "winter",
+   "id": "fat-budget",
+   "title": "Where the winter fat goes",
+   "purpose": "Judge from the shape of the line, gentle slopes and sudden steps, that waking spends the fat, so a fungus that only wakes a bat can starve it.",
+   "now": "The question is which burned the fat, torpor or waking, and it is read off a line drawn in two colors. White-nose then plays from October.",
+   "states": [
+    "click('The short wakings'); click('Lock it in');",
+    "click('The short wakings'); click('Lock it in'); click('White-nose'); await wait(6000); click('Pause')",
+    "click('The short wakings'); click('Lock it in'); click('White-nose'); set(0,190)"
+   ]
+  },
+  {
+   "course": "bats",
+   "lesson": "winter",
+   "id": "scale-guess",
+   "title": "What one waking costs",
+   "purpose": "Judge how dear a waking is by placing it among stretches of torpor.",
+   "now": "No milligrams to guess. The reader puts one waking in order among a day, a week and a month of torpor, then sees the bars.",
+   "states": [
+    "click('A day in torpor'); click('One waking, a few hours')",
+    "const tap=(w)=>[...f.querySelectorAll('button')].find(b=>b.textContent.includes(w)).click(); tap('A day'); tap('One waking'); tap('A week'); tap('A month'); await wait(300); [...f.querySelectorAll('button')].find(b=>b.textContent==='Show the bars').click(); await wait(4500)"
+   ]
+  },
+  {
+   "course": "botany",
+   "lesson": "corn",
+   "id": "corn",
+   "title": "Beadle’s field",
+   "purpose": "Judge from how rarely a grandchild looks like a grandparent that a handful of genes, not one and not hundreds, set maize apart.",
+   "now": "The question comes with its evidence: the field of 500 with its two odd plants. It now stands before the text that gives the count.",
+   "states": [
+    "click('A handful'); click('Lock it in');",
+    "click('A handful'); click('Lock it in'); click('One main stalk'); click('Naked kernels'); click('Ear stays whole'); click('Many rows')"
+   ]
+  },
+  {
+   "course": "fungi",
+   "lesson": "how-many",
+   "id": "tally",
+   "title": "Raising the world to match Britain",
+   "purpose": "Feel how small the named part is, by giving the world as many fungi to a plant as the best searched place has.",
+   "now": "No number to recall. The reader raises the world’s tower of fungi until it looks like Britain’s; the named ones are a sliver at its foot.",
+   "states": [
+    "set(0,3)",
+    "set(0,6); f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true}));",
+    "set(0,6); f.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('change',{bubbles:true})); set(1,7000)"
+   ]
+  },
+  {
+   "course": "fungi",
+   "lesson": "spores",
+   "id": "gills",
+   "title": "A cap that leans",
+   "purpose": "Feel how little a cap can lean before its spores land on its own gills.",
+   "now": "No degrees to guess. The reader tilts until most spores are caught, with the whole mushroom leaning beside the magnified slot.",
+   "states": [
+    "set(0,2)",
+    "set(0,5)",
+    "set(0,12)"
+   ]
+  }
+ ]
+}

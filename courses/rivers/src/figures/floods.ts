@@ -1,13 +1,13 @@
 // Lesson 2, The same storm, twice the flood: discharge as width times depth
 // times speed, the gauge and its rating curve (a still), the hydrograph of a
 // storm on a basin the size of the Snoqualmie's (rain, soil, freezing level,
-// snow, pavement), and a century of 1-in-100 dice.
+// snow, pavement), and a hundred houses through 30 years of 1-in-100 dice.
 
 import { svg } from 'didactics/dom';
 import { arrow, redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
 import { axes } from '../../../../models/diagram-art/src/axes';
-import { button, COL, type FigureFactory, figure, guessFirst, pills, player, slider } from './kit';
+import { button, COL, type FigureFactory, figure, guessFirst, pills, player, sig, slider } from './kit';
 import { hachures, INK, LOOK, tints, type Pt } from './look';
 import { box, key, patch, rule, run, soil } from './pieces';
 
@@ -25,8 +25,16 @@ const both = (q: number) => `${Math.round(q).toLocaleString('en-US')} m³/s (${b
 /** Discharge, m³ a second, of a channel `width` m wide and `depth` m deep flowing at an average `speed` m/s. */
 export const discharge = (width: number, depth: number, speed: number) => width * depth * speed;
 
+/** The first river, and what its flood brings: the river 3 m deep and running at 2.5 m/s, m³ a second. */
+export const FIRST_RIVER = discharge(40, 1, 1);
+export const FLOOD_FLOW = discharge(40, 3, 2.5);
+
+// What it is for: feel how a river carries many times more water without any
+// one thing about it growing that much. The flood is a row of blocks, each the
+// first river's second of water. No single slider can fill the row; moderate
+// changes to two or three of them can, because each acts on the others.
 export const dischargeFigure = figure(['flood'], (_ctx, t) => {
-  const f = LOOK.frame(W, 240, 3);
+  const f = LOOK.frame(W, 296, 5);
   const g = svg('g');
   f.svg.append(g);
   const { ink, soft, deep } = LOOK;
@@ -42,6 +50,7 @@ export const dischargeFigure = figure(['flood'], (_ctx, t) => {
     const [ox, oy] = [v * sx, v * sy];
     return `M${x0},${y0}h${w * px}v${d * pz}h${-w * px}ZM${x0},${y0}l${ox},${oy}h${w * px}l${-ox},${-oy}M${x0 + w * px + ox},${y0 + oy}v${d * pz}l${-ox},${-oy}`;
   };
+  const times = (q: number) => q / FIRST_RIVER;
   const paint = () => {
     const q = discharge(width, depth, speed);
     const [w, d, ox, oy] = [width * px, depth * pz, speed * sx, speed * sy];
@@ -62,28 +71,34 @@ export const dischargeFigure = figure(['flood'], (_ctx, t) => {
       // Too short for a head below half a meter a second: a plain dash.
       speed < 0.5 ? rule(x0 - 5, y0 - 8, x0 - 5 + ox, y0 - 8 + oy, COL.flow, 2.4) : arrow(x0 - 5, y0 - 8, x0 - 5 + ox, y0 - 8 + oy, COL.flow, 2.4),
       ink(x0 + ox + 2, Math.min(y0 + oy, y0 - 14) - 10, `${speed.toFixed(1)} m in 1 second`, { color: deep(COL.flow) }),
-      ink(12, 22, `${width} × ${depth} × ${speed.toFixed(1)} = ${Math.round(q).toLocaleString('en-US')} m³ every second`, { as: 'title' }),
-      soft(12, 39, 'The block is all the water that passes in one second.'),
-      ...(moved ? key(240, y0 + 90, 'the river at first', INK.ink, { dash: true }) : []),
+      ink(12, 22, 'The water that passes in one second', { as: 'title' }),
+      soft(12, 41, `${width} × ${depth} × ${speed.toFixed(1)} = ${Math.round(q).toLocaleString('en-US')} m³`),
+      ...(moved ? key(240, y0 + 90, 'the first river', INK.ink, { dash: true }) : []),
       soft(12, 232, 'Depth is drawn six times larger than width.'),
+      // The flood, as copies of the first river's block; the river fills them.
+      ink(12, 257, 'The flood to carry'), soft(388, 257, 'each box: the first river', { anchor: 'end' }),
+      ...Array.from({ length: 8 }, (_, i) => {
+        const [x, whole, full] = [12 + i * 49.6, Math.min(1, times(FLOOD_FLOW) - i), Math.max(0, Math.min(1, times(q) - i))];
+        return svg('g', {},
+          box(x, 265, 45 * whole, 20, '#ffffff', { opacity: 0.6 }),
+          box(x, 265, 45 * Math.min(full, whole), 20, '#4b8fbf'),
+          box(x, 265, 45 * whole, 20, 'none', { stroke: deep(COL.water), 'stroke-width': 1.3, 'stroke-dasharray': '4 3' }));
+      }),
     );
-    if (!open()) return;
     const pools = 2500 / q;
-    f.readout.textContent = `${both(q)}${q >= 290 && width === 40 && depth === 3 ? ', 3 × 2.5 = 7.5 times the first river' : ''}. That would fill an Olympic swimming pool in ${pools >= 10 ? Math.round(pools).toLocaleString('en-US') : pools.toFixed(1)} seconds.`;
-    if (q >= 290) t.done();
+    const n = times(q);
+    const much = Math.abs(n - 1) < 0.05 ? 'as much water as the first river' : n < 1 ? 'less water than the first river' : `${n < 10 ? Number(n.toFixed(1)) : Math.round(n)} times the first river`;
+    const pool = `an Olympic swimming pool every ${pools >= 10 ? Math.round(pools).toLocaleString('en-US') : pools.toFixed(1)} seconds`;
+    const changed = [width !== 40 ? `${sig(width / 40, 3)} times as wide` : '', depth !== 1 ? `${sig(depth)} times as deep` : '', speed !== 1 ? `${sig(speed)} times as fast` : ''].filter(Boolean);
+    f.readout.textContent = q >= FLOOD_FLOW - 1e-6
+      ? `The flood fits. ${changed.length === 1 ? changed[0] : `${changed.slice(0, -1).join(', ')} and ${changed[changed.length - 1]}`} make ${much}, because each change works on the others too: ${both(q)}, ${pool}.`
+      : `${both(q)}, ${much}. ${changed.length === 1 && (width === 120 || depth === 6 || speed === 4) ? 'That slider is at its end, and the flood still does not fit. Change something else too.' : `That is ${pool}. The flood needs more.`}`;
+    if (q >= FLOOD_FLOW - 1e-6) t.done();
   };
   const ws = slider('Width', 10, 120, 5, width, (v) => `${v} m`, (v) => { width = v; paint(); }, 'water');
   const ds = slider('Depth', 0.5, 6, 0.5, depth, (v) => `${v} m`, (v) => { depth = v; paint(); }, 'water');
   const ss = slider('Speed', 0.2, 4, 0.1, speed, (v) => `${v.toFixed(1)} m/s`, (v) => { speed = Math.round(v * 10) / 10; paint(); }, 'flow');
   f.controls.append(ws.node, ds.node, ss.node);
-  const open = guessFirst(t, f, {
-    ask: 'A river 40 m wide and 1 m deep, flowing at 1 m/s, carries 40 m³ a second. In a flood it is 3 m deep and flows at 2.5 m/s. How many times more water passes?',
-    options: ['About 3 times', 'About 5 times', 'About 7 or 8 times'],
-    answer: 2,
-    sliders: [ws, ds, ss],
-    reveal: 'done',
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });
@@ -363,7 +378,7 @@ export const hydrographFigure = figure(['flood'], (_ctx, t) => {
   return f.node;
 });
 
-// ---- A century of dice --------------------------------------------------------------------------------
+// ---- A hundred houses ---------------------------------------------------------------------------------
 
 /** The chance of at least one flood in `years` years when each year has a chance `p`. */
 export const atLeastOne = (p: number, years: number) => 1 - (1 - p) ** years;
@@ -371,91 +386,88 @@ export const atLeastOne = (p: number, years: number) => 1 - (1 - p) ** years;
 /** The chance of two or more floods in `years` years. */
 export const twoOrMore = (p: number, years: number) => 1 - (1 - p) ** years - years * p * (1 - p) ** (years - 1);
 
-/** A century of years, true where a 1-in-100 flood came. */
-export const century = (seed: number) => {
+export const HOUSES = 100;
+export const MORTGAGE = 30;
+
+/** A hundred houses, each on its own river: the years (1 to 30) in which each one had a 1-in-100 flood. */
+export const houses = (seed: number): number[][] => {
   const rng = makeRng(seed);
-  return Array.from({ length: 100 }, () => rng() < 0.01);
+  return Array.from({ length: HOUSES }, () => Array.from({ length: MORTGAGE }, (_, i) => i + 1).filter(() => rng() < 0.01));
 };
 
-/** How often each of a century's three 30-year mortgages (years 1 to 30, 31 to 60, 61 to 90) sees a flood. */
-export const mortgages = (years: readonly boolean[]) => [0, 30, 60].map((a) => years.slice(a, a + 30).some(Boolean));
+/** How many houses have flooded at least once by the end of `year`. */
+export const wetBy = (street: readonly (readonly number[])[], year: number) => street.filter((h) => h.some((y) => y <= year)).length;
 
+/** The first hundred: one house floods in the first year, as the odds have it, and 26 in thirty. */
+const FIRST = 135;
+
+// What it is for: feel what "a 1 in 100 chance each year" adds up to over a
+// time people live in a house. A year is one roll for each of a hundred houses,
+// so about one floods, and it looks rare; then the years run and the wet houses
+// can be counted.
 export const diceFigure = figure(['roll'], (ctx, t) => {
-  const f = LOOK.frame(W, 292, 4);
+  const f = LOOK.frame(W, 286, 4);
   const g = svg('g');
   f.svg.append(g);
   const { ink, soft, deep } = LOOK;
-  let seed = 7;
-  let years = century(seed);
-  let year = 0;
-  const tally = { centuries: 0, floods: 0, mortgages: 0, flooded: 0 };
+  let seed = FIRST;
+  let street = houses(seed);
+  let year = 1;
   let counted = false;
-  const count = (ys: readonly boolean[]) => {
-    tally.centuries += 1;
-    tally.floods += ys.filter(Boolean).length;
-    const m = mortgages(ys);
-    tally.mortgages += m.length;
-    tally.flooded += m.filter(Boolean).length;
-  };
+  const tally = { houses: 0, wet: 0 };
+  const count = (s: readonly number[][]) => { tally.houses += HOUSES; tally.wet += wetBy(s, MORTGAGE); };
   const paint = () => {
-    if (year >= 100 && !counted) {
-      count(years);
-      counted = true;
-    }
-    // Thirty years to a row, so each of the first three rows is one mortgage.
-    const cell = 12.4;
-    const gx = 14;
-    const parts: SVGElement[] = [];
-    const hit = mortgages(years);
-    for (let r = 0; r < 4; r++) {
-      const y = 50 + r * 38;
-      const seen = year >= (r + 1) * 30;
-      const from = r * 30 + 1;
-      parts.push((r < 3 && seen ? ink : soft)(gx, y - 5, r < 3 ? `Years ${from} to ${from + 29}, a mortgage${seen ? (hit[r] ? ': flooded' : ': dry') : ''}` : 'Years 91 to 100', { ...(r < 3 && seen && hit[r] ? { color: deep(COL.water) } : {}) }));
-    }
-    years.forEach((flood, i) => {
-      const [x, y] = [gx + (i % 30) * cell, 50 + Math.floor(i / 30) * 38];
-      const seen = i < year;
-      parts.push(box(x, y, cell - 2, 17, seen ? (flood ? COL.water : '#c5d0c3') : '#ffffff', { rx: 2, stroke: seen && flood ? deep(COL.salt) : INK.ink, 'stroke-width': seen && flood ? 1.2 : 0.7, 'stroke-opacity': seen && flood ? 1 : 0.35 }));
-      if (seen && flood) parts.push(svg('path', { d: `M${x - 1},${y + 6}q${cell / 4},-4 ${cell / 2},0t${cell / 2},0M${x - 1},${y + 12}q${cell / 4},-4 ${cell / 2},0t${cell / 2},0`, fill: 'none', stroke: '#ffffff', 'stroke-width': 1.3 }));
+    if (year >= MORTGAGE && !counted) { count(street); counted = true; }
+    const wet = wetBy(street, year);
+    const parts: SVGElement[] = [ink(12, 21, `After ${year} ${year === 1 ? 'year' : 'years'}`, { as: 'title' }), ink(388, 21, `${wet} of 100 houses flooded`, { anchor: 'end', color: deep(COL.water) })];
+    street.forEach((h, i) => {
+      const [x, y] = [14 + (i % 20) * 18.8, 34 + Math.floor(i / 20) * 31];
+      const times = h.filter((v) => v <= year).length;
+      const now = h.includes(year);
+      parts.push(svg('path', { d: `M${x},${y + 25}V${y + 10}L${x + 7.5},${y + 2}L${x + 15},${y + 10}V${y + 25}Z`, fill: times ? COL.water : '#ffffff', stroke: times ? deep(COL.salt) : INK.ink, 'stroke-width': now ? 2.4 : 1, 'stroke-linejoin': 'round', 'stroke-opacity': times ? 1 : 0.55 }));
+      if (times === 1) parts.push(svg('path', { d: `M${x + 2},${y + 15}q2.75,-3.5 5.5,0t5.5,0M${x + 2},${y + 20}q2.75,-3.5 5.5,0t5.5,0`, fill: 'none', stroke: '#ffffff', 'stroke-width': 1.3 }));
+      if (times > 1) parts.push(ink(x + 7.5, y + 21.5, String(times), { anchor: 'middle', color: '#ffffff' }));
     });
-    parts.push(ink(gx, 22, `Year ${Math.min(year, 100)} of a century`, { as: 'title' }), ...key(262, 22, 'a 100-year flood', COL.water, { stroke: deep(COL.salt) }));
-    // Every mortgage rolled so far, on one bar.
-    const pct = tally.mortgages ? (tally.flooded / tally.mortgages) * 100 : 0;
-    const [bx, bw, by] = [gx, 372, 236];
-    parts.push(
-      ink(gx, 224, tally.mortgages ? `${tally.flooded.toLocaleString('en-US')} of ${tally.mortgages.toLocaleString('en-US')} mortgages flooded: ${Math.round(pct)}%` : 'No century finished yet'),
-      box(bx, by, bw, 14, '#ffffff', { stroke: INK.ink, 'stroke-width': 0.8 }),
-      box(bx, by, (bw * pct) / 100, 14, COL.water),
-      ...(open() ? [rule(bx + bw * atLeastOne(0.01, 30), by - 4, bx + bw * atLeastOne(0.01, 30), by + 18, INK.ink, 1.6, { 'stroke-dasharray': '3 2' }), soft(bx + bw * atLeastOne(0.01, 30) + 6, by + 29, `the sums say ${Math.round(atLeastOne(0.01, 30) * 100)}%`)] : []),
-      soft(gx, 284, `${tally.centuries.toLocaleString('en-US')} ${tally.centuries === 1 ? 'century' : 'centuries'} rolled, ${tally.floods.toLocaleString('en-US')} ${tally.floods === 1 ? 'flood' : 'floods'}${tally.centuries > 1 ? `: ${(tally.floods / tally.centuries).toFixed(2)} a century` : ''}`),
-    );
+    parts.push(...key(12, 203, 'flooded', COL.water, { stroke: deep(COL.salt) }), soft(104, 203, 'a number: more than once'));
+    // Every house rolled for thirty years so far, on one bar.
+    const [bx, bw, by] = [12, 376, 236];
+    if (open()) {
+      const pct = tally.houses ? (100 * tally.wet) / tally.houses : 0;
+      const sums = bx + bw * atLeastOne(0.01, MORTGAGE);
+      parts.push(
+        ink(bx, 229, tally.houses ? `30 years, ${tally.houses.toLocaleString('en-US')} houses: ${Math.round(pct)}% flooded` : 'Run the 30 years to count them'),
+        box(bx, by, bw, 14, '#ffffff', { stroke: INK.ink, 'stroke-width': 0.8 }), box(bx, by, (bw * pct) / 100, 14, COL.water),
+        ...(tally.houses ? [rule(sums, by - 3, sums, by + 19, INK.ink, 1.6, { 'stroke-dasharray': '3 2' }), soft(sums + 6, by + 30, `the odds say ${Math.round(atLeastOne(0.01, MORTGAGE) * 100)}%`)] : []),
+      );
+    } else parts.push(soft(12, 235, 'Every year is a fresh roll for every house, with'), soft(12, 251, '1 chance in 100. The first year is done.'));
     redraw(g, ...parts);
     if (!open()) return;
-    const n = years.slice(0, year).filter(Boolean).length;
-    f.readout.textContent = year < 100
-      ? `${n === 0 ? 'No flood yet' : n === 1 ? 'One flood so far' : `${n} floods so far`} this century. Every year is a fresh roll: a flood last year makes one this year no more and no less likely.`
-      : `This century had ${n === 0 ? 'no 100-year flood at all' : n === 1 ? 'one 100-year flood' : `${['two', 'three', 'four', 'five'][n - 2] ?? n} 100-year floods`}. Over many centuries they average one each, but any one century can have none, or several.`;
-    if (tally.centuries >= 3) t.done();
+    const twice = street.filter((h) => h.filter((v) => v <= year).length > 1).length;
+    const today = street.filter((h) => h.includes(year)).length;
+    f.readout.textContent = year < MORTGAGE
+      ? `Year ${year}: ${today === 0 ? 'no house flooded' : today === 1 ? 'one house flooded' : `${today} houses flooded`}. Every house rolls again next year with the same 1 chance in 100, whether it is wet or dry now.`
+      : `One or so a year is hard to notice, and in 30 years it has reached ${wet} of the 100 houses. ${twice ? `${twice === 1 ? 'One was' : `${['Two', 'Three', 'Four', 'Five', 'Six'][twice - 2] ?? twice} were`} hit more than once; ` : ''}${100 - wet} never were. ${tally.houses > HOUSES ? 'Any one hundred can come out above or below the odds.' : ''}`;
+    if (year >= MORTGAGE) t.done();
   };
-  const ys = slider('Year', 0, 100, 1, year, (v) => `${v}`, (v) => { year = v; paint(); }, 'water');
-  const play = player(ys, ctx, { seconds: 8 });
-  const again = button('New century', () => {
+  const ys = slider('Year', 1, MORTGAGE, 1, year, (v) => `${v}`, (v) => { year = v; paint(); }, 'water');
+  const play = player(ys, ctx, { seconds: 7 });
+  const again = button('Another 100 houses', () => {
     seed += 1;
-    years = century(seed);
+    street = houses(seed);
     counted = false;
-    ys.set(0);
+    ys.set(1);
     play.play();
   });
-  const many = button('Roll 1,000 centuries', () => {
-    for (let k = 0; k < 1000; k++) count(century(1000 + seed * 1000 + k));
+  const many = button('Roll 10,000 more', () => {
+    for (let k = 0; k < 100; k++) count(houses(5000 + seed * 1000 + k));
     seed += 1;
     paint();
   });
   f.controls.append(play.node, ys.node, again, many);
   const open = guessFirst(t, f, {
-    ask: 'A house sits on the edge of the 100-year floodplain. What is the chance of at least one 100-year flood during its owners’ 30-year mortgage?',
-    options: ['About 3 in 100', 'About 1 in 4', 'About 1 in 2'],
+    ask: 'A hundred houses, each on its own river, at the edge of the 100-year floodplain. In the first year one flooded. After 30 years, the length of a mortgage, how many will have flooded at least once?',
+    // In the order an earlier save knows them: about 3 in 100, 1 in 4, 1 in 2.
+    options: ['Still only a few', 'About a quarter of them', 'More than half'],
     answer: 1,
     sliders: [ys],
     buttons: [again, many],

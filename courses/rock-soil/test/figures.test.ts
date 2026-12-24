@@ -65,9 +65,11 @@ describe('figures', () => {
     expect(topsoilPH(3000)).toBeLessThan(5);
     expect(PLACES.map((p) => p.rain)).toEqual([...PLACES.map((p) => p.rain)].sort((a, b) => a - b));
     const l = FIGURES.leaching(context(), 'transect');
-    guess(l.node, 'About 600 mm');
     setSlider(l.node, 0, 1000);
-    setSlider(l.node, 0, 0);
+    expect(l.node.textContent).toContain('you jumped a long way');
+    setSlider(l.node, 0, 450);
+    expect(l.node.textContent).toContain('It ran out with a little more rain than Pullman gets');
+    setSlider(l.node, 0, 1000);
     await expect(l.done).resolves.toBeUndefined();
   });
 

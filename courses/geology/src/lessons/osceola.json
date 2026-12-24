@@ -7,14 +7,14 @@
   ],
   "title": "Mud under Auburn",
   "teaches": "How towns from Enumclaw to Kent came to stand on a mudflow from Mount Rainier, and why lahars are the volcano's biggest threat to the Puget Lowland",
-  "tease": "Dig a foundation almost anywhere in Enumclaw or Kent and you hit clay packed with rocks, some of them a meter across. They are pieces of Mount Rainier, which is 50 to 80 kilometers away.",
+  "tease": "Dig a foundation almost anywhere in Enumclaw or Buckley and you hit clay packed with rocks, some of them a meter across. They are pieces of Mount Rainier, which is 50 to 80 kilometers away.",
   "parts": [
     {
       "title": "Rainier's rubble in the suburbs",
       "blocks": [
         {
           "type": "text",
-          "text": "Enumclaw, Buckley, Auburn and Kent are farm towns turned suburbs in the valleys south-east of Seattle, 50 to 80 kilometres from Mount Rainier. Dig a foundation almost anywhere there and you hit a layer of grey-brown clay packed with rocks of every size, up to boulders a metre across, with no sorting and no layering, sometimes with logs in it. In places it is several metres thick. The rocks in it are andesite, the volcanic rock that makes up Rainier, and many are stained yellow and orange, altered by hot acid water."
+          "text": "Enumclaw, Buckley, Auburn and Kent are farm towns turned suburbs in the valleys south-east of Seattle, 50 to 80 kilometres from Mount Rainier. Dig a foundation almost anywhere around Enumclaw or Buckley and you hit a layer of grey-brown clay packed with rocks of every size, up to boulders a metre across, with no sorting and no layering, sometimes with logs in it. In places it is several metres thick. Near Auburn, wells reach the same layer about 80 meters down, under sand and mud the rivers have laid since. The rocks in it are andesite, the volcanic rock that makes up Rainier, and many are stained yellow and orange, altered by hot acid water."
         },
         {
           "type": "text",
@@ -53,15 +53,15 @@
         {
           "type": "interactive_diagram",
           "id": "lahar",
-          "caption": "Mount Rainier and the valleys to its northwest, with a lahar running down the White River. The spread of each lahar comes from LAHARZ, a US Geological Survey method built on measurements of past lahars: a lahar of a given volume fills a valley cross-section of a certain size, so it keeps running downstream until its volume is used up. The strip below the map lays the valley out straight, with distances in kilometers from the summit.",
-          "task": "Send a lahar the size of the Osceola, 3.8 km³ or more, down the valley until it buries Auburn",
+          "caption": "Mount Rainier and the valleys to its northwest, with a lahar running down the White River. The strip lays the valley out straight, with kilometers from the summit. How far the mud spreads comes from LAHARZ, a US Geological Survey method: a lahar of a given volume fills a certain cross-section of valley, and runs on until its volume is used up. The towns are shown for place only: none stood there then.",
+          "task": "Send more and more mud down the valley until it reaches all four towns that stand on the old mud",
           "goal": "reached",
           "aspect_ratio": 1
         },
         {
           "type": "text",
           "text": "The bigger the lahar, the further it reaches, and not in proportion: as the figure shows, a lahar of 0.01 cubic kilometres stops in the mountain valleys, while one of several cubic kilometres fills them and spreads across the lowland. Geologists at the US Geological Survey estimated the reach of future lahars by measuring the past ones in the same valleys: how wide and deep each flow filled its valley, and how much ground it covered for its size.",
-          "say": "The bigger the lahar, the further it reaches, and not in proportion: a lahar of 0.1 cubic kilometres stays in the mountain valleys, while one of several cubic kilometres fills them and spreads across the lowland. Geologists at the US Geological Survey estimated the reach of future lahars by measuring the past ones in the same valleys: how wide and deep each flow filled its valley, and how much ground it covered for its size."
+          "say": "The bigger the lahar, the further it reaches, and not in proportion: a lahar of 0.01 cubic kilometres stops in the mountain valleys, while one of several cubic kilometres fills them and spreads across the lowland. Geologists at the US Geological Survey estimated the reach of future lahars by measuring the past ones in the same valleys: how wide and deep each flow filled its valley, and how much ground it covered for its size."
         },
         {
           "type": "key_ideas",

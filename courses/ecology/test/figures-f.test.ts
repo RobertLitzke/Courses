@@ -47,7 +47,11 @@ describe('branch H', () => {
     expect(p[4]).toBeLessThan(WOODWELL[4] * 4);
     expect(chainPpm(0.2, 10)[4]).toBeLessThan(THIN);
     const f = FIGURES.magnify(context(), 'breaks');
-    guess(f.node, 'About 30 ppm');
+    guess(f.node, 'The bird, which eats nothing but fish');
+    expect(f.node.querySelector('.fig-verdict.right')).not.toBeNull();
+    setSlider(f.node, 0, 0);
+    // Only the water's bar is labeled with the water's amount.
+    expect([...f.node.querySelectorAll('text')].filter((x) => x.textContent === '.00005')).toHaveLength(1);
     setSlider(f.node, 0, 0.2);
     await expect(f.done).resolves.toBeUndefined();
   });
@@ -169,7 +173,10 @@ describe('branch M', () => {
     expect(when(1)).toBeLessThan(72);
     expect(when(2)).toBeGreaterThan(when(1));
     const f = FIGURES.spirit(context(), 'clear');
-    guess(f.node, 'A few years');
+    // Until the guess is in, the chart does not name the dead matter.
+    expect(f.node.querySelector('svg')!.textContent).not.toMatch(/dead matter/i);
+    guess(f.node, 'The drowned soil, bark and needles in the water');
+    expect(f.node.querySelector('.fig-verdict.right')).not.toBeNull();
     setSlider(f.node, 0, 80);
     await expect(f.done).resolves.toBeUndefined();
   });

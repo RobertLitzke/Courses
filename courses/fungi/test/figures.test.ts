@@ -127,8 +127,8 @@ describe('figures', () => {
     setSlider(f.node, 0, 30);
     await expect(f.done).resolves.toBeUndefined();
     const g = FIGURES.gills(context(), 'tilt');
-    guess(g.node, 'A few degrees');
-    setSlider(g.node, 0, 8);
+    setSlider(g.node, 0, 5);
+    expect(g.node.textContent).toContain('Only 5°');
     await expect(g.done).resolves.toBeUndefined();
   });
 
@@ -340,7 +340,9 @@ describe('figures', () => {
     setSlider(r.node, 0, 90);
     await expect(r.done).resolves.toBeUndefined();
     const h = FIGURES.tally(context(), 'estimate');
-    guess(h.node, 'About 150,000');
+    setSlider(h.node, 0, 6);
+    h.node.querySelector('input[type=range]')!.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(h.node.textContent).toContain('1 in 15');
     setSlider(h.node, 1, 7000);
     await expect(h.done).resolves.toBeUndefined();
   });

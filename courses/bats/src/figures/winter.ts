@@ -1,6 +1,6 @@
 // Lesson 7, The winter fat budget: a little brown bat's fat over a winter of
 // torpor and wakings, with the white-nose fungus waking it more and more often
-// (a live figure with a time lapse), and a still of a bat awake against one in
+// (what spends the fat is read off the line, then a time lapse), and a still of a bat awake against one in
 // torpor. The spread of white-nose and the cost of a waking are live charts in
 // the lesson's JSON.
 
@@ -112,15 +112,16 @@ export function dateOf(day: number): string {
 /** The first of each month from November to April, in days after 15 October. */
 const MONTH_STARTS: readonly (readonly [number, string])[] = [[17, 'Nov'], [47, 'Dec'], [78, 'Jan'], [109, 'Feb'], [137, 'Mar'], [168, 'Apr']];
 
-// What the reader should be able to work out: it is waking that spends the
-// fat, not sleeping. A fungus that only wakes the bat more often is enough to
-// starve it before spring.
+// What the reader should be able to judge: the fat goes in steps, one for each
+// waking, and hardly at all in the long torpor between them. So a fungus that
+// only wakes the bat more often is enough to starve it before spring. The line
+// is drawn in two colors, slopes and steps, and the answer is read off it.
 export const fatFigure = figure(['starve'], (ctx, t) => {
-  const f = LOOK.frame(W, 286, 4);
+  const f = LOOK.frame(W, 306, 4);
   const g = svg('g');
   f.svg.append(g);
   let temp = 7;
-  let interval = 14;
+  const interval = 14;
   let wns = false;
   let now: number = BUDGET.days;
   const [cold, heat, cost] = [LOOK.deep(COL.cold), LOOK.deep(COL.heat), LOOK.deep(COL.cost)];
@@ -140,6 +141,16 @@ export const fatFigure = figure(['starve'], (ctx, t) => {
     const woken = shown.filter((d) => d.woke);
     const dead = run.diedOn !== null && now >= run.diedOn;
     const stop = Math.min(now, run.diedOn ?? now);
+    let [slope, steps] = ['', ''];
+    shown.slice(1).forEach((d, i) => {
+      const [from, x0, x1] = [shown[i].fat, ax.X(shown[i].day).toFixed(1), ax.X(d.day).toFixed(1)];
+      const low = d.woke ? Math.max(0, from - torporCost(temp)) : d.fat;
+      slope += `M${x0},${ax.Y(from / 1000).toFixed(1)} L${x1},${ax.Y(low / 1000).toFixed(1)}`;
+      if (d.woke) steps += `M${x1},${ax.Y(low / 1000).toFixed(1)} V${ax.Y(d.fat / 1000).toFixed(1)}`;
+    });
+    // Where the fat burned so far went, waking against torpor.
+    const burned = BUDGET.fat - last.fat;
+    const onWaking = burned > 0 ? Math.min(1, (woken.length * BUDGET.arousal) / burned) : 0;
     const spring = healthy ? healthy.days[healthy.days.length - 1].fat / 1000 : 0;
     redraw(g,
       LOOK.ink(46, 22, 'body temperature'),
@@ -152,33 +163,50 @@ export const fatFigure = figure(['starve'], (ctx, t) => {
       ax.between(pts, [[0, 0], [last.day, 0]], COL.fat, 0.42),
       healthy ? ax.curve(healthy.days.map((d) => [d.day, d.fat / 1000] as const), LOOK.color.soft, 1.6, '5 4') : null,
       healthy ? LOOK.soft(388, ax.Y(spring) - 30, 'healthy', { anchor: 'end' }) : null,
-      ax.curve(pts, LOOK.deep(COL.fat), 2.6),
-      ...woken.map((d) => ax.dot(d.day, d.fat / 1000, COL.cost, 3.2)),
+      // The fat as it goes: a gentle slope through torpor, a step at each waking.
+      svg('path', { d: slope, fill: 'none', stroke: cold, 'stroke-width': 2.8, 'stroke-linecap': 'round' }),
+      svg('path', { d: steps || 'M0,0', fill: 'none', stroke: COL.cost, 'stroke-width': 3.6, 'stroke-linecap': 'round' }),
       svg('path', { d: `M${ax.X(last.day)},${T(temp) + 6} V${ax.Y(0)}`, stroke: LOOK.color.ink, 'stroke-width': 1.3, opacity: 0.6 }),
       dead ? svg('path', { d: `M${ax.X(run.diedOn!) - 6},${ax.Y(0) - 6} l12,12 m0,-12 l-12,12`, stroke: cost, 'stroke-width': 3, 'stroke-linecap': 'round' }) : null,
       dead ? LOOK.ink(ax.X(run.diedOn!) + (ax.X(run.diedOn!) < 245 ? 8 : -8), ax.Y(2) + 13, `out of fat, ${dateOf(run.diedOn!)}`, { color: cost, edge: LOOK.paper[0], anchor: ax.X(run.diedOn!) < 245 ? 'start' : 'end' }) : null,
-      ...key(46, 274, wns ? [{ text: 'a waking', color: COL.cost, as: 'dot' }, { text: 'the same bat without the fungus', color: LOOK.color.soft, as: 'dash' }] : [{ text: 'a waking: each one a step down', color: COL.cost, as: 'dot' }]),
+      ...key(46, 272, [{ text: 'in torpor', color: cold }, { text: 'a waking', color: COL.cost }, ...(wns ? [{ text: 'without the fungus', color: LOOK.color.soft, as: 'dash' as const }] : [])]),
+      ...(open() && burned > 0 ? [
+        LOOK.soft(40, 296, 'fat', { anchor: 'end' }),
+        svg('rect', { x: 46, y: 283, width: 342 * (1 - onWaking), height: 17, fill: COL.cold, opacity: 0.55 }),
+        svg('rect', { x: 46 + 342 * (1 - onWaking), y: 283, width: 342 * onWaking, height: 17, fill: COL.cost }),
+        onWaking > 0.4 ? LOOK.cream(382, 296, `burned on wakings, ${Math.round(onWaking * 100)}%`, { anchor: 'end', edge: 'none' }) : null,
+      ] : []),
     );
     if (!open()) return;
-    const share = Math.round(run.wakingShare * 100);
     f.readout.textContent = dead
       ? `${dateOf(run.diedOn!)}: the fat is gone after ${run.wakings} wakings, the last ones every ${last.interval.toFixed(1)} days. The bat flies out to look for insects that are not there.`
       : now >= BUDGET.days
-        ? `Spring (${dateOf(now)}): ${(last.fat / 1000).toFixed(2)} g of fat left after ${run.wakings} wakings, which used ${share}% of the fat burned. In torpor the bat burned ${torporCost(temp).toFixed(1)} mg a day.${wns ? '' : ' Now tap White-nose.'}`
+        ? `Spring (${dateOf(now)}): ${(last.fat / 1000).toFixed(1)} g of fat left after ${run.wakings} wakings. ${wns ? 'In a cave this cold the fungus barely grows, and the bat comes through.' : temp >= 11 || temp < 1 ? `Torpor cost ${torporCost(temp).toFixed(1)} mg a day in this cave.` : 'Now tap White-nose: it adds nothing but wakings.'}`
         : `${dateOf(now)}: ${(last.fat / 1000).toFixed(2)} g left after ${shown.filter((d) => d.woke).length} wakings. ${wns ? `The fungus now wakes the bat every ${last.interval.toFixed(1)} days.` : `It wakes about every ${interval} days.`}`;
     if (wns && dead) t.done();
   };
   const ts = slider('Cave temperature', 0, 14, 1, temp, (v) => `${v} °C`, (v) => { temp = v; paint(); }, 'cold');
-  const is = slider('Healthy bat wakes every', 7, 28, 1, interval, (v) => `${v} days`, (v) => { interval = v; paint(); }, 'cost');
   const ds = slider('Date', 0, BUDGET.days, 1, now, (v) => dateOf(v), (v) => { now = v; paint(); }, 'fat');
   const play = player(ds, ctx, { seconds: 14 });
-  const sick = toggles(['White-nose'], [false], (on) => { wns = on[0]; paint(); });
-  f.controls.append(sick.node, play.node, ds.node, ts.node, is.node);
+  const sick = toggles(['White-nose'], [false], (on) => {
+    wns = on[0];
+    // The sick winter is played from October, against the healthy one.
+    play.pause();
+    ds.set(wns ? 0 : BUDGET.days);
+    if (wns) play.play();
+  });
+  f.controls.append(sick.node, play.node, ds.node, ts.node);
   const open = guessFirst(t, f, {
-    ask: 'A healthy bat in a 7 °C cave, waking every two weeks, ends the winter with fat to spare. Give it white-nose. When does its fat run out?',
-    options: ['Before Christmas', 'In February', 'It lasts until spring'],
+    ask: 'A healthy bat’s winter: months of torpor, broken by a few hours awake every two weeks. Follow the fat down from October to April. Which used up more of it?',
+    version: 2,
+    options: ['The long torpor', 'The short wakings', 'About half each'],
     answer: 1,
-    sliders: [ts, is, ds],
+    why: [
+      'The torpor lasts for months, but the line hardly falls along it.',
+      'Most of the drop is in the steps, and each step is one waking.',
+      'Set the slopes beside the steps: added up, the steps take about four times as much.',
+    ],
+    sliders: [ts, ds],
     buttons: sick.buttons,
     hidden: [sick.node, play.node],
     after: () => paint(),

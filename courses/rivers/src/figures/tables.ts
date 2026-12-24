@@ -145,12 +145,14 @@ const twelfthsFig = figure(['fastest'], (ctx, t) => {
 });
 
 // ---------------------------------------------------------------------------
-// 3. What it is for: see that slack comes after high water, not at it, and how
-// little slow water a fast pass gives. The table stands under the curves it
-// was read from.
+// 3. What it is for: feel how short the slow water is in a fast pass, and how
+// long in a wide inlet, by finding the slacks in each. Once a channel's slack is
+// found its slow water for the whole day is laid on one clock with the other's.
+// Slack also comes after high water, not at it. The table stands under the
+// curves it was read from.
 
 const currentFig = figure(['slack'], (ctx, t) => {
-  const f = LOOK.frame(W, 374, 4);
+  const f = LOOK.frame(W, 412, 4);
   const g = svg('g');
   f.svg.append(g);
   const day = SATURDAY;
@@ -161,8 +163,15 @@ const currentFig = figure(['slack'], (ctx, t) => {
   const cur = axes(LOOK, { x: 40, y: 122, w: 338, h: 128, across: { from: 0, to: 24, marks: TIMES }, up: { from: -8, to: 8, marks: [-8, -4, 0, 4, 8] } });
   const level = allDay((h) => tideFt(24 * day + h));
   const highs = dayTurns(day).filter((x) => x.kind === 'H');
+  /** Each channel's slow water through the day, under 1 knot, as runs of hours. */
+  const slow = CHANNELS.map((c) => {
+    const runs: [number, number][] = [];
+    for (let h = 0; h < 24; h += 1 / 60) if (Math.abs(currentKn(c, 24 * day + h)) < 1) { const last = runs[runs.length - 1]; if (last && h - last[1] < 0.02) last[1] = h + 1 / 60; else runs.push([h, h + 1 / 60]); }
+    return runs;
+  });
   const paint = () => {
     const c = CHANNELS[which];
+    if (Math.abs(currentKn(c, 24 * day + now)) < 0.5) found.add(which);
     const ev = currentTable(c, day);
     const u = currentKn(c, 24 * day + now);
     const line = allDay((h) => currentKn(c, 24 * day + h));
@@ -172,7 +181,7 @@ const currentFig = figure(['slack'], (ctx, t) => {
     redraw(g,
       ink(12, 20, 'Tide outside, feet', { color: sea }),
       ...tide.ground, tide.between(level, level.map(([h]): Pt => [h, -4]), COL.salt, 0.2),
-      ...(open() ? [box(cur.X(wa), cur.Y(8), cur.X(wb) - cur.X(wa), cur.Y(-8) - cur.Y(8), orange, { opacity: 0.2 })] : []),
+      ...(found.has(which) ? [box(cur.X(wa), cur.Y(8), cur.X(wb) - cur.X(wa), cur.Y(-8) - cur.Y(8), orange, { opacity: 0.2 })] : []),
       ink(12, 114, 'Current, knots', { color: orange, ...EDGE }),
       cur.ground[0], box(cur.X(0), cur.Y(1), 338, cur.Y(-1) - cur.Y(1), orange, { opacity: 0.16 }), ...cur.ground.slice(1),
       ...highs.flatMap((x) => [
@@ -185,33 +194,33 @@ const currentFig = figure(['slack'], (ctx, t) => {
       ...ev.filter((e) => e.kind === 'slack').map((e) => cur.dot(e.hour, 0, INK.ink, 4)),
       ink(374, cur.Y(8) + 14, 'flood', { anchor: 'end', color: orange, ...EDGE }), ink(374, cur.Y(-8) - 6, 'ebb', { anchor: 'end', color: orange, ...EDGE }),
       rule(cur.X(now), tide.Y(15), cur.X(now), cur.Y(-8), INK.ink, 1.1), cur.dot(now, Math.max(-8, Math.min(8, u)), orange, 5.4),
-      ...(open() ? [ink(cur.X(wb) > 335 ? cur.X(wa) - 5 : cur.X(wb) + 5, cur.Y(-8) - (cur.X(wb) > 290 ? 21 : 6), `${Math.round((b - a) * 60)} min`, { anchor: cur.X(wb) > 335 ? 'end' : 'start', ...EDGE })] : []),
-      ink(12, 294, `${c.name}, Saturday: the current table (model)`),
+      ...(found.has(which) ? [ink(cur.X(wb) > 335 ? cur.X(wa) - 5 : cur.X(wb) + 5, cur.Y(-8) - (cur.X(wb) > 290 ? 21 : 6), `${Math.round((b - a) * 60)} min`, { anchor: cur.X(wb) > 335 ? 'end' : 'start', ...EDGE })] : []),
+      ink(12, 288, 'Slow water, under 1 knot', { color: orange }),
+      ...CHANNELS.flatMap((_, i) => {
+        const y = 294 + i * 15;
+        return [soft(36, y + 9, ['pass', 'inlet'][i], { anchor: 'end' }), box(40, y, 338, 10, '#ffffff', { opacity: 0.6 }),
+          ...(found.has(i) ? slow[i].map(([p, q]) => box(cur.X(p), y, cur.X(q) - cur.X(p), 10, orange)) : [soft(cur.X(now < 12 ? 17.8 : 6), y + 9, 'find a slack to fill this in', { anchor: 'middle' })])];
+      }),
+      rule(cur.X(now), 292, cur.X(now), 321, INK.ink, 1.1),
+      ink(12, 341, `${c.name}, Saturday: the current table (model)`),
       ...ev.flatMap((e, i) => {
-        const [x, y] = [i < half ? 12 : 206, 313 + (i % half) * 16];
+        const [x, y] = [i < half ? 12 : 206, 358 + (i % half) * 16];
         const slack = e.kind === 'slack';
         return [ink(x, y, clock(e.hour)), (slack ? ink : soft)(x + 44, y, slack ? 'slack' : `max ${e.kind} ${Math.abs(e.kn).toFixed(1)} knots`)];
       }),
     );
-    if (!open()) return;
+    const mins = Math.round((b - a) * 60);
     const dir = u >= 0 ? `Flood ${c.flood}` : `Ebb ${c.ebb}`;
     f.readout.textContent = `${clock(now)}. ${Math.abs(u) < 0.2 ? 'Slack: the current is turning.' : `${dir}, ${Math.abs(u).toFixed(1)} knots (${(Math.abs(u) * 0.514).toFixed(1)} m/s).`} `
-      + `Around the nearest slack the water runs under 1 knot from ${clock(a)} to ${clock(b)}, ${Math.round((b - a) * 60)} minutes.`;
-    if (Math.abs(u) < 0.5) found.add(which);
+      + (found.has(which)
+        ? `Around the nearest slack it runs under 1 knot from ${clock(a)} to ${clock(b)}, ${mins < 100 ? `${mins} minutes` : `${(mins / 60).toFixed(1)} hours`}. ${found.size === CHANNELS.length ? 'The faster current has the shorter slack.' : ''}`
+        : 'Move through the day to a moment when the current stops to turn.');
     if (found.size === CHANNELS.length) t.done();
   };
-  const chips = pick(CHANNELS.map((c) => `${c.name} (model)`), 0, (i) => { which = i; paint(); });
+  const chips = pick(CHANNELS.map((c) => c.name), 0, (i) => { which = i; paint(); });
   const s = slider('Time', 0, 24, 0.05, now, clock, (v) => { now = v; paint(); }, 'flow');
   const p = player(s, ctx, { seconds: 18 });
   f.controls.append(chips.node, p.node, s.node);
-  const open = guessFirst(t, f, {
-    ask: 'In a pass where the biggest tides run at 7 knots, for how long around each slack does the water run slower than 1 knot?',
-    options: ['Two hours or more', 'Under an hour', 'A minute or two'],
-    answer: 1,
-    sliders: [s],
-    buttons: chips.buttons,
-    after: () => paint(),
-  });
   paint();
   return f.node;
 });

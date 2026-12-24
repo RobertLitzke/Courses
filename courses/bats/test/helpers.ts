@@ -22,6 +22,12 @@ export function setSlider(node: HTMLElement, n: number, value: number): void {
   input.dispatchEvent(new Event('input'));
 }
 
+/** The same, and let go there. */
+export function settle(node: HTMLElement, n: number, value: number): void {
+  setSlider(node, n, value);
+  node.querySelectorAll('input[type=range]')[n].dispatchEvent(new Event('change', { bubbles: true }));
+}
+
 /** Click the button whose text is `text`. */
 export const click = (node: HTMLElement, text: string) => {
   const b = [...node.querySelectorAll('button')].find((x) => x.textContent?.trim() === text);

@@ -19,68 +19,73 @@
       "blocks": [
         {
           "type": "text",
-          "text": "**Agar** is a plant gel extracted from red seaweed.[^agar] Its long carbohydrate chains dissolve only at a boil, then twist around each other in pairs like strands of rope as the liquid cools below roughly 40 °C (104 °F), linking into a crisp mesh. Agar sets right on the kitchen counter in 30 to 40 minutes and stays solid all the way up to about 85 °C (185 °F), holding its shape even on a hot summer afternoon."
+          "text": "**Agar** is a plant gel extracted from red seaweed.[^agar] Its long carbohydrate chains dissolve only at a boil, then twist around each other in pairs like strands of rope as the liquid cools below roughly 40 °C (104 °F), linking into a crisp mesh. Agar sets right on the kitchen counter and stays solid all the way up to about 85 °C (185 °F), holding its shape even on a hot summer afternoon."
         },
         {
           "type": "text",
-          "text": "**Starch** thickens as it boils (lesson 19), then firms further as it cools and its loose chains line up and bond. A bowl of cornflour pudding or lemon pie filling typically needs two hours or more in the fridge. **Eggs** set with oven or hob heat between 62 and 85 °C (lesson 17), so a crème caramel is already solid when you pull it from the water bath, yet still needs hours to cool and firm cleanly for turning out."
+          "text": "**Starch** thickens as it boils (lesson 19), then firms further as it cools and its loose chains line up and bond. A bowl of cornflour pudding or lemon pie filling has to chill right through in the fridge. **Eggs** set with oven or hob heat between 62 and 85 °C (lesson 17), so a crème caramel is already solid when you pull it from the water bath, yet still has to cool to the middle before it is firm enough to turn out."
         },
         {
           "type": "text",
-          "text": "**Fat** sets purely by cooling, making dish size decisive. Cocoa butter in dark chocolate solidifies below roughly 30 °C (86 °F), so tiny pots of chocolate and cream firm up within an hour or two in the fridge.[^cocoa-butter] A tall baked cheesecake is a thick block of egg-set cheese and milkfat; by lesson 8's square law, heat escapes a thick mass slowly, which is why it demands a full night. Homemade ice cream needs churning while freezing, followed by hours in the freezer to harden."
+          "text": "**Fat** sets purely by cooling, making dish size decisive. Cocoa butter in dark chocolate solidifies below roughly 30 °C (86 °F), so even tiny pots of chocolate and cream need the fridge.[^cocoa-butter] A tall baked cheesecake is a thick block of egg-set cheese and milkfat; by lesson 8's square law, heat escapes a thick mass slowly. Homemade ice cream needs churning while freezing, followed by hours in the freezer to harden."
         },
         {
           "type": "interactive_diagram",
           "id": "scale-guess",
           "caption": "Rough time from the end of cooking until each dessert is set enough to serve. Times vary with the size of the dish.",
-          "task": "Guess the hidden bar",
+          "task": "Put them in order, then see the times",
           "goal": "guess",
           "options": {
-            "title": "Minutes until set (log scale)",
+            "title": "Time until set",
             "unit": "min",
-            "log": true,
             "items": [
               {
-                "label": "Mango pudding set with agar, small cups at room temperature",
+                "label": "Mango and agar, small cups on the counter",
                 "value": 40,
                 "color": "sweet",
-                "bold": true
+                "bold": true,
+                "says": "40 min"
               },
               {
                 "label": "Chocolate pots, small cups in the fridge",
                 "value": 120,
-                "color": "rich"
+                "color": "rich",
+                "says": "2 hours"
               },
               {
                 "label": "Cornflour pudding, a bowl in the fridge",
                 "value": 150,
-                "color": "starch"
+                "color": "starch",
+                "says": "2½ hours"
               },
               {
-                "label": "Crème caramel, chilled",
+                "label": "Crème caramel, chilled to turn out",
                 "value": 240,
-                "color": "warm"
+                "color": "warm",
+                "says": "4 hours"
               },
               {
-                "label": "Baked cheesecake, chilled",
+                "label": "Tall baked cheesecake, in the fridge",
                 "value": 480,
-                "color": "rich"
+                "color": "rich",
+                "says": "8 hours"
               }
             ],
             "guess": {
-              "item": 0,
-              "ask": "About how long does a mango pudding set with agar take, in small cups at room temperature?",
-              "options": [
-                5,
-                40,
-                240
-              ]
+              "order": "up",
+              "ask": "All five leave the stove or oven now. Which could you serve first, and which last?",
+              "ends": [
+                "ready first",
+                "ready last"
+              ],
+              "near": 1.65,
+              "why": "Agar sets at about 40 °C, still warm to the touch, so a small cup is soon there. The others must get cold, and a thicker dish takes longer. A crème caramel has to be cold right through to stand on its own."
             }
           }
         },
         {
           "type": "text",
-          "text": "With only an hour to spare, reach for agar: it needs no fridge at all. Portion size is your second lever. Small cups lose heat far faster than one big bowl, so tiny chocolate pots made at seven are ready for spoons by nine, whereas the same batch poured into a single deep dish would still be soupy."
+          "text": "With only an hour to spare, reach for agar: in small cups it sets in 30 to 40 minutes and needs no fridge at all. Cheesecake demands a full night. Portion size is your second lever. Small cups lose heat far faster than one big bowl, so tiny chocolate pots made at seven are ready for spoons by nine, whereas the same batch poured into a single deep dish would still be soupy."
         }
       ]
     },

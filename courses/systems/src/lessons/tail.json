@@ -20,13 +20,13 @@
         },
         {
           "type": "text",
-          "text": "Their starting point is a property of fan-out that is easy to state and hard to feel. The root cannot send the page until the last leaf has answered. A leaf that answers in about 8 ms almost every time is fine on its own; the trouble is the rare time it takes 1 second, because with 100 leaves per query, some leaf is almost always experiencing that delay. In lesson 8, we saw the same effect in a batch job, where one slow machine held up the end of every phase. Here it happens inside every request, in milliseconds."
+          "text": "Their starting point is a property of fan-out that is easy to state and hard to feel. The root cannot send the page until the last leaf has answered. A leaf that answers in about 8 ms almost every time is fine on its own; the trouble is the rare time it is held up, because every other leaf's answer then waits with the root. In lesson 8, we saw the same effect in a batch job, where one slow machine held up the end of every phase. Here it happens inside every request, in milliseconds."
         },
         {
           "type": "interactive_diagram",
           "id": "tail-fan",
           "caption": "A root waits for every leaf before it answers. Each leaf usually answers in about 8 ms, and with the probability set on the second slider it is delayed for 150 ms or more. Queries play one at a time in slow motion; the model's numbers are round, not Google's.",
-          "task": "Make your guess, then change the number of leaves and the chance a leaf is slow.",
+          "task": "Watch a few queries and say how often one is held up, then change the number of leaves and the chance a leaf is slow.",
           "goal": "guess"
         }
       ]
