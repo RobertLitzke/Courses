@@ -34,7 +34,7 @@ export function flowsStill(): { node: HTMLElement } {
   for (const f of FLOWS) s.append(route(MAP, f.path, f.color, f.width, { arrow: true, plain: f.color === COL.enslaved }));
   const badge = (x: number, y: number, n: number, color: string) => [svg('circle', { cx: x, cy: y, r: 8.4, fill: '#ffffff', stroke: LOOK.deep(color), 'stroke-width': 1.8 }), LOOK.ink(x, y + 4.4, String(n), { anchor: 'middle', color: LOOK.deep(color) })];
   s.append(place(MAP, [-0.1, 51.5], 'London', { dx: 7, dy: -3 }), place(MAP, [72.8, 19], 'India', { dx: -2, dy: -12, anchor: 'middle' }));
-  for (const [p, text] of [[[3, 14], 'West Africa'], [[-73, 40.5], 'Americas'], [[30, -4], 'East Africa']] as const) {
+  for (const [p, text] of [[[15, 15], 'West Africa'], [[-73, 40.5], 'Americas'], [[21, -9], 'East Africa']] as const) {
     const [x, y] = MAP.xy(p);
     s.append(LOOK.ink(x, y, text, { anchor: 'middle', edge: LAND }));
   }

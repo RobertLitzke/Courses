@@ -60,7 +60,9 @@ export const expansionFigure = figure(['centre'], (_ctx, t) => {
       patch.push(svg('circle', { cx: bx, cy: by, r: 2, fill: INKS.pale, opacity: 0.6 }));
       if (go > 15) patch.push(arrow(bx, by, ax - ((ax - bx) / go) * 9, ay - ((ay - by) / go) * 9, INKS.pale, 1.1));
       patch.push(galaxy(ax, ay, 8, '#c9d4ff', 0.55, (i * 47) % 180));
-      if (at >= 0) patch.push(LOOK.cream(ax + 9, ay - 6, 'ABC'[at], { edge: LOOK.dusk[0] }));
+      // Its letter, on whichever side has room; none once it has gone out of the window.
+      const right = ax + 22 < px0 + pw;
+      if (at >= 0 && ax > px0 && ax < px0 + pw) patch.push(LOOK.cream(ax + (right ? 9 : -9), ay - 6, 'ABC'[at], { edge: LOOK.dusk[0], anchor: right ? 'start' : 'end' }));
       const d = Math.hypot(x - hx0, y - hy0);
       far.push([d, d * (stretch - 1)]);
     }

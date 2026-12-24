@@ -50,7 +50,7 @@ export const seedLayerFigure = figure(['hole'], (ctx, t) => {
     const node = heap(x, BASE, 24 + rng() * 9, 15 + rng() * 3, 3 + (i % 5));
     return { x, node };
   });
-  const veil = blend([0, TOP, 0, BASE], [[0, '#ffffff', 0.55], [1, '#a9b9e4', 0.5]]);
+  const veil = blend([0, TOP, 0, BASE], [[0, '#ffffff', 0.55], [1, '#a9b9e4', 0.5]], true);
   const silk = svg('g', { opacity: 0 }, veil.node, svg('rect', { x: X0 - 12, y: TOP + 6, width: X1 - X0 + 24, height: BASE - TOP - 8, rx: 14, fill: veil.fill }),
     ...Array.from({ length: 17 }, (_, i) => svg('path', { d: `M${X0 - 4 + i * 9},${TOP + 12}q10,8 6,${BASE - TOP - 22}`, fill: 'none', stroke: '#ffffff', 'stroke-width': 1.4, opacity: 0.8 })));
   const flakes = Array.from({ length: 44 }, () => ({ x: X0 + 4 + rng() * (X1 - X0 - 8), s: rng(), node: flake(0, 0, 1, LOOK.deep(COL.ice), 0.34) }));
@@ -58,7 +58,7 @@ export const seedLayerFigure = figure(['hole'], (ctx, t) => {
   const pellets = Array.from({ length: 12 }, (_, i) => ({ x: X0 + 4 + i * 12, node: svg('rect', { width: 4, height: 4, fill: '#ffffff', stroke: INK.ink, 'stroke-width': 0.8 }) }));
   const plane = airplane();
   const live = svg('g');
-  const dark = blend([0, 214, 0, H], [[0, '#3a3064'], [1, '#2a2350']]);
+  const dark = blend([0, 214, 0, H], [[0, '#3a3064'], [1, '#2a2350']], true);
   f.svg.append(
     bands(W, GROUND), svg('rect', { x: 0, y: GROUND, width: W, height: 12, fill: '#6f5f93' }), dark.node, svg('rect', { x: 0, y: GROUND + 10, width: W, height: H - GROUND - 10, fill: dark.fill }),
     line(X0, 48, X1, 48, INK.ink, 1.2, { 'stroke-dasharray': '4 4' }), line(X0, 43, X0, 53, INK.ink, 1.2), line(X1, 43, X1, 53, INK.ink, 1.2),

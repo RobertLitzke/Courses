@@ -87,12 +87,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The square law cuts both ways. A hoverfly on a flower half a metre away, framed at 140 mm in macro mode, is so close that the band of sharpness is a couple of centimetres deep even on the P950, and wide open it is less than the insect's own depth: its eyes sharp and its wings already soft. Here the aperture matters. The P950 also has a macro mode that lets the wide end of the zoom focus a centimetre from the front of the lens, where the band is thinner than a sheet of card."
+          "text": "The square law cuts both ways. A bumblebee at a flower half a metre away, framed at 140 mm in macro mode, is so close that the band of sharpness is a couple of centimetres deep even on the P950, and wide open it is less than the bee's own depth from wingtip to wingtip: its body sharp and its wingtips already soft. Here the aperture matters. The P950 also has a macro mode that lets the wide end of the zoom focus a centimetre from the front of the lens, where the band is thinner than a sheet of card."
         },
         {
           "type": "interactive_diagram",
           "id": "closeUp",
-          "caption": "A hoverfly half a metre away, at 140 mm",
+          "caption": "A bumblebee half a metre away, at 140 mm",
           "task": "Get the whole insect inside the sharp band, front to back",
           "goal": "whole-subject",
           "options": {
@@ -199,7 +199,7 @@
                 "why": "The Airy disc is about 2.4 times the wavelength times the f-number: around 11 thousandths of a millimetre at f/8. The P950's pixels are 1.34 thousandths of a millimetre, so the disc spans about eight of them."
               },
               {
-                "question": "A hoverfly half a metre away is sharp at the eyes but soft at the wings. What is the most direct fix?",
+                "question": "A bumblebee half a metre away is sharp at the eyes but soft at the wings. What is the most direct fix?",
                 "options": [
                   "Narrow the aperture",
                   "Raise the ISO",

@@ -226,7 +226,7 @@ export const FIGS = {
   'zanzibar-enemy': figure(['token'], (ctx, t) => {
     let zookie = false;
     const s = seqFigure(ctx, {
-      h: 360, lines: 5, seconds: 10,
+      h: 360, lines: 5,
       script: () => enemyScript(zookie),
       onTime: (now) => {
         if (t.goal === 'token' && zookie && now >= 80) t.done();

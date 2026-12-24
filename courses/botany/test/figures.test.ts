@@ -17,7 +17,7 @@ import { stoma } from '../src/figures/stomata';
 import { day } from '../src/figures/cam';
 import { girdled, munch } from '../src/figures/phloem';
 import { pot } from '../src/figures/peas';
-import { trade, tracer } from '../src/figures/pale';
+import { readings, trade, tracer } from '../src/figures/pale';
 import { divergence, inkDots, shoot } from '../src/figures/spiral';
 import { bend, sideways } from '../src/figures/bending';
 import { field, sprayed } from '../src/figures/foolish';
@@ -221,7 +221,9 @@ describe('figures', () => {
   it('lesson 11: a fungus pays most in poor soil, and the tracer reaches pinesap unless the threads are cut', async () => {
     expect(trade(0.2).partnered).toBeGreaterThan(trade(0.2).alone * 3);
     expect(trade(0.9).share).toBeLessThan(trade(0.2).share / 5);
-    expect(tracer(14, false)[14].pinesap).toBeGreaterThan(0.1);
+    expect(tracer(14, false)[14].pinesap).toBeGreaterThan(0.01);
+    expect(tracer(14, false)[14].pinesap).toBeLessThan(0.1);
+    expect(readings(14, false).pinesap).toBe(1);
     expect(tracer(14, true)[14].pinesap).toBe(0);
     const tr = FIGURES.trade(context(), 'trade');
     setSlider(tr.node, 0, 0.1);

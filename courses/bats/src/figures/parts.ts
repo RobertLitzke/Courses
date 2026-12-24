@@ -120,5 +120,23 @@ export const mothTop = (x: number, y: number, k = 1, dusk = false): SVGElement =
     svg('ellipse', { cx: 0, cy: 0, rx: 2.3, ry: 6, fill: dusk ? '#fff0cc' : COL.bat }));
 };
 
+/**
+ * Draws `children` in `g` as `redraw` does, but keeps the elements already
+ * there and changes only what differs: for a picture drawn again every frame.
+ */
+export function redrawInPlace(g: Element, ...children: (Element | null)[]): void {
+  const next = children.filter((c): c is Element => c !== null);
+  next.forEach((to, i) => {
+    const from = g.children[i];
+    if (!from) { g.append(to); return; }
+    if (from.tagName !== to.tagName || (!to.children.length !== !from.children.length)) { from.replaceWith(to); return; }
+    for (const a of [...from.attributes]) if (!to.hasAttribute(a.name)) from.removeAttribute(a.name);
+    for (const a of [...to.attributes]) if (from.getAttribute(a.name) !== a.value) from.setAttribute(a.name, a.value);
+    if (to.children.length) redrawInPlace(from, ...to.children);
+    else if (from.textContent !== to.textContent) from.textContent = to.textContent;
+  });
+  while (g.children.length > next.length) g.lastElementChild!.remove();
+}
+
 /** A tick for something done, a ring for something still to do. */
 export const tick = (done: boolean): string => (done ? '✓' : '○');

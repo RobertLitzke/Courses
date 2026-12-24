@@ -40,7 +40,7 @@ export const bowlStill = () => {
   // Section through the town on 30 May 1948, north to the right.
   const [gy, high] = [326, 272];
   s.svg.append(
-    ink(12, 226, 'Cut south to north, 30 May 1948', { as: 'title' }),
+    ink(12, 226, 'Cut south to north, before the break', { as: 'title' }),
     patch([[282, high], [W, high], [W, gy + 20], [310, gy + 20], [304, gy]], COL.water, 0.4), patch([[296, high + 24], [W, high + 24], [W, gy + 20], [310, gy + 20], [304, gy]], COL.water, 0.2),
     patch([[0, gy], [310, gy], [314, gy + 20], [W, gy + 20], [W, 372], [0, 372]], '#cfd8c6'), hachures((x) => (x < 310 ? gy : gy + 20), 4, 396, { every: 7 }), run([[0, gy], [310, gy], [314, gy + 20], [W, gy + 20]], INK.ink, 1.3),
     patch([[248, gy], [268, 258], [284, 258], [306, gy]], COL.works, 1, { stroke: '#ffffff', 'stroke-width': 1 }),

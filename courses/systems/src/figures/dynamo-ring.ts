@@ -184,7 +184,7 @@ const ringFigure = figure(['even'], (_ctx, t) => {
     });
     redraw(g, ...parts);
     f.readout.textContent = `${now.ring.nodes.length} servers, ${vnodes} point${vnodes === 1 ? '' : 's'} each: the busiest holds ${top.toFixed(2)} times its fair share. `
-      + (gone ? `C's keys went to ${heirs(servers, vnodes, 'C').size} other server${heirs(servers, vnodes, 'C').size === 1 ? '' : 's'}, in amber.` : 'A server owns the stretch of road behind each of its points.');
+      + (gone ? `C's keys went to ${heirs(servers, vnodes, 'C').size} other server${heirs(servers, vnodes, 'C').size === 1 ? '' : 's'}, in amber.` : 'A server owns the stretch of the ring that ends at each of its points.');
     if (t.goal === 'even' && top <= 1.3 && now.ring.nodes.length >= 5) t.done();
   };
   const turn = glide((v) => { k = v; art.paint(); }, 0.5);

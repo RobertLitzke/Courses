@@ -44,8 +44,9 @@ export function stormSky(hours: number): Sky {
   const h = hours;
   if (h < -36) return { genus: 'clear', baseM: 0, topM: 0, rain: 'none' };
   if (h < -24) return { genus: 'cirrus', baseM: warmSurfaceM(h), topM: warmSurfaceM(h) + 1200, rain: 'none' };
-  if (h < -14) return { genus: 'cirrostratus', baseM: warmSurfaceM(h), topM: Math.max(9500, warmSurfaceM(h) + 1500), rain: 'none' };
-  if (h < -6) return { genus: 'altostratus', baseM: warmSurfaceM(h), topM: 8000, rain: 'none' };
+  if (h < -18) return { genus: 'cirrostratus', baseM: warmSurfaceM(h), topM: Math.max(9500, warmSurfaceM(h) + 1500), rain: 'none' };
+  // Steady rain falls for 300 km ahead of the front: 10 hours at 30 km/h.
+  if (h <= -10) return { genus: 'altostratus', baseM: warmSurfaceM(h), topM: 8000, rain: 'none' };
   if (h < 0) return { genus: 'nimbostratus', baseM: Math.max(700, warmSurfaceM(h)), topM: 8000, rain: 'steady' };
   if (h < WARM_SECTOR_H - 1.5) return { genus: 'stratocumulus', baseM: 900, topM: 1800, rain: 'none' };
   if (h < WARM_SECTOR_H + 1) return { genus: 'cumulonimbus', baseM: 1000, topM: 10500, rain: 'showers' };
@@ -93,7 +94,7 @@ export function stormWeather(hours: number): Weather {
     windKmh = lerp(8, 25, k);
     tempC = lerp(9, 10, k);
     // Rain falling into the cold air raises its dew point.
-    dewC = h > -6 ? lerp(5, 9, (h + 6) / 6) : lerp(2, 5, k);
+    dewC = h > -10 ? lerp(5, 9, (h + 10) / 10) : lerp(2, 5, k);
   } else if (h < WARM_SECTOR_H) {
     windFrom = lerp(190, 220, h / WARM_SECTOR_H);
     windKmh = 20;

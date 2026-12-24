@@ -151,14 +151,14 @@ export const growerStill = () => {
     [[0, 25], [0.14, 18], [1, 18]],
   ];
   const lines = heat.map((pts, i) => pts.map(([k, t]) => `${(x0 + (i + k) * w).toFixed(1)},${Y(t).toFixed(1)}`).join('L'));
-  const who = [['bacteria and', 'actinomycetes'], ['Mycothermus'], ['Agaricus', 'threads'], ['Agaricus', 'mushrooms']];
+  const who = [['bacteria'], ['Mycothermus'], ['Agaricus', 'threads'], ['Agaricus', 'mushrooms']];
   s.svg.append(
     ...[0, 20, 40, 60, 80].flatMap((t) => [svg('path', { d: `M${x0},${Y(t)}H${x0 + 4 * w}`, stroke: LOOK.color.cream, 'stroke-width': t ? 0.8 : 1.4, opacity: t ? 0.2 : 0.9 }), pale(x0 - 5, Y(t) + 4, t === 80 ? '80 °C' : `${t}`, { anchor: 'end' })]),
     ...PHASES.flatMap((p, i) => [
       svg('path', { d: `M${lines[i]}L${x0 + (i + 1) * w},${Y(0)}L${x0 + i * w},${Y(0)}Z`, fill: p.col, opacity: 0.35 }),
       svg('path', { d: `M${lines[i]}`, fill: 'none', stroke: p.col, 'stroke-width': 3.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }),
       cream(x0 + (i + 0.5) * w, 16, p.name, { anchor: 'middle', color: p.col }),
-      ...who[i].map((l, k) => pale(x0 + (i + 0.5) * w, (i < 2 ? 98 + (i ? 6 : 0) : 86) + k * 14, l, { anchor: 'middle', color: LOOK.color.cream })),
+      ...who[i].map((l, k) => pale(x0 + (i + 0.5) * w, (i < 2 ? 130 : 86) + k * 14, l, { anchor: 'middle', color: LOOK.color.cream })),
       ...(i ? [svg('path', { d: `M${x0 + i * w},24V${Y(0)}`, stroke: LOOK.color.cream, 'stroke-width': 0.9, 'stroke-dasharray': '3 4', opacity: 0.6 })] : []),
     ]),
     ...PHASES.flatMap((p, i) => {

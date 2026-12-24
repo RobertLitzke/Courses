@@ -74,7 +74,7 @@ export const meltedFigure = figure(['kelp'], (_ctx, t) => {
     redraw(g,
       ...a.ground,
       ...(o.warm ? [block(a.X(2014), 30, a.X(2017) - a.X(2014), 168, COL.heat, { opacity: 0.13 }), soft(a.X(2015.5), 130, 'warm sea', { anchor: 'middle', color: deep(COL.heat) })] : []),
-      ...(wasted || o.warm ? [a.curve(at(kept.kelp), COL.plant, 1.2, '3 3')] : []),
+      ...(wasted || o.warm ? [a.curve(at(kept.kelp), COL.plant, 1.2, '3 3')] : [ink(a.X(2016), a.Y(38), 'if no stars had died', { anchor: 'middle', edge: LOOK.paper[0] })]),
       ...a.ridge(at(run.kelp), COL.plant, { fill: 0.42 }),
       a.curve(at(run.urchins), URCHIN),
       a.curve(at(run.mussels), COL.rival, 2, '6 3'),

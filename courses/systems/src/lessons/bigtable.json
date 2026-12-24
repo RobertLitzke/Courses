@@ -125,7 +125,7 @@
         {
           "type": "interactive_diagram",
           "id": "bigtable-hotspot",
-          "caption": "Sensor readings written to four tablet servers, each holding a quarter of the row range. Pick a row-key design (time first, sensor then time, or a random prefix) and watch where the writes go; the text box says what two queries cost under each: \"this sensor's last day\" and \"every sensor's last minute\". Requests move in slow motion.",
+          "caption": "Sensor readings written to four tablet servers, each holding a quarter of the row range. Pick a row-key design (time first, sensor then time, or a random prefix) and watch where the writes go; the text box says what two queries cost under each: \"this sensor's last day\" and \"every sensor's last minute\". Requests move in slow motion, and their rate is made up for the drawing.",
           "task": "Find a row key that spreads the writes.",
           "goal": "spread"
         },

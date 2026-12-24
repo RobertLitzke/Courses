@@ -127,7 +127,7 @@ export const houseFigure = figure(['warm'], (_ctx, t) => {
       ...(sunny ? [svg('rect', { x: A.X(6), y: A.Y(10) - 6, width: A.X(Math.min(23, 6 + sunHours)) - A.X(6), height: 6, fill: '#f2a93b' })] : []),
       A.curve(air.map((v, h) => [h, v] as const), LOOK.color.soft, 1.8, '5 4'),
       A.curve(temps.map((v, h) => [h, v] as const), COL.heat, 3),
-      LOOK.ink(A.X(0) + 5, A.Y(COMFORT.lo) - 5, 'mothers, pups', { color: LOOK.deep(COL.good), edge: LOOK.paper[0] }),
+      LOOK.ink(A.X(0) + 5, A.Y(COMFORT.hi) + 14, 'mothers, pups', { color: LOOK.deep(COL.good), edge: LOOK.paper[0] }),
       LOOK.ink(A.X(0) + 5, A.Y(COMFORT.tooHot) - 6, 'too hot', { color: bad }),
       ...key(200, 250, [{ text: 'inside', color: heat }, { text: `air`, color: LOOK.color.soft, as: 'dash' }, { text: 'sun', color: '#f2a93b', as: 'box' }]),
     );

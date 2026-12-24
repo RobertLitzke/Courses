@@ -174,7 +174,7 @@ export const delayFigure = figure(['overshoot'], (_ctx, t) => {
         rule(ax.X(cross), ax.Y(height) - 9, ax.X(cross), ax.Y(100), LOOK.color.ink, 1.2, '3 3'),
         rule(ax.X(crest), ax.Y(height) - 9, ax.X(crest), ax.Y(height), LOOK.color.ink, 1.2, '3 3'),
         rule(ax.X(cross), ax.Y(height) - 9, ax.X(crest), ax.Y(height) - 9, LOOK.color.ink, 2.4),
-        ink(ax.X(crest) + 8, ax.Y(height) - 5, `grows ${lag.toFixed(1)} years too long, to ${Math.round(peak)}`, { edge: LOOK.paper[0] }),
+        ink(ax.X(crest) + 8, ax.Y(height) - 5, `${lag.toFixed(1)} years late, to ${Math.round(peak)}`, { edge: LOOK.paper[0] }),
       ] : []),
     );
     f.readout.textContent = lag === 0

@@ -101,7 +101,7 @@ export const curtainFigure = figure(['bloom'], (ctx, t) => {
     const bloomed = a.map((v) => v > 20);
     f.readout.textContent = weeks < 1
       ? 'Early summer. Both basins are clear. Play the summer, or change what goes into each side.'
-      : `Week ${Math.round(weeks)}. ${bloomed[0] && bloomed[1] ? 'Both basins have bloomed: each got phosphorus.' : bloomed[0] || bloomed[1] ? `Only the ${bloomed[0] ? 'south-west' : 'north-east'} basin has bloomed, the side with phosphorus. Carbon and nitrogen made no difference to the other.` : 'Neither basin blooms: without phosphorus, extra carbon and nitrogen do nothing.'}${feeds.some((fd, i) => fd.phosphorus && !fd.nitrogen && a[i] > 15) ? ' Blue-green algae are fixing the missing nitrogen from the air.' : ''}`;
+      : `Week ${Math.round(weeks)}. ${bloomed[0] && bloomed[1] ? 'Both basins have bloomed: each got phosphorus.' : bloomed[0] || bloomed[1] ? `Only the ${bloomed[0] ? 'south-west' : 'north-east'} basin has bloomed${feeds[bloomed[0] ? 1 : 0].phosphorus ? ' so far. The other has phosphorus too, but is still short of nitrogen.' : ', the side with phosphorus. Carbon and nitrogen made no difference to the other.'}` : 'Neither basin blooms: without phosphorus, extra carbon and nitrogen do nothing.'}${feeds.some((fd, i) => fd.phosphorus && !fd.nitrogen && a[i] > 15) ? ' Blue-green algae are fixing the missing nitrogen from the air.' : ''}`;
     if (weeks >= 6 && bloomed[0] !== bloomed[1]) t.done();
   };
   const ws = slider('Weeks of summer', 0, 10, 0.1, 0, (v) => `${Math.round(v)}`, (v) => { weeks = v; paint(); }, 'plant');

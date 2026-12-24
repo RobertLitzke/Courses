@@ -92,7 +92,7 @@ export const dropsFigure = figure(['rain'], (ctx, t) => {
     f.readout.textContent = net <= 0
       ? `A ${size} ${kindOf(mm)} falls ${speed(fall)} a second through the air, but the air is rising faster, so it is carried up and stays in the cloud, where it can go on growing.`
       : lands
-        ? `A ${size} ${kindOf(mm)} falls ${speed(fall)} a second, faster than the updraft, and is big enough to cross a kilometer of ${air} air: it reaches the ground${mm < 0.5 ? ' as drizzle' : ' as rain'}.`
+        ? `A ${size} ${kindOf(mm)} falls ${speed(fall)} a second${up >= 0.02 ? ', faster than the updraft,' : ''} and is big enough to cross a kilometer of ${air} air: it reaches the ground${mm < 0.5 ? ' as drizzle' : ' as rain'}.`
         : `A ${size} ${kindOf(mm)} falls ${speed(fall)} a second and drops out of the base, but in ${air} air it evaporates after ${lastsM < 0.1 ? 'a few centimeters' : lastsM < 1 ? 'less than a meter' : `about ${height(lastsM, units)}`}${mm >= 0.2 ? ': a gray streak hanging under the cloud that never reaches the ground' : ''}.`;
     show(rOf(mm));
     if (t.goal === 'rain' && lands) t.done();

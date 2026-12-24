@@ -215,7 +215,7 @@ export const kitchenTimelineFigure = figure<{ mode?: 'dinner' | 'prep' }>(['dinn
     const named = order.map((i) => ds[i].name.toLowerCase()).join(', then ');
     if (picking.length) f.readout.textContent = `Tap the dishes in the order to start them: ${picking.map((i) => ds[i].name.toLowerCase()).join(', ')} so far.`;
     else if (on) f.readout.textContent = `Started ${named}, everything is ready at ${sayMin(plan.end)}, as early as any order gets. The longest dish went first, and the hands-on work for the rest fitted into its cooking time.`;
-    else if (!prepMode && !readyBase && plan.end <= bestWithout) f.readout.textContent = `${sayMin(plan.end)} is the best this order can do with the curry's ${DINNER[0].prep} minutes of chopping and frying onion, ginger and garlic. A batch of onion masala ready in the freezer cuts that to ${READY_PREP}.`;
+    else if (!prepMode && !readyBase && plan.end <= bestWithout) f.readout.textContent = `${sayMin(plan.end)} is the best any order can do with the curry's ${DINNER[0].prep} minutes of chopping and frying onion, ginger and garlic. A batch of onion masala ready in the freezer cuts that to ${READY_PREP}.`;
     else f.readout.textContent = `Started ${named}, everything is ready at ${sayMin(plan.end)}. Your hands are busy for ${busy} minutes of that; the rest is waiting for something that started too late.`;
     if (opened && on) t.done();
   };
@@ -259,7 +259,8 @@ export const kitchenTimelineFigure = figure<{ mode?: 'dinner' | 'prep' }>(['dinn
     answer: 1,
     sliders: [],
     hidden: prepMode ? [pick] : [pick, toggleRow],
-    after: () => change(() => { opened = true; }),
+    // It opens on the plan the question asked about, so the answer is what the reader sees.
+    after: () => change(() => { opened = true; if (!prepMode) order = [1, 0, 2]; }),
   });
   return f.node;
 });

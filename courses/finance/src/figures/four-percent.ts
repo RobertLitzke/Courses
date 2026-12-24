@@ -172,9 +172,10 @@ export const gridStill = () => {
       const v = cells[i][j];
       const [x, y] = [x0 + j * cw, y0 + i * ch];
       parts.push(svg('rect', { x, y, width: cw, height: ch, fill: '#ffffff', opacity: 0.45 }));
-      if (v < 1) parts.push(engrave(x, y, cw, ch, COL.bad, 1 - v, 0.9));
+      // Under the number, never through it: one fine line across a number reads as crossed out.
+      if (v < 1) parts.push(engrave(x, y + 18, cw, ch - 18, COL.bad, 1 - v, 0.9));
       parts.push(svg('rect', { x, y, width: cw, height: ch, fill: 'none', stroke: INK, 'stroke-width': 0.8 }));
-      parts.push(ink(x + cw / 2, y + ch / 2 + 4.5, `${Math.round(v * 100)}%`, { anchor: 'middle', edge: LOOK.paper[0] }));
+      parts.push(ink(x + cw / 2, y + 14, `${Math.round(v * 100)}%`, { anchor: 'middle' }));
     });
   });
   parts.push(soft(12, 244, 'Red lines: the closer they stand, the more starts ran out'));

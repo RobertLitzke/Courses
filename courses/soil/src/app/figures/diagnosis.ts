@@ -24,7 +24,7 @@ const DEEPEST = Math.max(...START.map(function deep(id: string): number {
 /** For: following a symptom through field tests to its cause and what to do first. Every answer is a stop on the trail, with the causes it leaves. */
 
 export const detectiveFigure = figure(['solve'], (_ctx, t) => {
-  const row = 31;
+  const row = 34;
   const H = 46 + (DEEPEST - 1) * row;
   const f = LOOK.frame(400, H, 4);
   const trail = svg('g');
@@ -83,7 +83,7 @@ export const detectiveFigure = figure(['solve'], (_ctx, t) => {
 
   const finding = (s: Finding) => {
     drawTrail(true);
-    f.readout.textContent = `Likely cause: ${s.cause.toLowerCase()}. ${s.why}`;
+    f.readout.textContent = `Likely cause: ${s.cause[0].toLowerCase()}${s.cause.slice(1)}. ${s.why}`;
     body.replaceChildren(
       el('p.key-title', {}, 'Recommended first steps'),
       el('ol.steps', {}, s.fix.map((x) => el('li', {}, x))),

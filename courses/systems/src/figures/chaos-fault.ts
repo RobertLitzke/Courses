@@ -178,10 +178,10 @@ function faultFigure(ctx: FigureContext, t: Task) {
   const paint = (dt = 0) => {
     target = steady(o, o.breaker && br.state === 'open');
     // Ease toward the steady state, so the pool visibly fills and drains.
-    const a = 0.15;
+    const a = dt ? 1 - Math.exp(-dt / 0.1) : 0.15;
     const to = (k: 'threads' | 'bulk' | 'play' | 'full' | 'degraded' | 'failed' | 'callsB') => shown[k] + (target[k] - shown[k]) * a;
     shown = { ...target, threads: to('threads'), bulk: to('bulk'), play: to('play'), full: to('full'), degraded: to('degraded'), failed: to('failed'), callsB: to('callsB') };
-    wing += ((o.bulkhead ? 1 : 0) - wing) * (dt ? 0.2 : 1);
+    wing += ((o.bulkhead ? 1 : 0) - wing) * (dt ? 1 - Math.exp(-dt / 0.075) : 1);
     label();
     if (dt) drive(dt);
     art.paint();

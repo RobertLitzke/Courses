@@ -158,10 +158,12 @@ export function slack(c: Ctx, x: number, y: number, dir: 'Z' | 'S', plied: boole
     ];
     const end = join + long;
     const [a, b] = [leg(-1), leg(1)];
-    yarn(c, [a], 6.5, mixDown(WOOL));
+    yarn(c, [a], 6.5, WOOL, { twist: lean });
     yarn(c, [b], 6.5, WOOL, { twist: lean });
-    // Every other half turn the first leg comes over the second.
-    for (let k = 1; k < turns; k += 2) yarn(c, [a.slice(13 + Math.round((k * 40) / turns), 13 + Math.round(((k + 1) * 40) / turns))], 6.5, WOOL, { twist: lean, cap: 'butt' });
+    // The legs trade places at every half turn. The yarn untwists by winding on itself the other way,
+    // so at each crossing the leg on top is the one that runs like the middle of the other letter.
+    const at = (k: number) => 13 + Math.round((Math.min(k, turns) * 40) / turns) - 1;
+    for (let k = 1; k < turns; k++) yarn(c, [((k % 2 === 1) === (dir === 'Z') ? a : b).slice(at(k - 0.45), at(k + 0.45) + 1)], 6.5, WOOL, { twist: lean, cap: 'butt' });
     yarn(c, [Array.from({ length: 25 }, (_, i): Pt => { const q = (i / 24) * 2 * Math.PI; return [x + 7.5 * Math.sin(q), end + 8.5 - 8.5 * Math.cos(q)]; })], 6.5, WOOL, { twist: lean });
   }
   for (const s of [-1, 1]) {
@@ -171,4 +173,3 @@ export function slack(c: Ctx, x: number, y: number, dir: 'Z' | 'S', plied: boole
     c.beginPath(); c.arc(x + s * half - 1.4, y - 2.4, 2.6, 0, 7); c.fill();
   }
 }
-const mixDown = (hex: string) => `#${[1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.8).toString(16).padStart(2, '0')).join('')}`;

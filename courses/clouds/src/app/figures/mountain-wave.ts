@@ -156,7 +156,7 @@ export const waveFigure = figure(['lens'], (ctx, t) => {
   }
 
   const live = svg('g');
-  art.svg.append(words(12, H - 9, 'the wind', { color: '#ffffff' }), words(388, H - 9, 'not to scale', { as: 'note', anchor: 'end' }), live);
+  art.svg.append(words(12, H - 9, 'arrows: the wind', { color: '#ffffff' }), words(388, H - 9, 'not to scale', { as: 'note', anchor: 'end' }), live);
   const paint = () => {
     const level = dewLevel(moist);
     const on = hasLens(speed, moist);

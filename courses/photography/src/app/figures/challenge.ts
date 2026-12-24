@@ -54,6 +54,9 @@ export interface ChallengeOptions extends Options {
 
 const STAGES: Record<string, Stage> = { perched: PERCHED, moonrise: MOONRISE, bramble: BRAMBLE, meadow: MEADOW };
 
+/** The settings, with the ISO and its number kept on one line. */
+const line = (shot: Parameters<typeof settingsLine>[0]) => settingsLine(shot).replace('ISO ', 'ISO\u00a0');
+
 /** Canvas size of one panel: the sensor's proportions. */
 const W = 560;
 const H = Math.round((W * P950.sensor.h) / P950.sensor.w);
@@ -92,7 +95,7 @@ export const challengeDiagram = Object.assign(function challengeDiagram(_ctx: Fi
         const n = Math.max(c.p.aperture ?? widestAperture(P950, focal), widestAperture(P950, focal));
         const placed = place(stepAside({ ...stage, planes }, c.p.step ?? 0, stand), { focal, n, stand, focusAt: stand * (c.p.focusRatio ?? 1), behind: c.p.behind });
         stageRenderer(c.canvas).draw(placed, pictures);
-        c.settings.textContent = settingsLine(shoot({ subjectAt: stand, near: stand, far: null, ev: 12 }, { ...c.p, aperture: n, focusAt: stand }));
+        c.settings.textContent = line(shoot({ subjectAt: stand, near: stand, far: null, ev: 12 }, { ...c.p, aperture: n, focusAt: stand }));
       }
     }));
   } else {
@@ -108,7 +111,7 @@ export const challengeDiagram = Object.assign(function challengeDiagram(_ctx: Fi
         const gain = 2 ** (c.p.stops ?? 0);
         develop(c.canvas, loaded, { ...shot.render, exposure: shot.render.exposure * (c.p.raw ? 1 : gain) });
         if (c.p.raw) easeHighlights(c.canvas, gain);
-        c.settings.textContent = settingsLine(shot);
+        c.settings.textContent = line(shot);
       }));
     }
     const credits = [...used].map((id) => PHOTOS.find((p) => p.id === id)!).map((p) => { const c = el('p.challenge-credit', {}, credit(p)); c.style.cssText = 'margin-top:6px;font-size:0.72rem'; return c; });

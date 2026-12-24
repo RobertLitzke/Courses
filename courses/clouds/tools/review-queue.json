@@ -25,7 +25,7 @@
   {
     "lesson": "front",
     "added": "2026-12-23",
-    "what": "Two figure captions changed for the redrawn figures (twoFronts and stormRadar).",
-    "notes": "twoFronts now draws both fronts to one scale across as well as up: about 300 km of rain ahead of the warm front, 50 km at the cold front, heights stretched about 28 times. No other facts changed."
+    "what": "Two figure captions changed for the redrawn figures (twoFronts, stormRadar and occlusion).",
+    "notes": "twoFronts now draws both fronts to one scale across as well as up: about 300 km of rain ahead of the warm front, 50 km at the cold front, heights stretched about 28 times. The passing storm (frontPass) now rains for the same 300 km, 10 hours ahead of the warm front, where it was 6. No other facts changed."
   }
 ]

@@ -20,7 +20,7 @@ export const GROUND = 168;
 export const ROWS = [226, 256] as const;
 const STRIP = 200;
 /** Units a second for a sound in the drawing. */
-const SOUND = 150;
+const SOUND = 280;
 
 export interface Ring { /** How far off the bat was, meters, when it called. */ from: number; born: number }
 export interface Burst { at: number; a1: number; a2: number }

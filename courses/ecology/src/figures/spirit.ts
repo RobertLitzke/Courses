@@ -79,7 +79,7 @@ export const spiritFigure = figure(['clear'], (ctx, t) => {
     const when = run.oxygen.findIndex((v, i) => i > 6 && v >= FISH);
     f.readout.textContent = m < 2
       ? 'May 1980: the lake is full of shattered trees, soil and ash, and bacteria are multiplying on it. Press Play.'
-      : `${Math.floor(yr(m))}: ${o.toFixed(1)} mg of oxygen per liter. ${o < 1 ? 'Almost none: only bacteria that need no oxygen can live.' : o < FISH ? 'Rising, as the dead matter is used up.' : 'Enough for fish again.'}${when > 0 ? ` Trout could live here from about ${Math.floor(yr(when))}.` : ''}`;
+      : `${Math.floor(yr(m))}: ${o.toFixed(1)} mg of oxygen per liter. ${o < 1 ? 'Almost none: only bacteria that need no oxygen can live.' : o < FISH ? 'Rising, as the dead matter is used up.' : 'Enough for fish again.'}${when > 0 ? ` Trout could live here from about ${Math.round(yr(when))}.` : ''}`;
     if (m >= 72 && o >= FISH) t.done();
   };
   const ms = slider('Months after the blast', 0, MONTHS, 1, 0, (v) => String(v), (v) => { month = v; paint(); }, 'model');

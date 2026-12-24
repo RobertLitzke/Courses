@@ -114,7 +114,7 @@ export function splitScore(test: boolean[][]): SplitScore {
 
 export const FIGS = {
   'evals-slices': figure(['caught'], (_ctx, t) => {
-    const f = LOOK.frame(400, 256, 4);
+    const f = LOOK.frame(400, 256, 5);
     const g = svg('g');
     f.svg.append(g);
     const o = { share: 0.01, n: 200, change: -0.03, paired: true };
@@ -145,7 +145,7 @@ export const FIGS = {
         const v = verdictOf(r.change, half);
         verdicts.push(v);
         const hidden = i === 1 && !open;
-        mark(top + 18 + i * 60, r.change, hidden ? 0 : half, hidden ? 'soft' : HUE[v], r.name, r.sub, hidden ? 'what does the gate see?' : SAY[v]);
+        mark(top + 18 + i * 60, r.change, hidden ? 0 : half, hidden ? 'soft' : HUE[v], r.name, r.sub, hidden ? 'your guess?' : SAY[v]);
       });
       mark(top + 138, all, 0, all > 0 ? 'good' : 'error', 'Overall, weighted to real driving', `${all >= 0 ? '+' : '−'}${Math.abs(all * 100).toFixed(2)} points`, all > 0 ? 'looks better' : 'looks worse');
       redraw(g, ...parts);
@@ -176,7 +176,7 @@ export const FIGS = {
   }),
 
   'evals-split': figure(['split'], (_ctx, t) => {
-    const f = LOOK.frame(400, 292, 4);
+    const f = LOOK.frame(400, 292, 5);
     const g = svg('g');
     f.svg.append(g);
     let split: Split = 'frame';

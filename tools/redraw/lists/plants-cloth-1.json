@@ -32,7 +32,7 @@
       "now": "A wound fiber pulled from both ends, over a scale of stretch with the measured range for each fiber.",
       "states": [
         "click('Flax');set(1,0.1);",
-        "click('Cotton');set(1,0.05);",
+        "click('Cotton');set(1,0.1);",
         "click('Coir');set(1,0.2);"
       ]
     },

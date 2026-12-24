@@ -26,7 +26,6 @@ const CX = 168;
 export const skaterFigure = figure(['tornado'], (ctx, t) => {
   let width = 2000;
   let run = 0;
-  const metric = ctx.save.units === 'metric';
   const art = stage(W, H, draw, 0.55);
   const f = frame({ drawing: art.node, lines: 4 });
   /** How far along from a loose spin (0) to a tornado (1). */
@@ -131,10 +130,10 @@ export const skaterFigure = figure(['tornado'], (ctx, t) => {
     art.still(c, 'roof', roof, { box: [0, 0, W, BASE + 12] });
   }
 
-  const bar = metric ? 500 : 500 / 0.6214 * 0.5;
+  const bar = 500;
   art.svg.append(
     words(12, H - 26, 'cloud base 1 km up,'), words(12, H - 10, 'all to one scale', { as: 'note' }),
-    span(388 - bar * M, H - 28, 388, H - 28), words(388, H - 10, metric ? '500 m' : '¼ mile', { as: 'note', anchor: 'end' }),
+    span(388 - bar * M, H - 28, 388, H - 28), words(388, H - 10, '500 m', { as: 'note', anchor: 'end' }),
   );
   const live = svg('g');
   art.svg.append(live);
@@ -146,8 +145,8 @@ export const skaterFigure = figure(['tornado'], (ctx, t) => {
       words(12, 28, v >= 50 ? 'A tornado' : v >= 29 ? 'A weak tornado' : 'A wide, slow spin', { as: 'title' }),
       words(12, 46, rating ? `${rating}: ${EF.find((e) => e[0] === rating)![2]}` : v < 14 ? 'hardly more than a breeze' : 'a strong wind, not yet a tornado’s', { as: 'note' }),
       words(12, 78, `${width.toLocaleString('en-US')} m across`, { color: NIGHT.env }),
-      words(12, 95, `× ${Math.round(v)} m/s at the edge`, { color: NIGHT.sun }),
-      words(12, 112, '= 10,000, always'),
+      words(12, 95, `× ${v < 20 ? Math.round(v * 10) / 10 : Math.round(v)} m/s at the edge`, { color: NIGHT.sun }),
+      words(12, 112, '≈ 10,000, always'),
       words(388, 78, `${Math.round(v * 3.6)} km/h`, { as: 'title', anchor: 'end', color: NIGHT.sun }),
       ...(width >= 300 ? [span(CX - r, GROUND + 8, CX + r, GROUND + 8, NIGHT.env)] : []),
     );

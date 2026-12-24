@@ -66,8 +66,8 @@ describe('figures', () => {
   });
 
   it('lesson 2: elephants reach millions, the tub holds, the brake fits the yeast, and fish are counted', async () => {
-    expect(elephants(30, 6, 750)[750]).toBeGreaterThan(1e6);
-    expect(elephants(30, 2, 750)[750]).toBeLessThan(4);
+    expect(elephants(30, 6, 750)[750] / 1e6).toBeCloseTo(18, 0); // Darwin: "nearly nineteen million"
+    expect(elephants(30, 2, 750)[750]).toBeLessThan(4.1);
     expect(Math.abs(logistic(0.54, 660, CARLSON[0], 18) - CARLSON[18])).toBeLessThan(15);
     const darwin = FIGURES.darwin(context(), 'run');
     guess(darwin.node, 'Millions');

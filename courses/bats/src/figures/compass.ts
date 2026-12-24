@@ -6,7 +6,7 @@ import { redraw, type P } from 'didactics/draw';
 import { pathOf } from '../../../../models/diagram-art/src/lines';
 import { animate, button, COL, figure, guessFirst, named, pick, slider } from './kit';
 import { LOOK } from './look';
-import { batAbove, tick } from './parts';
+import { batAbove, redrawInPlace, tick } from './parts';
 
 const W = 400;
 
@@ -82,7 +82,7 @@ export const sunsetFigure = figure(['both'], (ctx, t) => {
       // The release map, on the true field.
       svg('rect', { x: 188, y: 12, width: 204, height: 222, rx: 6, fill: '#ffffff', opacity: 0.4 }),
       LOOK.ink(198, 32, 'released here', { edge: EDGE }), svg('path', { d: `M272,38 L${RX - 7},${RY - 6}`, stroke: LOOK.color.ink, 'stroke-width': 1.3 }),
-      svg('path', { d: `M376,46 V24 m-4.5,6 l4.5,-7 l4.5,7`, fill: 'none', stroke: LOOK.color.ink, 'stroke-width': 1.8 }), LOOK.ink(364, 32, 'N', { anchor: 'middle' }),
+      svg('path', { d: `M376,224 V202 m-4.5,6 l4.5,-7 l4.5,7`, fill: 'none', stroke: LOOK.color.ink, 'stroke-width': 1.8 }), LOOK.ink(364, 218, 'N', { anchor: 'middle' }),
       svg('path', { d: `M${RX},${RY} V${RY + 20 * K - 9}`, stroke: LOOK.color.soft, 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }),
       LOOK.soft(RX - 8, RY + 10 * K + 16, '20 km', { edge: EDGE, anchor: 'end' }),
       svg('path', { d: `M${RX - 11},${RY + 20 * K + 7} v-9 l11,-9 l11,9 v9 Z`, fill: LOOK.color.ink }),
@@ -97,7 +97,7 @@ export const sunsetFigure = figure(['both'], (ctx, t) => {
     );
     const last = tracks.at(-1);
     const [ex, ey] = last ? end(last.heading, progress) : [0, 0];
-    redraw(flyer, ...(last ? [
+    redrawInPlace(flyer, ...(last ? [
       svg('path', { d: pathOf([[RX, RY], [ex, ey]]), stroke: COL.bat, 'stroke-width': 3 }),
       batAbove(ex, ey, 0.85, ((last.heading - 90) * Math.PI) / 180, false),
     ] : []));

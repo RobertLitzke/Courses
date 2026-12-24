@@ -9,6 +9,7 @@
 
 import { svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
+import { PACE } from '../../../../models/diagram-art/src/traffic';
 import { frame } from 'didactics/figure';
 import { stage, stir, type Ctx, type Stage } from '../../../../models/diagram-art/src/stage';
 import { span, words } from '../../../../models/diagram-art/src/type';
@@ -56,7 +57,7 @@ export const forageFigure = figure(['found'], (ctx, t) => {
   const g = svg('g');
   const handles = svg('g');
   art.svg.append(g, handles);
-  const moving = stir(art.node, ctx, (dt) => { flow += dt * 46; art.flow(); });
+  const moving = stir(art.node, ctx, (dt) => { flow += dt * PACE; art.flow(); });
 
   const store = () => {
     const i = Math.floor(day);

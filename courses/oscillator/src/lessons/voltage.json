@@ -69,7 +69,7 @@
         {
           "type": "diagram",
           "id": "octaves",
-          "caption": "Pitch against control voltage, on a scale where every octave is the same height. A synth's oscillator follows the straight violet line. The 555's pin 5 follows the cyan curve, which falls and bends."
+          "caption": "Pitch against control voltage, on a scale where every octave is the same height. A synth's oscillator follows the straight violet line. The 555's pin 5 follows the blue curve, which falls and bends."
         },
         {
           "type": "text",

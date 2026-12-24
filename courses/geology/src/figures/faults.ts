@@ -53,7 +53,7 @@ export const fenceFigure = figure(['snapped'], (ctx, t) => {
     const post = (side: number) => Array.from({ length: 14 }, (_, i) => side * (2 + i * 4.3)).filter((km) => Math.abs(km) < 59);
     const parts: (SVGElement | null)[] = [
       svg('rect', { width: FX, height: H, fill: COL.lid, opacity: 0.16 }),
-      line(FX, 0, FX, H, RED, 1.6),
+      line(FX, 0, FX, H - 24, RED, 1.6),
       LOOK.ink(12, 24, `Year ${Math.round(years)}`, { as: 'title' }),
       LOOK.ink(FX + 8, 24, 'the fault', { color: RED }),
       LOOK.ink(12, 44, 'Pacific plate'), LOOK.ink(W - 12, 44, 'North American plate', { anchor: 'end' }),

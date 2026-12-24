@@ -309,7 +309,7 @@ export const veesFigure = figure(['downstream'], (_ctx, t) => {
     parts.push(svg('polyline', { points: bed.join(' '), fill: 'none', stroke: LOOK.deep(COL.water), 'stroke-width': 2.8 }));
     parts.push(line(0, 0, W, 0, INK, 1.2));
     parts.push(LOOK.ink(12, 17, 'A slice along the river, heights stretched'));
-    parts.push(LOOK.soft(W - 12, sy(ground(VW - 1, 1)) - 6, 'hilltops', { anchor: 'end' }));
+    parts.push(LOOK.soft(W - 12, sy(ground(VW - 1, 1)) - 13, 'hilltops', { anchor: 'end' }));
     parts.push(LOOK.ink(W - 12, sy(ground(VW - 1, 0)) - 8, 'river', { anchor: 'end', color: LOOK.deep(COL.water) }));
     redraw(sg, ...parts);
   };

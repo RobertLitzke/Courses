@@ -197,7 +197,7 @@ export const autumnFigure = figure(['red'], (_ctx, t) => {
       : p.red > 0.6 && p.green < 0.3
         ? `Week ${weeks}: sunny days make plenty of sugar, and cool nights keep it in the leaf, where it is made into red pigment.`
         : p.green < 0.3
-          ? `Week ${weeks}: the green has gone and the yellow that was always there shows. ${sun < 0.4 ? 'Too cloudy for much red.' : night > 10 ? 'Nights too warm for much red.' : night <= 0 ? 'Hard frost kills the leaf before it makes much red.' : ''}`
+          ? `Week ${weeks}: the green ${p.green > 0.1 ? 'is going' : 'has gone'} and the yellow that was always there shows. ${sun < 0.4 ? 'Too cloudy for much red.' : night > 10 ? 'Nights too warm for much red.' : night <= 0 ? 'Hard frost kills the leaf before it makes much red.' : ''}`
           : `Week ${weeks}: the chlorophyll is being taken apart.`;
     if (p.red > 0.6 && p.green < 0.3) t.done();
   };

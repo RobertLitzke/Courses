@@ -180,7 +180,7 @@ export const munchFigure = figure(['stops'], (ctx, t) => {
       ...arrows(A, pull(now.source), 1), ...arrows(B, unloading ? pull(speed * 3) : pull(now.sink), unloading ? -1 : 1),
       ...(minute ? [soft(A, 24, 'water drawn in', { anchor: 'middle', color: deep(COL.water) }), ...(unloading ? [soft(B, 24, 'water pushed out', { anchor: 'middle', color: deep(COL.water) })] : now.sink > 0.02 ? [soft(B, 24, 'water drawn in here too', { anchor: 'middle', color: deep(COL.water) })] : [])] : []),
       ink(200, 100, speed > 0.01 ? `sap flow ${(speed * 10).toFixed(1)}` : 'no flow', { anchor: 'middle', color: speed > 0.01 ? INK : deep(COL.bad) }),
-      soft(200, 276, `minute ${minute}; water passes the membranes, sugar can’t`, { anchor: 'middle' }),
+      soft(200, 276, 'water passes the membranes, sugar can’t', { anchor: 'middle' }),
     );
     flow();
     if (speed > 0.01) move.wake();

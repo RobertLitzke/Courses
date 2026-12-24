@@ -72,9 +72,8 @@ export const lotusHeatFigure = figure(['cold'], (_ctx, t) => {
         a.dot(air, s.temp, hot, 5),
       ] : [pale(a.X(17.5), a.Y(38), '?', { anchor: 'middle' })]),
       cream(14, 234, 'heat made'), ...bar(108, 224, 190, shown ? s.watts / MAX : 0, COL.heat, 12, LOOK.color.cream), cream(386, 234, shown ? `${s.watts.toFixed(2)} W` : '?', { anchor: 'end' }),
-      pale(298, 218, 'the most it can', { anchor: 'end' }),
       cream(14, 260, 'starch burned'), ...bar(108, 250, 190, shown ? starch(s.watts) / starch(MAX) : 0, COL.sugar, 12, LOOK.color.cream), cream(386, 260, shown ? `${starch(s.watts).toFixed(1)} g` : '?', { anchor: 'end' }),
-      pale(14, 281, thermo ? 'in a 10-hour night, thermostat on' : 'in a 10-hour night, the same heat whatever the air'),
+      pale(14, 281, 'full bar: the most it can, over a 10-hour night'),
     );
     if (!shown) return;
     if (thermo && air <= 12) sawCold = true;

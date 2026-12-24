@@ -58,12 +58,13 @@ export const fallowFigure = figure(['both'], (_ctx, t) => {
     redraw(g,
       ink(12, 22, 'Grain over two years, t/ha'),
       ...a.ground,
-      ...PLACES.flatMap((p) => [svg('path', { d: `M${a.X(p.rain)},38 V176`, stroke: INK, 'stroke-width': 1.2, 'stroke-dasharray': '2 3', opacity: 0.55 }), soft(a.X(p.rain) + 5, 52, p.name)]),
+      ...PLACES.flatMap((p) => [svg('path', { d: `M${a.X(p.rain)},38 V176`, stroke: INK, 'stroke-width': 1.2, 'stroke-dasharray': '2 3', opacity: 0.55 })]),
       ...(shown ? [
         ...plot(a, xs.map((r) => [r, twoYears(r).annual] as const), COL.leaf), ...plot(a, xs.map((r) => [r, twoYears(r).fallow] as const), COL.autumn),
         svg('path', { d: `M${a.X(rain)},38 V176`, stroke: deep(COL.water), 'stroke-width': 2 }),
         a.dot(rain, now.annual, COL.leaf, 5), a.dot(rain, now.fallow, COL.autumn, 5),
       ] : [soft(213, 112, 'guess first', { anchor: 'middle' })]),
+      ...PLACES.map((p) => soft(a.X(p.rain) - 5, 52, p.name, { anchor: 'end', edge: '#f1f4e6' })),
       ink(12, 236, 'Wheat every year', { color: deep(COL.leaf) }), ink(208, 236, 'Fallow, then wheat', { color: deep(COL.autumn) }),
       ...plot2(8, 'year 1', now.annual / 2), ...plot2(100, 'year 2', now.annual / 2), ...plot2(208, 'year 1', null), ...plot2(300, 'year 2', now.fallow),
     );

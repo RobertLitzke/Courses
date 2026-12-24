@@ -106,7 +106,7 @@ function shower(c: Ctx, s: Shower, run: number): void {
   const fall = TOP + 6;
   for (let i = 0; i < n; i++) {
     const x = ((i * 137.5) % 420) - 4;
-    const y = (((i * 0.618 + ((i * i * 0.137) % 0.4)) % 1) * fall + run * 150) % fall - 8;
+    const y = (((i * 0.618 + ((i * i * 0.137) % 0.4)) % 1) * fall + run * 330) % fall - 8;
     c.strokeStyle = fade('#b9dff2', 0.5 + 0.4 * ((i * 7) % 5) / 4);
     c.lineWidth = 1.5 + (s.rate / 60) * 0.7;
     c.beginPath(); c.moveTo(x + 2.4, y); c.lineTo(x, Math.min(TOP, y + 11 + s.rate / 12)); c.stroke();

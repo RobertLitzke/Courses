@@ -89,9 +89,9 @@
       "course": "photography",
       "lesson": "aperture",
       "id": "closeUp",
-      "title": "The sharp band across a hoverfly",
-      "purpose": "Work out that up close the sharp band is about as deep as the insect, so the aperture and the exact focus both matter.",
-      "now": "The insect drawn to scale across the sharp band. The task now needs the band to hold the insect, not only be deep enough.",
+      "title": "The sharp band across a bumblebee",
+      "purpose": "Work out that up close the sharp band is about as deep as the bee, so the aperture and the exact focus both matter.",
+      "now": "The bee drawn to scale across the sharp band, wingtip to wingtip. The task now needs the band to hold the whole bee, and the photo sharpens where the band says it should.",
       "states": [
         "set(0,10)",
         "set(1,700)"
@@ -155,7 +155,7 @@
       "id": "pan",
       "title": "Swinging with the bird",
       "purpose": "Work out that whatever moves across the sensor smears, so matching the bird moves the smear to the trees.",
-      "now": "A print over two bars: the smear on the bird and the smear on the trees.",
+      "now": "A print over two arrows, the bird's speed and your swing: the gap between them is what smears the bird.",
       "states": [
         "set(0,22)",
         "set(0,22);set(1,1)",
@@ -168,8 +168,9 @@
       "id": "silkWater",
       "title": "A creek turned to silk",
       "purpose": "Work out that a long shutter draws moving water into threads, and that the problem is then too much light.",
-      "now": "A strip of tones shows how many stops too bright the picture is. A new 6-stop filter button brings the silk back, which was pure white before.",
+      "now": "Only the water moves now: drops at a fast shutter, threads as it slows, while the rocks stay sharp. A strip shows how many stops too bright it is, and a new 6-stop filter button fixes that.",
       "states": [
+        "set(0,24);click('6-stop filter: off')",
         "set(0,30)",
         "set(0,30);click('6-stop filter: off')"
       ]
@@ -260,7 +261,7 @@
       "purpose": "Work out how many pixels a crop leaves, and what that is enough for.",
       "now": "The heron inside the full frame with the crop outlined, and the pixels left against what each use needs.",
       "states": [
-        "set(0,699)",
+        "set(0,697)",
         "set(0,200)"
       ]
     },
@@ -306,12 +307,12 @@
       "id": "whiteBalance",
       "title": "Telling the camera the light",
       "purpose": "Work out that the picture tips warm or cold by the gap between the light and the setting.",
-      "now": "The print over a color scale with two markers, the light that was there and what you set.",
+      "now": "The snow is no longer burned out, so its color can be seen to change. Under the print, a color scale with two markers: the light that was there and what you set.",
       "states": [
-        "set(0,900)",
+        "set(0,500)",
         "set(0,100)",
-        "click('Shade')",
-        "click('Auto')"
+        "click('Shade');set(0,100)",
+        "click('Noon sun');set(0,950)"
       ]
     },
     {

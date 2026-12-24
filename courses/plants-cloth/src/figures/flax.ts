@@ -203,9 +203,12 @@ export const angleFigure = figure(['ends'], (_ctx, t) => {
       svg('g', { 'clip-path': `url(#${id})` }, svg('path', { d: tube, fill: 'url(#pc-tube)', stroke: NIGHT, 'stroke-width': 1.6 }),
         svg('clipPath', { id: `${id}t` }, svg('path', { d: tube })),
         svg('g', { 'clip-path': `url(#${id}t)` }, ...runs.map((d) => strand(d, 3.2, '#45b3bf')))));
-    const verdict = broke ? 'Broken' : 'In one piece';
+    // Real fibers can fail before their strands are all straight: past the measured range, say so.
+    const known = WINDINGS.find((w) => w.deg === deg);
+    const past = !!known && !broke && pull > SPANS[known.name][1] + 1e-9;
+    const verdict = broke ? 'Broken' : past ? `Real ${known.name.toLowerCase()} has broken by now` : 'In one piece';
     redraw(g,
-      cream(12, 22, `Strands wound at ${deg}°`, { as: 'title' }), cream(388, 22, verdict, { anchor: 'end', color: broke ? lit(COL.bad) : lit(COL.good) }),
+      cream(12, 22, `Strands wound at ${deg}°`, { as: 'title' }), cream(388, 22, verdict, { anchor: 'end', color: broke || past ? lit(COL.bad) : lit(COL.good) }),
       ...(broke ? [piece('pc-a', 0, at, 0), piece('pc-b', at, L, gap)] : [piece('pc-c', 0, W, 0)]),
       tug(x0 - 6, cy, -1, COL.you, 12), tug(x0 + L + gap + 6, cy, 1, COL.you, 12),
       stitch([[x0 + rest, cy - 39], [x0 + rest, cy + 45]], LOOK.color.cream, { wide: 1.4 }),
@@ -222,13 +225,12 @@ export const angleFigure = figure(['ends'], (_ctx, t) => {
       svg('path', { d: `M${X(pull)},214 V146`, stroke: COL.you, 'stroke-width': 2.6 }), svg('path', { d: `M${X(pull)},149 l-6,-9 h12z`, fill: COL.you }),
       pale(12, 248, 'bars: where real fibers break'), cream(388, 248, `strands straight at ${Math.round(limit * 1000) / 10}%`, { anchor: 'end', color: '#6fd0da' }),
     );
-    const known = WINDINGS.find((w) => w.deg === deg);
     f.readout.textContent = (deg <= 12
       ? 'Strands that run nearly along the cell take the pull straight away. The fiber is stiff and strong but has almost no give.'
       : deg >= 30
-        ? 'Strands wound steeply, like the coil of a spring, let the cell lengthen a long way as they swing round toward its axis, before they are pulled tight themselves.'
-        : 'At a middle angle the strands can swing a little toward the axis before they take the load, so the fiber has some give.')
-      + (known ? ` ${known.name}'s strands lie at ${known.range}; measured, its fibers break at ${known.measured} stretch.` : '');
+        ? 'Strands wound steeply, like the coil of a spring, let the cell lengthen a long way as they swing toward its axis, before they pull tight.'
+        : 'At a middle angle the strands swing a little toward the axis before they take the load: some give.')
+      + (known ? ` ${known.name}'s strands lie at ${known.range}; measured, its fibers break at ${known.measured} stretch${known.name === 'Cotton' ? ', before the strands are all straight' : ''}.` : '');
     if (broke && deg <= 12) met.short = true;
     if (!broke && deg >= 30 && pull >= 0.15) met.long = true;
     if (met.short && met.long) t.done();

@@ -52,7 +52,7 @@ describe('crumb', () => {
     const bad = stability({ roots: 4, om: 2, disturbance: 'till', trodden: true });
     expect(good).toBeGreaterThan(0.7);
     expect(bad).toBe(0);
-    expect(slaked(good, 300)).toBeGreaterThan(0.5);
+    expect(slaked(good, 3600)).toBeGreaterThan(0.5);
     expect(slaked(bad, 30)).toBeLessThan(0.01);
   });
 });

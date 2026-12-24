@@ -24,6 +24,23 @@ const [ZW, ZH] = [760, 570];
 /** How the heron's photo sits in the frame at 2000 mm: its height in frame heights, so that the bird is as tall as the arithmetic says. */
 const PHOTO_TALL = 1.28;
 
+/** The photo with its sides eased out, so that it melts into the wash beside it rather than ending at an edge. */
+const eased = new WeakMap<HTMLImageElement, HTMLCanvasElement>();
+function faded(image: HTMLImageElement): HTMLCanvasElement {
+  const had = eased.get(image);
+  if (had) return had;
+  const out = el('canvas', { width: image.naturalWidth, height: image.naturalHeight }) as HTMLCanvasElement;
+  const g = out.getContext('2d')!;
+  g.drawImage(image, 0, 0);
+  g.globalCompositeOperation = 'destination-in';
+  const k = g.createLinearGradient(0, 0, out.width, 0);
+  for (const [at, a] of [[0, 0], [0.12, 1], [0.9, 1], [1, 0]] as const) k.addColorStop(at, `rgba(0,0,0,${a})`);
+  g.fillStyle = k;
+  g.fillRect(0, 0, out.width, out.height);
+  eased.set(image, out);
+  return out;
+}
+
 /**
  * The reader should be able to work out what zooming gives (the same animal,
  * from a speck to most of the frame) and what it costs (a narrower view and a
@@ -45,7 +62,7 @@ export const zoomFigure = figure<PhotoOptions>(['fill-frame'], (ctx, t, options)
   const { soft } = LOOK;
   let image: HTMLImageElement | null = null;
   let eqFocal = 200;
-  const subjectTall = 0.5; // a heron-sized animal, metres
+  const subjectTall = 1; // a gray heron standing, metres
 
   const draw = () => {
     if (!c || !image) return;
@@ -63,7 +80,7 @@ export const zoomFigure = figure<PhotoOptions>(['fill-frame'], (ctx, t, options)
     c.filter = 'blur(16px)';
     c.drawImage(canvas, 0, 0);
     c.filter = 'none';
-    c.drawImage(image, x, y, w, h);
+    c.drawImage(faded(image), x, y, w, h);
     // The whole frame of the same lens at 2000 mm, from the same place.
     if (eqFocal < 1300) {
       const [fw, fh] = [(ZW * eqFocal) / 2000, (ZH * eqFocal) / 2000];
@@ -100,7 +117,7 @@ export const zoomFigure = figure<PhotoOptions>(['fill-frame'], (ctx, t, options)
       ...cells(x0, x0 + stops * 36, 39, 15, 36, COL.light),
       soft(x0 + Math.max(0, stops * 36) + 7, 51, stops < 0.05 ? `none: ${apertureLabel(shot.widest)}` : `${stops.toFixed(1)} stops: ${apertureLabel(shot.widest)}, not f/2.8`, { color: CARD.light }),
     );
-    f.readout.textContent = `${Math.round(shot.angle)}° of the world across the frame. Something ${distance(subjectTall, units)} tall at ${distance(scene.subjectAt, units)} fills ${Math.round(fills * 100)}% of the height. ` +
+    f.readout.textContent = `${Math.round(shot.angle)}° of the world across the frame. A heron ${distance(subjectTall, units)} tall, ${distance(scene.subjectAt, units)} away, fills ${Math.round(fills * 100)}% of the height. ` +
       `The lens opens no wider than ${apertureLabel(shot.widest)} here.`;
     if (t.goal === 'fill-frame' && fills > 0.5) t.done();
   };
@@ -199,14 +216,14 @@ export const longEndDiagram = figure(['price'], (_ctx, t) => {
   return f.node;
 });
 
-/** How deep an insect is, front to back, metres: what the band has to hold. */
+/** How deep the bee is, metres: it flies across the picture, so front to back is wingtip to wingtip. */
 const INSECT = 0.028;
 
 /**
  * The reader should be able to work out that up close the sharp band is about
- * as deep as the insect itself, so the aperture and the exact focus both
+ * as deep as the bee itself, so the aperture and the exact focus both
  * matter. Under the picture is the same thing from the side, to scale: the
- * insect, and the band sliding over it.
+ * bee, and the band sliding over it.
  */
 export const closeUpFigure = figure<PhotoOptions>(['thin-band', 'whole-subject'], (ctx, t, options) => {
   const units = ctx.save.units;
@@ -214,7 +231,7 @@ export const closeUpFigure = figure<PhotoOptions>(['thin-band', 'whole-subject']
   if (!photo?.scene) return noPhoto('a flower, close up').node;
   const scene = photo.scene;
 
-  const f = shotFrame(photo, 3, 92);
+  const f = shotFrame(photo, 4, 92);
   const { ink, soft } = LOOK;
   let n = 2.8;
   let focusAt = scene.subjectAt;
@@ -226,7 +243,7 @@ export const closeUpFigure = figure<PhotoOptions>(['thin-band', 'whole-subject']
     const band = shot.depth.far - shot.depth.near;
     const holds = shot.depth.near <= scene.subjectAt - INSECT / 2 + 0.002 && shot.depth.far >= scene.subjectAt + INSECT / 2 - 0.002;
     const clamped = shot.aperture > n + 0.05 ? ` The lens opens no wider than ${apertureLabel(shot.aperture)} at this zoom.` : '';
-    f.paint(shot, `Sharp from ${distance(shot.depth.near, units)} to ${distance(shot.depth.far, units)}: a band ${band < 0.1 ? `${Math.round(band * 1000)} mm` : distance(band, units)} thick. ${holds ? 'The whole insect fits inside it.' : band >= INSECT ? 'It is thick enough for the insect, but in the wrong place.' : 'The insect is thicker than that.'}${clamped}`);
+    f.paint(shot, `Sharp from ${distance(shot.depth.near, units)} to ${distance(shot.depth.far, units)}: a band ${band < 0.1 ? `${Math.round(band * 1000)} mm` : distance(band, units)} thick. ${holds ? 'The whole bee fits inside it.' : band >= INSECT ? 'It is thick enough for the bee, but in the wrong place.' : 'The bee is deeper than that, wingtip to wingtip.'}${clamped}`);
     // From the side, 1 mm of the world to 3.6 units.
     const mid = 200;
     const x = (m: number) => Math.min(396, Math.max(4, mid + (m - scene.subjectAt) * 3600));
@@ -243,12 +260,11 @@ export const closeUpFigure = figure<PhotoOptions>(['thin-band', 'whole-subject']
       ]),
       away !== 0 && ink(away > 0 ? 392 : 8, 15, away > 0 ? 'the sharp band is behind it →' : '← the sharp band is in front', { anchor: away > 0 ? 'end' : 'start', color: CARD.focus }),
       rule(8, 66, 392, 66, COL.ink, 1, 0.4),
-      insect(mid, 48, half),
+      bee(mid, 46, half),
       soft(8, 84, 'nearer you'), soft(392, 84, 'farther', { anchor: 'end' }),
-      soft(mid, 84, holds ? 'all of it sharp' : `insect, ${Math.round(INSECT * 1000)} mm deep`, { anchor: 'middle', color: holds ? CARD.focus : LOOK.color.ink }),
+      soft(mid, 84, holds ? 'all of it sharp' : `bee, ${Math.round(INSECT * 1000)} mm wingtip to wingtip`, { anchor: 'middle', color: holds ? CARD.focus : LOOK.color.ink }),
     );
     if (t.goal === 'thin-band' && band < 0.08) t.done();
-    // An insect is a couple of centimetres front to back: the band has to hold all of it.
     if (t.goal === 'whole-subject' && holds) t.done();
   };
 
@@ -260,14 +276,15 @@ export const closeUpFigure = figure<PhotoOptions>(['thin-band', 'whole-subject']
   return f.node;
 }, { options: (o) => (photoOptions('insect-close')(o).length ? photoOptions('flower-close')(o) : []) });
 
-/** An insect from the side, `half` its depth either way of (x, y): head toward the camera. */
-function insect(x: number, y: number, half: number): SVGElement {
-  const k = half / 50;
-  return svg('g', { transform: `translate(${x} ${y}) scale(${k.toFixed(3)})` },
-    svg('path', { d: 'M-6 -10C6 -30 34 -34 50 -24C44 -12 20 -4 0 -4Z', fill: '#ffffff', opacity: 0.75, stroke: COL.ink, 'stroke-width': 1 }),
-    svg('path', { d: 'M-2 0C10 -16 40 -12 50 0C40 13 10 14 -2 4Z', fill: '#d9a23a' }),
-    svg('path', { d: 'M12 -9V9M24 -11V10M36 -9V8', stroke: COL.ink, 'stroke-width': 5 }),
-    svg('ellipse', { cx: -14, cy: 0, rx: 17, ry: 12, fill: '#4b4436' }),
-    svg('circle', { cx: -38, cy: 1, r: 10.5, fill: '#6e2f26' }),
-    svg('path', { d: 'M-18 10L-24 18M-8 11L-8 18M4 9L10 18M-46 -6L-50 -12', stroke: COL.ink, 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' }));
+/** A bumblebee flying across the view, so seen here head on: its wings `half` toward you and `half` away. */
+function bee(x: number, y: number, half: number): SVGElement {
+  const wing = (k: 1 | -1) => svg('path', { d: `M${k * 9} -8C${k * 20} -23 ${k * 44} -24 ${k * 50} -14C${k * 47} -5 ${k * 24} -1 ${k * 9} -4Z`, fill: '#ffffff', 'fill-opacity': 0.75, stroke: COL.ink, 'stroke-width': 1 });
+  return svg('g', { transform: `translate(${x} ${y}) scale(${(half / 50).toFixed(3)})` },
+    wing(-1), wing(1),
+    svg('path', { d: 'M-8 11L-13 20M8 11L13 20M-3 13L-4 21M3 13L4 21', stroke: COL.ink, 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' }),
+    svg('ellipse', { cx: 0, cy: 0, rx: 16.5, ry: 15, fill: '#25232a' }),
+    svg('path', { d: 'M-16 -4C-13 -20 13 -20 16 -4C8 -9 -8 -9 -16 -4Z', fill: '#e2bd3c' }),
+    svg('ellipse', { cx: 0, cy: 4, rx: 9.5, ry: 8.5, fill: '#25232a' }),
+    svg('path', { d: 'M-4 -2Q0 -4 4 -2L3 8Q0 10 -3 8Z', fill: '#e2bd3c' }),
+    svg('path', { d: 'M-4 -4L-8 -11M4 -4L8 -11', stroke: '#25232a', 'stroke-width': 1.6, fill: 'none', 'stroke-linecap': 'round' }));
 }

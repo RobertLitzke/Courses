@@ -28,12 +28,14 @@ export const FOREST = 1e23;
 /** The share of the sky covered by stars, seeing out to `ly` light years. */
 export const covered = (ly: number) => 1 - Math.exp(-ly / FOREST);
 
+/** A big number as steps of ten: 3 × 10²². */
+const ten = (n: number, p: number) => { const m = Math.floor(n / 10 ** p + 1e-6); return `${m > 1 ? `${m} × ` : ''}10${[...String(p)].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]).join('')}`; };
 const sayLy = (ly: number) => {
   const p = Math.floor(Math.log10(ly) + 1e-9);
   if (p < 6) return `${Number(ly.toPrecision(1)).toLocaleString('en-US')} light years`;
   if (p < 9) return `${sig(ly / 1e6, 2)} million light years`;
   if (p < 12) return `${sig(ly / 1e9, 2)} billion light years`;
-  return `10 to the power ${p} light years`;
+  return `${ten(ly, p)} light years`;
 };
 
 const [W, H, FOOT] = [400, 330, 262];
@@ -92,9 +94,9 @@ export const olbersFigure = figure(['dark'], (_ctx, t) => {
       svg('rect', { x: 0, y: 0, width: W, height: 48, fill: LOOK.dusk[0], opacity: 0.82 }),
       LOOK.cream(14, 22, `Seeing out ${sayLy(10 ** logLy)}`, { as: 'title', color: GOLD }), LOOK.cream(14, 40, share, { edge: plate }),
       edge(14, 386, 290, 372 / 22),
-      svg('path', { d: `M${at(OURS)},281V297M${at(23)},281V297`, stroke: '#ffffff', 'stroke-width': 1.8 }),
+      svg('path', { d: `M${at(OURS)},281V297M${at(24)},281V297`, stroke: '#ffffff', 'stroke-width': 1.8 }),
       LOOK.cream(at(OURS), 277, 'our universe', { anchor: 'middle' }), LOOK.pale(at(OURS), 312, '13.8 billion', { anchor: 'middle' }),
-      LOOK.cream(at(23), 277, 'sky fills', { anchor: 'middle' }), LOOK.pale(386, 312, '10²⁵ light years', { anchor: 'end' }), LOOK.pale(14, 312, '1,000'),
+      LOOK.cream(at(24) - 4, 277, 'sky fills', { anchor: 'middle' }), LOOK.pale(388, 312, '10²⁴ light years', { anchor: 'end' }), LOOK.pale(14, 312, '1,000'),
       svg('path', { d: `M${at(logLy)},290l-6.5,-11h13Z`, fill: GOLD, stroke: INKS.ink, 'stroke-width': 1 }),
     );
   };
@@ -111,7 +113,7 @@ export const olbersFigure = figure(['dark'], (_ctx, t) => {
     if (visited.endless && visited.ours && t.goal === 'dark') t.done();
   };
   const show = () => { art.paint(); words(); tell(); };
-  const s = slider('You can see out to', L0, L1, 0.01, logLy, (v) => (v < 12 ? sayLy(10 ** v) : `10${[...String(Math.floor(v + 1e-9))].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]).join('')} light years`), (v) => { logLy = v; show(); }, 'light');
+  const s = slider('You can see out to', L0, L1, 0.01, logLy, (v) => sayLy(10 ** v), (v) => { logLy = v; show(); }, 'light');
   f.controls.append(s.node);
   words();
   tell();

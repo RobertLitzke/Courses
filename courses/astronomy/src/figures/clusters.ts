@@ -101,8 +101,8 @@ export const clustersFigure = figure(['both'], (_ctx, t) => {
     const [mx, my] = spot(m);
     const [bx, by] = spot(TARGETS[target].turnoff);
     parts.push(
-      svg('path', { d: `M${mx + 9},${my}h22`, stroke: INKS.cream, 'stroke-width': 1.3 }),
-      LOOK.cream(mx + 35, my + 4, near ? 'a match' : 'turnoff now', { edge: LOOK.dusk[0] }),
+      svg('path', { d: `M${mx},${my - 7}v-13`, stroke: INKS.cream, 'stroke-width': 1.3 }),
+      LOOK.cream(mx, my - 25, near ? 'a match' : 'turnoff now', { anchor: 'middle', edge: LOOK.dusk[0] }),
       svg('rect', { x: bx - 9, y: by - 9, width: 18, height: 18, fill: 'none', stroke: GOLD, 'stroke-width': 2, 'stroke-dasharray': '4 3' }),
       LOOK.cream(bx - 14, by + 15, TARGETS[target].whose, { anchor: 'end', color: GOLD, edge: LOOK.dusk[0] }),
       LOOK.cream(bx - 14, by + 29, 'turnoff', { anchor: 'end', color: GOLD, edge: LOOK.dusk[0] }),

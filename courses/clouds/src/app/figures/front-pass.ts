@@ -73,9 +73,9 @@ export const frontPassFigure = figure(['pass'], (ctx, t) => {
   };
   const [red, blue] = [LOOK.lit(COL.red), LOOK.lit(COL.blue)];
   const names = svg('g', {},
-    name(-34, 11.6, 'cirrus'), name(-19, 10.9, 'cirrostratus'), upright(-9.8, 6.0, 'altostratus'), upright(-3, 5.0, 'nimbostratus'),
+    name(-34.5, 11.6, 'cirrus'), name(-20.5, 10.9, 'cirrostratus'), upright(-14, 6.3, 'altostratus'), upright(-4.6, 5.0, 'nimbostratus'),
     name(5.6, 3.4, 'strato-'), name(5.6, 2.5, 'cumulus'), name(17, 11.5, 'cumulonimbus'), name(24.6, 3.6, 'cumulus'), name(45, 3.6, 'cumulus'), name(71, 3.6, 'cumulus'),
-    name(5, 6.6, 'warm'), name(5, 5.7, 'sector'), name(-24, 1.6, 'cold air'), name(33, 4.8, 'colder air'), name(60, 4.8, 'colder air'));
+    name(5, 6.6, 'warm'), name(5, 5.7, 'sector'), name(-21, 1.6, 'cold air'), name(33, 4.8, 'colder air'), name(60, 4.8, 'colder air'));
   const feet = svg('g', {},
     words(at(0) + 6, GROUND + 17, 'warm front', { color: red, edge: 'none' }), words(at(WARM_SECTOR_H) - 6, GROUND + 17, 'cold front', { color: blue, anchor: 'end', edge: 'none' }),
     svg('path', { d: `M${at(0) - 6},${GROUND + 2}a6,6 0 0 0 12,0Z`, fill: '#ff8f78' }), svg('path', { d: `M${at(WARM_SECTOR_H) - 6},${GROUND + 2}h12l-6,9Z`, fill: NIGHT.rain }));
@@ -85,7 +85,7 @@ export const frontPassFigure = figure(['pass'], (ctx, t) => {
     svg('path', { d: `M${TOWN - 14.5},${GROUND - 3}h3v-4h-3ZM${TOWN + 12.5},${GROUND - 3}h3v-4h-3Z`, fill: NIGHT.sun, stroke: 'none' }));
 
   // The barograph, on the same dark ground as the instruments.
-  const glass = axes(LOOK, { x: 46, y: 318, w: 342, h: 46, dusk: true, across: { from: H0, to: H1, marks: [[-36, '−36'], [-24, '−24'], [-12, '−12'], [0, '0'], [12, '+12'], [24, '+24']] }, up: { from: 1000, to: 1022, marks: [1000, 1010, 1020].map((p) => [p, `${p}`] as const) } });
+  const glass = axes(LOOK, { x: 46, y: 318, w: 338, h: 46, dusk: true, across: { from: H0, to: H1, marks: [[-36, '−36'], [-24, '−24'], [-12, '−12'], [0, '0'], [12, '+12'], [24, '+24']] }, up: { from: 1000, to: 1022, marks: [1000, 1010, 1020].map((p) => [p, `${p}`] as const) } });
   const log = svg('g');
   const dial = svg('g');
   art.svg.append(

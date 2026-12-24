@@ -139,7 +139,7 @@ export const channelFigure = figure(['compare'], (ctx, t) => {
       ...(reach > 0.02 ? [patch(wedge, COL.salt, 0.72), run(top, sea, 2.4)] : []),
       ...soil(bedAt, x0, W, 318, { every: 7 }),
       run(surf, river, 1.6), rule(0, Z(MEAN_TIDE), x0, Z(MEAN_TIDE), sea, 1.6),
-      ...(both ? [rule(X(other), Z(MEAN_TIDE) - 14, X(other), 288, INK.soft, 1.3, DASH), soft(X(other) + (right ? 20 : -14), 298, `salt in ${era === 'old' ? 'the waterway' : '1900'}`, { anchor: right ? 'end' : 'start', edge: '#cfd8c6' })] : []),
+      ...(both ? [rule(X(other), Z(MEAN_TIDE) - 14, X(other), 288, INK.soft, 1.3, DASH), soft(right ? X(other) + 20 : Math.max(x0 + 6, X(other) - 14), 298, `salt in ${era === 'old' ? 'the waterway' : '1900'}`, { anchor: right ? 'end' : 'start', edge: '#cfd8c6' })] : []),
       svg('path', { d: `M${X(reach)},${bedAt(X(reach)) + 2}l-6,11h12z`, fill: sea, stroke: '#ffffff', 'stroke-width': 1 }),
       rule(X(reach), bedAt(X(reach)) + 12, X(reach), 302, sea, 1),
       ink(reach > 8 ? X(reach) + 24 : Math.max(X(reach), x0 + (reach < 0.05 ? 6 : 44)), 313, reach < 0.05 ? 'held at the mouth' : `salt to ${length(reach * 1000, units)}`, { anchor: reach > 8 ? 'end' : reach < 0.05 ? 'start' : 'middle', color: sea, edge: '#cfd8c6' }),

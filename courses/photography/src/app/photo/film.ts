@@ -17,6 +17,7 @@
 
 import type { Render } from '../../core/shot';
 import type { Photo } from '../../core/photos';
+import { hasWater, paintWater } from './water';
 
 /** How many depth slices the focus pass uses. More is smoother and slower. */
 const SLICES = 8;
@@ -126,7 +127,8 @@ export function develop(target: HTMLCanvasElement, loaded: Loaded, render: Rende
   }
   ctx.restore();
 
-  if (render.smear > 0.0008 && depth && scene) subjectSmearPass(target, ctx, depth, scene, render.smear * w);
+  if (hasWater(photo.id)) paintWater(ctx, photo.id, w / srcW, srcX, srcY, render.smear * w);
+  else if (render.smear > 0.0008 && depth && scene) subjectSmearPass(target, ctx, depth, scene, render.smear * w);
   if (render.shake > 0.0008) smearPass(target, ctx, render.shake * w);
   lightPass(ctx, w, h, render);
 }
@@ -286,12 +288,13 @@ function smearPass(target: HTMLCanvasElement, ctx: CanvasRenderingContext2D, pix
   const copy = scratch(w, h);
   copy.getContext('2d')!.drawImage(target, 0, 0);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.clearRect(0, 0, w, h);
-  ctx.globalAlpha = 1 / SMEAR_STEPS;
+  // A running average over the frame itself, so it stays solid: copies laid at
+  // an even 1/n each let the page show through.
   // Shake wanders rather than running straight: a shallow arc reads as a hand,
   // where a straight line reads as a pan.
   for (let i = 0; i < SMEAR_STEPS; i++) {
     const t = i / (SMEAR_STEPS - 1) - 0.5;
+    ctx.globalAlpha = 1 / (i + 1);
     ctx.drawImage(copy, t * pixels, Math.sin(t * Math.PI) * pixels * 0.35);
   }
   ctx.globalAlpha = 1;

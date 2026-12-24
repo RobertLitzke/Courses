@@ -138,8 +138,8 @@ export const witnessFigure = figure(['found'], (_ctx, t) => {
       ...c.trees.flatMap((tr, i) => [pine(spots[i], 51, i === at), LOOK.soft(spots[i] + (i ? 0 : 4), 68, i ? tr.name : 'on the fault', { anchor: 'middle', ...(i === at ? { as: 'name', color: INK } : {}) })]),
       LOOK.ink(left, 170, `Core from the tree ${tree.distance === 0 ? 'on the fault' : `${tree.name} from the fault`}`),
       ...bars(tree.rings, coreFoot, COL.late), svg('path', { d: step, fill: 'none', stroke: INK, 'stroke-width': 1, opacity: 0.6 }),
-      svg('rect', { x: X(year) - 0.5, y: 92, width: bw + 1, height: coreFoot - 92, fill: COL.quake, 'fill-opacity': 0.2, stroke: red, 'stroke-width': 1.4 }),
-      svg('path', { d: `M${X(year) + bw / 2},${coreFoot + 3}l-5,8h10Z`, fill: red }));
+      // The year chosen, marked on both series and not across the title between them.
+      ...[[92, masterFoot], [176, coreFoot]].map(([y0, y1]) => svg('rect', { x: X(year) - 0.5, y: y0, width: bw + 1, height: y1 - y0, fill: COL.quake, 'fill-opacity': 0.2, stroke: red, 'stroke-width': 1.4 })));
     const near = [...seen].some((i) => c.trees[i].distance <= 20);
     const far = [...seen].some((i) => c.trees[i].distance >= 300);
     let say: string;

@@ -162,7 +162,7 @@ export const jetStreamDiagram: FigureFactory = () => {
     const k = (1 - Math.cos(((lon - a[0]) / (b[0] - a[0])) * Math.PI)) / 2;
     return map.xy(lon, a[1] + (b[1] - a[1]) * k);
   });
-  const winter = river([[149, 36], [176, 39], [204, 41], [237, 46.5], [246, 45.5]]);
+  const winter = river([[149, 36], [176, 39], [204, 41], [230, 45.5], [247, 44.5]]);
   const summer = river([[149, 51], [178, 55], [208, 53], [233, 56], [246, 56]]);
   const [cold, warm] = [LOOK.deep(COL.env), LOOK.deep(COL.sunInk)];
   // Three storms riding the winter river, on its poleward side.

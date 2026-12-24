@@ -238,7 +238,7 @@ export const hjulstromFigure = figure(['clay'], (ctx, t) => {
   const s = slider('Current', { min: 0.005, max: 5, scale: 'log', value: v, show: speedWords, onInput: (x) => { v = x; update(); }, color: 'flow' });
   f.controls.append(s.node, grains.node);
   guessFirst(t, f, {
-    ask: 'Fine sand, a quarter of a millimetre across, starts moving in a current of about 20 cm/s, a slow walk. Clay grains are a hundred times smaller. Does a current that moves the sand also lift a bed of clay?',
+    ask: 'Fine sand, a fifth of a millimeter across, starts moving in a current of about 20 cm/s, a slow walk. Clay grains are a hundred times smaller. Does a current that moves the sand also lift a bed of clay?',
     options: ['Yes, and an even slower one would', 'No, clay needs a faster current', 'Clay never rests on the bed at all'],
     answer: 1,
     sliders: [s],

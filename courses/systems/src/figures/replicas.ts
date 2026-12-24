@@ -6,7 +6,8 @@ import { moved, modulo } from 'sysdiagram/ring';
 import { sequenceView, type Mark, type Message } from 'sysdiagram/sequence';
 import { liveDiagram, SEQUENCE, type PartSpec, type System } from './diagram';
 import { LIT, LOOK } from './look';
-import { COL, figure, named, pick, player, slider } from './kit';
+import { COL, figure, named, pick, slider } from './kit';
+import { timelinePlayer } from './tempo-art';
 
 /**
  * Load on each read replica when `q` queries a second, a share `w` of them
@@ -132,11 +133,11 @@ export const FIGS = {
       run = readAfterWrite(lagMs, fix);
       paint();
     };
-    const ts = slider('Time', 0, T, 2, T, (v) => `${Math.round(v)} ms`, (v) => { now = v; paint(); }, 'clock');
-    const play = player(ts, ctx, { seconds: 8 });
+    const ts = slider('Time', 0, T, 0.25, T, (v) => `${Math.round(v)} ms`, (v) => { now = v; paint(); }, 'clock');
+    const play = timelinePlayer(ts, ctx, () => ({ ...run, lanes, tMax: T, w: 400, h: 308 }));
     const ls = slider('Replica lag', 0, 350, 10, lagMs, (v) => `${v} ms`, (v) => { lagMs = v; recompute(); }, 'clock');
     const fx = named(pick(['No fix', 'Primary for 10 s', 'Wait for my write'], 0, (i) => { fix = i; recompute(); }), 'Reads:');
-    f.controls.append(play.node, ts.node, ls.node, fx.node);
+    f.controls.append(play.row, ls.node, fx.node);
     paint();
     return f.node;
   }),
@@ -149,7 +150,7 @@ export const FIGS = {
         { id: 'users', kind: 'client', label: 'Users', x: 116, y: 48, rps: RATE / SCALE, keys: 1000, timeoutMs: 4000 },
         { id: 'web', kind: 'server', label: 'Web', x: 116, y: 148, servers: 4, serviceMs: 10 },
         { id: 'dir', kind: 'service', label: 'Directory', x: 116, y: 248, servers: 4, serviceMs: 10, policy: { type: 'hash' } },
-        ...Array.from({ length: k }, (_, i): PartSpec => ({ id: `c${i}`, kind: 'db', label: `Cluster ${i + 1}`, x: 296, y: 248 - i * 50, w: 40, serviceMs: (1000 * SCALE) / CAP })),
+        ...Array.from({ length: k }, (_, i): PartSpec => ({ id: `c${i}`, kind: 'db', label: `Cluster ${i + 1}`, x: 288, y: 248 - i * 50, w: 40, serviceMs: (1000 * SCALE) / CAP })),
       ];
       const links = [
         { from: 'users', to: 'web', ms: 60 },

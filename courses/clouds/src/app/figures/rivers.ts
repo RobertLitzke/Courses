@@ -97,7 +97,7 @@ export const atmosphericRiverDiagram: FigureFactory = () => {
   const side = (s: number) => mid.map(([x, y], i): Pt => {
     const [a, b] = [mid[Math.max(0, i - 1)], mid[Math.min(mid.length - 1, i + 1)]];
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const half = 14 - 4 * (i / 30);
+    const half = 12.5 - 2.5 * (i / 30);
     return [x - (s * (b[1] - a[1]) * half) / len, y + (s * (b[0] - a[0]) * half) / len];
   });
   const band = blend([0, 1, 1, 0], [[0, '#38a7b3', 0.35], [0.3, '#1f93a5', 0.9], [1, COL.dew, 1]]);

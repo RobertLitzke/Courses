@@ -28,7 +28,9 @@ describe('lesson 10: the long wave', () => {
   it('peaks at a quarter wavelength, and the Sound sits about half way there', () => {
     const q = resonantKm(60);
     expect(q).toBeCloseTo(271, -1);
-    expect(headGain(q, 60)).toBeGreaterThan(10);
+    // At its peak, no taller than the largest tides on Earth (about 16 m, Bay of Fundy).
+    expect(headGain(q, 60)).toBeGreaterThan(5);
+    expect(headGain(q, 60) * MOUTH_RANGE).toBeLessThan(17);
     expect(headGain(q * 0.6, 60)).toBeLessThan(headGain(q * 0.9, 60));
     expect(headGain(q * 1.4, 60)).toBeLessThan(headGain(q * 1.1, 60));
     // A short basin barely amplifies.

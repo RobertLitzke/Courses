@@ -71,7 +71,7 @@ export function stormFuel(a: StormAir): Fuel {
 /** The ground's temperature through a spring day on the Plains, °C: 16 at 5 a.m., 34 at 3 p.m. */
 export const dayGroundC = (hour: number) => 16 + 18 * Math.max(0, Math.sin(((hour - 5) / 20) * Math.PI));
 /** The day's dew point, °C: damp air in from the Gulf of Mexico. */
-export const DAY_DEW_C = 18;
+export const DAY_DEW_C = 15;
 /**
  * How hot the ground must get before its bubbles break through a cap `capC`
  * warmer than the air under it, °C. With no cap, bubbles start rising once the

@@ -75,7 +75,7 @@ export function buildDays(mode: BuildMode, bug: boolean, registry: boolean): Bui
   return out;
 }
 
-const count = (n: number) => (n >= 1e6 ? `${Math.round(n / 1e6)} million` : Math.round(n).toLocaleString('en-US'));
+const count = (n: number) => (n >= 1e9 ? `${Number((n / 1e9).toFixed(1))} billion` : n >= 1e6 ? `${Math.round(n / 1e6)} million` : Math.round(n).toLocaleString('en-US'));
 
 export const FIGS = {
   'datasets-conflate': () => {
@@ -131,7 +131,7 @@ export const FIGS = {
   },
 
   'datasets-bench': figure(['caught'], (_ctx, t) => {
-    const f = LOOK.frame(400, 262, 5);
+    const f = LOOK.frame(400, 262, 6);
     const g = svg('g');
     f.svg.append(g);
     let mode: BuildMode = 'incremental';

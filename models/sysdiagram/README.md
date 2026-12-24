@@ -16,7 +16,8 @@ own colours.
   loaded over the parts behind), `hash` (by key, `key mod n` or a ring
   function), `failover` (first target that is up), `cache` (answer a share
   `hit` of requests, or those `hot(key)` says are held, and pass the rest
-  on), `fanout` (ask every target, answer once `need` have answered: a
+  on), `aside` (ask its first link, a cache, and on a miss its second, the
+  store), `fanout` (ask every target, answer once `need` have answered: a
   quorum or a scatter and gather) and `async` (answer at once, pass a copy
   on: a queue or log). A client part has `rps`, `keys` and Zipf `skew`,
   `timeoutMs`, `retries` and `backoffMs`. A part with `health: true` skips

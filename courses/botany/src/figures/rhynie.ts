@@ -103,7 +103,7 @@ export const cycleFigure = figure(['all'], (_ctx, t) => {
       ...spores(which), ...gametes(which),
       ink(left ? 98 : 302, 78, 'the plant you see', { anchor: 'middle' }),
       // Round the cycle: spores one way, sperm or pollen and then the young plant the other.
-      arrow('M168,122 Q200,108 232,122 m-9,-1 l9,1 l-4,-8', INK), ...lines(200, 92, ['spores', 'on the wind'], soft, { anchor: 'middle', edge: '#e9efd8' }, 14),
+      arrow('M168,122 Q200,108 232,122 m-9,-1 l9,1 l-4,-8', INK), ...lines(200, 92, which === 'pine' ? ['spores stay', 'in the cones'] : ['spores', 'on the wind'], soft, { anchor: 'middle', edge: '#e9efd8' }, 14),
       arrow('M232,206 Q200,220 168,206 m9,1 l-9,-1 l4,8', wet), ...lines(200, 184, c.water ? ['sperm swim', 'to eggs'] : ['pollen on', 'the wind'], soft, { anchor: 'middle', color: wet, edge: '#e2eacf' }, 14),
       words(200, 158, c.name, { as: 'title', anchor: 'middle', color: INK, edge: '#e6edd4' }),
       ink(12, 262, c.water ? 'Needs water to breed:' : 'Breeds without water:', { color: wet }), soft(148, 262, c.water ? 'the sperm swim in rain or dew' : 'the wind carries the pollen'),

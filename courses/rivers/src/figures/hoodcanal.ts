@@ -58,7 +58,7 @@ const flushFigure = figure(['hypoxic'], (_ctx, t) => {
       ...ax.ground,
       box(ax.X(0), ax.Y(HYPOXIC), 346, ax.Y(0) - ax.Y(HYPOXIC), COL.bad, { opacity: 0.15 }),
       rule(ax.X(0), ax.Y(HYPOXIC), ax.X(365), ax.Y(HYPOXIC), red, 1.2, { 'stroke-dasharray': '5 3' }),
-      ink(end > 200 ? ax.X(0) + 6 : ax.X(365) - 5, ax.Y(HYPOXIC) + 14, 'hypoxic, below 2', { anchor: end > 200 ? 'start' : 'end', color: red }),
+      ink(ax.X(365) - 5, ax.Y(HYPOXIC) - 6, 'hypoxic below here', { anchor: 'end', color: red, edge: LOOK.paper[0] }),
       ax.between(line(0, end), [[0, 0], [end, 0]], COL.oxygen, 0.16),
       ax.curve(line(0, end), green, 2.8),
       ...(shown ? [ax.curve(line(end, 365), green, 1.4, '3 4')] : []),

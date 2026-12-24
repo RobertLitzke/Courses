@@ -90,8 +90,9 @@ export const acaFigure = figure(['aca'], (_ctx, t) => {
     parts.push(cream(14, 261, 'Tax plus premium on the next $1,000', { edge }), ...low.ground,
       low.curve(rate(0, line138 - 1000), LOOK.lit(COL.tax)), low.curve(rate(Math.ceil(line138 / 1000) * 1000, line400 - 1000), LOOK.lit(COL.tax)), low.curve(rate(line400 + 500, MAX), LOOK.lit(COL.tax)),
       svg('path', { d: `M${low.X(line400)} 330V272m-4 6l4 -7l4 7`, stroke: SPENT, 'stroke-width': 2, fill: 'none' }),
+      svg('path', { d: `M${low.X(magi)} ${magi > line400 && magi < line400 + 45_000 ? 290 : 270}V330`, stroke: GOLD, 'stroke-width': 1.3 }),
       cream(low.X(line400) + 8, 284, `${k(jump)} at the line`, { color: SPENT, edge }),
-      post(line138, NOTE, foot + 2, foot + 22), post(line138, NOTE, 270, 330), svg('path', { d: `M${low.X(magi)} 270V330`, stroke: GOLD, 'stroke-width': 1.3 }),
+      post(line138, NOTE, foot + 2, foot + 22), post(line138, NOTE, 270, 330),
       pale(14, 348, 'Across: income (MAGI). Each ridge: a plan at one price.'));
     redraw(g, ...parts);
   };

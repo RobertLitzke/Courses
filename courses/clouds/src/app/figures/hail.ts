@@ -116,7 +116,7 @@ export const hailstoneFigure = figure(['golf'], (ctx, t) => {
     const long = 22 + up * 1.7;
     for (let i = 0; i < 7; i++) {
       const lane = CORE + [-34, 28, -8, 38, -22, 12, -40][i];
-      const k = (i / 7 + run * (0.06 + up * 0.011)) % 1;
+      const k = (i / 7 + run) % 1;
       const y1 = GROUND - 6 - k * (GROUND - TOP - 60);
       const pts: Pt[] = Array.from({ length: 9 }, (_, j) => {
         const y = Math.min(GROUND - 4, y1 + long * (1 - j / 8));
@@ -183,7 +183,7 @@ export const hailstoneFigure = figure(['golf'], (ctx, t) => {
     words(12, FROST - 6, '0 °C', { color: NIGHT.ice }),
     words(12, FROST + 16, 'warmer', { as: 'note', color: '#ffe3cf' }),
     words(12, 26, 'Inside the storm', { as: 'title' }),
-    words(12, 43, 'dots: water below 0 °C, still liquid', { as: 'note', color: NIGHT.dew }),
+    words(390, 23, 'dots: water below 0 °C,', { as: 'note', anchor: 'end', color: NIGHT.dew }), words(390, 38, 'still liquid', { as: 'note', anchor: 'end', color: NIGHT.dew }),
     span(SX - bar / 2, 226, SX + bar / 2, 226), words(SX, 243, metric ? '5 cm' : '2 inches', { as: 'note', anchor: 'middle' }),
     LOOK.pale(390, H - 11, 'storm not to scale', { anchor: 'end' }),
   );
@@ -206,7 +206,7 @@ export const hailstoneFigure = figure(['golf'], (ctx, t) => {
     if (t.goal === 'golf' && cm >= 4) t.done();
   };
   const motion = stir(art.node, ctx, (dt) => {
-    run += dt;
+    run += dt * (0.12 + up * 0.022);
     if (life < 1) {
       life = Math.min(1, life + dt / 4.2);
       if (life >= 1) paint();

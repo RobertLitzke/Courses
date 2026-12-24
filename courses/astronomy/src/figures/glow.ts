@@ -30,7 +30,7 @@ const THREE = [['red', 620, '#ff4a2e'], ['green', 535, '#43c95a'], ['blue', 460,
 
 export const glowFigure = figure(['no-green'], (_ctx, t) => {
   let logT = Math.log10(5800);
-  let sawRed = false;
+  let sawOrange = false;
   let sawBlue = false;
   const rnd = makeRng(1900);
   /** The boiling surface: soft patches, a little darker or brighter than the rest. */
@@ -83,17 +83,17 @@ export const glowFigure = figure(['no-green'], (_ctx, t) => {
       svg('path', { d: `M${X0},${FLOOR}H${X1}`, stroke: INKS.cream, 'stroke-width': 1.3 }),
       LOOK.cream(X0, 213, 'Glow at each wavelength, scaled to its peak', { edge: LOOK.dusk[1] }),
       LOOK.pale(X0, FLOOR + 17, String(LO)), LOOK.cream(nx(565), FLOOR + 17, 'what we see', { anchor: 'middle' }), LOOK.pale(nx(1500), FLOOR + 17, '1,500', { anchor: 'middle' }), LOOK.pale(X1, FLOOR + 17, '2,500 nm', { anchor: 'end' }),
-      ...(share < 1 && share > 0 ? [svg('path', { d: `M${nx(pk)},${TOP - 12}V${FLOOR}`, stroke: GOLD, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }), LOOK.cream(nx(pk) + (share > 0.7 ? -7 : 7), TOP, `peak ${big(pk)} nm`, { color: GOLD, anchor: share > 0.7 ? 'end' : 'start', edge: LOOK.dusk[0] })] : []),
+      ...(share < 1 && share > 0 ? [svg('path', { d: `M${nx(pk)},${TOP - 12}V${FLOOR}`, stroke: GOLD, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }), LOOK.cream(nx(pk) + (share > 0.7 ? -7 : 7), TOP, `peak ${big(pk)} nm`, { color: GOLD, anchor: share > 0.7 ? 'end' : 'start', edge: LOOK.dusk[0] })] : [LOOK.cream(X0 + 24, TOP, `← peak ${big(pk)} nm, off the chart`, { color: GOLD, edge: LOOK.dusk[0] })]),
     );
   };
   const tell = () => {
     const T = 10 ** logT;
     const pk = peakNm(T);
-    if (T < 4000) sawRed = true;
+    if (T < 4000) sawOrange = true;
     if (T > 9000) sawBlue = true;
     const where = pk < 380 ? 'in the ultraviolet, beyond violet' : pk > 750 ? 'in the infrared, beyond red' : pk < 450 ? 'in the blue-violet' : pk < 495 ? 'in the blue' : pk < 570 ? 'in the green' : pk < 590 ? 'in the yellow' : pk < 620 ? 'in the orange' : 'in the red';
     f.readout.textContent = `At ${big(T)} K the glow peaks ${where}, and each square meter gives off ${Math.abs(perArea(T) - 1) < 0.06 ? 'about' : `${sig(perArea(T), 2)} times`} as much light as the Sun’s surface. The eye sees ${colourName(T)}${pk >= 495 && pk < 570 ? ': the curve is so broad that every color is there, and together they look white' : ''}.`;
-    if (sawRed && sawBlue && t.goal === 'no-green') t.done();
+    if (sawOrange && sawBlue && t.goal === 'no-green') t.done();
   };
   const show = () => { art.paint(); words(); tell(); };
   const s = slider('Temperature', Math.log10(1500), Math.log10(40000), 0.005, logT, (v) => `${big(10 ** v)} K`, (v) => { logT = v; show(); }, 'heat');

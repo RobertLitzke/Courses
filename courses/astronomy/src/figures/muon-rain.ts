@@ -97,7 +97,7 @@ export const muonRainFigure = figure(['count'], (ctx, t) => {
       LOOK.cream(386, 46, `${SUMMIT} an hour pass the summit`, { anchor: 'end' }),
       LOOK.pale(386, 62, `${DROP.toLocaleString('en-US')} m up`, { anchor: 'end' }),
       svg('path', { d: `M100,${TOP}H386`, stroke: INKS.pale, 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0.7 }),
-      svg('circle', { cx: 20, cy: 247, r: 3.4, fill: '#ef8264' }), LOOK.cream(28, 251, 'a muon decayed', { as: 'note', edge: '#1c2857' }),
+      svg('circle', { cx: 20, cy: 247, r: 3.4, fill: '#ef8264' }), LOOK.cream(28, 251, 'decayed here', { as: 'note', edge: '#1c2857' }),
       LOOK.cream(14, 295, `${n} an hour reach the sea`, { color: GOLD, edge: '#14305a' }),
       LOOK.cream(at(SEA) + 6, 295, `counted: ${SEA}`, { edge: '#14305a' }),
       edge(g0, g1, 306, (g1 - g0) / (SUMMIT / 20)),

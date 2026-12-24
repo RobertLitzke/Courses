@@ -119,7 +119,7 @@
    "id": "memcached-flow",
    "title": "One miss in ten, one in a hundred",
    "purpose": "Work out that the database feels the misses and not the hits, so 90% to 99% cuts its load tenfold.",
-   "now": "Hits turn back at the cache and misses go on to the database in their own color, because the old dots were too small to follow.",
+   "now": "Hits are answered by the cache; on a miss the cache answers in amber and the web server asks the database itself, as the lesson describes. The old dots were too small to follow.",
    "states": [
     "click('It falls to a tenth');click('Lock it in');await wait(4000)",
     "click('It halves');click('Lock it in');set(0,60);await wait(6000)",

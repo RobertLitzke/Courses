@@ -33,7 +33,10 @@ export const fogMakerFigure = figure(['steam'], (_ctx, t) => {
   const [W, H, Y] = [400, 216, 182];
   const f = LOOK.frame(W, H, 4);
   const g = svg('g');
-  f.svg.append(bands(W, Y), g);
+  // Hills and trees to lose in the fog: how deep it is shows in what it hides.
+  const hill = (y0: number, rise: number, w: number, fill: string) => svg('path', { d: `${smooth(along(-4, 292, (x) => y0 - rise * Math.sin(x / w) - rise * 0.4 * Math.sin(x / (w * 0.37)), 12))}L292,${Y}L-4,${Y}Z`, fill });
+  const tree = (x: number, tall: number) => svg('path', { d: `M${x},${Y - tall}l${tall * 0.2},${tall * 0.42}h${-tall * 0.09}l${tall * 0.18},${tall * 0.42}h${-tall * 0.22}v${tall * 0.16}h${-tall * 0.14}v${-tall * 0.16}h${-tall * 0.22}l${tall * 0.18},${-tall * 0.42}h${-tall * 0.09}Z`, fill: '#4b3f70' });
+  f.svg.append(bands(W, Y), hill(112, 14, 58, '#b3a5d2'), hill(142, 9, 41, '#8877b2'), ...([[150, 44], [172, 58], [193, 40], [246, 52], [268, 36]] as const).map(([x, tall]) => tree(x, tall)), g);
   let surfaceC = 4;
   let airC = 10;
   let wind = 0;
@@ -47,7 +50,7 @@ export const fogMakerFigure = figure(['steam'], (_ctx, t) => {
     const parts: SVGElement[] = [];
     const veil = (y0: number, y1: number, strong: number) => {
       const b = blend([0, 0, 0, 1], [[0, '#ffffff', 0], [0.25, '#fbf6fa', strong], [1, '#e9e0ee', 1]]);
-      parts.push(b.node, svg('path', { d: `${smooth(along(-4, 290, (x) => y0 + Math.sin(x / 23) * Math.min(5, (y1 - y0) / 5), 12))}L290,${y1}L-4,${y1}Z`, fill: b.fill }));
+      parts.push(b.node, svg('path', { d: `${smooth(along(-4, 292, (x) => y0 + Math.sin(x / 23) * Math.min(5, (y1 - y0) / 5), 12))}L292,${y1}L-4,${y1}Z`, fill: b.fill }));
     };
     if (kind === 'shallow') veil(Y - 26, Y, 0.95);
     if (kind === 'advection') veil(Y - 116, Y, 0.92);

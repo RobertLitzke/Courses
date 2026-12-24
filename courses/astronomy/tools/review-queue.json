@@ -2,10 +2,11 @@
   {
     "lesson": "muons",
     "added": "2026-12-23",
-    "what": "the muon rain figure redrawn as a playground: its task and caption changed",
+    "what": "the muon rain figure redrawn as a playground: its task and caption changed; one factor corrected in three places",
     "notes": [
       "Figure muon-rain has no guess now; the task says to let moving clocks run slow and match the count.",
-      "The caption says each line stands for about twenty muons."
+      "The caption says each line stands for about twenty muons.",
+      "At 99.5% of light's speed a clock runs 10 times slow, as the figure works out. The text said about nine, and a mountain just over two hundred metres high; now about ten, a tenth, and just under two hundred. (Frisch and Smith's own figure was near nine because the muons slow down in the air.)"
     ]
   },
   {
@@ -36,10 +37,11 @@
   {
     "lesson": "colour",
     "added": "2026-12-23",
-    "what": "the glow figure redrawn as a playground: its task and caption changed",
+    "what": "the glow figure redrawn as a playground: its task and caption changed; the coolest stars are deep orange, in the text and in the glow figure and its task",
     "notes": [
       "Figure glow has no guess now; it starts at the Sun's temperature and the task is to look for a green star.",
-      "Star colors caption: the stars are now in two rows, coolest first."
+      "Star colors caption: the stars are now in two rows, coolest first.",
+      "The text and figure said deep red; the eye sees a 2,500 K glow as orange, which is what the figure draws."
     ]
   },
   {
@@ -81,5 +83,11 @@
     "notes": [
       "Both now use the sign ∗, because the plain asterisk was read as italics and dropped."
     ]
+  },
+  {
+    "lesson": "dark-stars",
+    "added": "2026-12-23",
+    "what": "caption of the squeeze figure: arrows, now that there are five",
+    "notes": []
   }
 ]

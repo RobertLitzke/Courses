@@ -117,7 +117,7 @@ const outboxFigure = figure(['outbox'], (ctx, t) => {
       ...(twice ? [LOOK.pale(12, 303, 'times sent')] : []));
     f.readout.textContent = mode === 'dual'
       ? `${orders.length} orders saved, ${published} events published. ${missing ? `${missing} order${missing > 1 ? 's' : ''} the rest of the company will never hear about.` : 'None lost yet.'}`
-      : `${orders.length} orders saved, ${published} published, none lost. ${twice ? `${twice} event${twice > 1 ? 's were' : ' was'} sent again after a relay crash; consumers drop repeats by event ID.` : ''}`;
+      : `${orders.length} orders saved, ${published} published, none lost. ${twice ? `${twice} repeat${twice > 1 ? 's' : ''} sent after relay crashes; consumers drop them by event ID.` : ''}`;
   };
   const tick = (dt: number, draw = true) => {
     clock += dt;

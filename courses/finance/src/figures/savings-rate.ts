@@ -43,7 +43,7 @@ const yearsText = (n: number) => (n === Infinity ? 'never' : n < 1 ? 'under a ye
  * curve less than saving moves you along it.
  */
 export const yearsFigure = figure(['sooner'], (_ctx, t) => {
-  const f = LOOK.frame(W, 272, 4);
+  const f = LOOK.frame(W, 272, 5);
   const g = svg('g');
   f.svg.append(g);
   let s = 0.5;
@@ -62,6 +62,9 @@ export const yearsFigure = figure(['sooner'], (_ctx, t) => {
     const n = yearsToEnough(s, r, w);
     const base = r !== 0.05 || w !== 0.04;
     const y = a.Y(Math.min(60, n));
+    // Off the top of the chart, the number stands to the right of the curve.
+    const high = n > 58;
+    const name = high ? a.X(Math.max(s, curve(r, w)[0]?.[0] ?? s)) + 22 : a.X(s) + (s < 0.12 ? 12 : 7);
     redraw(g,
       ...a.parts,
       ...(base ? [a.path(curve(0.05, 0.04), COL.soft, 1.4, '4 3')] : []),
@@ -69,7 +72,7 @@ export const yearsFigure = figure(['sooner'], (_ctx, t) => {
       a.drop(s, n, deep(COL.spending)),
       ...(known ? [] : [rule(a.X(0.6), 34, a.X(0.6), a.Y(0), INK), ink(a.X(0.6) + 7, a.Y(12) + 5, '?', { as: 'title' })]),
       a.dot(s, Math.min(60, n), COL.spending, 5),
-      ink(a.X(s) + (s < 0.12 ? 12 : 7), Math.max(50, y - 9), yearsText(n), { as: 'title', color: deep(COL.spending), edge: LOOK.paper[0] }),
+      ink(name, Math.max(50, y - 9), `${yearsText(n)}${n > 60 ? ', off the top' : ''}`, { as: 'title', color: deep(COL.spending), edge: LOOK.paper[0] }),
       ...key(264, [[LEFT, { text: `${pct(r, r * 1000 % 10 ? 1 : 0)} real return, ${pct(w, 2)} withdrawals`, color: COL.balance }], ...(base ? [[282, { text: '5% and 4%', color: COL.soft, dash: true }] as const] : [])]),
     );
     if (!known) return;

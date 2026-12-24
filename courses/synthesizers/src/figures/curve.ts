@@ -28,6 +28,9 @@ const CURVES = [
 ] as const;
 const STRIKES = [0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1];
 
+/** The article before a strike: a 40%, but an 85%. */
+const an = (s: number) => (s >= 0.795 && s < 0.895 ? 'an' : 'a');
+
 /** The velocity, 0 to 1, a strike of `s` gives on a curve. */
 export function velocityOf(s: number, gamma: number): number {
   return Math.pow(s, gamma);
@@ -98,15 +101,15 @@ export const curveFigure = figure(['curves'], (ctx, t) => {
     );
     f.readout.textContent =
       curve === 0
-        ? `Soft curve: a ${Math.round(s * 100)}% strike already sends ${midi}. Easy to play loud, hard to play quietly.`
+        ? `Soft curve: ${an(s)} ${Math.round(s * 100)}% strike already sends ${midi}. Easy to play loud, hard to play quietly.`
         : curve === 1
-          ? `Linear: the number follows your hand, ${midi} for a ${Math.round(s * 100)}% strike.`
-          : `Hard curve: a ${Math.round(s * 100)}% strike sends only ${midi}. Quiet playing is easy; loud takes a real strike.`;
+          ? `Linear: the number follows your hand, ${midi} for ${an(s)} ${Math.round(s * 100)}% strike.`
+          : `Hard curve: ${an(s)} ${Math.round(s * 100)}% strike sends only ${midi}. Quiet playing is easy; loud takes a real strike.`;
     seen.add(curve);
     if (seen.size === 3) t.done();
   };
   const sc = pills('Curve', { options: CURVES.map((c) => c.name), value: curve, onInput: (v) => { curve = v; paint(); }, color: 'filter' });
-  const ss = slider('Strike', 0, STRIKES.length - 1, 1, strike, (v) => `${Math.round(STRIKES[v] * 100)} %`, (v) => { strike = v; paint(); }, 'filter');
+  const ss = slider('Strike', 0, STRIKES.length - 1, 1, strike, (v) => `${Math.round(STRIKES[v] * 100)}%`, (v) => { strike = v; paint(); }, 'filter');
   f.controls.append(sc.node, ss.node, sound.button);
   paint();
   return f.node;

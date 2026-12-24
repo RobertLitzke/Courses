@@ -50,7 +50,7 @@ export const densityStill = () => {
     a.dot(3.98, density(3.98), COL.ink, 5), ink(a.X(4) + 8, a.Y(1000) - 8, 'densest, 4 °C'),
     a.dot(7, density(7), co, 5.5), ink(a.X(7) + 6, a.Y(density(7)) + 23, 'lake bottom, 7 °C', { color: co, anchor: 'end', edge: LOOK.paper[0] }),
     a.dot(22, density(22), wa, 5.5), ink(a.X(22) - 11, a.Y(density(22)) + 7, 'lake top, 22 °C', { color: wa, anchor: 'end' }),
-    soft(a.X(0) + 8, 228, 'ice: 917, far below this scale'),
+    soft(a.X(4) + 8, 228, 'ice: 917, far below this scale'),
   );
   return { node: s.node };
 };
@@ -98,24 +98,33 @@ export interface LakeState {
 /**
  * A year of the lake in steps of `dt` months, starting mixed on 1 January.
  * While mixed, the whole lake follows the surface; once layered, the bottom
- * keeps its temperature, warming only very slowly.
+ * keeps its temperature, warming only very slowly. A strong wind can hold the
+ * layers off until May, with the whole lake colder than the season; its top then
+ * catches up over a few weeks, not at once.
  */
 export function lakeYear(wind: number, dt = 0.02): LakeState[] {
   const out: LakeState[] = [];
   let bottom = surfaceTemp(0);
   let last = bottom;
+  let [behind, since] = [0, 0]; // how far the top lagged the season when the layers set, and when
   for (let i = 0; i * dt <= 12 + 1e-9; i++) {
     const m = i * dt;
     const top = surfaceTemp(m);
     let mixed = mixedDepth(top, bottom, wind);
-    if (mixed >= DEPTH) {
+    const was = out[i - 1];
+    if (mixed >= DEPTH && was?.mixed < DEPTH && was.month > 6) {
+      // The fall turnover: the stirring reaches the bottom, and the two layers' heat is shared by the depth each filled.
+      bottom = Math.min(top, was.bottom + ((was.top - was.bottom) * was.mixed) / DEPTH);
+      mixed = DEPTH;
+    } else if (mixed >= DEPTH) {
       // Mixed through: cooling sinks to the bottom at once, while warming is
       // shared with the whole depth, so the deep water warms only a seventh as fast.
       bottom = top <= bottom ? top : bottom + Math.max(0, top - last) / 7;
       mixed = top - bottom < 0.05 ? DEPTH : mixedDepth(top, bottom, wind);
     } else bottom += 0.12 * dt;
     last = top;
-    out.push({ month: m, top: mixed >= DEPTH ? bottom : top, bottom, mixed });
+    if (mixed >= DEPTH) [behind, since] = [Math.max(0, top - bottom), m];
+    out.push({ month: m, top: mixed >= DEPTH ? bottom : top - behind * Math.exp((since - m) / 0.35), bottom, mixed });
   }
   return out;
 }
@@ -124,7 +133,8 @@ export function lakeYear(wind: number, dt = 0.02): LakeState[] {
 export function tempAt(s: LakeState, z: number): number {
   if (s.mixed >= DEPTH) return s.top;
   const w = Math.max(1.5, 0.25 * s.mixed);
-  return s.bottom + (s.top - s.bottom) * 0.5 * (1 - Math.tanh((z - s.mixed) / w));
+  const warm = (d: number) => 1 - Math.tanh((d - s.mixed) / w);
+  return s.bottom + ((s.top - s.bottom) * (warm(z) - warm(DEPTH))) / (warm(0) - warm(DEPTH));
 }
 
 /** The first month of autumn (after August) when the lake is mixed through, or -1. */
@@ -193,7 +203,7 @@ export const yearFigure = figure(['mixed'], (ctx, t) => {
     redraw(g,
       cream(12, 34, name[0].toUpperCase() + name.slice(1), { as: 'figure', ...edge }),
       cream(13, 53, wind > 0 ? `wind ${wind} m/s` : 'no wind', { color: WIND, ...edge }),
-      mixed ? null : pale(13, 69, `top ${(top - bottom).toFixed(1)}° warmer`, edge),
+      mixed ? null : cream(13, 69, `top ${(top - bottom).toFixed(1)}° warmer`, edge),
       ...(mixed
         ? [cream(108, Y(30), 'mixed', { anchor: 'middle', ...edge }), cream(108, Y(30) + 16, 'top to bottom', { anchor: 'middle', ...edge })]
         : [
@@ -202,7 +212,7 @@ export const yearFigure = figure(['mixed'], (ctx, t) => {
           cream(62, middle, 'thermocline', edge),
           s.mixed < 54 ? cream(76, lower, 'hypolimnion', edge) : null,
         ]),
-      ...[20, 40, 60].map((z) => pale(BUOY - 7, Y(z) + 4, `${z} m`, { anchor: 'end', ...edge })),
+      ...[20, 40, 60].map((z) => cream(BUOY - 7, Y(z) + 4, `${z} m`, { anchor: 'end', ...edge })),
       ...[5, 10, 15, 20].map((v) => pale(T(v), 327, `${v}°`, { anchor: 'middle' })),
       pale(T(20) + 16, 327, 'C'),
       cream(Math.max(T(top), BUOY + 34), ART_TOP - 9, `${top.toFixed(1)}°`, { anchor: 'middle', ...edge }),
@@ -214,7 +224,7 @@ export const yearFigure = figure(['mixed'], (ctx, t) => {
     if (!mixed && month > 5 && month < 10) sawLayers = true;
     const said = mixed
       ? month > 6
-        ? `${when(month)}: the top has cooled to the bottom's ${bot.toFixed(1)} °C (${F(bot)} °F), and the whole lake is one temperature. The wind now stirs all 65 metres, and will until spring.`
+        ? `${when(month)}: top and bottom are both ${bot.toFixed(1)} °C (${F(bot)} °F): the whole lake is one temperature. The wind now stirs all 65 metres, and will until spring.`
         : `${when(month)}: mixed top to bottom at ${s.top.toFixed(1)} °C (${F(s.top)} °F). The top and bottom weigh the same, so the wind stirs the whole lake.`
       : `${when(month)}: ${top.toFixed(1)} °C (${F(top)} °F) at the top, ${bot.toFixed(1)} °C (${F(bot)} °F) at the bottom. The wind mixes the top ${Math.round(s.mixed)} m; below the thermocline the water keeps the temperature it had when the layers set in spring.`;
     f.readout.textContent = said[0].toUpperCase() + said.slice(1);

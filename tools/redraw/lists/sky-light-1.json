@@ -148,7 +148,7 @@
    "purpose": "Work out why a point flickers and a disk holds steady: the disk lays many shifted patterns over the eye at once.",
    "now": "The pattern is smooth and the chart is full from the start. How much each one flickers is written under the chart. It moves while you play and then rests.",
    "states": [
-    "set(0,3)",
+    "set(0,4)",
     "set(0,30)",
     "set(0,30);set(1,900)"
    ]

@@ -88,7 +88,7 @@ const meters = (d: number) => (d >= 1 ? `${d.toFixed(1)} m` : `${Math.round(d * 
 // holds a bat's calls apart, so the rate can climb steeply only when the moth
 // is very near and the wait is very short.
 export const rateFigure = figure(['near'], (_ctx, t) => {
-  const f = LOOK.frame(W, 262, 3);
+  const f = LOOK.frame(W, 262, 4);
   const g = svg('g');
   f.svg.append(g);
   let d = 10;
@@ -110,13 +110,11 @@ export const rateFigure = figure(['near'], (_ctx, t) => {
     const name = (from: number, to: number, name: string, color: string, end = false) => LOOK.ink(end ? ax.X(to) : (ax.X(from) + ax.X(to)) / 2, end ? top - 8 : top + 16, name, { anchor: end ? 'end' : 'middle', color: LOOK.deep(color) });
     const right = ax.X(d) > 290;
     redraw(g,
-      ...band(10, DETECT, COL.soft, 0.07),
-      ...band(DETECT, 0.8, COL.call, 0.1),
-      ...band(0.8, 0, COL.cost, 0.22),
+      // The stages of the hunt would give the guess away. The curve is traced only as far as the moth has come.
+      ...(open() ? [...band(10, DETECT, COL.soft, 0.07), ...band(DETECT, 0.8, COL.call, 0.1), ...band(0.8, 0, COL.cost, 0.22)] : []),
       ...ax.ground,
-      name(10, DETECT, 'search', COL.soft), name(DETECT, 0.8, 'approach', COL.call), name(0.8, 0, 'buzz', COL.cost, true),
-      // Traced only as far as the moth has come, so the guess is not given away.
       ...(open() ? [
+        name(10, DETECT, 'search', COL.soft), name(DETECT, 0.8, 'approach', COL.call), name(0.8, 0, 'buzz', COL.cost, true),
         ax.curve(curve.filter(([x]) => x >= d), COL.call, 2.8),
         svg('path', { d: `M${ax.X(d)},${ax.Y(0)} V${ax.Y(r)}`, stroke: LOOK.deep(COL.moth), 'stroke-width': 1.3 }),
         mothTop(ax.X(d), ax.Y(0) - 1, 0.75),

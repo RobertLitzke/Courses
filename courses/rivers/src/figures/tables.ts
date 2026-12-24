@@ -51,7 +51,7 @@ const beach = figure(['minus'], (_ctx, t) => {
       ...soil((x) => Y(beachFt((x - 20) / 1.85)), 0, W, BASE, { fill: '#e6d8b8', every: 6 }),
       ...(edge > high ? [run(strip, deep(COL.sediment), 5)] : []),
       rule(X(edge), Y(level), W, Y(level), sea, 2.6),
-      rule(12, Y(0), 392, Y(0), INK.ink, 1.1, { 'stroke-dasharray': '5 3' }), soft(392, Y(0) + (level > 0 ? 15 : -5), '0 ft: MLLW, the average lower low', { anchor: 'end', color: INK.ink, ...EDGE }),
+      rule(12, Y(0), 392, Y(0), INK.ink, 1.1, { 'stroke-dasharray': '5 3' }), soft(392, Y(0) + (level > 0 && level < 3.4 ? 15 : -5), '0 ft: MLLW, the average lower low', { anchor: 'end', color: INK.ink, ...EDGE }),
       rule(X(high), Y(MHHW), 392, Y(MHHW), INK.ink, 1.1, { 'stroke-dasharray': '2 3' }), soft(392, Y(MHHW) + (level > MHHW ? 15 : -5), `${MHHW} ft: the average higher high`, { anchor: 'end', color: INK.ink, ...EDGE }),
       ink(level <= 0 ? 345 : level > MHHW ? 150 : Math.max(X(edge) + 8, 60), Y(level) + (under ? 17 : -7), `${signed(level)} ft`, { as: 'title', color: sea, ...EDGE }),
       ink(12, 22, 'steep upper beach'), ink(X(88), Y(-3.5) + 14, 'low-tide terrace', { anchor: 'middle', edge: '#e6d8b8' }),
@@ -185,7 +185,7 @@ const currentFig = figure(['slack'], (ctx, t) => {
       ...ev.filter((e) => e.kind === 'slack').map((e) => cur.dot(e.hour, 0, INK.ink, 4)),
       ink(374, cur.Y(8) + 14, 'flood', { anchor: 'end', color: orange, ...EDGE }), ink(374, cur.Y(-8) - 6, 'ebb', { anchor: 'end', color: orange, ...EDGE }),
       rule(cur.X(now), tide.Y(15), cur.X(now), cur.Y(-8), INK.ink, 1.1), cur.dot(now, Math.max(-8, Math.min(8, u)), orange, 5.4),
-      ...(open() ? [ink(cur.X(wb) > 290 ? cur.X(wa) - 5 : cur.X(wb) + 5, cur.Y(-8) - 6, `${Math.round((b - a) * 60)} min`, { anchor: cur.X(wb) > 290 ? 'end' : 'start', ...EDGE })] : []),
+      ...(open() ? [ink(cur.X(wb) > 335 ? cur.X(wa) - 5 : cur.X(wb) + 5, cur.Y(-8) - (cur.X(wb) > 290 ? 21 : 6), `${Math.round((b - a) * 60)} min`, { anchor: cur.X(wb) > 335 ? 'end' : 'start', ...EDGE })] : []),
       ink(12, 294, `${c.name}, Saturday: the current table (model)`),
       ...ev.flatMap((e, i) => {
         const [x, y] = [i < half ? 12 : 206, 313 + (i % half) * 16];

@@ -194,7 +194,7 @@ export const FIGS = {
       return rule;
     };
     const s = seqFigure(ctx, {
-      h: 380, lines: 4, seconds: 10,
+      h: 380, lines: 4,
       script: () => {
         run = quorumRun(set);
         return { ...run, story: [0, run.writeDone + 20, run.readDone].map((at) => ({ at, text: say(at) })) };

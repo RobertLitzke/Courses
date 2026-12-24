@@ -97,7 +97,7 @@ export const mosfetSwitchFigure = figure(['logic'], (ctx, t) => {
     f.readout.textContent =
       (fresh ? `${q.reply()} ` : '') +
       `${FETS[kind].name}, ${volts(gate.volts)} on its gate: ${amps(id)} flows, the pump gets ${volts(vp)}, and the MOSFET turns ${watts(pf)} into heat. ` +
-      (full ? (pf < 0.5 ? 'Fully on, and cool.' : 'Fully on.') : id < 0.05 ? 'Off.' : 'Only partly on, so the MOSFET drops several volts and overheats.');
+      (full ? (kind === 'standard' && gate.volts === 5 ? 'That is enough for 2 A in this typical one, but a standard MOSFET is only promised to be fully on at 10 V.' : pf < 0.5 ? 'Fully on, and cool.' : 'Fully on.') : id < 0.05 ? 'Off.' : 'Only partly on, so the MOSFET drops several volts and overheats.');
     fresh = false;
     if (full && gate.volts === 3.3) t.done();
   };

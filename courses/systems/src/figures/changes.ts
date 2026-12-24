@@ -82,7 +82,7 @@ export const FIGS = {
     let r = triage(c, reviewers, two);
     const scene: Scene = { shares: [], reviewers, busy: 1, backlog: r.backlog, wrong: r.badBy, t: 0, over: false };
     const art = stage(W, H, (k) => drawChanges(k, art, scene), 0.5);
-    const f = frame({ drawing: art.node, lines: 4 });
+    const f = frame({ drawing: art.node, lines: 5 });
     const g = svg('g');
     art.svg.append(g);
     const tell = () => {

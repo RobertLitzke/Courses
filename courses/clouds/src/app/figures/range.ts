@@ -85,7 +85,7 @@ export const rainShadowFigure = figure(['shadow'], (ctx, t) => {
     const after = c.eastRH < 0.5
       ? ' It comes down the far side warming at the dry rate, with no cloud left to slow it: warm and dry. A rain shadow.'
       : cloudy
-        ? ' It reaches the basin a little warmer and drier than it was.'
+        ? ' It reaches the basin drier, and warmer than coast air simply lifted that high.'
         : '';
     f.readout.textContent = climb + after;
     if (t.goal === 'shadow' && c.eastRH < 0.5 && c.wrungG > 0) t.done();

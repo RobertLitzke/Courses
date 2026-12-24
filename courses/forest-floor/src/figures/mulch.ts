@@ -183,7 +183,7 @@ export const borrowFigure = figure(['depth'], (ctx, t) => {
     f.readout.textContent = now.draw <= 0 && month > 0
       ? `The ${name} now ${one ? 'holds more nitrogen than its' : 'hold more nitrogen than their'} fungi need, so ${They.toLowerCase()} ${give} some back to the soil.`
       : onTop
-        ? `On top, the ${name} ${take} nitrogen from the top 2 cm of soil; the root zone below barely notices. ${They} ${give} it back ${back ? `after about ${back < 24 ? `${back} months` : `${Math.round(back / 12)} years`}` : 'only after many years'}.`
+        ? `On top, the ${name} ${take} nitrogen from the top 2 cm of soil; the root zone below barely notices. ${back && back <= 36 ? `${They} ${give} it back after about ${back} months.` : `${They} ${one ? 'is' : 'are'} still borrowing at three years, and ${one ? 'pays' : 'pay'} back far later than if dug in.`}`
         : `Dug in, the ${name} ${take} nitrogen from the whole root zone, where every plant feels it. ${back && back <= 36 ? `${They} ${give} it back after about ${back} months.` : `${They} ${one ? 'is' : 'are'} still borrowing at three years.`}`;
     if (seen.size === 2 && month >= 12) t.done();
   };
@@ -213,7 +213,7 @@ export const interfaceStill = () => {
   const s = LOOK.still(W, H, LOOK.dusk);
   const { cream, pale, lit } = LOOK;
   const rng = makeRng(6);
-  const N = lit(COL.nitrogen);
+  const N = mix(lit(COL.nitrogen), '#ffffff', 0.35);
   const edge = '#33231a';
   s.svg.append(
     svg('path', { d: torn(-6, line, W + 12, H - line + 8, 7, 3), fill: '#5b4431' }),

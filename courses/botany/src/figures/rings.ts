@@ -87,7 +87,7 @@ export const growFigure = figure(['grow'], (_ctx, t) => {
       ...(years.length ? [words(266, 116, 'pale: spring wood', { as: 'note', color: '#ffe3a0', ...flat }), words(266, 131, 'dark: late summer', { as: 'note', color: '#e0a267', ...flat })] : []),
       ...(years.length ? [words(266, 162, `last ring: ${widths[widths.length - 1].toFixed(1)} mm`, flat), words(266, 177, `from ${years[years.length - 1]} cm of rain`, { as: 'note', color: DROP, ...flat })] : []),
       ...bars,
-      years.length ? words(CORE.x, 232, 'rain each year', { as: 'note', color: lit(COL.water), ...flat }) : words(CORE.x, CORE.y - 8, 'the same rings, laid flat', { as: 'note', color: PALE, ...flat }),
+      years.length ? words(388, 206, 'rain each year', { anchor: 'end', as: 'note', color: lit(COL.water), ...flat }) : words(CORE.x, CORE.y - 8, 'the same rings, laid flat', { as: 'note', color: PALE, ...flat }),
       words(CORE.x, H - 6, 'pith', { as: 'note', color: PALE, ...flat }),
       words(Math.min(386, CORE.x + total * core + 8), H - 6, 'bark', { as: 'note', color: PALE, anchor: 'end', ...flat }),
     );

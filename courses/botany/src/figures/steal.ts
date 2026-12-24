@@ -14,7 +14,7 @@ import { boxy, many } from './tree';
 const W = 400;
 
 export type Host = 'tomato' | 'wheat' | 'none';
-/** How strongly a dodder seedling is drawn to each host's smell (0 none). */
+/** How strongly a dodder seedling is drawn to each host's smell (0 none). Wheat's mix draws it on the whole, though one part of it repels. */
 const PULL: Record<Host, number> = { tomato: 1, wheat: 0.35, none: 0 };
 
 /**
@@ -77,15 +77,26 @@ function host(x: number, y: number, h: Host): SVGElement[] {
 export const dodderFigure = figure(['tomato'], (_ctx, t) => {
   const f = LOOK.frame(W, 262, 3);
   const g = svg('g');
-  f.svg.append(g);
+  const vines = svg('g');
+  const front = svg('g');
+  f.svg.append(g, vines, front);
   const { ink, soft } = LOOK;
   let left: Host = 'tomato';
   let right: Host = 'wheat';
   let seed = 1;
-  /** How far the seedlings have grown, 0 to 1. */
-  let grown = 1;
   const X = (x: number) => 200 + x * 132;
   const Y = (y: number) => 206 + y * 100;
+  /** Each seedling's stem and tip, drawn once and then only drawn out. */
+  let stems: { lines: SVGElement[]; tip: SVGElement; pts: P[] }[] = [];
+  const stretch = (k: number) => {
+    for (const { lines, tip, pts } of stems) {
+      for (const l of lines) l.setAttribute('stroke-dashoffset', (1 - k).toFixed(4));
+      const at = k * (pts.length - 1);
+      const [a, b] = [pts[Math.floor(at)], pts[Math.min(pts.length - 1, Math.floor(at) + 1)]];
+      tip.setAttribute('transform', `translate(${(a[0] + (b[0] - a[0]) * (at % 1)).toFixed(2)} ${(a[1] + (b[1] - a[1]) * (at % 1)).toFixed(2)})`);
+    }
+    front.setAttribute('visibility', k === 1 ? 'visible' : 'hidden');
+  };
   const paint = () => {
     const shown = open();
     const tries = shown ? 5 : 0;
@@ -96,27 +107,31 @@ export const dodderFigure = figure(['tomato'], (_ctx, t) => {
       // Bare ground, seen from a little above.
       svg('path', { d: 'M0,104 H400 V262 H0 Z', fill: COL.soil, opacity: 0.2 }), svg('path', { d: 'M0,104 H400', stroke: INK, 'stroke-width': 1, opacity: 0.35 }),
       ...host(X(-1), Y(-0.2), left), ...host(X(1), Y(-0.2), right),
-      ...runs.flatMap((r) => {
-        const all = r.path.map(([x, y]): P => [X(x), Y(y)]);
-        // One that wanders out of the picture is left at its edge.
-        const gone = all.findIndex(([x, y]) => y < 110 || y > 236 || x < 8 || x > 392);
-        const pts = all.slice(0, Math.max(2, Math.min(gone < 0 ? all.length : gone, Math.ceil(all.length * grown))));
-        const end = pts[pts.length - 1];
-        return [...curve(pts, ORANGE, 2.6), svg('circle', { cx: end[0].toFixed(1), cy: end[1].toFixed(1), r: 4.2, fill: ORANGE, stroke: INK, 'stroke-width': 1.3 })];
-      }),
       svg('ellipse', { cx: X(0), cy: Y(0) + 1, rx: 8, ry: 4.5, fill: '#a9824f', stroke: INK, 'stroke-width': 1.3 }), soft(X(0), Y(0) + (shown ? 46 : 20), shown ? 'five dodder seedlings start here' : 'a dodder seedling', { anchor: 'middle' }),
-      ...(shown && grown === 1 ? [ink(X(-1), 252, `${results.filter((r) => r === 'left').length} of 5`, { anchor: 'middle' }), ink(X(1), 252, `${results.filter((r) => r === 'right').length} of 5`, { anchor: 'middle' })] : []),
     );
+    stems = runs.map((r) => {
+      const all = r.path.map(([x, y]): P => [X(x), Y(y)]);
+      // One that wanders out of the picture is left at its edge.
+      const gone = all.findIndex(([x, y]) => y < 110 || y > 236 || x < 8 || x > 392);
+      const pts = all.slice(0, Math.max(2, gone < 0 ? all.length : gone));
+      const lines = curve(pts, ORANGE, 2.6);
+      for (const l of lines) for (const [k, v] of [['pathLength', '1'], ['stroke-dasharray', '1 1']]) l.setAttribute(k, v);
+      return { lines, pts, tip: svg('circle', { r: 4.2, fill: ORANGE, stroke: INK, 'stroke-width': 1.3 }) };
+    });
+    redraw(vines, ...stems.flatMap((s) => [...s.lines, s.tip]));
+    redraw(front, ...(shown ? [ink(X(-1), 252, `${results.filter((r) => r === 'left').length} of 5`, { anchor: 'middle' }), ink(X(1), 252, `${results.filter((r) => r === 'right').length} of 5`, { anchor: 'middle' })] : []));
+    stretch(1);
     if (!shown) return;
     const l = results.filter((r) => r === 'left').length;
     const r = results.filter((x) => x === 'right').length;
     const towards = left === right ? 'either way' : null;
     f.readout.textContent = towards
       ? 'With the same smell on both sides, the seedlings go either way, or wander.'
-      : `Five seedlings: ${l} reached the left, ${r} the right${tries - l - r ? `, ${tries - l - r} still searching` : ''}. Each tip sweeps round in circles, and leans a little each sweep toward the stronger smell. A model.`;
+      : `Five seedlings: ${l} reached the left, ${r} the right${tries - l - r ? `, ${tries - l - r} still searching` : ''}. ${[left, right].includes('wheat') && [left, right].includes('none') ? 'Wheat’s smell draws them too, but more weakly than a tomato’s does.' : 'Each tip sweeps round in circles, and leans a little each sweep toward the stronger smell.'} A model.`;
     if (left === 'tomato' && right === 'wheat' && l >= 3) t.done();
   };
-  const grow = glide((k) => { grown = k; paint(); }, 1.1);
+  const move = glide(stretch, 1.1);
+  const grow = () => { paint(); move(); };
   const pl = pick(NAMES.map((n) => `Left: ${n.toLowerCase()}`), 0, (i) => { left = HOSTS[i]; grow(); });
   const pr = pick(NAMES.map((n) => `Right: ${n.toLowerCase()}`), 1, (i) => { right = HOSTS[i]; grow(); });
   const again = button('Five more seedlings', () => { seed += 1; grow(); });

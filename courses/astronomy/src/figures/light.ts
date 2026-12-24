@@ -87,8 +87,7 @@ export const LINES: Readonly<Record<string, readonly number[]>> = {
 
 /** A name for the colour a glow at `t` looks to the eye. */
 export function colourName(t: number): string {
-  if (t < 2600) return 'deep red';
-  if (t < 3500) return 'red-orange';
+  if (t < 2600) return 'deep orange';
   if (t < 4600) return 'orange';
   if (t < 5400) return 'pale yellow-orange';
   if (t < 6700) return 'white, faintly yellow';

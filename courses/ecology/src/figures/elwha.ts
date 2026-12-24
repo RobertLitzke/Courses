@@ -27,8 +27,8 @@ export const damLeft = (d: Dam, year: number) => (year <= d.start ? d.height : y
 /** Sediment still behind a dam in `year`, million m³: it washes out as the dam comes down, fastest at first. */
 export function sedimentLeft(d: Dam, year: number): number {
   if (year <= d.start) return d.sediment;
-  const left = d.sediment * Math.exp(-(year - d.start) / 3.5);
-  return Math.max(left, d.sediment * 0.25);
+  const left = d.sediment * Math.exp(-(year - d.start) / 4.5);
+  return Math.max(left, d.sediment / 3);
 }
 
 /** How far upstream salmon reach in `year`, river km. */
@@ -42,7 +42,7 @@ export function reach(year: number): number {
 /** New beach and delta at the river mouth, hectares, roughly. */
 export const delta = (year: number) => {
   const out = DAMS.reduce((s, d) => s + d.sediment - sedimentLeft(d, year), 0);
-  return out * 4;
+  return out * 4.5;
 };
 
 const SILT = '#d9b98a';
@@ -89,11 +89,11 @@ export const elwhaFigure = figure(['reach'], (ctx, t) => {
       ...a.ridge(past.map((y) => [y, DAMS.reduce((s, d) => s + sedimentLeft(d, y), 0)] as const), SILT, { fill: 0.45 }),
       a.curve(past.map((y) => [y, (reach(y) / KM) * 20] as const), SALMON, 2, '6 3'),
       a.dot(year, (r / KM) * 20, SALMON),
-      ...DAMS.filter((d) => year >= d.gone).map((d) => pale(a.X(d.gone) + 5, 274, d.name.split(' ')[0] + ' gone')),
+      ...DAMS.filter((d) => year >= d.gone).map((d) => pale(a.X(d.gone) + 5, 274, d.name.split(' ')[0] + ' gone', { edge: LOOK.dusk[1] })),
     );
     const trapped = DAMS.reduce((s, d) => s + sedimentLeft(d, year), 0);
     const y = Math.floor(year + 0.001);
-    f.readout.textContent = `${y}: ${DAMS.filter((d) => damLeft(d, year) > 0).map((d) => d.name).join(' and ') || 'No dams'}${DAMS.some((d) => damLeft(d, year) > 0) ? ' standing' : ' left'}. About ${Math.round(trapped)} million m³ of sediment still behind them; about ${Math.round(delta(year))} hectares of new beach and delta at the mouth. Salmon reach ${Math.round(r)} km up the river.`;
+    f.readout.textContent = `${y}: ${DAMS.filter((d) => damLeft(d, year) > 0).map((d) => d.name).join(' and ') || 'No dams'}${DAMS.some((d) => damLeft(d, year) > 0) ? ' standing' : ' left'}. About ${Math.round(trapped)} million m³ of sediment still behind them${delta(year) < 1 ? '' : `; about ${Math.round(delta(year))} hectares of new beach and delta at the mouth`}. Salmon reach ${Math.round(r)} km up the river.`;
     if (year >= 2016) t.done();
   };
   const ys = slider('Year', 2010, 2020, 0.1, 2010, (v) => String(Math.floor(v + 0.001)), (v) => { year = v; paint(); }, 'model');

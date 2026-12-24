@@ -131,7 +131,7 @@ export const coalFigure = figure(['both'], (_ctx, t) => {
       svg('path', { d: `M${X(0)},206H${X(12)}`, stroke: INK.ink, 'stroke-width': 1.3 }),
       svg('path', { d: `M${X(1)},176v34`, stroke: INK.ink, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }),
       ...[1, 4, 8, 12].map((n) => LOOK.soft(X(n), 222, `${n}×`, { anchor: n === 12 ? 'end' : 'middle' })),
-      LOOK.soft(X(1) + 16, 222, 'like today', { color: INK.ink }),
+      LOOK.soft(X(1) + 12, 222, '(today)', { color: INK.ink }),
       ...key(12, 246, [{ text: 'from swamp', color: COL.water, as: 'patch' }, { text: 'from lignin left on dry ground', color: COL.lignin, as: 'patch' }], 24),
     );
     if (!white) sawFungi = true;

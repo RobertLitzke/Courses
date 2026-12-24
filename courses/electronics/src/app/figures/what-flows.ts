@@ -61,7 +61,7 @@ export const trueSpeedFigure = figure(['slow'], (ctx, t) => {
   let gone = 0;
   let pace = 0;
   const place = () => electrons.forEach((e, k) => {
-    // They run from - to +, against the arrows.
+    // They run from − to +, against the arrows.
     const along = 1 - ((k / ELECTRONS + gone) % 1);
     e.setAttribute('transform', `translate(${(MM.x + 10 + (MM.w - 20) * along).toFixed(2)} ${MM.y + (k % 2 ? 7 : -7)})`);
   });
@@ -100,7 +100,7 @@ export const trueSpeedFigure = figure(['slow'], (ctx, t) => {
     }
     const hours = 1 / drift / 3600;
     f.readout.textContent =
-      `At ${amps(i)} in ordinary hookup wire each electron drifts about ${(drift * 1000).toFixed(2)} mm a second, from - to +. One would take ${hours.toFixed(0)} hours to get round a metre of loop. ` +
+      `At ${amps(i)} in ordinary hookup wire each electron drifts about ${(drift * 1000).toFixed(2)} mm a second, from − to +. One would take ${hours.toFixed(0)} hours to get around a meter of loop. ` +
       'The lamp still lit at once: every electron in the loop started moving together, because the wire was already full of them.';
     t.done();
   };
@@ -195,7 +195,7 @@ export const meterFigure = figure(['volts', 'amps'], (ctx, t) => {
       const across = red && black && new Set([red, black]);
       const onR = across && (across.has('r-in') || across.has('top')) && (across.has('r-out') || across.has('l-in')) && red !== black;
       f.readout.textContent = !red
-        ? 'Voltage is always measured between two points. The black probe sits on the battery\'s - end; tap a wire to put the red probe there.'
+        ? 'Voltage is always measured between two points. The black probe sits on the battery\'s − end; tap a wire to put the red probe there.'
         : onR
           ? `${volts(Math.abs(reading))} across the resistor: that is how much electrical push drops across it. Voltage is measured across a part, leaving the circuit intact.`
           : `${volts(reading)} from the black probe to the red. Now measure across the resistor alone: put one probe on each side of it.`;

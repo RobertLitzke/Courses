@@ -104,7 +104,7 @@ export const rainFigure = figure(['limits'], (ctx, t) => {
       ...(left ? [LOOK.cream(SIDE - 10, FOOT + 40, `each bead: ${BEAD} g an hour`, { anchor: 'end', color: blue, edge: '#22264f' })] : []),
       LOOK.cream(388, 22, 'grams an hour', { anchor: 'end' }),
       svg('line', { x1: 292, y1: FLOOR, x2: 388, y2: FLOOR, stroke: LOOK.color.cream, 'stroke-width': 1.3 }),
-      bar(296, out, VAPOR), ...(left ? [bar(296, left, '#4f93cf', out)] : []), bar(346, can, '#5d93c9'),
+      bar(296, out, VAPOR), ...(left ? [bar(296, left, '#4f93cf', out)] : []), bar(346, can, '#aab3c8'),
       LOOK.cream(315, FLOOR - sweat * TALL - 7, `${sweat}`, { anchor: 'middle' }), LOOK.cream(365, FLOOR - can * TALL - 7, `${can}`, { anchor: 'middle' }),
       LOOK.pale(315, FLOOR + 17, 'sweat', { anchor: 'middle' }), LOOK.pale(315, FLOOR + 31, 'made', { anchor: 'middle' }),
       LOOK.pale(365, FLOOR + 17, 'shell can', { anchor: 'middle' }), LOOK.pale(365, FLOOR + 31, 'let out', { anchor: 'middle' }),

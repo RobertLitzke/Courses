@@ -39,8 +39,12 @@ const cdiv = ([a, b]: C, [c, d]: C): C => {
   return [(a * c + b * d) / n, (b * c - a * d) / n];
 };
 
-/** Friction in the model: the fraction by which the wave weakens per radian it travels. */
-export const FRICTION = 0.04;
+/**
+ * Friction in the model: the fraction by which the wave weakens per radian it
+ * travels. At 0.1 the tallest tide a 2.6 m mouth can raise is about 16 m, the
+ * size of the largest on Earth, in the Bay of Fundy.
+ */
+export const FRICTION = 0.1;
 
 /** The standing wave at `x` km from the mouth of a channel `L` km long and `h` m deep, as a complex amplitude per metre at the mouth. */
 function shape(x: number, L: number, h: number): C {
@@ -90,7 +94,7 @@ export const channelFigure = figure(['peak'], (ctx, t) => {
   let reached = false;
   let tried = [L, L];
   const [x0, w, sea] = [44, 326, 72];
-  const chart = axes(LOOK, { dusk: true, x: x0, y: 190, w, h: 62, across: { from: 0, to: 400, marks: [0, 100, 200, 300, [400, '400 km']] }, up: { from: 0, to: 17, marks: [[1, '1×'], [5, '5×'], [10, '10×'], [15, '15×']] } });
+  const chart = axes(LOOK, { dusk: true, x: x0, y: 190, w, h: 62, across: { from: 0, to: 400, marks: [0, 100, 200, 300, [400, '400 km']] }, up: { from: 0, to: 7, marks: [[1, '1×'], [3, '3×'], [5, '5×']] } });
   const X = chart.X;
   const paint = () => {
     const end = X(L);

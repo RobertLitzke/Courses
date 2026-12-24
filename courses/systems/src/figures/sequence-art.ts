@@ -1,5 +1,5 @@
 // A message timeline that a reader plays: a time slider, a Play button and a
-// line of story for each moment. The script (who sends what, and when) is
+// line of story for each moment (how fast it plays: tempo-art.ts). The script (who sends what, and when) is
 // worked out again whenever a choice changes. It opens at `start`, by default
 // the end, so the whole exchange can be read before it is played.
 
@@ -7,7 +7,8 @@ import { svg } from 'didactics/dom';
 import { sequenceView, type Lane, type Mark, type Message } from 'sysdiagram/sequence';
 import { SEQUENCE } from './diagram';
 import { LOOK } from './look';
-import { COL, player, slider, type FigureContext, type Player, type Slider } from './kit';
+import { timelinePlayer } from './tempo-art';
+import { COL, slider, type FigureContext, type Player, type Slider } from './kit';
 
 export interface Script {
   lanes: Lane[];
@@ -41,8 +42,6 @@ export interface SeqOptions {
   h: number;
   lines?: number;
   script: () => Script;
-  /** Seconds for Play to run from top to bottom: a message should cross in half a second to a second. Default 10. */
-  seconds?: number;
   /** The moment it opens at. Default the end. */
   start?: number;
   /** Called after every redraw. */
@@ -83,8 +82,8 @@ export function seqFigure(ctx: FigureContext, o: SeqOptions): SeqFigure {
     now = v;
     paint();
   }, 'clock');
-  const play = player(time, ctx, { seconds: o.seconds ?? 10 });
-  f.controls.append(play.node, time.node);
+  const play = timelinePlayer(time, ctx, () => ({ ...s, w: 396, h: o.h - 42 }));
+  f.controls.append(play.row);
   paint();
   return {
     f, time, play,

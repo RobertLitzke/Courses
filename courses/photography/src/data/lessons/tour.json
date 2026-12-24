@@ -148,7 +148,7 @@
         {
           "type": "interactive_diagram",
           "id": "zoom",
-          "caption": "An animal across a field, viewed from 24 mm to 2000 mm equivalent",
+          "caption": "A heron on a dock, viewed from 24 mm to 2000 mm equivalent",
           "task": "Zoom in until the animal fills half the height of the frame",
           "goal": "fill-frame"
         },

@@ -84,7 +84,7 @@ export const kinFigure = figure(['cousin'], (_ctx, t) => {
       ? `The gene spreads, to ${Math.round(end * 100)}% after ${GENERATIONS} generations: the extra young raised, weighted by the chance they carry it, outnumber the young given up.`
       : gain === cost
         ? 'Exactly even: the gene neither spreads nor shrinks.'
-        : `The gene fades, to ${sig(end * 100)}%: the help given doesn't make up for the young given up.`;
+        : `The gene fades, to ${end < 0.001 ? 'almost nothing' : `${sig(end * 100)}%`}: the help given doesn't make up for the young given up.`;
     if (at === 2 && gain > cost) t.done();
   };
   const who = pick(KIN.map((k) => `${k.name}: r = ${k.r === 0.125 ? '1/8' : k.r}`), at, (i) => { at = i; paint(); });

@@ -166,7 +166,7 @@
    "id": "tracer",
    "title": "Following the sugar",
    "purpose": "Follow sugar from a tree through a shared fungus into a plant that makes none, and see that cutting the threads stops it.",
-   "now": "A painted forest floor at night. The sugar glows as it goes from tree to fungus to pinesap, and four bars show where all of it is. The guess is gone; the trench is there to test the idea.",
+   "now": "A painted forest floor at night. The sugar glows as it goes from tree to fungus to pinesap, and four bars show when each part gives its strongest reading. The guess is gone; the trench is there to test the idea.",
    "marquee": true,
    "states": [
     "set(0,3)",

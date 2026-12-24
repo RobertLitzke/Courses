@@ -122,9 +122,11 @@ export const handFigure = figure(['all'], (ctx, t) => {
       dark(MX - half, MX + half, y), mark(MX - half, MX + half, y, 1),
       plate(MX - 52, y - 9, 104), words(MX, y - 9, `one lump ${says}`, { anchor: 'middle', color: NIGHT.sun }),
       words(14, H - 34, name, { as: 'title' }),
-      words(14, H - 16, kind === 'cirrocumulus' ? 'the high floor' : kind === 'altocumulus' ? 'the middle floor' : 'the low floor', { as: 'note', color: INK.pale }),
+      words(14, H - 16, `by its size: the ${kind === 'cirrocumulus' ? 'high' : kind === 'altocumulus' ? 'middle' : 'low'} floor`, { as: 'note', color: INK.pale }),
     );
-    f.readout.textContent = `Each lump looks ${says} wide: ${deg < 1 ? 'smaller than your little-finger nail' : deg < 1.6 ? 'between your nail and your thumb' : deg <= 2.5 ? 'about a thumb' : deg <= 5 ? 'between a thumb and three fingers' : deg < 9 ? 'wider than three fingers' : 'a fist or more'}. Call it ${name}.`;
+    // The rule goes by size alone, so a layer set off its usual floor misleads it.
+    const odd = (kind === 'altocumulus' && layerM > 7000) || (kind === 'stratocumulus' && layerM > 2500) ? ' Real lumps this high up are smaller.' : (kind === 'cirrocumulus' && layerM < 5000) || (kind === 'altocumulus' && layerM < 2000) ? ' Real lumps this low down are bigger.' : '';
+    f.readout.textContent = `Each lump looks ${says} wide: ${deg < 1 ? 'smaller than your little-finger nail' : deg < 1.6 ? 'between your nail and your thumb' : deg <= 2.5 ? 'about a thumb' : deg <= 5 ? 'between a thumb and three fingers' : deg < 9 ? 'wider than three fingers' : 'a fist or more'}. Call it ${name}.${odd}`;
     art.paint();
     if (t.goal === 'all' && seen.size === 3) t.done();
   };

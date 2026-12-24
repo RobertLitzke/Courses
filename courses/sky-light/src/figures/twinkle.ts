@@ -17,15 +17,15 @@ import { INK, LIGHT, LOOK, WARM } from './look';
 /** How far the pattern shifts on the ground per arcsecond of direction, in cm: from a layer about 8 km up. */
 export const CM_PER_ARCSEC = 8e5 * (Math.PI / 180 / 3600);
 
-interface Wave { kx: number; ky: number; phase: number }
+interface Wave { kx: number; ky: number; k: number; phase: number }
 
-/** The pattern of starlight on the ground: a sum of ripples 5 to 12 cm long, fixed by a seed. */
+/** The pattern of starlight on the ground: a sum of ripples 9 to 26 cm long, so its bright patches are 5 to 13 cm wide, fixed by a seed. */
 function waves(seed: number, count = 12): Wave[] {
   const rng = makeRng(seed);
   return Array.from({ length: count }, () => {
-    const len = 5 + rng() * 7;
+    const len = 9 + rng() * 17;
     const a = rng() * Math.PI * 2;
-    return { kx: (Math.cos(a) * 2 * Math.PI) / len, ky: (Math.sin(a) * 2 * Math.PI) / len, phase: rng() * Math.PI * 2 };
+    return { kx: (Math.cos(a) * 2 * Math.PI) / len, ky: (Math.sin(a) * 2 * Math.PI) / len, k: (2 * Math.PI) / len, phase: rng() * Math.PI * 2 };
   });
 }
 
@@ -39,26 +39,35 @@ export function pattern(x: number, y: number, drift: number): number {
   return Math.max(0.05, 1 + SCALE * s);
 }
 
-/** Points spread evenly over a disc of radius 1. */
-const DISC: P[] = [[0, 0], ...Array.from({ length: 6 }, (_, k): P => [0.5 * Math.cos((k * Math.PI) / 3), 0.5 * Math.sin((k * Math.PI) / 3)]), ...Array.from({ length: 12 }, (_, k): P => [0.95 * Math.cos((k * Math.PI) / 6 + 0.26), 0.95 * Math.sin((k * Math.PI) / 6 + 0.26)])];
+/** What is left of a ripple's swing once it is averaged over a disk `z` radians of the ripple in radius: 2 J1(z) / z. */
+function smoothing(z: number): number {
+  let term = 1;
+  let sum = 1;
+  if (z > 12) return 2 * Math.sqrt(2 / (Math.PI * z)) * Math.cos(z - 0.75 * Math.PI) / z;
+  for (let n = 1; n < 40; n++) { term *= -(z * z) / 4 / (n * (n + 1)); sum += term; }
+  return sum;
+}
+
+/** How much of each ripple is left for an object `size` arcseconds across and an opening `aperture` cm wide: each averages over its own disk. */
+const left = (size: number, aperture: number): number[] => W.map((w) => smoothing((w.k * size * CM_PER_ARCSEC) / 2) * smoothing((w.k * aperture) / 2));
 
 /** The light an opening `aperture` cm wide collects from an object `size` arcseconds across, at drift `drift`. */
-export function collected(size: number, aperture: number, drift: number): number {
-  const spread = (size / 2) * CM_PER_ARCSEC;
-  const pts = size > 0 ? DISC : DISC.slice(0, 1);
-  const holes = aperture > 1 ? DISC : DISC.slice(0, 1);
+export function collected(size: number, aperture: number, drift: number, share = left(size, aperture)): number {
   let s = 0;
-  for (const [px, py] of pts) for (const [hx, hy] of holes) s += pattern(px * spread + (hx * aperture) / 2, py * spread + (hy * aperture) / 2, drift);
-  return s / (pts.length * holes.length);
+  W.forEach((w, i) => { s += share[i] * Math.cos(w.phase - w.kx * drift); });
+  return Math.max(0.05, 1 + SCALE * s);
 }
 
 /** How much the collected light flickers: its standard deviation over its mean, sampled as the pattern drifts 20 metres past. */
 export function flicker(size: number, aperture: number): number {
-  const xs = Array.from({ length: 400 }, (_, j) => collected(size, aperture, j * 5));
+  const share = left(size, aperture);
+  const xs = Array.from({ length: 400 }, (_, j) => collected(size, aperture, j * 5, share));
   const mean = xs.reduce((a, b) => a + b, 0) / xs.length;
   return Math.sqrt(xs.reduce((a, b) => a + (b - mean) ** 2, 0) / xs.length) / mean;
 }
 
+/** A flicker as a percentage, either way. */
+const swing = (fl: number) => (fl < 0.01 ? 'under ±1%' : `±${Math.round(fl * 100)}%`);
 const describe = (fl: number) => (fl > 0.3 ? 'flickers hard' : fl > 0.12 ? 'flickers a little' : 'holds steady');
 
 // What the reader should work out: a star's light comes from one point, so an
@@ -73,10 +82,11 @@ export const twinkleFigure = figure(['steady'], (ctx, t) => {
   let size = 0;
   let aperture = 0.7;
   let drift = 0;
+  let shares = [left(0, aperture), left(size, aperture)] as const;
   const seen = new Map<number, readonly [number, number]>();
   const reading = (k: number) => {
     let v = seen.get(k);
-    if (!v) seen.set(k, (v = [collected(0, aperture, k * STEP), collected(size, aperture, k * STEP)]));
+    if (!v) seen.set(k, (v = [collected(0, aperture, k * STEP, shares[0]), collected(size, aperture, k * STEP, shares[1])]));
     if (seen.size > 400) for (const old of seen.keys()) if (old < k - N - 5) seen.delete(old);
     return v;
   };
@@ -137,15 +147,15 @@ export const twinkleFigure = figure(['steady'], (ctx, t) => {
       LOOK.cream(PXY[0], 262, `ring: the opening, ${width()}`, { color: WARM }),
       ...(size > 0 ? [LOOK.cream(PXY[0], 280, inside ? `dashed: spread, ${reach.toFixed(0)} cm` : `planet's spread: ${reach < 100 ? `${reach.toFixed(0)} cm` : `${(reach / 100).toFixed(1)} m`}`, { color: LOOK.lit(COL.planet) })] : []),
       LOOK.pale(TX, PXY[1] + SIDE + 17, 'dashed: average'), LOOK.pale(TX + TW, PXY[1] + SIDE + 17, 'time', { anchor: 'end' }),
-      LOOK.cream(TX, 262, `the star: ±${Math.round(fs * 100)}%`, { color: COL.star }),
-      ...(size > 0 ? [LOOK.cream(TX, 280, `a ${size}″ planet: ±${Math.round(fp * 100)}%`, { color: LOOK.lit(COL.planet) })] : []),
+      LOOK.cream(TX, 262, `the star: ${swing(fs)}`, { color: COL.star }),
+      ...(size > 0 ? [LOOK.cream(TX, 280, `a ${size}″ planet: ${swing(fp)}`, { color: LOOK.lit(COL.planet) })] : []),
     );
-    f.readout.textContent = `Through an opening ${width()} wide, the star ${describe(fs)} (±${Math.round(fs * 100)}%)${size > 0 ? `, and a planet ${size} arcseconds across ${describe(fp)} (±${Math.round(fp * 100)}%)` : ''}. The pattern is shown about 50 times slower than it moves.`;
+    f.readout.textContent = `Through an opening ${width()} wide, the star ${describe(fs)} (${swing(fs)})${size > 0 ? `, and a planet ${size} arcseconds across ${describe(fp)} (${swing(fp)})` : ''}. The pattern is shown about 50 times slower than it moves.`;
     art.paint();
     if (t.goal === 'steady' && size > 0 && aperture < 1 && fp < 0.12) t.done();
   };
   const wind = stir(f.node, ctx, (dt) => { drift += dt * 50; art.flow(); }, 7);
-  const change = () => { seen.clear(); paint(); wind.wake(); };
+  const change = () => { seen.clear(); shares = [left(0, aperture), left(size, aperture)]; paint(); wind.wake(); };
   f.controls.append(
     slider('Planet\'s width', { min: 0, max: 40, step: 1, value: size, show: (v) => (v === 0 ? 'none' : `${v}″`), onInput: (v) => { size = v; change(); }, color: 'planet' }).node,
     slider('Opening', { min: 0.7, max: 30, scale: 'log', value: aperture, show: (v) => (v < 1 ? `${(v * 10).toFixed(0)} mm, an eye` : `${v.toFixed(0)} cm`), onInput: (v) => { aperture = v; change(); }, color: 'you' }).node,

@@ -117,10 +117,10 @@ export const stairFigure = figure(['end'], (ctx, t) => {
   f.svg.append(g);
   const { ink, soft, deep } = LOOK;
   const [blue, works, orange] = [COL.water, COL.works, COL.flow].map(deep);
-  const ax = axes(LOOK, { x: 40, y: 50, w: 338, h: 165, across: { from: 0, to: 1210, marks: [[0, 'sea'], 200, 400, 600, 800, [1000, '1,000'], [1199, 'border']] }, up: { from: 0, to: 420, marks: [0, 100, 200, 300, 400] } });
+  const ax = axes(LOOK, { x: 40, y: 50, w: 338, h: 165, across: { from: 0, to: 1210, marks: [[0, 'sea'], [200, '200 km'], 400, 600, 800, [1000, '1,000'], [1199, 'border']] }, up: { from: 0, to: 420, marks: [0, 100, 200, 300, 400] } });
   const nat: Pt[] = [];
   for (let km = 0; km <= BORDER; km += 2) nat.push([km, natural(km)]);
-  const labels: Record<string, [number, number, 'start' | 'middle' | 'end']> = { Bonneville: [0, -40, 'middle'], 'The Dalles': [6, -62, 'end'], McNary: [0, -30, 'middle'], 'Grand Coulee': [-8, -4, 'end'] };
+  const labels: Record<string, [number, number, 'start' | 'middle' | 'end']> = { Bonneville: [17, -40, 'end'], 'The Dalles': [6, -62, 'end'], McNary: [0, -30, 'middle'], 'Grand Coulee': [-8, -4, 'end'] };
   let year = 1930;
   const paint = () => {
     const pts: Pt[] = [];

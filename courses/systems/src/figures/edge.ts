@@ -53,7 +53,7 @@ function cacheFigure(ctx: FigureContext, t: Task) {
   const ax = axes(LOOK, {
     x: 48, y: 32, w: 324, h: 160,
     across: { from: 0, to: 4, marks: [[0, '1'], [1, '10'], [2, '100'], [3, '1,000'], [4, '10,000']], name: 'titles held at the edge, most watched first' },
-    up: { from: 0, to: 1, marks: [[0, '0%'], [0.25, '25%'], [0.5, '50%'], [0.75, '75%'], [1, '100%']], name: 'Share of views served there' },
+    up: { from: 0, to: 1, marks: [[0, '0%'], [0.25, '25%'], [0.5, '50%'], [0.75, '75%'], [1, '100%']], name: 'Share of views served at the edge' },
   });
   const [chart, net] = [svg('g'), svg('g')];
   const cars = traffic();

@@ -7,7 +7,8 @@ import { svg } from 'didactics/dom';
 import { sequenceView, type Mark, type Message } from 'sysdiagram/sequence';
 import { liveDiagram, SEQUENCE, type PartSpec } from './diagram';
 import { card, code, deep, LIT, LOOK, TONE } from './look';
-import { COL, figure, guessFirst, named, pick, player, slider, tint, type ColorKey } from './kit';
+import { COL, figure, guessFirst, named, pick, slider, tint, type ColorKey } from './kit';
+import { timelinePlayer } from './tempo-art';
 
 /** Database reads a second and mean read latency (ms) with a cache of hit rate `h` in front. */
 export function cacheAside(reads: number, h: number, cacheMs = 0.5, dbMs = 10) {
@@ -108,23 +109,23 @@ export const FIGS = {
     let h = 0.9;
     const SCALE = 300;
     const parts: PartSpec[] = [
-      { id: 'users', kind: 'client', label: 'Readers', x: 40, y: 72, rps: READS / SCALE, timeoutMs: 5000 },
-      { id: 'web', kind: 'server', label: 'Web', x: 346, y: 72, w: 62, servers: 16, serviceMs: 12 },
-      { id: 'cache', kind: 'cache', label: 'memcached', x: 346, y: 190, w: 62, servers: 16, serviceMs: 12, policy: { type: 'cache', hit: h } },
+      { id: 'users', kind: 'client', label: 'Readers', x: 40, y: 66, rps: READS / SCALE, timeoutMs: 5000 },
+      { id: 'web', kind: 'server', label: 'Web', x: 196, y: 66, w: 62, servers: 16, serviceMs: 8, policy: { type: 'aside', hit: h } },
+      { id: 'cache', kind: 'cache', label: 'memcached', x: 352, y: 66, w: 62, servers: 16, serviceMs: 8 },
       // The database manages DB_CAP real reads a second: DB_CAP / SCALE in the drawing, over 2 servers.
-      { id: 'db', kind: 'db', label: 'Database', x: 76, y: 190, w: 62, h: 38, servers: 2, serviceMs: (2 * 1000) / (DB_CAP / SCALE) },
+      { id: 'db', kind: 'db', label: 'Database', x: 196, y: 194, w: 62, h: 38, servers: 2, serviceMs: (2 * 1000) / (DB_CAP / SCALE) },
     ];
     // Delays for the drawing only; the times in the readout are worked out, not measured here.
     const links = [
-      { from: 'users', to: 'web', ms: 100 },
-      { from: 'web', to: 'cache', ms: 60 },
-      { from: 'cache', to: 'db', ms: 90 },
+      { from: 'users', to: 'web', ms: 90 },
+      { from: 'web', to: 'cache', ms: 90 },
+      { from: 'web', to: 'db', ms: 90 },
     ];
     let guessed = false;
     const load = () => cacheAside(READS, h).db / DB_CAP;
     const d = liveDiagram(ctx, { parts, links, seed: 8 }, {
-      w: 400, h: 256, lines: 4, warm: 1500,
-      names: (p) => (p.id === 'web' ? 'above' : 'below'),
+      w: 400, h: 236, lines: 4, warm: 1500,
+      names: (p) => (p.id === 'db' ? 'right' : p.id === 'users' ? 'below' : 'above'),
       // Both are pools, not single machines: the client hashes each key to one of the cache servers.
       sub: (p) => (p.id === 'web' || p.id === 'cache' ? `${p.servers} servers` : p.id === 'db' && guessed ? { text: `${Math.round(load() * 100)}% of its capacity`, color: load() > 0.9 ? LIT.busy : LOOK.color.pale } : undefined),
       onFrame: () => {
@@ -135,8 +136,7 @@ export const FIGS = {
     });
     const hs = slider('Hit rate', 0, 99.5, 0.5, h * 100, (v) => `${v}%`, (v) => {
       h = v / 100;
-      const p = d.sys.part('cache');
-      p.policy = { type: 'cache', hit: h };
+      d.sys.part('web').policy = { type: 'aside', hit: h };
       // Time goes by unseen until the database's line suits the new rate.
       d.skip(1200);
       if (h >= 0.99 && t.goal === 'ninetynine') t.done();
@@ -175,15 +175,15 @@ export const FIGS = {
         : 'The cache holds v2, the same as the database. Deletes can arrive in either order and still agree.';
       if (now >= run.end && mode === 'delete' && t.goal === 'delete') t.done();
     };
-    const ts = slider('Time', 0, T, 1, T, (v) => `${Math.round(v)} ms`, (v) => { now = v; paint(); }, 'clock');
-    const play = player(ts, ctx, { seconds: 8 });
+    const ts = slider('Time', 0, T, 0.1, T, (v) => `${Math.round(v)} ms`, (v) => { now = v; paint(); }, 'clock');
+    const play = timelinePlayer(ts, ctx, () => ({ ...run, lanes, tMax: T, w: 400, h: 328 }));
     const m = named(pick(['Set on write', 'Delete on write'], 0, (i) => {
       mode = i ? 'delete' : 'set';
       run = cacheRace(mode);
       ts.set(0);
       play.play();
     }), 'Writers:');
-    f.controls.append(play.node, ts.node, m.node);
+    f.controls.append(play.row, m.node);
     paint();
     return f.node;
   }),

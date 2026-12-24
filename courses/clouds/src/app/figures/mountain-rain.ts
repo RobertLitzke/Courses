@@ -71,7 +71,7 @@ export const windwardFigure = figure(['flood'], (ctx, t) => {
         return x > from + 16 ? line(x, y0, x - 4, land(x) - 1, COL.blue, 1.4 + mm / 200, { 'stroke-dasharray': '8 5', 'stroke-dashoffset': (i * 5) % 13, 'stroke-linecap': 'round' }) : null;
       }).filter((v) => v !== null) as SVGElement[],
     );
-    const lane = (up: number): Pt[] => along(0, PEAK_X + 40, (x) => Math.min(SEA_Y - 10, x > PEAK_X ? PEAK_Y - 4 : (land(x - 8) + land(x) + land(x + 8)) / 3) - up, 6);
+    const lane = (up: number): Pt[] => along(0, PEAK_X + 40, (x) => Math.min(SEA_Y - 10, x > PEAK_X ? PEAK_Y - 4 + (x - PEAK_X) * 0.5 : (land(x - 8) + land(x) + land(x + 8)) / 3) - up, 6);
     const speed = wind ? 20 + wind * 4.3 : 0;
     air.set(wind ? [10, 34].map((up, i) => ({ key: `a${i}`, pts: lane(up), color: COL.parcel, speed, gap: 92 + i * 8 })) : []);
     const asking = q.asking();
@@ -80,13 +80,14 @@ export const windwardFigure = figure(['flood'], (ctx, t) => {
       LOOK.ink(12, 41, `vapor ${rainDepth(vapor, units)} deep`, { color: LOOK.deep(COL.dew) }),
       ...gauge(GX, GB, GT, deep(mm), mm >= DELUGE_MM ? COL.red : COL.blue),
       line(GX - 19, GB - deep(DELUGE_MM), GX + 19, GB - deep(DELUGE_MM), LOOK.deep(COL.red), 2, { 'stroke-dasharray': '4 3' }),
-      LOOK.ink(390, 41, 'rivers flood', { anchor: 'end', color: LOOK.deep(COL.red) }),
+      LOOK.ink(GX - 22, GB - deep(DELUGE_MM) - 3, 'rivers', { anchor: 'end', color: LOOK.deep(COL.red) }), LOOK.ink(GX - 22, GB - deep(DELUGE_MM) + 11, 'flood', { anchor: 'end', color: LOOK.deep(COL.red) }),
       ...(asking || mm === start ? [] : [line(GX - 17, GB - deep(start), GX + 17, GB - deep(start), INK.ink, 1.5, { 'stroke-dasharray': '3 3' }), LOOK.soft(GX - 20, GB - deep(start) + 4, 'before', { anchor: 'end' })]),
       LOOK.ink(390, 24, `rain: ${rainDepth(mm, units)}/day`, { as: 'title', anchor: 'end', color: LOOK.deep(mm >= DELUGE_MM ? COL.red : COL.blue) }),
     );
     const kind = mm < 30 ? 'an ordinary showery day' : mm < 90 ? 'a wet day, a steady soaking' : mm < DELUGE_MM ? 'heavy rain: the streams are rising fast' : 'a deluge: the rivers off these slopes will flood within a day';
     const doubled = wind === 60 && vapor === CALM_DAY.vapor;
     if (asking) f.readout.textContent = `A wind of 30 km/h drives damp air up the slope, and ${rainDepth(mm, units)} of rain falls on it a day. Now the wind doubles to 60 km/h, with the same damp air. What happens to the rain on the slope?`;
+    else if (mm < 1) f.readout.textContent = 'No wind, so nothing lifts the damp sea air up the slope, and almost no rain falls on it.';
     else f.readout.textContent = q.picked() >= 0 && doubled
       ? `Twice the wind lifts twice the air up the slope each hour, so twice the rain${q.picked() === 1 ? ', as you guessed' : ', not what you guessed'}: ${rainDepth(start, units)} became ${rainDepth(mm, units)}, ${kind}.`
       : `The wind lifts the damp sea air up the slope; it cools, and its vapor is wrung out as rain: ${rainDepth(mm, units)} a day, ${kind}.`;
@@ -196,7 +197,7 @@ export const snowLevelFigure = figure(['flood'], (ctx, t) => {
       ...gauge(GX, GB, GT, deep(runoffMm), flood ? COL.red : COL.blue, 30),
       line(GX - 22, GB - deep(FLOOD_MM), GX + 22, GB - deep(FLOOD_MM), LOOK.deep(COL.red), 2, { 'stroke-dasharray': '4 3' }),
       LOOK.ink(390, 24, 'the river', { anchor: 'end' }), LOOK.ink(390, 41, `${runoffMm} mm a day`, { anchor: 'end', color: LOOK.deep(flood ? COL.red : COL.blue) }),
-      LOOK.ink(GX, GB - deep(FLOOD_MM) - 6, 'flood', { anchor: 'middle', color: LOOK.deep(COL.red), edge: '#ffffff' }),
+      flood ? LOOK.cream(GX, GB - deep(FLOOD_MM) + 17, 'flood', { anchor: 'middle' }) : LOOK.ink(GX, GB - deep(FLOOD_MM) - 6, 'flood', { anchor: 'middle', color: LOOK.deep(COL.red), edge: '#ffffff' }),
     );
     const melt = meltMm >= 1 ? `, and melts the old snow it falls on (darker), adding ${Math.round(meltMm)} mm more` : '';
     if (q.asking()) {

@@ -221,7 +221,8 @@ export const roomFigure = figure(['room-sabine'], (ctx, t) => {
       cream(side, 103, `${between(v).toFixed(between(v) < 10 ? 1 : 0)} m`, { as: 'title' }),
       pale(side, 118, 'between bounces'),
       cream(side, 144, `about ${Math.round(bounces(a))}`, { as: 'title' }),
-      pale(side, 159, 'bounces to 60 dB'),
+      pale(side, 158, 'bounces to 60 dB,'),
+      pale(side, 171, 'by Sabine’s law'),
       cream(18, 192, 'What is left of one clap', { color: LIT.time }),
       ...[0, 20, 40, 60].map((db) => pale(X0 - 6, Y - ((60 - db) / 60) * TALL + 4, db ? `−${db}` : '0 dB', { anchor: 'end' })),
       ...[0, 1, 2, 3, 4].map((s) => pale(X0 + (s / SHOWN) * (X1 - X0), Y + 18, `${s} s`, { anchor: s === 4 ? 'end' : 'middle' })),
@@ -231,7 +232,7 @@ export const roomFigure = figure(['room-sabine'], (ctx, t) => {
     clap();
     art.paint();
     f.readout.textContent = `Sabine: 0.161 × ${ROOMS[room].v.toLocaleString('en-US')} m³ ÷ ${Math.round(area(ROOMS[room].v) * SURFACES[surface].a).toLocaleString('en-US')} m² of absorption = ${secs(T)}.` +
-      (T < 0.6 ? ' Dry: good for speech.' : T > 2.5 ? ` Long: words blur, organs and choirs sound grand.${T > 8 ? ' The clap you hear is cut to 8 s.' : ''}` : ' In between: good for music.');
+      (T < 0.6 ? ` Dry: good for speech.${a >= 0.6 ? ' In a room this soft the law runs long: the real time is shorter still.' : ''}` : T > 2.5 ? `${T > 15 ? ' Longer than any real hall rings, because people and the air itself soak up sound too.' : ' Long: words blur, organs and choirs sound grand.'}${T > 8 ? ' The clap you hear is cut to 8 s.' : ''}` : ' In between: good for music.');
     sound.update();
     times.add(T < 0.6 ? 'short' : T > 2.5 ? 'long' : 'mid');
     if (times.has('short') && times.has('long')) t.done();

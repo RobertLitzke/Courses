@@ -1,0 +1,26 @@
+{
+  "format": "didactics-relief",
+  "version": 1,
+  "image": "cedar.png",
+  "width": 394,
+  "height": 334,
+  "zoom": 12,
+  "x0": 169315,
+  "y0": 366644,
+  "step": 2,
+  "bounds": [
+    -121.87031,
+    47.34999,
+    -121.59977,
+    47.50514
+  ],
+  "range": [
+    129,
+    1553
+  ],
+  "credit": "Terrain Tiles on AWS (USGS 3DEP, SRTM and others)",
+  "licence": "Mostly public domain; some sources ask for attribution (see source).",
+  "source": "Terrain Tiles on AWS (Mapzen/Linux Foundation): USGS 3DEP and SRTM (public domain), Copernicus/EU-DEM, GMTED2010, ETOPO1 and others, as listed at https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "fetched": "2026-12-23",
+  "made": "node tools/geo/relief.mjs --name cedar --bbox -121.87,47.35,-121.6,47.505 --zoom 12 --max 520 --precision 1 --out courses/rivers/public/maps"
+}

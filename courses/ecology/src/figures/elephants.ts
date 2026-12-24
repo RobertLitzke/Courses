@@ -15,15 +15,15 @@ const W = 400;
 
 /**
  * Elephants descended from one pair, year by year: females by age, each
- * having `young` calves (half of them female) spread evenly from `first` to
- * age 90, and every elephant living to 100. Counts both sexes.
+ * having `young` calves (half of them female) evenly spaced from `first` until
+ * age 90 (Darwin's six come every ten years, at 30, 40 and so on to 80), and every elephant living to 100. Counts both sexes.
  */
 export function elephants(first: number, young: number, years: number): number[] {
   const life = 100;
   const last = 90;
   const f = new Array<number>(life).fill(0);
   f[30] = 1;
-  const ages = Array.from({ length: young }, (_, i) => Math.round(first + (i * (last - first)) / Math.max(1, young - 1)));
+  const ages = Array.from({ length: young }, (_, i) => Math.round(first + (i * (last - first)) / young));
   const out: number[] = [];
   for (let t = 0; t <= years; t++) {
     out.push(2 * f.reduce((a, b) => a + b, 0));
@@ -139,7 +139,10 @@ export const bathtubFigure = figure(['steady'], (ctx, t) => {
     const fill = Math.min(1, now / 1000) * th;
     const inW = tied ? (inflow / 100) * now : inflow;
     const outW = tied ? (outflow / 100) * now : outflow;
-    const wide = (v: number) => Math.min(17, v ? 1.2 + v / 6 : 0);
+    const wide = (v: number) => (v ? 1.2 + (v * fit) / 6 : 0);
+    // Past the widest pipe both streams shrink alike, so their widths still compare.
+    const most = Math.max(inW, outW);
+    const fit = Math.min(1, 95 / Math.max(1, most));
     const level = ty + th - fill;
     const inX = tx + 24;
     const drain = Math.max(3, wide(outW));

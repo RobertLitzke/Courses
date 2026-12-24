@@ -51,7 +51,7 @@ export const fillFigure = figure(['fill'], (_ctx, t) => {
     redraw(g, ...a.parts, ...b.parts,
       ...(known ? [...b.inked(runs, COL.tax), b.path(stepsOf(runs), COL.tax, 2), a.path(pts, COL.tax)] : [ink(a.X(c) + 8, a.Y(0) - 14, '?', { as: 'title', color: plum })]),
       a.post(top12), b.post(top12),
-      ink(a.X(top12) + 5, 48, 'top of the 12% bracket', { edge }),
+      ink(a.X(top12) + (known ? -5 : 5), 48, 'top of the 12% bracket', { anchor: known ? 'end' : 'start', edge }),
       ...(known ? [
         a.drop(c, cost, plum), b.drop(c, now, plum), a.dot(c, cost, COL.spending, 5), b.dot(c, now, COL.spending, 4),
         ink(Math.max(46, a.X(c) - 8), Math.max(64, a.Y(cost) - 9), usd(cost), { as: 'title', anchor: a.X(c) > 100 ? 'end' : 'start', color: plum, edge }),

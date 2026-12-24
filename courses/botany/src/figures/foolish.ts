@@ -141,7 +141,7 @@ export const dwarfsFigure = figure(['spray'], (_ctx, t) => {
           ] : []),
           ink(x, 264, p.name.replace('Mendel’s short pea', 'Mendel’s pea').replace('Semi-dwarf', 'Dwarf'), { anchor: 'middle' }),
           soft(x, 280, ['makes gibberellin', 'makes too little', 'makes plenty'][i], { anchor: 'middle', ...(i === 1 ? { color: hormone } : {}) }), soft(x, 295, ['its cells answer it', 'its cells answer it', 'its cells ignore it'][i], { anchor: 'middle', ...(i === 2 ? { color: hormone } : {}) }),
-          ink(x, 316, `${Math.round(share * 100)}% height`, { anchor: 'middle' }),
+          ink(x, 316, `${Math.round(share * 100)}% of normal`, { anchor: 'middle' }),
         ];
       }),
     );

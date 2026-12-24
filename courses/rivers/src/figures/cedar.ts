@@ -100,7 +100,7 @@ export const seepFigure = figure(['double'], (ctx, t) => {
       ...(depth ? [ink(x0 + 96, Y(waterTable(depth, 0.46)) - 7, 'water table', { anchor: 'middle', color: green, edge: '#e5d6b4' })] : []),
       ink(12, 221, `Seepage, times what ${height(20, units)} of water gives`),
       ...chart.ground,
-      ...(open() ? [chart.curve(seen, orange), rule(chart.X(depth), chart.Y(0), chart.X(depth), chart.Y(times(depth)), INK.ink, 1), chart.dot(depth, times(depth), orange, 5), ink(chart.X(depth) + (depth > 34 ? -9 : 7), Math.max(243, chart.Y(times(depth)) - 6), `${sig(times(depth), 2)}×`, { anchor: depth > 34 ? 'end' : 'start', color: orange, edge: LOOK.paper[0] })] : [chart.dot(20, 1, sand, 5)]),
+      ...(open() ? [chart.curve(seen, orange), rule(chart.X(depth), chart.Y(0), chart.X(depth), chart.Y(times(depth)), INK.ink, 1), chart.dot(depth, times(depth), orange, 5), ink(chart.X(depth) + (depth > 34 ? -9 : 7), depth > 52 ? chart.Y(times(depth)) + 17 : Math.max(243, chart.Y(times(depth)) - 6), `${sig(times(depth), 2)}×`, { anchor: depth > 34 ? 'end' : 'start', color: orange, edge: LOOK.paper[0] })] : [chart.dot(20, 1, sand, 5)]),
     );
     if (!open()) return;
     if (depth <= 20) low = true;

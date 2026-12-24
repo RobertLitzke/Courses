@@ -53,7 +53,8 @@
    "now": "The curves stay hidden until you guess, and dashed lines mark the two distances the bat has to reach.",
    "states": [
     "click('About 50 kHz');click('Lock it in');set(0,50)",
-    "click('About 50 kHz');click('Lock it in');set(0,25)"
+    "click('About 50 kHz');click('Lock it in');set(0,25)",
+    "click('20 kHz: low sounds carry farthest');click('Lock it in');set(0,100)"
    ]
   },
   {
@@ -181,7 +182,8 @@
    "states": [
     "click('In February');click('Lock it in')",
     "click('In February');click('Lock it in');click('White-nose')",
-    "click('In February');click('Lock it in');set(0,60)"
+    "click('In February');click('Lock it in');set(0,60)",
+    "click('In February');click('Lock it in');click('White-nose');set(1,10)"
    ]
   },
   {

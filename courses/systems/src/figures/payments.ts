@@ -84,7 +84,7 @@ const retryFigure = figure(['once'], (ctx, t) => {
   let lost: Lost = 'reply';
   let key = false;
   const s = seqFigure(ctx, {
-    h: 356, lines: 3, seconds: 8,
+    h: 356, lines: 3,
     script: () => {
       const run = retryRun(lost, key);
       const end = run.charges > 1

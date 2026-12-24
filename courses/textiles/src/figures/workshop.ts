@@ -63,6 +63,9 @@ export function rebalance(shop: Shop): Record<StageId, number> {
   const total = STAGES.reduce((a, s) => a + shop.workers[s.id], 0);
   const sum = STAGES.reduce((a, s) => a + shop.hours[s.id], 0);
   const w = Object.fromEntries(STAGES.map((s) => [s.id, Math.max(1, Math.round((total * shop.hours[s.id]) / sum))])) as Record<StageId, number>;
+  // Rounding can lose or gain a person: the biggest stage takes the difference.
+  const most = STAGES.reduce((a, s) => (w[s.id] > w[a.id] ? s : a)).id;
+  w[most] += total - STAGES.reduce((a, s) => a + w[s.id], 0);
   return w;
 }
 
@@ -123,8 +126,11 @@ export const workshopFigure = figure(['tenfold', 'loom'], (_ctx, t) => {
     if (!guessed) return;
     const neck = STAGES.find((s) => idle(shop, s.id) < 0.001)!;
     const idleOnes = STAGES.filter((s) => idle(shop, s.id) > 0.05);
-    f.readout.textContent = used.size === 0
-      ? 'Hand work: about five spinners for every weaver, and only the fibre preparers wait for part of the week. Add an invention to see where the work piles up.'
+    const spare = Math.round(idle(shop, 'weave') * 100);
+    f.readout.textContent = loomGoal && used.has('loom') && spare > 50
+      ? `The looms outrun the yarn: there is work for the weavers in only ${100 - spare}% of the week, so their work and piece rates fall. ${neck.name} is the bottleneck, and holds the cloth at ${yards(out)}.`
+      : used.size === 0
+      ? 'Hand work: about five spinners for every weaver, and only the fiber preparers wait for part of the week. Add an invention to see where the work piles up.'
       : `${neck.name} is the bottleneck. ${idleOnes.length ? `${idleOnes.map((s, i) => (i ? s.name.toLowerCase() : s.name)).join(' and ')} ${idleOnes.length > 1 ? 'stand' : 'stands'} idle part of the week, waiting. Moving workers to the bottleneck would raise output, but in reality it took years for people to change trades.` : 'It holds the other two up by very little, so hardly anyone waits. In reality it took years for people to change trades.'}`;
     if (loomGoal ? used.has('loom') && idle(shop, 'weave') > 0.5 : out >= base * 10) t.done();
   };

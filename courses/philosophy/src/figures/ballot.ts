@@ -48,7 +48,8 @@ export function answerRow(text: string, room: boolean, onTap?: () => void): Row 
     const polled = typeof m.share === 'number';
     const orange = m.slab ? COL.you : onClay(COL.you);
     node.style.cssText = `position:relative;margin:0 0 4px;background:${m.slab ? GLAZE : m.mine ? 'rgba(255,255,255,0.42)' : 'none'};color:${m.slab ? LOOK.color.cream : LOOK.color.ink}`;
-    words.style.fontWeight = m.mine ? '700' : '500';
+    // Thickened, not set in bold: bold is wider, and could wrap a line and move every row under the finger.
+    words.style.webkitTextStroke = m.mine ? '0.4px' : '0';
     ring.style.cssText = `position:absolute;left:12px;top:${onTap ? 12 : 8}px;box-sizing:border-box;width:18px;height:18px;border-radius:50%;border:1.6px solid ${m.mine || m.before ? orange : LOOK.color.ink};display:grid;place-items:center;pointer-events:none`;
     const size = m.mine ? 10 : 0;
     pebble.style.cssText = `display:block;width:${size}px;height:${size}px;border-radius:50%;background:${COL.you}`;

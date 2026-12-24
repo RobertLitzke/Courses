@@ -118,22 +118,25 @@ export const whiteBalanceFigure = figure<PhotoOptions>(['white-snow', 'warm-it',
   let touched = false;
 
   const paint = () => {
-    const shot = shoot({ ...scene, kelvin: light }, { eqFocal: scene.eqFocal ?? 50, whiteBalance: setting });
+    // The same light in every setting, held under white so that a tint has room to show in the snow.
+    const taken = shoot({ ...scene, kelvin: light }, { eqFocal: scene.eqFocal ?? 50, whiteBalance: setting });
+    const shot = { ...taken, render: { ...taken.render, exposure: 0.66 } };
     const off = Math.log(light / setting);
     const say = Math.abs(off) < 0.06
       ? `Set to the light that was really there (${Math.round(light)} K): the snow is white${light > 9000 ? ', and the blue of the hour is gone' : ''}.`
       : off > 0
-        ? `The camera is told the light was warmer than it was, so it leaves the picture ${light > 9000 && setting >= 4500 ? 'as blue as the hour really was' : 'cold: blue snow'}.`
+        ? `The camera is told the light was warmer than it was, so it leaves the picture ${light > 9000 && setting >= 4500 && setting <= 6500 ? 'as blue as the hour really was' : light > 9000 && setting > 6500 ? 'only a little blue: most of the hour’s color is gone' : 'cold: blue snow'}.`
         : 'The camera is told the light was cooler than it was, so it warms the picture up: orange snow.';
+    const tens = (k: number) => (Math.abs(k / light - 1) < 0.004 ? light : Math.round(k));
     f.paint(shot, say);
-    f.view.caption.textContent = `${Math.round(setting)} K set · the light was ${Math.round(light)} K`;
+    f.view.caption.textContent = `${tens(setting)} K set · the light was ${Math.round(light)} K`;
     const x = (k: number) => along(k, 2500, 12000, 16, 384);
     const word = (k: number) => Math.min(340, Math.max(60, x(k)));
     redraw(
       f.view.strip,
       ...scale(2500, 12000, 16, 384, 26, 14),
       pointer(x(setting), 24),
-      LOOK.ink(word(setting), 12, `you set ${Math.round(setting)} K`, { anchor: 'middle' }),
+      LOOK.ink(word(setting), 12, `you set ${tens(setting)} K`, { anchor: 'middle' }),
       pointer(x(light), 42, LOOK.color.soft, -1),
       LOOK.soft(word(light), 62, `the light ${Math.round(light)} K`, { anchor: 'middle' }),
     );
@@ -202,9 +205,11 @@ export const sunFigure = figure(['golden'], (_ctx, t) => {
       up && LOOK.ink(276, 278, `${heights.toFixed(1)} tree heights`, { color: '#1b2540', edge: 'rgba(255,255,255,0.5)' }),
       ...scale(1800, 14000, SCALE.x, SCALE.x + SCALE.w, SCALE.y, SCALE.h),
       up && pointer(x(k), SCALE.y - 1, GLOW.light),
-      up && cream(Math.max(70, x(k)), SCALE.y - 11, `sunlight ${Math.round(k / 100) * 100} K`, { anchor: 'middle', color: GLOW.light, edge: 'none' }),
-      pointer(x(SKY_K), SCALE.y + SCALE.h + 1, '#b9cdf5', -1),
-      pale(384, SCALE.y + SCALE.h + 25, up ? `shade, lit by the blue sky: about ${SKY_K} K` : `only the sky's light: about ${SKY_K} K`, { anchor: 'end', color: '#cbd9f6' }),
+      up && cream(Math.max(70, x(k)), SCALE.y - 14, `sunlight ${Math.round(k / 100) * 100} K`, { anchor: 'middle', color: GLOW.light, edge: 'none' }),
+      // Shade runs from about 8000 K up, bluer the more open the sky; after sunset there is one light, and one mark.
+      up ? svg('path', { d: `M${x(8000).toFixed(1)} ${SCALE.y + SCALE.h + 4}v5H${SCALE.x + SCALE.w}v-5`, fill: 'none', stroke: '#b9cdf5', 'stroke-width': 2 })
+        : pointer(x(SKY_K), SCALE.y + SCALE.h + 1, '#b9cdf5', -1),
+      pale(384, SCALE.y + SCALE.h + 25, up ? 'shade, lit by the blue sky: 8000 K and up' : `only the sky's light: about ${SKY_K} K`, { anchor: 'end', color: '#cbd9f6' }),
     );
     const name = !up ? (elevation >= -6 ? 'Blue hour' : 'Nearly dark') : elevation <= 6 ? 'Golden hour' : elevation <= 20 ? 'Low sun' : 'High sun';
     f.readout.textContent = `${name}. ` + (!up

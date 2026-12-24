@@ -77,7 +77,7 @@ export const parkingFigure = figure(['hold'], (_ctx, t) => {
       LOOK.pale(388, below + 20, gone ? 'washed below the roots:' : 'below the roots', { anchor: 'end' }), ...(gone ? [LOOK.cream(388, below + 40, `${gone} of 16`, { as: 'title', anchor: 'end' })] : []),
     );
     redraw(g, ...shapes);
-    f.readout.textContent = `Cation exchange capacity: ${Math.round(c)} cmol+/kg. ${rain > 0 ? `After ${rain} cm of rain, ${Math.round(left * 100)}% of the dissolved nitrate remains in the root zone, while ions held on clay and humus stay put.` : 'Move the rain slider to see how nitrate leaches out.'}`;
+    f.readout.textContent = `Cation exchange capacity: ${Math.round(c)} cmol+/kg. ${rain > 0 ? `After ${rain} cm of rain, ${Math.round(left * 100)}% of the dissolved nitrate remains in the root zone${c > 0.5 ? ', while ions held on clay and humus stay put' : ', and there is no clay or humus to hold anything else'}.` : 'Move the rain slider to see how nitrate leaches out.'}`;
     if (t.goal === 'hold' && c >= 15) t.done();
   };
   f.controls.append(

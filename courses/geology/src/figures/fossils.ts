@@ -82,8 +82,8 @@ export function explainBurial(fast: boolean, oxygen: boolean, water: Water): str
       ? 'Silica from dissolved volcanic ash crystallised in the wood\'s cell spaces, then replaced the cell walls and the shell, as quartz.'
       : 'Silica from dissolved volcanic ash replaced the shell, as quartz.',
     pyrite: oxygen
-      ? 'The water carried iron and sulphate, but the bacteria that turn sulphate to sulphide work only without oxygen, so no pyrite formed, and the slightly acidic water dissolved the shell.'
-      : 'Without oxygen, bacteria turned the sulphate to sulphide, which combined with the dissolved iron as pyrite around the remains.',
+      ? 'The water carried iron and sulfate, but the bacteria that turn sulfate to sulfide work only without oxygen, so no pyrite formed, and the slightly acidic water dissolved the shell.'
+      : 'Without oxygen, bacteria turned the sulfate to sulfide, which combined with the dissolved iron as pyrite around the remains.',
     lime: logLeft
       ? 'Water rich in dissolved lime filled the wood\'s cell spaces with calcite and left the shell undissolved.'
       : 'Water rich in dissolved lime left the shell undissolved.',
@@ -176,7 +176,7 @@ export const fossilFigure = figure(['petrified'], (_ctx, t) => {
     why: [
       'River sand is mostly crystal grains, quartz among them, and crystals dissolve very slowly, so water passing through sand carries little silica. The logs were buried in river sand and mud, but the silica came from the ash mixed into it.',
       'Volcanic ash is glass, which dissolves far more readily than crystals and releases silica into the groundwater. Ash blown from volcanoes to the southwest was mixed into the sand and mud that buried the logs.',
-      'Sea mud with no oxygen supplies iron and sulphate, which make pyrite, not quartz. The Arizona logs lay in river deposits on land, not on a sea floor.',
+      'Sea mud with no oxygen supplies iron and sulfate, which make pyrite, not quartz. The Arizona logs lay in river deposits on land, not on a sea floor.',
     ],
     sliders: [],
     hidden: [sBurial, sOxygen, sWater],

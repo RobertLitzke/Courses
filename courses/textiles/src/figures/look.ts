@@ -50,8 +50,8 @@ export function yarn(c: Ctx, lines: readonly (readonly Pt[])[], wide: number, co
   stroke(mix(color, '#0d1130', 0.38), wide);
   stroke(color, wide * 0.72, wide * 0.1);
   stroke(mix(color, '#ffffff', 0.42, 0.75), wide * 0.26, wide * 0.2);
-  // The plies: short strokes leaning across the yarn, one way for S twist and the other for Z.
-  const lean = o.twist === 'S' ? -1 : 1;
+  // The plies: short strokes leaning across the yarn. With the yarn upright they run like the middle of a Z, or of an S.
+  const lean = o.twist === 'S' ? 1 : -1;
   const every = wide * 0.62;
   c.beginPath();
   for (const pts of lines) {

@@ -95,7 +95,7 @@ export const postFigure = figure(['line'], (_ctx, t) => {
     };
     redraw(g,
       ...(wt < H ? [
-        svg('path', { d: `M0,${wt}H160V${H}H0Z`, fill: COL.water, opacity: 0.5 }), svg('path', { d: `M0,${wt}H400`, stroke: deep(COL.water), 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }),
+        svg('path', { d: `M0,${wt}H160V${H}H0Z`, fill: COL.water, opacity: 0.5 }), svg('path', { d: `M0,${wt}H160M${X0},${wt}H400`, stroke: deep(COL.water), 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }),
       ] : []),
       ...(shown ? [svg('rect', { x: cx - 20, y: Y(zTop), width: 40, height: (zTop - zFoot) * PX, fill: 'none', stroke: COL.ink, 'stroke-width': 1.1, 'stroke-dasharray': '3 3' })] : []),
       svg('path', { d: outline, fill: '#d2a468', stroke: '#4a2f1b', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }),
@@ -115,7 +115,7 @@ export const postFigure = figure(['line'], (_ctx, t) => {
         ink(X0 + WP, 18, 'air', { anchor: 'middle', color: '#5b6152' }),
         ...(rate(-6) > 0.25 ? [ink(X0 + 8, Y(-7), 'rot', { color: '#4a2412' })] : []),
       ] : []),
-      ...(wt < H ? [ink(396, wt + 15, 'water table', { anchor: 'end', color: deep(COL.water), edge: LOOK.paper[1] })] : []),
+      ...(wt < H ? [ink(334, wt + 15, 'water table', { anchor: 'end', color: deep(COL.water), edge: LOOK.paper[1] })] : []),
       ink(12, 18, SOILS[soil].name + ' soil'),
       ...(shown ? [soft(85, 18, 'dashed: when new')] : []),
     );

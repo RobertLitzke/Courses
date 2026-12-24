@@ -215,12 +215,12 @@ export const ncycleFigure = figure(['leak'], (_ctx, t) => {
     const n = soil({ fixers: true, decomposers: true, waterlogged: false, plants: true });
     const say = (v: number) => (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1));
     const box = (x: number, y: number, name: string, v: number, was: number, color: string) => {
-      const moved = Math.abs(v - was) / was > 0.25;
+      const moved = Math.abs(v - was) / was;
       return [
-        block(x, y, 112, 58, color, { rx: 5, 'fill-opacity': 0.2, stroke: color, 'stroke-width': moved ? 2.4 : 1.3 }),
+        block(x, y, 112, 58, color, { rx: 5, 'fill-opacity': 0.2, stroke: color, 'stroke-width': moved > 0.25 ? 2.4 : 1.3 }),
         cream(x + 56, y + 18, name, { anchor: 'middle' }),
         cream(x + 56, y + 34, `${say(v)} kg`, { anchor: 'middle', color }),
-        pale(x + 56, y + 50, moved ? `${v > was ? '▲' : '▼'} from ${say(was)}` : 'as unbroken', { anchor: 'middle' }),
+        pale(x + 56, y + 50, moved > 0.02 ? `${v > was ? '▲' : '▼'} from ${say(was)}` : 'as unbroken', { anchor: 'middle' }),
       ];
     };
     const go = (x1: number, y1: number, x2: number, y2: number, v: number, color: string, words: string, lx: number, ly: number, anchor: 'start' | 'end' | 'middle' = 'start') => [

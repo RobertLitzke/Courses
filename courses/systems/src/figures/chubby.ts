@@ -8,9 +8,10 @@ import { svg } from 'didactics/dom';
 import { line, redraw } from 'didactics/draw';
 import { sequenceView, type Lane, type Mark, type Message } from 'sysdiagram/sequence';
 import { SEQUENCE } from './diagram';
-import { COL, figure, guessFirst, named, player, slider, tint, toggles, type Task } from './kit';
+import { COL, figure, guessFirst, named, slider, tint, toggles, type Task } from './kit';
 import { deep, LOOK, TONE } from './look';
 import { seqFigure } from './sequence-art';
+import { timelinePlayer } from './tempo-art';
 
 export interface Entry {
   term: number;
@@ -352,7 +353,7 @@ export const FIGS = {
       if (t.goal === 'elected' && now >= run.tMax) t.done();
     };
     const time = slider('Time', 0, run.tMax, 0.5, OPENS, (v) => `${Math.round(v)} ms`, show, 'clock');
-    f.controls.append(player(time, ctx, { seconds: 14 }).node, time.node);
+    f.controls.append(timelinePlayer(time, ctx, () => ({ ...run, w: W, h: SEQ_H - 34 })).row);
     show(OPENS);
     return f.node;
   }),
@@ -368,7 +369,7 @@ export const FIGS = {
       if (t.goal === 'split' && open && now >= run.tMax) t.done();
     };
     const time = slider('Time', 0, run.tMax, 0.5, OPENS, (v) => `${Math.round(v)} ms`, show, 'clock');
-    f.controls.append(player(time, ctx, { seconds: 15 }).node, time.node);
+    f.controls.append(timelinePlayer(time, ctx, () => ({ ...run, w: W, h: SEQ_H - 34 })).row);
     guessFirst(t, f, {
       ask: 'The network splits S1, the leader, and S2 away from S3, S4 and S5. One client writes x=2 to S1; later another writes x=3 to the other side. Once the network heals, which write is in every log?',
       options: ['x=2, sent to the leader', 'x=3, on the side of three', 'Both, one after the other'],
@@ -387,7 +388,7 @@ export const FIGS = {
   'chubby-fencing': figure(['fenced'], (ctx, t) => {
     let fencing = false;
     const s = seqFigure(ctx, {
-      h: 372, seconds: 12,
+      h: 372,
       script: () => fencingRun(fencing),
       onTime: (now, run) => { if (t.goal === 'fenced' && fencing && now >= run.tMax - 10) t.done(); },
     });

@@ -66,7 +66,7 @@ const FOOT = 17;
 
 export function scope(o: ScopeOptions): Scope {
   const [x, y, w, h] = [o.x + GUTTER, o.y, o.w - GUTTER, o.h - FOOT];
-  let { vmin, vmax } = o;
+  let { vmin, vmax, window } = o;
   const rows = o.rows ?? ROWS;
   const grid = svg('g');
   const traces = svg('g');
@@ -97,7 +97,7 @@ export function scope(o: ScopeOptions): Scope {
       ...(zero ? [svg('path', { d: `M${x},${py(0)} h${w}`, stroke: INK, 'stroke-width': 1, 'stroke-opacity': 0.55 })] : []),
       svg('path', { d: `M${x},${y} V${y + h} H${x + w}`, fill: 'none', stroke: INK, 'stroke-width': 1.4 }),
       ...names.map(([v, at]) => LOOK.soft(x - 5, at, si(v, 'V').replace('-', '\u2212'), { anchor: 'end' })),
-      LOOK.soft(x + w, y + h + 15, `1 square: ${si(perDiv, 'V')}, ${si(o.window / DIVS_X, 's')}`, { anchor: 'end' }),
+      LOOK.soft(x + w, y + h + 15, `1 square: ${si(perDiv, 'V')}, ${si(window / DIVS_X, 's')}`, { anchor: 'end' }),
     );
   };
   drawGrid();
@@ -138,6 +138,10 @@ export function scope(o: ScopeOptions): Scope {
       lines = made.map((g) => [...g.querySelectorAll('polyline')]);
       // The first trace is the one to read, so it lies on top, and the names over all of them.
       traces.replaceChildren(...made.reverse(), ...names);
+    },
+    across(seconds) {
+      window = seconds;
+      drawGrid();
     },
     range(lo, hi) {
       vmin = lo;

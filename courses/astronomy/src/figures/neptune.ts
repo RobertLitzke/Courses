@@ -161,12 +161,14 @@ export const uranusFigure = figure(['found'], (_ctx, t) => {
     let off = Math.abs(at - NEPTUNE_AT) % 360;
     if (off > 180) off = 360 - off;
     const fits = miss < 0.15 && off < 10;
+    // Judged by where the drift ends too: most of its years are near nothing, whatever the planet.
+    const near = miss < 0.4 && Math.abs(model[model.length - 1] / SEEN[SEEN.length - 1] - 1) < 0.35;
     if (fits && !found) { found = true; paint(); return; }
     f.readout.textContent = fits
       ? `That fits. A planet of about ${Math.round(mass)} Earth masses, in that direction. On 23 September 1846 Johann Galle pointed the Berlin telescope there and found Neptune within a degree of Le Verrier’s spot (circled).`
       : mass < 1
         ? 'With no unseen planet, Uranus follows its path exactly, and the observed wander is left unexplained.'
-        : miss < 0.4
+        : near
           ? `Close: the wander has the right shape. Fine-tune the direction and the mass.`
           : `By 1846 your planet leaves Uranus ${sig(Math.abs(model[model.length - 1]), 2)}″ ${model[model.length - 1] > 0 ? 'ahead of' : 'behind'} the tables; the observations put it ${sig(Math.abs(SEEN[SEEN.length - 1]), 2)}″ behind, and the timing of the drift must match too. Move the planet around its orbit, and change its mass.`;
         if (fits && t.goal === 'found') t.done();
@@ -183,7 +185,7 @@ export const uranusFigure = figure(['found'], (_ctx, t) => {
     sliders: [sa, sm],
     after: (guess) => {
       paint();
-      f.readout.textContent = `${guess === 1 ? 'Yes. ' : ''}Uranus, the faster planet, overtook it around 1822; after that it trailed behind and pulled Uranus back. ${f.readout.textContent}`;
+      f.readout.textContent = `${guess === 1 ? 'Yes. ' : ''}Uranus, the faster planet, overtook it around 1822; after that it trailed behind and pulled Uranus back. Now move it round its orbit until its pull makes the drift that was seen.`;
     },
   });
   return f.node;

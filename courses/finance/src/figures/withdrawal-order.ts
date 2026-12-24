@@ -6,7 +6,7 @@ import { svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
 import { runHousehold, type Strategy } from '../engine/household';
 import { RULES } from '../engine/rules';
-import { marginalRate } from '../engine/tax';
+import { marginalRate, taxableSocialSecurity } from '../engine/tax';
 import { COL, figure, guessFirst, k, pct, slider } from './kit';
 import { chart, key, LEFT, runsOf, stepsOf } from './ledger';
 import { engrave, LOOK } from './look';
@@ -56,7 +56,7 @@ export const orderOfWithdrawalFigure = figure(['withdraw'], (_ctx, t) => {
       a.post(67), a.post(75),
       ...[60, 67, 75, 80, 85, 90, 95].map((v) => soft(a.X(v + 0.5), 220, String(v), { anchor: 'middle' })),
       soft(a.X(67) + 4, 47, 'Social', { edge }), soft(a.X(67) + 4, 61, 'Security', { edge }),
-      soft(a.X(75) + 4, 47, 'required withdrawals start', { edge }),
+      soft(a.X(75) + 4, 47, 'required', { edge }), soft(a.X(75) + 4, 61, 'withdrawals', { edge }),
       ...key(248, [[LEFT, { text: 'federal tax', color: COL.tax, lines: true }], [122, { text: 'ACA premium or Medicare surcharge', color: COL.health, box: true }]]),
       soft(LEFT, 271, `${pretax === SAMPLE.accounts.pretax ? 'The couple from lesson 10' : `That couple with ${k(pretax)} pre-tax`}, by age; ${over ? 'arrows: over $60k' : '4% real, today’s dollars'}`),
     );
@@ -91,7 +91,7 @@ export const torpedoFigure = figure(['torpedo'], (_ctx, t) => {
   const g = svg('g');
   f.svg.append(g);
   let ss = 50_000;
-  let at = 40_000;
+  let at = 20_000;
   let found = false;
   const max = 150_000;
   const who = { status: 'joint' as const, over65: 2 };
@@ -104,7 +104,7 @@ export const torpedoFigure = figure(['torpedo'], (_ctx, t) => {
     // The reading goes on the side where the line stands lower.
     const near = (from: number, to: number) => Math.max(...[...some, ...none].filter(([x]) => x >= from && x <= to).map((p) => p[1]), m);
     const [before, after] = [near(at - 20_000, at), near(at, at + 20_000)];
-    const left = at > 115_000 || (at > 22_000 && before < after);
+    const left = at > 115_000 || (at >= 18_000 && before < after);
     // Cut where either line steps, so each patch has one rate above and one below.
     const extra = some.map(([x, r], i): [number, number, number, number] => [x, x + 1000, r, none[i][1]]).reduce<[number, number, number, number][]>((out, p) => {
       const q = out[out.length - 1];
@@ -122,9 +122,11 @@ export const torpedoFigure = figure(['torpedo'], (_ctx, t) => {
       ...key(268, [[LEFT, { text: `${k(ss)} of Social Security, both over 65`, color: COL.ss }], [292, { text: 'none', color: COL.ink, dash: true }]]),
     );
     const dashed = marginalRate({ pretax: at }, 'pretax', who, 1000);
+    // More of the benefits becomes taxable here, or all that can be already is.
+    const drawn = taxableSocialSecurity(at + 1000, ss, 'joint') > taxableSocialSecurity(at, ss, 'joint');
     if (ss > 0 && m > dashed + 0.05) found = true;
     f.readout.textContent = `With ${k(at)} of other income, the next $1,000 costs ${pct(m, 1)} in federal tax`
-      + (ss > 0 && m > dashed + 0.03 ? `, against ${pct(dashed, 0)} without Social Security: each extra dollar also makes up to 85 cents of benefits taxable.` : '.');
+      + (ss > 0 && m > dashed + 0.03 ? `, against ${pct(dashed, 0)} without Social Security: ${drawn ? 'each extra dollar also makes up to 85 cents of benefits taxable' : 'the benefits already taxed have pushed this income up the brackets'}.` : '.');
     if (found) t.done();
   };
   const sA = slider('Other income', 0, max, 1_000, at, k, (v) => { at = v; paint(); }, 'pretax');

@@ -109,7 +109,7 @@ function herdFigure(ctx: FigureContext, t: Task) {
     runs = { off: herd({ reads, leases: false }), on: herd({ reads, leases: true }) };
     paint();
   } });
-  const time = slider('Time', 0, 2000, 5, 0, (v) => sec(v), (v) => {
+  const time = slider('Time', 0, 2000, 2, 0, (v) => sec(v), (v) => {
     now = v;
     paint();
   }, 'clock');

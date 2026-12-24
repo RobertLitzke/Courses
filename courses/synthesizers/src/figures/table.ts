@@ -146,7 +146,7 @@ export const tableFigure = figure(['table-scanned'], (ctx, t) => {
     move();
     redraw(g,
       cream(18, 24, 'The table, eight frames', { color: LIT.wave }),
-      ...TABLE_FRAMES.map((fr, i) => (Math.abs(i - pos) < 0.51 ? cream : pale)(FX + FW + 15 + i * DX, FY + i * DY + 4, fr.name)),
+      ...TABLE_FRAMES.map((fr, i) => (Math.abs(i - pos) < 0.51 ? cream : pale)(FX + FW + 24 + i * DX, FY + i * DY + 4, fr.name)),
       cream(18, 254, 'Its harmonics', { color: LIT.harmonic }),
       pale(382, 254, 'bright wave: the one playing', { anchor: 'end' }),
       ...[1, 8, 16, 24, 32].map((n) => pale(BAR_X + (n - 0.5) * (BAR_W / 32), BAR_Y + 17, String(n), { anchor: 'middle' })),

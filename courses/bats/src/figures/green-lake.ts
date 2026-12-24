@@ -58,7 +58,7 @@ export const duskFigure = figure(['hoary'], (ctx, t) => {
   let minute = -5;
   let clock = 0;
   const art: Stage = stage(W, DUSK_H, (c) => paintDusk(c, art, { minute, month, light: skyLight(minute), hatch: hatch(month, minute), clock, out: flying(month, minute), all: FLYERS }));
-  const f = frame({ drawing: art.node, lines: 3 });
+  const f = frame({ drawing: art.node, lines: 4 });
   const g = svg('g');
   art.svg.append(g);
 
@@ -127,7 +127,7 @@ const LEVEL = ['rarely', 'a little', 'often', 'most'];
 // hunt. Over the lake that is midges and caddisflies, not mosquitoes; higher
 // up, a bigger bat takes harder prey.
 export const dietFigure = figure(['diet'], (_ctx, t) => {
-  const f = LOOK.frame(W, 226, 3);
+  const f = LOOK.frame(W, 226, 4);
   const g = svg('g');
   f.svg.append(g);
   let bat = 0;
@@ -220,7 +220,7 @@ export const colonyFigure = figure(['million'], (_ctx, t) => {
       LOOK.ink(200, 25, 'The colony'), LOOK.soft(200, 41, 'a square is 10,000 insects'),
       ...Array.from({ length: 100 }, (_, i) => svg('rect', { x: 200 + (i % 10) * 18.9, y: 50 + Math.floor(i / 10) * 14, width: 16.4, height: 11.5, rx: 2, fill: i < filled ? COL.moth : '#ffffff', opacity: i < filled ? 1 : 0.55 })),
       LOOK.ink(200, 216, `${n >= 1e6 ? '✓ ' : ''}${count(n)} a night`, { as: 'title', color: n >= 1e6 ? good : LOOK.color.ink }),
-      LOOK.soft(200, 235, `${count(n * 150)} in 150 summer nights`),
+      LOOK.soft(200, 235, `${count(n * 150)} in 150 nights`),
     );
     f.readout.textContent = n >= 1e6
       ? `${big(bats)} bats eating ${Math.round(share * 100)}% of their weight in ${plural(prey)}: ${count(n)} insects, ${sig1(bats * grams * share / 1000)} kg, in one night.`

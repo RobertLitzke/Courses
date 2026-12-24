@@ -8,7 +8,8 @@ import { svg } from 'didactics/dom';
 import { sequenceView, type Mark, type Message } from 'sysdiagram/sequence';
 import { SEQUENCE } from './diagram';
 import { card, deep, LOOK } from './look';
-import { COL, figure, named, pick, player, slider, tint } from './kit';
+import { COL, figure, named, pick, slider, tint } from './kit';
+import { timelinePlayer } from './tempo-art';
 
 export { Cluster, DEFAULTS, type ClusterOptions } from './chunks-model';
 
@@ -132,15 +133,15 @@ export const FIGS = {
                 : 'The retry succeeds at offset 1. A and the primary hold the record twice; B has a gap and one copy. Readers must skip both.';
       if (fail && now >= run.end && t.goal === 'retry') t.done();
     };
-    const ts = slider('Time', 0, T, 1, T, (v) => `${Math.round(v)} ms`, (v) => { now = v; paint(); }, 'clock');
-    const play = player(ts, ctx, { seconds: 10 });
+    const ts = slider('Time', 0, T, 0.1, T, (v) => `${Math.round(v)} ms`, (v) => { now = v; paint(); }, 'clock');
+    const play = timelinePlayer(ts, ctx, () => ({ ...run, lanes, tMax: T, w: 400, h: 342 }));
     const m = named(pick(['All apply it', 'B fails to apply it'], 0, (i) => {
       fail = i === 1;
       run = recordAppend(fail);
       ts.set(0);
       play.play();
     }), 'This time:');
-    f.controls.append(play.node, ts.node, m.node);
+    f.controls.append(play.row, m.node);
     paint();
     return f.node;
   }),

@@ -48,7 +48,7 @@ function tones(counts: readonly number[], taken: number, raw: boolean): SVGEleme
     rule(x(top), 20, x(top), foot + 4, raw ? CARD.sensor : COL.ink, 2),
     ink(x(top) - 5, 16, raw ? 'the most RAW holds' : 'the most JPEG holds', { anchor: 'end', color: raw ? CARD.sensor : COL.ink }),
     ink(x(top) + 5, 16, 'lost', { color: CARD.time }),
-    ...[-6, -4, -2, 0, 2].map((s) => soft(x(s), foot + 18, s === 0 ? 'white' : stopsLabel(s).replace('.0', ''), { anchor: 'middle' })),
+    ...[-6, -4, -2, 0, 2].map((s) => soft(x(s), foot + 18, s === 0 ? 'white' : s === -6 ? '−6 stops' : stopsLabel(s).replace('.0', ''), { anchor: 'middle' })),
   ];
 }
 

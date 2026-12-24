@@ -119,7 +119,7 @@
         {
           "type": "interactive_diagram",
           "id": "tinyurl-flow",
-          "caption": "The complete architecture. Redirects read from the cache first; link creations write to the database, and periodically an application server fetches a fresh block of IDs from the key service (shown here every 20th write for visibility; in production, every 1,000 writes). Click an application server to simulate a crash and watch the load balancer route traffic around it.",
+          "caption": "The complete architecture. Redirects read from the cache first; link creations write to the database, and periodically an application server fetches a fresh block of IDs from the key service (shown here every 20th write for visibility; in production, every 1,000 writes). The rates in the text box are made up to suit a slow-motion drawing; they are not the ones estimated above. Click an application server to simulate a crash and watch the load balancer route traffic around it.",
           "goal": "both",
           "task": "Observe the redirect request flow, then switch the view to link creation.",
           "aspect_ratio": 1.83

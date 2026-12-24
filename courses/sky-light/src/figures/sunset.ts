@@ -24,7 +24,7 @@ export const pathFigure = figure(['horizon'], (_ctx, t) => {
   const f = LOOK.frame(W, H, 4);
   const g = svg('g');
   let h = 50;
-  let haze = 0.05;
+  let haze = 0.005;
   // The Earth as a circle of radius R, with an atmosphere A thick, drawn far thicker than it is.
   const [R, A] = [700, 72];
   const O: [number, number] = [262, 176];
@@ -81,7 +81,7 @@ export const pathFigure = figure(['horizon'], (_ctx, t) => {
   };
   f.controls.append(
     slider('Sun height', { min: 0, max: 60, step: 0.5, value: h, show: (v) => `${v}°`, onInput: (v) => { h = v; paint(); }, color: 'sun' }).node,
-    slider('Haze and smoke', { min: 0.02, max: 1.5, scale: 'log', value: haze, show: (v) => (v < 0.08 ? 'clean' : v < 0.3 ? 'hazy' : v < 0.8 ? 'smoky' : 'thick smoke'), onInput: (v) => { haze = v; paint(); }, color: 'soft' }).node,
+    slider('Haze and smoke', { min: 0.005, max: 1.5, scale: 'log', value: haze, show: (v) => (v < 0.08 ? 'clean' : v < 0.3 ? 'hazy' : v < 0.8 ? 'smoky' : 'thick smoke'), onInput: (v) => { haze = v; paint(); }, color: 'soft' }).node,
   );
   paint();
   return f.node;

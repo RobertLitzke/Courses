@@ -98,7 +98,7 @@ export const crystalSkyFigure = figure(['no-arcs', 'no-sundogs'], (_ctx, t) => {
     if (has('46° halo')) {
       for (const r of ring(prismMin(N, 90) + 0.6)) parts.push(band(r, '#ffffff', 5, 0.14), band(r, '#ffffff', 2, 0.42));
       const y = sun[1] - (prismMin(N, 90) / 90) * Rp + 17;
-      if (h > 50) name(sun[0] - 84, sun[1] + 30, '46° halo');
+      if (h > 50) name(sun[0], sun[1] + (prismMin(N, 90) / 90) * Rp - 9, '46° halo', { anchor: 'middle' });
       else name(sun[0], y > cy - 12 && y < cy + 20 ? cy + 24 : y, '46° halo', { anchor: 'middle' });
     }
     if (has('22° halo')) {
@@ -123,14 +123,15 @@ export const crystalSkyFigure = figure(['no-arcs', 'no-sundogs'], (_ctx, t) => {
         name(pw[0] + sgn * 8, pw[1] - tall - 7, 'sundog', { anchor: 'middle' });
       }
     }
-    const rainbow = (at: (h: number, n: number) => number, half: number) => ([[650, NR], [580, iceIndex(580)], [520, iceIndex(520)], [450, NB]] as const).map(([nm, n], i) => band(level(at(h, n) + (1.5 - i) * -0.5, -half, half), waveColour(nm), 3, 0.95));
+    // Drawn half a degree apart, wider than they are, red on the side toward the Sun: below in the arc overhead, above in the low one.
+    const rainbow = (at: (h: number, n: number) => number, half: number, red: 1 | -1) => ([[650, NR], [580, iceIndex(580)], [520, iceIndex(520)], [450, NB]] as const).map(([nm, n], i) => band(level(at(h, n) + (1.5 - i) * 0.5 * red, -half, half), waveColour(nm), 3, 0.95));
     if (has('circumzenithal arc')) {
-      parts.push(...rainbow(czaAltitude, 45));
+      parts.push(...rainbow(czaAltitude, 45, -1));
       const r = ((90 - czaAltitude(h, N)) / 90) * Rp;
       name(cx + r * 0.7 + 9, cy + r * 0.7 - 2, 'circumzenithal arc');
     }
     if (has('circumhorizontal arc')) {
-      parts.push(...rainbow(chaAltitude, 55));
+      parts.push(...rainbow(chaAltitude, 55, 1));
       name(cx, cy + ((90 - chaAltitude(h, N)) / 90) * Rp + 19, 'circumhorizontal arc', { anchor: 'middle' });
     }
     if (has('sun pillar') && wobble > 0.5) {
@@ -244,7 +245,7 @@ export function ringsStill() {
     svg('circle', { cx: CX, cy: Y, r: 22.6 * S, fill: 'none', stroke: '#eef1ff', 'stroke-width': 3.6, opacity: 0.8 }),
     svg('circle', { cx: CX, cy: Y, r: 21.7 * S, fill: 'none', stroke: WARM, 'stroke-width': 2.4, opacity: 0.95 }),
     ...moon(CX), ...span(CX, R, ['22°', 'a spread hand'], R / 2 - 1),
-    LOOK.cream(78, Y - 32, 'about 4°', { anchor: 'middle', color: LIGHT }),
+    LOOK.cream(78, Y - 32, 'about 4° out', { anchor: 'middle', color: LIGHT }),
     svg('path', { d: `M14,22 h${2 * S} M14,18 v8 M${14 + 2 * S},18 v8`, stroke: INK.cream, 'stroke-width': 1.6 }),
     LOOK.pale(14 + 2 * S + 8, 26, '2°, a thumb'), LOOK.pale(14, 42, 'at arm\'s length'),
     LOOK.cream(78, 254, 'corona', { as: 'title', anchor: 'middle' }), LOOK.cream(78, 272, 'water droplets', { anchor: 'middle' }), LOOK.pale(78, 289, 'red outside', { anchor: 'middle' }),

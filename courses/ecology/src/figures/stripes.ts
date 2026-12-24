@@ -87,6 +87,7 @@ export const tideFigure = figure(['zones'], (_ctx, t) => {
   const paint = () => {
     const b = bandAt(height);
     const dry = dryShare(height);
+    const share = dry < 1 && dry > 0.995 ? 'over 99%' : dry > 0 && dry < 0.005 ? 'under 1%' : `${Math.round(dry * 100)}%`;
     // Hours in the air, as one shape between the marker's line and the water.
     let bared = '';
     series.forEach((v, i) => { if (v < height) bared += `M${X(i).toFixed(1)},${Y(height).toFixed(1)}V${Y(v).toFixed(1)}`; });
@@ -94,11 +95,11 @@ export const tideFigure = figure(['zones'], (_ctx, t) => {
       svg('path', { d: bared, stroke: COL.heat, 'stroke-width': 0.6, 'stroke-opacity': 0.5 }),
       rule(36, Y(height), x0 + w, Y(height), COL.heat, 1.8),
       spot(68, Y(height), 6, COL.heat, { stroke: '#ffffff', 'stroke-width': 1.6 }),
-      ink(8, 260, `${Math.round(dry * 100)}% of the month dry`, { color: deep(COL.heat) }),
+      ink(8, 260, `${share} of the month dry`, { color: deep(COL.heat) }),
       block(x0 + 40, 249, w - 40, 14, COL.water, { opacity: 0.5 }), block(x0 + 40, 249, (w - 40) * dry, 14, COL.heat, { opacity: 0.85 }),
     );
     if (b >= 0) seen.add(b);
-    f.readout.textContent = `${Math.abs(height).toFixed(1)} m ${height < -0.05 ? 'below' : 'above'} the lowest normal low tide: out of the water ${Math.round(dry * 100)}% of the month. ${b >= 0 ? `This is the band of ${BANDS[b].name.toLowerCase()}.` : ''} ${dry > 0.85 ? 'Wet only at the highest tides and in spray.' : dry < 0.03 ? 'Bared only at the lowest tides of the month.' : ''}`;
+    f.readout.textContent = `${Math.abs(height).toFixed(1)} m ${height < -0.05 ? 'below' : 'above'} the lowest normal low tide: out of the water ${share} of the month. ${b >= 0 ? `This is the band of ${BANDS[b].name.toLowerCase()}.` : ''} ${dry === 1 ? 'No tide this month reaches it: only spray wets it.' : dry === 0 ? 'No tide this month bares it.' : dry > 0.85 ? 'Wet only at the highest tides and in spray.' : dry < 0.03 ? 'Bared only at the lowest tides of the month.' : ''}`;
     if (seen.size >= 4) t.done();
   };
   const hs = slider('Height on the rock', -0.9, 3.9, 0.1, height, (v) => `${v < -0.05 ? '−' : ''}${Math.abs(v).toFixed(1)} m`, (v) => { height = v; paint(); }, 'heat');

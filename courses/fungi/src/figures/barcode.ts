@@ -109,8 +109,10 @@ export const barcodeFigure = figure(['groups'], (_ctx, t) => {
     if (sim <= 91) sawLump = true;
     f.readout.textContent = sim >= 99
       ? 'Asking for near-identical barcodes splits every kind into many groups, because reads differ a little within a kind and through reading errors.'
-      : sim <= 93
+      : sim <= 93 || groups < KINDS.length * 0.75
         ? 'A loose rule lumps closely related kinds together, and the count falls below the truth.'
+        : groups > KINDS.length * 1.5
+        ? 'A strict rule splits some kinds in two or more, and the count rises above the truth.'
         : 'Around 97 percent, the usual rule of thumb for fungal barcodes, the groups match the true kinds fairly well. Most of them have no name.';
     if (sawSplit && sawLump) t.done();
   };

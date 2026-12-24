@@ -30,7 +30,7 @@ export const jennyReturn = (wage: number, priceShillings: number) => (DAYS_SAVED
 export const PRESETS: readonly { name: string; wage: number; price: number; say: string }[] = [
   { name: 'Lancashire (Allen)', wage: 6, price: 70, say: 'Allen takes Lancashire spinners to have earned relatively well, so the days a jenny saved were worth a lot, and the jenny paid handsomely.' },
   { name: 'Lancashire (Humphries and Schneider)', wage: 3, price: 70, say: 'Humphries and Schneider find hand spinners earned far less than Allen assumed. The jenny still pays, but by much less, so high wages alone may not explain it.' },
-  { name: 'France', wage: 3, price: 90, say: 'With lower wages and dearer machines, the jenny only just pays. French spinning was mechanized later, often with British machines and mechanics.' },
+  { name: 'France', wage: 3, price: 90, say: 'With lower wages and dearer machines, the jenny saves slightly less than it must earn back. French spinning was mechanized later, often with British machines and mechanics.' },
   { name: 'Bengal', wage: 1, price: 70, say: 'Where spinners earned very little, the days saved were worth less than the jenny wore out. Buying one did not pay.' },
 ];
 
@@ -65,7 +65,7 @@ export const jennyPaysFigure = figure(['compare'], (_ctx, t) => {
       LOOK.soft(X1, 25, 'in shillings (s) a year', { anchor: 'end' }),
       LOOK.ink(X0, 50, `Worth of the spinning it saves: ${s1(worth)}`),
       svg('rect', { x: X0, y: 57, width: Math.max(2, sh(worth)), height: 22, fill: saved.url, stroke: LOOK.deep(COL.household), 'stroke-width': 1 }),
-      LOOK.soft(X0, 94, `${DAYS_SAVED} days at ${wage} pence, 12 pence to the shilling`),
+      LOOK.soft(X0, 94, `${DAYS_SAVED} days at ${wage} ${wage === 1 ? 'penny' : 'pence'}, 12 pence to the shilling`),
       LOOK.ink(X0, 122, `What it must earn back: ${s1(wear + hurdle)}`),
       svg('rect', { x: X0, y: 129, width: sh(wear), height: 22, fill: need.url, stroke: '#4d5466', 'stroke-width': 1 }),
       svg('rect', { x: X0 + sh(wear), y: 129, width: sh(hurdle), height: 22, fill: money.url, stroke: '#4d5466', 'stroke-width': 1 }),
@@ -92,7 +92,7 @@ export const jennyPaysFigure = figure(['compare'], (_ctx, t) => {
   };
 
   const free = () => { say = ''; for (const b of row.children) b.classList.remove('on'); paint(); };
-  const w = slider("Spinner's earnings", { min: 0.5, max: 8, step: 0.5, value: wage, show: (v) => `${v} pence a day`, onInput: (v) => { wage = v; free(); }, color: 'household' });
+  const w = slider("Spinner's earnings", { min: 0.5, max: 8, step: 0.5, value: wage, show: (v) => `${v} ${v === 1 ? 'penny' : 'pence'} a day`, onInput: (v) => { wage = v; free(); }, color: 'household' });
   const p = slider('Price of a jenny', { min: 40, max: 160, step: 10, value: price, show: (v) => `${v} shillings`, onInput: (v) => { price = v; free(); }, color: 'soft' });
   const row = el('div.chips', {}, ...PRESETS.map((x, i) => el('button.chip', { type: 'button', onclick: (e: Event) => {
     w.set(x.wage);

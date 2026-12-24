@@ -23,7 +23,7 @@ export const seedWindowDiagram: FigureFactory = (ctx) => {
   };
   // How high each temperature is, in summer (warm ground) and in winter (0 °C at the ground).
   const heights = (x: number, groundC: number, season: string) => [
-    LOOK.ink(x, 17, season),
+    LOOK.ink(x < 20 ? x : x + 5, 17, season),
     line(x + 4, Y(Math.min(10, groundC)), x + 4, Y(-50), INK.ink, 1.3),
     ...(metric ? [0, 2000, 4000, 6000, 8000, 10000] : [0, 3048, 6096, 9144]).flatMap((m) => {
       const c = groundC - 6.5 * (m / 1000);
@@ -38,10 +38,10 @@ export const seedWindowDiagram: FigureFactory = (ctx) => {
     ...band(-5, -25, JUST_RIGHT, ['−5 to −25 °C:', 'the seeding window', 'supercooled water,', 'little ice of its own'], '#1f6b45'),
     ...band(-25, -38, TOO_MUCH, ['−25 to −38 °C: natural specks', 'take over, more so the colder'], COL.env),
     ...band(-38, -50, '#f3f6fd', ['below −38 °C:', 'all ice'], COL.ink),
-    ...[10, 0, -10, -20, -30, -40, -50].map((c) => LOOK.soft(BX - 5, Y(c) + 4, deg(c).replace(' °C', '°'), { anchor: 'end' })),
-    ...heights(8, 20, 'summer'), ...heights(60, 0, 'winter'),
+    ...[10, 0, -10, -20, -30, -40, -50].map((c) => LOOK.soft(BX - 5, Y(c) + 4, deg(c).replace(' °C', ''), { anchor: 'end' })),
+    ...heights(8, 20, 'summer'), ...heights(58, 0, 'winter'),
     LOOK.soft(8, 349, 'summer ground: 20 °C, below here'),
-    LOOK.ink(BX, 17, 'the cloud’s temperature'),
+    LOOK.ink(BX, 17, 'the cloud’s temperature, °C'),
     heap(350, Y(5), 17, 22, 6), name(7.8, 'summer cumulus'),
     sheetCloud(along(312, 392, (x) => Y(-11) + Math.sin(x / 8) * 1.6), along(312, 392, (x) => Y(-8.6) + Math.sin(x / 6)), 0.4), name(-5.8, 'winter fog, stratus'),
     ...[318, 341, 364, 386].map((x, i) => heap(x, Y(-18), 13, 11, 3 + i)), name(-14.6, 'winter altocumulus'),

@@ -104,6 +104,8 @@ export const barkFigure = figure(['clean'], (ctx, t) => {
     const s = so2(year);
     f.readout.textContent = s > 150
       ? `About ${Math.round(s)} µg of sulphur dioxide in each cubic meter. Rain on the bark turns acid, and only a thin green film of single algae grows: a lichen desert.`
+      : c[0] <= 0.3
+        ? `Sulphur is falling, but at about ${Math.round(s)} µg only the grey crust could live here, and it takes a few clean years to settle.`
       : c[2] > 0.3
         ? 'Clean air for years now: the bushy beards are back, the slowest to return. Nitrogen from traffic and farms now feeds the orange lichens.'
         : c[0] > 0.3 && c[1] < 0.3

@@ -213,7 +213,7 @@ export const FIGS = {
   'streams-dedup': figure(['once'], (ctx, t) => {
     let registry = false;
     const s = seqFigure(ctx, {
-      h: 372, lines: 5, seconds: 10,
+      h: 372, lines: 5,
       script: () => dedupScript(registry),
       onTime: (now) => {
         if (t.goal === 'once' && registry && now >= 88) t.done();

@@ -211,7 +211,7 @@ export const patternFigure = figure(['many', 'cards'], (_ctx, t) => {
     f.readout.textContent = loom === 'jacquard'
       ? (changed >= 0
         ? `You changed pick ${changed + 1}, so only card ${changed + 1} is punched differently. Each of the ${COLS} warp threads has its own hook, so no shafts are threaded and no drawboy pulls cords; a new pattern is a new deck of cards.`
-        : `Each card holds one pick: a hole lets that warp thread's hook rise, and a blank pushes it down. This motif takes ${ROWS} cards. Tap a square to change a card.`)
+        : `Each card holds one pick: a hole lets that warp thread's hook rise, and a blank keeps it down. This motif takes ${ROWS} cards. Tap a square to change a card.`)
       : loom === 'shaft'
       ? `This motif has ${n} different kinds of warp thread, so a shaft loom needs ${n} shafts, threaded once and lifted in order pick by pick.${sym ? ' A mirror-image motif reuses its columns, which keeps the count down.' : ' A lopsided motif has few matching columns, so the count climbs.'}`
       : `The drawboy pulls one prepared lash of cords for each of the ${ROWS} picks, so any motif fits, however many kinds of thread it has. The cost is a second worker, pulling on every pick.`;

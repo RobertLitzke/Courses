@@ -67,7 +67,7 @@ export const locksStill = () => {
     rule(0, sound, 146, sound, '#e3f4f2', 1.6), rule(158, lake, 204, lake, '#e3f4f2', 1.6), rule(216, lake, W, lake, '#e3f4f2', 1.6),
     cream(8, sound - 9, 'the Sound', { color: NIGHT.salt }),
     cream(181, 28, 'the large lock', { as: 'title', anchor: 'middle', color: '#eba9d3' }),
-    cream(392, lake - 25, 'ship canal,', { anchor: 'end', color: NIGHT.water }), cream(392, lake - 10, 'toward Lake Union', { anchor: 'end', color: NIGHT.water }),
+    cream(392, lake - 25, 'Salmon Bay,', { anchor: 'end', color: NIGHT.water }), cream(392, lake - 10, 'toward Lake Union', { anchor: 'end', color: NIGHT.water }),
     ...['salt let in with each opening', 'slides along the bottom'].map((t, i) => cream(222, lake + 24 + i * 15, t, { color: '#062732' })),
     cream(330, bed + 27, 'drain'),
     pale(195, pipeY + 27, 'salt water sent back below the locks', { anchor: 'middle' }),

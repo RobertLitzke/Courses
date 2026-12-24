@@ -306,13 +306,13 @@ export const FIGS = {
       { id: 'store', kind: 'store', x: 200, y: 44, w: 64, h: 36, made: 'data', name: 'Job store', sub: 'jobs, tasks, leases' },
       { id: 'sched', kind: 'server', x: 338, y: 44, made: 'leader', name: 'Scheduler', sub: 'one elected leader', stack: true, windows: [1] },
       { id: 'workers', kind: 'server', x: 200, y: 164, w: 60, name: 'Workers', sub: 'pull, lease, heartbeat', stack: true, windows: [1, 1, 1] },
-      { id: 'results', kind: 'store', x: 340, y: 164, w: 60, h: 34, made: 'cache', name: 'Results', sub: ['named by', 'input hash'] },
+      { id: 'results', kind: 'store', x: 351, y: 164, w: 60, h: 34, made: 'cache', name: 'Results', sub: ['named by', 'input hash'] },
     ];
     const ways: Way[] = [
       { from: 'api', to: 'store', text: 'write', at: [122, 33], weight: 0.1, color: 'write' },
       { from: 'sched', to: 'store', text: 'due runs,', at: [274, 20], weight: 0.1, color: 'leader' },
       { from: 'workers', to: 'store', via: [[120, 164], [120, 58]], text: 'claim with a lease', at: [112, 136, 'end'], weight: 0.2, color: 'busy' },
-      { from: 'workers', to: 'results', text: 'write once', at: [274, 140], weight: 0.15, color: 'cache' },
+      { from: 'workers', to: 'results', text: 'write once', at: [288, 152], weight: 0.15, color: 'cache' },
     ];
     const g = svg('g');
     board(g, spots, ways, LOOK.ink(274, 34, 'ready tasks', { anchor: 'middle', color: deep('leader'), edge: '#e4ecf3' }));

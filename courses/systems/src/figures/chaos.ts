@@ -160,8 +160,9 @@ function amplifyFigure(t: Task) {
       ...(tries > 1 ? [ax.curve(every, COL.error), ...every.map(([d, n]) => ax.dot(d, n, COL.error, d === 5 ? 6 : 4.4))] : []),
       // Each layer multiplies the one before.
       ...(tries > 1 ? every.map(([d, n]) => LOOK.ink(ax.X(d) - 8, ax.Y(n) - 9, n.toLocaleString('en-US'), { anchor: d === 1 ? 'middle' : 'end', color: deep('error'), as: d === 5 ? 'title' : 'name', edge: '#eef3f7' })) : []),
-      LOOK.ink(70, low ? 64 : 56, 'retries at every layer', { color: deep('error') }),
-      LOOK.ink(372, ax.Y(tries) + 19, 'retries only at the top', { anchor: 'end', color: deep('answer') }));
+      ...(tries > 1 ? [LOOK.ink(70, low ? 64 : 56, 'retries at every layer', { color: deep('error') })] : []),
+      // With one try there are no retries, and the two lines are the same line, on the axis.
+      LOOK.ink(372, ax.Y(tries) + (tries > 1 ? 19 : -12), tries > 1 ? 'retries only at the top' : 'no retries: one call', { anchor: 'end', color: deep('answer') }));
     f.readout.textContent = `${tries} ${tries === 1 ? 'try' : 'tries'} at each of 5 layers: up to ${v.toLocaleString('en-US')} call${v === 1 ? '' : 's'} at the bottom for one request. Retrying only at the top: ${tries}.${tries > 1 ? ` A bottom service that is struggling sees its load multiplied by ${v.toLocaleString('en-US')} at the worst moment.` : ''}`;
   };
   const s = slider('Tries at each layer', 1, 5, 1, tries, (v) => String(v), (v) => {

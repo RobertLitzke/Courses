@@ -97,6 +97,8 @@ describe('twinkling', () => {
   it('a star flickers hard through an eye; a planet or a telescope holds it steady', () => {
     expect(flicker(0, 0.7)).toBeGreaterThan(0.3);
     expect(flicker(30, 0.7)).toBeLessThan(0.12);
+    // Mars far away, 4 or 5 arcseconds across, can twinkle.
+    expect(flicker(4, 0.7)).toBeGreaterThan(0.12);
     expect(flicker(0, 30)).toBeLessThan(0.12);
   });
 });

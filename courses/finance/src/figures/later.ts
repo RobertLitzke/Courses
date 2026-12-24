@@ -43,7 +43,10 @@ export const survivorFigure = figure(['survivor'], (_ctx, t) => {
       ], { top: 48, max, step: 52, wide: 286 }),
       soft(LEFT, 197, 'Federal tax, both over 65, 2026 rules, and its share of'), soft(LEFT, 213, 'income. The survivor keeps the larger benefit.'),
     );
-    f.readout.textContent = `The survivor has ${usd(low)} less coming in and pays ${usd(r.survivor - r.couple)} ${r.survivor >= r.couple ? 'more' : 'less'} tax: the same withdrawals now fall into the single brackets, about half as wide.`;
+    f.readout.textContent = `The survivor has ${usd(low)} less coming in and pays `
+      + (r.survivor > r.couple ? `${usd(r.survivor - r.couple)} more tax: the same withdrawals now fall into the single brackets, about half as wide.`
+        : r.survivor < r.couple ? `${usd(r.couple - r.survivor)} less tax: here the lost benefit was large enough to outweigh the narrower single brackets.`
+          : 'the same tax.');
     if (pretax >= 150_000) t.done();
   };
   const sP = slider('From IRAs', 0, 250_000, 5_000, pretax, k, (v) => { pretax = v; paint(); }, 'pretax');
@@ -81,7 +84,7 @@ export const irmaaFigure = figure(['irmaa'], (_ctx, t) => {
         ] : []),
         a.drop(magi, now, plum),
         a.dot(magi, now, COL.spending, 5),
-        ink(a.X(magi) + (right ? 0 : magi < 200_000 ? 8 : -8), a.Y(now) + (right && step >= 0 ? 21 : -10), usd(now), { as: 'title', anchor: magi < 200_000 ? 'start' : 'end', color: plum, edge }),
+        ink(right ? a.X(magi) : Math.max(47 + usd(now).length * 8.6, a.X(magi) - 8), a.Y(now) + (right && step >= 0 ? 21 : -10), usd(now), { as: 'title', anchor: 'end', color: plum, edge }),
       ] : [a.drop(218_000, 15_000, plum), ink(a.X(218_000) + 8, a.Y(6_500), 'over $218,000: ?', { as: 'title', color: plum })]),
       soft(LEFT, 268, `On top of the standard premium, $${RULES.medicare.partB.toFixed(2)} a month each in 2026`),
     );

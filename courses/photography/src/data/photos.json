@@ -30,9 +30,9 @@
     "sourceUrl": "https://github.com/RobertLitzke/Photography",
     "source": "the author",
     "scene": {
-      "subjectAt": 60,
-      "near": 50,
-      "far": 75,
+      "subjectAt": 120,
+      "near": 100,
+      "far": 150,
       "speed": 0,
       "kelvin": 5500,
       "ev": 13,
@@ -208,7 +208,7 @@
       "far": 20,
       "speed": 0,
       "kelvin": 6000,
-      "ev": 12,
+      "ev": 10.1,
       "eqFocal": 1000
     },
     "file": "photos/perched-bird-01.webp",

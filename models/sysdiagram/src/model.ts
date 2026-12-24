@@ -44,6 +44,7 @@ export type Policy =
   | { type: 'hash'; ring?: (key: number) => string }
   | { type: 'failover' }
   | { type: 'cache'; hit?: number; hot?: (key: number) => boolean }
+  | { type: 'aside'; hit: number }
   | { type: 'fanout'; need?: number }
   | { type: 'async' };
 
@@ -141,6 +142,8 @@ export interface Call {
   epoch: number;
   /** Sent on with nobody waiting for its answer (an `async` part's copy). */
   detached: boolean;
+  /** Asked a cache that will not have it (`aside`): the store is asked next. */
+  missed?: boolean;
 }
 
 /** A message on a link, for drawing: a request going out, or an answer (good or bad) coming back. */
@@ -149,7 +152,7 @@ export interface Wire {
   to: string;
   sent: number;
   arrive: number;
-  what: 'request' | 'answer' | 'error';
+  what: 'request' | 'answer' | 'miss' | 'error';
   key: number;
 }
 
@@ -558,6 +561,9 @@ export class System {
         if (hit || !all.length) return answerHere();
         return this.forward(p, call, [this.spreadPick(p, live)]);
       }
+      case 'aside':
+        call.missed = this.rng() >= pol.hit;
+        return this.forward(p, call, [live[0]]);
       case 'spread':
         return this.forward(p, call, [this.spreadPick(p, live, pol.mode)]);
       case 'hash': {
@@ -637,13 +643,18 @@ export class System {
     }
     const l = this.link(parent.at, call.at);
     if (!l || !l.up) return; // the answer is lost
-    this.wires.push({ from: call.at, to: parent.at, sent: this.now, arrive: this.now + l.ms, what: ok ? 'answer' : 'error', key: call.key });
+    this.wires.push({ from: call.at, to: parent.at, sent: this.now, arrive: this.now + l.ms, what: !ok ? 'error' : parent.missed ? 'miss' : 'answer', key: call.key });
     this.schedule({ kind: 'reply', call: parent, ok, from: call.at, t: this.now + l.ms });
   }
 
   private reply(call: Call, ok: boolean) {
     if (call.settled) return;
     if (!this.part(call.at).up) return;
+    if (call.missed && ok) {
+      call.missed = false;
+      const p = this.part(call.at);
+      return this.forward(p, call, [this.targets(p)[1]]);
+    }
     if (ok) call.got++;
     else call.failed++;
     if (call.got >= call.need) this.settle(call, true);

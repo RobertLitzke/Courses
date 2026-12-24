@@ -172,15 +172,20 @@ export function paintColony(c: Ctx, s: Scene): void {
   }
   s.food.forEach((b, k) => { const d = g.found[k]; paintBlock(c, b, d === null || day < d ? 0 : Math.min(1, 0.15 + (day - d) / 7), 50 + k); });
   paintBlock(c, s.start, 1, 49);
-  // Food on its way home.
+  // Food on its way home: parcels well apart, each with a tail along the cord behind it.
+  c.lineCap = 'round';
   for (const { from, path } of ways) {
-    const reach = (day - from) * 40;
-    for (let d = s.run % 26; d < Math.min(reach, (path.length - 1) * 5); d += 26) {
-      const i = Math.floor(d / 5);
-      const [x, y] = mid(point(path[i]), point(path[i + 1]), d / 5 - i);
-      glow(c, x, y, 9, LIT_FOOD, 0.8);
-      c.fillStyle = '#ffe2a6';
-      c.beginPath(); c.arc(x, y, 1.9, 0, 7); c.fill();
+    const long = (path.length - 1) * 5;
+    const place = (d: number): P => { const i = Math.min(path.length - 2, Math.floor(d / 5)); return mid(point(path[i]), point(path[i + 1]), d / 5 - i); };
+    for (let d = s.run % 64; d < Math.min((day - from) * 40, long); d += 64) {
+      for (const [tail, w, a] of [[22, 2.6, 0.45], [12, 4.4, 1]] as const) {
+        c.beginPath(); c.moveTo(...place(Math.max(0, d - tail)));
+        for (let q = Math.max(0, d - tail) + 2; q < d; q += 2) c.lineTo(...place(q));
+        c.lineTo(...place(d));
+        c.strokeStyle = fade('#ffe2a6', a); c.lineWidth = w; c.stroke();
+      }
+      const [x, y] = place(d);
+      glow(c, x, y, 11, LIT_FOOD, 0.8);
     }
   }
 }

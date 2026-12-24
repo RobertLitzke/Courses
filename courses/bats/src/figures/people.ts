@@ -73,7 +73,7 @@ const phase = (day: number) =>
 // the nursing mothers' hungriest weeks, because by then the young hunt too:
 // more mouths, not bigger appetites.
 export const bridgeFigure = figure(['peak'], (ctx, t) => {
-  const f = LOOK.frame(W, 266, 3);
+  const f = LOOK.frame(W, 266, 4);
   const g = svg('g');
   f.svg.append(g);
   let mothers = 750_000;
@@ -150,7 +150,7 @@ export const exclusionStill = () => {
     svg('path', { d: Array.from({ length: 8 }, (_, i) => `M20,${70 + i * 16} H192`).join(''), stroke: '#8f8299', 'stroke-width': 0.8, opacity: 0.6 }),
     svg('rect', { x: 20, y: 40, width: 172, height: 15, fill: '#1c1330' }),
     svg('path', { d: 'M8,40 L20,20 H192 L204,40 Z', fill: '#6f6380' }),
-    LOOK.cream(26, 52, 'gap under the eave'),
+    LOOK.cream(26, 52, 'gap under eave'),
     // Netting, fixed at the top and sides and open at the bottom.
     svg('path', { d: 'M142,48 H178 L184,142 H136 Z', fill: '#ffffff', 'fill-opacity': 0.45, stroke: LOOK.color.ink, 'stroke-width': 1.6 }),
     svg('path', { d: 'M140,64 H179 M140,80 H180 M139,96 H181 M138,112 H182 M137,128 H183 M151,48 L148,142 M160,48 V142 M169,48 L172,142', stroke: LOOK.color.ink, 'stroke-width': 0.8, opacity: 0.45 }),
@@ -162,7 +162,7 @@ export const exclusionStill = () => {
     svg('path', { d: 'M94,75 l14,14 m0,-14 l-14,14', stroke: bad, 'stroke-width': 3, 'stroke-linecap': 'round' }),
     LOOK.ink(26, 74, 'no way', { color: bad }), LOOK.ink(26, 89, 'back in', { color: bad }),
     ...para(216, 40, 'A one-way door over the gap. Leave it a week, then seal every gap.', 25, { strong: true, step: 17 }),
-    ...para(216, 122, 'Once the net hangs over the gap, a bat can drop out below it but cannot find its way back up.', 27),
+    ...para(216, 122, 'A bat crawls down under the net and drops out. Coming home, it meets the net, not the gap.', 27),
   );
   // When to do it: a year in Washington.
   const [x0, mw] = [12, 31.4];
@@ -171,9 +171,13 @@ export const exclusionStill = () => {
   s.svg.append(LOOK.ink(12, 216, 'When to shut them out', { as: 'title' }));
   for (let m = 0; m < 12; m++) {
     const [fill, mark] = not.includes(m) ? [COL.bad, '✕'] : winter.includes(m) ? [COL.cold, '✕'] : [COL.good, '✓'];
+    const cell = (x: number, width: number, color: string, sign: string) => [
+      svg('rect', { x, y: 226, width, height: 24, rx: 2, fill: color, opacity: 0.8 }),
+      LOOK.ink(x + width / 2, 242.5, sign, { anchor: 'middle', color: '#ffffff' }),
+    ];
     s.svg.append(
-      svg('rect', { x: x0 + m * mw, y: 226, width: mw - 2, height: 24, rx: 2, fill, opacity: 0.8 }),
-      LOOK.ink(x0 + (m + 0.5) * mw - 1, 242.5, mark, { anchor: 'middle', color: '#ffffff' }),
+      // The young are flying by mid August.
+      ...(m === 7 ? [...cell(x0 + m * mw, 14.2, COL.bad, '✕'), ...cell(x0 + (m + 0.5) * mw - 0.5, 14.2, COL.good, '✓')] : cell(x0 + m * mw, mw - 2, fill, mark)),
       LOOK.soft(x0 + (m + 0.5) * mw - 1, 265, 'JFMAMJJASOND'[m], { anchor: 'middle' }),
     );
   }

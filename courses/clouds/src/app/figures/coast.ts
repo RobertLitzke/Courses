@@ -65,7 +65,7 @@ export const upwellingFigure = figure(['fog'], (ctx, t) => {
       return svg('path', { d: `${smooth(pts)}V${H}H-6Z`, fill: tones[i + 1] });
     }), line(0, SURF, SHORE, SURF, '#ffffff', 1.6, { opacity: 0.8 }));
     const fast = 280;
-    const up: Pt[] = bend([SHORE - 150, H - 16], [SHORE - 34, H - 18], [SHORE - 30, SURF + 60]).concat(bend([SHORE - 30, SURF + 56], [SHORE - 28, SURF + 12], [SHORE - 74, SURF + 11]), [[-6, SURF + 11]]);
+    const up: Pt[] = bend([SHORE - 96, H - 16], [SHORE - 34, H - 18], [SHORE - 30, SURF + 60]).concat(bend([SHORE - 30, SURF + 56], [SHORE - 28, SURF + 12], [SHORE - 74, SURF + 11]), [[-6, SURF + 11]]);
     const down: Pt[] = [[-6, SURF + 11], ...bend([SHORE - 74, SURF + 11], [SHORE - 24, SURF + 12], [SHORE - 32, SURF + 66]), ...bend([SHORE - 34, SURF + 72], [SHORE - 44, SURF + 98], [SHORE - 96, SURF + 100])];
     water.set(wind > 0 ? [{ key: 'n', pts: up, color: '#e6f5ff', speed: fast, gap: 170 - 90 * k }] : wind < 0 ? [{ key: 's', pts: down, color: COL.parcel, speed: fast, gap: 150 - 50 * pile }] : []);
     const fog = Math.max(0, SEA_AIR_DEW - sst) * 13;

@@ -146,7 +146,7 @@ export const corestonesFigure = figure(['tor'], (ctx, t) => {
         : 'Erosion has washed the grus away, but near the surface every block had rotted right through, so no boulders are left to make a tor. Try wider joints or less time.'
       : kyr === 0
         ? `Fresh granite, cut by joints about ${spacing.toFixed(1)} m apart. Water seeps down the joints. Play the time through.`
-        : `Water works in from two faces at every corner, so corners rot first and the blocks go round. ${fresh.length} of ${top.length} blocks in the top 2 m still have a fresh core${fresh.length ? `, the largest ${big.toFixed(1)} m across` : ''}. The loose sand is grus.`;
+        : `Water reaches a corner from several joints at once, so corners rot first and the blocks go round. ${fresh.length} of ${top.length} blocks in the top 2 m still have a fresh core${fresh.length ? `, the largest ${big.toFixed(1)} m across` : ''}. The loose sand is grus.`;
     stripBtn.disabled = kyr < 40;
     stripBtn.textContent = stripped ? 'Bury it again' : 'Strip away the grus';
     if (stripped && fresh.length) t.done();

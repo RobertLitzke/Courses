@@ -91,7 +91,7 @@ export const bedsFigure = figure(['counted'], (ctx, t) => {
       : gap === 0
         ? `${n} beds, laid one on another within days. Nothing lived on any of them, so no burrows cross from one bed to the next, and ash falling during the flood would be stirred into the water.`
         : `${n} beds with ${gap} years between floods. Each bed dried out and ground squirrels dug into it before the next flood buried their burrows with its own sand.${ash ? ' Mount St Helens ash settled on one dry bed as a thin, clean layer.' : ''}`;
-    if (gap >= 10 && n >= BEDS_SEEN && t.goal === 'counted') t.done();
+    if (gap >= 30 && n >= BEDS_SEEN && t.goal === 'counted') t.done();
   };
   const gs = slider('Years between floods', 0, 80, 1, gap, (v) => (v === 0 ? 'none' : `${v}`), (v) => { gap = v; paint(); }, 'old');
   const ns = slider('Floods', 0, BEDS_SEEN, 1, 0, (v) => `${v}`, (v) => { n = v; paint(); }, 'water');

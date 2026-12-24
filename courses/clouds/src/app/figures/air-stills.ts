@@ -22,7 +22,7 @@ export const expandDiagram: FigureFactory = () => {
   const dots: SVGElement[] = [];
   for (let y = GROUND - 5, row = 0; y > 6; row++) {
     const gap = gapAt(y);
-    for (let x = 4 + (row % 2) * gap * 0.5; x < 226; x += gap) if (!parcels.some(([km]) => Math.hypot(x - PX, y - Y(km)) < R(km) + 4)) dots.push(svg('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 1.9, fill: COL.env, opacity: 0.5 }));
+    for (let x = 4 + (row % 2) * gap * 0.5; x < 226; x += gap) if (!parcels.some(([km]) => Math.hypot(x - PX, y - Y(km)) < R(km) + 4 || (x > PX && x < PX + R(km) + 52 && Math.abs(y - Y(km)) < 11) || (x < 92 && Math.abs(y - Y(km) + 10) < 8))) dots.push(svg('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 1.9, fill: COL.env, opacity: 0.5 }));
     y -= gap;
   }
   const own = (km: number) => Array.from({ length: N }, (_, i) => { const [r, a] = [R(km) * 0.8 * Math.sqrt((i + 0.5) / N), i * 2.39996 + km]; return svg('circle', { cx: PX + r * Math.cos(a), cy: Y(km) + r * Math.sin(a), r: 2.4, fill: orange }); });
@@ -54,7 +54,7 @@ export const heapDiagram: FigureFactory = () => {
     flow(down(1), COL.env, 8), flow(down(-1), COL.env, 8),
     ...[-26, 26].map((x) => gust(CX + x, GROUND - 8, CX + x * 0.8, BASE + 8, COL.parcel, 7)), gust(CX, GROUND - 8, CX, 78, COL.parcel, 11),
     LOOK.ink(CX, 26, 'bright top, still rising', { anchor: 'middle' }),
-    LOOK.ink(12, BASE - 7, 'dew-point level', { color: teal }),
+    LOOK.ink(66, BASE - 22, 'dew-point', { color: teal }), LOOK.ink(66, BASE - 7, 'level', { color: teal }),
     LOOK.ink(CX + 40, BASE + 20, 'flat base: here', { color: orange }), LOOK.ink(CX + 40, BASE + 35, 'rising air meets', { color: orange }), LOOK.ink(CX + 40, BASE + 50, 'its dew point', { color: orange }),
     ...['sinking', 'air warms:', 'clear'].map((s, i) => LOOK.ink(68, 190 + i * 15, s, { color: violet })),
     LOOK.cream(CX, GROUND + 24, 'sun-warmed ground', { anchor: 'middle' }),

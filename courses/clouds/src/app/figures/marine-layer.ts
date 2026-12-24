@@ -159,7 +159,7 @@ export const marineLayerFigure = figure(['burn'], (ctx, t) => {
       ...(pulling ? [words(CREST + 14, Y(310) - 32, 'sea breeze', { anchor: 'middle', color: '#b4d8ff' })] : []),
     );
     const where = under ? 'The gray reaches right into the valley.' : edge > CREST ? 'The gray has spilled through the gap in the hills.' : edge > BEACH ? 'The gray sits over the beach and the coast hills; the valley is clear.' : 'Only a thin band of gray hangs offshore.';
-    f.readout.textContent = `${where} ${day && hour >= 12 && !under ? 'The hot valley air rises and pulls the cool sea air in after it: the sea breeze.' : !day ? 'At night the land cools, and the cool sea air creeps inland under the lid.' : under ? 'The hotter the valley was yesterday, the farther in it came.' : 'The Sun warms the ground, and the gray burns back toward the sea.'}`;
+    f.readout.textContent = `${where} ${day && hour >= 12 && !under ? (hot >= 26 ? 'The hot valley air rises and pulls the cool sea air in after it: the sea breeze.' : 'The valley is hardly warmer than the beach, so it pulls in only a weak sea breeze.') : !day ? 'At night the land cools, and the cool sea air creeps inland under the lid.' : under ? 'The hotter the valley was yesterday, the farther in it came.' : 'The Sun warms the ground, and the gray burns back toward the sea.'}`;
     art.paint();
     if (t.goal === 'burn' && hot >= 30 && hour >= 13 && hour <= 17 && edge > BEACH - 30 && edge < CREST) t.done();
   };

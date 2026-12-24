@@ -10,7 +10,7 @@ import { pathOf } from '../../../../models/diagram-art/src/lines';
 import { COL, figure, guessFirst, pick, player, slider, toggles, type FigureFactory } from './kit';
 import { SOUND } from './buzz';
 import { chirp, DEEP, LOOK, NIGHT } from './look';
-import { batSide, front, mothTop, para, tick } from './parts';
+import { batSide, front, mothTop, para, redrawInPlace, tick } from './parts';
 
 const W = 400;
 
@@ -74,15 +74,15 @@ export const wavesFigure = figure(['all'], (ctx, t) => {
       const [cx, r] = [x0 - drift * age, C * age];
       if (r < 2) continue;
       const a = Math.max(0.12, 1 - age / N);
-      rings.push(svg('circle', { cx: cx.toFixed(1), cy: Y, r: r.toFixed(1), fill: 'none', stroke: NIGHT.call, 'stroke-width': 1.9, opacity: a.toFixed(2) }));
+      rings.push(svg('circle', { cx: cx.toFixed(2), cy: Y, r: r.toFixed(2), fill: 'none', stroke: NIGHT.call, 'stroke-width': 1.9, opacity: a.toFixed(3) }));
       // Past the wall, the crest comes back as if from the bat's mirror image.
-      if (mode === 2 && cx + r > WALL) echoes.push(svg('circle', { cx: (2 * WALL - cx).toFixed(1), cy: Y, r: r.toFixed(1), fill: 'none', stroke: NIGHT.echo, 'stroke-width': 2.2, opacity: a.toFixed(2) }));
+      if (mode === 2 && cx + r > WALL) echoes.push(svg('circle', { cx: (2 * WALL - cx).toFixed(2), cy: Y, r: r.toFixed(2), fill: 'none', stroke: NIGHT.echo, 'stroke-width': 2.4, opacity: Math.max(0.6, a).toFixed(3) }));
     }
     const ratio = [1 / (1 - share), 1 + share, (1 + share) / (1 - share)][mode];
     const mover = (words: string) => [batSide(x0 + 10, Y, 0.8, { dusk: true }), LOOK.cream(x0 - 4, Y + 28, words, { anchor: 'middle', edge: LOOK.dusk[0] })];
     if (share > 0.05) seen[mode] = true;
     const all = seen.every(Boolean);
-    redraw(g,
+    redrawInPlace(g,
       svg('g', { 'clip-path': `url(#${id}-${mode === 2 ? 'out' : 'all'})` }, ...rings),
       svg('g', { 'clip-path': `url(#${id}-out)` }, ...echoes),
       ...(mode === 0 ? [...mover('moving →'), ear(362, Y, 'ahead', 40 * ratio), ear(38, Y, 'behind', 40 / (1 + share))]
@@ -106,7 +106,7 @@ export const wavesFigure = figure(['all'], (ctx, t) => {
     ][mode] + (share <= 0.05 ? ' Raise the speed to see the crests bunch.' : !all ? '' : ' A real bat at 5 m/s goes 1.5% of the speed of sound.');
     if (all) t.done();
   };
-  const run = stir(f.node, ctx, (dt) => { phase = (phase + dt * 0.8) % 1; paint(); }, 7);
+  const run = stir(f.node, ctx, (dt) => { phase = (phase + dt * 3) % 1; paint(); }, 4);
   const chips = pick(['Moving source', 'Moving listener', 'Echo from a wall'], 0, (i) => { mode = i; paint(); run.wake(); });
   const s = slider('Speed', 0, 50, 1, share * 100, (v) => `${v}% of sound`, (v) => { share = v / 100; paint(); run.wake(); }, 'bat');
   f.controls.append(chips.node, s.node);
@@ -274,7 +274,7 @@ export const density = (km: number, m: number) => emergeRate(m - km / SPREAD) / 
 // spreading out, which rain would not do.
 export const radarFigure = figure(['end'], (ctx, t) => {
   const H = 296;
-  const f = LOOK.frame(W, H, 2);
+  const f = LOOK.frame(W, H, 3);
   const g = svg('g');
   f.svg.append(g);
   const CAVE: [number, number] = [172, 160];

@@ -139,7 +139,7 @@ export function marginalCurve(gains: number, status: Status, max: number, step =
  * percent band. The engraving is the rate, as in the figure above it.
  */
 export const marginalFigure = figure(['marginal'], (_ctx, t) => {
-  const f = LOOK.frame(W, 276, 4);
+  const f = LOOK.frame(W, 276, 6);
   const g = svg('g');
   f.svg.append(g);
   let gains = 0;

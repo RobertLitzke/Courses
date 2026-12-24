@@ -41,7 +41,70 @@
         {
           "type": "diagram",
           "id": "map",
-          "caption": "Seattle's two sources, on a shaded map of the ground's height with north at the top. Find the Masonry Dam, then Rattlesnake Lake and Edgewick just north of it, on the far side of a low ridge: that side drains north to the Snoqualmie. The lakes in the hills are not coloured as water here.",
+          "caption": "The ground round the Masonry Dam, shaded by height, with north at the top. The Cedar's reservoir lies at the bottom. Over the low ridge to the north are Rattlesnake Lake and, farther down, Edgewick, on the side that drains north to the Snoqualmie.",
+          "options": {
+            "relief": "maps/cedar",
+            "sun": {
+              "azimuth": 315,
+              "altitude": 35
+            },
+            "lakes": [
+              {
+                "lon": -121.683,
+                "lat": 47.386
+              },
+              {
+                "lon": -121.775,
+                "lat": 47.431
+              }
+            ],
+            "labels": [
+              {
+                "lon": -121.763,
+                "lat": 47.414,
+                "text": "Masonry Dam",
+                "side": "below"
+              },
+              {
+                "lon": -121.775,
+                "lat": 47.433,
+                "text": "Rattlesnake Lake",
+                "side": "left"
+              },
+              {
+                "lon": -121.728,
+                "lat": 47.466,
+                "text": "Edgewick",
+                "side": "right"
+              },
+              {
+                "lon": -121.683,
+                "lat": 47.386,
+                "text": "Chester Morse Lake",
+                "side": "right"
+              },
+              {
+                "lon": -121.765,
+                "lat": 47.482,
+                "text": "South Fork Snoqualmie",
+                "area": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Seattle's two rivers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every tap in Seattle, and in many of the towns around it, draws on two rivers in the Cascades. The Cedar River supplies about two thirds of the water for about 1.5 million people; the South Fork of the Tolt River, to the north, supplies the rest. On the Cedar, the city owns the whole municipal watershed above its intake, some 370 square kilometres of forest (about 90,000 acres), and keeps it closed. No one lives in it and no one may walk in it without a permit. Rain and snow that land there run through forest soil and into the river with nothing upstream to dirty them."
+        },
+        {
+          "type": "diagram",
+          "id": "map",
+          "caption": "Seattle's two sources, on a shaded map of the ground's height with north at the top: Chester Morse Lake and the Masonry Dam on the Cedar, and the reservoir on the South Fork of the Tolt. The lakes in the hills are not colored as water here.",
           "options": {
             "relief": "maps/cascades",
             "water": 0,
@@ -75,18 +138,6 @@
                 "side": "below"
               },
               {
-                "lon": -121.775,
-                "lat": 47.433,
-                "text": "Rattlesnake Lake",
-                "side": "left"
-              },
-              {
-                "lon": -121.728,
-                "lat": 47.466,
-                "text": "Edgewick",
-                "side": "right"
-              },
-              {
                 "lon": -121.66,
                 "lat": 47.37,
                 "text": "Chester Morse Lake",
@@ -100,15 +151,6 @@
               }
             ]
           }
-        }
-      ]
-    },
-    {
-      "title": "Seattle's two rivers",
-      "blocks": [
-        {
-          "type": "text",
-          "text": "Every tap in Seattle, and in many of the towns around it, draws on two rivers in the Cascades. The Cedar River supplies about two thirds of the water for about 1.5 million people; the South Fork of the Tolt River, to the north, supplies the rest. On the Cedar, the city owns the whole municipal watershed above its intake, some 370 square kilometres of forest (about 90,000 acres), and keeps it closed. No one lives in it and no one may walk in it without a permit. Rain and snow that land there run through forest soil and into the river with nothing upstream to dirty them."
         },
         {
           "type": "text",

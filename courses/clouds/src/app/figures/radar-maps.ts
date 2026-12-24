@@ -10,9 +10,10 @@ import { frontLift } from '../../core/storm';
 import { fbm } from '../clouds/noise';
 import { frontLine } from './front-marks';
 import { COL, figure, slider, type FigureFactory } from './kit';
-import { INK, LOOK, bands, type Pt } from './look';
+import { along, coldAir, sheetCloud } from './layer-art';
+import { INK, LOOK, bands, heap, type Pt } from './look';
 import { RADAR_LAND, radarScale } from './radar-art';
-import { anvil, bend, earth, gust, tower } from './storm-art';
+import { anvil, bend, earth, gust, rainfall, tower } from './storm-art';
 
 /** How far a point is from a line through `pts`, which side of it (1 is right of the way it is drawn), and how far along. */
 function offset(pts: readonly Pt[], x: number, y: number): { d: number; side: number; along: number } {
@@ -81,12 +82,33 @@ export const radarMapDiagram: FigureFactory = () => {
 const colorName = (d: number) => (d < 20 ? 'blue' : d < 35 ? 'green' : d < 45 ? 'yellow' : d < 65 ? 'red' : 'magenta');
 
 export const frontRadarFigure = figure(['cells'], (_ctx, t) => {
-  const [W, MAPH, H] = [400, 206, 258];
+  const [W, FLOOR, MAPY, MAPH, H] = [400, 92, 100, 146, 298];
   const f = LOOK.frame(W, H, 4);
   // One unit is one kilometer. The front lies as in the slice through it earlier in the lesson: cold air on the left.
   const nose = 304;
-  const [field, over] = [svg('g'), svg('g')];
-  f.svg.append(svg('rect', { x: 0, y: 0, width: W, height: MAPH, fill: RADAR_LAND }), field, over, earth(W, MAPH, H), radarScale(12, MAPH + 21, 376));
+  const [field, over, slice] = [svg('g'), svg('g'), svg('g')];
+  f.svg.append(
+    svg('g', { transform: `translate(0 ${MAPY})` }, svg('rect', { x: 0, y: 0, width: W, height: MAPH, fill: RADAR_LAND }), field, over),
+    svg('g', {}, svg('rect', { x: 0, y: -2, width: W, height: FLOOR + 2, fill: '#dfe7f6' }), bands(W, FLOOR, ['#ffffff'])), slice,
+    svg('rect', { x: 0, y: FLOOR, width: W, height: MAPY - FLOOR, fill: COL.ground }),
+    LOOK.soft(12, 17, 'from the side, heights stretched 15 times'),
+    earth(W, MAPY + MAPH, H), radarScale(12, MAPY + MAPH + 21, 376));
+  /** The front from the side, over the same kilometers: 15 units to a kilometer up, the cold air 4 km deep at most. */
+  const side = (towers: boolean, color: string) => {
+    const surf = (x: number) => FLOOR - Math.min(4, Math.max(0, nose - x) / slope) * 15;
+    const belt = nose - 3 * slope;
+    const from = Math.max(-6, belt);
+    const cells = Math.max(2, Math.round((nose - belt) / 34));
+    redraw(slice,
+      ...(towers
+        ? Array.from({ length: cells }, (_, i) => heap(nose - 10 - ((i + 0.3) * (nose - belt - 14)) / cells, FLOOR - 14, 56 - (i % 2) * 12, 15, 4 + i))
+        : [sheetCloud(along(from, nose - 4, (x) => { const k = Math.sqrt(Math.min(1, (nose - 4 - x) / 24)); return Math.min(surf(x) - 7, 32 + Math.sin(x / 13) * 2) * k + (surf(x) - 6) * (1 - k); }), along(from, nose - 4, (x) => surf(x) - 3), 0.5)]),
+      coldAir(along(-4, nose, surf, 4), FLOOR, 0.92),
+      rainfall(from + 8, nose - 6, FLOOR - 13, FLOOR - 1, { slant: -2, step: towers ? 5 : 9, opacity: towers ? 1 : 0.6 }),
+      svg('path', { d: `M${along(-4, nose, surf, 4).map((p) => p.map((v) => v.toFixed(1)).join(',')).join('L')}`, fill: 'none', stroke: color, 'stroke-width': 2.6 }),
+      LOOK.ink(12, FLOOR - 6, 'cold air', { color: LOOK.deep(COL.blue) }), LOOK.ink(W - 8, FLOOR - 20, 'warm air', { anchor: 'end', color: LOOK.deep(COL.parcel) }),
+    );
+  };
   const sample = Array.from({ length: 400 }, (_, i) => fbm(((i * 37) % 400) / 14, ((i * 91) % 150) / 14));
   let slope = 200 * Math.pow(25 / 200, 0.33);
   const paint = () => {
@@ -105,6 +127,7 @@ export const frontRadarFigure = figure(['cells'], (_ctx, t) => {
       return v;
     }));
     const [warm, cold] = [slope >= 70, slope <= 55];
+    side(p >= 2, warm ? COL.red : cold ? COL.blue : INK.ink);
     const width = Math.round(nose - belt);
     const from = Math.max(0, belt);
     const way: Pt[] = Array.from({ length: 11 }, (_, k) => [nose, -8 + k * (MAPH + 16) / 10] as const);
@@ -113,8 +136,6 @@ export const frontRadarFigure = figure(['cells'], (_ctx, t) => {
       warm ? gust(nose - 16, 22, nose - 62, 22, COL.red, 7) : cold ? gust(nose + 16, 22, nose + 62, 22, COL.blue, 7) : null,
       LOOK.ink(W - 8, 52, warm ? 'warm front,' : cold ? 'cold front,' : 'in between', { anchor: 'end', color: warm ? LOOK.deep(COL.red) : cold ? LOOK.deep(COL.blue) : INK.ink }),
       warm || cold ? LOOK.soft(W - 8, 67, warm ? 'moving left' : 'moving right', { anchor: 'end' }) : null,
-      LOOK.ink(W - 8, 104, 'warm air', { anchor: 'end', color: LOOK.deep(COL.parcel) }),
-      svg('rect', { x: 6, y: 8, width: 62, height: 19, rx: 3, fill: '#ffffff', opacity: 0.86 }), LOOK.ink(12, 22, 'cold air', { color: LOOK.deep(COL.blue) }),
       // The belt's width along the bottom, and the scale.
       svg('path', { d: `M${from},${MAPH - 5}H${nose}${belt > 0 ? `M${from},${MAPH - 11}v12` : ''}M${nose},${MAPH - 11}v12`, stroke: INK.ink, 'stroke-width': 2, fill: 'none' }),
       svg('rect', { x: nose - 116, y: MAPH - 27, width: 112, height: 17, rx: 3, fill: '#ffffff', opacity: 0.86 }), LOOK.ink(nose - 10, MAPH - 14, `rain ${width} km wide`, { anchor: 'end' }),

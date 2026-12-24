@@ -97,7 +97,7 @@ export const fragmentFigure = figure(['debt'], (ctx, t) => {
     const owed = now - end;
     f.readout.textContent = year < 1
       ? `Just cut: the ${ha}-hectare square still holds all ${FOREST_KINDS} kinds of forest bird. Press Play.`
-      : `${Math.round(year)} years on: ${Math.round(now)} kinds left. The square will settle near ${Math.round(end)}, so ${Math.round(owed)} more are still to go: an extinction debt, not yet paid.`;
+      : `${Math.round(year)} years on: ${Math.round(now)} kind${Math.round(now) === 1 ? '' : 's'} left. ${Math.round(owed) < 1 ? 'The losses are over: the extinction debt is paid.' : `The square will settle near ${Math.round(end)}, so ${Math.round(owed)} more are still to go: an extinction debt, not yet paid.`}`;
     if (year >= 30) t.done();
   };
   const ys = slider('Years after the cut', 0, 60, 1, 0, (v) => String(v), (v) => { year = v; paint(); }, 'model');

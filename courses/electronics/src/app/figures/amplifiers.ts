@@ -297,7 +297,7 @@ export const opampGainFigure = figure(['ten'], (ctx, t) => {
     const clips = gain < ideal * 0.95;
     f.readout.textContent =
       `With Rf = ${ohms(rf.ohms)} and Rg = 1 kΩ, the ideal formula 1 + Rf / Rg gives ${ideal.toFixed(1)}, and the measured gain is ${gain.toFixed(1)}. ` +
-      (clips ? 'With Rf set this high, the amplified signal exceeds the op-amp\'s output voltage range and clips hard against the rails.' : 'The op-amp drives its output until Rf and Rg feed a copy of the + input\'s wiggle back to the - input, so the gain follows 1 + Rf / Rg whatever the op-amp\'s own gain is.');
+      (clips ? 'With Rf set this high, the amplified signal exceeds the op-amp\'s output voltage range and clips hard against the rails.' : 'The op-amp drives its output until Rf and Rg feed a copy of the + input\'s wiggle back to the −\u00a0input, so the gain follows 1 + Rf / Rg whatever the op-amp\'s own gain is.');
     if (Math.abs(gain - 11) < 1 && !found) {
       found = true;
       t.done();

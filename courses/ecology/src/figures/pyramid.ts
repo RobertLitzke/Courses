@@ -45,7 +45,7 @@ export const pyramidFigure = figure(['five'], (_ctx, t) => {
     const wide = (v: number) => Math.max(2.4, (v / PLANTS) * 224);
     const high = 25;
     redraw(g,
-      soft(392, 20, 'lost as heat each year', { anchor: 'end', color: deep(COL.heat) }),
+      soft(392, 20, 'ends as heat each year', { anchor: 'end', color: deep(COL.heat) }),
       ...e.flatMap((v, i) => {
         const y = 204 - i * 45;
         const w = wide(v);
@@ -67,7 +67,7 @@ export const pyramidFigure = figure(['five'], (_ctx, t) => {
       soft(10, 250, `Widths to scale. A level needs ${ENOUGH} units to live on.`),
     );
     if (!open()) return;
-    f.readout.textContent = `With ${Math.round(share * 100)}% passed up at each step, ${big(PLANTS)} units of plant become ${e.slice(1, 4).map((v) => (v >= 10 ? big(v) : v.toFixed(1))).join(', then ')}. ${n} level${n === 1 ? '' : 's'} can live on it; the rest leaves as heat.`;
+    f.readout.textContent = `With ${Math.round(share * 100)}% passed up at each step, ${big(PLANTS)} units of plant become ${e.slice(1, 4).map((v) => (v >= 10 ? big(v) : v.toFixed(1))).join(', then ')}. ${n} level${n === 1 ? '' : 's'} can live on it; the rest ends as heat.`;
     if (n >= 5) t.done();
   };
   const s = slider('Share passed up each step', 0.02, 0.25, 0.01, share, (v) => `${Math.round(v * 100)}%`, (v) => { share = v; paint(); }, 'heat');
@@ -136,7 +136,7 @@ export const standingFigure = figure(['flip'], (_ctx, t) => {
     const flipped = mass[0] < mass[1];
     f.readout.textContent = flipped
       ? `Algae that live ${Math.round(days)} days are eaten almost as fast as they grow: at any moment there is less of them (${mass[0].toFixed(1)}) than of the animals eating them (${big(mass[1])}). The pyramid of mass stands on its point; the pyramid of what's made each year doesn't.`
-      : `Algae that last ${days >= 365 ? 'a year, like grass' : `${Math.round(days)} days`} pile up, and the pyramid of mass stands the right way up.`;
+      : `Algae that last ${days >= 365 ? 'a year, like grass,' : `${Math.round(days)} days`} pile up, and the pyramid of mass stands the right way up.`;
     if (flipped && flows) t.done();
   };
   const s = slider('How long an alga lasts', 2, 365, 1, days, (v) => (v >= 365 ? 'a year' : `${v} days`), (v) => { days = v; paint(); }, 'plant');

@@ -14,9 +14,10 @@ import { H, levelY, paintShore, ROCK, W } from './shore-art';
 /** How a band's young reach bare rock: from far off in the plankton, or only from survivors nearby. */
 type Spread = 'drift' | 'near';
 
+/** Black lichen is the slowest: after the Sea Empress oil spill it took about nine years to cover bare rock again (Moore 2006, in MarLIN's review). */
 /** The bands of a wave-beaten shore, m above mean lower low water, roughly as on Ecology's Salish Sea rock. */
 export const BANDS = [
-  { name: 'black lichen', lo: 2.8, hi: 3.8, color: COL.lichen, spread: 'drift' as Spread, years: 5 },
+  { name: 'black lichen', lo: 2.8, hi: 3.8, color: COL.lichen, spread: 'drift' as Spread, years: 10 },
   { name: 'barnacles', lo: 2.0, hi: 2.8, color: COL.barnacle, spread: 'drift' as Spread, years: 1 },
   { name: 'mussels and rockweed', lo: 1.0, hi: 2.0, color: COL.mussel, spread: 'drift' as Spread, years: 3 },
   { name: 'coralline and red algae', lo: 0, hi: 1.0, color: COL.coralline, spread: 'drift' as Spread, years: 4 },

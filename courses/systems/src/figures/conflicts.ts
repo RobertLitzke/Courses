@@ -272,11 +272,11 @@ export function editRun(mode: Mode): SeqRun & { alice: string; bob: string } {
 
 // ---------------------------------------------------------------- figures
 
-function choice(goal: string, h: number, names: readonly string[], build: (i: number) => SeqRun, seconds: number, isDone: (i: number) => boolean, label: string) {
+function choice(goal: string, h: number, names: readonly string[], build: (i: number) => SeqRun, isDone: (i: number) => boolean, label: string) {
   return figure([goal], (ctx, t) => {
     let at = 0;
     const s = seqFigure(ctx, {
-      h, seconds, lines: 5,
+      h, lines: 5,
       script: () => build(at),
       onTime: (now, run) => { if (t.goal === goal && isDone(at) && now >= run.tMax - 10) t.done(); },
     });
@@ -286,6 +286,6 @@ function choice(goal: string, h: number, names: readonly string[], build: (i: nu
 }
 
 export const FIGS = {
-  'conflicts-cart': choice('kept', 392, RULES, (i) => cartRun(RULES[i]), 11, (i) => RULES[i] === 'Add and remove sets', 'Merge by:'),
-  'conflicts-edit': choice('converge', 300, MODES, (i) => editRun(MODES[i]), 7, (i) => MODES[i] !== 'Apply as sent', 'Edits:'),
+  'conflicts-cart': choice('kept', 392, RULES, (i) => cartRun(RULES[i]), (i) => RULES[i] === 'Add and remove sets', 'Merge by:'),
+  'conflicts-edit': choice('converge', 300, MODES, (i) => editRun(MODES[i]), (i) => MODES[i] !== 'Apply as sent', 'Edits:'),
 };

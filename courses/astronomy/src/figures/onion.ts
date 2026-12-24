@@ -126,7 +126,7 @@ export const onionFigure = figure(['collapse'], (ctx, t) => {
   };
   const tell = () => {
     if (end()) {
-      f.readout.textContent = 'Iron won’t burn: fusing it takes energy instead of giving it. With nothing holding it up, the iron core, about the mass of the Sun, collapses in under a second to a neutron star, and the rest of the star is blasted outwards: a supernova.';
+      f.readout.textContent = 'Iron won’t burn: fusing it takes energy instead of giving it. With nothing holding it up, the iron core, a little heavier than the Sun, collapses in under a second to a neutron star, and the rest of the star is blasted outwards: a supernova.';
       if (t.goal === 'collapse') t.done();
       return;
     }

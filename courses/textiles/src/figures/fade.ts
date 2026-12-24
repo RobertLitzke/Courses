@@ -138,7 +138,7 @@ export const fadeFigure = figure(['fade'], (_ctx, t) => {
     redraw(g,
       LOOK.cream(12, 23, wear === 0 ? 'New cloth' : ws ? 'White shows' : 'Worn', { as: 'title' }), LOOK.pale(CX + COLS * P, 23, 'its face, magnified', { anchor: 'end' }),
       LOOK.cream(YX, 23, 'One warp yarn,', { anchor: 'middle' }), LOOK.pale(YX, 38, 'cut across', { anchor: 'middle' }),
-      ...(d > 1 ? [stitch(rim.map(([x, y]): Pt => [Number(x.toFixed(1)), Number(y.toFixed(1))]), LOOK.color.cream, { wide: 1.4, opacity: 0.8 }), LOOK.cream(388, flat - 5, 'worn flat', { anchor: 'end', edge: '#1b2454' })] : []),
+      ...(d > 1 ? [stitch(rim.map(([x, y]): Pt => [Number(x.toFixed(1)), Number(y.toFixed(1))]), LOOK.color.cream, { wide: 1.4, opacity: 0.8 }), LOOK.cream(YX, flat - 5, 'worn flat', { anchor: 'middle', edge: '#1b2454' })] : []),
       LOOK.cream(YX, YY + R + 21, ring ? 'indigo ring, white core' : 'dyed right through', { anchor: 'middle' }),
       LOOK.cream(YX, 262, `${Math.round(ws * 100)}%`, { as: 'figure', anchor: 'middle' }),
       LOOK.pale(YX, 281, 'of each worn yarn', { anchor: 'middle' }), LOOK.pale(YX, 296, 'shows white', { anchor: 'middle' }));

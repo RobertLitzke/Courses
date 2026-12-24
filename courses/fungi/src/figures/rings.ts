@@ -129,7 +129,7 @@ export const meadowFigure = figure(['meet'], (ctx, t) => {
     if (!open()) return;
     f.readout.textContent = second && touching
         ? `Year ${year}. Where the two rings meet, both stop: neither fungus can grow into soil the other has already used, so the meeting line stays bare of mushrooms, as Wollaston saw in 1807.`
-        : `Year ${year}. The ring is about ${across} meters across. Its mushrooms stand only at the edge, where the fungus is reaching fresh soil; behind it the grass dies back, then recovers.`;
+        : `Year ${year}. The ring is about ${across} ${across === 1 ? 'meter' : 'meters'} across. Its mushrooms stand only at the edge, where the fungus is reaching fresh soil; behind it the grass dies back, then recovers.`;
     if (met) t.done();
   };
   const years = slider('Years', 1, 120, 1, year, (v) => `${v}`, (v) => { year = v; paint(); }, 'cap');

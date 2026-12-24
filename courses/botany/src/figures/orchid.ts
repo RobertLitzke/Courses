@@ -169,7 +169,7 @@ export const raceFigure = figure(['fixed'], (ctx, t) => {
       ink(14, 270, `tongue ${now.tongue.toFixed(1)} cm`, { color: deep(COL.wood) }),
       ...a.ground,
       ...plot(a, sofar.map((p, i) => [i, p.spur] as const), COL.leaf, 4),
-      ...(gen ? [a.curve(sofar.map((p, i) => [i, p.tongue] as const), '#e9c79a', 1.8)] : []),
+      ...(gen ? [a.curve(sofar.map((p, i) => [i, p.tongue] as const), INK, 3.6), a.curve(sofar.map((p, i) => [i, p.tongue] as const), '#e9c79a', 1.8)] : []),
       svg('line', { x1: 228, x2: 244, y1: 266, y2: 266, stroke: COL.leaf, 'stroke-width': 4.5 }), soft(249, 270, 'spur'),
       svg('line', { x1: 290, x2: 306, y1: 266, y2: 266, stroke: INK, 'stroke-width': 4.5 }), svg('line', { x1: 290, x2: 306, y1: 266, y2: 266, stroke: '#e9c79a', 'stroke-width': 2.4 }), soft(311, 270, 'tongue'),
     );

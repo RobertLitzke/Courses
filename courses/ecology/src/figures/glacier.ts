@@ -191,7 +191,7 @@ export const alderFigure = figure(['grown'], (ctx, t) => {
     const lump = [[246, 0.92], [270, 1], [292, 0.86], [334, 0.94], [356, 1], [380, 0.9]];
     redraw(g,
       ...a.ground,
-      ...(open() ? [a.curve(other.map((p) => [p.year, p.spruce] as const), LOOK.color.soft, 1.3, '4 3'), o.alder ? soft(a.X(150) - 2, a.Y(other[150].spruce) + 34, 'no alder', { anchor: 'end' }) : soft(a.X(88), a.Y(other[88].spruce) - 9, 'with alder', { anchor: 'end' })] : []),
+      ...(open() ? [a.curve(other.map((p) => [p.year, p.spruce] as const), LOOK.color.soft, 1.3, '4 3'), o.alder ? soft(a.X(150) - 2, a.Y(other[150].spruce) + 58, 'no alder', { anchor: 'end' }) : soft(a.X(88), a.Y(other[88].spruce) - 9, 'with alder', { anchor: 'end' })] : []),
       ...a.ridge(up, COL.plant),
       a.dot(Math.round(year), now.spruce, COL.plant),
       path(`M232,${floor} H392 V${floor + 26} H232 Z`, blend('#cdc6b2', '#4a3524', rich)),

@@ -470,5 +470,61 @@
     "notes": [
       "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
     ]
+  },
+  {
+    "lesson": "nanosecond",
+    "added": "2026-12-23",
+    "what": "one caption only: 'Converting daily active users to requests per second' (one sentence added: the curve's shape is made up)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "tinyurl",
+    "added": "2026-12-23",
+    "what": "one caption only: 'The complete architecture' (one sentence added: the rates are made up)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "memcached",
+    "added": "2026-12-23",
+    "what": "one caption only: 'Cache-aside at 20,000 reads a second' (what a hit and a miss look like; the web server now asks the database itself)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "bigtable",
+    "added": "2026-12-23",
+    "what": "one caption only: 'Sensor readings written to four tablet servers' (the rate is made up)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "spanner",
+    "added": "2026-12-23",
+    "what": "one caption only: 'Two-phase commit between a coordinator and two shards' (ten seconds became several)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "streams",
+    "added": "2026-12-23",
+    "what": "one sentence only, before 'Five minutes of synthetic clicks': the stepped brown line replaces the straight watermark line",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "dynamo",
+    "added": "2026-12-23",
+    "what": "one caption only: 'Two replicas' Merkle trees' (seven of the eight ranges agree, not six)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
   }
 ]

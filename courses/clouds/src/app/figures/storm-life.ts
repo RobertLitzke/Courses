@@ -7,11 +7,12 @@ import { svg } from 'didactics/dom';
 import { player } from 'didactics/figure';
 import { line } from 'didactics/draw';
 import { axes } from '../../../../../models/diagram-art/src/axes';
+import { PACE } from '../../../../../models/diagram-art/src/traffic';
 import { ask } from './ask';
 import { redraw } from './draw';
 import { COL, animate, figure, height, slider, tellCard, type FigureFactory } from './kit';
 import { INK, LOOK, NIGHT, bands, blend, heap, type Pt } from './look';
-import { anvil, bend, bolt, dusklight, earth, flow, gust, level, rainfall } from './storm-art';
+import { anvil, bolt, dusklight, earth, gust, level, rainfall } from './storm-art';
 
 // ---- Why a cloudy bubble keeps rising ---------------------------------------
 // What the reader should work out: compare three temperatures at one height.
@@ -148,7 +149,7 @@ export const stormFigure = figure(['end'], (ctx, t) => {
         gust(CX + 10, BASE - 40, CX + 10, GROUND - 6, COL.ice, 6 - k * 2.5, INK.cream),
       );
       words.push(LOOK.cream(12, 30, 'Dying', { as: 'title' }), LOOK.cream(CX + 20, GROUND + 17, 'cold air under the whole storm', { anchor: 'middle', color: NIGHT.ice }),
-        LOOK.cream(4, GROUND - 32, 'warm air', { color: NIGHT.parcel }), LOOK.cream(396, GROUND - 32, 'shut out', { anchor: 'end', color: NIGHT.parcel }));
+        LOOK.cream(390, GROUND - 47, 'warm air', { anchor: 'end', color: NIGHT.parcel }), LOOK.cream(390, GROUND - 32, 'shut out', { anchor: 'end', color: NIGHT.parcel }));
     }
     redraw(g, ...parts);
     redraw(names, ...words, LOOK.pale(390, H - 9, `${Math.round(min)} minutes`, { anchor: 'end' }));
@@ -160,24 +161,26 @@ export const stormFigure = figure(['end'], (ctx, t) => {
       if (t.goal === 'end') t.done();
     }
   };
+  // Two strokes of warm air on each side, made once and slid along the ground.
+  const strokes = ([1, -1] as const).flatMap((way) => [0, 0.5].map((lag) => {
+    const node = svg('g', {}, gust(-44 * way, 0, 0, 0, NIGHT.parcel, 5, INK.ink));
+    drift.append(node);
+    return { node, way, lag };
+  }));
   /** Warm air coming in along the ground, until the cold air is in its way. */
   const inflow = () => {
     const [x0, x1] = min > 18 ? spread() : [CX - 20, CX + 20];
     const shut = min >= 40;
-    const y = GROUND - 9;
-    const [l, r] = [Math.min(CX - 26, x0 - 6), Math.max(CX + 26, x1 + 6)];
-    const len = 44;
-    const s = shut ? 0.5 : (run * 0.45) % 1;
-    redraw(drift, ...[0, 0.5].flatMap((o) => {
-      if (shut && o) return [];
-      const k = shut ? 1 : (s + o) % 1;
-      const fade = shut ? 0.75 : Math.min(1, k * 5, (1 - k) * 5);
-      const [lx, rx] = [Math.max(24, l * (0.35 + 0.65 * k)), W - (W - r) * (0.35 + 0.65 * k)];
-      return [
-        ...(l > 26 ? [svg('g', { opacity: fade }, flow(bend([lx - Math.min(len, lx), y], [lx - len / 2, y], [lx, y]), NIGHT.parcel, 5, INK.ink))] : []),
-        ...(r < 380 ? [svg('g', { opacity: fade }, flow(bend([Math.min(W, rx + len), y], [rx + len / 2, y], [rx, y]), NIGHT.parcel, 5, INK.ink))] : []),
-      ];
-    }));
+    for (const { node, way, lag } of strokes) {
+      // How far in from its own edge of the drawing a stroke's tip can come.
+      const room = way > 0 ? Math.min(CX - 26, x0 - 6) : W - Math.max(CX + 26, x1 + 6);
+      const from = room * 0.35;
+      const k = shut ? 1 : ((run * PACE) / Math.max(60, room - from) + 0.5 + lag) % 1;
+      const tip = Math.max(24, from + (room - from) * k);
+      const shown = room < 20 || (shut && lag) ? 0 : shut ? 0.75 : Math.min(1, k * 5, (1 - k) * 5);
+      node.setAttribute('transform', `translate(${(way > 0 ? tip : W - tip).toFixed(2)} ${GROUND - 9})`);
+      node.setAttribute('opacity', shown.toFixed(2));
+    }
   };
   const time = slider('Time', 0, 60, 1, 0, (v) => `${v} min`, paint, 'ink');
   const q = ask(t, f.controls, { goal: 'end', options: STORM_ENDS, right: 1, button: 'Run the storm', sliders: [time], go: () => paint(time.value()) });

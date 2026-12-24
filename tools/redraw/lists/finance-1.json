@@ -225,7 +225,7 @@
    "purpose": "Find where an extra dollar costs more than its bracket because it also makes benefits taxable.",
    "now": "The extra rate that Social Security adds is engraved, so its size and place stand out from the plain brackets.",
    "states": [
-    "set(0,60000);set(1,30000)",
+    "set(0,50000)",
     "set(1,90000);set(0,75000)"
    ]
   },

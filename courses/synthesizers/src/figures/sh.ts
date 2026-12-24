@@ -166,7 +166,7 @@ export const shFigure = figure(['fast'], (ctx, t) => {
     if (fc === shown) return;
     shown = fc;
     const right = xOf(fc) > 250;
-    redraw(live, LOOK.cream(xOf(fc) + (right ? -9 : 9), BASE - 90, `cutoff ${hz(fc)}`, { color: LIT.filter, anchor: right ? 'end' : 'start' }));
+    redraw(live, LOOK.cream(xOf(fc) + (right ? -9 : 9), BASE - 90, `cutoff ${hz(fc)}`, { color: LIT.filter, anchor: right ? 'end' : 'start', edge: '#1c1733' }));
   };
   // The bar runs while the reader changes the clock, or while it can be heard.
   const flow = stir(art.node, ctx, (dt) => {

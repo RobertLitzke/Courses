@@ -237,14 +237,18 @@ export const FIGS = {
       if (RACES[which] !== 'naive' && now >= tl.tMax - 1) t.done();
     };
     const time = slider('Time', 0, 100, 0.1, 0, (v) => `${Math.round(v)}%`, (v) => { now = (v / 100) * tl.tMax; paint(); }, 'clock');
-    const play = player(time, ctx, { seconds: 8 });
+    // Played by what is on its way (tempo-art.ts), on a slider that runs from 0 to 100.
+    const play = timelinePlayer(time, ctx, () => {
+      const k = 100 / tl.tMax;
+      return { messages: tl.messages.map((m) => ({ ...m, send: m.send * k, arrive: m.arrive * k })), lanes: RACE_LANES, tMax: 100, w: 400, h: H - 42 };
+    });
     const races = named(pick(RACE_NAMES, 0, (i) => {
       which = i;
       tl = raceTimeline(RACES[i]);
       view = lay();
       time.set(0);
     }), 'Design:');
-    f.controls.append(races.node, play.node, time.node);
+    f.controls.append(races.node, play.row);
     paint();
     return f.node;
   }),

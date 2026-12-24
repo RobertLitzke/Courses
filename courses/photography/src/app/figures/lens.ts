@@ -154,7 +154,7 @@ export const cropFigure = figure(['screen'], (_ctx, t) => {
     const enough = USES.filter((u) => ok(u.px)).map((u) => u.name);
     f.readout.textContent = `Zoomed to ${Math.round(eqFocal)} mm, the heron needs ${keep >= 0.999 ? 'no crop' : `a crop to ${(keep * 100).toFixed(0)}% of the frame's width`}, leaving ${px} pixels across. ` +
       (enough.length ? `Enough for ${enough[enough.length - 1] === 'A4 print' ? 'an A4 print' : `a ${enough[enough.length - 1]}`}.` : 'Not enough even for a phone screen.');
-    if (t.goal === 'screen' && eqFocal <= 1000 && px >= 1920) t.done();
+    if (t.goal === 'screen' && Math.round(eqFocal) <= 1000 && px >= 1920) t.done();
   };
 
   f.controls.append(slider('Zoom', { min: 200, max: 2000, scale: 'log', value: eqFocal, show: (v) => `${Math.round(v)} mm`, onInput: (v) => { eqFocal = v; paint(); }, color: 'aperture' }).node);

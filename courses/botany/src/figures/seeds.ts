@@ -65,7 +65,7 @@ export const dropFigure = figure(['compare'], (_ctx, t) => {
       words(388, 176, `so ${secs < 1 ? secs.toFixed(1) : secs.toFixed(secs < 10 ? 1 : 0)} s in the air`, { anchor: 'end', color: '#ffd98a', ...flat }),
       // The middle of the crowd, and where all of it comes down.
       ...(d <= 200 ? [svg('path', { d: `M${X(d)},${GROUND - 8} V${FLOOR}`, stroke: '#ffd98a', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' })] : []),
-      words(Math.min(388, X(d) + 6), 246, `${Math.round(d)} m`, { as: 'title', color: '#ffd98a', ...flat, anchor: d > 170 ? 'end' : 'start' }),
+      words(d > 170 ? Math.min(388, X(d) - 6) : X(d) + (d < 20 ? 14 : 6), 248, `${Math.round(d)} m`, { as: 'title', color: '#ffd98a', ...flat, anchor: d > 170 ? 'end' : 'start' }),
       ...bins.map((b, i) => (b ? svg('rect', { x: (X0 + (i / BINS) * 200 * ACROSS + 0.6).toFixed(1), y: (FLOOR - (b / peak) * 44).toFixed(1), width: ((200 * ACROSS) / BINS - 1.2).toFixed(1), height: ((b / peak) * 44).toFixed(1), fill: LOOK.lit(COL.leaf), opacity: 0.85 }) : null)).filter((x): x is SVGElement => !!x),
       svg('path', { d: `M${X0},${FLOOR} H${X(200)}`, stroke: LOOK.color.cream, 'stroke-width': 1.2 }),
       ...[0, 50, 100, 150, 200].map((m) => words(X(m), FLOOR + 15, m === 200 ? '200+' : `${m}`, { ...note, anchor: 'middle' })),
@@ -152,7 +152,7 @@ export const bankFigure = figure(['fire'], (_ctx, t) => {
     if (!shown) return;
     f.readout.textContent = !up.length
       ? 'Nothing changes, so nothing wakes. The seeds stay dormant, some of them for decades.'
-      : `${up.join(' and ')} come up: ${d === 'fire' ? 'their cue is heat, which only a fire brings.' : d === 'plough' ? 'turning the soil brings them up to the light.' : 'the new gap lets in light rich in red (lesson 15).'} The others wait.`;
+      : `${up.join(' and ')} ${up.length > 1 ? 'come' : 'comes'} up: ${d === 'fire' ? 'their cue is heat, which only a fire brings.' : d === 'plough' ? 'turning the soil brings them up to the light.' : 'the new gap lets in light rich in red (lesson 15).'} The others wait.`;
     if (d === 'fire') t.done();
   };
   const which = pick(DISTURBANCES.map((x) => x.name), 0, (i) => { d = DISTURBANCES[i].id; paint(); });

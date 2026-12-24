@@ -21,13 +21,15 @@
                 "label": "The tanager on its branch",
                 "photo": "perched-bird-01",
                 "eqFocal": 1000,
-                "shutter": 0.004
+                "shutter": 0.004,
+                "iso": 800
               },
               {
                 "label": "The eagle overhead",
                 "photo": "bird-in-flight-01",
                 "eqFocal": 600,
-                "shutter": 0.0005
+                "shutter": 0.0005,
+                "iso": 400
               }
             ]
           }

@@ -116,7 +116,7 @@ const MONTH_STARTS: readonly (readonly [number, string])[] = [[17, 'Nov'], [47, 
 // fat, not sleeping. A fungus that only wakes the bat more often is enough to
 // starve it before spring.
 export const fatFigure = figure(['starve'], (ctx, t) => {
-  const f = LOOK.frame(W, 286, 3);
+  const f = LOOK.frame(W, 286, 4);
   const g = svg('g');
   f.svg.append(g);
   let temp = 7;
@@ -156,7 +156,7 @@ export const fatFigure = figure(['starve'], (ctx, t) => {
       ...woken.map((d) => ax.dot(d.day, d.fat / 1000, COL.cost, 3.2)),
       svg('path', { d: `M${ax.X(last.day)},${T(temp) + 6} V${ax.Y(0)}`, stroke: LOOK.color.ink, 'stroke-width': 1.3, opacity: 0.6 }),
       dead ? svg('path', { d: `M${ax.X(run.diedOn!) - 6},${ax.Y(0) - 6} l12,12 m0,-12 l-12,12`, stroke: cost, 'stroke-width': 3, 'stroke-linecap': 'round' }) : null,
-      dead ? LOOK.ink(Math.min(ax.X(run.diedOn!) + 8, 240), ax.Y(2) + 13, `out of fat, ${dateOf(run.diedOn!)}`, { color: cost, edge: LOOK.paper[0] }) : null,
+      dead ? LOOK.ink(ax.X(run.diedOn!) + (ax.X(run.diedOn!) < 245 ? 8 : -8), ax.Y(2) + 13, `out of fat, ${dateOf(run.diedOn!)}`, { color: cost, edge: LOOK.paper[0], anchor: ax.X(run.diedOn!) < 245 ? 'start' : 'end' }) : null,
       ...key(46, 274, wns ? [{ text: 'a waking', color: COL.cost, as: 'dot' }, { text: 'the same bat without the fungus', color: LOOK.color.soft, as: 'dash' }] : [{ text: 'a waking: each one a step down', color: COL.cost, as: 'dot' }]),
     );
     if (!open()) return;

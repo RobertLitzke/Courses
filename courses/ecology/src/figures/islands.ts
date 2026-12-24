@@ -168,13 +168,13 @@ export const areaFigure = figure(['fit'], (_ctx, t) => {
     const [lo, hi] = [s(100), s(1000)];
     redraw(g,
       ...a.ground,
-      a.curve([[1, s(1)], [1e6, s(1e6)]], COL.model),
+      a.curve(Array.from({ length: 121 }, (_, i) => 10 ** (i / 20)).map((v) => [v, s(v)] as const).filter((p) => p[1] >= 1 && p[1] <= 200), COL.model),
       thread([[a.X(100), a.Y(lo)], [a.X(100), a.Y(hi)], [a.X(1000), a.Y(hi)]], LOOK.color.ink, 1.3),
       soft(a.X(316), a.Y(hi) - 7, '10 × the area', { anchor: 'middle' }),
       ink(a.X(100) - 7, (a.Y(lo) + a.Y(hi)) / 2 + 2, `${times.toFixed(1)} × the kinds`, { anchor: 'end', color: deep(COL.model) }),
       ...DARLINGTON.flatMap((d) => {
         const [dx, dy, anchor] = NAME_AT[d.name] ?? [8, 14, 'start'];
-        return [spot(a.X(d.area), a.Y(d.kinds), 4.6, COL.data, { stroke: LOOK.paper[0], 'stroke-width': 1.4 }), soft(a.X(d.area) + dx, a.Y(d.kinds) + dy, d.name, { anchor })];
+        return [spot(a.X(d.area), a.Y(d.kinds), 4.6, COL.data, { stroke: LOOK.paper[0], 'stroke-width': 1.4 }), soft(a.X(d.area) + dx, a.Y(d.kinds) + dy, d.name, { anchor, edge: LOOK.paper[0] })];
       }),
     );
     const good = misfit(z) < 0.12;

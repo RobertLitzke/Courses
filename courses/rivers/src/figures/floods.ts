@@ -133,7 +133,7 @@ export const ratingStill = () => {
   };
   s.svg.append(
     ...a.ground,
-    ...foot(4, 'a foot adds 600'), ...foot(9, 'adds 1,400'),
+    ...foot(4, 'a foot adds 600'), ...foot(9, 'adds 1,400'), soft(392, 18, 'a made-up river', { anchor: 'end' }),
     rule(214, a.Y(12), 374, a.Y(12), COL.bad, 1.4, { 'stroke-dasharray': '7 3' }),
     ink(218, a.Y(12) - 5, 'flood stage', { color: COL.bad }),
     a.curve(curve, COL.model),

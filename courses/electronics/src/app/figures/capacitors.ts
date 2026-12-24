@@ -150,7 +150,7 @@ export const lowpassFigure = figure(['corner'], (ctx, t) => {
   const corner71 = svg('path', { d: `M${chart.X(F_LO)},${chart.Y(0.707)} H${chart.X(F_HI)}`, stroke: INK, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
   const dots = svg('g');
   const scr = scope({ x: 4, y: 164, w: 388, h: 136, vmin: -1.2, vmax: 1.2, window: 0.015 });
-  // The scope always shows three waves, so its time scale moves with the slider and is not written on it.
+  // The scope always shows three waves, so its time scale moves with the slider.
   f.svg.append(sch.node, ...chart.ground, corner71, dots, LOOK.ink(chart.X(F_LO) + 5, chart.Y(0.707) + 15, '71%', { edge: LOOK.paper[0] }), scr.node,
     LOOK.ink(32, 16, 'in', { color: LOOK.deep(IN) }), LOOK.ink(168, 18, 'out', { color: deep('voltage') }));
   const seen = new Map<number, number>();
@@ -165,6 +165,7 @@ export const lowpassFigure = figure(['corner'], (ctx, t) => {
     const [vin, vout] = capture(parts, [(s) => s.v.in, (s) => s.v.out], { window, n: 240, settled: true, settle: 10 * R_LP * C_LP });
     const gain = (Math.max(...vout) - Math.min(...vout)) / 2;
     seen.set(hz, gain);
+    scr.across(window);
     scr.draw([{ volts: vout, colour: COL.voltage, label: 'out' }, { volts: vin, colour: IN, ghost: true, label: 'in' }]);
     const corner = Math.abs(gain - 0.707) < 0.035;
     if (corner) found = true;
@@ -175,7 +176,7 @@ export const lowpassFigure = figure(['corner'], (ctx, t) => {
     f.readout.textContent =
       `At ${hertz(hz)}, ${Math.round(gain * 100)}% of the wiggle gets through. ` +
       (corner
-        ? 'This is the corner: from here up, every doubling of the frequency halves what gets through.'
+        ? 'This is the corner. The loss is gradual at first; well above here, every doubling of the frequency halves what gets through.'
         : gain > 0.9 ? 'Low notes pass almost untouched. Turn it up.' : gain > 0.707 ? 'It is starting to fall.' : 'That is past the corner; sweep back to find where 71% of the signal gets through.');
     running.again();
     if (found) t.done();

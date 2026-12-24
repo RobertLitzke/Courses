@@ -175,7 +175,7 @@ export const passesForYuma = (s: Sweep): boolean =>
 // What the reader should be able to work out: start, end and length set a
 // call's slope, and the three together say which bat it could be.
 export const buildFigure = figure(['yuma'], (_ctx, t) => {
-  const f = LOOK.frame(W, 250, 4);
+  const f = LOOK.frame(W, 250, 5);
   const g = svg('g');
   f.svg.append(g);
   const s: Sweep = { start: 50, end: 25, dur: 12, bend: 2.5 };

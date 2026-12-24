@@ -33,7 +33,7 @@ const mean = (xs: readonly number[]) => xs.reduce((s, x) => s + x, 0) / xs.lengt
  * years, and what it leaves in the account for asking it.
  */
 export const rulesFigure = figure(['rules'], (_ctx, t) => {
-  const f = LOOK.frame(W, 318, 4);
+  const f = LOOK.frame(W, 318, 5);
   const g = svg('g');
   f.svg.append(g);
   let which = 1;
@@ -56,7 +56,9 @@ export const rulesFigure = figure(['rules'], (_ctx, t) => {
         top.path(step(p.spending), COL.spending),
         bot.path(p.balance.map((b, i) => [i, b] as const), p.ranOut >= 0 ? COL.bad : COL.balance),
         top.dot(lean, low, COL.spending),
-        ink(Math.max(78, Math.min(354, top.X(lean))), low > 22_000 ? top.Y(low) + 17 : top.Y(low) - 11, `lowest ${k(low)}`, { anchor: 'middle', color: plum, edge }),
+        // Nothing left to spend: the words stand before the drop, not on it.
+        low < 1_000 ? ink(top.X(lean - 1.5) - 7, top.Y(low) - 6, `lowest ${k(low)}`, { anchor: 'end', color: plum, edge })
+          : ink(Math.max(78, Math.min(354, top.X(lean))), low > 22_000 ? top.Y(low) + 17 : top.Y(low) - 11, `lowest ${k(low)}`, { anchor: 'middle', color: plum, edge }),
         ...(p.ranOut >= 0 ? [bot.dot(p.ranOut + 1, 0, COL.bad, 5), ink(Math.min(348, bot.X(p.ranOut + 1)), bot.Y(0) - 11, `empty in year ${p.ranOut + 1}`, { anchor: 'middle', color: deep(COL.bad), edge })] : []),
       ] : [ink(top.X(15), top.Y(18_000), '?', { as: 'title', color: plum })]),
       ...key(309, [[LEFT, { text: known ? r.name : `${r.name}: hidden until you guess`, color: COL.spending }], ...(which && known ? [[250, { text: 'fixed 4%', color: COL.soft, dash: true }] as const] : [])]),

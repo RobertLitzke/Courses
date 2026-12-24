@@ -115,26 +115,26 @@ export const MODES = ['No limiter', 'A bucket in each gateway', 'Shared buckets 
 
 function benchSpec(mode: number, failOpen: boolean, aRate: number, hot: { g1?: (k: number) => boolean; g2?: (k: number) => boolean; redis?: (k: number) => boolean }): { parts: PartSpec[]; links: LinkSpec[]; seed: number } {
   const parts: PartSpec[] = [
-    { id: 'A', kind: 'client', label: 'Tenant A', x: 36, y: 66, rps: aRate, keys: 1, timeoutMs: 2000 },
-    { id: 'B', kind: 'client', label: 'Tenant B', x: 36, y: 206, rps: 40, keys: 1000, timeoutMs: 2000 },
-    { id: 'lb', kind: 'lb', label: 'Balancer', x: 92, y: 136, serviceMs: 0.2, servers: 8 },
-    { id: 'g1', kind: 'server', label: 'Gateway 1', x: 160, y: 66, serviceMs: 0.5, servers: 8, health: true, policy: mode === 1 ? { type: 'cache', hot: hot.g1 } : mode === 2 ? { type: 'failover' } : { type: 'spread' } },
-    { id: 'g2', kind: 'server', label: 'Gateway 2', x: 160, y: 206, serviceMs: 0.5, servers: 8, health: true, policy: mode === 1 ? { type: 'cache', hot: hot.g2 } : mode === 2 ? { type: 'failover' } : { type: 'spread' } },
+    { id: 'A', kind: 'client', label: 'Tenant A', x: 32, y: 66, rps: aRate, keys: 1, timeoutMs: 2000 },
+    { id: 'B', kind: 'client', label: 'Tenant B', x: 32, y: 206, rps: 40, keys: 1000, timeoutMs: 2000 },
+    { id: 'lb', kind: 'lb', label: 'Balancer', x: 103, y: 136, serviceMs: 0.2, servers: 8 },
+    { id: 'g1', kind: 'server', label: 'Gateway 1', x: 180, y: 66, serviceMs: 0.5, servers: 8, health: true, policy: mode === 1 ? { type: 'cache', hot: hot.g1 } : mode === 2 ? { type: 'failover' } : { type: 'spread' } },
+    { id: 'g2', kind: 'server', label: 'Gateway 2', x: 180, y: 206, serviceMs: 0.5, servers: 8, health: true, policy: mode === 1 ? { type: 'cache', hot: hot.g2 } : mode === 2 ? { type: 'failover' } : { type: 'spread' } },
     { id: 'api', kind: 'server', label: 'API', x: 354, y: 136, w: 60, h: 36, serviceMs: 40, servers: 8, queue: 100 },
     { id: 'db', kind: 'db', label: 'Database', x: 354, y: 226, serviceMs: 4, servers: 8 },
   ];
-  if (mode === 2) parts.push({ id: 'redis', kind: 'cache', label: 'Redis', x: 246, y: 136, serviceMs: 0.3, servers: 4, policy: { type: 'cache', hot: hot.redis } });
+  if (mode === 2) parts.push({ id: 'redis', kind: 'cache', label: 'Redis', x: 250, y: 136, serviceMs: 0.3, servers: 4, policy: { type: 'cache', hot: hot.redis } });
   const links: LinkSpec[] = [
-    { from: 'A', to: 'lb', ms: 12 },
-    { from: 'B', to: 'lb', ms: 12 },
-    { from: 'lb', to: 'g1', ms: 6 },
-    { from: 'lb', to: 'g2', ms: 6 },
+    { from: 'A', to: 'lb', ms: 12, turn: 62 },
+    { from: 'B', to: 'lb', ms: 12, turn: 62 },
+    { from: 'lb', to: 'g1', ms: 6, turn: 144 },
+    { from: 'lb', to: 'g2', ms: 6, turn: 144 },
   ];
   if (mode === 2) {
     links.push({ from: 'g1', to: 'redis', ms: 5 }, { from: 'g2', to: 'redis', ms: 5 }, { from: 'redis', to: 'api', ms: 5 });
     if (failOpen) links.push({ from: 'g1', to: 'api', ms: 9, via: [[302, 66], [302, 124]] }, { from: 'g2', to: 'api', ms: 9, via: [[302, 206], [302, 148]] });
   } else {
-    links.push({ from: 'g1', to: 'api', ms: 9, turn: 214 }, { from: 'g2', to: 'api', ms: 9, turn: 214 });
+    links.push({ from: 'g1', to: 'api', ms: 9, turn: 216 }, { from: 'g2', to: 'api', ms: 9, turn: 216 });
   }
   links.push({ from: 'api', to: 'db', ms: 5 });
   return { parts, links, seed: 7 };

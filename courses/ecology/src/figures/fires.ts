@@ -115,7 +115,7 @@ export const bouldersFigure = figure(['hump'], (_ctx, t) => {
   };
   const s = slider('How often storms flip a boulder', 0, 3, 0.05, Math.log10(rate / 0.02), (v) => {
     const r = 0.02 * 10 ** v;
-    return r < 1 ? `once in ${Math.round(1 / r)} years` : `${r.toFixed(1)} times a year`;
+    return r < 1 ? `once in ${Math.round(1 / r)} years` : `${r < 9.95 ? r.toFixed(1) : Math.round(r)} times a year`;
   }, (v) => { rate = 0.02 * 10 ** v; paint(); }, 'sea');
   const sw = toggles(['Remove the trade-off'], [false], (on) => { tradeoff = !on[0]; paint(); });
   f.controls.append(s.node, sw.node);
@@ -215,7 +215,7 @@ export const fireFigure = figure(['suppress'], (ctx, t) => {
       ...a.ground,
       block(34, a.Y(60), 350, a.Y(CROWN) - a.Y(60), COL.heat, { opacity: 0.1 }),
       a.level(CROWN, COL.heat),
-      soft(40, a.Y(CROWN) - 6, 'crown fire: the old trees die', { color: deep(COL.heat) }),
+      soft(40, a.Y(CROWN) - 17, 'crown fire: the old trees die', { color: deep(COL.heat) }),
       ...(o.suppress ? [a.moment(100, LOOK.color.ink), soft(a.X(100) - 5, a.Y(60) + 14, 'fires put out from here', { anchor: 'end' })] : []),
       ...a.ridge(run.fuel.slice(0, upto + 1).map((v, i) => [i, Math.min(60, v)] as const), COL.soil),
       ...burns.map((b) => flame(a.X(b.year), a.Y(Math.min(60, b.fuel)) + 3, 9 + Math.sqrt(b.fuel) * 2.6, b.fuel > CROWN ? COL.heat : '#d98a2b')),
@@ -225,11 +225,12 @@ export const fireFigure = figure(['suppress'], (ctx, t) => {
     const before = run.burns.filter((b) => b.year < 100 && b.year <= upto);
     const after = run.burns.filter((b) => b.year >= 100 && b.year <= upto);
     const big = after.filter((b) => b.fuel > CROWN).length;
+    const kind = !big ? '.' : after.length === 1 ? ', a crown fire.' : `; ${big === after.length ? 'all' : big} of them ${big === 1 ? 'a crown fire' : 'crown fires'}.`;
     f.readout.textContent = !before.length || upto < 10
-      ? `Year ${upto}: dead needles, branches and young trees are building up as fuel. Press Play.`
+      ? `Year ${upto}: dead needles, branches and young trees are building up as fuel${upto ? '' : ' again after a small fire'}. Press Play.`
       : upto < 100
       ? `Year ${upto}: ${before.length} fire${before.length === 1 ? '' : 's'} so far, each small, every ${Math.round(upto / before.length)} years or so. Fuel never builds up far.`
-      : `Year ${upto}: since year 100, ${after.length} fire${after.length === 1 ? '' : 's'}${o.suppress ? `, against ${run.burns.filter((b) => b.year < 100).length} in the first century` : ''}; ${big} of them crown fire${big === 1 ? '' : 's'}. ${o.suppress ? 'Putting fires out lets fuel pile up until one can’t be stopped.' : 'Frequent small fires keep the fuel down.'}`;
+      : `Year ${upto}: since year 100, ${after.length} fire${after.length === 1 ? '' : 's'}${o.suppress ? `, against ${run.burns.filter((b) => b.year < 100).length} in the first century` : ''}${kind} ${o.suppress ? 'Putting fires out lets fuel pile up until one can’t be stopped.' : 'Frequent small fires keep the fuel down.'}`;
     if (o.suppress && upto >= 190) t.done();
   };
   const ys = slider('Year', 0, 199, 1, 0, (v) => String(v), (v) => { year = v; paint(); }, 'model');

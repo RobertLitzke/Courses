@@ -43,7 +43,7 @@ export const FIGS = {
     const rng = makeRng(8);
     const scene: RoomScene = { room, lapse: false, slip: 0, stale: () => false, windows: Array.from({ length: 8 }, () => 0), jitter: Array.from({ length: 64 }, () => rng()) };
     const art = stage(W, H, (c) => drawRoom(c, art, sys, scene), 0.5);
-    const f = frame({ drawing: art.node, lines: 3 });
+    const f = frame({ drawing: art.node, lines: 4 });
     const g = svg('g');
     art.svg.append(g);
     // Whoever has waited past their patience has gone, but the request they sent still stands in line.
@@ -80,7 +80,7 @@ export const FIGS = {
       if (idle > REST) return;
       idle += dt;
       since += dt;
-      sys.run(dt * SPEED * (rush > 0 ? (room ? 7 : 30) : Math.min(1, Math.max(0, REST - idle) / 1.5)));
+      sys.run(dt * SPEED * (rush > 0 ? (room ? 16 : 75) : Math.min(1, Math.max(0, REST - idle) / 1.5)));
       rush -= dt;
       scene.lapse = rush > 0;
       // The line moves up as people go in, and slides rather than jumps.

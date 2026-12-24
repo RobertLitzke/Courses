@@ -27,7 +27,6 @@ export const shearRollFigure = figure(['spin'], (ctx, t) => {
   const f = LOOK.frame(W, H, 4);
   let shear = 10;
   let turn = 0;
-  let run = 0;
   const g = svg('g');
   const spin = svg('g');
   const [violet, orange] = [LOOK.deep(COL.env), LOOK.deep(COL.parcel)];
@@ -37,18 +36,27 @@ export const shearRollFigure = figure(['spin'], (ctx, t) => {
     LOOK.ink(12, 24, 'from the side', { as: 'title' }), LOOK.ink(MID + 12, 24, 'from above', { as: 'title' }), g, spin,
   );
   const [CX, CY] = [268, 134];
-  /** The arrows that go round, at the angle they have got to. */
+  /** An arrow that goes round (x, y) at `rate` radians a second. It is drawn once and turned. */
+  const about = (x: number, y: number, r: number, dir: 1 | -1, wide: number, color: string, rate: number, from = 0) => {
+    const node = svg('g', {}, whirl(0, 0, r, r, dir, color, wide));
+    let at = from;
+    return { node, go: (dt: number) => { at += dt * rate * dir; node.setAttribute('transform', `translate(${x} ${y}) rotate(${((at * 180) / Math.PI).toFixed(2)})`); } };
+  };
+  let spins: ReturnType<typeof about>[] = [];
+  /** The arrows that go round. */
   const turning = () => {
     const strong = Math.min(1, shear / 50);
     const [along, across] = [Math.sin((turn * Math.PI) / 180), Math.cos((turn * Math.PI) / 180)];
-    if (!shear) return redraw(spin);
-    redraw(spin,
-      whirl(104, 160, 27, 27, 1, COL.env, 3 + strong * 5, run * (1 + shear / 14)),
-      ...(across > 0.25 ? [whirl(CX - 44, CY, 14, 14, -1, COL.env, 2.6 + across * strong * 3.4, -run * 5), whirl(CX + 44, CY, 14, 14, 1, COL.env, 2.6 + across * strong * 3.4, Math.PI + run * 5)] : []),
-      ...(along > 0.25 ? [whirl(CX, CY, 25, 25, -1, COL.red, 3 + along * strong * 5, -run * (2 + along * shear / 14))] : []),
-    );
+    spins = !shear ? [] : [
+      about(104, 160, 27, 1, 3 + strong * 5, COL.env, 1.5 + shear / 10),
+      // The two legs of the arch, on the roll. Tilting gives the leg to the right of the wind's change the anticlockwise turn.
+      ...(across > 0.25 ? [about(CX - across * 44, CY - along * 44, 14, 1, 2.6 + across * strong * 3.4, COL.env, 9), about(CX + across * 44, CY + along * 44, 14, -1, 2.6 + across * strong * 3.4, COL.env, 9, Math.PI)] : []),
+      ...(along > 0.25 ? [about(CX, CY, 25, -1, 3 + along * strong * 5, COL.red, 3 + along * shear / 10)] : []),
+    ];
+    redraw(spin, ...spins.map((s) => s.node));
+    spins.forEach((s) => s.go(0));
   };
-  const motion = stir(f.node, ctx, (dt) => { run += dt; turning(); }, 3);
+  const motion = stir(f.node, ctx, (dt) => spins.forEach((s) => s.go(dt)), 3);
   const paint = () => {
     const a = (turn * Math.PI) / 180;
     const [along, strong] = [Math.sin(a), Math.min(1, shear / 50)];
@@ -63,7 +71,7 @@ export const shearRollFigure = figure(['spin'], (ctx, t) => {
       // From above: the roll under the updraft, and the warm air flowing in from the south.
       ...(shear ? [line(CX - rx, CY - ry, CX + rx, CY + ry, COL.env, 9 + strong * 8, { opacity: 0.34, 'stroke-linecap': 'round' })] : []),
       svg('circle', { cx: CX, cy: CY, r: 34, fill: tint(COL.parcel, 0.3), stroke: COL.parcel, 'stroke-width': 2 }),
-      LOOK.ink(CX + 26, CY + 84, 'the updraft', { color: orange }),
+      LOOK.ink(CX + 4, CY - 44, 'the updraft', { anchor: 'middle', color: orange, edge: '#efe3e4' }),
       gust(CX, 266, CX, 184, COL.parcel, 7),
       LOOK.ink(CX + 14, 262, 'warm air flows in', { color: orange }),
       ...(shear ? [LOOK.ink(turn > 60 ? CX - 14 : 172, turn > 60 ? CY + 68 : CY + (turn ? 62 : 40), 'the roll', { color: violet, anchor: turn > 60 ? 'end' : 'start' })] : []),

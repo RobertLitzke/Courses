@@ -201,7 +201,7 @@ export const wingShapeFigure = figure(['clutter', 'open', 'both'], (_ctx, t) => 
       svg('circle', { cx: ax.X(ar), cy: ax.Y(wl), r: 7.5, fill: 'none', stroke: COL.call, 'stroke-width': 3 }),
       LOOK.ink(12, 276, `tightest turn: ${(2 * r).toFixed(1)} m across`, { color: fits ? LOOK.color.ink : bad }),
       LOOK.ink(12, 291, fits ? '✓ fits between the trunks' : '✕ too wide for the gap', { color: LOOK.deep(fits ? COL.good : COL.bad) }),
-      ...para(226, 266, NICHE[n], 28, { strong: true, step: 14 }).slice(0, 3),
+      ...para(226, 266, NICHE[n], 25, { strong: true, step: 14 }).slice(0, 3),
     );
     const c = costPerKm(ar);
     const next = !seen.has('clutter')

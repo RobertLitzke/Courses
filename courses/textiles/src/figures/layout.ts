@@ -91,7 +91,7 @@ export const layoutFigure = figure(['all'], (_ctx, t) => {
       svg('path', { d: `M${X0},${Y0} h${len * SC} M${X0},${FOOT} h${len * SC}`, stroke: waste, 'stroke-width': 1.3 }),
       ...gm.pieces.map((p) => svg('polygon', { points: p.map(([x, y]) => at(x, y)).join(' '), fill: cloth.url, stroke: '#ffffff', 'stroke-width': 1.8, 'stroke-linejoin': 'round' })),
       LOOK.soft(X0, FOOT + 17, `${WIDTH} cm wide, ${(len / 100).toFixed(1)} m long`),
-      svg('rect', { x: 330, y: FOOT + 7, width: 11, height: 11, rx: 2, fill: tint(COL.bad, 0.4) }), LOOK.soft(384, FOOT + 17, 'offcuts', { anchor: 'end' }),
+      svg('rect', { x: 326, y: FOOT + 7, width: 11, height: 11, rx: 2, fill: tint(COL.bad, 0.4) }), LOOK.soft(384, FOOT + 17, 'offcuts', { anchor: 'end' }),
       LOOK.ink(X0, 208, 'Share of the cloth used'),
     ];
     GARMENTS.forEach((x, i) => {

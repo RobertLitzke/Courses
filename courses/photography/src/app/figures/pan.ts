@@ -155,7 +155,7 @@ export const panFigure = figure(['pan'], (_ctx, t) => {
       ink(x0 - 8, 48, 'your swing', { anchor: 'end', color: CARD.time }), arrow(44, pan, COL.time),
       soft(x0, 71, bird < 3 && bg > 30 ? 'matched: the bird stays put on the sensor' : bird < 3 && pan > 0.95 && pan < 1.05 ? 'matched, but the shutter is too fast to streak the trees' : bird < 3 ? 'too short a time for the gap to show' : 'the gap between them smears the bird', { color: bird < 3 && bg > 30 ? CARD.focus : LOOK.color.ink }),
     );
-    f.readout.textContent = `The bird smears ${bird.toFixed(0)} pixels and the trees ${bg.toFixed(0)}. ` +
+    f.readout.textContent = `The bird smears ${bird.toFixed(0)} pixel${bird.toFixed(0) === '1' ? '' : 's'} and the trees ${bg.toFixed(0)}. ` +
       (bird < 3 && bg > 30 ? 'A sharp bird on streaked trees: that is a pan.'
         : bird < 3 ? 'Frozen, bird and trees alike.'
           : pan > 0.05 ? 'The camera is swinging, but not with the bird.' : 'The bird smears across sharp trees.');

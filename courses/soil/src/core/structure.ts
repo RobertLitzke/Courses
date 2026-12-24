@@ -47,7 +47,7 @@ export function bedHydraulics(mix: Mix, b: Bed): Hydraulics {
 
 /** The share of a dry crumb still in one piece `seconds` after it is dropped in water, for the slake test. */
 export function slaked(stab: number, seconds: number): number {
-  // A weak crumb falls apart in seconds; a strong one barely softens in ten minutes.
-  const halfLife = 4 * Math.pow(400, stab);
+  // A weak crumb falls apart in seconds; a strong one still has half its size after hours.
+  const halfLife = 4 * Math.pow(20000, stab);
   return Math.pow(0.5, seconds / halfLife);
 }

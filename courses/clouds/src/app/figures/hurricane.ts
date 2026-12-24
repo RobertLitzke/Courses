@@ -98,7 +98,8 @@ export const shipThroughFigure = figure(['eye'], (_ctx, t) => {
       glass.curve(steps.map((k): Pt => [k, pressureAt(k)]), pDeep, 1.3, '2 4'), gale.curve(steps.map((k): Pt => [k, windAt(k)]), wDeep, 1.3, '2 4'),
       ...(run.length > 1 ? [glass.curve(run.map((k): Pt => [k, pressureAt(k)]), COL.env, 2.6), gale.curve(run.map((k): Pt => [k, windAt(k)]), COL.parcel, 2.6)] : []));
     redraw(g,
-      line(x, 62, x, 278, INK.ink, 1, { 'stroke-dasharray': '3 3' }),
+      // Broken where the words are.
+      ...[[62, 108], [134, 190], [218, 278]].map(([y0, y1]) => line(x, y0, x, y1, INK.ink, 1, { 'stroke-dasharray': '3 3' })),
       ...(from === 'calm' ? [] : [gust(ax, 54 - s * long * 0.5, ax, 54 + s * long * 0.5, COL.parcel, 6)]),
       svg('path', { d: `M${x - 10},53 H${x + 10} L${x + 6},60 H${x - 6}Z M${x - 5},51 h7 v-5 h-7Z M${x - 1},46 v-6`, fill: INK.ink, stroke: '#ffffff', 'stroke-width': 1.2, 'paint-order': 'stroke' }),
       glass.dot(at, p, COL.env), gale.dot(at, w, COL.parcel),

@@ -202,7 +202,7 @@ const roosting = (x: number, y: number, k: number, fill: string, edge: string, w
 // alive, and only a rule that remembers who gave can share without feeding
 // the cheats.
 export const shareFigure = figure(['cheats'], (ctx, t) => {
-  const f = LOOK.frame(W, 286, 4);
+  const f = LOOK.frame(W, 286, 6);
   const g = svg('g');
   f.svg.append(g);
   let rule: ShareRule = 'never';

@@ -137,7 +137,7 @@ export const leachingFigure = figure(['transect'], (_ctx, t) => {
     seen.add(near.name);
     f.readout.textContent = lime !== null
       ? `Near ${near.name}: ${Math.round(rain)} mm soaks only part way down before roots and the summer draw it back. Calcium stays, held on the clay and as lime at about ${Math.round(lime)} cm. Topsoil pH about ${ph.toFixed(1)}.`
-      : `Near ${near.name.replace(', west side', '')}: ${Math.round(rain).toLocaleString('en-US')} mm drains right through, carrying calcium and magnesium away. Hydrogen and aluminum take their place, and the pH falls to about ${ph.toFixed(1)}.`;
+      : `Near ${near.name.replace(/^Olympics.*/, 'the Olympics')}: ${Math.round(rain).toLocaleString('en-US')} mm drains right through, carrying calcium and magnesium away. Hydrogen and aluminum take their place, and the pH falls to about ${ph.toFixed(1)}.`;
     if (seen.has('Yakima') && seen.has('Olympics, west side')) t.done();
   };
   const rs = slider('Rain each year', { min: 150, max: 3500, value: rain, scale: 'log', show: (v) => `${Math.round(v)} mm`, onInput: (v) => { rain = v; paint(); }, color: 'water' });

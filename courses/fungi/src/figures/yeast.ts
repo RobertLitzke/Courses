@@ -96,7 +96,7 @@ export const flaskFigure = figure(['ferment'], (ctx, t) => {
     f.readout.textContent = hour < 6
       ? 'A flask of sugar water with a little yeast and a little of a bacterium that also eats sugar.'
       : ferment
-        ? `Fermenting, the yeast gulps sugar three times as fast as it could burn it, wasting most of the energy as alcohol. The alcohol stops the bacterium. ${oxygen ? 'With the sugar gone, the yeast turns to the alcohol and burns that.' : 'Without oxygen, the alcohol just stays.'}`
+        ? `Fermenting, the yeast gulps sugar three times as fast as it could burn it, wasting most of the energy as alcohol. The alcohol stops the bacterium. ${!oxygen ? 'Without oxygen, the alcohol just stays.' : now.sugar < 1 ? 'With the sugar gone, the yeast turns to the alcohol and burns that.' : ''}`
         : `Burning its sugar fully, the yeast gets the most growth from each unit, but slowly, and the bacterium takes a share. By hour ${hour} ${winner === 'yeast' ? 'the yeast leads' : winner === 'bacteria' ? 'the bacterium has the most of the flask' : 'they have split the flask'}.`;
     if (sawRespire && ferment && hour >= 48) t.done();
   };
@@ -128,7 +128,7 @@ export const buddingStill = () => {
     ...at.slice(1).map((x) => svg('path', { d: `M${x - 56},${y + 4} h9 m-5,-5 l5,5 l-5,5`, stroke: INK.ink, 'stroke-width': 1.6, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })),
     span(at[0] - R, y + 36, at[0] + R, y + 36, INK.ink), LOOK.soft(at[0], y + 53, '0.005 mm', { anchor: 'middle' }),
     ...['a yeast cell', 'a bud swells', 'it pinches off', 'a scar is left'].map((t, i) => LOOK.ink(at[i], 22, t, { anchor: 'middle' })),
-    LOOK.soft(200, 162, 'One cell can bud 20 or so times: count the scars.', { anchor: 'middle' }),
+    LOOK.soft(200, 162, 'One cell can bud 20 or 30 times: count the scars.', { anchor: 'middle' }),
   );
   return { node: s.node };
 };

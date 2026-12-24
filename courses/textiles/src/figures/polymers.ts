@@ -35,19 +35,19 @@ const log = (x: number, y: number): SVGElement => svg('g', {},
 
 export function polymersStill(): { node: HTMLElement } {
   const { node, svg: s } = LOOK.still(W, H, LOOK.dusk);
-  const [X1, X2, X3] = [16, 137, 278];
+  const [X1, X2, X3] = [16, 137, 268];
   const col = (x: number, y: number, lines: string[]) => lines.map((l, i) => LOOK.pale(x, y + i * 14, l));
   s.append(LOOK.pale(X1, 22, 'starts from'), LOOK.pale(X2, 22, 'its chain'), LOOK.pale(X3, 22, 'becomes a thread'));
   const rows: [string, SVGElement[], string[], string[], string[], SVGElement[], string[]][] = [
     ['Cotton', [boll(52, 0)], ['a plant'], [CELL], ['cellulose, grown', 'by the plant'], [strand('M280,-11 C310,-17 338,-5 382,-11', 6, '#e6dcc2'), strand('M280,0 C312,-6 340,6 382,0', 6, '#e6dcc2'), strand('M280,11 C310,5 338,17 382,11', 6, '#e6dcc2')], ['already a fiber', 'in the boll']],
-    ['Rayon', [log(50, 0)], ['wood pulp'], [CELL], ['cellulose, the same', 'chain as cotton'], spinneret(284, 0), ['dissolved, then', 'pushed through', 'a spinneret']],
-    ['Nylon, polyester', [bead(28, -9, 8.2, A), bead(56, -13, 8.2, B), bead(42, 8, 8.2, B), bead(72, 5, 8.2, A), bead(22, 14, 8.2, A)], ['small molecules', 'made from oil'], [A, B], ['two building blocks,', 'taking turns'], spinneret(284, 0), ['melted, then', 'pushed through', 'a spinneret']],
+    ['Rayon', [log(50, 0)], ['wood pulp'], [CELL], ['cellulose, the same', 'chain as cotton'], spinneret(284, 0), ['dissolved, pushed', 'through a spinneret']],
+    ['Nylon, polyester', [bead(28, -9, 8.2, A), bead(56, -13, 8.2, B), bead(42, 8, 8.2, B), bead(72, 5, 8.2, A), bead(22, 14, 8.2, A)], ['small molecules', 'made from oil'], [A, B], ['two building blocks,', 'taking turns'], spinneret(284, 0), ['melted, pushed', 'through a spinneret']],
   ];
   rows.forEach(([name, from, start, kinds, what, thread, how], i) => {
     const y = 48 + i * 115;
     s.append(svg('line', { x1: X1, y1: y - 17, x2: 384, y2: y - 17, stroke: LOOK.color.pale, 'stroke-width': 0.8, opacity: 0.35 }), LOOK.cream(X1, y + 2, name, { as: 'title' }),
       svg('g', { transform: `translate(0 ${y + 32})` }, ...from, step('M94,0 h16', 114, 0, 0, LOOK.color.cream), ...chain(146, 0, kinds), step('M256,0 h12', 272, 0, 0, LOOK.color.cream), ...thread),
-      ...col(X1, y + 74, start), ...col(X2, y + 74, what), ...col(X3, y + (i ? 67 : 74), how));
+      ...col(X1, y + 74, start), ...col(X2, y + 74, what), ...col(X3, y + 74, how));
   });
   s.append(LOOK.pale(X1, H - 12, 'Each bead is one repeat unit; real chains have thousands.'));
   return { node };

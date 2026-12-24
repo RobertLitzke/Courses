@@ -82,7 +82,9 @@ export const fateFigure = figure(['lasting'], (ctx, t) => {
     // The year the line stands on, as one tall column with its three shares.
     const [cx, cw] = [280, 26];
     const part = (from: number, share: number, fill: string) => svg('rect', { x: cx, y: plot.Y(from + share), width: cw, height: Math.max(0, plot.Y(from) - plot.Y(from + share)), fill, stroke: COL.ink, 'stroke-width': 1 });
-    const named = (y: number, share: number, name: string, more: string, color: string) => [ink(314, y, `${Math.round(share * 100)}%`, { color }), soft(314, y + 14, name), ...(more ? [soft(314, y + 27, more)] : [])];
+    const named = (y: number, share: number, name: string, more: string, color: string) => [ink(320, y, `${Math.round(share * 100)}%`, { color }), soft(320, y + 14, name), ...(more ? [soft(320, y + 27, more)] : [])];
+    // From the middle of a share of the column to its number.
+    const lead = (from: number, share: number, y: number) => svg('path', { d: `M${cx + cw},${plot.Y(from + share / 2).toFixed(1)}L${cx + cw + 11},${y - 4}`, stroke: LOOK.color.soft, 'stroke-width': 1 });
     redraw(g,
       ink(46, 18, shown ? `${INPUTS[input].name}, year ${years}` : 'A kilogram of carbon'),
       ...plot.ground,
@@ -94,6 +96,7 @@ export const fateFigure = figure(['lasting'], (ctx, t) => {
       ...(shown ? [
         svg('path', { d: `M${plot.X(years)},${plot.Y(1)}V${plot.Y(0)}`, stroke: YOU, 'stroke-width': 2.6 }),
         part(0, now.mineral, C_MIN), part(now.mineral, now.fragments, C_FRAG), part(now.mineral + now.fragments, now.air, C_AIR),
+        lead(now.mineral + now.fragments, now.air, 44), lead(now.mineral, now.fragments, 102), lead(0, now.mineral, 160),
         ...named(44, now.air, 'breathed out', '', COL.ink), ...named(102, now.fragments, 'fragments', '', deep(C_FRAG)), ...named(160, now.mineral, 'bound to', 'minerals', C_MIN),
       ] : []),
       // Every input tried, side by side: what is bound in the same soil at the same year.
@@ -102,7 +105,7 @@ export const fateFigure = figure(['lasting'], (ctx, t) => {
         const y = 252 + i * 20;
         const v = fate(i, fine, years).mineral;
         return [svg('rect', { x: 96, y, width: 250, height: 12, fill: COL.ink, opacity: 0.08 }), (i === input && shown ? ink : soft)(12, y + 10, p.name),
-          ...(shown && tried.has(i) ? [svg('rect', { x: 96, y, width: (250 * Math.min(0.25, v)) / 0.25, height: 12, fill: C_MIN, opacity: i === input ? 1 : 0.55 }), ink(388, y + 10, `${(v * 100).toFixed(0)}%`, { anchor: 'end' })] : [soft(388, y + 10, 'not tried', { anchor: 'end' })])];
+          ...(shown && tried.has(i) ? [svg('rect', { x: 96, y, width: (250 * Math.min(0.25, v)) / 0.25, height: 12, fill: C_MIN, opacity: i === input ? 1 : 0.55 }), ink(388, y + 10, `${(v * 100).toFixed(0)}%`, { anchor: 'end' })] : [soft(102, y + 10, 'not tried')])];
       }),
     );
     if (!shown) return;

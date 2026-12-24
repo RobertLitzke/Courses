@@ -60,7 +60,7 @@ export const slabFigure = figure(['close'], (ctx, t) => {
       words(KM_X(0) + 5, y + 17, 'trench', { as: 'note' }),
       words(12, SEA_Y - 5, 'sea', { as: 'note' }),
       words(Math.min(392, Math.max(ax, 150)), y - 8, 'volcanoes', { anchor: ax > 340 ? 'end' : 'middle' }),
-      Math.abs(ax - KM_X(arcAt(FIRST))) > 62 ? words(KM_X(arcAt(FIRST)), SEA_Y - 32, `at ${FIRST}°`, { anchor: 'middle', as: 'note' }) : null,
+      Math.abs(ax - KM_X(arcAt(FIRST))) > 62 ? words(KM_X(arcAt(FIRST)) + 13, SEA_Y - 14, `at ${FIRST}°`, { as: 'note' }) : null,
       words(392, SEA_Y + 17, 'continent', { anchor: 'end' }),
       words(392, SEA_Y + 42, 'stiff mantle', { anchor: 'end', as: 'note' }),
       words(8, SEA_Y + 44, 'ocean plate'),

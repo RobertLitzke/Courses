@@ -104,7 +104,7 @@ export const coastFigure = figure(['spread'], (ctx, t) => {
       ...key(188, 280, [{ text: 'kelp: a longer bar, more of it', color: COL.plant, as: 'patch' }]),
     );
     const reached = now.filter((n) => n >= 20).length;
-    f.readout.textContent = `${Math.round(year)}: about ${Math.round(total).toLocaleString('en-US')} otters, settled along ${reached} of ${STRETCHES} stretches of coast. ${reached ? 'Where they live, urchins are few and kelp grows thick; elsewhere urchins still graze it short.' : 'Too few yet to change anything.'}`;
+    f.readout.textContent = `${Math.round(year)}: about ${Math.round(total).toLocaleString('en-US')} otters, settled along ${reached} of ${STRETCHES} stretches of coast. ${reached ? `Where they live, urchins are few and kelp grows thick${reached < STRETCHES ? '; elsewhere urchins still graze it short' : ''}.` : 'Too few yet to change anything.'}`;
     if (year >= 2015) t.done();
   };
   const ys = slider('Year', FIRST, LAST, 1, FIRST, (v) => String(v), (v) => { year = v; paint(); }, 'model');

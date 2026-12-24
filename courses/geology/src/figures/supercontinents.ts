@@ -411,8 +411,11 @@ export const supercontinentsFigure = figure(['played'], (ctx, t) => {
       const cap = (lat: number, pole: 90 | -90) => {
         let d = '';
         for (let lon = -180; lon <= 180; lon += 10) d += `${d ? 'L' : 'M'}${view.ll(lon, lat).map((n) => n.toFixed(1)).join(',')}`;
-        d += `L${view.ll(180, pole).join(',')}L${view.ll(-180, pole).join(',')}Z`;
-        return d;
+        // Up one curved edge of the map to the pole and down the other.
+        const edge = Array.from({ length: 9 }, (_, k) => lat + ((pole - lat) * (k + 1)) / 9);
+        for (const l of edge) d += `L${view.ll(180, l).join(',')}`;
+        for (const l of edge.reverse()) d += `L${view.ll(-180, l).join(',')}`;
+        return `${d}Z`;
       };
       const iceParts: SVGElement[] = [];
       for (const i of ice) {

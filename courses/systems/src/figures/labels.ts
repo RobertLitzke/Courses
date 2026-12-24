@@ -121,7 +121,7 @@ export const FIGS = {
           at += v;
         }
         const inside = X(at) > 340;
-        more.push(LOOK.ink(X(at) + (inside ? -6 : 6), y + 13.5, pc(at), { anchor: inside ? 'end' : 'start', color: inside ? '#ffffff' : TONE.ink }));
+        more.push(LOOK.ink(X(at) + (inside ? -6 : 4), y + 13.5, pc(at), { anchor: inside ? 'end' : 'start', color: inside ? '#ffffff' : TONE.ink }));
       };
       // The error the team measures, and the true one, split by where it comes from.
       row(199, 'Measured error', [[r.measuredErr, o.audit ? 'answer' : 'soft']]);
@@ -131,11 +131,11 @@ export const FIGS = {
       f.readout.textContent = [
         `${count(r.costPer1000)} labeller-minutes per 1,000 labels: about ${count(r.perDay)} labels a day from 300 labellers.`,
         o.audit ? `The audit measures ${pc(r.measuredErr)} wrong, which is the true figure.` : `Gold questions report ${pc(r.measuredErr)} wrong; the true figure is ${pc(r.trueErr)}.`,
-        r.fromAmbiguity > r.fromLabelers ? 'Most errors are agreed on: labellers share one wrong reading of the guideline.' : r.fromModel > r.fromLabelers ? 'Most errors are the model\'s own labels, accepted without anyone looking.' : 'Most errors are individual slips, which overlap and adjudication can catch.',
+        r.fromAmbiguity > r.fromLabelers ? 'The largest share is agreed on: labellers share one wrong reading of the guideline.' : r.fromModel > r.fromLabelers ? 'The largest share is the model\'s own labels, accepted without anyone looking.' : 'The largest share is individual slips, which overlap and adjudication can catch.',
       ].join(' ');
       if (moved && o.audit && r.trueErr <= 0.03 && r.perDay >= 33_000) t.done();
     };
-    const overlap = named(pick(['1', '2', '3'], 0, (i) => { o.overlap = (i + 1) as 1 | 2 | 3; moved = true; paint(); }), 'Labelers per item:');
+    const overlap = named(pick(['1', '2', '3'], 0, (i) => { o.overlap = (i + 1) as 1 | 2 | 3; moved = true; paint(); }), 'Labellers per item:');
     const skip = slider('Model label skips people above', { min: 0.8, max: 1, step: 0.01, value: o.skipAbove, show: (v) => (v >= 1 ? 'never' : `${Math.round(v * 100)}% confidence`), onInput: (v) => { o.skipAbove = v; moved = true; paint(); }, color: 'model' });
     const amb = slider('Hard items the guideline leaves unclear', { min: 0, max: 0.6, step: 0.05, value: o.ambiguity, show: (v) => `${Math.round(v * 100)}%`, onInput: (v) => { o.ambiguity = v; moved = true; paint(); }, color: 'error' });
     const audit = named(pick(['Gold questions only', 'Gold and a random audit'], 0, (i) => { o.audit = i === 1; moved = true; paint(); }), 'Measure by:');

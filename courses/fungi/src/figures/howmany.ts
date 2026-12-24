@@ -10,7 +10,7 @@ import { INK, LOOK, stipple } from './look';
 const W = 400;
 
 /** Kinds of fungi named so far, roughly. */
-export const NAMED = 155_000;
+export const NAMED = 150_000;
 /** Kinds of vascular plants known, roughly. */
 export const PLANTS = 380_000;
 /** The range of the 2017 estimate by Hawksworth and Lücking. */
@@ -57,10 +57,10 @@ export const howManyFigure = figure(['estimate'], (_ctx, t) => {
     );
     if (!open()) return;
     f.readout.textContent = ratio <= 2
-      ? 'Even at two fungi for every plant, most fungi would still be unnamed.'
+      ? `Even at ${ratio === 1 ? 'one fungus' : `${ratio} fungi`} for every plant, most fungi would still be unnamed.`
       : ratio >= 9
         ? `Some estimates from soil DNA point to ratios this high, giving ${big(Math.round(est / 100000) * 100000)} kinds or more.`
-        : 'Britain has about six kinds of fungi for every kind of plant. Applied to the world, that gives over two million, nearly all still without a name.';
+        : 'Britain has about six kinds of fungi for every kind of plant. Applied to all the plants known today, that gives over two million, nearly all still without a name.';
     if (rate >= 6000) t.done();
   };
   const rs = slider('Kinds of fungi for each kind of plant', 1, 12, 0.5, ratio, (v) => `${v}`, (v) => { ratio = v; paint(); }, 'hypha');

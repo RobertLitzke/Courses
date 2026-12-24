@@ -174,3 +174,17 @@ describe('helpers', () => {
     expect(top).toBeGreaterThan(tail * 20);
   });
 });
+
+describe('cache-aside', () => {
+  it('asks the cache for every request, and the store only on a miss', () => {
+    const s = new System({
+      parts: [client(), { id: 'web', kind: 'server', x: 0, y: 0, servers: 8, policy: { type: 'aside', hit: 0.8 } }, { id: 'cache', kind: 'cache', x: 0, y: 0, servers: 8 }, { id: 'db', kind: 'db', x: 0, y: 0, servers: 8 }],
+      links: [{ from: 'c', to: 'web' }, { from: 'web', to: 'cache' }, { from: 'web', to: 'db' }],
+      seed: 5,
+    });
+    s.run(20_000);
+    expect(s.part('db').served / s.part('cache').served).toBeCloseTo(0.2, 1);
+    expect(s.stats(2000).errors).toBe(0);
+    expect(s.stats(2000).goodput).toBeGreaterThan(80);
+  });
+});

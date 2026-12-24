@@ -60,7 +60,9 @@ export const shutterFigure = figure<PhotoOptions>(['freeze', 'see-shake'], (_ctx
       soft(x0 - 8, y + 12, name, { anchor: 'end', color: word }),
       svg('rect', { x: x0, y, width: w, height: 15, fill: '#ffffff', opacity: 0.45 }),
       svg('rect', { x: x0, y, width: Math.max(2, x(v) - x0), height: 15, rx: 1.5, fill: color, opacity: blurry(v) ? 1 : 0.45 }),
-      x(v) > 250 ? ink(x(v) - 6, y + 12, amount(v), { anchor: 'end', color: '#ffffff' }) : ink(Math.max(x0, x(v)) + 6, y + 12, amount(v), { color: word }),
+      // Inside a long bar, else after it, and never across the line where a smear starts to show.
+      x(v) > x(SHOWS) + 50 ? ink(x(v) - 6, y + 12, amount(v), { anchor: 'end', color: '#ffffff' })
+        : ink((x(v) > x(SHOWS) - 48 ? Math.max(x(SHOWS), x(v)) : Math.max(x0, x(v))) + 6, y + 12, amount(v), { color: word }),
     ];
     const amount = (v: number) => `${v < 0.0001 ? 'under 0.01' : (v * 100).toFixed(v < 0.001 ? 2 : 1)}%`;
     redraw(

@@ -173,8 +173,11 @@ export const furnaceFigure = figure(['crystals'], (_ctx, t) => {
       shot.style.display = rock.photo ? '' : 'none';
     }
     name.textContent = `${rock.name}: ${rock.says}.`;
+    // The rock and its name are the answer, so until the guess the close-up is the hot melt.
+    row.style.display = open ? 'flex' : 'none';
     const X = (v: number) => 14 + (v / 13.5) * 372;
     redraw(g,
+      ...(open ? [] : [svg('rect', { width: TW, height: VIEW, fill: '#c9502a' }), LOOK.cream(TW / 2, VIEW / 2 + 4, 'melted basalt, still glowing', { anchor: 'middle' })]),
       svg('rect', { x: 268, y: VIEW - 30, width: 122, height: 22, rx: 4, fill: '#171b30', opacity: 0.82 }),
       line(276, VIEW - 19, 326, VIEW - 19, LOOK.color.cream, 2.4), LOOK.cream(334, VIEW - 15, '2.5 mm'),
       LOOK.ink(14, 193, 'time it takes to cool, each step ten times longer'),

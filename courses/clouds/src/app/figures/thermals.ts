@@ -111,7 +111,7 @@ export const thermalsFigure = figure(['clouds'], (ctx, t) => {
   const live = svg('g');
   art.svg.append(live, ...FIELDS.map((d) => words(Math.max(34, Math.min(362, d.x + d.w / 2)), H - 24, d.name, { anchor: 'middle', color: 'hot' in d ? NIGHT.parcel : INK.cream })),
     words(12, H - 7, 'orange: ground that warms fast', { as: 'note', color: NIGHT.parcel }));
-  const formed = () => clouds.filter((c) => c.size > 0.35).length;
+  const formed = () => clouds.filter((c) => c.size > 0.2).length;
   const say = () => {
     const n = formed();
     f.readout.textContent = sun < 0.15

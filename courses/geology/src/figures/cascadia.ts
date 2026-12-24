@@ -44,9 +44,11 @@ export const blastFigure = figure(['blasted'], (ctx, t) => {
     const front = sec === null ? null : frontAt(sec, BURST);
     const press = Math.round(24.5 * ROOF * (1 - uncovered(sec ?? 0)));
     const burst = share >= FRAGMENTS;
+    // Some melt is always left between the bubbles, so it never reads 100.
+    const percent = Math.min(99, Math.round(share * 100));
     const [bx, by] = [240, before(240, grow)];
     redraw(g,
-      words(14, 36, `${Math.round(share * 100)}%`, { as: 'figure', color: burst ? '#ffc2a0' : undefined }),
+      words(14, 36, `${percent}%`, { as: 'figure', color: burst ? '#ffc2a0' : undefined }),
       words(15, 55, 'of the magma is gas'),
       words(15, 73, burst ? 'past 75%: it bursts into ash' : 'at 75% it bursts into ash', { as: 'note' }),
       words(386, 26, sec === null ? `day ${Math.round(at)}` : 'May 18, 8:32 a.m.', { anchor: 'end' }),
@@ -68,8 +70,8 @@ export const blastFigure = figure(['blasted'], (ctx, t) => {
       : sec < SLIP
         ? 'May 18, 8:32 a.m.: an earthquake shakes the bulge loose. Play on through the next minute.'
         : !burst
-          ? 'The whole north flank slides away, the largest landslide ever recorded. With less rock on the magma, the pressure in it drops and its gas swells.'
-          : `The largest landslide ever recorded has taken the rock off the magma. The pressure fell almost at once, the gas swelled to ${Math.round(share * 100)}% of the volume, and the magma blasted out sideways through the gap, flattening forest over 600 km².`;
+          ? 'The whole north flank slides away, the largest landslide on land ever recorded. With less rock on the magma, the pressure in it drops and its gas swells.'
+          : `The largest landslide on land ever recorded has taken the rock off the magma. The pressure fell almost at once, the gas swelled to ${percent}% of the volume, and the magma blasted out sideways through the gap, flattening forest over 600 km².`;
     if (at >= END && t.goal === 'blasted') t.done();
   };
   const motion = stir(art.node, ctx, (dt) => { run += dt; art.flow(); }, 3);

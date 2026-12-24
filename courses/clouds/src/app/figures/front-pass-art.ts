@@ -60,7 +60,7 @@ export function paintStorm(c: Ctx): void {
   sweep(c, [...under].reverse(), true);
   c.closePath();
   c.save();
-  c.fillStyle = ramp(c, at(-25), 0, at(0), 0, [[0, fade('#fff6ea', 0.35)], [0.16, fade('#f6e9ee', 0.8)], [0.42, '#e2d2e4'], [0.5, '#bfa9d0'], [0.74, '#9d87bc'], [0.8, '#7a66a0'], [1, '#5f4d8c']]);
+  c.fillStyle = ramp(c, at(-25), 0, at(0), 0, [[0, fade('#fff6ea', 0.35)], [0.12, fade('#f6e9ee', 0.8)], [0.26, '#e2d2e4'], [0.33, '#bfa9d0'], [0.56, '#9d87bc'], [0.63, '#7a66a0'], [1, '#5f4d8c']]);
   c.fill();
   c.clip();
   // Light along its top, and broad strokes through it.
@@ -86,7 +86,7 @@ export function paintStorm(c: Ctx): void {
       c.stroke();
     }
   };
-  for (let h = -6; h <= -0.2; h += 0.75) drop(at(h), up(stormSky(Math.min(h, -0.1)).baseM) + 2, 5, 1.2, 0.75);
+  for (let h = -9.9; h <= -0.2; h += 0.75) drop(at(h), up(stormSky(Math.min(h, -0.1)).baseM) + 2, 5, 1.2, 0.75);
 
   // Cirrus: hooks of falling ice, high ahead of everything.
   for (let h = -36.5; h < -23; h += 1.55) {

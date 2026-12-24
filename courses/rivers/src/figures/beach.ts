@@ -315,7 +315,7 @@ export const coastFigure = figure(['downdrift'], (ctx, t) => {
     redraw(marks,
       svg('path', { d: COAST_LINES ||= contours(COAST.nx, COAST.ny, coastBed, [0.6, 1.0], v.xy), fill: 'none', stroke: INK.ink, 'stroke-width': 0.8, opacity: 0.25 }),
       svg('path', { d: `M${first.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('L')}`, fill: 'none', stroke: INK.ink, 'stroke-width': 1.2, 'stroke-dasharray': '5 4', opacity: 0.75 }),
-      ...[0, 1, 2, 3].map((n) => crest((from === 'west' ? 96 : 304) + n * 20 * tx, v.h - 26 + n * 20 * ty)),
+      ...[0, 1, 2, 3].map((n) => crest((from === 'west' ? 96 : 304) + n * 20 * tx, v.h - 36 + n * 20 * ty)),
       ink(from === 'west' ? 10 : v.w - 10, v.h - 9, `waves from the ${from}`, { anchor: from === 'west' ? 'start' : 'end', ...white }),
       ...(open ? [arrow(v.w / 2 - dir * 62, sy, v.w / 2 + dir * 62, sy, '#ffffff', 6), arrow(v.w / 2 - dir * 60, sy, v.w / 2 + dir * 60, sy, COL.flow, 3.6), ink(v.w / 2, sy + 20, 'drift', { anchor: 'middle', ...white })] : []),
       ink(v.w / 2, 26, 'feeder bluffs', { as: 'title', anchor: 'middle', edge: plate }),

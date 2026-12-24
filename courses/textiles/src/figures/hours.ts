@@ -36,7 +36,7 @@ const W = 400;
 const [X0, X1] = [16, 384];
 /** The lower scale runs from 0.1 hour (6 minutes) to 100,000 hours. */
 const tens = (h: number) => 24 + ((Math.log10(Math.max(h, 0.1)) + 1) / 6) * 346;
-const fmt = (h: number) => (h < 1 ? `${Math.round(h * 60)} min` : `${(h < 10 ? Math.round(h * 100) / 100 : Math.round(h)).toLocaleString('en-US')} h`);
+const fmt = (h: number) => (h < 1 ? `${h * 60 < 10 ? Math.round(h * 600) / 10 : Math.round(h * 60)} min` : `${(h < 10 ? Math.round(h * 100) / 100 : Math.round(h)).toLocaleString('en-US')} h`);
 const share = (k: number) => (k < 0.01 ? 'under 1%' : `${Math.round(k * 100)}%`);
 
 export function hoursStill(_ctx: unknown, _goal?: string, options?: Options): { node: HTMLElement } {

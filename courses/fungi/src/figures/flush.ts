@@ -77,8 +77,7 @@ function ground(): SVGElement[] {
     LOOK.ink(12, 124, 'Air temperature'),
     LOOK.soft(X0 - 5, Yt(20) + 5, '20°', { anchor: 'end' }), LOOK.soft(X0 - 5, AIR[1] + 4, '0°C', { anchor: 'end' }),
     svg('rect', { x: X0, y: Yt(WARM), width: X1 - X0, height: Yt(COLD) - Yt(WARM), fill: fade(COL.cap, 0.13) }),
-    LOOK.soft(X1 - 4, Yt(WARM) + 13, `warm enough: ${COLD} to ${WARM} °C`, { anchor: 'end' }),
-        // The forest floor, with the mycelium in it all year.
+    // The forest floor, with the mycelium in it all year.
     svg('path', { d: `M0,${FLOOR} H400 V${H} H0 Z`, fill: fade(COL.soil, 0.3) }),
     stipple([0, FLOOR, 400, H - FLOOR], (_, y) => 0.5 - (y - FLOOR) / 70, COL.wood, { seed: 9, opacity: 0.55, size: 1.2 }),
     line(0, FLOOR, 400, FLOOR, COL.wood, 1.5),
@@ -133,6 +132,8 @@ export const flushFigure = figure(['season'], (_ctx, t) => {
       }
       parts.push(LOOK.ink(12, 214, `Mushrooms up: ${days(season)}`, { color: BROWN, edge: LOOK.paper[1] }));
     } else parts.push(LOOK.ink(12, 214, 'Mushrooms up', { color: BROWN }), LOOK.soft(X(first) + 8, 246, 'when do they come up?'));
+    // Under the falling line, where the frost never comes; its edge parts the rain's line behind it.
+    parts.push(LOOK.soft(X0 + 5, Yt(COLD) - 4, `warm enough: ${COLD} to ${WARM} °C`, { edge: '#ecd5c8' }));
     parts.push(LOOK.soft(X0 + 5, Yw(WET) - 5, 'wet enough', { color: '#2f678b', edge: LOOK.paper[0] }));
     redraw(g, ...parts);
     if (!open()) return;

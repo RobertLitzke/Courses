@@ -95,7 +95,7 @@ export const mountainFigure = figure(['shift'], (_ctx, t) => {
     const shift = (warming / LAPSE) * 1000;
     f.readout.textContent = warming === 0
       ? `Today each zone ends where the mean temperature (left) falls past its limit, about ${LAPSE} °C colder for every kilometer up.`
-      : `${warming > 0 ? 'Warmer' : 'Cooler'} by ${Math.abs(warming)} °C: every zone moves ${Math.round(Math.abs(shift) / 10) * 10} m ${warming > 0 ? 'up' : 'down'}. ${warming > 0 ? (lastThen.to <= lastThen.from ? 'The highest plants have run out of mountain.' : `The highest plants have ${Math.round((coneArea(lastThen.from, lastThen.to) / coneArea(lastNow.from, lastNow.to)) * 100)}% of the ground they had: the cone narrows toward the top.`) : 'The zones have more room as they spread down the wider slopes.'}`;
+      : `${warming > 0 ? 'Warmer' : 'Cooler'} by ${Math.abs(warming)} °C: every zone moves ${(Math.round(Math.abs(shift) / 10) * 10).toLocaleString('en-US')} m ${warming > 0 ? 'up' : 'down'}. ${warming > 0 ? (lastThen.to <= lastThen.from ? 'The highest plants have run out of mountain.' : `The highest plants have ${Math.round((coneArea(lastThen.from, lastThen.to) / coneArea(lastNow.from, lastNow.to)) * 100)}% of the ground they had: the cone narrows toward the top.`) : 'The zones have more room as they spread down the wider slopes.'}`;
     if (warming >= 3) t.done();
   };
   const s = slider('Climate', -3, 6, 0.5, 0, signed, (v) => { warming = v; paint(); }, 'heat');
@@ -161,7 +161,7 @@ export const biomesFigure = figure(['three'], (_ctx, t) => {
   const { ink, soft } = LOOK;
   const a = chart({ x: 36, y: 28, w: 352, h: 216, across: { from: -15, to: 30, marks: [-10, 0, 10, 20].map((v): [number, string] => [v, `${v < 0 ? '−' : ''}${Math.abs(v)}°`]), name: 'mean yearly temperature, °C' }, up: { from: 0, to: 420, marks: [0, 100, 200, 300, 400], name: 'Rain and snow, cm a year' } });
   // Hotter places can be wetter: past this no climate on Earth has the rain.
-  const most = (temp: number) => 40 + (temp + 15) * 11;
+  const most = (temp: number) => 40 + (temp + 15) * 13.5;
   const land = BIOMES.map((b, k) => {
     let d = '';
     for (let temp = -15; temp < 30; temp += 1) {
@@ -185,7 +185,8 @@ export const biomesFigure = figure(['three'], (_ctx, t) => {
     const b = biome(place.temp, place.rain);
     seen.add(b);
     land.forEach((n, k) => n.setAttribute('opacity', k === b ? '1' : '0.5'));
-    const right = place.temp > 15;
+    // The name goes to the side with no other place's dot under it.
+    const right = place.temp > 15 || PLACES.some((p) => p.temp > place.temp && p.temp < place.temp + 8 && Math.abs(p.rain - place.rain - 14) < 20);
     redraw(g,
       ...NAMES_AT.filter(([temp, rain, words]) => !(Math.abs(a.Y(rain) + 4 - (a.Y(place.rain) - 7)) < 13 && Math.abs(a.X(temp) - a.X(place.temp) - (right ? -1 : 1) * (13 + place.name.length * 3.5)) < (words.length + place.name.length) * 3.5)).map(([temp, rain, words, light]) => (light ? LOOK.cream : ink)(a.X(temp), a.Y(rain) + 4, words, { anchor: 'middle', edge: light ? '#2f5f3c' : 'none' })),
       ...PLACES.map((p) => spot(a.X(p.temp), a.Y(p.rain), 3.4, COL.data, { stroke: LOOK.paper[0], 'stroke-width': 1 })),

@@ -170,7 +170,7 @@ export const knopFigure = figure(['mobile'], (_ctx, t) => {
       ...stem([[cx, base], [cx + 1, base - h * 0.5], [cx, base - h + 6]], 5, 3, missing === 'Ca' ? '#9a8a4c' : COL.leaf, 0.75),
       ...leaves,
       ...leaf(cx, base - h + 12, missing === 'Ca' ? 9 : 20, missing === 'Ca' ? 5 : 9, -90, { color: sign(missing, 0).fill, alpha: 0.75 }),
-      (where === 'young' ? ink : soft)(cx + 50, base - h + 5, missing === 'Ca' ? 'dead tip' : 'youngest', where === 'young' ? { color: deep(COL.bad) } : {}),
+      (where === 'young' ? ink : soft)(...(h < full ? [cx - 16, base - h + 5] as const : [cx + 50, base - h + 5] as const), missing === 'Ca' ? 'dead tip' : 'youngest', { ...(where === 'young' ? { color: deep(COL.bad) } : {}), ...(h < full ? { anchor: 'end' as const } : {}) }),
       (where === 'old' ? ink : soft)(166, base - 4, 'oldest', where === 'old' ? { color: deep(COL.bad) } : {}),
       words(224, 60, SIGNS[missing].name, { as: 'title', color: INK, edge: 'none' }), ...lines(224, 80, broken(SIGNS[missing].says, 25), soft),
       ...lines(224, 236, ['Grown in water with every', 'mineral but one, as Sachs', 'and Knop did around 1860.', 'A sketch of the signs.'], soft),

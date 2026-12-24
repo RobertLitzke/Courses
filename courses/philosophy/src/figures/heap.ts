@@ -110,9 +110,10 @@ export const heapFigure = figure(['borderline'], (_ctx, t) => {
           ...clear(col), at, LOOK.ink(centre, top + 16, 'borderline', { anchor: 'middle', color: col, edge: LOOK.paper[0] }),
           spot(inside ? (top + floor) / 2 + 8 : a.Y(n < LOW ? 0 : 1), !inside));
       } else {
-        // One line, in a place nobody can know, so the chart covers the place.
+        // One line, in a place nobody can know, so the chart covers the place. The reader's
+        // count is only a tick at its foot there, or it would pass for the sharp line.
         parts.push(...clear(col), svg('rect', { x: left, y: top, width: right - left, height: floor - top, fill: GLAZE }),
-          svg('path', { d: `M${a.X(n)},${top - 3} V${floor}`, stroke: inside ? COL.you : LOOK.deep(COL.you), 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }),
+          svg('path', { d: `M${a.X(n)},${inside ? floor - 11 : top - 3} V${floor}`, stroke: inside ? COL.you : LOOK.deep(COL.you), 'stroke-width': inside ? 3 : 1.6, 'stroke-dasharray': inside ? 'none' : '4 3' }),
           ...['one sharp', 'line is in', 'here'].map((w, i) => LOOK.cream(centre, top + 24 + i * 16, w, { anchor: 'middle', color: LOOK.lit(COL[theory!]), edge: GLAZE })),
           ...(inside ? [] : [spot(a.Y(n < LOW ? 0 : 1), true)]));
       }

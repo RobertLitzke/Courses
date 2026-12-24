@@ -88,7 +88,7 @@ export const batteryTimeFigure = figure(['hours'], (_ctx, t) => {
       LOOK.soft(170, 52, `draws ${amps(w / 12)} at 12 V`));
     row.replaceChildren(...LOADS.map((l, k) => el('button.chip', { type: 'button', className: k === load ? 'chip on' : 'chip', disabled: !revealed, onclick: () => { load = k; paint(); } }, l.name)));
     f.readout.textContent = !revealed
-      ? 'The battery is labelled 12 V and 7 Ah. How long will it run the 20 W pump?'
+      ? 'The battery is labeled 12 V and 7 Ah. How long will it run the 20 W pump?'
       : `${q.reply()} 12 V x 7 Ah is 84 watt-hours of stored energy. A ${w} W load runs for 84 / ${w} = ${hours.toFixed(1)} hours. Watts measure the rate of energy use, while watt-hours measure the total energy stored.`;
   };
   const q = guess({
@@ -117,8 +117,8 @@ export const batteryTimeFigure = figure(['hours'], (_ctx, t) => {
 const GAUGES = [0.5, 1.5, 2.5, 4, 6, 10];
 /** Copper's resistance, ohms for a metre of 1 mm². */
 const COPPER = 0.0172;
-/** Cost a metre of twin cable, by cross-section, roughly, for the stars. */
-const COST: Record<number, number> = { 0.5: 0.4, 1.5: 0.9, 2.5: 1.4, 4: 2.2, 6: 3.2, 10: 5.5 };
+/** Cost in dollars of a meter of twin cable, by cross-section, roughly, for the stars. */
+const COST: Record<number, number> = { 0.5: 0.5, 1.5: 1.1, 2.5: 1.75, 4: 2.75, 6: 4, 10: 6.9 };
 
 export const longWireFigure = figure(['pump'], (ctx, t) => {
   const f = LOOK.frame(400, 246, 4);
@@ -193,7 +193,7 @@ export const longWireFigure = figure(['pump'], (ctx, t) => {
       done = true;
       earned.replaceChildren(stars([
         { text: 'The pump gets within 3% of the battery voltage', got: true },
-        { text: `The cable costs under £40 (this one about £${Math.round(COST[gauge] * 20)})`, got: COST[gauge] * 20 < 40 },
+        { text: `The cable costs under $50 (this one about $${Math.round(COST[gauge] * 20)})`, got: COST[gauge] * 20 < 50 },
         { text: 'Under 2 W lost in the cable', got: lost < 2 },
       ]));
       t.done();

@@ -273,7 +273,7 @@ export const gameFigure = figure(['escape'], (ctx, t) => {
     }
     clock.now += dt;
     d -= SPEED * SLOW * dt;
-    // Sound is drawn far slower than it flies: a ring takes about two seconds to cross.
+    // Sound is drawn far slower than it flies: a ring takes about a second to cross.
     if (clock.now >= clock.nextRing) {
       rings.push({ from: d, born: clock.now });
       clock.nextRing = clock.now + (d > bat().finds ? 0.8 : d > 2 ? 0.42 : 0.2);

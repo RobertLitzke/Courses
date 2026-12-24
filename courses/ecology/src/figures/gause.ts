@@ -89,7 +89,7 @@ export const tubeFigure = figure(['coexist'], (ctx, t) => {
       : bShare < 0.05 && day > 15
         ? `Day ${Math.round(day)}: kind B is gone${p.swings ? ', swings or no swings' : ''}. With this much overlap, every cell of A takes food B would have eaten, and A is the better at it.`
         : day >= DAYS - 1 && bShare > 0.2
-          ? `Both kinds are still here after ${DAYS} days, at steady numbers: each crowds its own kind more than the other, so neither can push the other out.`
+          ? `Both kinds are still here after ${DAYS} days${p.swings ? '' : ', at steady numbers'}: each crowds its own kind more than the other, so neither can push the other out.`
           : `Day ${Math.round(day)}: ${Math.round(now[0])} of A, ${Math.round(now[1])} of B in a drop.`;
     if (day >= 30 && p.overlap <= 0.7 && bShare > 0.2) t.done();
   };

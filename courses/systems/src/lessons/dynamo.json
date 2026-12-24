@@ -129,7 +129,7 @@
         {
           "type": "diagram",
           "id": "dynamo-merkle",
-          "caption": "Two replicas' Merkle trees for the same key range, cut into eight smaller ranges at the leaves. One leaf range holds a newer cart on replica B, so every hash on the path from that leaf to the root differs. Comparing from the root down finds it without touching the six ranges that agree."
+          "caption": "Two replicas' Merkle trees for the same key range, cut into eight smaller ranges at the leaves. One leaf range holds a newer cart on replica B, so every hash on the path from that leaf to the root differs. Comparing from the root down finds it without touching six of the seven ranges that agree."
         },
         {
           "type": "text",

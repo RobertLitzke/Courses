@@ -138,7 +138,8 @@ export const flatFigure = figure(['ruled-out'], (_ctx, t) => {
       ...(seen
         ? [sunHalo(gx(0), sunY, 8), svg('circle', { cx: gx(0), cy: sunY, r: 8, fill: COL.sun, stroke: INKS.ink, 'stroke-width': 0.8 }), LOOK.ink(gx(0) + 20, sunY - 4, `Sun, ${big(h)} km up`, { edge: LOOK.paper[0] })]
         : [tip(gx(0), 38, -90, COL.sun, 9), LOOK.ink(gx(0) + 14, 50, `Sun, ${big(h)} km up`, { edge: LOOK.paper[0] }), LOOK.soft(gx(0) + 14, 65, 'off the top', { edge: LOOK.paper[0] })]),
-      LOOK.soft(third > 1500 ? gx(third) : gx(third) + 14, third > 1500 ? gy + 20 : gy + 20, 'third stick', { anchor: third > 1500 ? 'middle' : 'start', color: rose }),
+      // Until it is moved, the third stick stands at Alexandria, which the question is about.
+      third <= APART + 100 ? LOOK.soft(gx(APART) + 14, gy + 20, 'Alexandria') : LOOK.soft(third > 1500 ? gx(third) : gx(third) + 14, gy + 20, 'third stick', { anchor: third > 1500 ? 'middle' : 'start', color: rose }),
       svg('g', { 'clip-path': 'url(#flat-chart)' }, c.curve(kms.map((km) => [km, measured(km)]), INKS.ink), c.curve(kms.map((km) => [km, flatAngle(km, h)]), rose, 2.4, '6 4')),
       line(c.X(third), c.Y(measured(third)), c.X(third), c.Y(Math.min(45, flatAngle(third, h))), rose, 1.8),
       c.dot(APART, ALEX_ANGLE, INKS.ink), c.dot(third, measured(third), INKS.ink),

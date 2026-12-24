@@ -18,9 +18,9 @@ const peaks = (hs: readonly number[]) => (l: number) => {
   const base = 1000 * Math.min(1, l / 60);
   return hs.reduce((sum, h, i) => sum + h * Math.exp(-(((l - centers[i]) / 115) ** 2)), base * Math.exp(-l / 900));
 };
-/** Heights in the afterglow's units (microkelvin squared), rounded: with dark matter, as measured; and as McGaugh worked out in 1999 for ordinary matter alone. */
+/** Heights in the afterglow's units (microkelvin squared), rounded: with dark matter, as measured; and as McGaugh worked out in 1999 for ordinary matter alone, the first peak 2.4 times the second and the second 1.9 times the third. */
 const WITH_DARK = peaks([4800, 1900, 2000, 1000]);
-const NO_DARK = peaks([4900, 1300, 700, 250]);
+const NO_DARK = peaks([4900, 1750, 800, 250]);
 
 // What the reader should see: the two predictions agree about the second peak
 // and part at the third, and the measured dots follow the one with dark matter.

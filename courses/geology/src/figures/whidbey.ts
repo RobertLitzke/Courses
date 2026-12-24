@@ -19,6 +19,9 @@ const W = 400;
 
 // ---- W1: the bluff builder -------------------------------------------------------------------
 
+/** Heights of the layers in the painting: the bluff-figure px, a little larger. */
+const TALL = 1.12;
+
 interface Layer { name: string; from: number; to: number; px: number; fill: string; ink: string }
 /** The bluff at Ebey's Landing from the beach up, with when each layer was laid down (thousand years ago). Simplified. */
 export const BLUFF_LAYERS: readonly Layer[] = [
@@ -35,7 +38,7 @@ export function worldSea(ka: number): number {
 }
 /** How far the land at Whidbey was pressed down by the ice, metres (rough). */
 export function pressedDown(ka: number): number {
-  const pts: [number, number][] = [[125, 0], [82, 0], [72, -150], [62, -150], [55, 0], [19, 0], [17.8, -40], [17.5, -250], [16.2, -250], [15.2, -230], [13.5, -60], [11, 0], [0, 0]];
+  const pts: [number, number][] = [[125, 0], [82, 0], [72, -110], [62, -110], [55, 0], [19, 0], [17.8, -40], [17.5, -250], [16.2, -250], [15.2, -230], [13.5, -60], [11, 0], [0, 0]];
   return interp(pts, ka);
 }
 function interp(pts: readonly [number, number][], ka: number): number {
@@ -48,13 +51,12 @@ function interp(pts: readonly [number, number][], ka: number): number {
 }
 /** Ice over Whidbey, `ka` thousand years ago. */
 const iced = (ka: number) => (ka <= 72 && ka >= 62) || (ka <= 17.6 && ka >= 16.6);
-/** Where the top of today's bluff stands above today's sea, metres. */
+/** Where the top of today's bluff stands above today's sea, metres, and the floodplain it all began on. */
 const BLUFF_TOP = 70;
+const FLOODPLAIN = 8;
+const PILE = BLUFF_LAYERS.reduce((s, l) => s + l.px, 0) * TALL;
 /** The slider: 0-40 is 125 to 20 thousand years ago, 40-90 is 20 to 13, 90-100 is 13 to now. */
 export const kaAt = (p: number) => (p <= 40 ? 125 - (p / 40) * 105 : p <= 90 ? 20 - ((p - 40) / 50) * 7 : 13 - ((p - 90) / 10) * 13);
-
-/** Heights of the layers in the painting: the bluff-figure px, a little larger. */
-const TALL = 1.12;
 
 // What it is for: seeing that each layer goes on top of the last, and that ice,
 // river or sea stood here when it was laid. The gauge explains the shells on
@@ -71,7 +73,8 @@ export const bluffBuilderFigure = figure(['built'], (ctx, t) => {
       foot -= h;
       return [{ name: l.name, fill: l.fill, foot: foot + h, h }];
     });
-    const ground = BLUFF_TOP + pressedDown(ka);
+    // The ground rises with the pile and sinks under the ice.
+    const ground = FLOODPLAIN + (BLUFF_TOP - FLOODPLAIN) * ((BASE - foot) / PILE) + pressedDown(ka);
     const sea = worldSea(ka);
     return { ka, laid, top: foot, iced: iced(ka), ground, sea, deep: Math.max(0, sea - ground), cut: Math.max(0, Math.min(1, (6 - ka) / 5)), bergs: ka < 16.6 && ka > 15, run };
   };
@@ -114,7 +117,7 @@ export const bluffBuilderFigure = figure(['built'], (ctx, t) => {
     );
     art.paint();
     const what = iced(ka)
-      ? `Ice covers Whidbey${ka < 20 ? ', more than a kilometre thick' : ''}, pressing the land about ${-Math.round(down)} m down.`
+      ? `Ice covers Whidbey${ka < 20 ? ', more than a kilometer thick' : ''}, pressing the land about ${-Math.round(down)} m down.`
       : under
         ? `The ice has thinned and floated off, but the land is still pressed down and has not had time to rise: the sea stands about ${Math.round(sea - ground)} m above the ground here. Clams live in the mud, and stones drop from floating ice.`
         : ka > 100

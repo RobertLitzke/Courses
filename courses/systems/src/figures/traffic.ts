@@ -330,7 +330,7 @@ function hourChart(all: readonly Sample[], pub: { speed: number[]; live: boolean
   const A = axes(LOOK, { x: 42, y: 44, w: 346, h: 138,
     across: { from: 0, to: 60, marks: [0, 10, 20, 30, 40, 50, 60] },
     up: { from: 0, to: 60, marks: [0, 20, 40, 60] } });
-  const swatch = (x: number, y: number, words: string, color: string, width: number, dash = '') => [line(x, y - 4, x + 18, y - 4, color, width, dash ? { 'stroke-dasharray': dash } : {}), LOOK.soft(x + 24, y, words)];
+  const swatch = (x: number, y: number, words: string, color: string, width: number, dash = '') => [line(x, y - 4, x + 18, y - 4, color, width, dash ? { 'stroke-dasharray': dash } : {}), LOOK.soft(x + (width > 4 ? 28 : 24), y, words)];
   const parts: SVGElement[] = [
     LOOK.ink(12, 17, 'km/h'), svg('circle', { cx: 58, cy: 13, r: 2.6, fill: COL.request }), LOOK.soft(68, 17, 'one phone\'s report'), ...swatch(196, 17, 'speed the map shows', COL.answer, 2.8),
     ...swatch(50, 35, 'true speed', tint(TONE.ink, 0.26), 7), ...swatch(196, 35, 'usual for this hour', TONE.soft, 1.3, '5 4'),
@@ -420,7 +420,7 @@ const handcartFigure = figure(['check'], (_ctx, t) => {
     const red = pub.speed.filter((v, i) => pub.live[i] && band(v) === 2).length;
     const peak = Math.max(...pub.speed.map((_, i) => publishCount(all, i + 1)));
     f.readout.textContent = day === 'handcart'
-      ? `An empty street and 99 phones walking down it. ${red ? `The map showed a jam for ${red} minutes.` : 'The map never showed a jam: the cart counted as one observer, too few to publish, so the street kept its usual colour.'} At most ${peak} reports arrived in one 5-minute window.`
+      ? `An empty street and 99 phones walking down it. ${red ? `The map showed a jam for ${red} minutes.` : 'The map never showed a jam: the whole cart counted as one observer, and passing cars outvoted it.'} At most ${peak} reports arrived in one 5-minute window.`
       : `A real jam: ten cars a minute crawling, spread along the street. ${red ? `The map showed it for ${red} minutes${groups ? ', grouping or not, because the cars are not in one spot' : ''}.` : 'The map never showed it.'}`;
     seen.add(day);
     if (groups && seen.has('handcart') && seen.has('jam')) t.done();

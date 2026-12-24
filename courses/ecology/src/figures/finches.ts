@@ -89,7 +89,7 @@ export const droughtFigure = figure(['shift'], (_ctx, t) => {
     const m = mean(birds);
     redraw(g,
       ink(8, 18, stage === 'before' ? `${birds.length.toLocaleString('en-US')} finches` : stage === 'after' ? `${birds.length} of ${BIRDS.toLocaleString('en-US')} alive` : `${birds.length.toLocaleString('en-US')} chicks`),
-      soft(392, 18, scale > 1 ? 'bars drawn 4 times too tall' : 'finches at each beak depth', { anchor: 'end' }),
+      soft(392, 18, scale > 1 ? 'survivors’ bars drawn 4 times as tall' : 'finches at each beak depth', { anchor: 'end' }),
       ...ax.ground,
       ...(stage === 'before' ? [] : ghost.map((c, k) => bar(k, c, LOOK.color.soft, { opacity: 0.24 }))),
       ...now.map((c, k) => bar(k, c * scale, tone, { opacity: stage === 'before' ? 0.9 : 0.8 })),

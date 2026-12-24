@@ -65,8 +65,11 @@ export const FIGS = {
         if (algo !== 0) t.done();
       }
     };
-    const chips = named(pick(ALGO_NAMES, 0, (i) => { algo = i; paint(); }), 'Count by:');
+    const chips = named(pick(ALGO_NAMES, 0, (i) => { algo = i; bucketOnly(); paint(); }), 'Count by:');
     const size = slider('Bucket size', 5, 100, 5, 20, (v) => `${v} tokens`, (v) => { burst = v; paint(); }, 'busy');
+    /** The bucket's size is only asked for when there is a bucket. */
+    const bucketOnly = () => { size.node.style.display = ALGOS[algo] === 'bucket' ? '' : 'none'; };
+    bucketOnly();
     f.controls.append(chips.node, size.node);
     guessFirst(t, f, {
       ask: 'Limit: 100 a minute, counted in windows that start on the minute. At most, how many requests can one client get through in some 60 seconds?',
@@ -115,7 +118,7 @@ export const FIGS = {
     const b = new LimiterBench();
     let busyEma = 0;
     const d = liveDiagram(ctx, b.spec(), {
-      w: 400, h: 274, tap: 'parts', lines: 5, warm: 1500, fixed: ['A', 'B', 'lb', 'db'],
+      w: 400, h: 274, tap: 'parts', lines: 5, warm: 1500, countOver: true, fixed: ['A', 'B', 'lb', 'db'],
       names: (p) => (p.id === 'api' || p.id === 'A' || p.id === 'g1' ? 'above' : 'below'),
       sub: (p) => (p.id === 'api' ? { text: `${Math.round(busyEma * 100)}% busy`, color: busyEma > 0.9 ? LIT.busy : TONE.pale } : undefined),
       mark: (w) => (w.what === 'request' ? (w.key === 0 ? LIT.request : TONE.cream) : b.isRefusal(w) ? LIT.error : undefined),

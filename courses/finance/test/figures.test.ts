@@ -125,6 +125,14 @@ describe('figures', () => {
     await expect(wd.done).resolves.toBeUndefined();
 
     const tp = FIGURES.torpedo(context(), 'torpedo');
+    let found = false;
+    void tp.done.then(() => { found = true; });
+    await Promise.resolve();
+    expect(found, 'the torpedo is not found for the reader').toBe(false);
+    setSlider(tp.node, 0, 110_000);
+    expect(tp.node.textContent).toContain('up the brackets');
+    setSlider(tp.node, 0, 50_000);
+    expect(tp.node.textContent).toContain('85 cents of benefits');
     await expect(tp.done).resolves.toBeUndefined();
 
     const fo = FIGURES.formula(context(), 'formula');

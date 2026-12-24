@@ -197,7 +197,7 @@ export const keelingFigure = figure(['barrow'], (_ctx, t) => {
       const hi = TODAY.m.filter((_, i) => i % 4 === 0)[ws.indexOf(Math.max(...ws))];
       const lo = TODAY.m.filter((_, i) => i % 4 === 0)[ws.indexOf(Math.min(...ws))];
       const swing = Math.max(...ws) - Math.min(...ws);
-      f.readout.textContent = `${st.name}: highest in ${early(hi)} ${monthName(hi)}, lowest in ${early(lo)} ${monthName(lo)}, a swing of about ${swing < 2 ? swing.toFixed(1) : Math.round(swing)} ppm.${st.name === 'Barrow' ? ' Far bigger than Hawaii’s: Barrow sits over the northern forests.' : st.name === 'South Pole' ? ' Almost flat, and out of step with the north.' : ''}`;
+      f.readout.textContent = `${st.name}: highest in ${early(hi)} ${monthName(hi)}, lowest in ${early(lo)} ${monthName(lo)}, a swing of about ${swing < 2 ? swing.toFixed(1) : Math.round(swing)} ppm.${st.name === 'Barrow' ? ' Far bigger than Hawaii’s: its air blows in off the northern forests.' : st.name === 'South Pole' ? ' Almost flat, and out of step with the north.' : ''}`;
       if (st.name === 'Barrow') t.done();
     }
   };
@@ -246,7 +246,7 @@ export const flowFigure = figure(['lowest'], (ctx, t) => {
         rule(34, bot.Y(0), 386, bot.Y(0), LOOK.color.ink, 0.8),
         bot.curve(run(r.co2), COL.heat),
         rule(bot.X(e.low), top.Y(r.release[Math.round((e.low / 12) * STEPS)]), bot.X(e.low), bot.Y(-e.swing / 2), LOOK.color.ink, 1.2, '3 3'),
-        rule(top.X(month), 30, top.X(month), 252, LOOK.color.ink, 1.3),
+        rule(top.X(month), 30, top.X(month), 130, LOOK.color.ink, 1.3), rule(top.X(month), 174, top.X(month), 252, LOOK.color.ink, 1.3),
         top.dot(month, r.release[i], COL.deaths, 3.6), top.dot(month, r.uptake[i], COL.plant, 3.6), bot.dot(month, r.co2[i], COL.heat, 5),
       ] : [soft(210, 217, 'after your guess', { anchor: 'middle' })]),
       ...SHORT.map((x, k) => soft(bot.X(k + 0.5), 267, x, { anchor: 'middle' })),
@@ -256,7 +256,7 @@ export const flowFigure = figure(['lowest'], (ctx, t) => {
     const near = Math.abs(month - e.low) < 0.5;
     f.readout.textContent = near
       ? `${early(month)[0].toUpperCase()}${early(month).slice(1)} ${monthName(month)}: growth has just dropped back below what is given off. The air stops losing CO₂ here, so this is the lowest point of the year, long after the leaves were greenest.`
-      : `${monthName(month)}: plants are ${into ? 'giving off more than they take in, so the CO₂ is rising' : 'taking in more than they give off, so the CO₂ is falling'}. Lowest in ${early(e.low)} ${monthName(e.low)}, highest in ${early(e.high)} ${monthName(e.high)}, a swing of ${e.swing.toFixed(1)} ppm.`;
+      : `${monthName(month)}: the land is ${into ? 'giving off more than it takes in, so the CO₂ is rising' : 'taking in more than it gives off, so the CO₂ is falling'}. Lowest in ${early(e.low)} ${monthName(e.low)}, highest in ${early(e.high)} ${monthName(e.high)}, a swing of ${e.swing.toFixed(1)} ppm.`;
     if (near && month > 7) t.done();
   };
   const ms = slider('Month', 0, 12, 0.05, 0, (v) => monthName(Math.min(11.99, v)), (v) => { month = v; paint(); }, 'heat');

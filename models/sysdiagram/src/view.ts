@@ -70,10 +70,12 @@ export interface ViewOptions {
   absent?: (p: Part) => boolean;
   /** Show the windows at work and the queues. Default true. */
   load?: boolean;
+  /** Write a queue's count over it, where the end of it is too near a road. Default past its end. */
+  countOver?: boolean;
   /** Rows a queue stands in beside the road. Default 2. */
   rows?: number;
   /** Colour of a mark on the road, when it is not the request's, the answer's or the error's own (a write, say). */
-  mark?: (w: { from: string; to: string; what: 'request' | 'answer' | 'error'; key: number }) => string | undefined;
+  mark?: (w: { from: string; to: string; what: 'request' | 'answer' | 'miss' | 'error'; key: number }) => string | undefined;
   /** Most moving marks drawn at once; the rest are not drawn. Default 80. */
   maxDots?: number;
 }
@@ -209,7 +211,7 @@ export function systemView(sys: System, into: SVGElement, o: ViewOptions): Syste
   const ground = C.dark ? '#0f1830' : '#ffffff';
   const moving = traffic({ edge: ground, glow: C.dark });
   const waiting = traffic({ edge: 'none' });
-  interface Drawn { b: Block; plot: SVGElement; name: SVGElement; g: SVGGElement; cross: SVGElement; sub: SVGElement; crowd: SVGGElement; lit: number[]; key: string; said: string }
+  interface Drawn { b: Block; plot: SVGElement; name: SVGElement; g: SVGGElement; cross: SVGElement; sub: SVGElement; crowd: SVGGElement; lit: number[]; key: string; said: string; drop: boolean }
   const parts = new Map<string, Drawn>();
   for (const p of sys.parts.values()) {
     const [w, h] = size(p);
@@ -244,7 +246,7 @@ export function systemView(sys: System, into: SVGElement, o: ViewOptions): Syste
     namesLayer.append(name, sub);
     crowds.append(crowd);
     partLayer.append(g);
-    parts.set(p.id, { b, plot, name, g, cross, sub, crowd, lit: Array.from({ length: p.servers }, () => 0), key: '', said: '' });
+    parts.set(p.id, { b, plot, name, g, cross, sub, crowd, lit: Array.from({ length: p.servers }, () => 0), key: '', said: '-', drop: side === 'above' && !!o.sub });
   }
   namesLayer.setAttribute('pointer-events', 'none');
   // Taps on a road lie under the machines, so a machine wins where they meet.
@@ -281,7 +283,8 @@ export function systemView(sys: System, into: SVGElement, o: ViewOptions): Syste
     if (!words) return;
     const [x, y] = yard.tail(Math.min(room, Math.max(n, limit <= room ? limit : 0)));
     // Past the end of the line, or over it when the line runs up the drawing.
-    e.crowd.append(text(x + (yard.level ? yard.back * 3 : 0), y + 4, words, { anchor: yard.back > 0 ? 'end' : 'start', fill: full ? red : amber, bold: true, edge: C.paper }));
+    if (o.countOver) e.crowd.append(text(x + yard.back * 4, y - (rows * STEP) / 2 - 5, words, { anchor: yard.back > 0 ? 'start' : 'end', fill: full ? red : amber, bold: true, edge: C.paper }));
+    else e.crowd.append(text(x + (yard.level ? yard.back * 3 : 0), y + 4, words, { anchor: yard.back > 0 ? 'end' : 'start', fill: full ? red : amber, bold: true, edge: C.paper }));
   }
 
   /** The plots and roads there are: laid again when a part is built or taken away. */
@@ -330,6 +333,8 @@ export function systemView(sys: System, into: SVGElement, o: ViewOptions): Syste
       const color = said && typeof said === 'object' ? readable(said.color, [C.paper], C.ink) : C.soft;
       if (`${line}${color}` !== e.said) {
         e.said = `${line}${color}`;
+        // With nothing under it, a name over its machine comes down to it.
+        if (e.drop) e.name.setAttribute('transform', line ? '' : 'translate(0 14)');
         e.sub.replaceChildren(...line.split('\n').filter(Boolean).map((s, i) => text(0, i * 14, s, { anchor: e.sub.dataset.anchor as 'start', fill: color, edge: C.paper })));
       }
       if (!showLoad) continue;
@@ -348,7 +353,7 @@ export function systemView(sys: System, into: SVGElement, o: ViewOptions): Syste
       const r = l ? roads.get(l)! : roads.get(sys.link(w.to, w.from)!);
       if (!r || turn.get(w)! % step) return [];
       const p = along(l ? r.out : r.back, (sys.now - w.sent) / Math.max(1e-9, w.arrive - w.sent));
-      const color = o.mark?.(w) ?? (w.what === 'request' ? C.request : w.what === 'answer' ? C.answer : C.error);
+      const color = o.mark?.(w) ?? (w.what === 'request' ? C.request : w.what === 'answer' ? C.answer : w.what === 'miss' ? C.busy : C.error);
       return [{ key: w, x: p.x, y: p.y, angle: p.angle, color, trail: Math.min(TRAIL, p.run), cross: w.what === 'error' }];
     }));
   }

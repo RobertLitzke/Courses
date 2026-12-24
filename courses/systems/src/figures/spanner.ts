@@ -215,7 +215,7 @@ export const FIGS = {
   'spanner-2pc': figure(['unblocked'], (ctx, t) => {
     const o: TwoPcOptions = { crash: false, paxos: false };
     const s = seqFigure(ctx, {
-      h: 400, lines: 5, seconds: 10,
+      h: 400, lines: 5,
       script: () => twoPcScript(o),
       onTime: (now, sc) => {
         if (t.goal === 'unblocked' && o.crash && o.paxos && now >= sc.tMax - 5) t.done();

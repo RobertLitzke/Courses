@@ -73,8 +73,7 @@ export const trickleFigure = figure(['pace'], (_ctx, t) => {
     const parts: SVGElement[] = [
       LOOK.ink(16, 25, `A new style every ${every.toFixed(1)} years`, { as: 'title' }), LOOK.soft(384, 25, `${sim.styles} in ${YEARS} years`, { anchor: 'end' }),
       LOOK.ink(X0, 48, 'The elite wear'), ...row(sim.elite, 54),
-      LOOK.ink(X0, 100, 'Most people wear'), ...row(sim.mass, 106),
-      LOOK.ink(X0, 160, "Who has copied the elite's style, %"),
+      ...row(sim.mass, 106),
     ];
     // Each style's own climb, from almost no one to the half where the elite drop it.
     let from = 0;
@@ -86,7 +85,9 @@ export const trickleFigure = figure(['pace'], (_ctx, t) => {
       if (i < sim.elite.length && sim.styles < 12) parts.push(svg('path', { d: `M${x(i)},${a.Y(50)} V82`, stroke: LOOK.color.ink, 'stroke-width': 1, 'stroke-dasharray': '1.5 3', opacity: 0.7 }), a.dot((i / sim.elite.length) * YEARS, 50, COL.you, 4));
       from = i;
     }
-    parts.push(stitch([[X0, a.Y(50)], [X0 + WIDE, a.Y(50)]], LOOK.color.ink, { wide: 1.3 }), LOOK.soft(X0 + WIDE, a.Y(50) - 5, 'half: the elite move on', { anchor: 'end', edge: '#eef1ec' }));
+    parts.push(stitch([[X0, a.Y(50)], [X0 + WIDE, a.Y(50)]], LOOK.color.ink, { wide: 1.3 }), LOOK.soft(X0 + WIDE, a.Y(50) - 9, 'half: the elite move on', { anchor: 'end', edge: '#eef1ec' }),
+      // Over the dotted lines, which run down past them.
+      LOOK.ink(X0, 100, 'Most people wear', { edge: '#e9ece7' }), LOOK.ink(X0, 160, "Who has copied the elite's style, %", { edge: '#e6eae5' }));
     redraw(g, ...parts);
     f.readout.textContent = price >= 1.5
       ? 'When clothes are dear, copying is slow, and an elite style stays distinctive for years.'

@@ -231,7 +231,7 @@
    "id": "trail",
    "title": "Trails that fade",
    "purpose": "Work out that a colony can only change its path if the old trail fades.",
-   "now": "Each path is as wide as the trail lying on it, which is what the ants choose by, and every ant out walking is drawn. The long path is twice the short one, to scale.",
+   "now": "Each path is as wide as the trail lying on it, which is what the ants choose by, and every ant out walking is drawn, going one side and coming home on the other. The long path is twice the short one, to scale.",
    "states": [
     "click('Mostly stays on the long path');click('Lock it in');set(0,50)",
     "click('Mostly stays on the long path');click('Lock it in');set(1,0.2);set(0,24)",

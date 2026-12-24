@@ -135,7 +135,7 @@ export const splitRescueFigure = figure(['hold'], (ctx, t) => {
       bowl.curve(line(run.free), OILY, 2.6),
       ...(run.splitAt < 0
         ? []
-        : [svg('path', { d: `M${bowl.X(run.seconds)},${top} V${top + h}`, stroke: BAD, 'stroke-width': 1.4, 'stroke-dasharray': '4 4' }), ink(bowl.X(run.seconds) + (run.seconds > to * 0.75 ? -6 : 6), top + 54, `splits at ${run.splitAt.toFixed(0)} ml`, { anchor: run.seconds > to * 0.75 ? 'end' : 'start', color: BAD })]),
+        : [svg('path', { d: `M${bowl.X(run.seconds)},${top} V${top + h}`, stroke: BAD, 'stroke-width': 1.4, 'stroke-dasharray': '4 4' }), ink(bowl.X(run.seconds) + (run.seconds > to * 0.6 ? -6 : 6), top + 54, `splits at ${run.splitAt.toFixed(0)} ml`, { anchor: run.seconds > to * 0.6 ? 'end' : 'start', color: BAD, edge: '#f4f5ea' })]),
       ...speeds.ground,
       ink(W - 14, top - 14, 'Speed, ml a second', { anchor: 'end' }),
       speeds.between(able, able.map(([x]) => [x, 0.05]), ABLE, 0.2),

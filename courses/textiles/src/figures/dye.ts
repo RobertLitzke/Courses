@@ -39,7 +39,7 @@ export function mix(a: string, b: string, t: number): string {
 const UNDYED = '#f4ecdc';
 
 export const washFigure = figure(['fast'], (_ctx, t) => {
-  const [W, H, STEP, SIDE] = [400, 268, 33.8, 30];
+  const [W, H, STEP, SIDE] = [400, 274, 33.8, 30];
   const f = LOOK.frame(W, H, 5);
   const over = weaveOver();
   const g = svg('g');
@@ -67,7 +67,7 @@ export const washFigure = figure(['fast'], (_ctx, t) => {
       }
     });
     for (let n = 0; n <= 10; n++) parts.push((n === washes ? LOOK.ink : LOOK.soft)(31 + n * STEP, 250, `${n}`, { anchor: 'middle' }));
-    parts.push(LOOK.soft(384, 264, 'washes', { anchor: 'end' }));
+    parts.push(LOOK.soft(384, 266, 'washes', { anchor: 'end' }));
     redraw(g, ...parts);
     f.readout.textContent = m === 'none'
       ? washes === 0 ? 'Straight from the dye bath the wool is a soft orange-red. The dye is only lying in and on the fiber, held weakly.' : 'Each wash carries more of the dye away, because nothing binds it to the fiber. After a few washes only a pale stain is left.'
@@ -113,19 +113,32 @@ export const vatFigure = figure(['deep'], (ctx, t) => {
   /** How far through a dip the cloth is, 0 to 1: down, and up again. */
   let dip01 = 1;
 
-  const paint = () => {
+  // The cloth on its cords is one thing that moves; the rest is drawn again only when something is said or kept.
+  const [cx, REST] = [124, 40];
+  const shape = `M${cx - 42},${REST} h84 v98 q-10,5 -21,0 t-21,0 t-21,0 t-21,0 Z`;
+  const cloth = svg('path', { d: shape });
+  const hung = svg('g', {}, cloth, svg('path', { d: shape, fill: over.url }), svg('path', { d: `M${cx - 50},${REST - 2} h100`, stroke: '#a98560', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+  const cords = strand('M0,0', 2.6, '#d9cdb0');
+  const bath = svg('path', { d: `M${cx - 92},196 h184 l-12,84 h-160 Z` });
+  const said = svg('g');
+  g.append(cords, svg('path', { d: `M${cx - 56},14 h112`, stroke: '#a98560', 'stroke-width': 6, 'stroke-linecap': 'round' }),
+    svg('path', { d: `M${cx - 98},186 h196 l-14,100 h-168 Z`, fill: '#1a1428' }), hung, bath, said);
+
+  const move = () => {
     const under = dip01 < 1 ? Math.sin(dip01 * Math.PI) : 0;
-    const cloth = wasted ? (dips ? vatColour(dips, 1) : mix(UNDYED, COL.indigo, 0.08)) : dip01 < 0.5 ? vatColour(dips - 1, 1) : vatColour(dips, ox);
-    const [cx, top] = [124, 40 + under * 112];
-    const piece = (fill: string) => svg('path', { d: `M${cx - 42},${top} h84 v98 q-10,5 -21,0 t-21,0 t-21,0 t-21,0 Z`, fill });
+    const down = under * 112;
+    cloth.setAttribute('fill', wasted ? (dips ? vatColour(dips, 1) : mix(UNDYED, COL.indigo, 0.08)) : dip01 < 0.5 ? vatColour(dips - 1, 1) : vatColour(dips, ox));
+    hung.setAttribute('transform', `translate(0 ${down.toFixed(2)})`);
+    const end = (REST - 5 + down).toFixed(2);
+    for (const p of cords.children) p.setAttribute('d', `M${cx - 34},14 V${end} M${cx + 34},14 V${end}`);
+    bath.setAttribute('opacity', under > 0.3 ? '0.66' : '0.95');
+  };
+
+  const paint = () => {
+    bath.setAttribute('fill', (reduced ? liquor : water).url);
     const parts: SVGElement[] = [
-      // The pole and its cords, going down with the cloth.
-      strand(`M${cx - 34},14 V${top - 5} M${cx + 34},14 V${top - 5}`, 2.6, '#d9cdb0'), svg('path', { d: `M${cx - 56},14 h112`, stroke: '#a98560', 'stroke-width': 6, 'stroke-linecap': 'round' }),
-      svg('path', { d: `M${cx - 98},186 h196 l-14,100 h-168 Z`, fill: '#1a1428' }),
-      piece(cloth), piece(over.url), svg('path', { d: `M${cx - 50},${top - 2} h100`, stroke: '#a98560', 'stroke-width': 6, 'stroke-linecap': 'round' }),
-      // The liquor, in front of whatever is in it, then the wall of the tub cut away to show it.
-      svg('path', { d: `M${cx - 92},196 h184 l-12,84 h-160 Z`, fill: (reduced ? liquor : water).url, opacity: under > 0.3 ? 0.66 : 0.95 }),
-      ...(reduced ? [] : Array.from({ length: 26 }, (_, i) => svg('circle', { cx: cx - 74 + ((i * 47) % 150), cy: 206 + ((i * 29) % 66), r: 2.6 + (i % 3) * 0.6, fill: COL.indigo }))),
+      // Specks of solid indigo, kept clear of the words.
+      ...(reduced ? [] : Array.from({ length: 34 }, (_, i) => [cx - 78 + ((i * 47) % 156), 204 + ((i * 29) % 70), 2.6 + (i % 3) * 0.6]).filter(([, y]) => y < 220 || y > 260).map(([x, y, r]) => svg('circle', { cx: x, cy: y, r, fill: COL.indigo }))),
       svg('path', { d: `M${cx - 98},186 l14,100 h168 l14,-100 h-7 l-12,93 h-158 l-12,-93 Z`, fill: staves.url }),
       LOOK.cream(cx, 236, reduced ? 'yellow-green: dissolved' : 'blue specks: not dissolved', { anchor: 'middle', edge: reduced ? '#3a4015' : '#1d2f49' }),
       LOOK.cream(cx, 252, reduced ? 'alkaline, no oxygen' : 'ordinary water', { anchor: 'middle', as: 'note', edge: reduced ? '#3a4015' : '#1d2f49' }),
@@ -135,12 +148,13 @@ export const vatFigure = figure(['deep'], (ctx, t) => {
     ];
     for (let n = 0; n <= MOST; n++) {
       const [x, y] = [284 + (n % 2) * 52, 38 + Math.floor(n / 2) * 50];
-      const got = n < dips || (n === dips && ox > 0.98 && dip01 >= 1);
+      const got = !n || n < dips || (n === dips && ox > 0.98 && dip01 >= 1);
       if (got) for (const fill of [vatColour(n, 1), over.url]) parts.push(svg('rect', { x, y, width: 46, height: 30, rx: 2, fill }));
       else parts.push(svg('rect', { x: x + 1, y: y + 1, width: 44, height: 28, rx: 2, fill: 'none', stroke: LOOK.color.pale, 'stroke-width': 1, 'stroke-dasharray': '4 4', opacity: 0.55 }));
       parts.push(LOOK.pale(x + 23, y + 44, n ? `${n}` : 'none', { anchor: 'middle' }));
     }
-    redraw(g, ...parts);
+    redraw(said, ...parts);
+    move();
     f.readout.textContent = wasted
       ? 'In an ordinary vat the indigo stays as tiny blue particles. They sit on the surface of the fiber and rinse straight off: indigo does not dissolve in water.'
       : dips === 0
@@ -155,10 +169,11 @@ export const vatFigure = figure(['deep'], (ctx, t) => {
   animate(f.node, ctx, (dt) => {
     if (dip01 < 1) {
       dip01 = Math.min(1, dip01 + dt / 1.2);
-      paint();
+      if (dip01 < 1) move(); else paint();
     } else if (ox < 1) {
+      const was = ox;
       ox = Math.min(1, ox + dt / 3);
-      paint();
+      if (was <= 0.98 && ox > 0.98) paint(); else move();
     }
   });
 

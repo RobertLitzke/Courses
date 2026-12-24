@@ -46,7 +46,7 @@ function scene(blue: string, glare: number): SVGElement[] {
  * or cuts the other, and facing toward the sun leaves the sky as it was.
  */
 export const polariserFigure = figure(['both-ways'], (_ctx, t) => {
-  const f = LOOK.frame(400, 236, 3);
+  const f = LOOK.frame(400, 236, 4);
   const g = svg('g');
   f.svg.append(g);
   const { ink, soft } = LOOK;

@@ -49,7 +49,7 @@ export const bestPathFigure = figure(['best'], (_ctx, t) => {
   let [low, high] = [1, 1];
   const top = realPeak();
   const best = arcGain(top);
-  const air = axes(LOOK, { x: 40, y: 58, w: 180, h: 162, across: { from: 0, to: FLIGHT, marks: [[0, 'thrown'], [1, '1 s'], [2, 'caught, 2 s']] }, up: { from: 0, to: 12, marks: [5, 10] } });
+  const air = axes(LOOK, { x: 40, y: 58, w: 166, h: 162, across: { from: 0, to: FLIGHT, marks: [[0, 'thrown'], [1, '1 s'], [2, 'caught, 2 s']] }, up: { from: 0, to: 12, marks: [5, 10] } });
   const sum = axes(LOOK, { x: 268, y: 58, w: 120, h: 162, across: { from: 0, to: 12, marks: [0, 5, 10] }, up: { from: -0.5, to: 1.25, marks: [[0, '0']] } });
   const [brick, rose, blue] = [LOOK.deep(COL.planet), LOOK.deep(COL.model), LOOK.deep(COL.hot)];
   f.svg.append(
@@ -66,7 +66,7 @@ export const bestPathFigure = figure(['best'], (_ctx, t) => {
     const path: Pt[] = Array.from({ length: 41 }, (_, i) => [(FLIGHT * i) / 40, (4 * h * i * (40 - i)) / 1600]);
     const parts: SVGElement[] = [air.curve(path, brick)];
     // Watch faces along the path, evenly in time: far apart where it flies fast.
-    for (const i of [0, 8, 16, 20, 24, 32, 40]) {
+    for (const i of [0, 5, 10, 15, 20, 25, 30, 35, 40]) {
       const [x, y] = [air.X(path[i][0]), air.Y(path[i][1])];
       const a = (i / 40) * Math.PI * 2;
       parts.push(svg('circle', { cx: x, cy: y, r: 7, fill: '#fbfdff', stroke: INKS.ink, 'stroke-width': 1.3 }), line(x, y, x + 4.6 * Math.sin(a), y - 4.6 * Math.cos(a), INKS.ink, 1.3));
@@ -148,7 +148,7 @@ export const gpsFigure = figure(['gps'], (_ctx, t) => {
     bar(122, -down, LOOK.lit(COL.bad), 'from speed');
     bar(166, net, GOLD, 'together');
     const off = (Math.abs(net) * 1e-6 * C) / 1000;
-    if (guessed) parts.push(LOOK.cream(14, 247, `Position out by ${sig(off, 2)} km after a day, uncorrected`, { color: GOLD, edge: LOOK.dusk[1] }));
+    if (guessed) parts.push(LOOK.cream(14, 247, `Position out by ${sig(off, 3)} km after a day, uncorrected`, { color: GOLD, edge: LOOK.dusk[1] }));
     redraw(g, ...parts);
     if (!guessed) return;
     const gps = Math.abs(km - 20200) < 1000 && Math.abs(kms - 3.87) < 0.3;
@@ -195,17 +195,18 @@ export const eclipseStill = () => {
   for (const [x, y] of stars) {
     const d = Math.hypot(x - cx, y - cy);
     const [ux, uy] = [(x - cx) / d, (y - cy) / d];
-    const push = (r * r) / d;
+    // 1,000 times too big: the Sun is 948″ in radius, and a star at its edge moves 1.75″.
+    const push = (1.85 * r * r) / d;
     s.svg.append(
       svg('circle', { cx: x, cy: y, r: 4, fill: 'none', stroke: INKS.pale, 'stroke-width': 1.3 }),
-      arrow(x + ux * 5, y + uy * 5, x + ux * push, y + uy * push, GOLD, 1.8),
-      starMark(x + ux * (push + 5), y + uy * (push + 5), 4.5, { night: true }),
+      arrow(x + ux * 5, y + uy * 5, x + ux * (push - 6), y + uy * (push - 6), GOLD, 1.8),
+      starMark(x + ux * push, y + uy * push, 4.5, { night: true }),
     );
   }
   s.svg.append(
     svg('circle', { cx: 20, cy: 291, r: 4, fill: 'none', stroke: INKS.pale, 'stroke-width': 1.3 }), LOOK.cream(32, 295, 'where the star is at night'),
     starMark(224, 291, 4.5, { night: true }), LOOK.cream(236, 295, 'where it was seen'),
-    LOOK.pale(14, 314, 'Shifts drawn about 550 times too big: all were under 2″.'),
+    LOOK.pale(14, 314, 'Shifts drawn about 1,000 times too big: all were under 2″.'),
   );
   return { node: s.node };
 };

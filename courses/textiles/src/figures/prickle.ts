@@ -53,7 +53,7 @@ export const prickleFigure = figure(['soft'], (_ctx, t) => {
   let mean = 27;
   const seen = new Set<'pass' | 'fail'>();
   let opened = false;
-  const a = axes(LOOK, { x: 20, y: 48, w: 360, h: 118, across: { from: 0, to: HI, marks: [0, 10, 20, 30, 40, 50, [60, '60 µm']] }, up: { from: 0, to: 0.125, marks: [] } });
+  const a = axes(LOOK, { x: 20, y: 48, w: 350, h: 118, across: { from: 0, to: HI, marks: [0, 10, 20, 30, 40, 50, [60, '60 µm']] }, up: { from: 0, to: 0.125, marks: [] } });
   f.svg.append(linen(W, H), ...a.ground,
     ...FLEECES.map(([name, um], i) => svg('g', {}, svg('path', { d: `M${a.X(um)},${188} v${i % 2 ? 20 : 6}`, stroke: LOOK.color.soft, 'stroke-width': 1.3 }), LOOK.soft(a.X(um), i % 2 ? 220 : 206, name, { anchor: i === 0 ? 'end' : 'middle' }))),
     g);

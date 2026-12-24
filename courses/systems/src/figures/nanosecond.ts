@@ -113,9 +113,10 @@ export const FIGS = {
         // Where it stood in 2009, when that is somewhere else.
         const was = year === 2026 && r.y2009 !== undefined && Math.abs(Math.log10(r.y2009 / ns)) > 0.15 ? r.y2009 : undefined;
         if (was) parts.push(svg('path', { d: `M${x0 + w},${y + 9.5}H${X(was)}`, stroke: COL[r.color], 'stroke-width': 1.3, 'stroke-dasharray': '4 3' }), line(X(was), y + (was < ns ? 5 : 3), X(was), y + (was < ns ? 14 : 16), was < ns ? '#ffffff' : COL[r.color], 2.4));
-        const say = human ? sayHuman((ns * HUMAN) / 1e9) : sayNs(ns);
+        const told = (n: number) => (human ? sayHuman((n * HUMAN) / 1e9) : sayNs(n));
+        const say = was ? `${told(ns)}, was ${told(was)}` : told(ns);
         const right = Math.max(x0 + w, was ? X(was) : 0);
-        const over = right > 320;
+        const over = right > 320 || right + 6 + say.length * 7 > 392;
         parts.push(LOOK.ink(over ? x1 - 2 : right + 6, over ? y : y + 14, say, { anchor: over ? 'end' : 'start', color: LOOK.deep(COL[r.color]), edge: '#edf3f7' }));
       });
       parts.push(LOOK.ink(x0, 18, human ? 'If a main memory reference took one second' : year === 2009 ? 'Dean\'s table, 2009' : 'Ordinary servers, 2026', { as: 'title' }));

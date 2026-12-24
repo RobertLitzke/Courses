@@ -114,7 +114,7 @@
         {
           "type": "interactive_diagram",
           "id": "nanosecond-estimate",
-          "caption": "Converting daily active users to requests per second. Estimate the average throughput first, then use the sliders to calculate the result.",
+          "caption": "Converting daily active users to requests per second. Estimate the average throughput first, then use the sliders to calculate the result. The shape of the day's curve is made up; its average and its peak are the worked numbers.",
           "goal": "guess",
           "task": "Estimate the average throughput in requests per second for a million users making ten requests per day each.",
           "aspect_ratio": 2.3

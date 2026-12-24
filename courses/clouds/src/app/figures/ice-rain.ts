@@ -146,8 +146,8 @@ export const iceGrowthFigure = figure(['fall'], (ctx, t) => {
     const pct = Math.max(0, over() * 100);
     redraw(said,
       LOOK.cream(12, 26, `${tempC} °C`.replace('-', '−'), { as: 'title' }),
-      LOOK.cream(388, 24, tempC >= 0 ? 'air: full for water and for ice' : 'air: just full for the droplets', { anchor: 'end', color: NIGHT.dew }),
-      LOOK.cream(388, 41, tempC >= 0 ? '' : `${pct.toFixed(0)}% too full for ice`, { anchor: 'end', color: NIGHT.ice }),
+      LOOK.cream(388, 24, all ? '' : tempC >= 0 ? 'air: full for water and for ice' : 'air: just full for the droplets', { anchor: 'end', color: NIGHT.dew }),
+      LOOK.cream(388, 41, all || tempC >= 0 ? '' : `${pct.toFixed(0)}% too full for ice`, { anchor: 'end', color: NIGHT.ice }),
       all ? LOOK.cream(200, H - 12, 'every droplet has frozen by itself', { anchor: 'middle' }) : eaten < 0.22 ? LOOK.cream(C[0], C[1] + fallen + r + 17, 'ice crystal', { anchor: 'middle', color: NIGHT.ice }) : fallen > 60 ? LOOK.cream(C[0], 96, 'big enough to fall', { anchor: 'middle' }) : null,
     );
     f.readout.textContent = tempC >= 0

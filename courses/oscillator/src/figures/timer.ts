@@ -25,8 +25,9 @@ export const R1 = 1e3;
 /** A note and how far off it is: "440 Hz, an A (2 cents sharp)". */
 export function noteWords(f: number): string {
   if (f < 20) return `${hz(f)}: ${f < 2 ? 'a tick' : `${Math.round(f)} ticks`} a second, too slow to be a note`;
+  if (f > 20000) return `${hz(f)}, too high to hear`;
   const n = nearestNote(f);
-  const off = n.cents === 0 ? 'in tune' : `${Math.abs(n.cents)} cents ${n.cents > 0 ? 'sharp' : 'flat'}`;
+  const off = n.cents === 0 ? 'in tune' : `${Math.abs(n.cents)} cent${Math.abs(n.cents) === 1 ? '' : 's'} ${n.cents > 0 ? 'sharp' : 'flat'}`;
   return `${hz(f)}, nearest note ${n.name} (${off})`;
 }
 

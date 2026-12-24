@@ -77,7 +77,8 @@ export function phLadderStill(): { node: HTMLElement } {
   // Every step is ten times.
   s.svg.append(
     ink(14, 58, 'Hydrogen ions'),
-    soft(14, 74, 'against pure water'),
+    soft(14, 74, 'against pure water,'),
+    soft(14, 89, 'ten times a step'),
     ...[13, 11, 9, 7, 5, 3, 1].map((ph) => soft(14, y(ph) + (ph === 13 ? 40 : 4), ph === 13 ? '' : `${ionsAgainstWater(ph)}${ph <= 7 ? '×' : ''}`, ph === 7 ? { color: LOOK.color.ink } : {})),
   );
   for (const f of FOODS) {

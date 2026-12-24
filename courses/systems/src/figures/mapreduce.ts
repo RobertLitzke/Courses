@@ -232,8 +232,8 @@ export const FIGS = {
       if (t.goal === 'backup' && set.slow && set.backups && now >= job.finish) t.done();
     };
 
-    const time = slider('Time', 0, AXIS_MAX, 0.5, 0, (v) => `${Math.round(v)} s`, (v) => { now = v; paint(); }, 'clock');
-    const play = player(time, ctx, { seconds: 14 });
+    const time = slider('Time', 0, AXIS_MAX, 0.1, 0, (v) => `${Math.round(v)} s`, (v) => { now = v; paint(); }, 'clock');
+    const play = player(time, ctx, { seconds: 10 });
     const chips = named(toggles(['A slow machine', 'A worker dies at 25 s', 'Backup tasks'], [set.slow, set.kill, set.backups], (on) => {
       set = { slow: on[0], kill: on[1], backups: on[2] };
       job = runJob({ slow: set.slow, killAt: set.kill ? 25 : null, backups: set.backups });

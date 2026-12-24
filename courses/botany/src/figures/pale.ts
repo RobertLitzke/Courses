@@ -8,6 +8,7 @@ import { redraw, type P } from 'didactics/draw';
 import { stage, stir, type Stage } from '../../../../models/diagram-art/src/stage';
 import { span, words } from '../../../../models/diagram-art/src/type';
 import { COL, figure, frame, player, slider, toggles } from './kit';
+import { PACE } from '../../../../models/diagram-art/src/traffic';
 import { cell, INK, LOOK } from './look';
 import { H, HOT, paintTracer, TRENCH } from './pale-art';
 import { bar, leaf, shape, soil, stem } from './plate';
@@ -148,7 +149,12 @@ export const tradeFigure = figure(['trade'], (_ctx, t) => {
 
 // ---- Björkman's tracer -----------------------------------------------------------------------------
 
-/** Where the tracer is, day by day: in the spruce's needles, its roots, the fungus, and the pinesap (each a share of the dose). */
+/**
+ * Where the tracer is, day by day: in the spruce's needles, its roots, the
+ * fungus, and the pinesap (each a share of the dose). Every part uses up or
+ * breathes out most of what reaches it, so little gets to the pinesap. The
+ * rates are made up; the drawing shows when each part has tracer, not how much.
+ */
 export function tracer(days: number, trench: boolean) {
   let needles = 1;
   let roots = 0;
@@ -157,16 +163,25 @@ export function tracer(days: number, trench: boolean) {
   const out = [{ needles, roots, fungus, pinesap }];
   for (let d = 1; d <= days; d++) {
     const down = needles * 0.3;
-    const out1 = roots * 0.25;
-    const out2 = trench ? 0 : fungus * 0.3;
+    const out1 = roots * 0.05;
+    const out2 = trench ? 0 : fungus * 0.05;
     needles -= down;
-    roots += down - out1;
-    fungus += out1 - out2;
+    roots += down - out1 - roots * 0.25;
+    fungus += out1 - out2 - fungus * 0.2;
     pinesap += out2;
     out.push({ needles, roots, fungus, pinesap });
   }
   return out;
 }
+
+/** Each part's reading against the strongest it reaches in 14 days with the threads whole. */
+export function readings(day: number, trench: boolean) {
+  const whole = tracer(14, false);
+  const now = tracer(14, trench)[day];
+  const of = (k: 'needles' | 'roots' | 'fungus' | 'pinesap') => Math.min(1, now[k] / Math.max(...whole.map((d) => d[k])));
+  return { needles: of('needles'), roots: of('roots'), fungus: of('fungus'), pinesap: of('pinesap') };
+}
+const HOW = (v: number) => (v <= 0 ? 'none' : v < 0.15 ? 'trace' : v < 0.5 ? 'weak' : v < 0.85 ? 'strong' : 'strongest');
 
 /** What the reader should work out: the sugar in a plant with no green came out of a tree, through the fungus on both their roots, since cutting the threads stops it. */
 export const tracerFigure = figure(['pinesap'], (ctx, t) => {
@@ -174,13 +189,13 @@ export const tracerFigure = figure(['pinesap'], (ctx, t) => {
   let trench = false;
   let run = 0;
   let on = 0;
-  const art: Stage = stage(W, H, (c) => paintTracer(c, art, tracer(14, trench)[day], trench, run, on), 0.4);
+  const art: Stage = stage(W, H, (c) => paintTracer(c, art, readings(day, trench), trench, run, on), 0.4);
   const f = frame({ drawing: art.node, lines: 4 });
   const g = svg('g');
   art.svg.append(g);
   const { color, cream, pale } = LOOK;
   const paint = () => {
-    const s = tracer(14, trench)[day];
+    const s = readings(day, trench);
     const held: [string, number][] = [['needles', s.needles], ['spruce roots', s.roots], ['fungus', s.fungus], ['pinesap', s.pinesap]];
     redraw(g,
       words(388, 28, `Day ${day}`, { as: 'title', anchor: 'end' }),
@@ -188,24 +203,25 @@ export const tracerFigure = figure(['pinesap'], (ctx, t) => {
       words(388, 54, 'pinesap', { anchor: 'end' }), words(388, 69, 'no chlorophyll', { as: 'note', anchor: 'end' }),
       ...(trench ? [words(TRENCH + 14, 246, 'trench cuts the threads')] : [words(168, 252, 'fungal threads', { color: '#f1e3bb' })]),
       span(100, 140, 294, 140), words(197, 134, 'a meter', { as: 'note', anchor: 'middle' }),
-      // Where the dose is now, all of it.
+      // How strong the tracer reads in each part.
       ...held.flatMap(([name, v], i) => {
         const x = 14 + i * 96;
-        return [pale(x, 278, name), ...bar(x, 286, 84, v, HOT, 12, color.cream), cream(x, 318, `${Math.round(v * 100)}%`, { color: v > 0.05 ? HOT : color.pale })];
+        return [pale(x, 274, name), ...bar(x, 281, 84, v, HOT, 12, color.cream), cream(x, 311, HOW(v), { color: v > 0.05 ? HOT : color.pale })];
       }),
+      pale(14, 329, 'each bar: against that part’s own strongest reading'),
     );
     art.paint();
     f.readout.textContent = day === 0
       ? 'Radioactive sugar put into the spruce. Press Play to follow it.'
       : trench
-        ? `Day ${day}: the tracer reaches the spruce’s roots and the fungus on them, but the trench cuts the threads, and none reaches the pinesap.`
+        ? `Day ${day}: the tracer runs to the spruce’s roots and the fungus on them, but the trench cuts the threads, and none reaches the pinesap.`
         : s.pinesap > 0.05
-          ? `Day ${day}: down the spruce’s phloem to its roots, out into the fungus, along its threads and into the pinesap. The pale plant is eating the tree’s sugar, through the fungus they share.`
+          ? `Day ${day}: down the spruce’s phloem to its roots, out into the fungus, along its threads and into the pinesap. Only a little gets that far, but a plant with no green now holds a tree’s sugar.`
           : `Day ${day}: the tracer runs down the spruce’s phloem to its roots, as lesson 9’s sugar does.`;
-    if (!trench && s.pinesap > 0.1) t.done();
+    if (!trench && s.pinesap > 0.3) t.done();
   };
   // The parcels move while the days pass, then fade.
-  const flow = stir(art.node, ctx, (dt) => { run += dt * 1.1; on = day ? Math.max(0, Math.min(1, on + (dt > 0.004 ? dt * 3 : -0.04))) : 0; art.flow(); }, 2.5);
+  const flow = stir(art.node, ctx, (dt) => { run += dt * PACE; on = day ? Math.max(0, Math.min(1, on + (dt > 0.004 ? dt * 3 : -0.04))) : 0; art.flow(); }, 2.5);
   const days = slider('Days', 0, 14, 1, 0, (v) => `${v}`, (v) => { day = v; paint(); flow.wake(); }, 'heat');
   const play = player(days, ctx, { seconds: 8 });
   const cut = toggles(['Cut a trench between them'], [false], (o) => { trench = o[0]; days.set(0); });

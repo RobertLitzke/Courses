@@ -246,7 +246,7 @@ export const FIGS = {
   'leases-stale': figure(['fixed'], (ctx, t) => {
     let leases = false;
     const s = seqFigure(ctx, {
-      h: 362, lines: 4, seconds: 10,
+      h: 362, lines: 4,
       script: () => staleSetScript(leases),
       onTime: (now) => {
         if (t.goal === 'fixed' && leases && now >= 98) t.done();
@@ -263,7 +263,7 @@ export const FIGS = {
   'leases-regions': figure(['fixed'], (ctx, t) => {
     const o: RegionOptions = { fromLog: false, marker: false };
     const s = seqFigure(ctx, {
-      h: 420, lines: 5, seconds: 11,
+      h: 420, lines: 5,
       script: () => regionScript(o),
       onTime: (now) => {
         if (t.goal === 'fixed' && o.fromLog && o.marker && now >= 220) t.done();

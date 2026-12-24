@@ -18,6 +18,7 @@ const LINE = '#eaf3bf';
 const FUNGUS = '#f1e3bb';
 export const TRENCH = 212;
 
+/** How strong the tracer is in each part, 0 to 1. */
 export interface Dose { needles: number; roots: number; fungus: number; pinesap: number }
 
 /** The way the sugar goes: down the trunk, out along a root, along a thread, up into the pinesap. */
@@ -29,6 +30,19 @@ const along = (path: readonly P[], k: number): P => {
   const at = Math.max(0, Math.min(0.9999, k)) * (path.length - 1);
   const i = Math.floor(at);
   return [path[i][0] + (path[i + 1][0] - path[i][0]) * (at - i), path[i][1] + (path[i + 1][1] - path[i][1]) * (at - i)];
+};
+
+/** A path's length, and the point `s` along it, so that every parcel keeps one speed. */
+const length = (path: readonly P[]) => path.slice(1).reduce((n, [x, y], i) => n + Math.hypot(x - path[i][0], y - path[i][1]), 0);
+const travel = (path: readonly P[], s: number): P => {
+  let left = s;
+  for (let i = 1; i < path.length; i++) {
+    const [a, b] = [path[i - 1], path[i]];
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (left <= d) return [a[0] + ((b[0] - a[0]) * left) / d, a[1] + ((b[1] - a[1]) * left) / d];
+    left -= d;
+  }
+  return path[path.length - 1];
 };
 
 const ROOTS: P[][] = [DOWN.slice(2), [[84, 148], [74, 172], [50, 190], [26, 198]], [[84, 148], [84, 180], [76, 212], [70, 236]], [[86, 150], [102, 190], [112, 220], [128, 240]]];
@@ -103,19 +117,19 @@ function under(c: Ctx, trench: boolean) {
   c.strokeRect(TRENCH - 8, GROUND - 3, 16, STRIP - GROUND - 8);
 }
 
-/** Paint the scene with the dose where it is; `run` is how far the sugar has travelled, and `on` whether it is moving. */
+/** Paint the scene with the dose where it is; `run` is how far the sugar has traveled, in the drawing's units, and `on` whether it is moving. */
 export function paintTracer(c: Ctx, art: Stage, s: Dose, trench: boolean, run: number, on: number) {
   art.still(c, 'scene', scene);
   // The dose shows first as warm light in whatever holds it.
-  for (const [x, y, r, v] of [[84, 34, 56, s.needles], [84, 86, 72, s.needles]] as const) glow(c, x, y, r, HOT, 0.75 * Math.min(1, v * 1.2));
+  for (const [x, y, r, v] of [[84, 34, 56, s.needles], [84, 86, 72, s.needles]] as const) glow(c, x, y, r, HOT, 0.75 * v);
   art.still(c, 'under', (d) => under(d, trench), { key: trench ? 1 : 0 });
-  for (const r of ROOTS) { const [x, y] = r[r.length - 1]; glow(c, x, y, 26, HOT, Math.min(1, s.roots * 2.6)); }
+  for (const r of ROOTS) { const [x, y] = r[r.length - 1]; glow(c, x, y, 26, HOT, s.roots); }
   THREADS.slice(0, 4).forEach((t) => {
     c.save();
     if (trench) { c.beginPath(); c.rect(0, GROUND, TRENCH - 8, STRIP - GROUND); c.clip(); }
     c.lineCap = 'round';
     for (const [w, a] of [[9, 0.16], [2.2, 0.95]] as const) {
-      c.strokeStyle = fade(HOT, a * Math.min(1, s.fungus * (trench ? 1.4 : 3.4)));
+      c.strokeStyle = fade(HOT, a * s.fungus);
       c.lineWidth = w;
       c.beginPath();
       for (let k = 0; k <= 40; k++) c.lineTo(...(along(t, k / 40) as [number, number]));
@@ -123,22 +137,25 @@ export function paintTracer(c: Ctx, art: Stage, s: Dose, trench: boolean, run: n
     }
     c.restore();
   });
-  for (const [x, y] of [[328, 108], [292, 122], [350, 120], [316, 178]] as const) glow(c, x, y, 30, HOT, Math.min(1, s.pinesap * 1.6));
-  // Parcels of sugar on their way, each stretch as busy as the dose behind it.
-  const stretch = (path: readonly P[], much: number, n: number, stop = 1) => {
+  for (const [x, y] of [[328, 108], [292, 122], [350, 120], [316, 178]] as const) glow(c, x, y, 30, HOT, s.pinesap);
+  // Parcels of sugar on their way, at one speed on every stretch, each with a trail behind it.
+  const stretch = (path: readonly P[], much: number, n: number) => {
+    const long = length(path);
     for (let i = 0; i < n; i++) {
-      const k = (((i + run) / n) % 1);
-      if (k > stop) continue;
-      const [x, y] = along(path, k);
-      const a = on * Math.min(1, much * 4) * Math.min(1, k * 8, (stop - k) * 8);
-      glow(c, x, y, 12, HOT, 0.8 * a);
-      c.fillStyle = fade('#fff0d2', a);
-      c.beginPath(); c.arc(x, y, 3.6, 0, 7); c.fill();
+      const s0 = (run + (i * long) / n) % long;
+      const a = on * Math.min(1, much * 3) * Math.min(1, s0 / 16, (long - s0) / 16);
+      const [x, y] = travel(path, s0);
+      glow(c, x, y, 17, HOT, 0.8 * a);
+      for (let k = 6; k >= 0; k--) {
+        const [tx, ty] = travel(path, Math.max(0, s0 - k * 4.5));
+        c.fillStyle = fade(k ? HOT : '#fff0d2', a * (k ? 0.75 - k * 0.1 : 1));
+        c.beginPath(); c.arc(tx, ty, 6 - k * 0.7, 0, 7); c.fill();
+      }
     }
   };
-  stretch(DOWN, s.needles, 5);
-  stretch(ACROSS, s.roots, 5, trench ? 0.4 : 1);
-  if (!trench) stretch(UP, s.fungus, 3);
+  stretch(DOWN, s.needles, 2);
+  stretch(trench ? ACROSS.slice(0, 3) : ACROSS, s.roots, trench ? 1 : 2);
+  if (!trench) stretch(UP, s.fungus, 1);
   c.fillStyle = ramp(c, 0, STRIP, 0, H, [[0, '#10261d'], [1, '#0c1d16']]);
   c.fillRect(0, STRIP, 400, H - STRIP);
   c.fillStyle = fade(COL.leaf, 0.5);

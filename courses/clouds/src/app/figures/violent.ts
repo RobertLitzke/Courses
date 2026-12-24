@@ -32,18 +32,18 @@ const FUEL_GUESSES = ['Hardly changes: the heat is what matters', 'Roughly doubl
 export const FUEL_DAY = { groundC: 32, dryC: 8, dampC: 16 } as const;
 
 export const fuelSoundingFigure = figure(['fuel'], (ctx, t) => {
-  const [W, H] = [400, 296];
+  const [W, H] = [400, 274];
   const f = LOOK.frame(W, H, 4);
   const metric = ctx.save.units === 'metric';
   const a = axes(LOOK, {
-    x: 48, y: 34, w: 248, h: 222,
+    x: 48, y: 34, w: 248, h: 200,
     across: { from: -70, to: 40, marks: [-60, -30, 0, 30].map((c) => [c, `${c}°`.replace('-', '−')] as const), name: 'temperature, °C' },
     up: { from: 0, to: TOP_M, marks: metric ? [0, 4000, 8000, 12000].map((m) => [m, `${m / 1000} km`] as const) : [0, 10, 20, 30].map((k) => [k * 304.8, k ? `${k}k ft` : '0 ft'] as const), name: 'height' },
   });
   let ground: number = FUEL_DAY.groundC;
   let dew: number = FUEL_DAY.dryC;
   const live = svg('g');
-  f.svg.append(bands(W, 256), ...a.ground, earth(W - 304, 256, 262, 304), live);
+  f.svg.append(bands(W, 234), ...a.ground, earth(W - 304, 234, 240, 304), live);
 
   /** The bubble's curve and the air's, and the run of heights where the bubble is the warmer. */
   const curves = (g: number, d: number) => {
@@ -79,10 +79,10 @@ export const fuelSoundingFigure = figure(['fuel'], (ctx, t) => {
       LOOK.ink(a.X(stormEnvC(6400, { groundC: ground, dewC: dew, capC: 0 })) - 8, a.Y(6400), 'the air', { anchor: 'end', color: LOOK.deep(COL.env) }),
       LOOK.ink(a.X(parcelAt(5200, ground, dew).tempC) + 9, a.Y(5200), 'the bubble', { color: LOOK.deep(COL.parcel) }),
       LOOK.ink(296, 24, `${fuel.cape.toLocaleString('en-US')} J/kg of fuel`, { as: 'title', anchor: 'end', color: LOOK.deep(COL.parcel) }),
-      LOOK.soft(56, base > 228 ? base - 22 : 249, moved ? `dashed: before, ${before.fuel.cape.toLocaleString('en-US')} J/kg` : 'fuel: the orange area'),
+      LOOK.soft(56, base > 206 ? base - 22 : 227, moved ? `dashed: before, ${before.fuel.cape.toLocaleString('en-US')} J/kg` : 'fuel: the orange area'),
     );
     if (g.asking()) {
-      f.readout.textContent = `${deg(ground)} at the ground, dew point ${deg(dew)}: ${fuel.cape.toLocaleString('en-US')} J/kg of fuel, ${fuelWords(fuel.cape)}. Now damp air comes north from the Gulf. The heat stays the same, but the dew point rises to ${deg(FUEL_DAY.dampC)}. What happens to the fuel?`;
+      f.readout.textContent = `${deg(ground)} at the ground, dew point ${deg(dew)}: ${fuel.cape.toLocaleString('en-US')} J/kg of fuel, ${fuelWords(fuel.cape)}. Damp air from the Gulf lifts the dew point to ${deg(FUEL_DAY.dampC)}; the heat stays the same. What happens to the fuel?`;
       return;
     }
     if (g.picked() >= 0) g.mark();
@@ -136,7 +136,7 @@ export const capDayFigure = figure(['cap'], (_ctx, t) => {
     redraw(under, a.between([[5, need], [until, need]], held.map((h): Pt => [h, Math.min(need, dayGroundC(h))]), COL.env, 0.16));
     redraw(g,
       level(46, 388, a.Y(need), LOOK.deep(COL.env)),
-      LOOK.ink(a.X(br ? 14.6 : 12.5), a.Y(need) + (br || cap === 4 ? 14 : -6), cap === 0 ? 'bubbles rise' : br ? 'breaks the cap' : 'needed to break the cap', { anchor: 'middle', color: LOOK.deep(COL.env) }),
+      LOOK.ink(a.X(br ? 14.6 : 8.6), a.Y(need) + 14, cap === 0 ? 'bubbles rise' : br ? 'breaks the cap' : 'needed to break the cap', { anchor: 'middle', color: LOOK.deep(COL.env) }),
       ...(br ? [
         line(x, a.Y(br.groundC), x, EARTH, COL.red, 1.3),
         a.dot(br.hour, br.groundC, COL.red, 5.5),

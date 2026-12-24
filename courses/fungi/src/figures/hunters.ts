@@ -79,7 +79,7 @@ export const antFigure = figure(['height'], (_ctx, t) => {
   const leaf = (y: number, way: number, fill: string) => svg('g', {},
     svg('path', { d: `M${stem},${y} q${30 * way},-13 ${62 * way},1 q${-30 * way},14 ${-62 * way},-1`, fill }), svg('path', { d: `M${stem},${y} l${56 * way},1`, stroke: '#dbe8c0', 'stroke-width': 1 }));
   const scale = [
-    ...[0, 50, 100, 150].flatMap((h) => [svg('path', { d: `M${cx},${Y(h)}H${cx + cw}`, stroke: INK.ink, 'stroke-width': 0.8, opacity: 0.2 }), LOOK.soft(cx - 6, Y(h) + 4, h ? `${h}` : '0 cm', { anchor: 'end' })]),
+    ...[0, 50, 100, 150].flatMap((h) => [svg('path', { d: `M${cx},${Y(h)}H${cx + cw}`, stroke: INK.ink, 'stroke-width': 0.8, opacity: 0.2 }), LOOK.soft(cx - 6, Y(h) + 4, h ? `${h}` : '0 cm', { anchor: 'end', edge: LOOK.paper[1] })]),
     svg('path', { d: `M${cx},${top}V${ground}H${cx + cw}`, stroke: INK.ink, 'stroke-width': 1.3, fill: 'none' }),
     ...[0, 0.5, 1].map((p) => LOOK.soft(X(p), ground + 18, `${p * 100}%`, { anchor: 'middle' })),
   ];
@@ -101,6 +101,7 @@ export const antFigure = figure(['height'], (_ctx, t) => {
       ...(show && p > 0.3 ? [svg('path', { d: `M${stem + 40},${ay + 9} q10,2 17,17`, stroke: COL.cap, 'stroke-width': 2.4, fill: 'none', 'stroke-linecap': 'round' }), svg('circle', { cx: stem + 55, cy: ay + 21, r: 4, fill: COL.cap })] : []),
       svg('path', { d: `M${stem + 28},${ay + 6} l-5,8 M${stem + 33},${ay + 6} l1,9 M${stem + 36},${ay + 6} l7,8`, stroke: INK.ink, 'stroke-width': 1.3 }),
       svg('ellipse', { cx: stem + 23, cy: ay + 5, rx: 4.6, ry: 3.8, fill: INK.ink }), svg('ellipse', { cx: stem + 32, cy: ay + 6, rx: 5, ry: 2.8, fill: INK.ink }), svg('ellipse', { cx: stem + 43, cy: ay + 7, rx: 7, ry: 4.6, fill: INK.ink }),
+      svg('path', { d: `M${stem + 64},${ay}H${cx}`, stroke: INK.ink, 'stroke-width': 1.2, 'stroke-dasharray': '2 3' }),
       ...scale,
       LOOK.soft(cx, ground + 34, 'chance, at each height'),
       ...(show ? [
@@ -113,7 +114,6 @@ export const antFigure = figure(['height'], (_ctx, t) => {
         LOOK.ink(388, 32, `left alone by scavengers: ${Math.round(100 * untouched(cm))}%`, { anchor: 'end' }),
         LOOK.ink(388, 47, `both, so it fruits: ${Math.round(p * 100)}%`, { anchor: 'end', color: LOOK.deep(COL.cap) }),
       ] : notes(cx + cw / 2, 128, ['how does the chance', 'of fruiting change', 'with height?'], { anchor: 'middle' })),
-      svg('path', { d: `M${stem + 64},${ay}H${cx}`, stroke: INK.ink, 'stroke-width': 1.2, 'stroke-dasharray': '2 3' }),
     );
     if (!open()) return;
     if (cm <= 5) sawLow = true;

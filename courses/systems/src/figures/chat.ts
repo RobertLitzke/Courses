@@ -279,7 +279,7 @@ export const FIGS = {
       };
     };
     const s = seqFigure(ctx, {
-      h: 440, lines: 3, seconds: 18, script,
+      h: 440, lines: 3, script,
       onTime: (now, r) => { if (which === 'offline' && now >= r.tMax - 1) t.done(); },
     });
     const cases = named(pick(CHAT_CASE_NAMES, 0, (i) => {

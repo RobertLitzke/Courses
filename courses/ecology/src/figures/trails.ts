@@ -5,6 +5,8 @@
 import { svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
 import { pathOf } from '../../../../models/diagram-art/src/lines';
+import { stir } from '../../../../models/diagram-art/src/stage';
+import { PACE } from '../../../../models/diagram-art/src/traffic';
 import { chart, deep, path, spot, type Pt } from './chart';
 import { COL, figure, guessFirst, player, slider } from './kit';
 import { LOOK } from './look';
@@ -77,43 +79,74 @@ const LONG_WAY = steps([NEST, [50, 96], [58, 42], [200, 30], [342, 42], [350, 96
 const SHORT_WAY = steps([NEST, FOOD]);
 
 /**
+ * Up to `most` ants out on a path, half going and half coming home, each in the
+ * lane on its own left. An ant keeps its element and only its place changes, so
+ * it glides; `show` says how many are out.
+ */
+function walkers(way: readonly Pt[], most: number) {
+  const far = (way.length - 1) * 3;
+  const half = most / 2;
+  let gone = 0;
+  const ants = Array.from({ length: most }, (_, i) => ({ node: shape('ant', 0, 0, 14, LOOK.color.ink), home: i % 2 === 1, at: ((Math.floor(i / 2) * 3 + (i % 2) * 0.5) % half + 0.25) / half }));
+  const place = () => {
+    for (const a of ants) {
+      const along = (a.at + gone / far) % 1;
+      const k = (a.home ? 1 - along : along) * (way.length - 1);
+      const n = Math.min(way.length - 2, Math.floor(k));
+      const [[x0, y0], [x1, y1]] = [way[n], way[n + 1]];
+      const [back, on] = [way[Math.max(0, n - 2)], way[Math.min(way.length - 1, n + 3)]];
+      const turn = Math.atan2(on[1] - back[1], on[0] - back[0]) + (a.home ? Math.PI : 0);
+      const [x, y] = [x0 + (x1 - x0) * (k - n) + Math.sin(turn) * 5, y0 + (y1 - y0) * (k - n) - Math.cos(turn) * 5];
+      a.node.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${((turn * 180) / Math.PI).toFixed(1)}) scale(.14)`);
+    }
+  };
+  place();
+  return {
+    node: svg('g', {}, ...ants.map((a) => a.node)),
+    show: (n: number) => ants.forEach((a, i) => a.node.setAttribute('opacity', i < Math.round(n) ? '1' : '0')),
+    step: (d: number) => { gone += d; place(); },
+  };
+}
+
+/**
  * What the reader should be able to work out: ants follow the stronger trail,
  * so a colony can only change its mind if the old trail fades. Each path is as
  * wide as the trail on it, and every ant out walking is drawn.
  */
 export const trailFigure = figure(['switch'], (ctx, t) => {
   const f = LOOK.frame(W, 296, 3);
+  const { ink, soft } = LOOK;
   const g = svg('g');
-  f.svg.append(g);
+  const trail = (way: readonly Pt[], color: string) => path(pathOf(way), 'none', { stroke: color, 'stroke-opacity': 0.55, 'stroke-linejoin': 'round' });
+  const setTrail = (n: SVGElement, strength: number) => n.setAttribute('stroke-width', (strength ? 1 + Math.min(17, Math.sqrt(strength) * 1.08) : 0).toFixed(1));
+  const [longTrail, shortTrail] = [trail(LONG_WAY, '#b98f5e'), trail(SHORT_WAY, COL.rose)];
+  const shut = path(`M${NEST.join(',')} L${FOOD.join(',')}`, 'none', { stroke: LOOK.color.soft, 'stroke-width': 1.2, 'stroke-dasharray': '3 5' });
+  const [longAnts, shortAnts] = [walkers(LONG_WAY, ANTS * LONG), walkers(SHORT_WAY, ANTS * SHORT)];
+  f.svg.append(
+    longTrail, shortTrail, shut, longAnts.node, shortAnts.node,
+    spot(...NEST, 13, COL.soil), spot(...NEST, 5, LOOK.color.ink),
+    spot(...FOOD, 13, COL.sun), spot(FOOD[0] - 3, FOOD[1] - 2, 5, '#f6e3b0'),
+    ink(NEST[0], 156, 'nest', { anchor: 'middle' }),
+    ink(FOOD[0], 156, 'food', { anchor: 'middle' }),
+    soft(200, 60, 'long path', { anchor: 'middle' }),
+    g,
+  );
+  const walk = stir(f.svg, ctx, (dt) => { longAnts.step(dt * PACE); shortAnts.step(dt * PACE); }, 1.6);
   let fade = 0.02;
   let minute = 0;
   const paint = () => {
-    const { ink, soft } = LOOK;
     const all = trails(fade);
     const run = all.map((x) => x.share);
     const m = Math.min(MINUTES - 1, Math.round(minute));
     const s = run[m];
     const open = m >= OPENS;
     const a = chart({ x: 40, y: 182, w: 344, h: 78, across: { from: 0, to: MINUTES, marks: [0, 15, 30, 45, 60] }, up: { from: 0, to: 100, marks: [0, 50, 100], name: '% on the short path' } });
-    const ants = (way: readonly Pt[], n: number) => Array.from({ length: Math.round(n) }, (_, i) => {
-      // Every other ant is on its way home.
-      const home = i % 2 === 1;
-      const k = ((i + 0.5) / Math.round(n) + m * 0.29) % 1;
-      const at = Math.min(way.length - 2, Math.max(1, Math.floor((home ? 1 - k : k) * (way.length - 1))));
-      const [[x0, y0], [x1, y1]] = [way[at - 1], way[at + 1]];
-      return shape('ant', way[at][0], way[at][1], 14, LOOK.color.ink, { turn: (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI + (home ? 180 : 0) });
-    });
-    const trail = (way: readonly Pt[], strength: number, color: string) => path(pathOf(way), 'none', { stroke: color, 'stroke-width': (1 + Math.min(17, Math.sqrt(strength) * 1.08)).toFixed(1), 'stroke-opacity': 0.55, 'stroke-linejoin': 'round' });
+    setTrail(longTrail, all[m].long);
+    setTrail(shortTrail, open ? all[m].short : 0);
+    shut.setAttribute('opacity', open ? '0' : '1');
+    longAnts.show(ANTS * (1 - s) * LONG);
+    shortAnts.show(open ? ANTS * s * SHORT : 0);
     redraw(g,
-      trail(LONG_WAY, all[m].long, '#b98f5e'),
-      ...(open ? [trail(SHORT_WAY, all[m].short, COL.rose)] : [path(`M${NEST.join(',')} L${FOOD.join(',')}`, 'none', { stroke: LOOK.color.soft, 'stroke-width': 1.2, 'stroke-dasharray': '3 5' })]),
-      ...ants(LONG_WAY, ANTS * (1 - s) * LONG),
-      ...(open ? ants(SHORT_WAY, ANTS * s * SHORT) : []),
-      spot(...NEST, 13, COL.soil), spot(...NEST, 5, LOOK.color.ink),
-      spot(...FOOD, 13, COL.sun), spot(FOOD[0] - 3, FOOD[1] - 2, 5, '#f6e3b0'),
-      ink(NEST[0], 156, 'nest', { anchor: 'middle' }),
-      ink(FOOD[0], 156, 'food', { anchor: 'middle' }),
-      soft(200, 58, 'long path', { anchor: 'middle' }),
       soft(200, 112, open ? 'short path, half as long' : `a short path opens at minute ${OPENS}`, { anchor: 'middle' }),
       ...a.ground,
       a.moment(OPENS, LOOK.color.soft),
@@ -128,9 +161,9 @@ export const trailFigure = figure(['switch'], (ctx, t) => {
       : `Minute ${m}: ${Math.round(s * 100)}% of the ants take the short path. ${s > 0.7 ? 'The colony has switched: the old trail faded while the new one grew.' : fade < 0.05 ? 'The old trail is so strong that few ants try the new path, so it never builds up.' : 'The new trail is building.'}`;
     if (m >= 50 && s > 0.7) t.done();
   };
-  const ms = slider('Minute', 0, MINUTES - 1, 1, 0, (v) => String(v), (v) => { minute = v; paint(); }, 'model');
+  const ms = slider('Minute', 0, MINUTES - 1, 1, 0, (v) => String(v), (v) => { minute = v; paint(); walk.wake(); }, 'model');
   const play = player(ms, ctx, { seconds: 10 });
-  const fs = slider('Trail lost each minute', 0, 0.3, 0.01, fade, (v) => `${Math.round(v * 100)}%`, (v) => { fade = v; paint(); }, 'rose');
+  const fs = slider('Trail lost each minute', 0, 0.3, 0.01, fade, (v) => `${Math.round(v * 100)}%`, (v) => { fade = v; paint(); walk.wake(); }, 'rose');
   f.controls.append(play.node, ms.node, fs.node);
   const opened = guessFirst(t, f, {
     ask: 'Ants have marked a long path to food for fifteen minutes. Then a path half as long opens. Their trail hardly fades. What does the colony do?',

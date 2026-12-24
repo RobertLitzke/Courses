@@ -142,12 +142,12 @@ export const gpsFigure = figure(['all'], (ctx, t) => {
       svg('path', { d: pathOf(shown), fill: 'none', stroke: COL.bat, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }),
       svg('circle', { cx: X(fl.track[0]), cy: Y(fl.track[0]), r: 5, fill: '#ffffff', stroke: COL.bat, 'stroke-width': 2.2 }),
       svg('path', { d: `M${cx - 9},${cy + 6} Q${cx - 8},${cy - 9} ${cx},${cy - 9} Q${cx + 8},${cy - 9} ${cx + 9},${cy + 6} Z`, fill: LOOK.color.ink, stroke: EDGE, 'stroke-width': 1.4 }),
-      LOOK.ink(cx + 14, cy - 3, 'cave', { edge: EDGE }),
+      LOOK.ink(cx + 20, cy - 3, 'cave', { edge: EDGE }),
       open() ? batAbove(e1[0], e1[1], 0.66, progress > 0 ? Math.atan2(e1[1] - e0[1], e1[0] - e0[0]) : -Math.PI / 2, false) : svg('g'),
       svg('path', { d: `M378,46 V24 m-4.5,6 l4.5,-7 l4.5,7`, fill: 'none', stroke: LOOK.color.ink, 'stroke-width': 1.8 }), LOOK.ink(378, 18, 'N', { anchor: 'middle' }),
       svg('path', { d: `M${388 - 20 * S},308 v-5 v2.5 h${20 * S} v-2.5 v5`, fill: 'none', stroke: LOOK.color.ink, 'stroke-width': 1.6 }), LOOK.soft(388 - 10 * S, 299, '20 km', { anchor: 'middle', edge: EDGE }),
       ...key(12, 321, [{ text: 'fruit tree', color: COL.plant, as: 'dot' }, { text: 'GPS track, schematic', color: COL.bat }]),
-      ...(open() && which >= 2 ? closer(shown, crater.map(at), at(PLACES.crater)) : []),
+      ...(open() && which === 2 ? closer(shown, crater.map(at), at(PLACES.crater)) : []),
       open() ? LOOK.ink(12, 24, `${played} of 4 played to the end`, { edge: EDGE }) : svg('g'),
     );
     if (!open()) return;
@@ -240,7 +240,7 @@ export function curtail(cutIn: number): { saved: number; lost: number } {
 // electricity is made on windy ones, so holding the blades still in light
 // wind saves most of the bats for very little power.
 export const turbineFigure = figure(['half'], (_ctx, t) => {
-  const f = LOOK.frame(W, 296, 3);
+  const f = LOOK.frame(W, 296, 5);
   const g = svg('g');
   f.svg.append(g);
   let cutIn = 3.5;

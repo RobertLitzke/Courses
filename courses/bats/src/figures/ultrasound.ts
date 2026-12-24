@@ -10,7 +10,7 @@ import { span } from '../../../../models/diagram-art/src/type';
 import { COL, figure, guessFirst, named, pick, slider, type FigureFactory } from './kit';
 import { LOOK, NIGHT } from './look';
 import { callsFigure } from './calls';
-import { arc, chart, glowDot } from './parts';
+import { arc, chart, glowDot, redrawInPlace } from './parts';
 
 const W = 400;
 
@@ -132,7 +132,7 @@ export const wavesFigure = figure(['bounce'], (ctx, t) => {
     // Crests of the call, moving right; they carry on past the insect.
     let past = '';
     let ahead = '';
-    for (let x = (phase % 1) * lam - lam; x < W + 4; x += lam) if (x > 0) { if (x > tx) past += `M${x.toFixed(1)},${top}V${foot}`; else ahead += `M${x.toFixed(1)},${top}V${foot}`; }
+    for (let x = (phase % 1) * lam - lam; x < W + 4; x += lam) if (x > 0) { if (x > tx) past += `M${x.toFixed(2)},${top}V${foot}`; else ahead += `M${x.toFixed(2)},${top}V${foot}`; }
     const crest = (d: string, a: number) => [svg('path', { d, stroke: NIGHT.call, 'stroke-width': Math.min(9, lam * 0.4), opacity: 0.2 * a }), svg('path', { d, stroke: NIGHT.call, 'stroke-width': 1.7, opacity: a })];
     if (ahead) parts.push(...crest(ahead, 0.95));
     if (past) parts.push(...crest(past, 0.5));
@@ -154,7 +154,7 @@ export const wavesFigure = figure(['bounce'], (ctx, t) => {
       LOOK.cream(14, 23, 'call →', { color: NIGHT.call }),
       LOOK.cream(388, 23, `← echo, ${share >= 0.995 ? 'full strength' : `${share < 0.01 ? (share * 100).toFixed(1) : Math.round(share * 100)}% of full strength`}`, { color: NIGHT.echo, anchor: 'end' }),
     );
-    redraw(g, ...parts);
+    redrawInPlace(g, ...parts);
   };
 
   const describe = () => {
@@ -177,11 +177,11 @@ export const wavesFigure = figure(['bounce'], (ctx, t) => {
     if (sawWeak && sawStrong) t.done();
   };
 
-  // A crest crosses the drawing in about six seconds, whatever its wavelength.
+  // A crest crosses the drawing in under three seconds, whatever its wavelength.
   const sound = stir(f.node, ctx, (dt) => {
-    phase += (dt * 62) / (wavelength(khz) * px);
+    phase += (dt * 150) / (wavelength(khz) * px);
     paint();
-  }, 7);
+  }, 4);
   const fs = slider('Pitch of the call', 10, 120, 1, khz, (v) => `${v} kHz`, (v) => { khz = v; update(); sound.wake(); }, 'call');
   const which = named(pick(['Midge', 'Moth'], 0, (i) => { target = i === 0 ? MIDGE : MOTH; update(); sound.wake(); }), 'Insect:');
   f.controls.append(fs.node, which.node);
@@ -216,11 +216,12 @@ export const tradeoffFigure = figure(['both'], (_ctx, t) => {
     /** An insect at its distance, on the line of the pitch in use: filled where the bat hears it. */
     const goal = (tg: Target, d: number, name: string) => {
       const on = open() && heard(khz, tg, d);
-      const right = khz < 76;
+      // Its name stands clear of the pitch in use and of both curves.
+      const [end, below] = [khz < 46, khz >= 46 && tg === MOTH];
       return [
         svg('path', { d: `M40,${ax.Y(d)} H386`, stroke: amber, 'stroke-width': 1.3, 'stroke-dasharray': '2 5', opacity: 0.9 }),
         svg('circle', { cx: ax.X(khz), cy: ax.Y(d), r: 6.5, fill: on ? COL.good : LOOK.paper[0], stroke: on ? '#ffffff' : LOOK.color.ink, 'stroke-width': 1.6 }),
-        LOOK.ink(ax.X(khz) + (right ? 11 : -11), ax.Y(d) - 6, `${name} at ${d} m`, { anchor: right ? 'start' : 'end', edge: LOOK.paper[0] }),
+        LOOK.ink(end ? 382 : 46, ax.Y(d) + (below ? 16 : -7), `${name} at ${d} m`, { anchor: end ? 'end' : 'start', edge: LOOK.paper[0] }),
       ];
     };
     redraw(g,
@@ -228,9 +229,9 @@ export const tradeoffFigure = figure(['both'], (_ctx, t) => {
       ...(open() ? [
         ax.curve(curve(MOTH), COL.moth, 2.8),
         ax.curve(curve(MIDGE), COL.moth, 2.6, '6 5'),
-        LOOK.ink(ax.X(17), ax.Y(reach(17, MOTH)) - 9, 'moth', { color: amber, edge: LOOK.paper[0] }),
-        LOOK.ink(ax.X(29), ax.Y(reach(29, MIDGE)) + 17, 'midge', { color: amber }),
-      ] : [LOOK.soft(50, ax.Y(4.2), 'curves drawn once you guess')]),
+        LOOK.ink(ax.X(khz < 46 ? 62 : 17), ax.Y(reach(khz < 46 ? 62 : 17, MOTH)) - 9, 'moth', { color: amber, edge: LOOK.paper[0] }),
+        LOOK.ink(ax.X(khz < 46 ? 62 : 29), ax.Y(reach(khz < 46 ? 62 : 29, MIDGE)) + 17, 'midge', { color: amber }),
+      ] : [LOOK.soft(118, ax.Y(4.2), 'curves drawn once you guess')]),
       svg('path', { d: `M${ax.X(khz)},${ax.Y(40)} V${ax.Y(0.5)}`, stroke: COL.call, 'stroke-width': 2.4 }),
       ...goal(MIDGE, 2, 'midge'),
       ...goal(MOTH, 10, 'moth'),

@@ -189,7 +189,7 @@ export const echoFigure = figure(['separate'], (ctx, t) => {
     art.paint();
     f.readout.textContent = gap < FUSE
       ? `The echo is back in ${ms} ms, too soon to hear apart: it fuses with the clap and only colors it. That is why a small room sounds “live” but has no echo.`
-      : `${ms} ms is long enough to hear two claps. ${gap < 0.15 ? 'A gap like this, up to about a tenth of a second or so, is the slapback of a 1950s rockabilly record.' : 'A long gap like this is a canyon, or a tape echo set to a long delay.'}`;
+      : `${ms} ms is long enough to hear two claps. ${gap < 0.15 ? 'A gap like this, up to about a seventh of a second, is the slapback of a 1950s rockabilly record.' : 'A long gap like this is a canyon, or a tape echo set to a long delay.'}`;
     sound.update();
     if (gap >= FUSE * 1.2) t.done();
   };

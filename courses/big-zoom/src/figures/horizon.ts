@@ -146,7 +146,7 @@ export const moonPixels = (km: number) => ((MOON_KM / km) * 206265) / ARCSEC_PER
 // distance through the month, and the widest day is the nearest one, perigee.
 export const orbitFigure = figure(['perigee'], (_ctx, t) => {
   const H = 340;
-  const f = LOOK.frame(W, H, 4);
+  const f = LOOK.frame(W, H, 5);
   const g = svg('g');
   const far = moonPixels(moonDistance(ANOMALISTIC / 2));
   // Left: the orbit, drawn far more oval than it is (eccentricity 0.4 instead of 0.055).
@@ -180,11 +180,11 @@ export const orbitFigure = figure(['perigee'], (_ctx, t) => {
     const M = (2 * Math.PI * d) / ANOMALISTIC;
     let E = M;
     for (let i = 0; i < 30; i++) E = M + ex * Math.sin(E);
-    const [mx, my] = [cx - a * Math.cos(E), cy - b * Math.sin(E)];
+    const [mx, my] = [cx - a * Math.cos(E), cy + b * Math.sin(E)];
     redraw(g,
       svg('path', { d: `M${fx},${cy} L${mx.toFixed(1)},${my.toFixed(1)}`, stroke: BRASS, 'stroke-width': 2.4 }),
       orb(fx, cy, 10, BODY.earth, 320), svg('circle', { cx: mx, cy: my, r: 7, fill: BODY.moon, stroke: INK.ink, 'stroke-width': 1.3 }),
-      LOOK.ink(cx + 6, cy + 24, `${big(km)} km`, { anchor: 'middle', edge: '#dcdee0' }),
+      LOOK.ink(cx + 6, Math.sin(E) > 0 ? cy - 16 : cy + 24, `${big(km)} km`, { anchor: 'middle', edge: '#dcdee0' }),
       moonFace(ox + fw / 2, oy + fh / 2, (px * k) / 2),
       LOOK.ink(ox + fw / 2, oy + fh + 20, `${big(px)} pixels across`, { as: 'title', anchor: 'middle' }),
       svg('path', { d: `M${plot.X(d).toFixed(1)},${plot.Y(px).toFixed(1)} V298`, stroke: BRASS, 'stroke-width': 1.3 }),

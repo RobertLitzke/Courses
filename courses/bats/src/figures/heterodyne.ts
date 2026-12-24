@@ -10,7 +10,7 @@ import { stir } from '../../../../models/diagram-art/src/stage';
 import { pathOf } from '../../../../models/diagram-art/src/lines';
 import { COL, figure, type FigureFactory, guessFirst, named, pick, slider } from './kit';
 import { chirp, LOOK } from './look';
-import { para } from './parts';
+import { para, redrawInPlace } from './parts';
 import { playButton, type Call } from './sound';
 
 const W = 400;
@@ -169,7 +169,7 @@ export const detectorFigure = figure(['myotis'], (ctx, t) => {
       else parts.push(arrow(AX.x1 - 34, 178, AX.x1, 178, LOOK.color.soft, 2), LOOK.soft(388, 154, `sum ${sum.toFixed(0)}`, { anchor: 'end' }));
       parts.push(inside ? scope(AX.x0, AX.x1, WAVE, difference, 1, good) : quiet('silence: too high for the filter'));
     } else parts.push(quiet('silence between calls'));
-    redraw(live, ...parts);
+    redrawInPlace(live, ...parts);
   };
 
   const say = () => {

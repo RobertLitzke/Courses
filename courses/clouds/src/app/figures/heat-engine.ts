@@ -85,7 +85,7 @@ export const heatEngineFigure = figure(['cat3'], (ctx, t) => {
       }
       // Air spiralling in along the sea, faster for more wind.
       for (let i = 0; i < 6; i++) {
-        const k = (i / 6 + run * (0.05 + v * 0.0035)) % 1;
+        const k = (i / 6 + run) % 1;
         const pts: Pt[] = Array.from({ length: 12 }, (_, j) => {
           const s = Math.max(0, k - (1 - j / 11) * (0.1 + v * 0.0012));
           const r = size * (1.12 - 0.72 * s);
@@ -163,7 +163,7 @@ export const heatEngineFigure = figure(['cat3'], (ctx, t) => {
   const motion = stir(art.node, ctx, (dt) => {
     const { v } = now();
     turn += dt * v * 0.006;
-    run += dt;
+    run += dt * (0.15 + v * 0.0105);
     art.flow();
   }, 5);
   const by = (change: (v: number) => void) => (v: number) => { change(v); paint(); motion.wake(); };

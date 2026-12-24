@@ -101,7 +101,7 @@ export const amtFigure = figure(['amt'], (_ctx, t) => {
         ink(LEFT, 201, 'Spread exercised', { edge }),
         svg('rect', { x: S(0), y, width: S(free) - S(0), height: 14, fill: COL.gains }),
         svg('rect', { x: S(0), y, width: S(500_000) - S(0), height: 14, fill: 'none', stroke: INK, 'stroke-width': 1 }),
-        ink(RIGHT, 201, `no AMT up to ${k(free)}`, { anchor: 'end', color: deep(COL.gains), edge }),
+        ink(RIGHT, 201, `no AMT up to ${k(Math.floor(free / 1000) * 1000)}`, { anchor: 'end', color: deep(COL.gains), edge }),
         rule(S(spread), y - 5, S(spread), y + 19, over ? COL.bad : INK, '', 3),
         ...[0, 250_000, 500_000].map((v) => soft(S(v), y + 32, k(v), { anchor: v === 0 ? 'start' : v === 500_000 ? 'end' : 'middle' })),
       ] : []),

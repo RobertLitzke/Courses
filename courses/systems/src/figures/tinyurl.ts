@@ -63,8 +63,8 @@ export const FIGS = {
         parts.push(ax.curve(curve, COL.error, 2.6));
         if (grown === 1) parts.push(
           line(ax.X(hx), ax.Y(0.5), ax.X(hx), ax.Y(0), COL.error, 1.3, { 'stroke-dasharray': '4 3' }), ax.dot(hx, 0.5, COL.error),
-          LOOK.ink(ax.X(hx) + (late ? -8 : 9), ax.Y(0.5) + (late ? -7 : 16), `even at ${say(half)}`, { anchor: late ? 'end' : 'start', color: deep('error'), edge: '#eef3f7' }),
           line(ax.X(lx), ax.Y(0), ax.X(lx), ax.Y(1), COL.request, 1.6), ax.dot(lx, here, COL.request),
+          LOOK.ink(ax.X(hx) + (late ? -8 : 9), ax.Y(0.5) + (late ? -7 : 16), `even at ${say(half)}`, { anchor: late ? 'end' : 'start', color: deep('error'), edge: '#eef3f7' }),
           LOOK.ink(ax.X(lx) + (side === 'end' ? -7 : 7), ax.Y(0) - 8, `${say(links)} links`, { anchor: side, color: deep('request'), edge: '#eef3f7' }));
         f.readout.textContent = `${alpha}^${len} = ${say(N)} codes. Drawn at random, the chance that any two match reaches 50% after ${say(half)}. At ${say(links)} links: ${Math.round(here * 1000) / 10}% chance of at least one repeat, about ${pairs < 1 ? Number(pairs.toPrecision(1)) : say(pairs)} repeats expected.`;
       }
@@ -162,7 +162,7 @@ export const FIGS = {
     });
     const d = liveDiagram(ctx, reads(), {
       w: 400, h: 276, lines: 5, warm: 3200, tap: 'parts', fixed: ['users'],
-      names: (p) => (p.id === 'cache' || p.id === 'keys' ? 'above' : 'below'),
+      names: (p) => (p.id === 'keys' || (p.id === 'cache' && mode === 0) ? 'above' : 'below'),
       sub: (p) => (p.id === (mode ? 'cache' : 'keys') ? 'not used here' : undefined),
       mark: (w) => (mode === 1 && w.what === 'request' ? LIT.write : undefined),
       onFrame: (sys) => {

@@ -63,7 +63,7 @@ export const meanTimes = (g: readonly Animal[]) => Math.exp(g.reduce((s, a) => s
 // mammal lives, and bats break the rule by several times. Birds do too, which
 // points at flight.
 export const lifespanFigure = figure(['placed'], (_ctx, t) => {
-  const f = LOOK.frame(W, 292, 3);
+  const f = LOOK.frame(W, 292, 4);
   const g = svg('g');
   f.svg.append(g);
   let birds = false;
@@ -100,7 +100,7 @@ export const lifespanFigure = figure(['placed'], (_ctx, t) => {
       ]),
       ...(shown && birds ? [...all(BIRDS, COL.bird, 4.4), name(BIRDS[5], bird, -9, -4, 'end')] : []),
       ...(shown && odd ? [...all(ODD, COL.noise, 5), ...LOOK.tag([ax.X(ODD[0][1]) , ax.Y(ODD[0][2]) + 5], [ax.X(0.032), ax.Y(11)], ODD[0][0], [], { color: noise }), name(ODD[1], noise, -10, 5, 'end')] : []),
-      ...key(40, 284, items),
+      ...key(40, 284, items, { gap: 22 }),
     );
     if (!shown) return;
     const b = meanTimes(BATS);

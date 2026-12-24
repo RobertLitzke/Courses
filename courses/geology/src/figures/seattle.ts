@@ -178,7 +178,7 @@ export const seattleFaultFigure = figure(['raised'], (ctx, t) => {
       LOOK.ink(262, 77, 'Seattle', { anchor: 'middle' }),
       LOOK.ink(392, LAKE - 24, 'Lake', { anchor: 'end', color: BLUE }),
       LOOK.ink(392, LAKE - 9, 'Washington', { anchor: 'end', color: BLUE }),
-      LOOK.ink(200, SEA + 16, 'Puget Sound', { anchor: 'middle' }),
+      LOOK.ink(205, SEA + 16, 'Puget Sound', { anchor: 'middle' }),
       LOOK.ink(footX + 44, 214, 'Seattle fault', { color: RED }),
       LOOK.soft(W - 10, FOOT - 9, 'heights greatly exaggerated', { anchor: 'end', color: INK }),
     ];

@@ -81,7 +81,7 @@ function chart(): SVGElement[] {
       const left = ['Betelgeuse', 'Antares', 'Sun', 'Arcturus', 'Aldebaran'].includes(s.name);
       return [
         ...[9, 6].map((r) => svg('circle', { cx: x, cy: y, r, fill: glowColour(s.t), opacity: 0.18 })), svg('circle', { cx: x, cy: y, r: 3.4, fill: glowColour(s.t), stroke: INKS.cream, 'stroke-width': 0.8 }),
-        LOOK.cream(left ? x - 8 : s.name === 'Deneb' ? x - 3 : x + 8, y + (s.name === 'Deneb' ? 18 : below ? 14 : 4), s.name === 'Sun' ? 'the Sun' : s.name, { anchor: left ? 'end' : 'start', edge: LOOK.dusk[0] }),
+        LOOK.cream(left ? x - 8 : s.name === 'Deneb' ? x - 12 : x + 8, y + (s.name === 'Deneb' ? 19 : s.name === 'Betelgeuse' ? 1 : below ? 14 : 4), s.name === 'Sun' ? 'the Sun' : s.name, { anchor: left ? 'end' : 'start', edge: LOOK.dusk[0] }),
       ];
     }),
   ];
@@ -169,7 +169,7 @@ export const sameColourStill = () => {
     ...[10, 6].map((r) => svg('circle', { cx: 70, cy: 100, r, fill: c, opacity: 0.2 })), svg('circle', { cx: 70, cy: 100, r: (R * 0.7) / 25, fill: c }),
     LOOK.cream(70, 130, 'orange dwarf', { anchor: 'middle' }), LOOK.pale(70, 146, '0.7 Suns wide', { anchor: 'middle' }), LOOK.pale(70, 161, '0.15 Suns of light', { anchor: 'middle' }),
     LOOK.ink(gx, gy - 10, 'orange giant', { anchor: 'middle' }), LOOK.ink(gx, gy + 6, 'Arcturus', { as: 'note', anchor: 'middle' }), LOOK.ink(gx, gy + 22, '25 Suns wide', { as: 'note', anchor: 'middle' }), LOOK.ink(gx, gy + 37, '170 Suns of light', { as: 'note', anchor: 'middle' }),
-    patch(24, 275), LOOK.cream(38, 272, 'A square meter of either shines the same.'), LOOK.pale(38, 287, 'The giant has about 1,300 times as many of them.'),
+    patch(24, 275), LOOK.cream(38, 272, 'A square meter of either shines the same.'), LOOK.pale(38, 287, 'The giant has over a thousand times as many.'),
   );
   return { node: s.node };
 };
