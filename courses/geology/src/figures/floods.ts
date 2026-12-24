@@ -45,6 +45,7 @@ export const FLOOD_TOP = 120;
 export const bergsFigure = figure(['stranded'], (ctx, t) => {
   const holder = el('div', {}, el('p.map-note', {}, 'Loading the map…'));
   const f = frame({ drawing: holder, lines: 4 });
+  let open = false; // the question stays in the readout until the guess is in
   let pos = 0; // 0..100: water rising to 50, falling after
   let relief: Relief | null = null;
   let view: ReturnType<typeof mapView> | null = null;
@@ -75,9 +76,9 @@ export const bergsFigure = figure(['stranded'], (ctx, t) => {
     const where = track(pos);
     const aground = where.filter((w) => w.stuck);
     const top = aground.length ? Math.max(...aground.map((w) => w.z)) : 0;
-    f.readout.textContent = pos === 0
+    if (open) f.readout.textContent = pos === 0
       ? 'The Willamette Valley before the flood. Water backing up the Columbia from the narrow gorge at Kalama will flood it. Play the flood.'
-      : `${pos <= 50 ? 'The water is rising' : 'The water is draining away'}: ${Math.round(level)} m above today’s sea level at Portland. ${aground.length} of the ${BERGS.length} icebergs have run aground${aground.length ? `, the highest at about ${Math.round(top)} m, where the water was shallower than the ice was deep` : ''}.`;
+      : `${pos >= 100 ? 'The flood has drained away.' : `${pos <= 50 ? 'The water is rising' : 'The water is draining away'}: ${Math.round(level)} m above today’s sea level at Portland.`} ${aground.length} of the ${BERGS.length} icebergs have run aground${aground.length ? `, the highest at about ${Math.round(top)} m, where the water was shallower than the ice was deep` : ''}.`;
     if (pos >= 100 && t.goal === 'stranded') t.done();
     if (!relief || !view || !need || !shade || !ramp) return;
     view.paint({ shade, relief: 0.85, ground: ramp, colorAt: (i) => (need![i] <= level ? WATER : null) });
@@ -98,7 +99,7 @@ export const bergsFigure = figure(['stranded'], (ctx, t) => {
     options: ['On the valley floor, under the deepest water', 'Around the edges and up the sides, where the water was shallow', 'All in one pile at the valley’s entrance'],
     answer: 1, reveal: 'done',
     sliders: [ts],
-    after: () => paint(),
+    after: () => { open = true; paint(); },
   });
   f.controls.append(player(ts, ctx, { seconds: 14 }).node, ts.node);
   paint();

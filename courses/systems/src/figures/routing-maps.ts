@@ -4,13 +4,13 @@
 
 import { svg } from 'didactics/dom';
 import { line, redraw } from 'didactics/draw';
-import { stage, stir } from '../../../../models/diagram-art/src/stage';
+import { stage } from '../../../../models/diagram-art/src/stage';
 import { button, COL, figure, frame, named, pick, player, slider } from './kit';
 import { key } from './board-art';
 import { boundary, cellOf, CELLS, contract, customiseCell, dijkstra, bidirectional, hierarchyRoute, overlayRoute, roadGraph, straightLine, TRIPS, weights, type Route } from './routing';
 import { at, drawMap, FOOT, H, K, W } from './routing-search-art';
 import { deep, LIT, LOOK, TONE } from './look';
-import { trips } from './trips-art';
+import { drive, trips } from './trips-art';
 
 const mins = (s: number) => `${Math.round(s / 6) / 10} min`;
 
@@ -43,7 +43,7 @@ const searchFigure = figure(['ch'], (ctx, t) => {
   const go = trips();
   art.svg.append(words, go.node);
   // A car takes the route once it is found.
-  const live = stir(art.node, ctx, (dt) => go.step(dt), 2.2);
+  const live = drive(art.node, ctx, (dt) => go.step(dt), 3);
 
   const paint = () => {
     art.paint();
@@ -117,7 +117,7 @@ const shortcutStill = () => {
 };
 
 const crpFigure = figure(['jam'], (_ctx, t) => {
-  const f = LOOK.frame(400, 268, 4);
+  const f = LOOK.frame(400, 268, 5);
   const map = svg('g', { transform: `translate(4 20) scale(${K})` });
   const [gUnder, gTop, gHit] = [svg('g'), svg('g'), svg('g')];
   map.append(gUnder, gTop, gHit);

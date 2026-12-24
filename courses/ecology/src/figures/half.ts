@@ -157,7 +157,7 @@ export const halfFigure = figure(['half'], (_ctx, t) => {
       }),
       soft(392, 252, 'a bird: 5%', { anchor: 'end' }),
     );
-    f.readout.textContent = `Leave ${Math.round(kept * 100)}% of the land and, in the long run, about ${Math.round(k)}% of its species survive${spread ? ', if each species is spread across the land and is lost only when its whole range goes' : ', by the species-area rule run backward'}. Lose the rest and ${Math.round(100 - k)}% are eventually gone.`;
+    f.readout.textContent = kept > 0.995 ? 'All the land is left, and all its species with it. Take some away.' : `Leave ${Math.round(kept * 100)}% of the land and, in the long run, about ${Math.round(k)}% of its species survive${spread ? ', if each species is spread across the land and is lost only when its whole range goes' : ', by the species-area rule run backward'}. Lose the rest and ${Math.round(100 - k)}% are eventually gone.`;
     if (Math.abs(kept - 0.5) < 0.02) t.done();
   };
   const s = slider('Land left as habitat', 0, 1, 0.01, kept, (v) => `${Math.round(v * 100)}%`, (v) => { kept = v; paint(); }, 'plant');

@@ -74,7 +74,7 @@ export const countFigure = figure(['date'], (ctx, t) => {
         a.curve(Array.from({ length: 91 }, (_, k) => [k / 20, perKm2(k / 20)] as const).filter(([, v]) => v >= 1e-4 && v <= 1), PURPLE),
         ...SAMPLES.map((s) => a.dot(s.gyr, perKm2(s.gyr), COL.young, 4)),
         line(a.X(0), a.Y(MYSTERY_COUNT / AREA), a.X(4.5), a.Y(MYSTERY_COUNT / AREA), INK, 1.3, { 'stroke-dasharray': '4 4' }),
-        LOOK.ink(a.X(0) + 5, a.Y(MYSTERY_COUNT / AREA) - 6, `mystery plain: ${MYSTERY_COUNT}`),
+        LOOK.ink(a.X(0) + 5, a.Y(MYSTERY_COUNT / AREA) - 6, `mystery: ${MYSTERY_COUNT}`),
         line(a.X(gyr), a.Y(1), a.X(gyr), a.Y(1e-4), RED, 1.3),
         n / AREA >= 1e-4 && n / AREA <= 1 ? a.dot(gyr, n / AREA, COL.heat, 5.5) : null,
         svg('circle', { cx: 236, cy: a.Y(2.2e-4), r: 4, fill: COL.young, stroke: '#ffffff', 'stroke-width': 1.4 }),

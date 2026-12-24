@@ -47,8 +47,9 @@ export function tempo(s: Timeline): [at: number, sec: number][] {
   const usually = usual / PACE;
   for (const r of runs) {
     on(r.from, usually, QUIET);
-    // The middling message travels at the pace; the longest of them may go half as fast again.
-    on(r.to, Math.max(middle(r.v), Math.max(...r.v) / 1.5) / PACE);
+    // Messages that share the clock share the difference: the longest goes up to half as fast again as the pace, and the shortest is held back no more than it must be.
+    const [slow, fast] = [Math.min(...r.v), Math.max(...r.v)];
+    on(r.to, fast / Math.min(1.5, Math.sqrt(fast / slow)) / PACE);
   }
   on(s.tMax, usually, QUIET);
   return out;

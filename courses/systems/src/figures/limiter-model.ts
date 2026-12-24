@@ -134,7 +134,7 @@ function benchSpec(mode: number, failOpen: boolean, aRate: number, hot: { g1?: (
     links.push({ from: 'g1', to: 'redis', ms: 5 }, { from: 'g2', to: 'redis', ms: 5 }, { from: 'redis', to: 'api', ms: 5 });
     if (failOpen) links.push({ from: 'g1', to: 'api', ms: 9, via: [[302, 66], [302, 124]] }, { from: 'g2', to: 'api', ms: 9, via: [[302, 206], [302, 148]] });
   } else {
-    links.push({ from: 'g1', to: 'api', ms: 9, turn: 216 }, { from: 'g2', to: 'api', ms: 9, turn: 216 });
+    links.push({ from: 'g1', to: 'api', ms: 9, turn: 213 }, { from: 'g2', to: 'api', ms: 9, turn: 213 });
   }
   links.push({ from: 'api', to: 'db', ms: 5 });
   return { parts, links, seed: 7 };

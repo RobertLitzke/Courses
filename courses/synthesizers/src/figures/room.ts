@@ -166,9 +166,11 @@ export const roomFigure = figure(['room-sabine'], (ctx, t) => {
     const ir = impulse(REVERB.room, T, rate);
     const cols = 167;
     const per = Math.round((SHOWN * rate) / cols);
+    // The synth's gap before the tail grows with the time it rings; the first sound back in a real room takes one trip between walls.
+    const late = Math.max(0, Math.round((0.012 + 0.006 * T - between(v) / 343) * rate));
     const env = Array.from({ length: cols }, (_, k) => {
       let m = 0;
-      for (let i = k * per; i < Math.min(ir.length, (k + 1) * per); i++) m = Math.max(m, Math.abs(ir[i]));
+      for (let i = k * per + late; i < Math.min(ir.length, (k + 1) * per + late); i++) m = Math.max(m, Math.abs(ir[i]));
       return m;
     });
     // The tail's start is 0 dB; the early reflections stand above it. Each column is

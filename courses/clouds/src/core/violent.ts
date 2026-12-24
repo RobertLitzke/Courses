@@ -68,8 +68,8 @@ export function stormFuel(a: StormAir): Fuel {
 
 // ---- The cap through a day ----------------------------------------------------
 
-/** The ground's temperature through a spring day on the Plains, °C: 16 at 5 a.m., 34 at 3 p.m. */
-export const dayGroundC = (hour: number) => 16 + 18 * Math.max(0, Math.sin(((hour - 5) / 20) * Math.PI));
+/** The ground's temperature through a spring day on the Plains, °C: 16 at 5 a.m., 34 at 4 p.m. */
+export const dayGroundC = (hour: number) => 16 + 18 * Math.max(0, Math.sin(((hour - 5) / 22) * Math.PI));
 /** The day's dew point, °C: damp air in from the Gulf of Mexico. */
 export const DAY_DEW_C = 15;
 /**
@@ -85,7 +85,7 @@ export function capBreak(capC: number): { hour: number; groundC: number; fuel: F
   for (let hour = 5; hour <= 20; hour += 0.25) {
     const groundC = dayGroundC(hour);
     if (groundC >= breakC(capC)) return { hour, groundC, fuel: stormFuel({ groundC, dewC: DAY_DEW_C, capC: 0 }) };
-    if (hour > 15) break;
+    if (hour > 16) break;
   }
   return null;
 }

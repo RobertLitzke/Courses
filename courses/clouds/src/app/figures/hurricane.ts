@@ -89,7 +89,7 @@ export const shipThroughFigure = figure(['eye'], (_ctx, t) => {
     const [w, p] = [windAt(at), pressureAt(at)];
     // The ship sails east. The wind blows anticlockwise round the center: from the north on its west side, from the south on its east side.
     const from = Math.abs(at) < EYE_KM ? 'calm' : at < 0 ? 'north' : 'south';
-    const long = 14 + w * 0.42;
+    const long = 23 + w * 0.36;
     const x = X(at);
     const s = from === 'north' ? 1 : -1;
     const ax = x + (at < 0 ? (x < 62 ? 18 : -16) : x > W - 26 ? -18 : 16);
@@ -218,7 +218,7 @@ export const surgeFigure = figure(['surge'], (_ctx, t) => {
         ? [gust(150, SEAY + 12, 262, SEAY - 6, COL.blue, 4.6), LOOK.cream(150, H - 36, 'a wide, shallow shelf', { anchor: 'middle' }), LOOK.pale(150, H - 20, 'no room to flow back', { anchor: 'middle' })]
         : [flow(bend([140, SEAY + 10], [276, SEAY + 4], [240, SEAY + 40]), COL.blue, 4.6), gust(222, SEAY + 52, 96, SEAY + 54, COL.blue, 4.6), LOOK.cream(150, H - 12, 'steep: deep water close in, room to flow back', { anchor: 'middle' })]),
       line(COAST - 8, SEAY, COAST - 8, SEAY - s * M, deep, 1.6), line(COAST - 12, SEAY, COAST - 4, SEAY, deep, 1.6), line(COAST - 12, SEAY - s * M, COAST - 4, SEAY - s * M, deep, 1.6),
-      LOOK.ink(COAST - 16, SEAY - s * M * 0.5 - (s > 3 ? 0 : 16), `${s.toFixed(1)} m`, { as: 'title', anchor: 'end', color: deep, edge: '#eee4ee' }),
+      LOOK.ink(COAST - 8, SEAY - s * M - 9, `${s.toFixed(1)} m`, { as: 'title', anchor: 'middle', color: deep, edge: '#eee4ee' }),
     );
     if (q.asking()) {
       f.readout.textContent = `A Category 4 hurricane blows straight onshore. Here the sea floor drops away steeply near the coast, and the sea at the shore rises ${s.toFixed(1)} m. The same storm hits a coast with a wide, shallow shelf…`;

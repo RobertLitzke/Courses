@@ -49,6 +49,8 @@ export interface Scope {
   under: SVGGElement;
   over: SVGGElement;
   draw(traces: Trace[]): void;
+  /** Change how many seconds the screen spans, for a figure that keeps the same number of waves on it. */
+  across(seconds: number): void;
   /** Change the screen's range, redrawing the grid; traces are redrawn on the next `draw`. */
   range(vmin: number, vmax: number): void;
   /** Put the beam at a fraction of the way across, on the first trace; NaN hides it. */

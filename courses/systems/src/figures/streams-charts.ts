@@ -107,7 +107,7 @@ function sketchFigure(t: Task) {
     const cw = 336 / shown;
     const parts: SVGElement[] = [
       LOOK.ink(12, 21, `${d} × ${w} = ${num(w * d)} counters`, { as: 'title', color: deep('data') }),
-      LOOK.soft(388, 21, `${num(w * d * 4)} bytes`, { anchor: 'end' }),
+      LOOK.soft(388, 21, `${num(w * d * 4)} B; exact ${num(PAGES * 12)} B`, { anchor: 'end' }),
     ];
     const max = Math.max(...r.sketch.rows.map((row) => Math.max(...row)));
     for (let row = 0; row < d; row++) {
@@ -136,7 +136,7 @@ function sketchFigure(t: Task) {
     redraw(g, ...parts);
     f.readout.textContent = r.topRight === 10
       ? `With ${(w * d).toLocaleString('en-US')} counters the sketch names the top ten pages correctly. The busiest page had ${num(r.top1.truth)} views and is estimated at ${num(r.top1.est)}. Each counter is shared by about ${Math.round(PAGES / w).toLocaleString('en-US')} pages, and the smallest of an item's counters is the one least crowded by heavy neighbors.`
-      : `With ${(w * d).toLocaleString('en-US')} counters, each counter is shared by about ${Math.round(PAGES / w).toLocaleString('en-US')} pages, and the noise from them pushes rare pages into the top ten. Widen the rows or add a row.`;
+      : `With ${(w * d).toLocaleString('en-US')} counters, each counter is shared by about ${Math.round(PAGES / w).toLocaleString('en-US')} pages, and the noise pushes rare pages into the top ten: the busiest page had ${num(r.top1.truth)} views and is estimated at ${num(r.top1.est)}. Widen the rows or add a row.`;
     if (t.goal === 'top10' && r.topRight === 10 && w * d <= 2500) t.done();
   };
   const width = slider('Counters a row', { min: 16, max: 2048, scale: 'log', value: w, color: 'data', show: (v) => String(Math.round(v)), onInput: (v) => {

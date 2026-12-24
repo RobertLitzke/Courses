@@ -147,8 +147,8 @@ export const PLACES = [
 
 /** The name of each biome where there is room for it on the chart: °C, cm, words, and light words on a dark patch. */
 const NAMES_AT: readonly (readonly [number, number, string, boolean?])[] = [
-  [-9.6, 40, 'Tundra'], [-1, 52, 'Conifers', true], [11.5, 9, 'Grassland or desert'], [11.5, 57, 'Woodland'], [11.5, 145, 'Broadleaf forest'], [11.5, 235, 'Temperate', true], [11.5, 215, 'rainforest', true],
-  [25, 22, 'Hot desert'], [25, 80, 'Savanna'], [25, 190, 'Seasonal'], [25, 170, 'forest'], [25, 330, 'Tropical', true], [25, 310, 'rainforest', true],
+  [-9.6, 40, 'Tundra'], [-1, 52, 'Conifers', true], [11.5, 10.5, 'Grassland or desert'], [11.5, 57, 'Woodland'], [11.5, 145, 'Broadleaf forest'], [11.5, 243, 'Temperate', true], [11.5, 215, 'rainforest', true],
+  [25, 22, 'Hot desert'], [25, 80, 'Savanna'], [25, 198, 'Seasonal'], [25, 170, 'forest'], [25, 338, 'Tropical', true], [25, 310, 'rainforest', true],
 ];
 
 /**

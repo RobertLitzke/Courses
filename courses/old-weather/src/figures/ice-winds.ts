@@ -79,7 +79,7 @@ export const dustFallFigure = figure(['far'], (_ctx, t) => {
   const ref = deposit(5, 8).total;
   const thick = (km: number, w: number, s: number) => (deposit(km, w).total / ref) * s * 100;
   const across = { from: 0, to: 150, marks: [[0, ''], [50, ''], [100, ''], [150, '']] as const };
-  const a = axes(LOOK, { x: 48, y: 34, w: 340, h: 88, across, up: { from: 0, to: 150, marks: [[0, '0'], [50, '50'], [100, '100']], name: 'Thickness of the loess' } });
+  const a = axes(LOOK, { x: 48, y: 34, w: 340, h: 88, across, up: { from: 0, to: 150, marks: [[0, ''], [50, '50'], [100, '100']], name: 'Thickness of the loess' } });
   const b = axes(LOOK, { x: 48, y: 158, w: 340, h: 94, across: { from: 0, to: 150, marks: [[0, '0 km'], [50, '50'], [100, '100'], [150, '150']], name: 'distance downwind (north-east)' }, up: { from: 0, to: 70, marks: [0, 25, 50], name: 'Average grain size, µm' } });
   const g = svg('g');
   const pile = svg('g', { 'clip-path': 'url(#dust-panel)' });
@@ -98,7 +98,7 @@ export const dustFallFigure = figure(['far'], (_ctx, t) => {
       ...(moved ? [b.curve(kms.map((k) => [k, averageGrain(k, 8)] as const), LOOK.color.soft, 1.4, '4 3'), LOOK.soft(382, 50, 'dashed: 8 m/s, silt × 1', { anchor: 'end' })] : []),
       b.curve(kms.map((k) => [k, averageGrain(k, wind)] as const), LOOK.deep(COL.wind), 2.6),
       gust(120 + wind * 3, 64, 90, 30 + wind * 6, LOOK.deep(COL.wind), { wide: 3 + wind * 0.25 }), LOOK.ink(98, 50, `wind ${wind} m/s`, { color: LOOK.deep(COL.wind) }),
-      b.dot(100, at100, LOOK.deep(COL.wind), 5), LOOK.ink(b.X(100) + 8, b.Y(at100) - 9, `${Math.round(at100)} µm`, { color: LOOK.deep(COL.wind) }));
+      b.dot(100, at100, LOOK.deep(COL.wind), 5), LOOK.ink(b.X(100) + 8, b.Y(at100) + (wind < 8 ? 17 : -9), `${Math.round(at100)} µm`, { color: LOOK.deep(COL.wind) }));
     const share = Math.round((deposit(100, wind).total * 100) / deposit(5, wind).total);
     f.readout.textContent = `At ${wind} m/s, the loess 100 km downwind averages ${Math.round(at100)} µm grains, and it is ${share}% as thick as it is 5 km out. ${supply !== 1 ? `${supply > 1 ? 'More silt thickens' : 'Less silt thins'} the loess everywhere but leaves the grain sizes as they were.` : 'A stronger wind carries coarser grains this far.'}`;
     if (at100 >= 25 && t.goal === 'far') t.done();

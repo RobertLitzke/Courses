@@ -18,7 +18,7 @@ export const SAMPLED = 1958;
 /** The innermost ring counted in the core, before any correction. */
 export const COUNTED = 1870;
 export const CORRECTIONS = [
-  { name: 'Cross-date the core', years: 2, why: 'finds 2 missing rings' },
+  { name: 'Cross-date the core', years: 2, why: '2 missing rings' },
   { name: 'Allow for the missed pith', years: 6, why: 'about 6 rings inside the core' },
   { name: 'Allow for growing to coring height', years: 8, why: 'about 8 years to reach 50 cm' },
 ] as const;

@@ -149,7 +149,7 @@ export function rightShare(m: readonly OnRoad[], truth: readonly number[]): numb
 }
 
 const matchFigure = figure(['viterbi'], (_ctx, t) => {
-  const f = LOOK.frame(400, 246, 4);
+  const f = LOOK.frame(400, 246, 5);
   const g = svg('g');
   f.svg.append(g);
   const S = 0.61;
@@ -360,7 +360,7 @@ function hourChart(all: readonly Sample[], pub: { speed: number[]; live: boolean
 }
 
 const windowFigure = figure(['window'], (_ctx, t) => {
-  const f = LOOK.frame(400, 272, 4);
+  const f = LOOK.frame(400, 272, 6);
   const g = svg('g');
   f.svg.append(g);
   let r: Rules = { window: 5, fewest: 3, groups: false };
@@ -407,7 +407,7 @@ export function quietStreet(day: Day): { all: Sample[]; truth: (m: number) => nu
 const HAND_RULES: Rules = { window: 5, fewest: 3, groups: false };
 
 const handcartFigure = figure(['check'], (_ctx, t) => {
-  const f = LOOK.frame(400, 272, 4);
+  const f = LOOK.frame(400, 272, 5);
   const g = svg('g');
   f.svg.append(g);
   let day: Day = 'handcart';

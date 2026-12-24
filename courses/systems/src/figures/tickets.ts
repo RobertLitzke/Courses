@@ -7,9 +7,10 @@ import { svg } from 'didactics/dom';
 import { sequenceView, type Lane, type Mark, type Message } from 'sysdiagram/sequence';
 import { count } from 'sysdiagram/numbers';
 import { SEQUENCE, System as SystemClass, type LinkSpec, type PartSpec, type System } from './diagram';
-import { COL, figure, named, pick, player, slider } from './kit';
+import { COL, figure, named, pick, slider } from './kit';
 import { estimateFigure } from './estimate-art';
 import { deep, LOOK } from './look';
+import { timelinePlayer } from './tempo-art';
 
 // ---------------------------------------------------------------------------
 // The estimate.

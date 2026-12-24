@@ -32,6 +32,9 @@
 
 .synth-fig .synth-head { display: flex; align-items: center; gap: 10px; }
 .synth-fig .synth-head .note { flex: 1; margin: 0; line-height: 1.4; }
+/* Beside the target button there is little width left on a phone: the note goes under them. */
+.synth-fig .synth-head:has(> .hear) { flex-wrap: wrap; }
+.synth-fig .synth-head .hear ~ .note { flex: 1 1 240px; }
 .synth-fig .btn { background: rgba(255, 255, 255, 0.45); box-shadow: none; }
 .synth-fig .btn:hover:not(:disabled) { background: #ffffff; }
 .synth-fig .btn-small { font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; text-transform: none; min-height: 36px; padding: 5px 12px; }

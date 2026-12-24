@@ -9,7 +9,7 @@ import { Ring } from 'sysdiagram/ring';
 import type { Lane, Mark, Message } from 'sysdiagram/sequence';
 import { COL, figure, named, slider, tint, toggles } from './kit';
 import { deep, LOOK, TONE } from './look';
-import { seqFigure } from './sequence-art';
+import { seqFigure, waits as inLine } from './sequence-art';
 
 export const NODES = 'ABCDEFGHIJ'.split('');
 
@@ -56,6 +56,8 @@ export interface QuorumRun {
   lanes: Lane[];
   messages: Message[];
   marks: Mark[];
+  /** Where a message stands in line before it is dealt with, ms. */
+  waits: { lane: string; from: number; to: number; words: string }[];
   tMax: number;
   /** When the coordinator answered the write, ms, and whether it succeeded. */
   writeDone: number;
@@ -70,7 +72,8 @@ export interface QuorumRun {
 /**
  * A put of v2 and then a get of the same key, with N = 3: the key's
  * preference list is A, B, C, and D is next on the ring. A coordinates the
- * put; B and C are slow to receive it (busy, or far away). The get is
+ * put; it reaches B and C at once and waits its turn there (`waits`), longer
+ * at C. The get is
  * coordinated by D, which asks the replicas and answers with the newest of
  * the first R replies; C, the slow writer, happens to be the quickest to
  * answer D. With B down, a strict quorum can count only A and C; a sloppy
@@ -88,6 +91,7 @@ export function quorumRun(o: QuorumSetup): QuorumRun {
   ];
   const messages: Message[] = [];
   const marks: Mark[] = [];
+  const waits: QuorumRun['waits'] = [];
   const m = (from: string, to: string, send: number, arrive: number, label: string | undefined, color: string, lost = false) => messages.push({ from, to, send, arrive, label, color, lost });
   // When each node holds v2.
   const has: Record<string, number> = { A: Infinity, B: Infinity, C: Infinity, D: Infinity };
@@ -95,24 +99,26 @@ export function quorumRun(o: QuorumSetup): QuorumRun {
   has.A = 20;
   marks.push({ lane: 'A', at: 20, text: 'v2', color: COL.write });
   const acks: number[] = [20];
-  // To B: slow; lost if B is down.
+  // To B: it waits there; lost if B is down.
   if (!bDown) {
-    m('A', 'B', 20, 140, undefined, COL.write);
-    has.B = 140;
-    marks.push({ lane: 'B', at: 140, text: 'v2', color: COL.write });
-    m('B', 'A', 140, 180, undefined, COL.answer);
+    m('A', 'B', 20, 30, undefined, COL.write);
+    waits.push({ lane: 'B', from: 30, to: 165, words: '' });
+    has.B = 165;
+    marks.push({ lane: 'B', at: 165, text: 'v2', color: COL.write });
+    m('B', 'A', 165, 180, undefined, COL.answer);
     acks.push(180);
   } else {
-    m('A', 'B', 20, 140, undefined, COL.write, true);
+    m('A', 'B', 20, 40, undefined, COL.write, true);
     if (sloppy) {
-      m('A', 'D', 20, 50, 'v2 for B', COL.write);
-      has.D = 50;
-      marks.push({ lane: 'D', at: 50, text: 'hint', side: 'left', color: COL.write });
-      m('D', 'A', 50, 80, undefined, COL.answer);
-      acks.push(80);
+      m('A', 'D', 20, 35, 'v2 for B', COL.write);
+      has.D = 35;
+      marks.push({ lane: 'D', at: 35, text: 'hint', side: 'left', color: COL.write });
+      m('D', 'A', 35, 50, undefined, COL.answer);
+      acks.push(50);
     }
   }
-  m('A', 'C', 20, 300, undefined, COL.write);
+  m('A', 'C', 20, 60, undefined, COL.write);
+  waits.push({ lane: 'C', from: 60, to: 300, words: 'v2 waits' });
   has.C = 300;
   marks.push({ lane: 'C', at: 300, text: 'v2', color: COL.write });
   m('C', 'A', 300, 330, undefined, COL.answer);
@@ -127,19 +133,21 @@ export function quorumRun(o: QuorumSetup): QuorumRun {
   const start = writeDone + 30;
   m('client', 'D', start, start + 20, 'get', COL.request);
   const r = start + 20;
-  const asked: { node: string; out: number }[] = [];
-  if (sloppy) asked.push({ node: 'D', out: 0 });
-  asked.push({ node: 'C', out: 20 });
-  if (!bDown) asked.push({ node: 'B', out: 40 });
-  asked.push({ node: 'A', out: 60 });
+  // `out` is one way, ms; `back` is when its reply is in: B and A are busy, and keep the question waiting.
+  const asked: { node: string; out: number; back: number }[] = [];
+  if (sloppy) asked.push({ node: 'D', out: 0, back: 0 });
+  asked.push({ node: 'C', out: 20, back: 40 });
+  if (!bDown) asked.push({ node: 'B', out: 24, back: 80 });
+  asked.push({ node: 'A', out: 20, back: 120 });
   const replies = asked.map((a) => {
-    const at = r + a.out;
+    const at = r + a.back - a.out;
     const v: 'v1' | 'v2' = has[a.node] <= at ? 'v2' : 'v1';
     if (a.node !== 'D') {
-      m('D', a.node, r, at, undefined, COL.request);
-      m(a.node, 'D', at, at + a.out, v, v === 'v2' ? COL.answer : COL.error);
+      m('D', a.node, r, r + a.out, undefined, COL.request);
+      if (at > r + a.out) waits.push({ lane: a.node, from: r + a.out, to: at, words: '' });
+      m(a.node, 'D', at, r + a.back, v, v === 'v2' ? COL.answer : COL.error);
     }
-    return { node: a.node, back: at + a.out, v };
+    return { node: a.node, back: r + a.back, v };
   }).sort((x, y) => x.back - y.back);
   const got = replies.slice(0, Math.min(o.R, replies.length));
   const readValue: 'v1' | 'v2' = got.some((g) => g.v === 'v2') ? 'v2' : 'v1';
@@ -152,12 +160,12 @@ export function quorumRun(o: QuorumSetup): QuorumRun {
   if (bDown) {
     marks.push({ lane: 'B', at: BACK, text: 'back', color: COL.answer });
     if (sloppy) {
-      messages.push({ from: 'D', to: 'B', send: BACK + 10, arrive: BACK + 50, label: 'handed off', at: 0.68, color: COL.write });
-      marks.push({ lane: 'B', at: BACK + 50, text: 'v2', color: COL.write });
+      messages.push({ from: 'D', to: 'B', send: BACK + 10, arrive: BACK + 35, label: 'handed off', at: 0.25, color: COL.write });
+      marks.push({ lane: 'B', at: BACK + 35, text: 'v2', color: COL.write });
     }
     tMax = Math.max(tMax, BACK + 80);
   }
-  return { lanes, messages, marks, tMax, writeDone, writeOk, readValue, stale, readDone };
+  return { lanes, messages, marks, waits, tMax, writeDone, writeOk, readValue, stale, readDone };
 }
 
 /** Merkle trees over 8 key ranges of two replicas, which differ in range `diff`; returns the hashes, level by level, root first. */
@@ -199,6 +207,7 @@ export const FIGS = {
         run = quorumRun(set);
         return { ...run, story: [0, run.writeDone + 20, run.readDone].map((at) => ({ at, text: say(at) })) };
       },
+      over: (now, view) => run.waits.flatMap((w) => inLine(view, w.lane, w.from, w.to, now, w.words, w.lane === 'C' ? 'left' : 'right')),
       onTime: (now) => {
         if (now < run.readDone) return;
         if (run.stale) sawStale = true;

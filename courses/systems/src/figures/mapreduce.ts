@@ -183,6 +183,8 @@ export const FIGS = {
     const X = (s: number) => x0 + (Math.min(s, AXIS_MAX) / AXIS_MAX) * (x1 - x0);
     const floor = top + 20 * rowH;
 
+    /** A task's bar, kept once the task has ended. */
+    const kept = new Map<object, SVGElement[]>();
     const paint = () => {
       const parts: SVGElement[] = [svg('rect', { x: x0, y: top, width: x1 - x0, height: 20 * rowH, fill: '#ffffff', opacity: 0.45 })];
       for (let s = 20; s <= AXIS_MAX; s += 20) parts.push(line(X(s), top, X(s), floor, TONE.ink, 0.8, { opacity: 0.16 }));
@@ -199,17 +201,25 @@ export const FIGS = {
         const y = top + r.worker * rowH + 1.4;
         const end = Math.min(r.end, now);
         const finished = r.end <= now;
+        if (!finished) kept.delete(r);
+        const bar = kept.get(r);
+        if (bar) {
+          parts.push(...bar);
+          continue;
+        }
         const col = r.kind === 'map' ? COL.request : COL.write;
         const bad = finished && (r.fate === 'killed' || r.fate === 'lost');
         const gone = finished && r.fate === 'cancelled';
         const [x, w] = [X(r.start) + 0.6, Math.max(0.8, X(end) - X(r.start) - 1.2)];
-        parts.push(svg('rect', {
+        const made: SVGElement[] = [svg('rect', {
           x, y, width: w, height: rowH - 2.8,
           fill: gone ? '#f7fafc' : bad ? '#f3d3ce' : r.backup ? tint(col, 0.35) : col,
           stroke: bad ? COL.error : gone ? COL.soft : col, 'stroke-width': r.backup || bad || gone ? 1.2 : 0.6, ...(gone ? { 'stroke-dasharray': '3 2' } : {}),
-        }));
+        })];
         // Lost work is struck through, so it is not told by its color alone.
-        if (bad) parts.push(line(x, y + rowH - 2.8, x + w, y, COL.error, 1.3));
+        if (bad) made.push(line(x, y + rowH - 2.8, x + w, y, COL.error, 1.3));
+        if (finished) kept.set(r, made);
+        parts.push(...made);
       }
       parts.push(line(x0, floor, x1, floor, TONE.ink, 1.3));
       for (let s = 0; s <= AXIS_MAX; s += 20) parts.push(line(X(s), floor, X(s), floor + 5, TONE.ink, 1.3), LOOK.soft(X(s), floor + 18, s ? `${s}` : '0 s', { anchor: 'middle' }));
@@ -227,7 +237,7 @@ export const FIGS = {
       const reds = job.runs.filter((r) => r.kind === 'reduce' && r.fate === 'done' && r.end <= now).length;
       const extra = Math.round((job.wasted / job.spent) * 100);
       f.readout.textContent = now >= job.finish
-        ? `The job finished at ${Math.round(job.finish)} s. A healthy run takes ${Math.round(runJob().finish)} s. ${set.backups ? `Copies stopped because the other copy won took ${extra}% of the worker time.` : 'Backup tasks are off.'}`
+        ? `The job finished at ${Math.round(job.finish)} s. A healthy run takes ${Math.round(healthy)} s. ${set.backups ? `Copies stopped because the other copy won took ${extra}% of the worker time.` : 'Backup tasks are off.'}`
         : `At ${Math.round(now)} s: ${maps} of 200 map tasks and ${reds} of 100 reduce tasks done.${now >= job.mapsDone ? ' Every map is done, so the reduces can run.' : ' Reduces wait for every map.'}`;
       if (t.goal === 'backup' && set.slow && set.backups && now >= job.finish) t.done();
     };

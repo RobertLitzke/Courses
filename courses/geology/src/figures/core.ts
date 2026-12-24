@@ -40,7 +40,10 @@ function rayFigure(goal: 'shadow' | 'lehmann') {
     const paint = () => {
       const rays = fan(m, 240, 20);
       const { bins, fromInner } = arrivals(rays);
-      const sh = shadow(bins);
+      // The last few degrees get too few of these rays to count: S waves never come out there, and P waves do.
+      const seen = shadow(bins);
+      const sh: [number, number] | null = !seen || seen[1] < 171 ? seen : m.wave === 'S' ? [seen[0], 180] : seen[0] > 150 ? null : seen;
+      const dark = (d: number) => !!sh && d >= sh[0] && d < sh[1];
       const innerIn = fromInner.slice(110, 141).reduce((a, b) => a + b, 0);
       const parts: SVGElement[] = [svg('circle', { cx, cy, r: R, fill: INSIDE.mantle, stroke: INSIDE.edge, 'stroke-width': 1.3 })];
       if (m.core > 0) parts.push(svg('circle', { cx, cy, r: m.core * k, fill: INSIDE.core }));
@@ -52,7 +55,7 @@ function rayFigure(goal: 'shadow' | 'lehmann') {
         parts.push(polyline(ray.path.map(([r, th]) => at(r, th)), color, ray.inner ? 1.5 : 1.1, { opacity: ray.lands === null ? 0.55 : 0.9 }));
       });
       // The surface from 0° to 180°: where waves arrive.
-      for (let d = 0; d < 180; d++) if (bins[d]) parts.push(polyline(arc(d, d + 1, 1.045), fromInner[d] && inner ? RAY.inner : RAY.arrive, 4));
+      for (let d = 0; d < 180; d++) if (bins[d] || (d > 150 && !dark(d) && m.wave === 'P')) parts.push(polyline(arc(d, d + 1, 1.045), fromInner[d] && inner ? RAY.inner : RAY.arrive, 4));
       if (sh) {
         const to = Math.min(180, sh[1]);
         parts.push(polyline(arc(sh[0], to, 1.045), RAY.none, 2, { 'stroke-dasharray': '3 4' }));
@@ -86,7 +89,7 @@ function rayFigure(goal: 'shadow' | 'lehmann') {
           ? `No core: speed only rises with depth, so every ray curves gently back up and ${m.wave} waves arrive all around the Earth.`
           : m.wave === 'S'
             ? `S waves can’t travel through liquid. Every S wave that reaches the core stops there. ${where}`
-            : `${where} ${good ? 'That is the shadow Gutenberg mapped, from about 104° (here 100°) to 140°.' : m.coreSpeed >= 13.7 ? 'A core faster than the mantle above it bends waves outward instead.' : ''}`;
+            : `${where} ${good ? 'That is the shadow Gutenberg mapped, from about 104° (here 100°) to 143°.' : m.coreSpeed >= 13.7 ? 'A core faster than the mantle above it bends waves outward instead.' : ''}`;
         if (good && t.goal === 'shadow') t.done();
       } else {
         f.readout.textContent = m.inner === 0

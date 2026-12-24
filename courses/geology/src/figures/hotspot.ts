@@ -135,14 +135,14 @@ export const plumeFigure = figure(['speed'], (_ctx, t) => {
     redraw(g, ...parts);
     const kauai = distance(CHAIN[5]);
     const ok = cm >= 8 && cm <= 10.5;
-    f.readout.textContent = `At ${cm.toFixed(1)} cm a year, a volcano built over the plume is carried ${Math.round(cm * 10)} km in a million years; Kauaʻi, ${Math.round(kauai / 10) * 10} km away, would be ${(kauai / (cm * 10)).toFixed(1)} million years old (measured: 5.1). ${ok ? 'The red dots now sit on the dated volcanoes as far as Midway. Past the bend they overshoot: the Emperor seamounts are closer together than this speed predicts, because before 47 million years ago the plume itself was drifting south.' : cm < 8 ? 'Too slow: each red dot falls short of the volcano of its age, so the model’s islands are too old for their distance.' : 'Too fast: each red dot runs past the volcano of its age, so the model’s islands are too young for their distance.'}`;
+    f.readout.textContent = `At ${cm.toFixed(1)} cm a year, a volcano built over the plume moves ${Math.round(cm * 10)} km in a million years, which makes Kauaʻi ${(kauai / (cm * 10)).toFixed(1)} million years old (measured: 5.1). ${ok ? 'The dots fit as far as Midway. Past the bend they overshoot, because before 47 million years ago the plume itself was drifting south.' : cm < 8 ? 'Too slow: each red dot falls short of the volcano of its age, so the model’s islands are too old for their distance.' : 'Too fast: each red dot runs past the volcano of its age, so the model’s islands are too young for their distance.'}`;
     if (ok && t.goal === 'speed') t.done();
   };
   const sp = slider('Plate speed', 1, 20, 0.1, cm, (v) => `${v.toFixed(1)} cm a year`, (v) => { cm = v; paint(); }, 'heat');
   f.controls.append(sp.node);
   paint();
   guessFirst(t, f, {
-    ask: 'Kauaʻi is about 520 km from Kīlauea and about 5 million years old. How fast must the Pacific plate be moving? Guess first.',
+    ask: 'Kauaʻi is about 540 km from Kīlauea along the chain and about 5 million years old. How fast must the Pacific plate be moving? Guess first.',
     options: ['About 1 mm a year', 'About 10 cm a year', 'About 10 m a year'],
     answer: 1, reveal: 'done',
     sliders: [sp],

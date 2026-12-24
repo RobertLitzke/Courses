@@ -169,7 +169,13 @@ export const furnaceFigure = figure(['crystals'], (_ctx, t) => {
     if (ctx) paintTexture(ctx, melt, mm, cr);
     if (rock.photo !== shown) {
       shown = rock.photo ?? '';
-      shot.replaceChildren(...(rock.photo ? [photoNode(rock.photo, { aspect: 1.5 })] : []));
+      const photo = rock.photo ? photoNode(rock.photo, { aspect: 1.5 }) : null;
+      shot.replaceChildren(...(photo ? [photo] : []));
+      // The credit goes beside the photo, under the name, so the controls stay on the screen.
+      const credit = photo?.querySelector('figcaption');
+      credit?.setAttribute('style', 'padding:4px 0 0');
+      credit?.querySelectorAll<HTMLElement>('p, a').forEach((n) => { n.style.color = LOOK.color.soft; });
+      side.replaceChildren(name, ...(credit ? [credit] : []));
       shot.style.display = rock.photo ? '' : 'none';
     }
     name.textContent = `${rock.name}: ${rock.says}.`;

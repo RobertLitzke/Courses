@@ -6,10 +6,11 @@
 
 import { svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
-import { stage, stir } from '../../../../models/diagram-art/src/stage';
+import { stage } from '../../../../models/diagram-art/src/stage';
 import { dayX, drawChanges, EACH, FLOOR, H, OFFICE, viewX, W, type Scene } from './changes-art';
 import { figure, frame, named, pick, slider } from './kit';
 import { LIT, LOOK } from './look';
+import { drive } from './trips-art';
 
 export const PER_DAY = 10_000;
 /** Share of proposed changes in each tier: a moved shop, a changed road rule, a closed road or a renamed city. */
@@ -113,7 +114,7 @@ export const FIGS = {
       ].join(' ');
     };
     // The lights move while the reader plays, then rest.
-    const flow = stir(art.node, ctx, (dt) => { scene.t += dt; art.flow(); }, 4);
+    const flow = drive(art.node, ctx, (dt) => { scene.t += dt; art.flow(); }, 4);
     const change = () => {
       r = triage(c, reviewers, two);
       Object.assign(scene, { shares: [r.autoShare, TIERS[0].share - r.autoShare, TIERS[1].share, TIERS[2].share], reviewers, busy: Math.min(1, r.demand / r.capacity), backlog: r.backlog, wrong: r.badBy, over: r.waitHours > 48 });

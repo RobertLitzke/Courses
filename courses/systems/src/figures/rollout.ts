@@ -332,7 +332,7 @@ export const FIGS = {
   },
 
   'rollout-fleet': figure(['lean'], (_ctx, t) => {
-    const f = LOOK.frame(400, 296, 5);
+    const f = LOOK.frame(400, 296, 6);
     const g = svg('g');
     f.svg.append(g);
     const o: FleetChoices = { delta: false, wifiFirst: false, deltaPaths: 1, spreadDays: 1 };
@@ -366,7 +366,7 @@ export const FIGS = {
         ...[0, 7, 14, 21, 28, 35, 42].map((d) => LOOK.soft(X(d), y1 + 17, d ? `${d}` : 'day 0', { anchor: d === 42 ? 'end' : 'middle' })),
         ...(p.daysTo95 <= DAYS ? [svg('circle', { cx: X(p.daysTo95), cy: Y(0.95), r: 4.6, fill: COL[p.daysTo95 <= 21 ? 'good' : 'error'], stroke: '#ffffff', 'stroke-width': 1.4 })] : []));
       f.readout.textContent = [
-        `Each monthly release: ${sayBytes(p.totalBytes)} sent, ${sayBytes(p.cellBytes)} of it over cellular for about $${count(p.cellCost)}.`,
+        `Each monthly release: ${sayBytes(p.totalBytes)} sent, ${sayBytes(p.cellBytes)} of it over cellular for about $${count(Number(p.cellCost.toPrecision(2)))}.`,
         `${Number.isFinite(p.daysTo95) ? `95% of cars have it after ${p.daysTo95} days` : 'Fewer than 95% have it after 90 days'}; ${pct(p.lagging30)} still on older releases after 30 days.`,
         o.delta ? `${pct(p.fullShare)} of cars are too far behind for a delta and get everything. ${o.deltaPaths} upgrade ${o.deltaPaths === 1 ? 'path' : 'paths'} to build and test.` : 'Every car downloads the whole release, though most of it hasn\'t changed.',
       ].join(' ');

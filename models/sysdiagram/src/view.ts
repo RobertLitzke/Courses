@@ -75,7 +75,7 @@ export interface ViewOptions {
   /** Rows a queue stands in beside the road. Default 2. */
   rows?: number;
   /** Colour of a mark on the road, when it is not the request's, the answer's or the error's own (a write, say). */
-  mark?: (w: { from: string; to: string; what: 'request' | 'answer' | 'miss' | 'error'; key: number }) => string | undefined;
+  mark?: (w: { from: string; to: string; what: 'request' | 'answer' | 'error'; miss?: boolean; key: number }) => string | undefined;
   /** Most moving marks drawn at once; the rest are not drawn. Default 80. */
   maxDots?: number;
 }
@@ -202,7 +202,8 @@ export function systemView(sys: System, into: SVGElement, o: ViewOptions): Syste
     const len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
     const u: Pt = [(q[0] - p[0]) / len, (q[1] - p[1]) / len];
     const n: Pt = [u[1], -u[0]];
-    const cols = Math.max(2, Math.floor((len - (r.mid.length > 2 ? 14 : 4)) / STEP));
+    // On a straight road the count needs room between the end of the line and the machine before it.
+    const cols = Math.max(2, Math.floor((len - (r.mid.length > 2 ? 14 : o.countOver ? 4 : 38)) / STEP));
     const at = (c: number, k: number): Pt => [q[0] - u[0] * (8 + c * STEP) + n[0] * (18 + k * STEP), q[1] - u[1] * (8 + c * STEP) + n[1] * (18 + k * STEP)];
     yards.set(l.to, { cols, door: r.out[r.out.length - 1], place: (i) => at(Math.floor(i / rows), i % rows), tail: (k) => at(Math.ceil(k / rows), (rows - 1) / 2), level: Math.abs(u[0]) > 0.5, back: Math.sign(u[0]) || 1 });
   }
@@ -348,12 +349,13 @@ export function systemView(sys: System, into: SVGElement, o: ViewOptions): Syste
     if (showLoad) waiting.draw(inLine());
     const step = Math.max(1, Math.ceil(sys.wires.length / maxDots));
     moving.draw(sys.wires.flatMap((w) => {
+      if (o.absent && (o.absent(sys.part(w.from)) || o.absent(sys.part(w.to)))) return [];
       if (!turn.has(w)) turn.set(w, count++);
       const l = sys.link(w.from, w.to);
       const r = l ? roads.get(l)! : roads.get(sys.link(w.to, w.from)!);
       if (!r || turn.get(w)! % step) return [];
       const p = along(l ? r.out : r.back, (sys.now - w.sent) / Math.max(1e-9, w.arrive - w.sent));
-      const color = o.mark?.(w) ?? (w.what === 'request' ? C.request : w.what === 'answer' ? C.answer : w.what === 'miss' ? C.busy : C.error);
+      const color = o.mark?.(w) ?? (w.what === 'request' ? C.request : w.what === 'error' ? C.error : w.miss ? C.soft : C.answer);
       return [{ key: w, x: p.x, y: p.y, angle: p.angle, color, trail: Math.min(TRAIL, p.run), cross: w.what === 'error' }];
     }));
   }

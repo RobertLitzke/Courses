@@ -95,13 +95,13 @@ export const ridgeFigure = figure(['matched'], (ctx, t) => {
       LOOK.ink(X(0), DEEP + 40, 'ridge', { anchor: 'middle', color: RED }),
       LOOK.soft(X(-SPAN), DEEP + 40, `${SPAN} km`), LOOK.soft(X(SPAN), DEEP + 40, `${SPAN} km`, { anchor: 'end' }),
       line(0, DEEP + 24, W, DEEP + 24, INK, 0.8),
-      LOOK.ink(12, TY - 8, 'the field through time'), 
+      LOOK.ink(12, TY - 8, 'the field, million years ago'), 
       svg('rect', { x: 212, y: TY - 18, width: 14, height: 11, fill: DARK }), LOOK.soft(231, TY - 8, 'as today', { color: INK }),
       svg('rect', { x: 300, y: TY - 18, width: 14, height: 11, fill: PALE, stroke: SOFT, 'stroke-width': 0.8 }), LOOK.soft(319, TY - 8, 'reversed', { color: INK }),
       band(TX(0), TX(5.5), TY, 13, false), ...NORMAL.map(([s0, s1]) => band(TX(s0), TX(Math.min(5.5, s1)), TY, 13, true)),
       svg('rect', { x: TX(0), y: TY, width: TX(5.5) - TX(0), height: 13, fill: 'none', stroke: INK, 'stroke-width': 0.8 }),
       ...(myr < 4.95 ? [svg('path', { d: `M${TX(5 - myr)},${TY - 3}v19`, stroke: RED, 'stroke-width': 2.6 })] : []),
-      ...[0, 1, 2, 3].map((ma) => LOOK.soft(Math.max(16, TX(ma)), TY + 28, `${ma}`, { anchor: 'middle' })), LOOK.soft(W - 12, TY + 28, 'million years ago', { anchor: 'end' }),
+      ...[0, 1, 2, 3, 4, 5].map((ma) => LOOK.soft(Math.max(16, TX(ma)), TY + 28, `${ma}`, { anchor: 'middle' })),
     );
     const match = myr >= 4.95 && Math.abs(rate - TRUE_RATE) <= 0.25;
     f.readout.textContent = myr < 4.95

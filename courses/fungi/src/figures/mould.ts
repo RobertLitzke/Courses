@@ -83,7 +83,7 @@ export const zoneFigure = figure(['clear'], (_ctx, t) => {
       // How far the colony itself reaches.
       svg('rect', { x: 240, y: 207, width: ax.X(rc) - 240, height: 5, fill: '#5d8f78' }),
       ...(held
-        ? [line(240, ax.Y(b.stop), 388, ax.Y(b.stop), INK.ink, 1.4, { 'stroke-dasharray': '4 3' }), LOOK.ink(388, ax.Y(b.stop) - 7, 'stops it', { anchor: 'end', edge: LOOK.paper[0] })]
+        ? [line(240, ax.Y(b.stop), 388, ax.Y(b.stop), INK.ink, 1.4, { 'stroke-dasharray': '4 3' }), LOOK.ink(398, ax.Y(b.stop) - 7, 'stops it', { anchor: 'end', edge: LOOK.paper[0] })]
         : [svg('path', { d: `M380,96V78 m-5,6l5,-6l5,6`, stroke: INK.ink, 'stroke-width': 1.5, fill: 'none' }), ...notes(372, 88, ['what would stop', 'it is up here'], { anchor: 'end', color: INK.ink, edge: LOOK.paper[0] })]),
       ...(ring && days ? [line(ax.X(z), 72, ax.X(z), 190, INK.ink, 1.5, { 'stroke-dasharray': '4 3' }), ax.dot(z, b.stop, INK.ink), LOOK.ink(ax.X(z) - 6, 84, 'ring ends', { anchor: 'end', edge: LOOK.paper[0] })] : []),
       LOOK.soft(388, 246, 'mm from the center', { anchor: 'end' }),

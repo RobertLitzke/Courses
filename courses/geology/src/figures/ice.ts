@@ -124,7 +124,7 @@ export const glacierFigure = figure(['jura'], (_ctx, t) => {
       arrow(166, 10, 166, 24, ACROSS, 2.4), LOOK.soft(175, 22, 'snow gathers', { color: ACROSS }), arrow(276, 24, 276, 10, RED, 2.4), LOOK.soft(285, 22, 'ice melts', { color: RED }));
     redraw(g, ...parts);
     const at = PLACES.filter(([km]) => km <= len + 3).pop()?.[1] ?? 'its source';
-    f.readout.textContent = `The glacier is ${Math.round(len)} km long, reaching about as far as ${at === 'Rhône glacier' ? 'it does today' : at === 'Jura' ? 'the Jura' : at}. Above the snowline more snow falls each year than melts; below it, the ice melts faster than snow falls. It grows until the two balance.${farthest >= JURA_KM ? ' Its moraine and boulders now sit on the Jura, 200 km from the Alps.' : ''}`;
+    f.readout.textContent = `The glacier is ${Math.round(len)} km long, reaching about as far as ${at === 'Rhône glacier' ? 'it does today' : at === 'Jura' ? 'the Jura' : at}. Above the snowline more snow falls each year than melts; below it, the ice melts faster than snow falls. It grows until the two balance.${farthest >= JURA_KM ? ' Its moraine and boulders now sit on the Jura, 200 km from its source.' : ''}`;
     if (len >= JURA_KM && t.goal === 'jura') t.done();
   };
   const cs = slider('Climate', -10, 3, 0.1, 0, (v) => (v === 0 ? 'today' : `${Math.abs(v).toFixed(1)} °C ${v < 0 ? 'colder' : 'warmer'}`), (v) => { cooling = v; paint(); }, 'water');

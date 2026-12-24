@@ -97,7 +97,7 @@
     {
      "type": "interactive_diagram",
      "id": "puget-lobe",
-     "caption": "The Puget Lowland from the Canadian border to Olympia. The ice surface comes from a simple ice-sheet profile: it rises with the square root of the distance back from the front.",
+     "caption": "The Puget Lowland from Whidbey Island to Olympia. The ice surface comes from a simple ice-sheet profile: it rises with the square root of the distance back from the front.",
      "task": "Play the ice south past Olympia and back north again",
      "goal": "covered",
      "aspect_ratio": 0.62

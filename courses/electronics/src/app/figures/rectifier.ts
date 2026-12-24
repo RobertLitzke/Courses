@@ -53,7 +53,7 @@ export const rectifierFigure = figure(['smooth'], (ctx, t) => {
     ], { topVolts: 12, typicalAmps: 0.01, grounds: [[40, 128], ...(picked ? [[190, 128]] as [number, number][] : []), [320, 128]] });
     holder.replaceChildren(sch.node);
   };
-  const scr = scope({ x: 4, y: 162, w: 388, h: 136, vmin: -13, vmax: 13, window: WINDOW_RECT });
+  const scr = scope({ x: 4, y: 162, w: 388, h: 136, vmin: -14, vmax: 14, window: WINDOW_RECT, rows: 14 });
   f.svg.append(holder, LOOK.soft(346, 102, 'load'), scr.node);
   let done = false;
 

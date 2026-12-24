@@ -50,7 +50,7 @@ export const palouseFigure = figure(['debt'], (_ctx, t) => {
   const paint = () => {
     redraw(g,
       ...a.ground,
-      soft(386, 22, 'equal steps, equal times over', { anchor: 'end' }),
+      soft(386, 22, 'each step across, 10 times the land', { anchor: 'end' }),
       a.curve(curve(before), LOOK.color.soft, 1.4, '5 3'),
       ...a.ridge(curve(after), COL.model, { fill: 0.28 }),
       ...REMNANTS.flatMap(([name, ha]) => {

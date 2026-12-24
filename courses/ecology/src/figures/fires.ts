@@ -67,7 +67,7 @@ export const bouldersFigure = figure(['hump'], (_ctx, t) => {
   const f = LOOK.frame(W, 278, 4);
   const g = svg('g');
   f.svg.append(g);
-  let rate = 0.03;
+  let rate = 0.02 * 10 ** 0.2;
   let tradeoff = true;
   const tried = new Set<string>();
   const paint = () => {
@@ -92,7 +92,7 @@ export const bouldersFigure = figure(['hump'], (_ctx, t) => {
       ...(open() ? [
         ...a.ridge(RATES.map((r) => [r, richness(r, tradeoff)] as const), COL.model, { fill: 0.35 }),
         a.dot(rate, richness(rate, tradeoff), COL.heat, 5),
-        ink(a.X(rate) + (rate > 0.6 ? -9 : 9), a.Y(richness(rate, tradeoff)) - 9, richness(rate, tradeoff).toFixed(1), { anchor: rate > 0.6 ? 'end' : 'start' }),
+        ink(a.X(rate) + (rate > 0.6 ? 6 : -6), a.Y(richness(rate, tradeoff)) - 9, richness(rate, tradeoff).toFixed(1), { anchor: rate > 0.6 ? 'start' : 'end', edge: LOOK.paper[0] }),
       ] : [soft(a.X(0.63), 118, 'after your guess', { anchor: 'middle' })]),
       soft(8, 246, 'First to arrive'),
       ...key(94, 246, WEEDS.slice(0, 3).map((w) => ({ text: w.name, color: w.color, as: 'patch' as const })), { gap: 8 }),
@@ -110,12 +110,12 @@ export const bouldersFigure = figure(['hump'], (_ctx, t) => {
         ? `Boulders flipped once in ${Math.round(1 / rate)} years: Gigartina has crowded out nearly everything. ${r.toFixed(1)} kinds a boulder.`
         : level === 'high'
           ? `Flipped about ${rate.toFixed(0)} times a year: only sea lettuce, the fastest colonizer, gets a hold. ${r.toFixed(1)} kinds a boulder.`
-          : `Flipped every ${rate >= 1 ? `${Math.round(12 / rate)} months` : `${Math.round(1 / rate)} years`} or so: boulders of every age, and early and late kinds together. ${r.toFixed(1)} kinds a boulder${r > best - 0.15 ? ', near the most' : ''}.`;
+          : `Flipped every ${rate >= 0.67 ? `${Math.round(12 / rate)} months` : `${Math.round(1 / rate)} years`} or so: boulders of every age, and early and late kinds together. ${r.toFixed(1)} kinds a boulder${r > best - 0.15 ? ', near the most' : ''}.`;
     if (tried.size === 3) t.done();
   };
   const s = slider('How often storms flip a boulder', 0, 3, 0.05, Math.log10(rate / 0.02), (v) => {
     const r = 0.02 * 10 ** v;
-    return r < 1 ? `once in ${Math.round(1 / r)} years` : `${r < 9.95 ? r.toFixed(1) : Math.round(r)} times a year`;
+    return r < 0.95 ? `once in ${r > 0.4 ? (1 / r).toFixed(1) : Math.round(1 / r)} years` : `${r < 9.95 ? r.toFixed(1) : Math.round(r)} times a year`;
   }, (v) => { rate = 0.02 * 10 ** v; paint(); }, 'sea');
   const sw = toggles(['Remove the trade-off'], [false], (on) => { tradeoff = !on[0]; paint(); });
   f.controls.append(s.node, sw.node);
@@ -225,7 +225,7 @@ export const fireFigure = figure(['suppress'], (ctx, t) => {
     const before = run.burns.filter((b) => b.year < 100 && b.year <= upto);
     const after = run.burns.filter((b) => b.year >= 100 && b.year <= upto);
     const big = after.filter((b) => b.fuel > CROWN).length;
-    const kind = !big ? '.' : after.length === 1 ? ', a crown fire.' : `; ${big === after.length ? 'all' : big} of them ${big === 1 ? 'a crown fire' : 'crown fires'}.`;
+    const kind = !big ? '.' : after.length === 1 ? ', a crown fire.' : `; ${big === after.length ? (big === 2 ? 'both' : 'all') : big} of them ${big === 1 ? 'a crown fire' : 'crown fires'}.`;
     f.readout.textContent = !before.length || upto < 10
       ? `Year ${upto}: dead needles, branches and young trees are building up as fuel${upto ? '' : ' again after a small fire'}. Press Play.`
       : upto < 100

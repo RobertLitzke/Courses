@@ -72,11 +72,12 @@ export function paintRiver(c: Ctx, art: Stage, s: RiverScene): void {
   // Fourteen salmon, spread over as much of the river as they can reach; what has no room waits in the strait.
   const top = km2x(s.reach) - 7;
   const step = Math.max(8.4, (top - COAST) / 14);
+  let waiting = 0;
   for (let i = 0; i < 14; i++) {
     const x = top - i * step;
     const km = Math.max(0, kmAt(x));
     c.save();
-    if (x < COAST) c.translate(Math.max(9, x), SEA + 10 + (i % 3) * 7);
+    if (x < COAST) { const row = waiting >> 1; c.translate(10 + (waiting % 2) * 15 + (row % 2) * 4 - row * 0.8, SEA + 6 + row * 6.2 + (waiting % 2) * 2); waiting++; }
     else c.translate(x, bed(km) - 5.5 - (i % 2) * 5);
     c.rotate(-Math.atan2(bed(km) - bed(km + 1), km2x(1) - km2x(0)));
     c.beginPath();
@@ -125,7 +126,7 @@ function back(c: Ctx): void {
   c.fillStyle = ramp(c, 0, SEA, 0, FEET, [[0, '#6fa3ae'], [1, '#2f6072']]);
   c.fillRect(0, SEA, COAST + 8, FEET - SEA + 8);
   const w = wander(19, 60, 0.4);
-  const ground = (x: number) => (x < COAST ? SEA + ((COAST - x) / COAST) * 22 : bed(((x - COAST) / (W - COAST)) * 65));
+  const ground = (x: number) => (x < COAST ? SEA + Math.min(40, (COAST - x) * 2.2) : bed(((x - COAST) / (W - COAST)) * 65));
   land(c, 0, W, ground, H, ramp(c, 0, 80, 0, FEET, [[0, '#a89a78'], [0.6, '#86795c'], [1, '#5b5442']]));
   c.save();
   c.beginPath();

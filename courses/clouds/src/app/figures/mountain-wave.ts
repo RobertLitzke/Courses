@@ -164,7 +164,7 @@ export const waveFigure = figure(['lens'], (ctx, t) => {
     redraw(live,
       words(388, level < 60 ? level + 17 : level - 9 < 20 ? level + 17 : 22, 'past its dew point: cloud', { anchor: 'end', color: NIGHT.dew }),
       words(12, level + 17, 'dew point', { color: NIGHT.dew }), 
-      words(12, 24, on ? 'Lens clouds' : 'Clear waves', { as: 'title' }),
+      words(12, 24, on ? 'Lens clouds' : 'No lens yet', { as: 'title' }),
     );
     f.readout.textContent = on
       ? 'Lenticular clouds: where a standing wave lifts the air past its dew point, a smooth lens forms. The air streams through it, but the cloud stays put.'

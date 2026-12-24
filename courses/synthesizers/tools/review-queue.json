@@ -270,5 +270,29 @@
     "notes": [
       "Check the new numbers: 4V/S between bounces, and 13.8 divided by the share lost for the count."
     ]
+  },
+  {
+    "lesson": "random",
+    "added": "2026-12-24",
+    "what": "the sample and hold figure's readout at 8 and at 16 ticks a bar",
+    "notes": [
+      "The lesson puts the film computers at a new value every sixteenth note, so 16 ticks is now the one called their burble; 8 used to be too."
+    ]
+  },
+  {
+    "lesson": "sequencer",
+    "added": "2026-12-24",
+    "what": "one word in the sequencer's caption: the knobs are under the steps, not beside them",
+    "notes": [
+      "Nothing else in the lesson changed."
+    ]
+  },
+  {
+    "lesson": "rooms",
+    "added": "2026-12-24",
+    "what": "the room figure's readout for the softest rooms (Sabine's law runs long there) and for times over 15 s (longer than any real hall)",
+    "notes": [
+      "Check both sentences against a source on room acoustics."
+    ]
   }
 ]

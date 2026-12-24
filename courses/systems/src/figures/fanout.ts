@@ -199,7 +199,8 @@ export const FIGS = {
     const chooser = named(pick(DESIGNS, 0, (i) => { design = i; paint(); }), 'Design:');
     f.controls.append(chooser.node, s.node);
     paint();
-    guessFirst(t, f, {
+    const label = chooser.node.querySelector<HTMLElement>('.chip-label')!;
+    const open = guessFirst(t, f, {
       ask: 'At 5,000 tweets and 300,000 timeline reads a second, with about 200 followers to a tweet and 200 accounts followed by a reader, which design does less work in all?',
       options: ['Fan-out on write', 'Fan-out on read', 'About the same'],
       answer: 0,
@@ -207,9 +208,12 @@ export const FIGS = {
       buttons: chooser.buttons,
       after: () => {
         guessed = true;
+        label.style.display = '';
         paint();
       },
     });
+    // The row's name waits with its chips.
+    if (!open()) label.style.display = 'none';
     return f.node;
   }),
 

@@ -40,6 +40,11 @@ export const FIGS = {
     let busy = 0;
     /** Seconds of time lapse left after a change: the crowd gathers in a moment, with the streets left dark. */
     let rush = 0;
+    /** How many times faster time runs then. */
+    let haste = 1;
+    /** The system's milliseconds still to hurry through: long enough for the first fans to try three times and give up. */
+    let owed = 0;
+    const hurry = () => { rush = 4; haste = room ? 16 : 75; owed = room ? 2700 : 12_000; };
     const rng = makeRng(8);
     const scene: RoomScene = { room, lapse: false, slip: 0, stale: () => false, windows: Array.from({ length: 8 }, () => 0), jitter: Array.from({ length: 64 }, () => rng()) };
     const art = stage(W, H, (c) => drawRoom(c, art, sys, scene), 0.5);
@@ -61,7 +66,7 @@ export const FIGS = {
         cream(388, 33, `${failed}%`, { as: 'figure', anchor: 'end', edge, color: failed > 10 ? LIT.error : TONE.cream }), pale(388, 49, 'failed for good', { anchor: 'end', edge, color: TONE.cream }),
         cream(12, 104, room ? 'Waiting room' : 'No waiting room', { edge }),
         ...(line > 0 ? [cream(368, 104, `${count(line)} ${room ? 'waiting' : 'at the door'}`, { anchor: 'end', edge, color: LIT.busy })] : []),
-        ...(gone > 8 ? [cream(12, 254, `${count(gone)} timed out`, { edge, color: LIT.error }), pale(12, 269, 'but still in line', { edge, color: LIT.error })] : []),
+        ...(gone > 8 ? [cream(12, 270, `${count(gone)} timed out`, { edge, color: LIT.error }), pale(12, 284, 'but still in line', { edge, color: LIT.error })] : []),
         cream(116, 304, 'Seat service', { anchor: 'end', edge }), pale(116, 319, `${Math.round(busy * 100)}% busy`, { anchor: 'end', edge, color: busy > 0.95 ? LIT.busy : TONE.pale }),
         cream(116, 372, 'Seats table', { anchor: 'end', edge }),
         ...(room ? [pale(66, 262, `${ADMIT} let in a second`, { edge })] : []),
@@ -80,8 +85,13 @@ export const FIGS = {
       if (idle > REST) return;
       idle += dt;
       since += dt;
-      sys.run(dt * SPEED * (rush > 0 ? (room ? 16 : 75) : Math.min(1, Math.max(0, REST - idle) / 1.5)));
-      rush -= dt;
+      const before = performance.now();
+      const pass = dt * SPEED * (rush > 0 ? haste : Math.min(1, Math.max(0, REST - idle) / 1.5));
+      sys.run(pass);
+      owed -= pass;
+      // A long line is slow to work out: hurry less rather than drop frames.
+      if (rush > 0 && performance.now() - before > 12) haste = Math.max(12, haste * 0.75);
+      rush = owed <= 0 || sys.part('seats').waiting.length > 15_000 ? 0 : rush - dt;
       scene.lapse = rush > 0;
       // The line moves up as people go in, and slides rather than jumps.
       const now = count0();
@@ -100,7 +110,7 @@ export const FIGS = {
       scene.room = room;
       scene.slip = 0;
       sys.run(1200);
-      rush = fans > 160 ? 1.2 : 0;
+      if (fans > 160) hurry(); else rush = 0;
       served = count0();
       busy = Math.min(1, fans / 160);
       wake();
@@ -111,7 +121,7 @@ export const FIGS = {
       if (room && fans >= 400) t.done();
     };
     const mode = named(pick(['Straight to the seats', 'Through a waiting room'], 0, (i) => { room = i === 1; start(); goal(); }), 'Front door:');
-    const rate = slider('Fans arriving', 50, 1000, 10, fans, (v) => `${v} a second`, (v) => { fans = v; sys.setRate('fans', v); rush = 1.2; wake(); goal(); }, 'request');
+    const rate = slider('Fans arriving', 50, 1000, 10, fans, (v) => `${v} a second`, (v) => { fans = v; sys.setRate('fans', v); hurry(); wake(); goal(); }, 'request');
     f.controls.append(mode.node, rate.node);
     start();
     return f.node;

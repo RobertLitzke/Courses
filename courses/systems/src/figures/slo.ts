@@ -184,7 +184,7 @@ const budgetFigure = figure(['month'], (ctx, t) => {
   };
   const target = slider('Target', { steps: SLOS, value: slo, show: (v) => pct(v), onInput: (v) => { slo = v; run = monthRun(slo); paint(); }, color: 'answer' });
   const time = slider('Day', 0, 30, 0.05, 0, (v) => `${Math.floor(v)}`, (v) => { day = v; paint(); }, 'clock');
-  const play = player(time, ctx, { seconds: 14 });
+  const play = player(time, ctx, { seconds: 9 });
   f.controls.append(target.node, play.node, time.node);
   paint();
   guessFirst(t, f, {
@@ -295,7 +295,7 @@ const gorillaStill = () => {
     prev = r.t;
     const same = /^0+$/.test(r.xor);
     if (i % 2 === 0) parts.push(svg('rect', { x: 8, y: y - 14.5, width: 384, height: 20, fill: '#f7fafc', 'fill-opacity': 0.75 }));
-    parts.push(cell(COLS[0], y, `${r.t} s`), cell(COLS[1], y, String(r.v)), cell(COLS[2], y, `${gap}`), LOOK.ink(COLS[3], y, `${r.dod}`.replace('-', '−'), { anchor: 'end', color: r.dod ? deep('clock') : TONE.soft }));
+    parts.push(cell(COLS[0], y, `${r.t} s`), cell(COLS[1], y, String(r.v)), cell(COLS[2], y, `${gap}`), i ? LOOK.ink(COLS[3], y, `${r.dod}`.replace('-', '−'), { anchor: 'end', color: r.dod ? deep('clock') : TONE.soft }) : LOOK.soft(COLS[3], y, 'first', { anchor: 'end' }));
     parts.push(code(COLS[4], y, same ? '0' : r.xor, { color: same ? TONE.soft : deep('data') }), ...(same ? [LOOK.soft(COLS[4] + 12, y, 'same value')] : []));
     // The bits, in the ink of what made them many.
     parts.push(LOOK.ink(COLS[5], y, String(r.tBits), { anchor: 'end', color: r.tBits > 1 ? deep('clock') : deep('answer') }), LOOK.ink(COLS[6], y, String(r.vBits), { anchor: 'end', color: r.vBits > 1 ? deep('data') : deep('answer') }));

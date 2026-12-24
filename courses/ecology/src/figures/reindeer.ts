@@ -182,7 +182,7 @@ export const delayFigure = figure(['overshoot'], (_ctx, t) => {
       : peak < 105
         ? `A brake ${lag} years late hardly matters when the population is slow to grow.`
         : peak > 200
-          ? `With the brake ${lag} years late, the population shoots to ${Math.round(peak)}, nearly ${Math.round(peak / 100)} times the ceiling, then crashes to ${Math.round(low)}. A boom and bust from one delay.`
+          ? `With the brake ${lag} years late, the population shoots to ${Math.round(peak)}, nearly ${Math.round(peak / 100)} times the ceiling, then crashes to ${Math.round(low) || 'almost nothing'}. A boom and bust from one delay.`
           : `With the brake ${lag} years late, the population overshoots to ${Math.round(peak)} and swings back below the ceiling before settling.`;
     if (peak > 120) t.done();
   };

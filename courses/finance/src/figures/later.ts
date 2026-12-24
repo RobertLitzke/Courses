@@ -84,7 +84,7 @@ export const irmaaFigure = figure(['irmaa'], (_ctx, t) => {
         ] : []),
         a.drop(magi, now, plum),
         a.dot(magi, now, COL.spending, 5),
-        ink(right ? a.X(magi) : Math.max(47 + usd(now).length * 8.6, a.X(magi) - 8), a.Y(now) + (right && step >= 0 ? 21 : -10), usd(now), { as: 'title', anchor: 'end', color: plum, edge }),
+        ink(right ? a.X(magi) - (step >= 0 ? 6 : 0) : Math.max(47 + usd(now).length * 8.6, a.X(magi) - 8), a.Y(now) + (right && step >= 0 ? 21 : -10), usd(now), { as: 'title', anchor: 'end', color: plum, edge }),
       ] : [a.drop(218_000, 15_000, plum), ink(a.X(218_000) + 8, a.Y(6_500), 'over $218,000: ?', { as: 'title', color: plum })]),
       soft(LEFT, 268, `On top of the standard premium, $${RULES.medicare.partB.toFixed(2)} a month each in 2026`),
     );
@@ -157,7 +157,7 @@ export const partTimeFigure = figure(['part-time'], (_ctx, t) => {
     );
     if (!known) return;
     seen.add(`${income}:${years}`);
-    f.readout.textContent = `Earning ${usd(income * years)} in all raises the spending that lasted every start by ${usd(work - none)} a year, for all 45 years: ${usd((work - none) * HORIZON)} more over a lifetime. `
+    f.readout.textContent = work - none < 1 ? `With no pay, spending stays at what the savings alone could stand: ${usd(none)} a year.` : `Earning ${usd(income * years)} in all raises the spending that lasted every start by ${usd(work - none)} a year, for all 45 years: ${usd((work - none) * HORIZON)} more over a lifetime. `
       + 'The pay arrives in the years when a bad sequence does the most harm.';
     if (seen.size >= 3) t.done();
   };

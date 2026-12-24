@@ -165,8 +165,9 @@ export const shFigure = figure(['fast'], (ctx, t) => {
     const fc = cutoffAt(heldNow());
     if (fc === shown) return;
     shown = fc;
-    const right = xOf(fc) > 250;
-    redraw(live, LOOK.cream(xOf(fc) + (right ? -9 : 9), BASE - 90, `cutoff ${hz(fc)}`, { color: LIT.filter, anchor: right ? 'end' : 'start', edge: '#1c1733' }));
+    // A high cutoff has room for its name under its own wide peak; a low one has it to the right, clear of the slope.
+    const under = fc >= 1800;
+    redraw(live, LOOK.cream(under ? xOf(fc * 0.96) : xOf(fc * 1.13) + 9, under ? BASE - 56 : BASE - 90, `cutoff ${hz(fc)}`, { color: LIT.filter, anchor: under ? 'middle' : 'start', edge: '#1c1733' }));
   };
   // The bar runs while the reader changes the clock, or while it can be heard.
   const flow = stir(art.node, ctx, (dt) => {
@@ -197,8 +198,10 @@ export const shFigure = figure(['fast'], (ctx, t) => {
     flow.wake();
     f.readout.textContent = k <= 4
       ? `${k} ticks a bar: a few big, slow random steps. On a filter, each is a new vowel held for a while.`
-      : k <= 16
-        ? `${k} ticks a bar: a new random value every ${k === 8 ? 'eighth note' : 'sixteenth note'}. On a filter this is the classic burble of a film computer.`
+      : k === 8
+        ? '8 ticks a bar: a new random value every eighth note. On a filter this is a slow burble; the film computers ticked twice as fast.'
+        : k === 16
+        ? '16 ticks a bar: a new random value every sixteenth note. On a filter this is the classic burble of a film computer.'
         : `${k} ticks a bar: the steps are so close together that the staircase follows the noise itself, and the sound turns to a gargle.`;
     if (k >= 32) t.done();
   };

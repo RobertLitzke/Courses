@@ -82,7 +82,7 @@ export const burialFigure = figure(['garnet'], (_ctx, t) => {
     // Cold and deep: below the 10 °C per km line.
     shape([[X(200), Y(20)], [X(400), Y(40)], [X(200), Y(40)]], '#6f8fb3'),
     ...a.ground.slice(1),
-    LOOK.ink(X(100), Y(33), 'mud and shale', { anchor: 'middle' }),
+    LOOK.ink(X(100), Y(33), 'mud, shale', { anchor: 'middle' }),
     ...ZONES.slice(1).map((z, i, all) => upright(z.name === 'sillimanite' ? 680 : (z.from + (all[i + 1]?.from ?? 800)) / 2, z.name === 'kyanite' ? TRIPLE.km + 1 : 1, z.name)),
     upright(630, 1, 'andalusite'),
     LOOK.ink(X(750), Y(38.4), 'melting', { anchor: 'middle', color: '#7c2115' }),
@@ -95,14 +95,16 @@ export const burialFigure = figure(['garnet'], (_ctx, t) => {
     // The path the rock takes as it is buried: the geotherm.
     const maxKm = Math.min(40, (800 - T0) / grad);
     const at = Math.min(800, temp);
-    const left = temp > 560;
     const wide = zone.rock.length * 7.6 + 14;
-    const tx = X(at) + (left ? -12 - wide : 12);
+    // Under the path and to its left, clear of the minerals' names; to the right where the rock is cold and deep.
+    const cold = depth > 22 && temp <= 420;
+    const tx = cold ? X(at) + 12 : Math.max(44, X(at) - 12 - wide);
+    const ty = cold ? Y(depth) - 21 : Math.min(FOOT - 22, Y(depth) + 6);
     redraw(g,
       line(X(T0), Y(0), X(T0 + grad * maxKm), Y(maxKm), INK, 1.4, { 'stroke-dasharray': '5 4' }),
       line(X(T0), Y(0), X(at), Y(Math.min(depth, maxKm)), INK, 2.6),
-      svg('rect', { x: tx, y: Y(depth) - 21, width: wide, height: 20, rx: 4, fill: '#fffaf0', opacity: 0.94 }),
-      LOOK.ink(tx + wide / 2, Y(depth) - 6, zone.rock, { as: 'title', anchor: 'middle' }),
+      svg('rect', { x: tx, y: ty, width: wide, height: 20, rx: 4, fill: '#fffaf0', opacity: 0.94 }),
+      LOOK.ink(tx + wide / 2, ty + 15, zone.rock, { as: 'title', anchor: 'middle' }),
       svg('circle', { cx: X(at), cy: Y(depth), r: 7, fill: COL.heat, stroke: '#ffffff', 'stroke-width': 2 }),
     );
     f.readout.textContent = `${depth} km down at ${Math.round(temp)} °C. ${zone.rock}: ${zone.says}.${note ? ` ${note}` : ''}`;

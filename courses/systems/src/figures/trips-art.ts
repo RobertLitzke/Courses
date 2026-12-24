@@ -8,6 +8,8 @@ import { block, type Block } from 'sysdiagram/block';
 import type { Kind } from 'sysdiagram/model';
 import { along, length, type Pt } from 'sysdiagram/route';
 import { PACE, traffic, TRAIL } from '../../../../models/diagram-art/src/traffic';
+import { stir } from '../../../../models/diagram-art/src/stage';
+import type { FigureContext } from './kit';
 import { NIGHT } from './diagram';
 import { LIT } from './look';
 
@@ -45,6 +47,20 @@ export function trips(o: { day?: boolean; k?: number; pace?: number } = {}): Tri
     clear: () => { all = []; paint(); },
     count: () => all.length,
   };
+}
+
+/** `stir`, but at full speed until its last half second: `stir` alone slows down over more than half its time, and slow marks do not read as motion. */
+export function drive(node: Element, ctx: FigureContext, tick: (dt: number) => void, seconds: number): { wake: () => boolean } {
+  let left = seconds;
+  let last = 0;
+  const live = stir(node, ctx, () => {
+    const now = performance.now();
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    left = Math.max(0, left - dt);
+    tick(dt * Math.min(1, left / 0.5));
+  }, seconds);
+  return { wake: () => { left = seconds; return live.wake(); } };
 }
 
 /** Dark roads that run into each other where they meet, `wide` across. */

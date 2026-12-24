@@ -273,10 +273,10 @@ function abrFigure(ctx: FigureContext, t: Task) {
       bot.between(pts(r.buffer), pts(r.buffer).map(([x]): Pt => [x, 0]), COL.cache, 0.16), bot.curve(pts(r.buffer), COL.cache, 2.4),
       ...(now < T_END ? [line(bot.X(now), 34, bot.X(now), 302, TONE.ink, 1.3, { 'stroke-dasharray': '4 3' })] : []));
     const shown = r.stalled.slice(0, n).filter(Boolean).length * 0.5;
-    f.readout.textContent = `${abr ? 'Adaptive bitrate' : 'Always 5.8 Mb/s'}, bandwidth falling to ${drop} Mb/s from 30 s to 80 s: ${shown ? `stalled for ${shown.toFixed(1)} s so far` : 'no stalls so far'}${now >= T_END ? `, in ${r.stalls} stall${r.stalls === 1 ? '' : 's'}; average bitrate ${r.meanRate.toFixed(1)} Mb/s.` : '.'}`;
+    f.readout.textContent = `${abr ? 'Adaptive bitrate' : 'Always 5.8 Mb/s'}, bandwidth falling to ${drop} Mb/s from 30 s to 80 s: ${shown ? `stalled for ${shown.toFixed(1)} s` : 'no stalls'}${now >= T_END ? `${r.stalls ? `, in ${r.stalls} stall${r.stalls === 1 ? '' : 's'}` : ''}; average bitrate ${r.meanRate.toFixed(1)} Mb/s.` : ' so far.'}`;
     if (t.goal === 'smooth' && abr && drop <= 2 && now >= T_END && r.stalls === 0) t.done();
   };
-  const time = slider('Time', 0, T_END, 0.5, now, (v) => `${Math.round(v)} s`, (v) => {
+  const time = slider('Time', 0, T_END, 0.1, now, (v) => `${Math.round(v)} s`, (v) => {
     now = v;
     paint();
   }, 'clock');

@@ -521,8 +521,24 @@
   },
   {
     "lesson": "dynamo",
+    "added": "2026-12-24",
+    "what": "one caption only: the quorum timeline ('The write waits its turn at B, and longer at C')",
+    "notes": [
+      "The drawing changed with it; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "dynamo",
     "added": "2026-12-23",
     "what": "one caption only: 'Two replicas' Merkle trees' (seven of the eight ranges agree, not six)",
+    "notes": [
+      "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
+    ]
+  },
+  {
+    "lesson": "zanzibar",
+    "added": "2026-12-24",
+    "what": "one sentence only: 'Routing by object raises the hit rate' (about 50% to 70% at s = 1.0, as the figure now measures, not 63% to 80%)",
     "notes": [
       "The diagrams were redrawn; check only that the changed words are clear and match the drawing. Change nothing else."
     ]

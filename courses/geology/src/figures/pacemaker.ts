@@ -92,7 +92,7 @@ export const orbitFigure = figure(['cold'], (_ctx, t) => {
     svg('rect', { x: BX(400), y: BY, width: BX(COLD) - BX(400), height: 14, fill: '#7cc0e6' }),
     svg('rect', { x: BX(COLD), y: BY, width: BX(WARM) - BX(COLD), height: 14, fill: '#8d8090' }),
     svg('rect', { x: BX(WARM), y: BY, width: BX(600) - BX(WARM), height: 14, fill: '#ee9a62' }),
-    LOOK.cream(BX(400), BY + 50, 'snow lasts'), LOOK.cream(BX(600), BY + 50, 'ice sheets melt back', { anchor: 'end' }),
+    LOOK.cream(BX(400), BY + 50, 'snow can last'), LOOK.cream(BX(600), BY + 50, 'ice sheets can melt back', { anchor: 'end' }),
     ...[400, 450, 500, 550, 600].flatMap((v) => [line(BX(v), BY + 14, BX(v), BY + 19, LOOK.color.cream, 1.2), LOOK.pale(BX(v), BY + 33, v === 600 ? '600 W/m²' : `${v}`, { anchor: v === 400 ? 'start' : v === 600 ? 'end' : 'middle' })]),
     line(BX(TODAY), BY - 3, BX(TODAY), BY + 14, LOOK.color.cream, 1.6), LOOK.pale(BX(TODAY), BY + 46, 'today', { anchor: 'middle' }), line(BX(TODAY), BY + 20, BX(TODAY), BY + 35, LOOK.color.pale, 0.8),
     g,
@@ -112,8 +112,8 @@ export const orbitFigure = figure(['cold'], (_ctx, t) => {
       LOOK.cream(Math.max(56, Math.min(344, x)), BY - 15, `${Math.round(q)} W/m²`, { anchor: 'middle', as: 'title', color: GOLD }),
     );
     const dq = q - TODAY;
-    f.readout.textContent = `Midsummer sunshine at 65° N, averaged over the day: ${Math.round(q)} W/m², ${Math.abs(Math.round(dq))} ${dq >= 0 ? 'more' : 'less'} than today. ${
-      q <= 445 ? 'A summer this weak may not melt the last winter’s snow on the northern lands, and ice sheets can start to grow.' : q >= 520 ? 'A summer this strong melts back the ice sheets.' : ''}`;
+    f.readout.textContent = `Midsummer sunshine at 65° N, averaged over the day: ${Math.round(q)} W/m², ${Math.round(dq) === 0 ? 'the same as today' : `${Math.abs(Math.round(dq))} ${dq >= 0 ? 'more' : 'less'} than today`}. ${
+      q <= 445 ? 'A summer this weak may not melt the last winter’s snow on the northern lands, and ice sheets can start to grow.' : q >= 520 ? 'A summer this strong can melt back the ice sheets.' : ''}`;
     if (q <= 445 && t.goal === 'cold') t.done();
   };
   const ts = slider('Tilt of the axis', 22.1, 24.5, 0.05, tilt, (v) => `${v.toFixed(2)}°`, (v) => { tilt = v; paint(); }, 'heat');

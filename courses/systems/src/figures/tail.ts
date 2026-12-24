@@ -138,6 +138,8 @@ function fanDrawing(ctx: FigureContext, st: () => FanState, strip: () => boolean
   const leaf = (x: number, y: number, size: number, state: 'request' | 'answer' | 'busy') => svg('rect', {
     x: x + 1.2, y: y + 1.2, width: size - 2.4, height: size - 2.4, fill: LIT[state], 'fill-opacity': state === 'request' ? 0.42 : state === 'answer' ? 0.8 : 1, ...(state === 'busy' ? { stroke: '#fff3cf', 'stroke-width': 1.6 } : {}),
   });
+  let drawn = '';
+  let status: SVGElement;
   const paint = () => {
     const s = st();
     const n = leaves.length;
@@ -149,10 +151,19 @@ function fanDrawing(ctx: FigureContext, st: () => FanState, strip: () => boolean
     const done = Math.max(...leaves.map((l) => l.t));
     const finished = clock >= done;
     const waiting = leaves.filter((l) => l.t > clock).length;
+    // Most frames only the count of milliseconds changes; the rest is drawn again when a leaf answers.
+    const said = finished ? `answered in ${duration(done)}` : `waiting, ${Math.round(clock)} ms`;
+    const now = [n, waiting, clock > 15, s.hedgeAfter !== null && clock >= s.hedgeAfter, s.hedgeAfter, recent.length, recent[recent.length - 1], finished, strip()].join();
+    if (now === drawn) {
+      if (status.textContent !== said) status.textContent = said;
+      return;
+    }
+    drawn = now;
+    status = LOOK.cream(240, 30, said, { color: finished ? LIT.answer : TONE.cream });
     root.light([finished ? 0 : 1]);
     // One road down from the root, a street along the top of the leaves.
     parts.push(svg('path', { d: `M200,40V${gridTop - 9}M${Math.min(200, gx) - 4},${gridTop - 9}H${Math.max(200, gx + cols * cell) + 4}`, fill: 'none', stroke: '#131d33', 'stroke-width': 9 }), root.node);
-    parts.push(LOOK.cream(168, 30, 'Root', { anchor: 'end' }), LOOK.cream(240, 30, finished ? `answered in ${duration(done)}` : `waiting, ${Math.round(clock)} ms`, { color: finished ? LIT.answer : TONE.cream }));
+    parts.push(LOOK.cream(168, 30, 'Root', { anchor: 'end' }), status);
     parts.push(LOOK.pale(240, 45, finished ? 'every leaf is in' : `for ${waiting} of ${n} ${n === 1 ? 'leaf' : 'leaves'}`));
     leaves.forEach((l, i) => {
       const x = gx + (i % cols) * cell;

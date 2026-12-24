@@ -149,9 +149,10 @@ export const hookEchoDiagram: FigureFactory = () => {
     const [dx, dy] = [(x - cx) / 84, (y - cy) / 55];
     const body = 62 - 30 * (dx * dx + dy * dy);
     const r = Math.hypot(x - hx, y - hy);
-    const ang = Math.atan2(y - hy, x - hx);
-    const onArc = ang > -0.6 && ang < 2.6 ? Math.exp(-(((r - 30) / 10) ** 2)) : 0;
-    const notch = Math.exp(-((r / 18) ** 2));
+    // The rain is blown round the back, west side of the updraft and on under it; the warm air's way in is left open to the southeast.
+    const ang = Math.atan2(y - hy, hx - x);
+    const onArc = ang > -1.1 && ang < 2.5 ? Math.exp(-(((r - 30) / 10) ** 2)) : 0;
+    const notch = Math.min(1, Math.exp(-((r / 18) ** 2)) + Math.exp(-((Math.hypot(x - hx - 30, y - hy - 8) / 15) ** 2)));
     return Math.max(body - 40 * notch, 56 * onArc - 60 * notch);
   };
   const note = (x: number, y: number, name: string, sub: string[], at: Pt, color: string = INK.cream) => [

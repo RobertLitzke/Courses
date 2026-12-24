@@ -142,5 +142,21 @@
     "notes": [
       "Change nothing else in the lesson."
     ]
+  },
+  {
+    "lesson": "capacitors",
+    "added": "2026-12-24",
+    "what": "the lowpass figure's readout at the corner frequency: the loss is gradual at first and halves with each doubling only well above it",
+    "notes": [
+      "Change nothing else in the lesson."
+    ]
+  },
+  {
+    "lesson": "switches",
+    "added": "2026-12-24",
+    "what": "the mosfet-switch readout for a standard MOSFET at 5 V, and the name of the second trace in the blinker (now Q2's base, the one the question asks about)",
+    "notes": [
+      "Change nothing else in the lesson."
+    ]
   }
 ]

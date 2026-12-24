@@ -93,10 +93,10 @@ export const bluffFigure = figure(['failed'], (ctx, t) => {
     else for (let k = 0; k < Math.min(3, Math.ceil(h / 14)); k++) parts.push(arrow(face(CONTACT - 5 - k * 11) + 1, CONTACT - 5 - k * 11, face(CONTACT - 5 - k * 11) + 19, CONTACT - 3 - k * 11, BLUE, 1.6));
     parts.push(
       LOOK.ink(10, 18, dayName(day, 'long'), { as: 'title' }),
-      LOOK.ink(10, TOP + 18, 'sand laid down ahead of the ice'),
+      LOOK.ink(10, TOP + 18, 'sand washed from the ice'),
       LOOK.ink(10, CONTACT + 22, 'clay and silt from an old lake', { color: '#1d2327' }), LOOK.soft(10, CONTACT + 37, 'water passes through it very slowly', { color: '#1d2327' }),
       LOOK.soft(392, BEACH - 6, 'sea', { anchor: 'end', color: BLUE }),
-      h > 1 ? LOOK.ink(10, CONTACT - 6, 'water held up by the clay', { color: '#173a4d' }) : null,
+      h > 1 ? LOOK.ink(10, h > 22 ? CONTACT - 6 : wt - 5, 'water held up by the clay', { color: '#173a4d' }) : null,
     );
     const mm = rain[now];
     if (mm > 0) for (let k = 0; k < Math.min(26, 6 + mm); k++) { const [x, y] = [128 + ((k * 47) % 262), 8 + ((k * 13) % 26)]; parts.push(line(x, y, x - 3, y + 9, BLUE, 1.3, { opacity: 0.7 })); }

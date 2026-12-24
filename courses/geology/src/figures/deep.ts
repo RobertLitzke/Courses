@@ -77,7 +77,7 @@ export const plumbFigure = figure(['match'], (_ctx, t) => {
       line(X(MEASURED_ARC), axis - 30, X(MEASURED_ARC), axis + 5, GREEN, 2.4),
       LOOK.ink(X(MEASURED_ARC) - 7, axis - 24, `measured ${MEASURED_ARC}″`, { anchor: 'end', color: GREEN }),
       pointer(X(Math.min(26, arc)), axis - 1),
-      LOOK.ink(X(arc) + (arc > 18 ? -11 : 11), axis - 5, `${arc.toFixed(1)}″ in this Earth`, { color: RED, anchor: arc > 18 ? 'end' : 'start' }),
+      LOOK.ink(X(arc) + (arc > 11.2 ? 11 : -11), axis - 5, `yours ${arc.toFixed(1)}″`, { color: RED, anchor: arc > 11.2 ? 'start' : 'end' }),
     );
     const near = Math.abs(arc - MEASURED_ARC) < 0.5;
     f.readout.textContent = `With the whole Earth at ${rho.toFixed(1)} g/cm³, the mountain pulls the two plumb lines apart by ${arc.toFixed(1)} seconds of arc. Maskelyne measured ${MEASURED_ARC}. ${
@@ -111,6 +111,7 @@ export const layersFigure = figure(['core'], (_ctx, t) => {
   f.svg.append(g);
   let x = 0.2;
   let rc = 5.5;
+  let isOpen: () => boolean = () => false;
   const paint = () => {
     const rm = mantleDensity(x, rc);
     const i = inertia(x, rc);
@@ -138,8 +139,9 @@ export const layersFigure = figure(['core'], (_ctx, t) => {
       LOOK.ink(cx, x > 0.68 ? cy - R - 0 + 12 : cy - R + 22, `mantle ${rm.toFixed(1)}`, { anchor: 'middle', edge: x > 0.68 ? '#fff4e0' : m, color: rm > 7 ? '#ffffff' : INK }),
       LOOK.ink(cx, cy + 4, `core ${rc.toFixed(1)}`, { anchor: 'middle', color: rc > 7 ? '#ffffff' : INK, edge: c }),
       ...scale(86, 'mantle density, g/cm³', 0, 6, [0, 2, 4, 6], [3.3, 6], 'mantle rock: 3.3 or more', rm, rm.toFixed(1)),
-      ...scale(186, 'how the mass is spread', 0, 0.45, [0, 0.1, 0.2, 0.3, 0.4], [MOI - 0.016, MOI + 0.016], `measured: ${MOI.toFixed(3)}`, i, i.toFixed(3)),
-      LOOK.soft(212, 219, 'all in the middle'), LOOK.soft(388, 219, 'even ball', { anchor: 'end' }),
+      // Where the mass sits is the question, so this scale waits for the guess.
+      ...(isOpen() ? [...scale(186, 'how the mass is spread', 0, 0.45, [0, 0.1, 0.2, 0.3, 0.4], [MOI - 0.016, MOI + 0.016], `measured: ${MOI.toFixed(3)}`, i, i.toFixed(3)),
+      LOOK.soft(212, 219, 'all in the middle'), LOOK.soft(388, 219, 'even ball', { anchor: 'end' })] : []),
     );
     f.readout.textContent = ok
       ? `This fits both: a core ${Math.round(x * R_EARTH)} km in radius at ${rc.toFixed(1)} g/cm³, under a mantle of ${rm.toFixed(1)}. The real core is 3,480 km in radius and averages about 11.`
@@ -151,7 +153,7 @@ export const layersFigure = figure(['core'], (_ctx, t) => {
   const sr = slider('Core density', 5.5, 16, 0.1, rc, (v) => `${v.toFixed(1)} g/cm³`, (v) => { rc = v; paint(); }, 'old');
   f.controls.append(sx.node, sr.node);
   paint();
-  guessFirst(t, f, {
+  isOpen = guessFirst(t, f, {
     ask: 'Rock at the surface averages about 2.7 g/cm³, but the whole Earth averages 5.5. Where is the extra mass? Guess first.',
     options: ['Spread evenly: all the rock is denser', 'Packed at the centre', 'In a dense layer near the surface'],
     answer: 1, reveal: 'done',
@@ -214,11 +216,11 @@ export const mohoFigure = figure(['fit'], (_ctx, t) => {
       LOOK.ink(W - 12, zs(h) + (h > 58 ? -7 : 16), `${h} km down`, { anchor: 'end', edge: h > 58 ? COL.landCrust : COL.mantle }),
       chart.curve([[0, 0], [700, direct(700)]], ORANGE), chart.curve([[2 * down, head(2 * down, h)], [700, head(700, h)]], BLUE),
       ...RECORDS.map((r) => svg('circle', { cx: xs(r.x), cy: chart.Y(r.t), r: 4, fill: '#fffaf0', stroke: INK, 'stroke-width': 1.5 })),
-      LOOK.ink(xs(560), chart.Y(119), 'straight', { anchor: 'end', color: ORANGE }), LOOK.ink(xs(610), chart.Y(66), 'by the deep road', { anchor: 'middle', color: BLUE }),
+      LOOK.ink(xs(560), chart.Y(119), 'straight', { anchor: 'end', color: ORANGE }), LOOK.ink(xs(610), chart.Y(56), 'by the deep road', { anchor: 'middle', color: BLUE }),
     ];
     if (xc < 700) parts.push(
       line(xs(xc), chart.Y(0), xs(xc), chart.Y(direct(xc)), RED, 2, { 'stroke-dasharray': '4 3' }), svg('circle', { cx: xs(xc), cy: chart.Y(direct(xc)), r: 7, fill: 'none', stroke: RED, 'stroke-width': 2.2 }),
-      LOOK.ink(xs(xc) + 7, chart.Y(5), `deep waves win from ${Math.round(xc)} km`, { color: RED }));
+      LOOK.ink(xs(xc) + 7, chart.Y(5), `deep waves win: ${Math.round(xc)} km on`, { color: RED }));
     redraw(g, ...parts);
     const fits = Math.abs(h - H_1909) <= 4;
     f.readout.textContent = `Crust ${h} km thick. Waves that dive to the boundary and run along it in the faster rock overtake the direct waves ${Math.round(xc)} km from the quake. ${fits ? `That matches the records (circles): Mohorovičić’s answer was ${H_1909} km.` : xc < crossover(H_1909) ? 'In the records the deep waves overtake later than that: the boundary must be deeper.' : 'In the records the deep waves overtake sooner: the boundary must be shallower.'}`;
@@ -283,10 +285,10 @@ export const drillFigure = figure(['ktb'], (_ctx, t) => {
       line(tx(limit), zy(0) - 2, tx(limit), zy(16), INK, 2, { 'stroke-dasharray': '6 4' }),
       LOOK.ink(tx(limit), zy(0) - 8, `drill’s limit ${limit}°`, { anchor: 'middle' }),
       line(tx(10), zy(0), tx(100), zy(12), LOOK.color.soft, 1.4, { 'stroke-dasharray': '2 4' }),
-      LOOK.soft(tx(10) - 2, zy(14.6), 'Kola, as predicted', { edge: '#f8f1e3' }),
+      LOOK.soft(tx(10) - 2, zy(15.6), 'Kola, as predicted', { edge: '#f8f1e3' }),
       chart.curve([[10, 0], tempAt(16, grad) <= 400 ? [tempAt(16, grad), 16] : [400, 390 / grad]], RED, 2.8),
       LOOK.ink(tx(Math.min(330, tempAt(2.6, grad))) + 12, zy(2.6), 'the rock', { color: RED }),
-      ...holes.flatMap((o) => [chart.dot(o.temp, o.depth, COL.old, 6), LOOK.ink(tx(o.temp) + 11, zy(o.depth) + (o.depth > 10 ? 18 : 4), o.name, { color: PURPLE, edge: '#f8f1e3' })]),
+      ...holes.flatMap((o) => [chart.dot(o.temp, o.depth, COL.old, 6), LOOK.ink(tx(o.temp) + (o.depth > 10 ? -9 : 11), zy(o.depth) + (o.depth > 10 ? 17 : 4), o.name, { color: PURPLE, anchor: o.depth > 10 ? 'end' : 'start', edge: '#f8f1e3' })]),
       z < 16 ? svg('circle', { cx: tx(limit), cy: zy(z), r: 9, fill: 'none', stroke: INK, 'stroke-width': 2.2 }) : null,
       svg('rect', { x: 14, y: Math.min(zy(16) - 24, zy(z) + 10), width: 88, height: 20, rx: 4, fill: '#fff8ea', opacity: 0.92 }), LOOK.ink(58, Math.min(zy(16) - 10, zy(z) + 24), z < 16 ? `stops: ${z.toFixed(1)} km` : 'past 16 km', { anchor: 'middle' }),
     );

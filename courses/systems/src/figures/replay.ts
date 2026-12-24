@@ -267,7 +267,7 @@ export const FIGS = {
       const s = suiteSize(v.scenarios, 30, v.speed, v.cores);
       return [
         { label: 'Simulated driving, 30 s a scenario', say: sayYears(s.simSeconds), how: `${count(v.scenarios)} × 30 s`, color: 'request' },
-        { label: 'Core-hours', say: count(s.coreHours), how: `${sayYears(s.simSeconds)} × ${v.speed.toFixed(2).replace(/\.?0+$/, '')} core-s per s ÷ 3,600`, color: 'model' },
+        { label: 'Core-hours', say: count(s.coreHours), how: `${count(s.simSeconds)} s × ${v.speed.toFixed(2).replace(/\.?0+$/, '')} core-s per s ÷ 3,600`, color: 'model' },
         { label: 'Time on the cluster', say: sayTime(s.wallSeconds), how: `${count(s.coreHours)} core-hours ÷ ${count(v.cores)} cores`, color: 'busy' },
         { label: 'False alarms if 1% of tests flag by chance', say: count(s.falseAlarms), how: `${count(v.scenarios)} × 1%`, color: 'error' },
       ];
@@ -355,7 +355,9 @@ export const FIGS = {
         const hue = n.finish > DEADLINE_H ? 'error' : 'good';
         const near = n.finish < 5;
         const left = n.finish > 16;
-        parts.push(line(X(n.finish), y0 + 12, X(n.finish), y1, COL[hue], 2.6), LOOK.ink(X(n.finish) + (left ? -6 : 6), y0 + 22, `done ${clockAt(n.finish)}`, { anchor: left ? 'end' : 'start', color: deep(hue), edge: '#eef3f7', as: near ? 'name' : 'title' }));
+        // The line for the deadline would run through the words: they step past it.
+        const across = n.finish < DEADLINE_H && X(n.finish) + 92 > X(DEADLINE_H);
+        parts.push(line(X(n.finish), y0 + 12, X(n.finish), y1, COL[hue], 2.6), LOOK.ink(across ? X(DEADLINE_H) + 6 : X(n.finish) + (left ? -6 : 6), y0 + 22, `done ${clockAt(n.finish)}`, { anchor: left ? 'end' : 'start', color: deep(hue), edge: '#eef3f7', as: near ? 'name' : 'title' }));
       }
       parts.push(...key(x0, 240, 'production serving users', tint(COL.request, 0.4)), ...key(x0 + 172, 240, 'the nightly simulation run', COL.model));
       const share = n.used ? n.wasted / n.used : 0;

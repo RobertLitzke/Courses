@@ -8,12 +8,12 @@
 import { svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
 import { makeRng } from 'didactics/rng';
-import { stage, stir } from '../../../../models/diagram-art/src/stage';
+import { stage } from '../../../../models/diagram-art/src/stage';
 import { blast, PAIRS, SERVERS, serversOf, type Layout } from './outage';
 import { DOCK, drawTown, H, houseX, houseY, serverX, W, wayTo, type State } from './outage-shards-art';
 import { figure, frame, named, pick } from './kit';
 import { LIT, LOOK, TONE } from './look';
-import { trips } from './trips-art';
+import { drive, trips } from './trips-art';
 
 const LAYOUTS = ['fleet', 'cells', 'shuffle'] as const;
 const EDGE = 'rgba(14, 22, 40, 0.75)';
@@ -77,7 +77,7 @@ const shardsFigure = figure(['shuffle'], (ctx, t) => {
       else { work[s] = 1; go.send(back, LIT.answer); }
     });
   };
-  const live = stir(art.node, ctx, (dt) => {
+  const live = drive(art.node, ctx, (dt) => {
     clock += dt;
     next -= dt;
     if (next <= 0) {

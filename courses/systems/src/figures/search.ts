@@ -196,11 +196,11 @@ export const FIGS = {
       LOOK.ink(12, 192, 'Requests that reach the suggest servers'), LOOK.ink(388, 192, `${count(L.origin)} a second`, { anchor: 'end', color: deep(small ? 'answer' : 'busy') }),
       svg('rect', { x: 12, y: 198, width: 376, height: 22, fill: '#ffffff', opacity: 0.42 }),
       svg('rect', { x: 12, y: 198, width: X(L.origin), height: 22, fill: COL[small ? 'answer' : 'busy'] }),
-      line(12 + X(400_000), 194, 12 + X(400_000), 224, TONE.ink, 1.6, { 'stroke-dasharray': '5 4' }), LOOK.soft(12 + X(400_000), 237, 'aim: under 400,000', { anchor: 'middle' }),
+      line(12 + X(400_000), 198, 12 + X(400_000), 224, TONE.ink, 1.6, { 'stroke-dasharray': '5 4' }), LOOK.soft(12 + X(400_000), 237, 'aim: under 400,000', { anchor: 'middle' }),
       LOOK.ink(12, 262, 'Load on the busiest shard'), LOOK.ink(388, 262, `${L.hot.toFixed(1)} times the average`, { anchor: 'end', color: deep(even ? 'answer' : 'busy') }),
       svg('rect', { x: 12, y: 268, width: 376, height: 22, fill: '#ffffff', opacity: 0.42 }),
       svg('rect', { x: 12, y: 268, width: H(L.hot), height: 22, fill: COL[even ? 'answer' : 'busy'] }),
-      line(12 + H(1), 264, 12 + H(1), 294, TONE.ink, 1.6, { 'stroke-dasharray': '5 4' }), LOOK.soft(12 + H(1), 307, 'the average shard', { anchor: 'middle' }));
+      line(12 + H(1), 268, 12 + H(1), 294, TONE.ink, 1.6, { 'stroke-dasharray': '5 4' }), LOOK.soft(12 + H(1), 307, 'the average shard', { anchor: 'middle' }));
       f.readout.textContent = `Suggestions show in ${L.medianMs} ms at the median. Every shard is sized for the busiest one, so it takes ${count(L.servers)} servers.`;
       if (small && even) t.done();
     };

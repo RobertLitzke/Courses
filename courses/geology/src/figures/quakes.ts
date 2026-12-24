@@ -61,8 +61,8 @@ export const slabFigure = figure(['close'], (ctx, t) => {
       words(12, SEA_Y - 5, 'sea', { as: 'note' }),
       words(Math.min(392, Math.max(ax, 150)), y - 8, 'volcanoes', { anchor: ax > 340 ? 'end' : 'middle' }),
       Math.abs(ax - KM_X(arcAt(FIRST))) > 62 ? words(KM_X(arcAt(FIRST)) + 13, SEA_Y - 14, `at ${FIRST}°`, { as: 'note' }) : null,
-      words(392, SEA_Y + 17, 'continent', { anchor: 'end' }),
-      words(392, SEA_Y + 42, 'stiff mantle', { anchor: 'end', as: 'note' }),
+      words(ax > 300 ? ax - 28 : 392, SEA_Y + 17, 'continent', { anchor: 'end' }),
+      words(ax > 300 ? ax - 28 : 392, SEA_Y + 42, 'stiff mantle', { anchor: 'end', as: 'note' }),
       words(8, SEA_Y + 44, 'ocean plate'),
       words(392, MELT_Y + 18, '100 km below the trench', { anchor: 'end', color: '#ffe2a8' }),
       words(dip < 40 ? 8 : 392, H - 34, 'hot solid mantle', { anchor: dip < 40 ? 'start' : 'end' }),
@@ -74,7 +74,7 @@ export const slabFigure = figure(['close'], (ctx, t) => {
     if (near && t.goal === 'close') t.done();
   };
   const motion = stir(art.node, ctx, (dt) => { run += dt; art.flow(); }, 4);
-  const ds = slider('Slab dip', 12, 70, 1, dip, (v) => `${v}°`, (v) => { dip = v; motion.wake(); paint(); }, 'pressure');
+  const ds = slider('Slab dip', 14, 70, 1, dip, (v) => `${v}°`, (v) => { dip = v; motion.wake(); paint(); }, 'pressure');
   f.controls.append(ds.node);
   paint();
   return f.node;

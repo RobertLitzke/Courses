@@ -62,7 +62,7 @@ const beach = figure(['minus'], (_ctx, t) => {
       ] : []),
     );
     if (!open()) return;
-    f.readout.textContent = `A tide of ${ftm(level)} (${(level * 0.3048).toFixed(2).replace('-', '−')} m) above MLLW ${edge > high ? `puts the water's edge ${bare} m out from the average high-tide line` : 'is above the average high-tide line'}. `
+    f.readout.textContent = `A tide of ${ftm(level)} (${(level * 0.3048).toFixed(2).replace('-', '−')} m)${level > 0 ? ' above MLLW' : ''} ${edge > high ? `puts the water's edge ${bare} m out from the average high-tide line` : 'is above the average high-tide line'}. `
       + (level > 3
         ? 'On the steep upper beach each foot of falling tide uncovers only two or three meters.'
         : level >= 0
@@ -233,11 +233,11 @@ const week = figure(['week'], (ctx, t) => {
     const parts: SVGElement[] = [ink(12, 21, 'Seattle, a week in late May'), soft(388, 21, 'made-up predictions, feet', { anchor: 'end' })];
     rows.forEach((tl, d) => {
       const y = 42 + d * 16;
-      if (open() && d === day) parts.push(box(6, y - 12, 388, 16, COL.salt, { opacity: 0.28, rx: 2 }));
+      if (open() && d === day) parts.push(box(6, y - 12, 388, 16, COL.salt, { opacity: 0.16, rx: 2 }));
       parts.push(ink(12, y, SHORT[d]));
       tl.forEach((x, i) => {
         const minus = x.kind === 'L' && x.ft < 0;
-        parts.push((minus ? ink : soft)(48 + i * 88, y, `${clock(x.hour)} ${x.kind} ${signed(x.ft).replace('+', '')}`, minus ? { color: sea } : {}));
+        parts.push((minus || (open() && d === day) ? ink : soft)(48 + i * 88, y, `${clock(x.hour)} ${x.kind} ${signed(x.ft).replace('+', '')}`, minus ? { color: sea } : {}));
       });
     });
     parts.push(rule(12, 148, 388, 148, INK.ink, 0.8, { opacity: 0.35 }));

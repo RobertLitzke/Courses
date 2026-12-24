@@ -2,7 +2,7 @@
 // race, and invalidation across regions. The herd is drawn in leases-herd.ts.
 
 import type { Lane, Mark, Message } from 'sysdiagram/sequence';
-import { msg, seqFigure, type Script } from './sequence-art';
+import { msg, seqFigure, type Script, waits } from './sequence-art';
 
 export { narration } from './sequence-art';
 import { COL, figure, pick, toggles } from './kit';
@@ -197,7 +197,7 @@ export function regionScript(o: RegionOptions): Script {
   messages.push(msg('W', 'P', 8, far, 'UPDATE k = v2', Wr));
   messages.push(msg('P', 'W', 48, far, 'committed', COL.answer));
   messages.push(msg('W', 'C', 92, 8, 'delete k', Wr));
-  messages.push(msg('P', 'R', 48, 152, 'replication', COL.data));
+  messages.push(msg('P', 'R', 48, far, 'replication', COL.data));
   marks.push({ lane: 'P', at: 48, text: 'k = v2', color: Wr });
   marks.push({ lane: 'R', at: 200, text: 'k = v2', color: Wr });
   // The user reads their own write straight after.
@@ -222,7 +222,7 @@ export function regionScript(o: RegionOptions): Script {
   const end = regionOutcome(o);
   const story = [
     { at: 0, text: o.marker ? 'A user in Europe saves a change. The web server first sets a remote marker for k in the local cache, then sends the write to the primary database in the US.' : 'A user in Europe saves a change. The web server sends the write across the Atlantic to the primary database in the US.' },
-    { at: 48, text: 'The primary commits k = v2 and starts shipping the change to the European replica, which will take a while.' },
+    { at: 48, text: 'The primary commits k = v2 and sends the change on to the European replica, where it waits its turn to be applied.' },
     { at: 92, text: 'The web server deletes k from its local cache and sends the user back to the page.' },
     {
       at: 108,
@@ -268,6 +268,8 @@ export const FIGS = {
       onTime: (now) => {
         if (t.goal === 'fixed' && o.fromLog && o.marker && now >= 220) t.done();
       },
+      // The lag, 112 of the 152 ms, is the change standing in line at the replica.
+      over: (now, view) => waits(view, 'R', 88, 200, now, 'change waits', 'right'),
     });
     const opts = toggles(['Deletes from the commit log', 'Remote marker'], [false, false], (on) => {
       o.fromLog = on[0];

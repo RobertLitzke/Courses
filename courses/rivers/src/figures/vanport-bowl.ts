@@ -35,9 +35,9 @@ export const bowlStill = () => {
     ink(88, 114, 'broke at', { anchor: 'end', color: red, edge: '#bcd4e0' }), ink(88, 129, '4:17 pm', { anchor: 'end', color: red, edge: '#bcd4e0' }), arrow(108, 113, 141, 113, orange, 3.4),
     rule(382, 98, 382, 74, INK.ink, 1.4), svg('path', { d: 'M377,78l5,-9l5,9z', fill: INK.ink }), ink(382, 64, 'N', { anchor: 'middle' }),
     rule(0, 204, W, 204, INK.ink, 1.2),
-    soft(392, 201, 'plan, not to scale', { anchor: 'end' }),
+    ink(392, 200, 'Columbia Slough', { anchor: 'end', color: deep(COL.salt) }), soft(8, 200, 'plan, not to scale'),
   );
-  // Section through the town on 30 May 1948, north to the right.
+  // Section through the town on 30 May 1948 before the break, north to the right.
   const [gy, high] = [326, 272];
   s.svg.append(
     ink(12, 226, 'Cut south to north, before the break', { as: 'title' }),

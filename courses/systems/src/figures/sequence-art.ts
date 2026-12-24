@@ -4,9 +4,10 @@
 // the end, so the whole exchange can be read before it is played.
 
 import { svg } from 'didactics/dom';
+import { line } from 'didactics/draw';
 import { sequenceView, type Lane, type Mark, type Message } from 'sysdiagram/sequence';
 import { SEQUENCE } from './diagram';
-import { LOOK } from './look';
+import { deep, LOOK } from './look';
 import { timelinePlayer } from './tempo-art';
 import { COL, slider, type FigureContext, type Player, type Slider } from './kit';
 
@@ -78,7 +79,7 @@ export function seqFigure(ctx: FigureContext, o: SeqOptions): SeqFigure {
     o.onTime?.(now, s);
   };
   // Fine steps, so that what moves glides.
-  const time = slider('Time', 0, s.tMax, s.tMax > 250 ? 0.5 : 0.05, now, (v) => `${Math.round(v)} ms`, (v) => {
+  const time = slider('Time', 0, s.tMax, s.tMax > 250 ? 0.1 : 0.05, now, (v) => `${Math.round(v)} ms`, (v) => {
     now = v;
     paint();
   }, 'clock');
@@ -97,6 +98,17 @@ export function seqFigure(ctx: FigureContext, o: SeqOptions): SeqFigure {
     now: () => now,
     script: () => s,
   };
+}
+
+/** Something standing in line at a lane until its turn, in the color of waiting, as far as `now`: a delay drawn as a wait, not as a message that crawls. */
+export function waits(view: ReturnType<typeof sequenceView>, lane: string, from: number, to: number, now: number, words: string, side: 'left' | 'right'): SVGElement[] {
+  if (now <= from || to <= from) return [];
+  const [x, y0, y1] = [view.laneX(lane), view.timeY(from), view.timeY(Math.min(now, to))];
+  const left = side === 'left';
+  return [
+    line(x, y0, x, now < to ? y1 : y1 - 4, COL.busy, 7),
+    ...(y1 - y0 > 34 ? [LOOK.ink(x + (left ? -10 : 10), y0 + 22, words, { anchor: left ? 'end' : 'start', color: deep('busy'), edge: SEQUENCE.paper })] : []),
+  ];
 }
 
 /** A message from `from` to `to`, leaving at `send` and taking `ms`. `at` moves its words along it. */

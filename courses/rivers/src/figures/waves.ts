@@ -234,10 +234,12 @@ export const fetchFigure = figure(['every'], (_ctx, t) => {
       const col = k === 'full' ? COL.wind : k === 'fetch' ? COL.salt : COL.soft;
       const v = `${sea1.allows[k] < 1 ? sea1.allows[k].toFixed(2) : sea1.allows[k].toFixed(1)} m${on ? ', the limit' : ''}`;
       const inside = X(sea1.allows[k]) > 290;
+      // A figure written inside its bar keeps clear of the dashed line at the limit.
+      const right = !on && inside && X(sea1.allows[k]) - X(sea1.height) < 55 ? X(sea1.height) : X(sea1.allows[k]);
       bars.push(
         (on ? ink : soft)(x0 - 8, y + 13, WHAT[k], { anchor: 'end', color: deep(col) }),
         box(x0, y, Math.max(2, X(sea1.allows[k]) - x0), 18, col, { opacity: on ? 1 : 0.4 }),
-        (on ? ink : soft)(X(sea1.allows[k]) + (inside ? -7 : 7), y + 13, v, { anchor: inside ? 'end' : 'start', ...(inside && on ? { color: '#ffffff' } : inside ? { color: INK.ink } : {}) }),
+        (on ? ink : soft)(right + (inside ? -7 : 7), y + 13, v, { anchor: inside ? 'end' : 'start', ...(inside && on ? { color: '#ffffff' } : inside ? { color: INK.ink } : {}) }),
       );
     });
     redraw(g,

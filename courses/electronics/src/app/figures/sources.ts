@@ -58,7 +58,7 @@ export const dividerFigure = figure(['three'], (ctx, t) => {
     const v = s.v.out;
     face.show(v.toFixed(2), 'V', '');
     const ok = Math.abs(v - 3) < 0.09;
-    redraw(words, ...drops(r1.ohms, 9 - v, 72), ...drops(r2.ohms, v, 158, 2));
+    redraw(words, ...drops(r1.ohms, 9 - v, 60), ...drops(r2.ohms, v, 158, 2));
     column.show([{ volts: 3, dashed: true }, { volts: v }]);
     f.readout.textContent = `R1 drops ${volts(9 - v)} and R2 drops ${volts(v)}: they split the 9 V in the ratio of their resistances. ` + (ok ? 'The output is within 3% of 3 V.' : 'Get the output to 3 V, within 3%.');
     if (ok) t.done();

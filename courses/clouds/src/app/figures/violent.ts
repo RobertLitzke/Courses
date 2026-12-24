@@ -79,7 +79,7 @@ export const fuelSoundingFigure = figure(['fuel'], (ctx, t) => {
       LOOK.ink(a.X(stormEnvC(6400, { groundC: ground, dewC: dew, capC: 0 })) - 8, a.Y(6400), 'the air', { anchor: 'end', color: LOOK.deep(COL.env) }),
       LOOK.ink(a.X(parcelAt(5200, ground, dew).tempC) + 9, a.Y(5200), 'the bubble', { color: LOOK.deep(COL.parcel) }),
       LOOK.ink(296, 24, `${fuel.cape.toLocaleString('en-US')} J/kg of fuel`, { as: 'title', anchor: 'end', color: LOOK.deep(COL.parcel) }),
-      LOOK.soft(56, base > 206 ? base - 22 : 227, moved ? `dashed: before, ${before.fuel.cape.toLocaleString('en-US')} J/kg` : 'fuel: the orange area'),
+      moved ? LOOK.soft(292, 48, `dashed: before, ${before.fuel.cape.toLocaleString('en-US')}`, { anchor: 'end' }) : LOOK.soft(56, 227, 'fuel: the orange area'),
     );
     if (g.asking()) {
       f.readout.textContent = `${deg(ground)} at the ground, dew point ${deg(dew)}: ${fuel.cape.toLocaleString('en-US')} J/kg of fuel, ${fuelWords(fuel.cape)}. Damp air from the Gulf lifts the dew point to ${deg(FUEL_DAY.dampC)}; the heat stays the same. What happens to the fuel?`;
@@ -136,7 +136,7 @@ export const capDayFigure = figure(['cap'], (_ctx, t) => {
     redraw(under, a.between([[5, need], [until, need]], held.map((h): Pt => [h, Math.min(need, dayGroundC(h))]), COL.env, 0.16));
     redraw(g,
       level(46, 388, a.Y(need), LOOK.deep(COL.env)),
-      LOOK.ink(a.X(br ? 14.6 : 8.6), a.Y(need) + 14, cap === 0 ? 'bubbles rise' : br ? 'breaks the cap' : 'needed to break the cap', { anchor: 'middle', color: LOOK.deep(COL.env) }),
+      LOOK.ink(br ? x + 9 : a.X(5.4), a.Y(need) + 15, cap === 0 ? 'bubbles rise' : br ? 'breaks the cap' : 'needed to break the cap', { color: LOOK.deep(COL.env) }),
       ...(br ? [
         line(x, a.Y(br.groundC), x, EARTH, COL.red, 1.3),
         a.dot(br.hour, br.groundC, COL.red, 5.5),
@@ -152,7 +152,7 @@ export const capDayFigure = figure(['cap'], (_ctx, t) => {
     f.readout.textContent = !br
       ? 'The cap is too warm for even the afternoon’s hottest bubbles. The fuel sits there unused, and the day ends without a storm.'
       : cap === 0
-        ? `With no cap, bubbles rise from ${clock(br.hour)}, as soon as the ground warms. Heaps sprout everywhere, cloud shades the ground, and the fuel is spent in many ordinary showers.`
+        ? `With no cap, bubbles rise from ${clock(br.hour)}, as soon as the ground warms. Heaps sprout everywhere, and the fuel, ${br.fuel.cape.toLocaleString('en-US')} J/kg so far, is spent in many ordinary showers.`
         : `The cap holds every bubble down until ${clock(br.hour)}, while the fuel grows to ${br.fuel.cape.toLocaleString('en-US')} J/kg. Then it gives in a few places at once, and all that fuel goes into a few towering storms.`;
     if (t.goal === 'cap' && br && cap >= 1) t.done();
   };
@@ -176,6 +176,9 @@ const KINDS: Record<StormKind, readonly [string, string]> = {
   line: ['A line', 'Not much fuel, but a strong wind: the storms join along their gust fronts into a squall line that marches along for hours.'],
   supercell: ['A supercell', 'The updraft leans away from its rain, so nothing chokes it, and the turning wind sets it spinning. One storm can last four hours, with the biggest hail and the strongest tornadoes.'],
 };
+
+/** How long each kind lasts, which is what the question asks. */
+const LASTS: Record<StormKind, string> = { none: '', shower: 'under an hour', single: 'under an hour', multicell: 'for hours', line: 'for hours', supercell: '4 hours or more' };
 
 const SHEAR_GUESSES = ['Dies sooner: the wind tears it apart', 'Much the same', 'Lasts far longer'] as const;
 
@@ -232,7 +235,7 @@ export const stormSorterFigure = figure(['supercell'], (_ctx, t) => {
       const y = GROUND - 8 - km * KM;
       return [gust(322, y, 322 + 12 + shear * (km / 6) * 0.56, y, INK.cream, 3.4, INK.ink), LOOK.pale(390, y - 7, km ? `${km} km up` : 'at the ground', { anchor: 'end' })];
     });
-    redraw(g, ...parts, ...winds, LOOK.cream(390, GROUND - 8 - 6 * KM - 26, 'wind', { anchor: 'end' }), LOOK.cream(12, 26, KINDS[kind][0], { as: 'title' }));
+    redraw(g, ...parts, ...winds, LOOK.cream(390, GROUND - 8 - 6 * KM - 26, 'wind', { anchor: 'end' }), LOOK.cream(12, 26, KINDS[kind][0], { as: 'title' }), LOOK.pale(12, 43, LASTS[kind]));
     if (q.asking()) {
       f.readout.textContent = `${KINDS[kind][1]} Now the same fuel, but the wind 6 km up blows 80 km/h faster than the wind at the ground. The storm…`;
       return;

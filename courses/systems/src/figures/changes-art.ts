@@ -5,7 +5,7 @@
 
 import { fade, glow, ramp } from '../../../../models/diagram-art/src/paint';
 import type { Ctx, Stage } from '../../../../models/diagram-art/src/stage';
-import { LIT, LOOK, spark, TONE } from './look';
+import { LIT, LOOK, spark, streak, TONE } from './look';
 
 export const W = 400;
 export const H = 398;
@@ -62,15 +62,17 @@ export function drawChanges(c: Ctx, art: Stage, s: Scene): void {
 
   // Changes on their way: a light every few steps, more lanes for more of them.
   const go = (x0: number, w: number, y0: number, y1: number, many: number, color: 'answer' | 'busy') => {
-    const n = Math.round(many * 26);
+    // The road is short, so they go at half the course's pace: at the whole of it they would be gone before the eye had them.
+    const lanes = Math.max(1, Math.floor(w / 11));
+    const n = Math.max(1, Math.round(many * 16));
+    const loop = y1 - y0 + 30;
+    c.save(); c.beginPath(); c.rect(x0 - 2, y0, w + 4, y1 - y0 + 6); c.clip();
     for (let i = 0; i < n; i++) {
-      const lane = x0 + 5 + ((i * 0.618034) % 1) * (w - 10);
-      const y = y0 + ((s.t * 280 + i * 47.3) % (y1 - y0 + 60));
-      if (y > y1) continue;
-      c.strokeStyle = fade(LIT[color], 0.45); c.lineWidth = 2.4; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(lane, Math.max(y0, y - 14)); c.lineTo(lane, y); c.stroke();
-      spark(c, lane, y, color, 2.5);
+      const lane = x0 + ((i % lanes) + 0.5) * (w / lanes);
+      const y = y0 + ((s.t * 140 + ((i % lanes) * 0.618034 + Math.floor(i / lanes) * 0.5) * loop) % loop);
+      streak(c, [[lane, y], [lane, Math.max(y0, y - 18)]], 0, 1, LIT[color], 0.75);
     }
+    c.restore();
   };
   if (autoW > 3) go(DAY.x, Math.max(12, Math.min(autoW, 100)), 48, 82, s.shares[0], 'answer');
   go(OFFICE.x + 30, 92, 48, OFFICE.y - 8, 1 - s.shares[0], 'busy');

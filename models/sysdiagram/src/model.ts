@@ -35,6 +35,7 @@ export type Kind =
  * - `hash`: sends it to the part chosen by its key, `key mod n` over the targets in order, or over a ring (ring.ts) when one is given.
  * - `failover`: sends it to the first target that is up, as far as this part knows (see `health`).
  * - `cache`: answers it itself with probability `hit` (or when `hot` says the key is held), else passes it on as `spread`.
+ * - `aside`: asks its first link, a cache, which has the answer with probability `hit`; on a miss it asks its second, the store.
  * - `fanout`: sends a copy to every target and answers once `need` of them have answered (default all): a quorum, a scatter and gather, a replicated write.
  * - `async`: answers at once and passes a copy on behind it without waiting: a queue, a log, a write-behind.
  */
@@ -152,7 +153,9 @@ export interface Wire {
   to: string;
   sent: number;
   arrive: number;
-  what: 'request' | 'answer' | 'miss' | 'error';
+  what: 'request' | 'answer' | 'error';
+  /** An answer from a cache that has nothing for this key (`aside`). */
+  miss?: boolean;
   key: number;
 }
 
@@ -563,7 +566,7 @@ export class System {
       }
       case 'aside':
         call.missed = this.rng() >= pol.hit;
-        return this.forward(p, call, [live[0]]);
+        return this.forward(p, call, [all[0]?.up ? all[0] : undefined]);
       case 'spread':
         return this.forward(p, call, [this.spreadPick(p, live, pol.mode)]);
       case 'hash': {
@@ -643,7 +646,7 @@ export class System {
     }
     const l = this.link(parent.at, call.at);
     if (!l || !l.up) return; // the answer is lost
-    this.wires.push({ from: call.at, to: parent.at, sent: this.now, arrive: this.now + l.ms, what: !ok ? 'error' : parent.missed ? 'miss' : 'answer', key: call.key });
+    this.wires.push({ from: call.at, to: parent.at, sent: this.now, arrive: this.now + l.ms, what: ok ? 'answer' : 'error', key: call.key, ...(ok && parent.missed ? { miss: true } : {}) });
     this.schedule({ kind: 'reply', call: parent, ok, from: call.at, t: this.now + l.ms });
   }
 
@@ -652,8 +655,8 @@ export class System {
     if (!this.part(call.at).up) return;
     if (call.missed && ok) {
       call.missed = false;
-      const p = this.part(call.at);
-      return this.forward(p, call, [this.targets(p)[1]]);
+      const store = this.out.get(call.at)![1];
+      return this.forward(this.part(call.at), call, [store?.up ? store : undefined]);
     }
     if (ok) call.got++;
     else call.failed++;

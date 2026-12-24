@@ -88,7 +88,7 @@
         {
           "type": "interactive_diagram",
           "id": "dynamo-quorum",
-          "caption": "A put of [[v2|write]] coordinated by A, then a get coordinated by D, with N = 3. The write reaches B late and C later still; C happens to be the quickest to answer D. A [[red|error]] reply carries the old value v1. The switches \"B is down\" and \"Sloppy quorum\" take B out and let D stand in for it. Messages move in slow motion.",
+          "caption": "A put of [[v2|write]] coordinated by A, then a get coordinated by D, with N = 3. The write waits its turn at B, and longer at C (the amber bars); C happens to be the quickest to answer D. A [[red|error]] reply carries the old value v1. The switches \"B is down\" and \"Sloppy quorum\" take B out and let D stand in for it. Messages move in slow motion.",
           "task": "Play with R = 1 and W = 2 until you see a stale read, then set R + W above 3 and play again.",
           "goal": "quorum"
         },

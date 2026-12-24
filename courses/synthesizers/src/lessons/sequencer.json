@@ -78,7 +78,7 @@
         {
           "type": "interactive_diagram",
           "id": "seq",
-          "caption": "A sixteen-step sequencer playing the synth. Tap squares for notes; mark accents and slides below. The knobs beside it shape the sound, for later.",
+          "caption": "A sixteen-step sequencer playing the synth. Tap squares for notes; mark accents and slides below. The knobs under it shape the sound, for later.",
           "task": "Make a pattern of six notes or more, with an accent and a slide",
           "goal": "seq-made",
           "options": {

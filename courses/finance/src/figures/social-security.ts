@@ -50,14 +50,14 @@ export const formulaFigure = figure(['formula'], (_ctx, t) => {
       ...(known ? [
         a.drop(my, pia(my), plum), a.dot(my, pia(my), COL.spending, 5),
         ink(a.X(my) + (right ? -8 : 9), a.Y(pia(my)) + (right ? -10 : 19), `${usd(pia(my))} a month`, { as: 'title', anchor: right ? 'end' : 'start', color: plum, edge }),
-      ] : [ink(a.X(5_000), a.Y(900), '20 years: ?', { as: 'title', color: plum })]),
+      ] : [ink(a.X(8_000), a.Y(900), '20 years: ?', { as: 'title', color: plum })]),
       soft(LEFT, 285, `Earning ${k(earnings)} a year for ${years} years, in today’s dollars`),
     );
     if (!known) return;
     seen.add(years >= 35 ? 'full' : years <= 15 ? 'short' : 'mid');
     const drop = 1 - pia(my) / pia(full);
     f.readout.textContent = `${years} years at ${k(Math.min(earnings, RULES.socialSecurity.taxableMax))} counted: ${usd(pia(my))} a month at 67`
-      + (years < 35 ? `, ${pct(drop, 0)} less than working all 35 years, for ${pct(1 - years / 35, 0)} fewer years. The formula's top tier pays only 15 cents a dollar, so the last years of a high earner add little.` : '.');
+      + (years < 35 ? `, ${pct(drop, 0)} less than working all 35 years, for ${pct(1 - years / 35, 0)} fewer years. ` + (full > b2 ? `The formula's top tier pays only 15 cents a dollar, so the last years of a high earner add little.` : `These earnings never reach the 15 cent tier, so each year left out costs more of the benefit.`) : '.');
     if (seen.has('full') && seen.has('short')) t.done();
   };
   const sE = slider('Earnings a year', 20_000, 250_000, 5_000, earnings, k, (v) => { earnings = v; paint(); }, 'wages');

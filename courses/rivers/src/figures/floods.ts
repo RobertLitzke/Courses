@@ -59,7 +59,8 @@ export const dischargeFigure = figure(['flood'], (_ctx, t) => {
       ...(moved ? [svg('path', { d: outline(40, 1, 1), fill: 'none', stroke: '#ffffff', 'stroke-width': 3, opacity: 0.6 }), svg('path', { d: outline(40, 1, 1), fill: 'none', stroke: INK.ink, 'stroke-width': 1.3, 'stroke-dasharray': '4 3' })] : []),
       soft(x0, y0 + Math.max(d, 12) + 18, `${width} m wide`),
       soft(x0 - 7, y0 + d / 2 + 4, `${depth} m`, { anchor: 'end' }),
-      arrow(x0 - 5, y0 - 8, x0 - 5 + ox, y0 - 8 + oy, COL.flow, 2.4),
+      // Too short for a head below half a meter a second: a plain dash.
+      speed < 0.5 ? rule(x0 - 5, y0 - 8, x0 - 5 + ox, y0 - 8 + oy, COL.flow, 2.4) : arrow(x0 - 5, y0 - 8, x0 - 5 + ox, y0 - 8 + oy, COL.flow, 2.4),
       ink(x0 + ox + 2, Math.min(y0 + oy, y0 - 14) - 10, `${speed.toFixed(1)} m in 1 second`, { color: deep(COL.flow) }),
       ink(12, 22, `${width} × ${depth} × ${speed.toFixed(1)} = ${Math.round(q).toLocaleString('en-US')} m³ every second`, { as: 'title' }),
       soft(12, 39, 'The block is all the water that passes in one second.'),

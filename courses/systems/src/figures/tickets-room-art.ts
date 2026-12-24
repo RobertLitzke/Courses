@@ -6,7 +6,7 @@ import { makeRng } from 'didactics/rng';
 import { fade, glow, ramp } from '../../../../models/diagram-art/src/paint';
 import type { Ctx, Stage } from '../../../../models/diagram-art/src/stage';
 import type { System } from './diagram';
-import { LIT, LOOK, spark, tower, type LitKey } from './look';
+import { LIT, LOOK, spark, streak, tower } from './look';
 
 export const W = 400;
 export const H = 400;
@@ -141,18 +141,16 @@ export function drawRoom(c: Ctx, art: Stage, sys: System, s: RoomScene): void {
 
   // Lights in the street, each with the streak of its speed.
   c.lineCap = 'round';
+  // Fewer are drawn larger: a flood is a stream, a trickle can be followed one by one.
+  const size = Math.max(0.55, Math.min(0.85, 0.85 - (sys.wires.length - 40) / 300));
   for (const w of s.lapse ? [] : sys.wires) {
     const pts = ROADS[`${w.from}>${w.to}`];
     const total = span(pts);
     const d = total - (w.arrive - sys.now) / STEP_MS;
     if (d < 0 || (w.what === 'error' && w.to === 'fans' && !s.room && w.key % 3)) continue;
-    const [x, y, dx, dy] = on(pts, d);
+    const [, , dx, dy] = on(pts, d);
     const wide = w.from === 'fans' ? (s.jitter[w.key % 64] - 0.5) * 84 * (s.room ? 1 : 1 - 0.8 * (d / total)) : 0;
-    const back = Math.min(18, d);
-    const what: LitKey = w.what;
-    c.strokeStyle = fade(LIT[what], 0.45); c.lineWidth = 2.4;
-    c.beginPath(); c.moveTo(x + wide - dx * back, y - dy * back); c.lineTo(x + wide, y); c.stroke();
-    spark(c, x + wide, y, what, 2.5);
+    streak(c, [d, d - 9, d - 18, d - 26].filter((q) => q >= 0).map((q) => { const [a, b] = on(pts, q); return [a + wide, b]; }), dx, dy, LIT[w.what], size);
   }
 
   const warm = s.windows.reduce((a, b) => a + b, 0) / s.windows.length;

@@ -93,7 +93,7 @@ export const elwhaFigure = figure(['reach'], (ctx, t) => {
     );
     const trapped = DAMS.reduce((s, d) => s + sedimentLeft(d, year), 0);
     const y = Math.floor(year + 0.001);
-    f.readout.textContent = `${y}: ${DAMS.filter((d) => damLeft(d, year) > 0).map((d) => d.name).join(' and ') || 'No dams'}${DAMS.some((d) => damLeft(d, year) > 0) ? ' standing' : ' left'}. About ${Math.round(trapped)} million m³ of sediment still behind them${delta(year) < 1 ? '' : `; about ${Math.round(delta(year))} hectares of new beach and delta at the mouth`}. Salmon reach ${Math.round(r)} km up the river.`;
+    f.readout.textContent = `${y}: ${DAMS.filter((d) => damLeft(d, year) > 0).map((d) => d.name).join(' and ') || 'No dams'}${DAMS.some((d) => damLeft(d, year) > 0) ? ' standing' : ' left'}. About ${Math.round(trapped)} million m³ of sediment still ${DAMS.some((d) => damLeft(d, year) > 0) ? 'behind the dams' : 'in the old lake beds'}${delta(year) < 1 ? '' : `; about ${Math.round(delta(year))} hectares of new beach and delta at the mouth`}. Salmon reach ${Math.round(r)} km up the river.`;
     if (year >= 2016) t.done();
   };
   const ys = slider('Year', 2010, 2020, 0.1, 2010, (v) => String(Math.floor(v + 0.001)), (v) => { year = v; paint(); }, 'model');

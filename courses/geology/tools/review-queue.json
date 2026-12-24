@@ -410,9 +410,9 @@
   {
     "lesson": "osceola",
     "added": "2026-12-23",
-    "what": "the caption of the 'lahar' figure",
+    "what": "the caption and question of the 'lahar' figure, and the sentence after it on how far a small lahar gets",
     "notes": [
-      "Only the words of the redrawn figure changed. Keep the facts as they stand."
+      "The figure's model carries 0.1 cubic kilometres 91 km, so the small lahar named in the text is now 0.01, which stops about 43 km down. Keep the other facts as they stand."
     ]
   },
   {
@@ -429,6 +429,22 @@
     "what": "the caption of the 'rays' figure",
     "notes": [
       "Only the words of the redrawn figure changed. Keep the facts as they stand."
+    ]
+  },
+  {
+    "lesson": "hills",
+    "added": "2026-12-23",
+    "what": "the caption of the 'puget-lobe' figure",
+    "notes": [
+      "Only the words of the redrawn figure changed. Keep the facts as they stand."
+    ]
+  },
+  {
+    "lesson": "hotspot",
+    "added": "2026-12-23",
+    "what": "the question of the 'plume' figure",
+    "notes": [
+      "Kauaʻi's distance is now 540 km along the chain, as the figure measures it; it said 520."
     ]
   }
 ]

@@ -117,7 +117,7 @@ export const gondwanaIceFigure = figure(['hub'], (ctx, t) => {
       if (ma < 1) for (const s of seen) {
         const [x, y] = s.up[0];
         const end = x > W / 2 && s.name !== 'South Africa';
-        parts.push(LOOK.ink(x + (end ? -8 : 8), y + (s.name === 'Victoria' || s.name === 'South Africa' ? 17 : -8), s.name, { anchor: end ? 'end' : 'start', edge: s.name === 'Brazil' ? '#fffaf0' : LAND }));
+        parts.push(LOOK.ink(x + (end ? -8 : s.name === 'South Africa' ? 0 : 8), y + (s.name === 'Victoria' ? 17 : s.name === 'South Africa' ? 30 : -8), s.name, { anchor: end ? 'end' : s.name === 'South Africa' ? 'middle' : 'start', edge: s.name === 'Brazil' ? '#fffaf0' : LAND }));
       }
       parts.push(LOOK.ink(12, 24, ma < 1 ? 'Today' : `${Math.round(ma)} million`, { as: 'title' }), ma < 1 ? svg('g') : LOOK.ink(12, 40, 'years ago'),
         LOOK.ink(12, H - 10, iceSpread(ma) < 50 ? 'the lines meet' : `ends of the lines: ${(Math.round(iceSpread(ma) / 100) * 100).toLocaleString('en-US')} km apart`, { color: BLUE, edge: LOOK.paper[1] }));

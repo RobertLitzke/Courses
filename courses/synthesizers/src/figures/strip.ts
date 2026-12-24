@@ -44,7 +44,7 @@ export function createStrip(): Strip {
         node.style.setProperty('--level', `${Math.round(Math.max(0, Math.min(1, (v + 60) / 60)) * 100)}%`);
         node.classList.toggle('faint', v < FAINT_DB && v >= DEAD_DB);
         node.classList.toggle('dark', v < DEAD_DB);
-        node.querySelector('.strip-db')!.textContent = v < -60 ? 'silent' : `${Math.round(v)} dB`;
+        node.querySelector('.strip-db')!.textContent = v < -60 ? 'silent' : `${Math.round(v)} dB`.replace('-', '−');
       }
       say.textContent = r.dies ? WHERE[r.dies] : r.fades ? FAINT[r.fades] : 'The sound gets all the way out.';
     },

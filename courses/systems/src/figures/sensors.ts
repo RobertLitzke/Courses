@@ -222,13 +222,17 @@ export const FIGS = {
       const total = p.storeMonth + p.moveMonth;
       more.push(LOOK.ink(12, 194, 'The bill a month, after a year'), panel(x0, 202, x1 - x0, 76));
       for (const v of [1e4, 1e5, 1e6, 1e7, 1e8, 1e9]) more.push(line(X(v), 202, X(v), 278, TONE.ink, 0.8, { opacity: 0.18 }), LOOK.soft(X(v), 293, v === 1e4 ? '$10k' : v === 1e5 ? '$100k' : v === 1e9 ? '$1B' : `$${v / 1e6}M`, { anchor: v === 1e9 ? 'end' : 'middle' }));
-      more.push(line(X(3e6), 198, X(3e6), 278, TONE.ink, 1.3, { 'stroke-dasharray': '5 4' }), LOOK.ink(X(3e6), 194, 'under $3M', { anchor: 'middle' }));
+      more.push(LOOK.ink(X(3e6), 194, 'under $3M', { anchor: 'middle' }));
+      const sums: SVGElement[] = [];
       ([['Storage', p.storeMonth, 'data'], ['Moving it', p.moveMonth, 'request'], ['Both', total, total < 3e6 ? 'good' : 'error']] as const).forEach(([name, v, hue], i) => {
         const y = 206 + i * 24;
         const inside = X(v) > 318;
-        more.push(LOOK.ink(x0 - 8, y + 13, name, { anchor: 'end' }), svg('rect', { x: x0, y, width: X(v) - x0, height: 17, fill: COL[hue] }),
-          LOOK.ink(X(v) + (inside ? -6 : 6), y + 13, money(v), { anchor: inside ? 'end' : 'start', color: inside ? '#ffffff' : deep(hue), edge: inside ? 'none' : '#eef3f7' }));
+        more.push(LOOK.ink(x0 - 8, y + 13, name, { anchor: 'end' }), svg('rect', { x: x0, y, width: X(v) - x0, height: 17, fill: COL[hue] }));
+        // Where the budget's line would run through a sum, the sum steps past it.
+        const past = !inside && X(v) < X(3e6) && X(v) + 6 + 7 * money(v).length > X(3e6);
+        sums.push(LOOK.ink(past ? X(3e6) + 6 : X(v) + (inside ? -6 : 6), y + 13, money(v), { anchor: inside ? 'end' : 'start', color: inside ? '#ffffff' : deep(hue), edge: inside ? 'none' : '#eef3f7' }));
       });
+      more.push(line(X(3e6), 198, X(3e6), 278, TONE.ink, 1.3, { 'stroke-dasharray': '5 4' }), ...sums);
       board(g, spots, ways, ...more);
       f.readout.textContent = [
         p.backlog > 0 ? `${sayBytes(p.backlog)} a day can't be moved and piles up on the vehicles.` : `Everything kept is moved: ${sayBytes(p.kept)} a day, in the datacentre about ${p.delayHours < 1 ? 'minutes' : `${p.delayHours} hours`} later.`,

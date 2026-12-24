@@ -178,7 +178,7 @@ export const oxygenFigure = figure(['limit'], (ctx, t) => {
       pale(a.X(28) - 3, a.Y(FISH_LIMIT) + 15, 'trout need this', { anchor: 'end', color: LOOK.lit(COL.deaths) }),
       a.dot(week, o, LIT.water),
     );
-    const low = deepOxygen(size, 23);
+    const low = deepOxygen(size, 24);
     f.readout.textContent = week < 1
       ? 'May: the lake has just mixed top to bottom and is full of oxygen. Play the summer.'
       : week >= 24

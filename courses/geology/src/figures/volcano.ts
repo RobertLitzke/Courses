@@ -82,8 +82,10 @@ export const conduitFigure = figure(['both'], (ctx, t) => {
     const curve: string[] = [];
     for (let km = 8; km >= depth - 1e-9; km -= 0.05) curve.push(`${X(at(km)).toFixed(1)},${Y(km).toFixed(1)}`);
     const here = at(depth);
+    // Some melt is always left between the bubbles, so it never reads 100.
+    const percent = (v: number) => Math.min(99, Math.round(v * 100));
     redraw(g,
-      words(14, 36, `${Math.round(here * 100)}%`, { as: 'figure', color: here >= FRAGMENTS ? '#ffc2a0' : undefined }), words(15, 55, 'of the magma is gas'),
+      words(14, 36, `${percent(here)}%`, { as: 'figure', color: here >= FRAGMENTS ? '#ffc2a0' : undefined }), words(15, 55, 'of the magma is gas'),
       ...[2, 4, 6].map((km) => words(CX - 18, Y(km) + 4, `${km} km`, { anchor: 'end', as: 'note' })),
       ...[0, 2, 4, 6, 8].map((km) => line(CX - 15, Y(km), CX - 10, Y(km), CREAM, 1.2)),
       words(CX, BOT + 16, 'magma, 8 km down', { anchor: 'middle' }),
@@ -105,7 +107,7 @@ export const conduitFigure = figure(['both'], (ctx, t) => {
       f.readout.textContent = share < 0.005
         ? `${depth.toFixed(1)} km down, the pressure is high enough to keep all ${water}% of the water dissolved in the melt, the way the gas stays dissolved in an unopened bottle of soda.`
         : sticky
-          ? `${depth.toFixed(1)} km down, water is coming out of the melt as bubbles, and in such sticky melt they cannot rise out of it: they stay where they are and grow as the pressure drops. ${Math.round(share * 100)}% of the magma is now gas.${res.breaks !== undefined && depth < res.breaks ? ' The foam has broken apart into shreds of melt and gas, rushing upward faster and faster.' : ''}`
+          ? `${depth.toFixed(1)} km down, water is coming out of the melt as bubbles, and in such sticky melt they cannot rise out of it: they stay where they are and grow as the pressure drops. ${percent(share)}% of the magma is now gas.${res.breaks !== undefined && depth < res.breaks ? ' The foam has broken apart into shreds of melt and gas, rushing upward faster and faster.' : ''}`
           : `${depth.toFixed(1)} km down, bubbles are forming, and in this runny melt they rise through it and gather, so the gas can find its way out ahead of the magma.`;
       return;
     }

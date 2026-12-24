@@ -109,7 +109,7 @@ export const droughtFigure = figure(['shift'], (_ctx, t) => {
     f.readout.textContent = stage === 'before'
       ? `${birds.length} medium ground finches, beaks from about 8 to 11 mm deep. Bring on the drought.`
       : stage === 'after'
-        ? `${birds.length} of ${BIRDS} survived. Their beaks average ${m.toFixed(2)} mm, ${(m - START_MEAN).toFixed(2)} mm deeper than before: the birds that could crack caltrop seeds lived. No bird’s beak changed.`
+        ? `${birds.length} of ${BIRDS.toLocaleString('en-US')} survived. Their beaks average ${m.toFixed(2)} mm, ${(m - START_MEAN).toFixed(2)} mm deeper than before: the birds that could crack caltrop seeds lived. No bird’s beak changed.`
         : inherited
           ? `The chicks’ beaks average ${m.toFixed(2)} mm, ${(m - START_MEAN).toFixed(2)} mm deeper than the population before the drought. The population has changed, because the chicks inherit their parents’ beaks.`
           : `With beak depth not inherited, the chicks average ${m.toFixed(2)} mm, back where the population started. The drought sorted the parents, and it left no mark.`;

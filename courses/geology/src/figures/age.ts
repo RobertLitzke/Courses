@@ -127,7 +127,7 @@ export const coolingFigure = figure(['kelvin'], (_ctx, t) => {
       perry > 1 ? LOOK.soft(at > 2400 ? 58 : 378, a.Y(LID) + 16, `${perry}× better below here`, { anchor: at > 2400 ? 'start' : 'end', edge: LOOK.paper[0] }) : null,
       a.curve([[0, 0], [MEASURED * mEnd, mEnd]], GREEN, 1.8, '5 4'),
       a.curve(curve, RED),
-      LOOK.ink(at > 2400 ? a.X(at) - 12 : Math.min(a.X(at) + 40, 258), a.Y(232), `after ${sayAge(myr)}`, { color: RED, anchor: at > 2400 ? 'end' : 'start' }),
+      LOOK.ink(at > 2100 ? a.X(at) - 12 : Math.min(a.X(at) + 40, 258), a.Y(232), `after ${sayAge(myr)}`, { color: RED, anchor: at > 2100 ? 'end' : 'start' }),
       // How fast it warms near the surface, now and in the mines.
       line(0, 196, W, 196, INK, 1.2),
       LOOK.ink(12, 213, 'warming near the surface, °C per km down'),

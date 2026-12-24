@@ -175,7 +175,7 @@ export const gillFigure = figure(['tilt'], (_ctx, t) => {
   const ts = slider('Tilt of the cap', 0, 20, 1, tilt, (v) => `${v}°`, (v) => { tilt = v; paint(); }, 'cap');
   f.controls.append(ts.node);
   const open = guessFirst(t, f, {
-    ask: 'Gills are about 8 mm deep with gaps under a millimetre wide. How far can a cap tilt before most of its spores hit a gill?',
+    ask: 'Gills are about 8 mm deep with gaps under a millimeter wide. How far can a cap tilt before most of its spores hit a gill?',
     options: ['A few degrees', 'About 20 degrees', 'About 45 degrees'],
     answer: 0,
     sliders: [ts],

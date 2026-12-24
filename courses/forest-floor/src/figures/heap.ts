@@ -84,7 +84,9 @@ export const heapFigure = figure(['turn'], (ctx, t) => {
     const core = coreTemp(day, turns);
     const past = turns.filter((d) => d <= day);
     const edge = 'rgba(38,16,14,0.75)';
-    const line = (x: number, words: string, color: string) => { const k = reach(x, core); return k > 0.2 ? [cream(HEAP.x, HEAP.base - HEAP.high * k - 5, words, { anchor: 'middle', color, edge })] : []; };
+    const line = (x: number, words: string, color: string) => { const k = reach(x, core); const y = HEAP.base - HEAP.high * k - 7;
+      // On a dark plate: the threads behind are the words' own color.
+      return k > 0.2 ? [svg('rect', { x: HEAP.x - 24, y: y - 13, width: 48, height: 18, rx: 5, fill: '#26100e', opacity: 0.82 }), cream(HEAP.x, y, words, { anchor: 'middle', color })] : []; };
     const run = Array.from({ length: Math.round(day * 4) + 1 }, (_, i) => [i / 4, coreTemp(i / 4, turns)] as const);
     redraw(g,
       cream(12, 24, `Day ${day}`, { as: 'title' }),

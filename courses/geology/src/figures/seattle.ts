@@ -5,7 +5,7 @@
 
 import { el, svg } from 'didactics/dom';
 import { line, redraw } from 'didactics/draw';
-import { heightRamp, hillshade, loadRelief, mapKey, mapLabels, mapView, reliefFor, rgb, type Relief } from 'didactics/maps';
+import { heightRamp, hillshade, loadRelief, mapKey, mapLabels, mapView, makeRelief, reliefFor, rgb, type Relief } from 'didactics/maps';
 import { asset } from '../asset';
 import { COL, figure, frame, guessFirst, player, slider } from './kit';
 import { bed, INK, LOOK } from './look';
@@ -18,11 +18,12 @@ const SEA_TODAY = rgb('#a9c8dc');
 
 // ---- S1: the Puget lobe ------------------------------------------------------------------
 
-/** Where the ice front stood, latitude, `ya` years ago: south to Olympia by 16,900, then back north fast. */
+/** Where the ice front stood, latitude, `ya` years ago: at Seattle by 17,400, past Olympia by 16,900, then back north fast. */
 export function frontLat(ya: number): number {
   const north = 48.75;
   const south = 47.0;
-  if (ya >= 16900) return north - ((20000 - ya) / 3100) * (north - south);
+  if (ya >= 17400) return north - ((20000 - ya) / 2600) * (north - SEATTLE[1]);
+  if (ya >= 16900) return SEATTLE[1] - ((17400 - ya) / 500) * (SEATTLE[1] - south);
   return Math.min(north, south + ((16900 - ya) / 900) * (north - south));
 }
 /** The ice surface, metres, `km` behind the front: the square-root profile of an ice sheet on a soft bed. */
@@ -30,6 +31,9 @@ export const iceSurface = (km: number) => (km <= 0 ? -Infinity : 4 * Math.sqrt(k
 /** Words on the map, px on a phone. */
 const TYPE = 13;
 const SEATTLE: [number, number] = [-122.33, 47.61];
+/** Rows left off the top of the relief, north of Whidbey, so the map and its slider fit one phone screen. */
+const TRIM = 112;
+const trimmed = (r: Relief) => makeRelief({ ...r.meta, height: r.height - TRIM, y0: r.meta.y0 + TRIM * r.meta.step }, r.z.slice(TRIM * r.width));
 
 export const lobeFigure = figure(['covered'], (ctx, t) => {
   const holder = el('div', {}, el('p.map-note', {}, 'Loading the map…'));
@@ -65,7 +69,7 @@ export const lobeFigure = figure(['covered'], (ctx, t) => {
     // The front, as a line across the lowland, and the ice over Seattle as a number.
     const [fx0, fy] = view.xy(-123.35, front);
     const [fx1] = view.xy(-121.9, front);
-    const shown = front < 48.7;
+    const shown = fy > 24;
     const [sx, sy] = view.xy(...SEATTLE);
     redraw(marks,
       ...(shown ? [line(fx0, fy, fx1, fy, '#fffaf0', 6), line(fx0, fy, fx1, fy, LOOK.deep(COL.water), 3), LOOK.ink(fx0 + 4, fy - 9, 'ice front', { color: LOOK.deep(COL.water), edge: '#fffaf0' })] : []),
@@ -74,7 +78,7 @@ export const lobeFigure = figure(['covered'], (ctx, t) => {
       { lon: SEATTLE[0], lat: SEATTLE[1], text: 'Seattle', side: 'right' },
       { lon: -122.9, lat: 47.04, text: 'Olympia', side: 'right' },
       { lon: -122.44, lat: 47.25, text: 'Tacoma', side: 'right' },
-      { lon: -122.65, lat: 48.25, text: 'Whidbey Island', side: 'left' },
+      { lon: -122.62, lat: 48.17, text: 'Whidbey Island', side: 'left' },
     ]));
     for (const n of marks.querySelectorAll('text')) n.style.fontSize = `${TYPE * view.w / 390}px`;
   };
@@ -82,7 +86,8 @@ export const lobeFigure = figure(['covered'], (ctx, t) => {
   f.controls.append(player(ts, ctx, { seconds: 18 }).node, ts.node);
   paint();
   t.waitFor(
-    reliefFor((p) => loadRelief(asset(p)), 'maps/puget').then((r) => {
+    reliefFor((p) => loadRelief(asset(p)), 'maps/puget').then((whole) => {
+      const r = trimmed(whole);
       relief = r;
       const ll = lonLats(r);
       lats = new Float64Array(r.z.length);
@@ -91,7 +96,7 @@ export const lobeFigure = figure(['covered'], (ctx, t) => {
       }
       shade = hillshade(r, undefined, 2);
       ramp = heightRamp(r);
-      view = mapView(r, { alt: 'A shaded relief map of the Puget Lowland from the Canadian border to Olympia, between the Olympic Mountains and the Cascades. A sheet of ice comes south down the lowland, covers Seattle about a kilometre deep and reaches just past Olympia, then shrinks back north and the sea fills the troughs it leaves.' });
+      view = mapView(r, { alt: 'A shaded relief map of the Puget Lowland from Whidbey Island to Olympia, between the Olympic Mountains and the Cascades. A sheet of ice comes south down the lowland, covers Seattle about a kilometre deep and reaches just past Olympia, then shrinks back north and the sea fills the troughs it leaves.' });
       view.svg.append(marks);
       holder.replaceChildren(view.node, mapKey([{ text: 'Ice', color: '#dcebf5' }, { text: 'Sea today', color: '#a9c8dc' }]), el('p.map-credit', {}, `Heights: ${r.meta.credit}. Ice front and thickness simplified.`));
       paint();

@@ -100,6 +100,8 @@ export const laharFigure = figure(['reached'], (ctx, t) => {
   let mins = 0;
   let isOpen: () => boolean = () => false;
   let relief: Relief | null = null;
+  /** The cells around each town, so a lahar that keeps to the canyon below a town has not buried it. */
+  let near: number[][] = [];
   let view: ReturnType<typeof mapView> | null = null;
   let shade: Float32Array | null = null;
   let ramp: ReturnType<typeof heightRamp> | null = null;
@@ -138,33 +140,34 @@ export const laharFigure = figure(['reached'], (ctx, t) => {
     for (let i = 0; i < at.length; i++) if (at[i] < Infinity) reach = Math.max(reach, at[i]);
     const shown = Math.min(front, reach);
     const a = at;
+    const buried = near.map((cells) => cells.some((i) => a[i] <= shown));
     view.paint({ shade, relief: 0.85, ground: ramp, colorAt: (i) => (a[i] <= shown ? MUD : null) });
     const RED = LOOK.deep(COL.heat);
     redraw(tide,
       svg('rect', { x: X0, y: Y - 7, width: X1 - X0, height: 14, rx: 7, fill: '#ffffff', opacity: 0.55 }),
       shown > 0 ? svg('rect', { x: X0, y: Y - 7, width: X(shown) - X0, height: 14, rx: 7, fill: '#8a6d4e' }) : null,
       ...TOWNS.flatMap((tw, k) => {
-        const [x, over] = [X(townKm[k]), townKm[k] <= shown && townKm[k] <= reach + 1];
+        const [x, over] = [X(townKm[k]), buried[k]];
         const up = k % 2 === 1;
         return [line(x, Y - (up ? 15 : 7), x, Y + (up ? 7 : 15), over ? RED : INK, 1.8), LOOK.ink(x, up ? Y - 20 : Y + 28, `${tw.name} ${Math.round(townKm[k])}`, { anchor: x > 340 ? 'end' : 'middle', color: over ? RED : INK })];
       }),
       LOOK.ink(X0, 18, mins === 0 ? 'km from the summit' : shown >= END ? `front past Kent, ${LENGTH} km` : `front at ${Math.round(shown)} km${front > reach ? ', stopped' : ''}`, { as: 'title' }),
       LOOK.soft(X0, Y + 28, 'Rainier 0'),
     );
-    const hit = TOWNS.filter((_, k) => townKm[k] <= shown && townKm[k] <= reach + 1);
+    const hit = TOWNS.filter((_, k) => buried[k]);
     const names = mapLabels(view, [{ lon: -121.76, lat: 46.853, text: 'Mount Rainier', side: 'left' as const }, ...TOWNS.map((tw) => ({ lon: tw.at[0], lat: tw.at[1], text: tw.name, side: 'right' as const, color: hit.includes(tw) ? '#c0392b' : undefined }))]);
     for (const n of names) if (n.tagName === 'text') n.style.fontSize = '13px';
     redraw(marks, ...names);
     if (!isOpen()) return;
     f.readout.textContent = mins === 0
       ? `A collapse of ${vol} km³ of Rainier’s weakened rock, mixed with water and snow, starts down the White River. Play the minutes.`
-      : shown >= END ? `${mins} minutes: the front has run past Kent, about ${LENGTH} km from the summit, where this path ends. It has buried ${hit.map((h) => h.name).join(', ')}.` : `${mins} minutes: the front is ${Math.round(shown)} km down the valley${front > reach ? `, where it has stopped: ${vol} km³ spreads thin after about ${Math.round(reach)} km` : ''}. ${hit.length ? `It has buried ${hit.map((h) => h.name).join(', ')}.` : 'No town reached yet.'}`;
+      : shown >= END ? `${mins} minutes: the front has run past Kent, about ${LENGTH} km from the summit, where this path ends. It has buried ${hit.map((h) => h.name).join(', ')}.` : `${mins} minutes: the front is ${Math.round(shown)} km down the valley${front > reach ? `, where it has stopped: ${vol} km³ spreads thin after about ${Math.round(reach)} km` : ''}. ${hit.length ? `It has buried ${hit.map((h) => h.name).join(', ')}.` : 'No town buried yet.'}`;
     if (vol >= 3.7 && hit.some((h) => h.name === 'Auburn') && t.goal === 'reached') t.done();
   };
   const vs = logSlider('Lahar volume', { value: vol, min: 0.01, max: 4, scale: 'log', step: 0.01, show: (v) => `${v} km³`, onInput: (v) => { vol = v; paint(); }, color: COL.mud });
   const ms = slider('Minutes', 0, 240, 1, 0, (v) => `${v}`, (v) => { mins = v; paint(); }, 'old');
   isOpen = guessFirst(t, f, {
-    ask: 'About 5,600 years ago a lahar of nearly 4 km³ swept down from Rainier. Auburn is about 100 km down the valley from the summit. Did it get that far? Guess first.',
+    ask: 'About 5,600 years ago a lahar of nearly 4 km³ swept down from Rainier. Auburn is more than 90 km down the valley from the summit. Did it get that far? Guess first.',
     options: ['Yes', 'No, it stopped in the mountains'],
     answer: 0, reveal: 'done',
     sliders: [vs, ms],
@@ -174,6 +177,13 @@ export const laharFigure = figure(['reached'], (ctx, t) => {
   t.waitFor(
     reliefFor((p) => loadRelief(asset(p)), 'maps/rainier').then((r) => {
       relief = r;
+      const [c, wide] = [cellSize(r), Math.ceil(400 / cellSize(r))];
+      near = TOWNS.map((tw) => {
+        const at = cellOf(r, ...tw.at);
+        const cells: number[] = [];
+        for (let dy = -wide; dy <= wide; dy++) for (let dx = -wide; dx <= wide; dx++) if (Math.hypot(dx, dy) * c <= 400) cells.push(at + dy * r.width + dx);
+        return cells;
+      });
       shade = hillshade(r, undefined, 1.5);
       ramp = heightRamp(r);
       view = mapView(r, { alt: 'A shaded relief map from Mount Rainier north-west to Auburn and Kent. A brown lahar spreads from the summit down the White River valley and out over the lowland around Enumclaw and Auburn.' });

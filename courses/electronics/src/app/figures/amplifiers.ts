@@ -126,7 +126,7 @@ export const gainFigure = figure(['clip'], (ctx, t) => {
   const f = LOOK.frame(400, 330, 4);
   const amp = commonEmitter(true);
   const sch = schematic(ctx, amp.places, { topVolts: 9, typicalAmps: 0.001, grounds: amp.grounds });
-  const scr = scope({ x: 4, y: 204, w: 386, h: 122, vmin: -5, vmax: 5, window: WINDOW_AMP });
+  const scr = scope({ x: 4, y: 204, w: 386, h: 122, vmin: -5, vmax: 5, window: WINDOW_AMP, rows: 10 });
   f.svg.append(sch.node, scr.node, LOOK.ink(344, 62, 'out', { color: deep('voltage') }));
   let guessed = false;
   let fresh = false;
@@ -283,7 +283,7 @@ export const opampGainFigure = figure(['ten'], (ctx, t) => {
     { part: rf, path: [[330, 62], [330, 20], [120, 20], [120, 48]], tag: 'Rf', tagSide: 'right' },
     { part: rg, path: [[120, 48], [66, 48]] },
   ], { topVolts: 9, typicalAmps: 0.0005, grounds: [] });
-  const scr = scope({ x: 4, y: 180, w: 386, h: 120, vmin: 0, vmax: 9, window: WINDOW_OP });
+  const scr = scope({ x: 4, y: 180, w: 386, h: 120, vmin: 0, vmax: 9, window: WINDOW_OP, rows: 9 });
   f.svg.append(sch.node, scr.node, LOOK.soft(40, 158, 'on 4.5 V', { anchor: 'middle' }), LOOK.ink(8, 30, 'Rg 1 kΩ'), LOOK.soft(62, 52, 'to 4.5 V', { anchor: 'end' }), LOOK.ink(340, 66, 'out', { color: deep('voltage') }), LOOK.soft(196, 112, 'runs on 0 to 9 V', { anchor: 'middle' }));
   const earned = el('div');
   let found = false;

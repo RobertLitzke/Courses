@@ -50,7 +50,7 @@ export const epicentreFigure = figure(['found'], (_ctx, t) => {
     const rings = svg('g', { 'clip-path': `url(#${clip})` });
     if (circles) for (const s of STATIONS) rings.append(svg('circle', { cx: MX(s.x), cy: MY(s.y), r: dist(QUAKE, s) * K, fill: 'none', stroke: SHEAR, 'stroke-width': 1.6 }));
     parts.push(rings);
-    for (const s of STATIONS) parts.push(svg('polygon', { points: `${MX(s.x)},${MY(s.y) - 9} ${MX(s.x) - 8},${MY(s.y) + 5} ${MX(s.x) + 8},${MY(s.y) + 5}`, fill: PUSH, stroke: '#fffaf0', 'stroke-width': 1.2 }), LOOK.ink(MX(s.x) + 11, MY(s.y) + 5, s.name, { as: 'title', color: PUSH, edge: '#e4dcc6' }));
+    for (const s of STATIONS) parts.push(svg('polygon', { points: `${MX(s.x)},${MY(s.y) - 9} ${MX(s.x) - 8},${MY(s.y) + 5} ${MX(s.x) + 8},${MY(s.y) + 5}`, fill: PUSH, stroke: '#fffaf0', 'stroke-width': 1.2 }), LOOK.ink(MX(s.x) + (s.x > 250 ? -11 : 11), MY(s.y) + 5, s.name, { as: 'title', anchor: s.x > 250 ? 'end' : 'start', color: PUSH, edge: '#e4dcc6' }));
     const [tx, ty] = [MX(trial[0]), MY(trial[1])];
     const cross = `M${tx - 13},${ty}h26M${tx},${ty - 13}v26`;
     parts.push(svg('path', { d: cross, stroke: '#fffaf0', 'stroke-width': 4 }), svg('path', { d: cross, stroke: RED, 'stroke-width': 1.8 }), svg('circle', { cx: tx, cy: ty, r: 7, fill: 'none', stroke: RED, 'stroke-width': 2.6 }));

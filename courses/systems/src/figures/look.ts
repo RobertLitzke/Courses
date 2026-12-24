@@ -159,6 +159,21 @@ export function tower(c: Ctx, b: Block & { drum?: boolean }): void {
   });
 }
 
+/** A request on its way on a canvas, the same pointed mark as `traffic` draws: `tail` runs back along its road from where it is now. */
+export function streak(c: Ctx, tail: readonly (readonly [number, number])[], dx: number, dy: number, color: string, k = 0.8): void {
+  const [x, y] = tail[0];
+  c.strokeStyle = fade(color, 0.42); c.lineWidth = 7 * k; c.lineCap = 'butt'; c.lineJoin = 'round';
+  c.beginPath(); tail.forEach(([a, b], i) => (i ? c.lineTo(a, b) : c.moveTo(a, b))); c.stroke();
+  c.beginPath();
+  ([[-7.5, -5], [3, -5], [8.5, 0], [3, 5], [-7.5, 5]] as const).forEach(([a, b], i) => {
+    const [px, py] = [x + (a * dx - b * dy) * k, y + (a * dy + b * dx) * k];
+    if (i) c.lineTo(px, py); else c.moveTo(px, py);
+  });
+  c.closePath();
+  c.fillStyle = color; c.fill();
+  c.strokeStyle = '#0f1830'; c.lineWidth = 1; c.stroke();
+}
+
 const sprites = new Map<string, HTMLCanvasElement>();
 /** A small light with its halo, painted once for each color and copied in, so hundreds are cheap. */
 export function spark(c: Ctx, x: number, y: number, what: LitKey, r = 2.2): void {

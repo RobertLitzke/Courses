@@ -126,7 +126,7 @@ describe('figures', () => {
 
     const tp = FIGURES.torpedo(context(), 'torpedo');
     let found = false;
-    void tp.done.then(() => { found = true; });
+    void tp.done?.then(() => { found = true; });
     await Promise.resolve();
     expect(found, 'the torpedo is not found for the reader').toBe(false);
     setSlider(tp.node, 0, 110_000);

@@ -60,7 +60,7 @@
         {
           "type": "interactive_diagram",
           "id": "memcached-flow",
-          "caption": "Cache-aside at 20,000 reads a second, through a pool of 16 memcached servers, in front of a database with a capacity of 4,000 reads a second (the drawing runs at one three-hundredth of that rate, in slow motion). Blue marks are requests and green marks are responses. A read the cache answers in green is a hit. On a miss the cache answers in amber that it has nothing, and the web server asks the database. Amber squares are reads waiting there.",
+          "caption": "Cache-aside at 20,000 reads a second, through a pool of 16 memcached servers, in front of a database with a capacity of 4,000 reads a second (the drawing runs at one three-hundredth of that rate, in slow motion). Blue marks are requests and green marks are responses. A read the cache answers in green is a hit. On a miss the cache answers in gray that it has nothing, and the web server asks the database. Amber squares are reads waiting there.",
           "goal": "ninetynine",
           "task": "Estimate how much the database load falls when the hit rate rises from 90% to 99%, then raise the hit rate to 99%.",
           "aspect_ratio": 2.9

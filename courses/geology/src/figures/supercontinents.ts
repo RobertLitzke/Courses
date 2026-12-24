@@ -255,7 +255,7 @@ export const dipFigure = figure(['deccan'], (ctx, t) => {
       ...needle(bx, by, L, -DECCAN_DIP, Math.PI, COL.old, 9).map((n) => { n.setAttribute('opacity', '0.5'); return n; }),
       ...needle(bx, by, L, -I, Math.PI, COL.heat, 4),
       svg('circle', { cx: bx, cy: by, r: 4, fill: INK }),
-      LOOK.ink(212, 24, `${Math.abs(lat)}°${lat === 0 ? '' : lat > 0 ? ' N' : ' S'}: needle ${Math.abs(I) < 1 ? 'is level' : `dips ${Math.abs(Math.round(I))}° ${I > 0 ? 'down' : 'up'}`}`, { color: RED }),
+      LOOK.ink(212, 24, `${Math.abs(lat)}°${lat === 0 ? '' : lat > 0 ? ' N' : ' S'}: needle ${Math.abs(I) < 1 ? 'is level' : `points ${Math.abs(Math.round(I))}° ${I > 0 ? 'down' : 'up'}`}`, { color: RED }),
       LOOK.ink(212, 42, `Deccan lava: ${Math.abs(DECCAN_DIP)}° up`, { color: PURPLE }),
       LOOK.soft(304, by + 100, 'colored end: points north', { anchor: 'middle' }),
       LOOK.soft(304, by + 116, 'tan(dip) = 2 × tan(latitude)', { anchor: 'middle' }),
@@ -384,16 +384,18 @@ export const supercontinentsFigure = figure(['played'], (ctx, t) => {
     f.svg.append(map, over, line);
     const START = OLDEST;
     const span = START + AHEAD;
-    let ma = START;
+    // Until the guess, only Pangaea shows: the older supercontinent is the answer.
+    let open = false;
+    let ma = 250;
     // The timeline's scale.
     const tx0 = 78;
     const tx1 = W - 12;
     const tx = (a: number) => tx0 + ((START - a) / span) * (tx1 - tx0);
     const rowY = (r: number) => TL + 8 + r * 16;
-    const timeline: SVGElement[] = [
+    const timeline = (): SVGElement[] => [
       ...['Land', '', 'Ice', 'Extinctions'].map((text, r) => LOOK.soft(8, rowY(r) + 4, text)),
       ...[0, 1, 2, 3].map((r) => rule(tx0, rowY(r) + 8, tx1, rowY(r) + 8, INK, 0.8, { opacity: 0.18 })),
-      ...BARS.flatMap((b) => [
+      ...BARS.filter((b) => open || b.text === 'Pangaea').flatMap((b) => [
         svg('rect', { x: tx(b.from), y: rowY(b.row) - 7, width: Math.max(3, tx(b.to) - tx(b.from)), height: 14, rx: 2, fill: b.color, opacity: 0.55 }),
         ...(b.text ? [LOOK.ink(tx(b.from) + 4, rowY(b.row) + 4, b.text, { color: INK })] : []),
       ]),
@@ -460,7 +462,7 @@ export const supercontinentsFigure = figure(['played'], (ctx, t) => {
         iceName ? LOOK.ink(W - 12, 24, iceName, { anchor: 'end', color: BLUE }) : null,
       );
       redraw(line,
-        ...timeline,
+        ...timeline(),
         svg('line', { x1: tx(ma), y1: rowY(0) - 9, x2: tx(ma), y2: rowY(3) + 10, stroke: '#ffffff', 'stroke-width': 4 }),
         svg('line', { x1: tx(ma), y1: rowY(0) - 9, x2: tx(ma), y2: rowY(3) + 10, stroke: INK, 'stroke-width': 2 }),
         svg('path', { d: `M${tx(ma) - 6},${rowY(0) - 17}h12l-6,9z`, fill: INK }),
@@ -478,7 +480,7 @@ export const supercontinentsFigure = figure(['played'], (ctx, t) => {
       ask: 'Pangaea broke up about 200 million years ago. What do you expect to find before it?',
       options: ['No land at all', 'Scattered continents', 'An earlier supercontinent'],
       answer: 2, reveal: 'lock', sliders: [ts],
-      after: () => paint(),
+      after: () => { open = true; ma = START - Number(ts.input.value); paint(); },
     });
     const credit = document.createElement('p');
     credit.className = 'map-credit';
@@ -645,7 +647,7 @@ export const seaLevelFigure = figure(['flooded'], (_ctx, t) => {
       LOOK.soft(cx1 - 5, cy(0) + 16, 'today’s sea level', { anchor: 'end', color: INK }),
       rule(cretX, cy(CRETACEOUS) - 26, cretX, cy(CRETACEOUS), LOOK.deep(COL.fossil), 2.4),
       LOOK.ink(cretX, cy(CRETACEOUS) - 32, 'Cretaceous shore', { anchor: 'middle', color: LOOK.deep(COL.fossil), edge: LOOK.paper[0] }),
-      rule(cx0, cy(rise), shoreX, cy(rise), BLUE, 2.4),
+      k > 0 ? rule(cx0, cy(rise), shoreX, cy(rise), BLUE, 2.4) : null,
       LOOK.ink(cx0, H - 16, `sea level ${rise >= 0 ? '+' : '−'}${Math.abs(Math.round(rise / 5) * 5)} m`, { as: 'title', color: BLUE }),
     );
     f.readout.textContent = match

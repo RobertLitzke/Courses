@@ -113,7 +113,7 @@
         },
         {
           "type": "text",
-          "text": "Routing by object raises the hit rate, here from about 63% to 80% at s = 1.0, but it puts every check on the most popular object on one server. At s = 1.4 the most checked object alone takes about a third of all checks, so the server that owns it carries nearly half of all checks while the others carry under a fifth each, and its queue sets the latency for everyone routed to it. The drawing's fix is the general one: notice the few hottest objects and let any server answer them, which costs almost no hits because those few fit in every cache."
+          "text": "Routing by object raises the hit rate, here from about 50% to 70% at s = 1.0, but it puts every check on the most popular object on one server. At s = 1.4 the most checked object alone takes about a third of all checks, so the server that owns it carries nearly half of all checks while the others carry under a fifth each, and its queue sets the latency for everyone routed to it. The drawing's fix is the general one: notice the few hottest objects and let any server answer them, which costs almost no hits because those few fit in every cache."
         },
         {
           "type": "text",

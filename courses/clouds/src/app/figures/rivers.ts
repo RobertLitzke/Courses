@@ -67,7 +67,7 @@ export const stormTrackFigure = figure(['seasons'], (ctx, t) => {
       LOOK.ink(Math.min(380, Math.max(22, x(month - 1) + 13)), BASE - mmY(mm) - 5, rainDepth(mm, units), { anchor: month > 10 ? 'end' : month < 2 ? 'start' : 'middle', color: LOOK.deep(COL.blue), ...(mm > 140 ? { edge: '#f0e3e8' } : {}) }),
     );
     if (mm < 30) seen.dry = true;
-    if (mm > 140) seen.wet = true;
+    if (mm === Math.max(...SEATTLE_MM)) seen.wet = true;
     const why = w > 0.7
       ? 'The jet stream has swung south and runs straight at the coast, bringing a new low every day or two. The High has shrunk and slipped south, out of the way.'
       : w < 0.3

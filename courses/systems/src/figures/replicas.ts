@@ -2,11 +2,14 @@
 // replicas, which every write must reach; reading your own write from a
 // replica that is behind; and users split across clusters with a directory.
 
+import { svg } from 'didactics/dom';
+import { redraw } from 'didactics/draw';
 import { moved, modulo } from 'sysdiagram/ring';
 import { sequenceView, type Mark, type Message } from 'sysdiagram/sequence';
 import { liveDiagram, SEQUENCE, type PartSpec, type System } from './diagram';
 import { LIT, LOOK } from './look';
 import { COL, figure, named, pick, slider } from './kit';
+import { waits } from './sequence-art';
 import { timelinePlayer } from './tempo-art';
 
 /**
@@ -65,11 +68,13 @@ export const FIGS = {
         if (p.kind === 'replica' && call.root.at === 'writes') lag.set(p.id, Math.max(0, now - call.root.born - sys.link('writes', 'primary')!.ms - sys.link('primary', p.id)!.ms - (1000 * SCALE) / CAP));
       };
     };
+    // The drawing's clock runs two hundred times slow, so a short wait in line looks like a long lag: only past capacity does a small one count.
+    const enough = () => (replicaLoad(Q, w, n, CAP).util >= 1 ? 300 : 900);
     const d = liveDiagram(ctx, { parts, links, seed: 6 }, {
       w: 400, h: 340, lines: 4, warm: 900, tap: 'parts', fixed: ['lb', ...ids],
       absent: (p) => p.kind === 'replica' && Number(p.id[1]) >= n,
       names: (p) => (p.kind === 'replica' ? 'right' : 'below'),
-      sub: (p) => (p.kind !== 'replica' ? undefined : (lag.get(p.id) ?? 0) > 300 ? { text: `lag ${((lag.get(p.id) ?? 0) / 1000).toFixed(1)} s`, color: LIT.busy } : 'keeping up'),
+      sub: (p) => (p.kind !== 'replica' ? undefined : (lag.get(p.id) ?? 0) > enough() ? { text: `lag ${((lag.get(p.id) ?? 0) / 1000).toFixed(1)} s`, color: LIT.busy } : 'keeping up'),
       mark: (m) => (m.what === 'request' && (m.from === 'writes' || m.from === 'primary') ? LIT.write : undefined),
       onBuild: attach,
       onFrame: (sys) => {
@@ -79,7 +84,7 @@ export const FIGS = {
         d.f.readout.textContent = (down
           ? `Primary down: every write fails. Promote a replica, and any write it had not applied (up to ${(worst / 1000).toFixed(1)} s of them) is lost. `
           : `Each replica applies all ${Math.round(l.writes).toLocaleString('en-US')} writes a second and serves ${Math.round(l.reads).toLocaleString('en-US')} reads: ${Math.round(l.util * 100)}% of the 3,000 it can do. `)
-          + (l.util >= 1 ? `It cannot keep up: lag ${(worst / 1000).toFixed(1)} s and growing.` : `Lag ${worst < 100 ? 'under 0.1' : (worst / 1000).toFixed(1)} s.`);
+          + (l.util >= 1 ? `It cannot keep up: lag ${(worst / 1000).toFixed(1)} s and growing.` : worst > enough() ? `Catching up: lag ${(worst / 1000).toFixed(1)} s.` : 'The replicas keep up.');
         if (l.util < 1) over = -1;
         else if (over < 0) over = sys.now;
         if (!down && (worst > 1500 || (over >= 0 && sys.now - over > 600))) behind = true;
@@ -114,13 +119,17 @@ export const FIGS = {
       { id: 'replica', label: 'Replica' },
     ];
     const T = 440;
+    const wait = svg('g');
     const view = sequenceView(f.svg, { x: 0, y: 6, w: 400, h: 342, lanes, tMax: T, colors: SEQUENCE });
+    view.node.insertBefore(wait, view.node.lastChild);
     let lagMs = 250;
     let fix = 0;
     let now = T;
     let run = readAfterWrite(lagMs, fix);
     const paint = () => {
       view.draw(run.messages, run.marks, now);
+      // The change standing in line at the replica: the lag, in the color of waiting.
+      redraw(wait, ...waits(view, 'replica', run.got, run.applied, now, 'change waits', 'left'));
       if (now < 70) f.readout.textContent = 'You post a comment. The web server writes it to the primary, which commits it and says so.';
       else if (now < 150) f.readout.textContent = `"Saved." The primary sends the change on to the replica, which will apply it ${lagMs} ms after the commit.`;
       else if (now < run.end) f.readout.textContent = fix === 0 ? 'You reload the page. The web server reads from a replica, as it does for every read.' : fix === 1 ? 'You reload. You wrote less than 10 s ago, so the web server reads from the primary.' : 'You reload. The web server asks the replica to answer only once it has applied your write.';
@@ -186,27 +195,32 @@ export interface ReadAfterWrite {
   end: number;
   /** How long the read waited at the replica for the write to arrive, ms. */
   waited: number;
+  /** When the change arrives at the replica, and when the replica has applied it, ms. */
+  got: number;
+  applied: number;
 }
 
 /**
  * Post a comment, then reload 150 ms later. The write commits on the primary
- * at 38 ms and reaches the replica `lagMs` after that. `fix` 0 reads the
+ * at 38 ms and is applied by the replica `lagMs` after that. `fix` 0 reads the
  * replica as usual; 1 reads the primary for a while after a write; 2 asks the
  * replica to wait until it has applied the write's position in the log.
  */
 export function readAfterWrite(lagMs: number, fix: number): ReadAfterWrite {
   const commit = 38;
   const applied = commit + lagMs;
+  // The change crosses as fast as anything else; the lag is the time it then waits its turn at the replica.
+  const got = Math.min(applied, commit + 12);
   const messages: Message[] = [
     { from: 'you', to: 'web', send: 0, arrive: 20, label: 'post', color: COL.write },
     { from: 'web', to: 'primary', send: 20, arrive: 30, label: 'INSERT', color: COL.write },
     { from: 'primary', to: 'web', send: 40, arrive: 50, label: 'ok', color: COL.answer },
     { from: 'web', to: 'you', send: 50, arrive: 70, label: 'saved', color: COL.answer },
-    { from: 'primary', to: 'replica', send: commit, arrive: applied, label: 'change', at: 0.2, color: COL.write },
+    { from: 'primary', to: 'replica', send: commit, arrive: got, color: COL.write },
     { from: 'you', to: 'web', send: 150, arrive: 170, label: 'reload', color: COL.request },
   ];
   const marks: Mark[] = [
-    { lane: 'primary', at: commit, text: 'committed', color: COL.write },
+    { lane: 'primary', at: commit, text: 'committed', color: COL.write, drop: -8 },
     { lane: 'replica', at: applied, text: 'applied', color: COL.write },
   ];
   const target = fix === 1 ? 'primary' : 'replica';
@@ -218,5 +232,5 @@ export function readAfterWrite(lagMs: number, fix: number): ReadAfterWrite {
     { from: target, to: 'web', send: answered, arrive: answered + 10, label: stale ? 'no comment' : 'with comment', at: fix === 1 ? 0.5 : 0.68, color: stale ? COL.error : COL.answer },
     { from: 'web', to: 'you', send: answered + 10, arrive: answered + 30, label: stale ? 'where is it?' : 'page', color: stale ? COL.error : COL.answer },
   );
-  return { messages, marks, stale, end: answered + 30, waited: answered - asked - 12 };
+  return { messages, marks, stale, end: answered + 30, waited: answered - asked - 12, got, applied };
 }

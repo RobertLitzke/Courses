@@ -64,7 +64,9 @@ export const yearsFigure = figure(['sooner'], (_ctx, t) => {
     const y = a.Y(Math.min(60, n));
     // Off the top of the chart, the number stands to the right of the curve.
     const high = n > 58;
-    const name = high ? a.X(Math.max(s, curve(r, w)[0]?.[0] ?? s)) + 22 : a.X(s) + (s < 0.12 ? 12 : 7);
+    // Near the right edge it ends at the edge and stands clear of the curve; before the guess it keeps off the line in question.
+    const far = s > 0.72;
+    const name = high ? a.X(Math.max(s, curve(r, w)[0]?.[0] ?? s)) + 22 : far ? 372 : known ? a.X(s) + (s < 0.12 ? 12 : 7) : a.X(s) - 8;
     redraw(g,
       ...a.parts,
       ...(base ? [a.path(curve(0.05, 0.04), COL.soft, 1.4, '4 3')] : []),
@@ -72,7 +74,7 @@ export const yearsFigure = figure(['sooner'], (_ctx, t) => {
       a.drop(s, n, deep(COL.spending)),
       ...(known ? [] : [rule(a.X(0.6), 34, a.X(0.6), a.Y(0), INK), ink(a.X(0.6) + 7, a.Y(12) + 5, '?', { as: 'title' })]),
       a.dot(s, Math.min(60, n), COL.spending, 5),
-      ink(name, Math.max(50, y - 9), `${yearsText(n)}${n > 60 ? ', off the top' : ''}`, { as: 'title', color: deep(COL.spending), edge: LOOK.paper[0] }),
+      ink(name, known ? Math.max(50, y - (far ? 24 : 9)) : y + 20, `${yearsText(n)}${n > 60 ? ', off the top' : ''}`, { as: 'title', anchor: !known || (far && !high) ? 'end' : 'start', color: deep(COL.spending), edge: LOOK.paper[0] }),
       ...key(264, [[LEFT, { text: `${pct(r, r * 1000 % 10 ? 1 : 0)} real return, ${pct(w, 2)} withdrawals`, color: COL.balance }], ...(base ? [[282, { text: '5% and 4%', color: COL.soft, dash: true }] as const] : [])]),
     );
     if (!known) return;

@@ -104,7 +104,7 @@ export const bowenFigure = figure(['quartz'], (_ctx, t) => {
     for (const c of CRYSTALS) {
       const on = temp <= c.at;
       // The last three stand close on the scale: their names spread by a hair.
-      const nudge = c.x === STEM ? (730 - c.at) / 9 : 0;
+      const nudge = c.x === STEM ? (700 - c.at) / 9 - 3 : 0;
       parts.push(svg('circle', { cx: c.x, cy: Y(c.at), r: 5.6, fill: on ? c.color : '#3a3448', stroke: on ? '#ffffff' : LOOK.color.pale, 'stroke-width': on ? 1.4 : 1 }));
       parts.push((on ? LOOK.cream : LOOK.pale)(c.x + 11, Y(c.at) + 4 + nudge, c.short ?? c.name));
     }

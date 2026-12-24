@@ -352,7 +352,7 @@ export const FIGS = {
       f.readout.textContent = describe(run, now);
       if (t.goal === 'elected' && now >= run.tMax) t.done();
     };
-    const time = slider('Time', 0, run.tMax, 0.5, OPENS, (v) => `${Math.round(v)} ms`, show, 'clock');
+    const time = slider('Time', 0, run.tMax, 0.1, OPENS, (v) => `${Math.round(v)} ms`, show, 'clock');
     f.controls.append(timelinePlayer(time, ctx, () => ({ ...run, w: W, h: SEQ_H - 34 })).row);
     show(OPENS);
     return f.node;
@@ -368,7 +368,7 @@ export const FIGS = {
       if (open) f.readout.textContent = describe(run, now) + (now >= 440 && now < 1240 ? ' S1 has x=2, but only S2 has a copy: 2 of 5.' : '');
       if (t.goal === 'split' && open && now >= run.tMax) t.done();
     };
-    const time = slider('Time', 0, run.tMax, 0.5, OPENS, (v) => `${Math.round(v)} ms`, show, 'clock');
+    const time = slider('Time', 0, run.tMax, 0.1, OPENS, (v) => `${Math.round(v)} ms`, show, 'clock');
     f.controls.append(timelinePlayer(time, ctx, () => ({ ...run, w: W, h: SEQ_H - 34 })).row);
     guessFirst(t, f, {
       ask: 'The network splits S1, the leader, and S2 away from S3, S4 and S5. One client writes x=2 to S1; later another writes x=3 to the other side. Once the network heals, which write is in every log?',

@@ -178,7 +178,7 @@
       "purpose": "Work out that the volcanoes stand above the place where the slab is 100 km down, so a steeper slab brings them nearer the trench.",
       "now": "A painted scene with no guess: one slider bends the slab, and the volcanoes move with it.",
       "states": [
-        "set(0,12)",
+        "set(0,14)",
         "set(0,50)",
         "set(0,70)"
       ]

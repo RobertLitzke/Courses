@@ -89,7 +89,7 @@ export const blinkerFigure = figure(['second'], (ctx, t) => {
     { part: b.q1, at: [85, 170], flip: true, leads: { c: [[75, 144], [75, 118]], b: [[111, 170], [165, 170]], e: [[75, 196], [75, 202]] }, tag: 'Q1' },
     { part: b.q2, at: [320, 170], leads: { c: [[330, 144], [330, 136], [330, 118]], b: [[294, 170], [245, 170]], e: [[330, 196], [330, 202]] }, tag: 'Q2' },
   ], { topVolts: 9, typicalAmps: 0.01, grounds: [[26, 150], [75, 202], [330, 202]] });
-  const scr = scope({ x: 4, y: 226, w: 388, h: 106, vmin: -8, vmax: 12, window: WINDOW_BLINK });
+  const scr = scope({ x: 4, y: 226, w: 388, h: 106, vmin: -8, vmax: 12, window: WINDOW_BLINK, rows: 10 });
   f.svg.append(sch.node, scr.node);
   let sim = simulate(b.list, b.start);
   let base: number[] = [];
@@ -118,7 +118,7 @@ export const blinkerFigure = figure(['second'], (ctx, t) => {
     }
     f.readout.textContent =
       (fresh ? `${q.reply()} ` : '') +
-      `One collector falls 7 V and takes the other base down with it, to -6.5 V. That transistor stays off until its 47 kΩ charges the capacitor back up to 0.6 V, and then they swap. ` +
+      `One collector falls 7 V and takes the other base down with it, to −6.5 V. That transistor stays off until its 47 kΩ charges the capacitor back up to 0.6 V, and then they swap. ` +
       `LED 1 is lit ${seconds(on1)}, LED 2 ${seconds(on2)}: a blink every ${seconds(cycle)}.` +
       (once ? '' : ' Make it once a second.');
     fresh = false;
@@ -161,12 +161,13 @@ export const blinkerFigure = figure(['second'], (ctx, t) => {
       base = [];
       coll = [];
     }
-    base.push(sim.now.v.b1);
+    // Q2's base, because C1 ties it to Q1's collector: the pair the question is about.
+    base.push(sim.now.v.b2);
     coll.push(sim.now.v.k1);
     if (guessed) {
       scr.draw([
         { volts: coll, colour: COL.voltage, label: 'Q1 collector', span: swept },
-        { volts: base, colour: BASE_TRACE, label: 'Q1 base', span: swept },
+        { volts: base, colour: BASE_TRACE, label: 'Q2 base', span: swept },
       ]);
       scr.beam(swept);
     }

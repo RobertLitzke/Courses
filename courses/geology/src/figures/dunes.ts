@@ -109,14 +109,15 @@ export const sortFigure = figure(['sand-bed'], (_ctx, t) => {
     redraw(g, ...parts);
     const stays = GRAINS.filter((_, i) => states[i] === 'stays').map((gr) => gr.name.toLowerCase());
     const moving = GRAINS.filter((_, i) => states[i] !== 'stays').map((gr) => gr.name.toLowerCase());
+    const say = (names: string[]) => names.join(', ').replace(/, ([^,]*)$/, ' and $1');
     const sandOnly = medium === 'water' && states[2] === 'stays' && states[1] === 'carried';
     f.readout.textContent = medium === 'wind' && speed >= 5
-      ? `At ${speed} m/s the wind moves ${moving.join(', ')} and leaves ${stays.join(', ')}. Air is about 800 times less dense than water, so even a gale cannot shift gravel. Wind sorts sand from everything bigger, and blows the dust far away.`
+      ? `At ${speed} m/s the wind moves ${say(moving)}. It leaves ${say(stays)}. Air is about 800 times less dense than water, so even a gale cannot shift gravel. Wind sorts sand from everything bigger, and blows the dust far away.`
       : stays.length === GRAINS.length
         ? 'Too slow to move anything: every size settles here, mud and all.'
         : sandOnly
           ? `At ${speed} m/s the mud is carried off and the sand settles: this bed will become clean sandstone.`
-          : `At ${speed} ${medium === 'water' ? 'm/s' : 'm/s of wind'}, ${stays.length ? `${stays.join(', ')} settle here` : 'nothing settles here'}; ${moving.join(', ')} ${moving.length === 1 ? 'is' : 'are'} moved on.`;
+          : `At ${speed} ${medium === 'water' ? 'm/s' : 'm/s of wind'}, ${stays.length ? `${say(stays)} ${stays.length === 1 ? 'settles' : 'settle'} here` : 'nothing settles here'}; ${say(moving)} ${moving.length === 1 ? 'is' : 'are'} moved on.`;
     if (sandOnly && t.goal === 'sand-bed') t.done();
   };
   const ws = slider('River speed', 0, 4, 0.05, water, (v) => `${v.toFixed(2)} m/s`, (v) => { water = v; paint(); }, 'water');

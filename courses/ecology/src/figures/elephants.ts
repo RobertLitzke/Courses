@@ -53,7 +53,8 @@ export const darwinFigure = figure(['run'], (ctx, t) => {
     const runs = elephants(first, young, 750);
     const now = runs[year];
     const top = Math.max(10, ...runs.slice(0, year + 1));
-    const ymax = logScale ? 1e12 : 10 ** Math.ceil(Math.log10(top * 1.05));
+    const ten = 10 ** Math.floor(Math.log10(top * 1.05));
+    const ymax = logScale ? 1e12 : ten * ([1, 2, 4, 10].find((k) => k * ten >= top * 1.05) ?? 10);
     const tick = (v: number): [number, string] => [v, v >= 1e12 ? '1 trillion' : v >= 1e9 ? `${sig(v / 1e9)} billion` : v >= 1e6 ? `${sig(v / 1e6)} million` : big(v)];
     const a = chart({
       x: 72, y: 32, w: 312, h: 150,
@@ -62,8 +63,9 @@ export const darwinFigure = figure(['run'], (ctx, t) => {
     });
     const pts = runs.slice(0, year + 1).map((v, i) => [i, logScale ? Math.max(1, v) : v] as const);
     const right = a.X(year) > 240;
-    // Each one drawn stands for the round number that keeps the row under ten.
-    const each = now < 10 ? 1 : 10 ** Math.floor(Math.log10(now));
+    // Each one drawn stands for a round number: from four to ten of them make the herd.
+    const tens = 10 ** Math.floor(Math.log10(now));
+    const each = now < 10 ? 1 : now / tens < 2 ? tens / 5 : now / tens < 5 ? tens / 2 : tens;
     const at = Math.min(a.Y(Math.max(logScale ? 1 : 0, now)), 180);
     redraw(g,
       ...a.ground,

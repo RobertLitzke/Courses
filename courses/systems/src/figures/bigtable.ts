@@ -199,7 +199,7 @@ export const FIGS = {
       f.readout.textContent = `After ${Math.round(now)} s at ${rate} MB/s: ${s.tables.length} SSTable${s.tables.length === 1 ? '' : 's'} on disk, after ${s.flushes} flushes and ${s.compactions} compactions. Each MB written by clients has been written to disk ${amp.toFixed(1)} times.`;
       if (t.goal === 'bloom' && bloom && s.tables.length >= 6) t.done();
     };
-    const time = slider('Time', 0, T_MAX, 0.25, 0, (v) => `${Math.round(v)} s`, (v) => { now = v; paint(); }, 'clock');
+    const time = slider('Time', 0, T_MAX, 0.1, 0, (v) => `${Math.round(v)} s`, (v) => { now = v; paint(); }, 'clock');
     const play = player(time, ctx, { seconds: 15 });
     const r = slider('Writes', 2, 16, 1, rate, (v) => `${v} MB/s`, (v) => { rate = v; paint(); }, 'write');
     const chips = named(toggles(['Compaction', 'Bloom filters'], [compaction, bloom], (on) => { [compaction, bloom] = on; paint(); }), 'With:');
