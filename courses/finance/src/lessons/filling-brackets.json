@@ -198,5 +198,18 @@
       "title": "The survivor's brackets",
       "text": "After one spouse dies, the survivor files as a single person (after the year of death, unless there is a dependent child). A single filer's standard deduction and 10, 12, 22 and 24 percent brackets are exactly half a married couple's, while required withdrawals from the combined pre-tax accounts stay just as large and only the smaller of the two Social Security benefits stops."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "lifetime"
+    },
+    "title": "Filling the low brackets",
+    "keep": [
+      "**Unused low brackets expire every year.** Space left empty can't be used later, while untouched pre-tax money grows into large required withdrawals.",
+      "**A couple's 12 percent bracket ends at $133,000 of ordinary income** in 2026: $100,800 of taxable income plus the $32,200 deduction.",
+      "**Don't mix conversions and 0 percent gains in one year.** Ordinary income pushes the gains up, and the next dollar costs 27 percent in the 12 percent bracket.",
+      "**Fill to the bracket whose rate matches what the money would pay later.** Filling 12 percent usually pays above $500,000 of pre-tax savings; 22 percent mainly from $2 million."
+    ]
   }
 }

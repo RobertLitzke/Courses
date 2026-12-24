@@ -369,5 +369,74 @@
       "text": "The first digital modulation matrix was on the Oberheim Xpander, designed in Los Angeles by Marcus Ryle and Michel Doidic in 1984. It offered twenty-seven sources, forty-seven destinations and up to twenty routes per patch, all stored in memory so a player could call up an entire web of invisible patch cords with one button."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "table",
+    "options": {
+      "cols": [
+        [
+          "Pitch",
+          "semitones"
+        ],
+        [
+          "Cutoff",
+          "octaves"
+        ],
+        [
+          "Level",
+          "%"
+        ],
+        [
+          "LFO amt",
+          "%"
+        ]
+      ],
+      "rows": [
+        {
+          "name": "LFO",
+          "cells": [
+            [
+              "+⅓",
+              "wave"
+            ],
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "name": "Env 2",
+          "cells": [
+            null,
+            null,
+            null,
+            [
+              "−100",
+              "time"
+            ]
+          ]
+        },
+        {
+          "name": "Key",
+          "cells": [
+            null,
+            [
+              "+1",
+              "filter"
+            ],
+            null,
+            null
+          ]
+        }
+      ],
+      "note": "Late vibrato, with full key tracking"
+    },
+    "title": "The modulation matrix",
+    "keep": [
+      "**Sources move things and destinations get moved.** Envelopes, LFOs and the key are sources; pitch, cutoff and level are destinations.",
+      "**Each square sets one route's amount**, and a negative amount moves the destination the opposite way.",
+      "**Key to cutoff at +1 octave is full key tracking**: every note keeps the same tone up the keyboard.",
+      "**A route to the LFO's amount lets one source control another.** Envelope 2 there at −100 % keeps a note straight, then lets the vibrato in."
+    ]
+  }
 }

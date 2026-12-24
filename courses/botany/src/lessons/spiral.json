@@ -93,5 +93,16 @@
       "title": "Turing's sunflowers",
       "text": "Alan Turing, after his wartime codebreaking at Bletchley Park, spent his last years working on how living things make patterns, and in particular on Fibonacci spirals in sunflowers. He ran early computer simulations of chemicals diffusing round a growing shoot tip on the Ferranti Mark 1 in Manchester, and left a pile of unpublished notes and hand-counted sunflower records when he died in 1954."
     }
+  },
+  "plate": {
+    "draw": "spiral",
+    "options": {},
+    "title": "The golden angle",
+    "keep": [
+      "**Plants grow longer only near their tips**, where meristems divide; a trunk thickens but never gets taller below its tip.",
+      "**Each new leaf forms in the biggest gap** left by the ones before, and the angle between leaves settles near 137.5 degrees.",
+      "**The spirals come in neighboring Fibonacci numbers**: 5 and 8 or 8 and 13 on a pine cone, 34 and 55 on a big sunflower.",
+      "**A bud sleeps above every leaf**; cut the shoot tip off and the buds below it grow into branches."
+    ]
   }
 }

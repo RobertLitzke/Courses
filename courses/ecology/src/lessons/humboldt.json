@@ -109,5 +109,28 @@
       "title": "Measuring the blue of the sky",
       "text": "Humboldt carried a cyanometer, invented by the Swiss physicist Horace-Bénédict de Saussure: a circle of card painted in 53 numbered shades from white through pale blue to nearly black. Held up against the sky, it measured how the air grows darker and deeper blue with height as there is less atmosphere overhead to scatter sunlight."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "src": "mountain",
+      "h": 310,
+      "scale": {"from": 0, "to": 6.3, "marks": [[0, "0"], [2, "2"], [4, "4"], [6, "6 km"]], "name": "Chimborazo, height above sea level"},
+      "rows": [
+        {"note": "sugar cane and palms"},
+        {"note": "tree ferns, mossy evergreen trees"},
+        {"note": "potatoes, barley, last trees"},
+        {"note": "tussock grass, cushion plants"},
+        {"note": "lichens, a few small flowers"},
+        {"note": "snow"}
+      ]
+    },
+    "title": "Zones up a mountain",
+    "keep": [
+      "**Air cools about 6.5 °C for each kilometer up.** A kilometer of height is worth roughly 900 kilometers of travel toward a pole.",
+      "**A zone ends where conditions stop suiting its plants.** Warm the climate a degree and every limit moves about 150 meters uphill.",
+      "**The highest zone has nowhere to go.** A mountain is a cone, so each zone squeezes into a narrower ring as it climbs.",
+      "**Mean temperature and yearly rain sort the biomes.** Seattle and the Hoh rainforest are about as warm, but the Hoh gets nearly four times the rain."
+    ]
   }
 }

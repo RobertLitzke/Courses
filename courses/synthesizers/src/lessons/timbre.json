@@ -400,5 +400,40 @@
       "text": "At a closed end the air can't move, and at an open end the pressure can't build. A standing wave has to fit both rules at once, so the tube's length must be one quarter of a wavelength, or three quarters, or five: odd numbers only. The clarinet's register key therefore jumps a twelfth (the third harmonic), not an octave like a flute or a saxophone, whose cone acts like an open tube."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "spectra",
+    "options": {
+      "count": 12,
+      "rows": [
+        {
+          "name": "Saw",
+          "note": "every harmonic",
+          "shape": "saw"
+        },
+        {
+          "name": "Square",
+          "note": "odd harmonics only",
+          "shape": "square"
+        },
+        {
+          "name": "Triangle",
+          "note": "odd ones, fading fast",
+          "shape": "triangle"
+        },
+        {
+          "name": "Sine",
+          "note": "one harmonic",
+          "shape": "sine"
+        }
+      ]
+    },
+    "title": "Four waves and their harmonics",
+    "keep": [
+      "**A note is a stack of harmonics** at one, two, three and more times its pitch, and timbre is how loud each one is.",
+      "**A wave's shape decides its harmonics.** A saw has every harmonic, a square only the odd ones, a triangle odd ones fading fast, and a sine only one.",
+      "**A pulse wave's width is the share of each cycle it spends high.** High for 1/n of the cycle, it misses every nth harmonic: at 25 % it has no 4th, 8th or 12th.",
+      "**A square sounds like a clarinet**, whose closed tube favors the odd harmonics."
+    ]
+  }
 }

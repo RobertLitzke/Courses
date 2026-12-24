@@ -351,5 +351,79 @@
       "title": "Other basins",
       "text": "Hood Canal's pattern is common in fjords and enclosed seas: a sill, a lid of fresh water and slow renewal. Parts of the southern Sound's inlets have low oxygen in late summer for the same reasons, and the Baltic Sea's deep basins have gone without oxygen for years at a time between rare inflows of North Sea water over its sills."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 250,
+      "ground": "dusk",
+      "label": "Hood Canal in section from the sill to the south end",
+      "items": [
+        {"k": "box", "at": [0, 40], "w": 360, "h": 210, "fill": "#1f7c84"},
+        {"k": "box", "at": [22, 90], "w": 338, "h": 160, "fill": "#0f5a68"},
+        {"k": "box", "at": [0, 40], "w": 360, "h": 7, "fill": "#5aa6c6"},
+        {
+          "k": "land",
+          "pts": [
+            [0, 120],
+            [21.6, 90],
+            [54, 160],
+            [108, 215],
+            [180, 220],
+            [244.8, 190],
+            [288, 160],
+            [324, 100],
+            [360, 60]
+          ],
+          "base": 251
+        },
+        {
+          "k": "line",
+          "pts": [[4, 104], [22, 86], [60, 104], [110, 190], [160, 212]],
+          "stroke": "flow",
+          "w": 2.4,
+          "arrow": true
+        },
+        {"k": "line", "pts": [[296, 138], [296, 60]], "stroke": "#ff8a7a", "w": 2.4, "arrow": true},
+        {"k": "span", "a": [200, 40], "b": [200, 220]},
+        {"k": "text", "at": [208, 150], "text": "about 180 m", "as": "note"},
+        {"k": "text", "at": [4, 30], "text": "sill, about 50 m"},
+        {"k": "text", "at": [356, 30], "text": "south end", "anchor": "end", "as": "note"},
+        {"k": "text", "at": [200, 30], "text": "fresh lid", "anchor": "middle", "as": "note"},
+        {"k": "text", "at": [60, 74], "text": "dense new water", "color": "flow"},
+        {"k": "text", "at": [60, 88], "text": "sinks to the floor", "color": "flow", "as": "note"},
+        {
+          "k": "text",
+          "at": [288, 100],
+          "text": "old water",
+          "anchor": "end",
+          "color": "#ff8a7a",
+          "raw": true
+        },
+        {
+          "k": "text",
+          "at": [288, 114],
+          "text": "lifted",
+          "anchor": "end",
+          "color": "#ff8a7a",
+          "raw": true,
+          "as": "note"
+        },
+        {
+          "k": "text",
+          "at": [356, 244],
+          "text": "depths to scale, length squeezed",
+          "anchor": "end",
+          "as": "note"
+        }
+      ]
+    },
+    "title": "A fjord behind its sill",
+    "keep": [
+      "**A sill holds a fjord's deep water in.** Hood Canal is about 180 m deep behind a sill about 50 m deep, and the deep water at its south end stays about a year.",
+      "**Below the sunlit top, decay uses up oxygen.** A lid of fresh river water keeps wind and tide from stirring more in.",
+      "**The year's densest water lifts the old water.** In late summer it spills over the sill, sinks to the floor and raises the oxygen-poor water toward the surface.",
+      "**A south wind brings the low-oxygen water up at the south end**, where fish crowd toward the last oxygen."
+    ]
   }
 }

@@ -69,5 +69,100 @@
     "excluded": { "kind": "technical", "title": "Other exemptions", "text": "The law also excludes gains on livestock, timber, commercial fishing privileges and goodwill on the sale of some auto dealerships, and deducts qualifying family-owned small businesses. Gifts to charity above a threshold can be deducted from taxable gains, up to a limit." },
     "uniformity": { "kind": "digression", "title": "Why Washington had no income tax", "text": "The state's supreme court ruled in the 1930s that income is property, and the constitution requires property to be taxed uniformly, so a graduated income tax was unconstitutional. The capital gains tax survived in 2023 because the court called it an excise on sales, not a tax on income. The new tax will test the old ruling directly." },
     "domicile": { "kind": "technical", "title": "Domicile", "text": "A person can have several homes but only one domicile, the place they intend to return to. States weigh where the main home is, where family and possessions are, voting, car registration, doctors and the days spent. California in particular audits people who leave just before a large gain." }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "cols": [
+        "Washington tax"
+      ],
+      "nameW": 150,
+      "rows": [
+        {
+          "name": [
+            "IRA withdrawals",
+            "and conversions"
+          ],
+          "color": "pretax",
+          "cells": [
+            {
+              "text": "none"
+            }
+          ]
+        },
+        {
+          "name": [
+            "Social Security",
+            "and pensions"
+          ],
+          "color": "ss",
+          "cells": [
+            {
+              "text": "none"
+            }
+          ]
+        },
+        {
+          "name": [
+            "Interest and",
+            "dividends"
+          ],
+          "color": "taxable",
+          "cells": [
+            {
+              "text": "none"
+            }
+          ]
+        },
+        {
+          "name": [
+            "Long-term gains",
+            "on shares"
+          ],
+          "color": "gains",
+          "cells": [
+            {
+              "text": [
+                "7% above a large",
+                "yearly deduction"
+              ],
+              "tone": 0.14
+            }
+          ]
+        },
+        {
+          "name": [
+            "Home sale gains,",
+            "retirement accounts"
+          ],
+          "color": "roth",
+          "cells": [
+            {
+              "text": "none"
+            }
+          ]
+        },
+        {
+          "name": "Spending",
+          "color": "spending",
+          "cells": [
+            {
+              "text": [
+                "sales tax, 6.5% plus",
+                "local rates"
+              ],
+              "tone": 0.13
+            }
+          ]
+        }
+      ]
+    },
+    "title": "What Washington taxes",
+    "keep": [
+      "**Washington doesn't tax ordinary income.** IRA withdrawals, conversions, Social Security, pensions, interest and dividends all escape state tax.",
+      "**Long-term gains on shares pay 7 percent above a large yearly deduction**, $278,000 for 2025 and one per household; houses and retirement accounts are exempt.",
+      "**A 9.9 percent tax on incomes above $1 million would start in 2028** if it survives the courts and the voters.",
+      "**Domicile decides which state taxes you.** Move first, become plainly a Washington resident, then make the large conversion or sale."
+    ]
   }
 }

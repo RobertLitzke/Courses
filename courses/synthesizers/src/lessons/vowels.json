@@ -398,5 +398,45 @@
       "text": "Engineers measure resonance as *Q* (for “quality factor”): how narrow and tall the peak is compared with its frequency. At Q 0.7 the filter rolls off smoothly with no bump at the cutoff; by Q 8 or 10 it rings with a sharp whistle."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "spectra",
+    "options": {
+      "count": 12,
+      "rows": [
+        {
+          "name": "Saw, filter open",
+          "note": "bright buzz",
+          "shape": "saw"
+        },
+        {
+          "name": "Low cutoff",
+          "note": "darker, same pitch",
+          "shape": "saw",
+          "filter": {
+            "type": "lp",
+            "cut": 3.5,
+            "q": 0.707
+          }
+        },
+        {
+          "name": "Low cutoff, resonance",
+          "note": "a peak at the edge",
+          "shape": "saw",
+          "filter": {
+            "type": "lp",
+            "cut": 3.5,
+            "q": 2.3
+          }
+        }
+      ]
+    },
+    "title": "Cutoff and resonance",
+    "keep": [
+      "**A low-pass filter removes the harmonics above its cutoff**, so a lower cutoff gives a darker sound at the same pitch.",
+      "**Resonance boosts a narrow peak at the cutoff.** At Q 0.7 there is no bump; by Q 8 the filter whistles.",
+      "**Ask whether a sound got darker or got a peak.** Cutoff moves the edge; resonance sharpens it into a peak.",
+      "**Vowels are two or three resonant peaks, the formants.** The jaw moves the first and the tongue the second."
+    ]
+  }
 }

@@ -107,5 +107,36 @@
       "title": "The pH scale",
       "text": "Each step down on the pH scale is ten times as acid. Clean rain, which dissolves a little carbon dioxide from the air, is already slightly acid at about pH 5.6."
     }
+  },
+  "plate": {
+    "draw": "web",
+    "options": {
+      "h": 290,
+      "nodes": [
+        {"id": "air", "at": [180, 32], "box": true, "name": "Nitrogen gas, air", "color": "water"},
+        {"id": "plants", "at": [66, 128], "box": true, "name": "Plants", "color": "plant"},
+        {"id": "nitrate", "at": [294, 128], "box": true, "name": "Nitrate", "color": "prey"},
+        {"id": "dead", "at": [58, 236], "box": true, "name": "Dead matter", "color": "soil"},
+        {"id": "amm", "at": [196, 236], "box": true, "name": "Ammonium", "color": "births"},
+        {"id": "stream", "at": [294, 236], "box": true, "name": "Stream", "color": "sea"}
+      ],
+      "links": [
+        {"from": "air", "to": "plants", "text": "fixing bacteria", "anchor": "end", "tx": -6, "ty": -2},
+        {"from": "plants", "to": "dead", "text": "leaves fall", "anchor": "start", "tx": 8},
+        {"from": "dead", "to": "amm", "text": "decomposers", "ty": -17},
+        {"from": "amm", "to": "nitrate", "text": "bacteria", "anchor": "end", "tx": -6, "ty": 14},
+        {"from": "nitrate", "to": "plants", "text": "roots catch it", "ty": -8},
+        {"from": "nitrate", "to": "stream", "as": "harms", "text": "washes\nout", "anchor": "start", "tx": 8, "ty": -8},
+        {"from": "nitrate", "to": "air", "dash": true, "color": "soft", "text": "wet soil", "anchor": "start", "tx": 10}
+      ],
+      "label": "The nitrogen cycle of a forest"
+    },
+    "title": "The nitrogen cycle",
+    "keep": [
+      "**Living plants hold a forest's nitrogen.** Soil bacteria keep making nitrate; roots catch it, and without them it washes out in the stream.",
+      "**Soil cannot hold nitrate.** Clay and humus hold positive ions such as ammonium, calcium and potassium; nitrate is negative and leaves with the next rain.",
+      "**Keep something growing on bare ground.** A cover crop such as winter rye takes up nitrate through the winter and gives it back when it rots in spring.",
+      "**A paired watershed tests one change.** Treat one valley, leave its neighbor alone, and only the difference belongs to the treatment."
+    ]
   }
 }

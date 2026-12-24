@@ -64,5 +64,115 @@
   "footnotes": {
     "rdp": { "kind": "technical", "title": "Domestic partners", "text": "Washington's registered domestic partnerships, now mostly for couples where one partner is 62 or older, carry the state rights of marriage, including community property. Federal tax doesn't recognise them: partners file as single people, though the IRS requires them to split community income between their returns." },
     "gap": { "kind": "digression", "title": "How long the survivor lives", "text": "For a man and a woman both 65, the chance that one of them reaches 90 is about one in two, and the survivor's years alone average around ten. Plans that stop at the first death understate the years at single rates." }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "cols": [
+        "single",
+        "married"
+      ],
+      "nameW": 150,
+      "rowH": 38,
+      "rows": [
+        {
+          "name": [
+            "Brackets up to",
+            "35 percent"
+          ],
+          "color": "good",
+          "cells": [
+            {
+              "text": "$256,225"
+            },
+            {
+              "text": "$512,450"
+            }
+          ]
+        },
+        {
+          "name": [
+            "37 percent",
+            "bracket from"
+          ],
+          "color": "bad",
+          "cells": [
+            {
+              "text": "$640,600"
+            },
+            {
+              "text": "$768,700"
+            }
+          ]
+        },
+        {
+          "name": [
+            "Investment income",
+            "tax from"
+          ],
+          "color": "bad",
+          "cells": [
+            {
+              "text": "$200,000"
+            },
+            {
+              "text": "$250,000"
+            }
+          ]
+        },
+        {
+          "name": "SALT cap",
+          "color": "bad",
+          "cells": [
+            {
+              "text": "$40,400"
+            },
+            {
+              "text": "$40,400"
+            }
+          ]
+        },
+        {
+          "name": [
+            "Social Security",
+            "taxed from"
+          ],
+          "color": "bad",
+          "cells": [
+            {
+              "text": "$25,000"
+            },
+            {
+              "text": "$32,000"
+            }
+          ]
+        },
+        {
+          "name": [
+            "ACA credit",
+            "ends above"
+          ],
+          "color": "bad",
+          "cells": [
+            {
+              "text": "$62,600"
+            },
+            {
+              "text": "$84,600"
+            }
+          ]
+        }
+      ],
+      "note": [
+        "Green: doubled for a couple. Red: not doubled. 2026."
+      ]
+    },
+    "title": "Filing status",
+    "keep": [
+      "**Joint brackets up to 35 percent are twice the single ones**, so marriage lowers tax when one partner earns most of the income.",
+      "**Not doubled: the 37 percent bracket, the 3.8 percent investment income tax, the SALT cap and the Social Security thresholds.**",
+      "**Unmarried partners each have their own ACA cliff**, $62,600 each in 2026 against $84,600 for a married couple.",
+      "**A survivor's brackets halve**, so converting while both are alive spares the survivor years of higher rates."
+    ]
   }
 }

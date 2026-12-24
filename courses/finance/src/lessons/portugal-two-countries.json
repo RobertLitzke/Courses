@@ -92,5 +92,95 @@
       "title": "Short-term gains at high incomes",
       "text": "Since 2023, Portugal forces capital gains on assets held for less than a year into the progressive brackets instead of the 28 percent flat rate when the taxpayer's total taxable income reaches the top bracket (above €83,696 in 2025). Gains on assets held for a year or more stay eligible for the 28 percent flat rate, and since 2024 longer holding periods of two to eight years earn a discount of 10 to 30 percent off that rate."
     }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "cols": [
+        "Portugal taxes it"
+      ],
+      "nameW": 132,
+      "rows": [
+        {
+          "name": [
+            "IRA and 401(k)",
+            "withdrawals"
+          ],
+          "color": "pretax",
+          "cells": [
+            {
+              "text": [
+                "as a pension, at",
+                "12.2 to 48 percent"
+              ],
+              "tone": 0.6
+            }
+          ]
+        },
+        {
+          "name": "Social Security",
+          "color": "ss",
+          "cells": [
+            {
+              "text": [
+                "as a pension, on the",
+                "cautious reading"
+              ],
+              "tone": 0.6
+            }
+          ]
+        },
+        {
+          "name": [
+            "Dividends and",
+            "gains"
+          ],
+          "color": "gains",
+          "cells": [
+            {
+              "text": [
+                "at a flat 28 percent,",
+                "measured in euros"
+              ],
+              "tone": 0.56
+            }
+          ]
+        },
+        {
+          "name": "Roth IRA",
+          "color": "roth",
+          "cells": [
+            {
+              "text": [
+                "unsettled: plan on its",
+                "growth being taxed"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "HSA",
+          "color": "hsa",
+          "cells": [
+            {
+              "text": [
+                "not recognized: an",
+                "ordinary account"
+              ]
+            }
+          ]
+        }
+      ],
+      "note": [
+        "The US credits Portugal's tax, so the larger bill is paid."
+      ]
+    },
+    "title": "A US account seen from Portugal",
+    "keep": [
+      "**A US citizen in Portugal pays roughly the larger of the two taxes**, usually Portugal's, through the treaty and the foreign tax credit.",
+      "**IRA and 401(k) withdrawals are taxed as pensions** at Portugal's progressive rates, and dividends and gains at 28 percent.",
+      "**Plan for Portugal taxing Social Security and a Roth's growth.** An HSA isn't recognized.",
+      "**The cheap years come before the move.** Harvest gains and convert to Roth at US rates while still resident in the US."
+    ]
   }
 }

@@ -173,3 +173,10 @@ export const sameColourStill = () => {
   );
   return { node: s.node };
 };
+
+/** The diagram by itself, with nothing to move: the field guide's plate (plates.ts). */
+export const hrStill = () => {
+  const s = LOOK.still(W, 312, LOOK.dusk);
+  s.svg.append(sky(W, 312, 10, 0), ...chart());
+  return { node: s.node };
+};

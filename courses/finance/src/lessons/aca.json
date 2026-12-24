@@ -89,5 +89,19 @@
       "title": "COBRA",
       "text": "A federal law (the Consolidated Omnibus Budget Reconciliation Act of 1985) that lets someone leaving an employer with 20 or more workers keep the company health plan for up to 18 months, paying the full premium plus a 2 percent fee."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "model": "aca",
+      "benchmark": 24000
+    },
+    "title": "ACA premium credits",
+    "keep": [
+      "**The credit is the benchmark plan's price less a set share of income**, from 2.1 to 9.96 percent of MAGI in 2026.",
+      "**Above 400 percent of the poverty line there is no credit**: $84,600 for a couple in 2026, where a dollar over can cost $15,000 or more.",
+      "**Inside the credit range the next dollar costs 25 to 30 percent** once federal tax is added.",
+      "**Basis, cash, Roth contributions and HSA money spent on care are not MAGI**, while conversions, dividends and gains are."
+    ]
   }
 }

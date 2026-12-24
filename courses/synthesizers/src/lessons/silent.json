@@ -302,5 +302,54 @@
       "text": "In a studio or shop, a hardware synth can also go silent because a menu setting called Local Control has been turned off. That disconnects the synth's keyboard from its own sound engine so a computer can sit between them without playing every note twice. The init patch will not fix it, because it is a system setting rather than part of the patch."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "chain",
+    "options": {
+      "vertical": true,
+      "numbered": true,
+      "boxes": [
+        {
+          "name": "Sources",
+          "color": "wave",
+          "note": "is an oscillator or noise up?"
+        },
+        {
+          "name": "Mixer",
+          "note": "is its level above zero?"
+        },
+        {
+          "name": "Filter",
+          "color": "filter",
+          "note": [
+            "does the cutoff let the",
+            "note through, in its mode?"
+          ]
+        },
+        {
+          "name": "Amplifier",
+          "color": "time",
+          "note": [
+            "does the envelope open it?",
+            "try holding the key"
+          ]
+        },
+        {
+          "name": "Effects",
+          "note": "anything shut along the way?"
+        },
+        {
+          "name": "Volume",
+          "note": "and an octave you can hear"
+        }
+      ]
+    },
+    "title": "Finding a silent key",
+    "keep": [
+      "**Walk the chain from the sources to the output.** The first stage that passes nothing is the one to fix.",
+      "**A filter can only remove.** A low-pass far below the note, or a high-pass far above it, leaves nothing to hear.",
+      "**A note heard when held but not when tapped has a long attack.** The trigger starts the envelope and the gate holds it until the release.",
+      "**Check the volume and the octave too.** Too low an octave falls below what a small speaker can play."
+    ]
+  }
 }

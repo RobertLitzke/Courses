@@ -399,5 +399,16 @@
       "title": "Built on gravel",
       "text": "The builders of the 1912 Elwha Dam neglecting to anchor it to bedrock, set it on the loose river gravel that the lesson describes. Just as the reservoir filled in October 1912, the water blew out the gravel beneath the concrete, emptying the lake in a destructive flood down the canyon. Crews plugged the gap with blasted rock, timber and concrete and had the dam running in 1913."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"figure": "sediment-loads"},
+    "title": "A river's three loads",
+    "keep": [
+      "**A river carries three loads**: minerals dissolved in the water; clay, silt and fine sand held up by eddies; sand and gravel rolling along the bed.",
+      "**Clay is harder to lift than fine sand.** Its flakes stick together and hide in the slow water at the bed, the dip in Hjulström's chart.",
+      "**Floods move most of a year's sediment.** Faster, deeper water lifts more and bigger grains.",
+      "**A reservoir traps a river's sand and gravel**, starving the coast below it."
+    ]
   }
 }

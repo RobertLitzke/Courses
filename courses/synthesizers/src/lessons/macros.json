@@ -394,5 +394,36 @@
       "text": "Roland's JP-8000 of 1996 was a digital synth made to sound like an analogue one, with a panel of knobs. Its Super Saw was meant as one sound among many. Trance producers at the end of the 1990s piled it into big chords, and it became the most recognisable synth sound of that decade's dance music. Many synths since have an engine of the same kind, under names like supersaw, hypersaw or SawX."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "spectra",
+    "options": {
+      "count": 12,
+      "rows": [
+        {
+          "name": "Morph",
+          "note": "between saw and square",
+          "shape": "morph"
+        },
+        {
+          "name": "Fold",
+          "note": "a sine folded back",
+          "shape": "fold",
+          "gain": 2.6
+        },
+        {
+          "name": "Supersaw",
+          "note": "clusters, wider higher up",
+          "cluster": 0.035
+        }
+      ]
+    },
+    "title": "Three engines",
+    "keep": [
+      "**An engine is a way of making the wave**, and the same three macro knobs, Wave, Timbre and Shape, take a new job in each.",
+      "**Morph slides between saw, square, triangle and sine**, and its Shape adds a sub-oscillator an octave down.",
+      "**A wavefolder sends the wave back down past the top**, adding more harmonics the harder it is pushed.",
+      "**A supersaw is seven detuned saws**, so every harmonic becomes a shimmering cluster."
+    ]
+  }
 }

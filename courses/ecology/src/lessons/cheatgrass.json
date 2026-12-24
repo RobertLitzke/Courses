@@ -83,5 +83,30 @@
       "title": "The dance",
       "text": "Each spring male sage-grouse gather at dawn on traditional open patches called leks, puff out their white chests and inflate two yellow air sacs that pop as they strut. Females visit and choose among them. Some leks have been used for generations."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "loop": true,
+      "rows": [
+        {
+          "name": "Cheatgrass sprouts in autumn",
+          "note": "grows roots all winter while bunchgrasses rest",
+          "color": "prey",
+          "shape": "grass",
+          "size": 30
+        },
+        {"name": "Dry straw by early summer", "note": "it sets seed and dies between the shrubs", "color": "prey"},
+        {"name": "Fire runs for kilometers", "note": "unbroken fine fuel carries a spark", "color": "heat"},
+        {"name": "Sagebrush dies", "note": "it comes back slowly from seed; cheatgrass seed waits", "color": "lichen", "shape": "bush", "size": 30}
+      ]
+    },
+    "title": "The cheatgrass fire loop",
+    "keep": [
+      "**Cheatgrass is an annual that grows through the winter.** It sprouts with the autumn rain, sets seed by early summer and dies into dry straw.",
+      "**An invader can drive a fire loop.** Its straw carries fire, fire kills sagebrush, and the burned ground goes to cheatgrass.",
+      "**Faster fire wipes out slow shrubs.** Parts of the Great Basin now burn every 3 to 5 years instead of every 30 to 100.",
+      "**Heavy grazing opened the way.** It killed native bunchgrasses and left bare ground for the newcomer."
+    ]
   }
 }

@@ -72,5 +72,18 @@
     "**Small angle errors grow huge near 90°.** Aristarchus measured 87° and got 19 Moon distances, while the true 89.85° gives about 390."
   ],
   "journal": [],
-  "footnotes": {"stadion":{"kind":"technical","title":"Stadion","text":"A **stadion** (plural *stadia*) was the length of a Greek running track, but tracks differed: the one at Olympia was about 192 m, others nearer 157 m or 185 m. Which one Eratosthenes meant is unknown, so his result is quoted anywhere from about 39,000 to 46,000 km round. The true figure through the poles is 40,008 km."},"library":{"kind":"digression","title":"The Library's end","text":"The Library of Alexandria did not vanish in one fire. Julius Caesar's fighting in the city in 48 BC may have burned some books, but the collection seems to have dwindled over centuries, as royal money ran out, scholars were expelled and the city was fought over again and again."},"archimedes":{"kind":"digression","title":"How we know about Aristarchus","text":"Aristarchus's book on a Sun-centred world is lost. We know of it almost only because Archimedes mentioned it in *The Sand Reckoner*, a playful treatise calculating how many grains of sand it would take to fill the universe. Under Aristarchus's proposal, the universe had to be vastly larger than anyone had thought, which suited Archimedes's purpose."}}
+  "footnotes": {"stadion":{"kind":"technical","title":"Stadion","text":"A **stadion** (plural *stadia*) was the length of a Greek running track, but tracks differed: the one at Olympia was about 192 m, others nearer 157 m or 185 m. Which one Eratosthenes meant is unknown, so his result is quoted anywhere from about 39,000 to 46,000 km round. The true figure through the poles is 40,008 km."},"library":{"kind":"digression","title":"The Library's end","text":"The Library of Alexandria did not vanish in one fire. Julius Caesar's fighting in the city in 48 BC may have burned some books, but the collection seems to have dwindled over centuries, as royal money ran out, scholars were expelled and the city was fought over again and again."},"archimedes":{"kind":"digression","title":"How we know about Aristarchus","text":"Aristarchus's book on a Sun-centred world is lost. We know of it almost only because Archimedes mentioned it in *The Sand Reckoner*, a playful treatise calculating how many grains of sand it would take to fill the universe. Under Aristarchus's proposal, the universe had to be vastly larger than anyone had thought, which suited Archimedes's purpose."}},
+  "plate": {
+    "draw": "diagram",
+    "options": {
+      "diagram": "eratosthenes"
+    },
+    "title": "Measuring the Earth with a shadow",
+    "keep": [
+      "**A shadow angle is an angle at the Earth's center.** With the Sun straight overhead at one place, the noon shadow angle at another equals the angle between the two places at the center, because sunlight arrives in parallel.",
+      "**The Earth is about 40,000 km around.** A 7.2° shadow 800 km north of Syene is a fiftieth of a circle.",
+      "**At half Moon, the angle at the Earth gives the Sun's distance.** Earth, Moon and Sun make a right angle at the Moon; the true 89.85° puts the Sun about 390 Moon distances away.",
+      "**Near a right angle, a small error in angle makes a huge error in distance.** 87° gives only 19 Moon distances."
+    ]
+  }
 }

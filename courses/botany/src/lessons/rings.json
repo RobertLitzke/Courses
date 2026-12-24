@@ -92,5 +92,18 @@
       "title": "Radiocarbon dating",
       "text": "Radiocarbon dating measures how much radioactive carbon-14 remains in dead organic matter such as wood, charcoal or bone. Because the amount of carbon-14 in the atmosphere has varied slightly from century to century, raw radiocarbon ages drift from true calendar years; testing wood from dated tree rings allowed physicists to build a calibration curve to correct them."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "trunk"
+    },
+    "title": "Tree rings",
+    "keep": [
+      "**The cambium under the bark thickens the trunk**, making wood on its inner side and phloem on its outer side.",
+      "**One ring is one year**: pale early wood of wide cells in spring, dense late wood in summer, then a stop for winter.",
+      "**Ring width follows what is scarcest that year**: rain in a dry climate, summer warmth near the tree line.",
+      "**Cross-dating matches runs of thin rings** against a master series, so each ring gets its calendar year."
+    ]
   }
 }

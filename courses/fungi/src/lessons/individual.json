@@ -180,5 +180,18 @@
       "title": "A festival",
       "text": "Crystal Falls has held a Humongous Fungus Fest each summer since the 1990s, with a very large mushroom pizza."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "pairing"
+    },
+    "title": "One fungus or two",
+    "keep": [
+      "**One individual is all the mycelium from one spore or one mating**, even when it is broken into pieces.",
+      "**Pair two samples in a dish.** Threads of one individual fuse where they meet; strangers wall off with a dark line.",
+      "**Many DNA markers settle it**, since unrelated fungi rarely match at all of them.",
+      "**Honey fungi are the largest known**, spreading by black rhizomorphs; one in Oregon covers about 965 hectares, though by weight the biggest trees outweigh it."
+    ]
   }
 }

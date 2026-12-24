@@ -85,5 +85,25 @@
       "title": "Haplodiploidy",
       "text": "Biologists call this genetic system **haplodiploidy**: males are haploid (one set of chromosomes) and females are diploid (two sets). It occurs in all ants, bees and wasps, as well as in a few other insect groups and some mites."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "bars": {"max": 1},
+      "rows": [
+        {"name": "Sister, in ants, bees and wasps", "value": 0.75, "says": "3/4", "color": "predator"},
+        {"name": "Own daughter or son", "value": 0.5, "says": "1/2", "color": "births"},
+        {"name": "Brother or sister", "value": 0.5, "says": "1/2", "color": "births"},
+        {"name": "Half-sister", "value": 0.25, "says": "1/4", "color": "rival"},
+        {"name": "Cousin", "value": 0.125, "says": "1/8", "color": "soft"}
+      ]
+    },
+    "title": "Hamilton's rule",
+    "keep": [
+      "**A helping gene spreads when r × B is greater than C.** C is the young the helper gives up, B the extra young the relative raises, r their relatedness.",
+      "**Relatedness is the chance a relative carries the same gene by descent.** It is a half for a brother or sister and an eighth for a cousin.",
+      "**Sisters in ants, bees and wasps can share three quarters.** Males have one set of genes, so sisters with one father share all of his.",
+      "**Close family matters more than the three quarters.** Termites and naked mole rats have sterile workers without it."
+    ]
   }
 }

@@ -104,5 +104,18 @@
       "title": "Deuterium",
       "text": "Ordinary hydrogen has a single proton as its nucleus. Deuterium, or \"heavy hydrogen\", adds a neutron. Stars only destroy deuterium by fusing it into helium, so every deuterium atom in the universe today is a survivor from the first few minutes after the Big Bang. The denser the ordinary matter was back then, the more completely that early deuterium was cooked into helium, leaving less behind."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "rotation"
+    },
+    "title": "Dark matter",
+    "keep": [
+      "**Outer stars in spiral galaxies orbit as fast as inner ones**, too fast for the mass we see.",
+      "**The extra pull means unseen mass or a different law of gravity.**",
+      "**Several lines of evidence favor dark matter.** In the Bullet Cluster the mass went on with the galaxies while the gas stayed behind.",
+      "**Dark matter is not ordinary atoms.** Ordinary matter is about a sixth of all matter, and no dark matter particle has been caught."
+    ]
   }
 }

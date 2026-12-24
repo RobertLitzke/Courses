@@ -90,5 +90,47 @@
       "title": "The monarch's heart",
       "text": "The milkweed's poisons, cardenolides, work like foxglove's digitalis: they jam the sodium-potassium pump that animal nerves and hearts depend on. The monarch's own pump differs by a few amino acids at the spot where the poison grips, so the poison slides off while the caterpillar stores it safely."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "title": "When a defense pays",
+      "unit": "%",
+      "max": 100,
+      "ticks": [
+        0,
+        50,
+        100
+      ],
+      "rows": [
+        {
+          "name": "No defense, a fifth of the leaf eaten",
+          "value": 80,
+          "label": "80% of growth",
+          "color": "leaf"
+        },
+        {
+          "name": "Defended, nothing eaten",
+          "value": 90,
+          "label": "90%",
+          "note": "the defense costs a tenth of growth",
+          "color": "leaf"
+        },
+        {
+          "name": "Defended, 11 percent eaten",
+          "value": 80,
+          "label": "80%, breaks even",
+          "color": "leaf"
+        }
+      ],
+      "foot": "So the defense must save about half the leaf that would have been lost."
+    },
+    "title": "Plant defenses",
+    "keep": [
+      "**A defense pays only if it saves more than it costs**, so the most successful plant is seldom the deadliest.",
+      "**Plants defend with poisons, silica, spines and stinging hairs**, and some make more poison once bitten.",
+      "**Specialist insects use one family's poison as their cue to feed**: cabbage whites on mustard oils, monarchs on milkweed, whose poison they store.",
+      "**Untouched plants may be poisonous to people too**; foxglove and yew are, so don't taste to find out."
+    ]
   }
 }

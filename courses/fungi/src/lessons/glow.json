@@ -14,7 +14,7 @@
       "title": "Wood that shines",
       "blocks": [
         {"type": "text", "text": "On a damp night in a forest, with no moon and no torch, a rotting stump can be seen faintly glowing, a soft green-white like the face of an old watch. Lumberjacks and charcoal burners knew it, and called it **foxfire**, a name of uncertain origin. Aristotle wrote of dead wood that shone in the dark, and so did Pliny the Elder. Pieces of glowing wood were used to mark paths, and soldiers in the First World War are said to have stuck them on their helmets to follow each other in the trenches."},
-        {"type": "text", "text": "The light comes from fungi. The threads of some wood-rotting fungi glow as they grow through the wood, most famously those of the honey fungus, and others have glowing mushrooms: bracket fungi on logs, small bonnets in tropical forests, and the orange jack-o'-lantern of oak stumps, whose gills shine.[^honey] About a hundred kinds are known to glow, out of more than a hundred thousand named fungi, and all of them belong to a single group of mushroom-forming club fungi. All of them give the same green light."},
+        {"type": "text", "text": "The light comes from fungi. The threads of some wood-rotting fungi glow as they grow through the wood, most famously those of the honey fungus, and others have glowing mushrooms: bracket fungi on logs, small bonnets in tropical forests, and the orange jack-o'-lantern of oak stumps, whose gills shine.[^honey] About a hundred kinds are known to glow, out of more than a hundred thousand named fungi, and all of them belong to a single group of mushroom-forming club fungi. All of them give the same green light."},
         {"type": "diagram", "id": "photo", "caption": "*Mycena chlorophos*, a small mushroom of warm forests, glowing at night on Hachijō-jima, Japan.", "options": {"photo": "glowing-mycena", "aspect": 1.78}}
       ]
     },
@@ -72,5 +72,17 @@
       "title": "What glows in honey fungus",
       "text": "In honey fungus (*Armillaria*), the underground threads and the wood they rot glow, while the honey-coloured mushrooms that appear in autumn are completely dark."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "luciferin"
+    },
+    "title": "Fungal light",
+    "keep": [
+      "**Every glowing fungus gives the same green light.** About a hundred kinds glow, all in one group of mushroom-forming club fungi.",
+      "**Luciferin glows as it reacts with oxygen**, so the glow fades without air. A fourth enzyme breaks it back down to caffeic acid to start again.",
+      "**Foxfire is glowing threads in rotting wood**, most famously of honey fungus. Why the threads glow is unknown."
+    ]
   }
 }

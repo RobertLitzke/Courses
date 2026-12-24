@@ -10,7 +10,7 @@
       "title": "Short peas that came back",
       "blocks": [
         {"type": "text", "text": "Ecology's lesson on the finches of Daphne Major showed that beak depth is inherited: deep-beaked parents have deep-beaked young. In the 1800s most people thought that a child's traits were a blend of its parents', like mixing paints. If that were true, every difference would be diluted by half in each generation, and a population would soon be all one middling shade, with nothing left for selection to sort.[^jenkin]"},
-        {"type": "text", "text": "Gregor Mendel, an Augustinian friar at the abbey of St Thomas in Brno, in what is now the Czech Republic, had trained in physics and mathematics at the University of Vienna. From 1856 to 1863 he grew and counted peas in the abbey garden, nearly thirty thousand plants in all. He chose seven traits that came in two clear forms: tall or short stems, round or wrinkled seeds, yellow or green seeds, and so on. He first grew each variety for two years to be sure it bred true, and then crossed them, moving pollen from one flower to another by hand with a fine brush and covering the flowers so no other pollen could reach them."},
+        {"type": "text", "text": "Gregor Mendel, an Augustinian friar at the abbey of St Thomas in Brno, in what is now the Czech Republic, had trained in physics and mathematics at the University of Vienna. From 1856 to 1863 he grew and counted peas in the abbey garden, nearly thirty thousand plants in all. He chose seven traits that came in two clear forms: tall or short stems, round or wrinkled seeds, yellow or green seeds, and so on. He first grew each variety for two years to be sure it bred true, and then crossed them, moving pollen from one flower to another by hand with a fine brush and covering the flowers so no other pollen could reach them."},
         {"type": "diagram", "id": "photo", "caption": "Gregor Mendel, photographed around the time of his pea experiments.", "options": {"photo": "mendel", "aspect": 0.74}}
       ]
     },
@@ -83,5 +83,40 @@
       "title": "Enzyme",
       "text": "An **enzyme** is a protein that speeds up one specific chemical reaction in a cell without being used up itself."
     }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "title": "Two tall hybrids crossed",
+      "head": [
+        "pollen T",
+        "pollen t"
+      ],
+      "colors": [
+        "leaf",
+        "sugar"
+      ],
+      "labelWidth": 70,
+      "bold": true,
+      "rows": [
+        [
+          "egg T",
+          "TT, tall",
+          "Tt, tall"
+        ],
+        [
+          "egg t",
+          "Tt, tall",
+          "tt, short"
+        ]
+      ]
+    },
+    "title": "Mendel's ratio",
+    "keep": [
+      "**Each plant carries two copies of a gene and passes on one at random**, and the copies don't blend.",
+      "**A dominant copy masks a recessive one**, which shows only in a plant with two recessive copies.",
+      "**Two hybrids give about three to one**: three quarters with the dominant form, one quarter with the recessive.",
+      "**A clear ratio needs large counts**; small batches stray from it by chance."
+    ]
   }
 }

@@ -72,5 +72,18 @@
       "title": "The Rhynie chert",
       "text": "Near the village of Rhynie in Aberdeenshire, hot springs full of dissolved silica flooded a marsh about 407 million years ago. The silica hardened into chert, a fine quartz rock, before the plants and fungi could rot, preserving them cell by cell."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "roots"
+    },
+    "title": "Two kinds of root fungi",
+    "keep": [
+      "**A mycorrhiza trades soil for sugar.** The fungus gathers phosphorus, nitrogen and water; the plant pays in sugar and fats. About nine in ten land plant species take part.",
+      "**Arbuscular fungi grow inside root cells**, branching into tiny trees there. They partner about seven in ten plant species and make no mushrooms.",
+      "**Sheath fungi wrap the root tips** of pines, firs, oaks, beeches and birches, and make boletes, chanterelles and fly agarics.",
+      "**Shared fungi link trees, but sharing through them is unproven.** Field evidence of carbon passing tree to tree is thin, and routes through soil are not ruled out."
+    ]
   }
 }

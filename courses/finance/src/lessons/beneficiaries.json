@@ -74,5 +74,46 @@
       "title": "See-through trusts",
       "text": "Under IRS rules, a trust itself is not a person, so an IRA left to a plain trust loses the ten-year rule. A see-through trust qualifies because it is valid under state law, becomes irrevocable at death, has identifiable human beneficiaries, and gives the IRA custodian its paperwork on time. The IRS then looks through the trust to the people behind it."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "scale",
+      "title": "Tax on inheriting a $1 million IRA",
+      "unit": "dollars",
+      "items": [
+        {
+          "label": "All in one year, earning $150,000",
+          "value": 350800,
+          "says": "$350,800",
+          "color": "bad"
+        },
+        {
+          "label": "A tenth a year, earning $150,000",
+          "value": 265700,
+          "says": "$265,700",
+          "color": "tax"
+        },
+        {
+          "label": "A tenth a year, after retiring",
+          "value": 131700,
+          "says": "$131,700",
+          "color": "taxable"
+        },
+        {
+          "label": "A Roth IRA instead",
+          "value": 0,
+          "says": "$0",
+          "color": "roth"
+        }
+      ]
+    },
+    "title": "Beneficiaries and inherited IRAs",
+    "keep": [
+      "**Beneficiary forms override wills.** Name a primary and a contingent beneficiary, and check them after every marriage, divorce, birth and death.",
+      "**A surviving spouse can roll the IRA into their own or keep it inherited**; inherited withdrawals carry no penalty before 59½.",
+      "**Most other heirs must empty the account by the end of the tenth year**, with a withdrawal each year too if the owner had begun required withdrawals.",
+      "**Spread inherited withdrawals into low-income years**, and leave an inherited Roth to grow until the tenth year."
+    ]
   }
 }

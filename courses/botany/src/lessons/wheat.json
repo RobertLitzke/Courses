@@ -81,5 +81,42 @@
       "title": "Norin 10",
       "text": "Japanese breeders developed Norin 10 in 1935 by crossing a short Japanese variety, Daruma, with two American wheats. In 1946 Cecil Salmon, an agronomist with the US occupation forces, noticed it at an experiment station on Honshu and sent 16 varieties home to the Department of Agriculture."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "title": "Grain from two years of 15 cm rain",
+      "unit": "t/ha",
+      "max": 3.6,
+      "ticks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        {
+          "name": "Wheat each year",
+          "value": 2,
+          "label": "1 + 1 = 2 t/ha",
+          "color": "sugar"
+        },
+        {
+          "name": "Fallow, then wheat",
+          "value": 3,
+          "label": "3 t/ha",
+          "note": "the fallow year carries 10 cm of water over",
+          "color": "sugar"
+        }
+      ],
+      "foot": "A crop uses 10 cm of water before it makes grain, then gives 0.2 t/ha for each centimeter more."
+    },
+    "title": "Dryland wheat",
+    "keep": [
+      "**Winter wheat needs weeks of cold before it can flower**, vernalization; long days then set the time.",
+      "**Fallow stores a year of rain for the next crop**, and pays where rain barely covers the water wheat uses before it makes grain.",
+      "**Deep loess holds water like a sponge**, carrying Palouse wheat on 45 to 60 cm of rain a year without irrigation.",
+      "**Direct seeding into stubble keeps soil covered** and cuts erosion sharply."
+    ]
   }
 }

@@ -17,7 +17,7 @@
       "title": "Teosinte",
       "blocks": [
         {"type": "text", "text": "The rival answer was **teosinte**, a wild grass of the hills of western and southern Mexico. Teosinte is bushy, with many branches, each ending in clusters of small ears. Each ear is a single row of five to twelve kernels, each sealed in a stony case, which break apart when ripe and scatter. You would not look at it and think of food, and the stony cases would break teeth."},
-        {"type": "text", "text": "George Beadle, a geneticist who later shared a Nobel Prize for showing that genes direct the making of enzymes, became convinced in the 1930s that teosinte was the ancestor. Maize and teosinte cross easily, and their hybrids are fertile, which argues for close kinship. He also showed that teosinte kernels can be eaten: heated, they pop like popcorn, bursting out of their cases.[^beadle-pop] He spent his retirement proving the link."},
+        {"type": "text", "text": "George Beadle, a geneticist who later shared a Nobel Prize for showing that genes direct the making of enzymes, became convinced in the 1930s that teosinte was the ancestor. Maize and teosinte cross easily, and their hybrids are fertile, which argues for close kinship. He also showed that teosinte kernels can be eaten: heated, they pop like popcorn, bursting out of their cases.[^beadle-pop] He spent his retirement proving the link."},
         {"type": "diagram", "id": "photo", "caption": "An ear of teosinte (top), an ear from a maize-teosinte hybrid, and an ear of maize.", "options": {"photo": "teosinte-maize", "aspect": 1.61}}
       ]
     },
@@ -84,5 +84,44 @@
       "title": "Glume",
       "text": "A **glume** is one of the small scale-like bracts that enclose each flower or grain in a grass ear. In wheat and oats the glumes come off as chaff when the grain is threshed; in teosinte the outer glume hardens with silica into a bony cup that seals the kernel inside."
     }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "title": "Teosinte and maize",
+      "head": [
+        "Teosinte",
+        "Maize"
+      ],
+      "labelWidth": 54,
+      "rows": [
+        [
+          "Plant",
+          "bushy, many branches",
+          "one stalk, a few big ears"
+        ],
+        [
+          "Ear",
+          "one row of 5 to 12 kernels",
+          "hundreds of kernels in rows"
+        ],
+        [
+          "Kernel",
+          "sealed in a stony case",
+          "bare on the cob"
+        ],
+        [
+          "Seed",
+          "scatters when ripe",
+          "held on the cob; people must plant it"
+        ]
+      ]
+    },
+    "title": "Maize from teosinte",
+    "keep": [
+      "**Maize was bred from teosinte**, a wild Mexican grass, in one domestication about 9,000 years ago.",
+      "**A few genes of big effect made the change**: *tb1* gives a single stalk, *tga1* bare kernels.",
+      "**Maize can't spread itself**; it survives only because people plant it."
+    ]
   }
 }

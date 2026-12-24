@@ -73,5 +73,79 @@
       "title": "Itemising",
       "text": "Instead of taking the flat standard deduction ($32,200 for a married couple in 2026), a household can list its allowed deductions one by one on Schedule A: state and local taxes up to the cap, mortgage interest, and gifts to charity. That helps only in a year when the list adds up to more than the standard deduction."
     }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "cols": [
+        "to an heir",
+        "to a charity"
+      ],
+      "nameW": 96,
+      "rows": [
+        {
+          "name": [
+            "Taxable",
+            "shares"
+          ],
+          "color": "taxable",
+          "cells": [
+            {
+              "text": [
+                "basis steps up,",
+                "gain never taxed"
+              ]
+            },
+            {
+              "text": [
+                "full value,",
+                "if given"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pre-tax",
+          "color": "pretax",
+          "cells": [
+            {
+              "text": [
+                "income tax at the",
+                "heir's rates"
+              ],
+              "tone": 0.6
+            },
+            {
+              "text": [
+                "no income",
+                "tax"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Roth",
+          "color": "roth",
+          "cells": [
+            {
+              "text": "untaxed"
+            },
+            {
+              "text": "untaxed"
+            }
+          ]
+        }
+      ],
+      "note": [
+        "Engraved: taxed on the way out."
+      ]
+    },
+    "title": "Giving and heirs",
+    "keep": [
+      "**Taxable shares step up in basis at death**, so the lifetime gain is never taxed; with Washington's community property, both halves step up at the first death.",
+      "**A pre-tax account carries its income tax**, which most heirs pay within ten years at their own rates.",
+      "**Give appreciated shares, bunch gifts in a donor-advised fund, and give from an IRA after 70½**, up to $111,000 per person in 2026.",
+      "**Leave pre-tax money to charity and the rest to people.** The beneficiary forms make the split happen."
+    ]
   }
 }

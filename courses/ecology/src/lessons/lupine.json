@@ -86,5 +86,23 @@
       "title": "Succession",
       "text": "Succession is the order in which plants and animals replace one another on new or disturbed ground over time."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "arrows": true,
+      "rows": [
+        {"name": "Bare pumice", "note": "holds little water and almost no nitrogen", "color": "rock"},
+        {"name": "Prairie lupine", "note": "root bacteria fix nitrogen; spreads in patches", "color": "plant", "shape": "bush", "size": 30},
+        {"name": "Caterpillars at the edge", "note": "hit the young plants at the advancing front hardest", "color": "prey"},
+        {"name": "Enriched ground", "note": "grasses, pearly everlasting and young trees settle", "color": "plant", "shape": "grass", "size": 30}
+      ]
+    },
+    "title": "Pioneers on pumice",
+    "keep": [
+      "**A nitrogen fixer can be first on bare volcanic ground.** Prairie lupine brings its own nitrogen through root bacteria, and its dead leaves enrich the pumice.",
+      "**Plant-eaters change succession's path.** Caterpillars at the lupine's edge slowed its spread and released its nitrogen sooner for other plants.",
+      "**Chance shows decades later.** Which seeds and insects arrived, and when, left the plain patchy."
+    ]
   }
 }

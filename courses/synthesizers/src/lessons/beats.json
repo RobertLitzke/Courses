@@ -407,5 +407,64 @@
       "text": "The Solina was built in the Netherlands in 1974 by Eminent, a maker of home organs, and sold in America by ARP. Inside, a single top-octave generator and frequency dividers drove all the keys at once (as in an organ), and a three-line bucket-brigade delay wobbled the pitch in three phases at once to mimic a string section. You can hear it on records by Pink Floyd, Herbie Hancock, Elton John and Air."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "time",
+    "options": {
+      "rows": [
+        {
+          "name": "A tone",
+          "note": "drawn slowed down",
+          "color": "wave",
+          "fn": "sine",
+          "cycles": 24,
+          "amp": 0.8,
+          "h": 44
+        },
+        {
+          "name": "A second tone, slightly higher",
+          "color": "second",
+          "fn": "sine",
+          "cycles": 27,
+          "amp": 0.8,
+          "h": 44
+        },
+        {
+          "name": "Together",
+          "note": "swells at the difference",
+          "color": "wave",
+          "tones": [
+            [
+              24,
+              1
+            ],
+            [
+              27,
+              1
+            ]
+          ],
+          "h": 60,
+          "spans": [
+            [
+              0,
+              0.3333,
+              "one beat"
+            ],
+            [
+              0.3333,
+              0.6667,
+              "one beat"
+            ]
+          ]
+        }
+      ]
+    },
+    "title": "Beats and detune",
+    "keep": [
+      "**Two close tones beat at their difference**: 440 and 443 Hz swell and fade three times a second.",
+      "**Detune is counted in cents, hundredths of a semitone.** A slight detune thickens a sound; more beats faster.",
+      "**An octave is 2:1 and a fifth 3:2.** Simple ratios share harmonics and don't beat; tuned slightly off, the shared harmonics beat.",
+      "**Detune thickens; a whole interval makes a chord.**"
+    ]
+  }
 }

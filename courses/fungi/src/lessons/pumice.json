@@ -170,5 +170,39 @@
       "title": "Fly-in gophers",
       "text": "Where the pumice was tens of metres deep, even a gopher could not reach the buried soil. The enclosures were set on shallower pumice and ash where the old soil lay within a gopher's reach, and the researchers traps-and-all flew gophers in by helicopter from surviving slopes nearby."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "title": "Fungi return to bare pumice",
+    "options": {
+      "steps": [
+        {
+          "name": "Raw pumice",
+          "note": "no soil and no root fungi, so most seedlings die",
+          "color": "soil"
+        },
+        {
+          "name": "Lupines first",
+          "note": "bacteria in root nodules fix nitrogen; they seldom need a fungus",
+          "color": "leaf"
+        },
+        {
+          "name": "Gopher mounds",
+          "note": "old soil and its fungi dug up; plants take hold around them",
+          "color": "hypha"
+        },
+        {
+          "name": "Spores on the wind and in elk dung",
+          "note": "slow and patchy; from each spot the fungi spread with the plants",
+          "color": "spore"
+        }
+      ]
+    },
+    "keep": [
+      "**Plants on raw ground need root fungi** to gather phosphorus and water. A seedling without one starves or dries out.",
+      "**Lupines manage without root fungi**, with nitrogen-fixing bacteria in their roots, so they can spread first.",
+      "**Seeds blow in easily; arbuscular spores do not.** They are large and form underground.",
+      "**Recovery runs at the pace of the soil partners.** A little soil from a healthy site nearby brings its fungi."
+    ]
   }
 }

@@ -410,5 +410,16 @@
       "title": "SNOTEL",
       "text": "The US Department of Agriculture runs a network of automatic snow stations, called SNOTEL, across the western mountains. Each weighs the snow on a large flat pillow filled with antifreeze and radios the reading in, so the water in the pack is known day by day."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"figure": "watershed-paths"},
+    "title": "Where rain goes",
+    "keep": [
+      "**A divide is the line along the highest ground.** Rain on either side of it runs downhill to a different river.",
+      "**A watershed is all the land that drains to one point on a river**, and smaller watersheds nest inside larger ones.",
+      "**Rain on a forested slope mostly soaks in.** It runs over the surface only where the ground is full, frozen or paved.",
+      "**Over a year, rain and snow in equal evapotranspiration plus river out.** That bookkeeping is the water balance."
+    ]
   }
 }

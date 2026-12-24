@@ -808,5 +808,16 @@
       "title": "Mudflows from Rainier",
       "text": "About 5,600 years ago the Osceola Mudflow poured off Mount Rainier when part of the summit collapsed, and spread across the lowland as far as Auburn and Kent, burying the valley under metres of mud and rock. The White and the Puyallup have been working across that surface ever since. Volcanic mudflows like it are called lahars, and the Geology course covers them."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"figure": "meanders-section"},
+    "title": "A river bend",
+    "keep": [
+      "**Bends erode outside and build inside.** The outside has the cut bank and the deepest pool; the inside has the point bar of sand and gravel.",
+      "**Water corkscrews round a bend.** Fast surface water is driven to the outer bank and down it; slower water near the bed returns toward the inside.",
+      "**A bend grows until a flood cuts through its neck**, leaving an oxbow lake.",
+      "**A log jam can tip a river into a new course** where two downhill routes start at nearly equal height."
+    ]
   }
 }

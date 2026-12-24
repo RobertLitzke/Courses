@@ -9,8 +9,7 @@
       "blocks": [
         {"type":"text","text":"By the 1990s everyone knew the universe was expanding, and everyone knew it must be slowing down. Every galaxy pulls on every other, so gravity should be braking the expansion, like a ball thrown upwards slowing as it rises. The only question was how hard. A strong brake would mean the universe will one day stop and fall back together; a weak one, that it will expand for ever, ever more slowly. Measure the slowdown and you would know the fate of the universe."},
         {"type":"text","text":"The way to measure it is to look far away, which means looking back in time, and compare how fast the universe was expanding then with how fast it expands now. For that you need distances to galaxies billions of light years away, and the only standard candles bright enough to be seen that far are exploding white dwarfs, which go off when they reach Chandrasekhar's limit and so all blaze with about the same peak brightness (*Stars that shouldn't exist*).[^type-ia] Measured carefully, one of them can tell you its distance to within a few per cent."},
-        {"type":"text","text":"The trouble is that in any one galaxy one goes off only every century or so, and you have to catch it in the few weeks around its peak. Two rival teams worked out how. One, led by Saul Perlmutter at Berkeley, and the other, led by Brian Schmidt in Australia with Adam Riess, photographed the same patches of sky packed with distant galaxies a few weeks apart, just after new Moon, and searched by computer for new points of light. Then they rushed to the biggest telescopes, and the Hubble Space Telescope, to follow each one before it faded."}
-,
+        {"type":"text","text":"The trouble is that in any one galaxy one goes off only every century or so, and you have to catch it in the few weeks around its peak. Two rival teams worked out how. One, led by Saul Perlmutter at Berkeley, and the other, led by Brian Schmidt in Australia with Adam Riess, photographed the same patches of sky packed with distant galaxies a few weeks apart, just after new Moon, and searched by computer for new points of light. Then they rushed to the biggest telescopes, and the Hubble Space Telescope, to follow each one before it faded."},
         {"type":"diagram","id":"photo","caption":"Supernova 1994D, the bright point at lower left, an exploding white dwarf on the edge of the galaxy NGC 4526.","options":{"photo":"sn-1994d","aspect":1}}
       ]
     },
@@ -84,5 +83,18 @@
       "title": "Einstein's “biggest blunder”",
       "text": "In his 1970 memoir *My World Line*, the physicist George Gamow wrote that Einstein had called the cosmological constant “the biggest blunder he ever made in his life”. No letter or notebook of Einstein's uses the phrase, and the astrophysicist Mario Livio has argued that Gamow, a cheerful embellisher of stories, may have invented or inflated it. What is certain is that after Hubble's discovery Einstein dropped the term as unneeded and ugly."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "history"
+    },
+    "title": "Dark energy",
+    "keep": [
+      "**The expansion is speeding up.** It slowed for its first seven or eight billion years and has sped up for about six billion.",
+      "**Distant exploding white dwarfs look about a quarter too faint** for an expansion that gravity slows.",
+      "**Dark energy is about 70% of the universe's mass and energy**, and nobody knows what it is.",
+      "**With the speed-up, the universe is 13.8 billion years old**, older than its oldest clusters at twelve or thirteen billion."
+    ]
   }
 }

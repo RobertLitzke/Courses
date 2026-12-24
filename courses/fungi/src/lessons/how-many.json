@@ -158,5 +158,57 @@
       "title": "Fungi on one leg of one beetle",
       "text": "Many of the insect-riding fungi belong to the Laboulbeniales, which look like tiny brushes sticking out of the shell. Some are so fussy that they grow only on one sex of one species of beetle, or only on the left rear leg, where the two beetles touch during mating."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "title": "How many kinds of fungi",
+    "options": {
+      "bars": [
+        {
+          "name": "Named",
+          "value": 0.15,
+          "tag": "about 150,000",
+          "color": "data"
+        },
+        {
+          "name": "From six fungi per plant",
+          "value": 1.5,
+          "tag": "about 1.5 million",
+          "color": "model"
+        },
+        {
+          "name": "Best estimate",
+          "from": 2.2,
+          "value": 3.8,
+          "tag": "2.2 to 3.8 million",
+          "color": "model"
+        },
+        {
+          "name": "From soil DNA",
+          "value": 5,
+          "tag": "5 or more",
+          "color": "model"
+        }
+      ],
+      "min": 0,
+      "max": 6,
+      "marks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "unit": "millions of kinds",
+      "label": "Kinds of fungi: about 150,000 named against estimates of 1.5, 2.2 to 3.8, and 5 or more million"
+    },
+    "keep": [
+      "**About 150,000 kinds of fungi are named**, with a few thousand more each year.",
+      "**The best estimate is 2.2 to 3.8 million**, so between one kind in fifteen and one in twenty-five has a name.",
+      "**Estimates scale up a ratio.** Britain and Ireland have about six kinds of fungi for every native plant, which across the world suggests about 1.5 million.",
+      "**Most unnamed fungi are small and hidden**: in soil, inside leaves, on insects, in the tropics, and in fungarium drawers."
+    ]
   }
 }

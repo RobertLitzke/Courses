@@ -260,5 +260,73 @@
       "text": "Ratcheting is closely associated with Tangerine Dream's Christopher Franke, who in the 1970s wired his Moog sequencer so that selected steps were clocked at a faster subdivision, firing a burst of thirty-second notes inside a sixteenth-note pattern."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "rolls": [
+        {
+          "name": "Notes and a cutoff lane",
+          "note": "the filter climbs",
+          "rows": [
+            "C3",
+            "G2",
+            "D♯2",
+            "C2"
+          ],
+          "notes": [
+            3,
+            3,
+            0,
+            1,
+            3,
+            null,
+            2,
+            3,
+            3,
+            null,
+            0,
+            0,
+            3,
+            1,
+            null,
+            3
+          ],
+          "slide": [
+            3,
+            12
+          ],
+          "tie": [
+            11
+          ],
+          "lane": [
+            -0.5,
+            -0.5,
+            -0.5,
+            -0.5,
+            0,
+            0,
+            0,
+            0,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.65,
+            0.65,
+            0.65,
+            0.65
+          ],
+          "laneName": "Cutoff lane, up to 2 octaves each way"
+        }
+      ]
+    },
+    "title": "Modulation lanes",
+    "keep": [
+      "**A lane holds one knob's value per step** and turns that knob as the pattern plays.",
+      "**Lanes are usually recorded by turning a knob while the sequencer records**; about four per sequence is common, each on any knob.",
+      "**Dice rolls a set of small changes and Spice sets how many are heard.** A roll stays until the next.",
+      "**Probability, conditions and ratchets vary single steps** from one bar to the next."
+    ]
+  }
 }

@@ -327,5 +327,93 @@
       "text": "The 808's snare used two 'bridged-T' resonators, circuits that ring at a set pitch when given a short pulse, tuned apart so the drum has two body tones. White noise through a high-pass filter, with its own short envelope, gave the wires. The hi-hats came from six square-wave oscillators at unrelated pitches, through band-pass filters, which is why they sound metallic."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "time",
+    "options": {
+      "rows": [
+        {
+          "name": "Kick",
+          "note": "a punch, then a boom",
+          "color": "wave",
+          "chirp": {
+            "start": 60,
+            "end": 7,
+            "fall": 0.035,
+            "decay": 0.35
+          },
+          "h": 62
+        },
+        {
+          "name": "The kick's pitch",
+          "note": "falls fast to the note",
+          "color": "wave",
+          "base": "foot",
+          "h": 66,
+          "pts": [
+            [
+              0,
+              1
+            ],
+            [
+              0.02,
+              0.62
+            ],
+            [
+              0.04,
+              0.38
+            ],
+            [
+              0.06,
+              0.23
+            ],
+            [
+              0.08,
+              0.14
+            ],
+            [
+              0.11,
+              0.07
+            ],
+            [
+              0.15,
+              0.03
+            ],
+            [
+              0.22,
+              0.01
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "levels": [
+            [
+              1,
+              "24 semitones up"
+            ],
+            [
+              0,
+              "the note"
+            ]
+          ]
+        },
+        {
+          "name": "Snare",
+          "note": "a short tone plus noise",
+          "color": "wave",
+          "snare": true,
+          "h": 62
+        }
+      ]
+    },
+    "title": "Kick and snare",
+    "keep": [
+      "**A struck drum's pitch falls**: the skin starts tight and slackens as it settles.",
+      "**A kick is a low sine whose pitch drops fast**, from about two octaves (24 semitones) up in a few hundredths of a second, with a decay long enough to boom.",
+      "**A small speaker loses a kick's low sine**, around 50 Hz, but keeps the falling start.",
+      "**A snare is a short tuned tone plus noise**; hi-hats are almost all noise, high-passed and very short."
+    ]
+  }
 }

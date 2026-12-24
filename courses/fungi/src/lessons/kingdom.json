@@ -78,5 +78,18 @@
       "title": "Diatoms",
       "text": "Diatoms are single-celled algae that build two-part shells of silica, the stuff of glass. Together with brown seaweeds and water moulds they belong to a large group called the stramenopiles."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "cells"
+    },
+    "title": "Plant, animal, fungus",
+    "keep": [
+      "**Fungi digest outside and absorb.** Plants make food from light, animals swallow it and digest it inside, and fungi pour enzymes into their food and take in what dissolves.",
+      "**A fungal wall is stiffened with chitin**, the material of a beetle's wing cases, where a plant's is cellulose. Fungi store sugar as glycogen, as we do, not as starch.",
+      "**Fungi are the closest relatives of animals**, grouped with them as the opisthokonts, after the single rear tail of chytrid spores and animal sperm.",
+      "**Water molds and slime molds are not fungi**, though they live like them."
+    ]
   }
 }

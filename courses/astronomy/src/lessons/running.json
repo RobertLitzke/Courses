@@ -83,5 +83,18 @@
       "title": "Astronomers' units for the rate",
       "text": "Astronomers measure large distances in megaparsecs, where one megaparsec is 3.26 million light years. In those units, the two values of the Hubble constant are about 73 and 67 kilometres per second per megaparsec."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "hubble"
+    },
+    "title": "The expanding universe",
+    "keep": [
+      "**Galaxies recede at speeds in proportion to their distances**: the universe is expanding.",
+      "**The expansion has no center.** Even stretching looks the same from every galaxy.",
+      "**A redshift is light stretched** as space expands while it travels.",
+      "**Run backward, the expansion gives the universe an age of 13.8 billion years.**"
+    ]
   }
 }

@@ -88,5 +88,18 @@
       "title": "Short-term gains at high incomes",
       "text": "Since 2023, net gains on shares and funds held for less than 365 days must be aggregated with other income and taxed at the progressive rates when the taxpayer's total taxable income, including those gains, reaches the top bracket (above €86,634 in 2026). Gains on investments held for a year or more stay eligible for the flat 28 percent rate."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "model": "portugal"
+    },
+    "title": "Portuguese income tax",
+    "keep": [
+      "**Portugal taxes residents on worldwide income.** Residence comes from more than 183 days there, or a home kept as your usual residence.",
+      "**Pensions and IRA withdrawals pay progressive rates from 12.2 to 48 percent** on narrow brackets; a married couple filing jointly taxes each half from the bottom.",
+      "**Investment income pays a flat 28 percent.** The US 0 percent band for gains has no Portuguese equivalent.",
+      "**NHR is closed to newcomers, and its successor IFICI gives nothing for pensions.**"
+    ]
   }
 }

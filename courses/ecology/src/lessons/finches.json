@@ -106,5 +106,30 @@
       "title": "The arrival of the large ground finch",
       "text": "The newcomer was the large ground finch, *Geospiza magnirostris*, whose massive beak cracks *Tribulus* cases in a couple of seconds. A breeding pair settled on Daphne Major during the wet El Niño of 1982–83. By the 2004–05 drought there were more than a hundred of them, and they stripped the island of *Tribulus* so fast that deep-beaked medium ground finches starved alongside them."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 240,
+      "x": {"from": 8, "to": 11, "marks": [8, 9, 10, 11], "name": "beak depth, mm"},
+      "y": {"from": 0, "to": 1.15, "marks": []},
+      "series": [
+        {"src": "normal", "from": 8, "to": 11, "mean": 9.4, "sd": 0.5, "n": 1, "as": "ridge", "color": "prey", "fill": 0.35},
+        {"src": "normal", "from": 8, "to": 11, "mean": 9.9, "sd": 0.45, "n": 0.17, "as": "ridge", "color": "ink", "fill": 0.5}
+      ],
+      "moments": [{"v": 9.4, "color": "prey"}, {"v": 9.9, "color": "ink"}],
+      "marks": [
+        {"at": [8.1, 0.95], "text": "the flock before the drought", "color": "prey"},
+        {"at": [10.98, 0.36], "text": "survivors: deeper beaks", "as": "name", "anchor": "end"},
+        {"at": [11, 1.1], "text": "an illustration", "anchor": "end"}
+      ]
+    },
+    "title": "Natural selection on a beak",
+    "keep": [
+      "**Natural selection needs three things.** Individuals differ, some differences are inherited, and the differences affect who survives and breeds.",
+      "**Selection sorts a population; no individual changes.** An adult finch's beak does not grow, but the deep-beaked birds were the ones that lived.",
+      "**Heritability is the slope of offspring against parents.** At about 0.8 for beak depth, most of the survivors' edge passed to their chicks.",
+      "**Selection has no fixed direction.** It favors whatever works now, and after wet years it favored smaller beaks."
+    ]
   }
 }

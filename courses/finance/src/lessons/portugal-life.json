@@ -83,5 +83,94 @@
     "vpt": { "kind": "technical", "title": "Tax value", "text": "The valor patrimonial tributário is set by a formula from the building's area, age, location and type, and revised every few years. It often runs at half the market price or less in older towns, though the gap is narrower for new flats in Lisbon." },
     "partner": { "kind": "digression", "title": "Partners who aren't married", "text": "Portugal recognises a união de facto, two people who have lived together for more than two years, for several purposes, including this exemption. The US estate tax gives an unmarried partner nothing like a spouse's unlimited deduction." },
     "choice": { "kind": "technical", "title": "Choosing the law", "text": "Regulation 650/2012 applies the law of the country where the person last lived, unless their will chooses the law of a country of nationality. The US has no single law of succession, so the will should name a state, and it should be made with a lawyer who knows how Portuguese registries treat the choice." }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "cols": [
+        "In Portugal"
+      ],
+      "nameW": 120,
+      "rows": [
+        {
+          "name": [
+            "Health care,",
+            "the SNS"
+          ],
+          "color": "good",
+          "cells": [
+            {
+              "text": [
+                "free or nearly, for",
+                "legal residents"
+              ]
+            }
+          ]
+        },
+        {
+          "name": [
+            "Private health",
+            "insurance"
+          ],
+          "color": "health",
+          "cells": [
+            {
+              "text": [
+                "buy young: many insurers",
+                "stop taking clients at 65 to 70"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Medicare Part B",
+          "color": "health",
+          "cells": [
+            {
+              "text": [
+                "pays nothing abroad; skipping",
+                "it adds 10% a year missed"
+              ]
+            }
+          ]
+        },
+        {
+          "name": [
+            "Selling the",
+            "US house"
+          ],
+          "color": "tax",
+          "cells": [
+            {
+              "text": [
+                "after the move Portugal taxes",
+                "half the gain at its rates"
+              ],
+              "tone": 0.4
+            }
+          ]
+        },
+        {
+          "name": "Heirs",
+          "color": "portugal",
+          "cells": [
+            {
+              "text": [
+                "close family free; others",
+                "10% on assets in Portugal"
+              ],
+              "tone": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Health, homes and heirs abroad",
+    "keep": [
+      "**Legal residents can register with the SNS**, where care is free or nearly so; private insurance is best bought young and kept.",
+      "**Medicare almost never pays abroad.** Skipping Part B raises its premium by 10 percent for each full year missed, for life, if you return.",
+      "**Sell the US house before residence begins.** The US exclusion can cover the gain, while after the move Portugal taxes half of it.",
+      "**A spouse, partner, children and parents inherit free of stamp duty.** Other heirs pay 10 percent on assets in Portugal."
+    ]
   }
 }

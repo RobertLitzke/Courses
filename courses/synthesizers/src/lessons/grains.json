@@ -275,5 +275,67 @@
       "text": "Gabor borrowed the mathematics directly from Werner Heisenberg's uncertainty principle in quantum mechanics. A wave's duration in time and its spread in frequency are tied together by the Fourier transform: multiply the two spreads together and the answer can never be smaller than a fixed minimum, reached when the grain is a sine wave faded in and out along a bell-shaped curve."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "x": {
+        "min": 12,
+        "max": 200,
+        "log": true,
+        "ticks": [
+          [
+            12,
+            "12 ms"
+          ],
+          [
+            30,
+            "30"
+          ],
+          [
+            100,
+            "100"
+          ],
+          [
+            200,
+            "200 ms"
+          ]
+        ],
+        "label": "grain size, on a log scale"
+      },
+      "bands": [
+        [
+          12,
+          30,
+          "texture",
+          "harmonic"
+        ],
+        [
+          30,
+          100,
+          [
+            "voice breaking",
+            "into grit"
+          ],
+          "second"
+        ],
+        [
+          100,
+          200,
+          [
+            "pieces of",
+            "the voice"
+          ],
+          "wave"
+        ]
+      ]
+    },
+    "title": "Grain size",
+    "keep": [
+      "**A grain is a piece of a sample a few hundredths of a second long**, faded in and out, with many overlapping.",
+      "**Grain size decides what you hear.** A tenth of a second or more sounds like pieces of the recording; under about 30 ms, a texture.",
+      "**The shorter a sound, the vaguer its pitch.** Grains that start regularly make a pitch of their own: eighty a second is a hum at 80 Hz.",
+      "**Grains separate pitch from speed**, so a sound can be frozen, stretched or repitched without the chipmunk effect."
+    ]
+  }
 }

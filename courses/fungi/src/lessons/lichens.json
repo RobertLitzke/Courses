@@ -75,5 +75,18 @@
     "nostoc": {"kind": "technical", "title": "Nitrogen from the air", "text": "Cyanobacteria such as *Nostoc* turn nitrogen gas into ammonia, a form living things can use. In wet old forests, lichens with cyanobacteria add a measurable amount of nitrogen to the forest floor as they fall and rot; a later lichen lesson follows this in the canopy."},
     "three": {"kind": "technical", "title": "How it was missed", "text": "The yeast cells sit in the outer skin, wrapped in the same material as the threads, and look under the microscope like part of the main fungus. Only genes, which spelled out a different fungus, gave them away. What the yeast does for the lichen, if anything, is still unknown."},
     "litmus": {"kind": "digression", "title": "Litmus", "text": "Litmus is extracted from lichens of the genus *Roccella*, which grow on sea cliffs in the Mediterranean and elsewhere. The dye was used as a purple colouring for cloth long before chemists used it to test acids."}
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "layers"
+    },
+    "title": "Inside a lichen",
+    "keep": [
+      "**A lichen is a fungus housing algae or cyanobacteria.** The fungus builds every layer; its partners make sugar from light.",
+      "**Many lichens hold a third partner**, a yeast in the skin.",
+      "**Lichens grow only while wet.** Dry, they stop at a few percent water and wake within minutes of wetting; dew before dawn is their best chance.",
+      "**Crust lichens on rock widen a millimeter or less a year**, so a crust a few centimeters across can be centuries old."
+    ]
   }
 }

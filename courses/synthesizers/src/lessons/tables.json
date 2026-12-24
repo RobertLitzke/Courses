@@ -294,5 +294,39 @@
       "text": "Early wavetable synths often jumped from one frame to the next instead of blending them, and a slow sweep could be heard as a run of little steps. Some players liked it, and later synths kept it as an option. Blending needs more arithmetic per sample, which was expensive in 1981; it costs almost nothing now."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "spectra",
+    "options": {
+      "count": 16,
+      "rows": [
+        {
+          "name": "Frame 1: sine",
+          "note": "the bottom",
+          "frame": "sine"
+        },
+        {
+          "name": "Frame 5: saw",
+          "frame": "saw"
+        },
+        {
+          "name": "Frame 6: hollow “ah”",
+          "note": "a hump",
+          "frame": "hollow “ah”"
+        },
+        {
+          "name": "Frame 8: buzz",
+          "note": "the top",
+          "frame": "buzz"
+        }
+      ]
+    },
+    "title": "A wavetable's frames",
+    "keep": [
+      "**A wavetable is a stack of single-cycle waves, the frames.** Between two frames the engine plays a blend, so a scan changes the wave smoothly.",
+      "**A frame can hold any mix of harmonics**, so a scan can go hollow or vocal where a low-pass can only take away the top.",
+      "**An envelope scanning the table gives each note a bloom of color** with no filter sweep.",
+      "**An LFO swings the place back and forth**: slowly a drift, fast a wobble."
+    ]
+  }
 }

@@ -86,5 +86,43 @@
       "title": "Alders in the way",
       "text": "A later study on the same creek argued that the two stretches differed in another way: the stream without salmon had more red alder, a tree whose root bacteria fix nitrogen from the air and which shades out young spruce. Even so, dozens of studies since have found salmon nitrogen in riverside plants, insects and songbirds."
     }
+  },
+  "plate": {
+    "draw": "web",
+    "options": {
+      "h": 290,
+      "nodes": [
+        {"id": "sea", "at": [52, 40], "box": true, "name": "Ocean", "color": "sea"},
+        {"id": "fish", "at": [196, 40], "shape": "fish", "size": 50, "color": "sea", "name": "Salmon", "r": 40},
+        {"id": "bear", "at": [296, 132], "shape": "bear", "size": 60, "color": "predator", "name": "Bears", "r": 46},
+        {"id": "soil", "at": [236, 252], "box": true, "name": "Forest soil", "color": "soil"},
+        {
+          "id": "tree",
+          "at": [56, 186],
+          "shape": "spruce",
+          "size": 70,
+          "color": "plant",
+          "name": "Sitka spruce",
+          "note": "grows about 3 times as fast",
+          "r": 40,
+          "anchor": "start",
+          "dx": -44
+        }
+      ],
+      "links": [
+        {"from": "sea", "to": "fish", "text": "years at sea", "ty": -12, "tx": 10},
+        {"from": "fish", "to": "bear"},
+        {"from": "bear", "to": "soil", "text": "carcasses", "anchor": "start", "tx": 10},
+        {"from": "soil", "to": "tree", "text": "ocean nitrogen", "ty": -12, "tx": 10},
+        {"from": "tree", "to": "fish", "as": "helps", "text": "shade, banks, logs", "anchor": "start", "tx": 8, "ty": 4}
+      ]
+    },
+    "title": "Salmon in the forest",
+    "keep": [
+      "**Salmon carry the sea uphill.** Built from ocean food, their bodies bring nitrogen and phosphorus up rivers, and bears haul them into the forest.",
+      "**Nitrogen-15 traces the sea in a tree.** Ocean food chains carry more of it, so its share in needles shows how much nitrogen came from fish.",
+      "**Spruce by a salmon stream grow about three times as fast** and get about a quarter of their nitrogen from the sea.",
+      "**The forest pays the salmon back.** Streamside trees shade the water, hold the banks and fall in to make pools and logjams."
+    ]
   }
 }

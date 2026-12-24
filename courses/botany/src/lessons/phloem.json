@@ -105,5 +105,39 @@
       "title": "Saving a girdled tree",
       "text": "Orchardists sometimes save a valuable fruit tree that voles or rabbits have girdled by **bridge grafting**: cutting several twigs from the tree and grafting their lower ends into the bark below the wound and their upper ends into the bark above it. Once the grafts take, the twigs' phloem carries sugar across the gap to the roots until the trunks' own bark grows back."
     }
+  },
+  "plate": {
+    "draw": "flow",
+    "options": {
+      "title": "Phloem: source to sink",
+      "steps": [
+        {
+          "name": "A source loads sugar",
+          "note": "a mature leaf, or a sprouting tuber or bulb",
+          "color": "sugar"
+        },
+        {
+          "name": "Water follows by osmosis",
+          "note": "and pressure builds in the sieve tubes",
+          "color": "water"
+        },
+        {
+          "name": "Sap flows under pressure",
+          "note": "through living sieve tubes in the bark, about a meter an hour",
+          "color": "sugar"
+        },
+        {
+          "name": "A sink unloads sugar",
+          "note": "roots, shoot tips, fruit and young leaves",
+          "color": "sugar"
+        }
+      ]
+    },
+    "title": "Phloem",
+    "keep": [
+      "**Xylem carries water up in the wood; phloem carries sugar in the bark**, through living sieve tubes kept alive by companion cells.",
+      "**Phloem flows from source to sink**, so its direction changes with the season and the plant part.",
+      "**A ring cut through the bark all round kills a tree** by starving its roots; the leaves die only after the roots fail. A partial ring doesn't kill."
+    ]
   }
 }

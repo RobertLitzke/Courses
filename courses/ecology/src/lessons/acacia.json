@@ -100,5 +100,28 @@
       "title": "Mycorrhizae and root nodules",
       "text": "The partnership between plant roots and soil fungi is a **mycorrhiza** (from the Greek for \"fungus-root\"), and more than four fifths of land plant species form one. The bacteria inside the root nodules of peas, beans and clover are **rhizobia**."
     }
+  },
+  "plate": {
+    "draw": "web",
+    "options": {
+      "h": 270,
+      "nodes": [
+        {"id": "tree", "at": [80, 120], "shape": "bush", "size": 84, "color": "plant", "name": "Bullhorn acacia", "r": 46},
+        {"id": "ants", "at": [286, 58], "shape": "ant", "size": 56, "color": "predator", "name": "Guard ants", "r": 34},
+        {"id": "cheat", "at": [286, 196], "shape": "ant", "size": 56, "color": "soft", "name": "Cheater ants", "note": "do no guarding", "r": 34}
+      ],
+      "links": [
+        {"from": "tree", "to": "ants", "as": "gives", "bend": -9, "text": "nectar, food bodies,\nhollow thorns", "ty": -30, "tx": -10},
+        {"from": "ants", "to": "tree", "as": "helps", "bend": -9, "text": "drive off insects,\nvines and browsers", "ty": 26, "tx": 10},
+        {"from": "tree", "to": "cheat", "as": "gives", "text": "the same pay", "ty": 22, "tx": -14}
+      ]
+    },
+    "title": "Mutualism: the ant acacia",
+    "keep": [
+      "**A mutualism is a trade.** Each partner pays a price and gets more back; the acacia pays its ants in nectar, food bodies and hollow thorns, and the ants guard it.",
+      "**A trade has a best price.** Paying too little buys no help, and paying too much costs more than the help saves.",
+      "**Cheaters take the pay and do no work.** Common enough, they can make the bargain stop paying.",
+      "**Many partners punish cheats.** Yuccas drop flowers loaded with too many yucca moth eggs."
+    ]
   }
 }

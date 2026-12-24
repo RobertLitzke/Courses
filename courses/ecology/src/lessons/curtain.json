@@ -108,5 +108,24 @@
       "title": "Sprengel before Liebig",
       "text": "The German botanist Carl Sprengel published the law of the minimum in 1828, twelve years before Liebig. Liebig gave it a wider readership and for a long time got the credit alone; historians now often call it the Sprengel-Liebig law."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "rows": [
+        {"name": "Lakes: phosphorus", "note": "it has no gas, and comes only slowly from rock", "color": "water"},
+        {"name": "Coastal seas: nitrogen", "note": "farm fertilizer feeds the Gulf of Mexico dead zone", "color": "sea"},
+        {"name": "Open ocean far from land: iron", "note": "it arrives as dust blown off the continents", "color": "rock"},
+        {"name": "Old tropical soils: phosphorus", "note": "long since washed out of them", "color": "soil"},
+        {"name": "Garden: nitrogen, phosphorus, potassium", "note": "the three numbers on a bag of fertilizer", "color": "plant"}
+      ]
+    },
+    "title": "The nutrient that runs short",
+    "keep": [
+      "**Growth stops at the nutrient that runs shortest.** Adding more of anything else does nothing.",
+      "**Lakes usually run short of phosphorus.** Carbon dioxide dissolves in from the air and blue-green algae fix nitrogen, but phosphorus has no gas.",
+      "**Cutting nitrogen alone does not clear a green lake.** Nitrogen-fixing blue-green algae take over; cutting phosphorus does.",
+      "**A bloom can strip a lake's deep water of oxygen.** Warm water floats on cold all summer, and bacteria rotting the sinking algae use up the oxygen below."
+    ]
   }
 }

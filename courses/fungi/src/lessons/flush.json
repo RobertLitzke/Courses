@@ -66,5 +66,89 @@
       "title": "Antifreeze in the velvet shank",
       "text": "The velvet shank (*Flammulina velutipes*) makes glycerol and ice-binding proteins that keep sharp ice crystals from puncturing its cells. A cap can freeze solid on a January night, thaw the next afternoon, and carry on dropping spores."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "title": "The autumn flush",
+    "options": {
+      "bars": [
+        {
+          "name": "Dry forest floor",
+          "from": 0,
+          "value": 88,
+          "color": "soil"
+        },
+        {
+          "name": "Pins form",
+          "from": 92,
+          "value": 104,
+          "tag": "1 to 2 weeks",
+          "color": "hypha"
+        },
+        {
+          "name": "The flush",
+          "from": 102,
+          "value": 150,
+          "tag": "",
+          "color": "cap"
+        }
+      ],
+      "min": 0,
+      "max": 184,
+      "marks": [
+        [
+          0,
+          "Jul"
+        ],
+        [
+          31,
+          "Aug"
+        ],
+        [
+          62,
+          "Sep"
+        ],
+        [
+          92,
+          "Oct"
+        ],
+        [
+          123,
+          "Nov"
+        ],
+        [
+          153,
+          "Dec"
+        ],
+        [
+          184,
+          ""
+        ]
+      ],
+      "lines": [
+        {
+          "at": 92,
+          "label": "first soaking rain",
+          "color": "water",
+          "level": 0,
+          "anchor": "end"
+        },
+        {
+          "at": 150,
+          "label": "hard frost",
+          "color": "ink",
+          "level": 0,
+          "anchor": "start"
+        }
+      ],
+      "foot": "A typical year west of the Cascades.",
+      "label": "A Northwest autumn: dry soil all summer, the first soaking rain, pins for one to two weeks, then the flush until a hard frost"
+    },
+    "keep": [
+      "**Mushrooms come up one to two weeks after the soil is soaked through.** A light shower that dries in a day does nothing.",
+      "**A mushroom is about nine-tenths water.** It swells from a pin the size of a grain of rice to full size in a day or two.",
+      "**A hard frost ends the flush in a night**, so a late first rain means a short season.",
+      "**Many autumn mushrooms are root fungi**, fruiting while their trees have sugar to spare."
+    ]
   }
 }

@@ -88,5 +88,18 @@
       "title": "Who ordered that?",
       "text": "Carl Anderson and his student Seth Neddermeyer found the muon in 1936 in cloud-chamber photographs taken on Pike's Peak in Colorado. Its tracks curved less in a magnet's grip than an electron's, so it was heavier, about two hundred times as heavy, yet in every other way it behaved just like an electron. Nobody had asked for a fat electron. When the physicist Isidor Isaac Rabi heard the news over lunch at a Chinese restaurant, he summed up the baffled mood of the profession: “Who ordered that?”"
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "light-cone"
+    },
+    "title": "Light's speed and moving clocks",
+    "keep": [
+      "**Everyone measures the same speed of light.**",
+      "**A clock moving past you ticks slower, as you measure it**: at half rate at 87% of light's speed. Your own watch always ticks normally.",
+      "**Nothing travels faster than light.** Your light cone holds everything you can affect and everything that can affect you.",
+      "**Muons show it.** They live 2.2 millionths of a second, about 660 m at light's speed, yet cross 15 km of air."
+    ]
   }
 }

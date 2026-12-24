@@ -94,5 +94,17 @@
       "title": "Ingenhousz catches up",
       "text": "In 1779 Ingenhousz still thought plants got their substance from the soil. After reading Senebier and Lavoisier he came round, and in his 1796 book *An Essay on the Food of Plants and the Renovation of Soils* he stated clearly that green plants in sunlight split carbonic acid (carbon dioxide), keeping the carbon as nourishment and throwing off the oxygen."
     }
+  },
+  "plate": {
+    "draw": "curves",
+    "options": {
+      "model": "light"
+    },
+    "title": "Sun leaves and shade leaves",
+    "keep": [
+      "**Plants respire all the time but photosynthesize only in light.** In the dark a plant uses up oxygen like an animal; only lit green parts give it off.",
+      "**A leaf gains only above its compensation point**, the light at which photosynthesis just balances respiration.",
+      "**Sun leaves make more in bright light but cost more to run**; shade leaves break even in dimmer light, so only they pay their way on a forest floor."
+    ]
   }
 }

@@ -82,5 +82,18 @@
       "title": "Ionised gas",
       "text": "In an ordinary gas, each atom's negatively charged electrons are bound to its positively charged nucleus. Above a few thousand degrees, collisions knock the electrons loose, leaving an ionised gas (or plasma) in which free electrons scatter light the way water droplets scatter light in fog."
     }
+  },
+  "plate": {
+    "draw": "diagram",
+    "options": {
+      "diagram": "olbers"
+    },
+    "title": "The dark night and the afterglow",
+    "keep": [
+      "**A dark night means a finite past.** In an endless, ageless universe every line of sight would end on a star; light has had only 13.8 billion years to reach us.",
+      "**The afterglow is light set free 380,000 years after the start**, when the gas had cooled to about 3,000 K.",
+      "**Stretched about 1,100 times, it is now microwaves at 2.725 K**, with the curve of a glowing body.",
+      "**Its ripples, one part in 100,000, are the seeds of galaxies.**"
+    ]
   }
 }

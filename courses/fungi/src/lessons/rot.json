@@ -78,5 +78,35 @@
     "fenton": {"kind": "technical", "title": "Iron chemistry", "text": "Iron and hydrogen peroxide react to make the hydroxyl radical, one of the most reactive molecules known. The reaction was found by Henry Fenton in 1894 and bears his name. Brown rot fungi seem to make it a little way from their hyphae, so that it does not damage the fungus itself."},
     "clock": {"kind": "technical", "title": "A molecular clock", "text": "Genes pick up changes over time. If the rate is roughly known, the number of differences between two gene versions gives the time since they split. The rate is checked against fossils of known age, and the dates carry wide error bars: tens of millions of years either way."},
     "since": {"kind": "digression", "title": "Where wood still piles up", "text": "On dry ground today, most of the carbon in small fallen wood returns to the air within decades, though big logs can take a century or more. Only in waterlogged places, such as peat bogs, does dead plant matter still pile up for thousands of years, which is why peatlands, on a few per cent of the land, hold a large share of the world's soil carbon."}
+  },
+  "plate": {
+    "draw": "tiles",
+    "title": "White rot and brown rot",
+    "options": {
+      "tiles": [
+        {
+          "icon": "white-rot",
+          "name": "White rot",
+          "lines": [
+            "pale, soft and stringy",
+            "eats all three parts"
+          ]
+        },
+        {
+          "icon": "brown-rot",
+          "name": "Brown rot",
+          "lines": [
+            "brown cubes that crumble",
+            "leaves the lignin"
+          ]
+        }
+      ]
+    },
+    "keep": [
+      "**Wood is about half cellulose**, a quarter hemicellulose and a quarter to a third lignin, a glue with no repeating link for an enzyme to fit.",
+      "**White rot leaves wood pale and stringy.** It breaks lignin too, with peroxidases that make reactive molecules; turkey tail and oyster mushroom are white rots.",
+      "**Brown rot cracks wood into brown cubes.** It takes the sugars and leaves the lignin, is commonest on conifers, and includes the dry rot of damp houses.",
+      "**Brown rot remains last in soil for centuries**, darkening it and holding water like a sponge."
+    ]
   }
 }

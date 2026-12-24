@@ -80,5 +80,62 @@
       "title": "Basidia and sterigmata",
       "text": "The club-shaped cell on the gill is a **basidium** (plural *basidia*), usually bearing four spores, each on a narrow prong called a **sterigma**. Mushrooms, boletes, puffballs and bracket fungi all belong to the **Basidiomycota**, the great group of fungi named after this cell."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "title": "How fast spores fall",
+    "options": {
+      "x": {
+        "from": 0,
+        "to": 20,
+        "marks": [
+          0,
+          5,
+          10,
+          15,
+          [
+            20,
+            "20 µm"
+          ]
+        ],
+        "name": "spore width"
+      },
+      "y": {
+        "from": 0,
+        "to": 14,
+        "marks": [
+          0,
+          4,
+          8,
+          12
+        ],
+        "name": "falls, mm a second"
+      },
+      "series": [
+        {
+          "fn": "fall",
+          "color": "spore"
+        }
+      ],
+      "marks": [
+        {
+          "at": [
+            10,
+            3.3
+          ],
+          "label": "10 µm",
+          "note": "about 3 mm a second",
+          "below": true
+        }
+      ],
+      "foot": "Still air. Most spores are 3 to 20 µm across.",
+      "label": "Fall speed of a spore in still air against its width: it rises with the square of the width"
+    },
+    "keep": [
+      "**Most spores are 3 to 20 µm across**, too small to see one at a time; a spore print shows their color in a mass.",
+      "**Fall speed goes with the square of width.** A 10 µm spore falls about 3 mm a second, and one half as wide falls four times slower.",
+      "**Gills hang straight down.** Each spore is shot only about a tenth of a millimeter into the gap between gills, then falls straight out under the cap.",
+      "**Most spores land within a few meters**; the few lifted above the canopy can travel hundreds or thousands of kilometers."
+    ]
   }
 }

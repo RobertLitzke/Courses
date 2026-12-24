@@ -82,5 +82,26 @@
       "title": "Camas",
       "text": "Camas bulbs, slow-roasted in pits for a day or more, were a staple food for the peoples of the inland Northwest, and camas meadows were tended and harvested for generations. Lewis and Clark's party, starving after crossing the Bitterroot Mountains in 1805, was fed camas by the Nez Perce."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "x": {"from": 0.1, "to": 10000, "log": true, "marks": [[0.1, "0.1"], [10, "10"], [1000, "1,000"]], "name": "remnant, hectares, ratio scale"},
+      "y": {"from": 0, "to": 220, "marks": [0, 100, 200], "name": "kinds of prairie plant and animal"},
+      "series": [{"src": "prairie", "when": "before", "as": "dash", "color": "soft"}, {"src": "prairie", "as": "ridge", "color": "plant"}],
+      "marks": [
+        {"at": [0.12, 128], "text": "held in the unbroken prairie"},
+        {"at": [0.12, 40], "text": "can keep as an island", "color": "plant"},
+        {"at": [9000, 8], "dy": -4, "text": "a model", "anchor": "end"}
+      ]
+    },
+    "title": "Prairie remnants",
+    "keep": [
+      "**The richest prairie soil was plowed first.** Wind-blown loess made the Palouse rich farmland, and far less than one percent of its prairie is left.",
+      "**Remnants survive where plows cannot go**: butte tops, rocky knobs, field corners, old railway lines and pioneer cemeteries.",
+      "**A small remnant has paid most of its extinction debt.** A large one is still losing species.",
+      "**Remnants hold seed and genes** that could restore a field taken out of farming."
+    ]
   }
 }

@@ -80,5 +80,40 @@
       "title": "The Crabtree effect",
       "text": "Fermenting sugar even when oxygen is plentiful is called the Crabtree effect, after the English biochemist Herbert Grace Crabtree, who described a similar habit in tumour cells in 1929."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "title": "Fermenting and burning sugar",
+    "options": {
+      "bars": [
+        {
+          "name": "Fermenting, no oxygen needed",
+          "value": 2,
+          "tag": "2, leaves alcohol",
+          "color": "food"
+        },
+        {
+          "name": "Respiring, with oxygen",
+          "value": 30,
+          "tag": "about 30",
+          "color": "food"
+        }
+      ],
+      "max": 32,
+      "marks": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "unit": "ATP from one sugar molecule",
+      "label": "Usable energy from one sugar molecule: about 2 ATP fermenting, about 30 respiring"
+    },
+    "keep": [
+      "**Respiration yields about fifteen times as much energy per sugar** as fermentation: about 30 ATP against 2.",
+      "**Baker's yeast ferments even with oxygen** when sugar is plentiful. It takes sugar in faster, and the alcohol poisons most bacteria and many other fungi.",
+      "**Yeast burns its alcohol later.** Once the sugar is gone, a yeast with oxygen switches over and gets back much of the energy it skipped.",
+      "**Yeast grows by budding.** Each bud leaves a scar, and a cell buds only twenty or thirty times."
+    ]
   }
 }

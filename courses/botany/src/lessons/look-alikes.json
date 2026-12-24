@@ -17,7 +17,7 @@
       "title": "Telling them apart",
       "blocks": [
         {"type": "diagram", "id": "alike", "caption": "Camas and death camas, and three plants of the carrot family. Drawn simply."},
-        {"type": "text", "text": "Queen Anne's lace has a hairy stem, finely cut leaves, a smell of carrot, and often a single dark purple floret (one tiny flower) in the middle of the white umbrella. Poison hemlock's stem is smooth, often taller than a person, and blotched with purple; botanists describe its smell as musty, like mice. Its sap can be absorbed through skin or a cut, and children have been poisoned using its hollow stems as whistles or peashooters. Water hemlock grows with its feet in water, along ditches, marshes and stream banks. Botanists who have cut one open describe a swollen stem base divided into a row of hollow chambers, oozing a yellowish, poisonous liquid; that is a fact for a field guide, not a test to try. All three vary, and young plants without flowers are much harder to tell apart than the drawings suggest."},
+        {"type": "text", "text": "Queen Anne's lace has a hairy stem, finely cut leaves, a smell of carrot, and often a single dark purple floret (one tiny flower) in the middle of the white umbrella. Poison hemlock's stem is smooth, often taller than a person, and blotched with purple; botanists describe its smell as musty, like mice. Its sap can be absorbed through skin or a cut, and children have been poisoned using its hollow stems as whistles or peashooters. Water hemlock grows with its feet in water, along ditches, marshes and stream banks. Botanists who have cut one open describe a swollen stem base divided into a row of hollow chambers, oozing a yellowish, poisonous liquid; that is a fact for a field guide, not a test to try. All three vary, and young plants without flowers are much harder to tell apart than the drawings suggest."},
         {"type": "diagram", "id": "photo", "caption": "The smooth stem of poison hemlock, blotched with purple.", "options": {"photo": "poison-hemlock-stem", "aspect": 0.75}}
       ]
     },
@@ -78,5 +78,49 @@
       "title": "Keeping death camas out of the harvest",
       "text": "Coast Salish and other Northwest harvesters did not wait until digging time to tell the bulbs apart. Families visited their meadows in spring while the plants were in flower, pulling up the cream-flowered death camas or marking the blue camas, and dug the bulbs later once the seed pods had ripened."
     }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "title": "Telling them apart",
+      "labelWidth": 118,
+      "rowColors": [
+        "",
+        "bad",
+        "bad",
+        "",
+        "bad"
+      ],
+      "rows": [
+        [
+          "Queen Anne's lace",
+          "hairy stem, carrot smell, often one dark purple floret in the middle"
+        ],
+        [
+          "Poison hemlock",
+          "deadly: smooth stem, often blotched purple, musty smell"
+        ],
+        [
+          "Water hemlock",
+          "deadly: grows in water; swollen stem base in hollow chambers"
+        ],
+        [
+          "Common camas",
+          "blue to violet stars a few centimeters across"
+        ],
+        [
+          "Death camas",
+          "deadly: a dense spike of small cream flowers"
+        ]
+      ],
+      "foot": "Every feature varies, and out of flower the camases look the same."
+    },
+    "title": "Deadly look-alikes",
+    "keep": [
+      "**Never eat a wild plant you are not certain of**, and with these plants, look and don't touch.",
+      "**Queen Anne's lace has a hairy stem and smells of carrot**; poison hemlock's stem is smooth and often blotched purple, and it smells musty.",
+      "**Water hemlock grows with its feet in water**, along ditches, marshes and stream banks, and a little of its root can kill.",
+      "**Camas has blue stars; death camas has a spike of cream flowers.** Out of flower their leaves and bulbs look nearly the same."
+    ]
   }
 }

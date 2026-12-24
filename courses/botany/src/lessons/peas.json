@@ -106,5 +106,19 @@
       "title": "Haber and Bosch",
       "text": "Fritz Haber showed in 1909 that nitrogen from the air and hydrogen (usually taken from natural gas) will combine over an iron catalyst at around 450 °C and 200 atmospheres of pressure. Carl Bosch scaled the process up into vast steel reactors at BASF by 1913."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "barrel",
+      "pad": 22
+    },
+    "title": "What plants take from the soil",
+    "keep": [
+      "**Growth is set by the scarcest necessity**, the law of the minimum.",
+      "**Fertilizer isn't food.** Minerals are building parts, a few percent of dry weight, with no energy in them; a plant's food is the sugar it makes.",
+      "**Legumes get nitrogen from the air** through *Rhizobium* bacteria in their root nodules; a working nodule is pink inside.",
+      "**Shortages of N, P, K and Mg show on old leaves first**; shortages of Fe and Ca show on the youngest growth."
+    ]
   }
 }

@@ -189,5 +189,39 @@
       "title": "Heartwood",
       "text": "As a tree grows, the oldest sapwood in the middle of the trunk dies and becomes **heartwood**. It no longer carries water, and in trees such as oak, yew, cedar and Douglas-fir the tree packs it with tannins, oils or resins that poison or slow down wood-rotting fungi."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "title": "The fungi of a fallen log",
+    "options": {
+      "steps": [
+        {
+          "name": "Latent fungi wake",
+          "note": "already in the living sapwood, they take the easy sugars",
+          "color": "hypha"
+        },
+        {
+          "name": "Wood-rotters move in",
+          "note": "from spores; each holds a territory walled by dark lines",
+          "color": "cap"
+        },
+        {
+          "name": "Stronger fungi take over",
+          "note": "some arrive from the soil along cords",
+          "color": "cap"
+        },
+        {
+          "name": "Soil fungi and roots",
+          "note": "the soft, wet wood becomes a nurse log for seedlings",
+          "color": "leaf"
+        }
+      ]
+    },
+    "keep": [
+      "**A log rots in succession**, each group of fungi changing the wood for the next, over decades to centuries.",
+      "**Dark lines in rotting wood are walls** where two fungi met and fought. No fungus wins every fight.",
+      "**Rot needs water and air together.** A log held off the ground stays dry and rots far more slowly, and waterlogged wood barely rots.",
+      "**Decay times vary with wood and place.** An oak in a damp English wood is mostly gone in about fifty years; a Douglas-fir log in Oregon can take two or three centuries."
+    ]
   }
 }

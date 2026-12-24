@@ -93,5 +93,18 @@
       "title": "Type Ia supernovae and standard candles",
       "text": "Astronomers call an exploding white dwarf a **Type Ia supernova**, to distinguish it from the core-collapse supernovae of massive stars. Any object whose true brightness is known, so that its apparent brightness reveals its distance, is called a **standard candle**."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "dwarf"
+    },
+    "title": "White dwarfs",
+    "keep": [
+      "**A white dwarf is a star's leftover core**: about a Sun's mass in the size of the Earth, with no fusion, cooling slowly forever.",
+      "**Crowded electrons hold it up.** No two electrons can share a state, so squeezed electrons move fast and push back, hot or cold.",
+      "**A heavier white dwarf is smaller**, since more mass squeezes its electrons harder.",
+      "**No white dwarf weighs more than about 1.4 Suns**, the Chandrasekhar limit, where electrons near light's speed cannot push any harder."
+    ]
   }
 }

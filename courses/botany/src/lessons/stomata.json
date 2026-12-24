@@ -110,5 +110,18 @@
       "title": "Phenotypic plasticity",
       "text": "Biologists call this **phenotypic plasticity**: the ability of one genotype (one set of genes) to produce different body forms depending on the conditions it grows up in. The capacity to adjust is itself inherited and shaped by evolution, even though the individual adjustments are not passed on."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "woodward"
+    },
+    "title": "Stomata",
+    "keep": [
+      "**A stoma is a pore between two guard cells**: carbon dioxide comes in and water vapor goes out through it.",
+      "**A leaf loses hundreds of water molecules for each carbon dioxide it gains**, about 140 to 1 on a mild day and more in dry air.",
+      "**Light opens stomata**; darkness, dry air, dry soil and high carbon dioxide close them.",
+      "**Leaves grow fewer pores when carbon dioxide is higher**, a change within one plant's life, not evolution."
+    ]
   }
 }

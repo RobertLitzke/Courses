@@ -39,8 +39,7 @@
       "title": "Washington's apples",
       "blocks": [
         {"type": "text", "text": "Washington grows most of the fresh apples sold in the United States, in irrigated valleys east of the Cascades around Wenatchee, Yakima and the Okanogan, where dry sunny summers mean few fungal diseases and cold nights colour the fruit. For most of the twentieth century its main apple was Red Delicious. It has since given way to newer varieties, including Cosmic Crisp, bred at Washington State University from a 1997 cross of Enterprise and Honeycrisp: one of thousands of seedlings tested, and the rare good one, now grafted onto millions of trees."},
-        {"type": "text", "text": "The wild ancestor of the apple, *Malus sieversii*, still grows in the forests of the Tian Shan mountains in Kazakhstan, where, like trees grown from seed in any orchard, each tree's apples are different.[^kazakhstan] Look at an apple tree in winter for the graft union, a bulge in the trunk just above the ground where scion meets rootstock."}
-,
+        {"type": "text", "text": "The wild ancestor of the apple, *Malus sieversii*, still grows in the forests of the Tian Shan mountains in Kazakhstan, where, like trees grown from seed in any orchard, each tree's apples are different.[^kazakhstan] Look at an apple tree in winter for the graft union, a bulge in the trunk just above the ground where scion meets rootstock."},
         {"type": "diagram", "id": "photo", "caption": "A wild apple, *Malus sieversii*, picked in the Tarbagatai mountains of Kazakhstan.", "options": {"photo": "wild-apple", "aspect": 1.35}}
       ]
     },
@@ -91,5 +90,37 @@
       "title": "The city of the apple",
       "text": "Kazakhstan's largest city, at the foot of the Tian Shan, was called Alma-Ata in Soviet times, meaning 'Father of Apples', and is now Almaty, 'rich in apples'. The Russian botanist Nikolai Vavilov visited the wild apple forests around the city in 1929 and argued that the domesticated apple had originated there, a view later confirmed by DNA comparisons."
     }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "title": "Seedling or graft",
+      "labelWidth": 80,
+      "rows": [
+        [
+          "From seed",
+          "each seed a new mix; most give small, sour fruit"
+        ],
+        [
+          "Grafted",
+          "a scion on a rootstock, an exact copy of its tree"
+        ],
+        [
+          "Joined by",
+          "cambium meeting cambium, making new xylem and phloem"
+        ],
+        [
+          "On M9",
+          "the tree stays 2 to 3 m and fruits in its second or third year"
+        ]
+      ]
+    },
+    "title": "Grafting apples",
+    "keep": [
+      "**Apples don't come true from seed**; they can't fertilize themselves, so every seed is a fresh mix.",
+      "**A graft copies a tree exactly**: every Red Delicious grows from grafts of one tree.",
+      "**A graft takes only where cambium meets cambium**, the one layer of a woody stem still dividing.",
+      "**The rootstock sets the tree's size**; the graft union shows as a bulge just above the ground."
+    ]
   }
 }

@@ -224,5 +224,18 @@
       "title": "How university endowments spend",
       "text": "University endowments face the same problem without a finish line: they want to pay for scholarships and professors forever without letting a crash shut down a department. Most solve it by spending a percentage, usually 4.5 to 5 percent, not of this year's balance alone, but of the average balance over the past three to five years. Yale goes further and weights this year's payout 80 percent on last year's spending (raised for inflation) and only 20 percent on the endowment's value."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "rules-table"
+    },
+    "title": "Flexible spending rules",
+    "keep": [
+      "**A percent of the balance never runs out, but its income can collapse.** For a 1966 retiree it fell from $40,000 to about $15,000.",
+      "**Guardrails start near 5 percent and cut or raise spending by 10 percent** when it passes 6 percent or falls below 4 percent of the balance.",
+      "**A floor is a fixed withdrawal in disguise.** Once the balance falls far enough, it stops bending.",
+      "**Pay for essentials from a floor that doesn't depend on markets**: Social Security, a TIPS ladder or an annuity."
+    ]
   }
 }

@@ -214,5 +214,114 @@
       "title": "Taxable before non-taxable",
       "text": "Within a single conversion, any taxable part comes out before any non-taxable part (such as after-tax traditional IRA contributions converted in a backdoor Roth). Only the taxable part faces the five-year penalty clock; the non-taxable part was already taxed and can be withdrawn penalty-free right away, once any earlier conversions and the taxable part of the same conversion are out of the way."
     }
+  },
+  "plate": {
+    "draw": "spans",
+    "options": {
+      "title": "A conversion ladder after stopping work",
+      "from": 0,
+      "to": 10,
+      "ticks": [
+        0,
+        5,
+        10
+      ],
+      "tickWords": {
+        "0": "stop work",
+        "5": "year 5",
+        "10": "year 10"
+      },
+      "rowH": 36,
+      "unit": "years after stopping work",
+      "marks": [
+        {
+          "at": 5,
+          "color": "roth"
+        }
+      ],
+      "rows": [
+        {
+          "name": "Live on taxable money and Roth contributions",
+          "spans": [
+            {
+              "from": 0,
+              "to": 5,
+              "color": "taxable"
+            }
+          ]
+        },
+        {
+          "name": "Year 1's conversion waits five years",
+          "spans": [
+            {
+              "from": 0,
+              "to": 5,
+              "color": "roth",
+              "dash": true
+            },
+            {
+              "from": 5,
+              "to": 6,
+              "color": "roth"
+            }
+          ]
+        },
+        {
+          "name": "Year 2's conversion",
+          "spans": [
+            {
+              "from": 1,
+              "to": 6,
+              "color": "roth",
+              "dash": true
+            },
+            {
+              "from": 6,
+              "to": 7,
+              "color": "roth"
+            }
+          ]
+        },
+        {
+          "name": "Year 3's conversion",
+          "spans": [
+            {
+              "from": 2,
+              "to": 7,
+              "color": "roth",
+              "dash": true
+            },
+            {
+              "from": 7,
+              "to": 8,
+              "color": "roth"
+            }
+          ]
+        },
+        {
+          "name": "and so on, one rung a year to 59½",
+          "spans": [
+            {
+              "from": 3,
+              "to": 8,
+              "color": "roth",
+              "dash": true
+            },
+            {
+              "from": 8,
+              "to": 10,
+              "color": "roth"
+            }
+          ]
+        }
+      ]
+    },
+    "title": "The conversion ladder",
+    "keep": [
+      "**Before 59½, withdrawals pay a 10 percent penalty** on top of income tax, except through the rule of 55, a 457(b) plan or 72(t) payments.",
+      "**Roth contributions come out first**, at any age, with no tax or penalty.",
+      "**Each conversion ripens five years after 1 January of its year**, so yearly conversions form a ladder to 59½.",
+      "**The first five years need about five years of spending from outside the pre-tax accounts**: a taxable account, Roth contributions, cash or part-time pay."
+    ]
   }
 }

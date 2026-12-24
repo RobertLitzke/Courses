@@ -72,5 +72,91 @@
   "footnotes": {
     "monthly": { "kind": "technical", "title": "Monthly income", "text": "Apple Health checks current monthly income at application and when circumstances change, and the marketplace credit uses the year's total. Someone whose income rises above the line after a mid-year sale, and reports it, is moved to the marketplace from the next month, without repaying the months already covered." },
     "recovery": { "kind": "technical", "title": "What Washington recovers", "text": "Since 2014 the state recovers only long-term services and supports received at 55 or older: nursing facility care, home and community-based services, and related hospital and prescription costs. Recovery waits until the death of a surviving spouse, and a home can be protected in some cases of hardship." }
+  },
+  "plate": {
+    "draw": "spans",
+    "options": {
+      "title": "Health cover before 65 in Washington, by income",
+      "from": 0,
+      "to": 450,
+      "ticks": [
+        0,
+        138,
+        250,
+        400
+      ],
+      "tickWords": {
+        "0": "0",
+        "138": "138%",
+        "250": "250%",
+        "400": "400%"
+      },
+      "rowH": 38,
+      "unit": "income as a share of the poverty line",
+      "marks": [
+        {
+          "at": 138,
+          "color": "good"
+        },
+        {
+          "at": 400,
+          "color": "bad"
+        }
+      ],
+      "rows": [
+        {
+          "name": "Apple Health",
+          "spans": [
+            {
+              "from": 0,
+              "to": 138,
+              "color": "good"
+            }
+          ]
+        },
+        {
+          "name": "Cascade Care Savings",
+          "nameAt": 145,
+          "spans": [
+            {
+              "from": 138,
+              "to": 250,
+              "color": "health",
+              "tone": 0.55
+            }
+          ]
+        },
+        {
+          "name": "The federal premium credit",
+          "nameAt": 145,
+          "spans": [
+            {
+              "from": 138,
+              "to": 400,
+              "color": "health"
+            }
+          ]
+        },
+        {
+          "name": "Full price",
+          "nameAt": 450,
+          "anchor": "end",
+          "spans": [
+            {
+              "from": 400,
+              "to": 450,
+              "color": "bad"
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Three doors before 65",
+    "keep": [
+      "**Below 138 percent of the poverty line, Apple Health has no premium and no asset test before 65**: about $29,000 of MAGI for a couple.",
+      "**Apple Health years leave no room to convert.** Spend basis, Roth contributions or cash; conversions, dividends and gains all count.",
+      "**Estate recovery is limited to long-term care.** Ordinary medical cover before 65 isn't reclaimed from the estate.",
+      "**Cascade Care Savings ends at 250 percent**, about $53,000 for a couple, and the federal credit still ends at 400 percent, about $84,600."
+    ]
   }
 }

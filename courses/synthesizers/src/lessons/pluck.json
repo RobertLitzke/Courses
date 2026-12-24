@@ -295,5 +295,45 @@
       "text": "Yamaha built the VL1 around Julius Smith's waveguide research at Stanford and shipped it with a mouthpiece controller that strapped to the player's head. Blowing harder didn't simply turn up the volume: it pushed the modelled reed harder against the air column, so the tone brightened, squeaked or overblew into a higher register as a real wind instrument does."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "chain",
+    "options": {
+      "rows": [
+        {
+          "name": "Karplus and Strong's string",
+          "boxes": [
+            {
+              "name": "Noise",
+              "note": "a burst",
+              "color": "wave"
+            },
+            {
+              "name": "Delay line",
+              "note": "one period",
+              "color": "time"
+            },
+            {
+              "name": "Average",
+              "note": "darkens",
+              "color": "filter"
+            }
+          ],
+          "loop": {
+            "from": 2,
+            "to": 1,
+            "label": "fed back: one trip each period",
+            "color": "time"
+          }
+        }
+      ]
+    },
+    "title": "A plucked string model",
+    "keep": [
+      "**Physical modeling simulates the thing that makes a sound** instead of shaping a wave.",
+      "**Noise fed back through a delay line one period long becomes a note** at that pitch.",
+      "**Averaging on each trip takes off the top**, so the note darkens as it fades; low notes, with longer trips, ring longer.",
+      "**A modal model strikes a set of sharp resonant filters, one per mode.** Metal's modes are spread far apart and ring long; wood's die quickly."
+    ]
+  }
 }

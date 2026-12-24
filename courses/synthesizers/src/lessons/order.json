@@ -365,5 +365,88 @@
       "text": "In 1961 Peter Franken and his team at the University of Michigan fired a deep red ruby laser through a quartz crystal. The electric field was strong enough to drive the crystal non-linearly, and ultraviolet light at twice the frequency came out the far side. When *Physical Review Letters* printed their photograph of the spectrum, an editor mistook the faint ultraviolet spot for a speck of dust on the plate and erased it."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "chain",
+    "options": {
+      "rows": [
+        {
+          "name": "Drive first",
+          "note": "thick but tidy",
+          "boxes": [
+            {
+              "name": "Osc",
+              "color": "wave"
+            },
+            {
+              "name": "Drive",
+              "color": "grit",
+              "mark": true
+            },
+            {
+              "name": "Filter",
+              "color": "filter"
+            },
+            {
+              "name": "Echo",
+              "color": "time"
+            }
+          ]
+        },
+        {
+          "name": "Drive in the middle",
+          "note": "can't go truly dark",
+          "boxes": [
+            {
+              "name": "Osc",
+              "color": "wave"
+            },
+            {
+              "name": "Filter",
+              "color": "filter"
+            },
+            {
+              "name": "Drive",
+              "color": "grit",
+              "mark": true
+            },
+            {
+              "name": "Echo",
+              "color": "time"
+            }
+          ]
+        },
+        {
+          "name": "Drive last",
+          "note": "clips the echoes too",
+          "boxes": [
+            {
+              "name": "Osc",
+              "color": "wave"
+            },
+            {
+              "name": "Filter",
+              "color": "filter"
+            },
+            {
+              "name": "Echo",
+              "color": "time"
+            },
+            {
+              "name": "Drive",
+              "color": "grit",
+              "mark": true
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Where the drive sits",
+    "keep": [
+      "**Linear parts can go in any order.** Filters, echoes and volume only scale, delay and add copies of the input, so while no knob moves they can be swapped.",
+      "**Clipping is non-linear, so its place matters.** Double the input to a drive and the output does not double; it hits the ceiling.",
+      "**Drive before the filter sounds thick but tidy.** After it, the clipping puts back what the filter removed, and the cutoff can no longer make it truly dark.",
+      "**Drive after the echo clips the echoes too**, smearing them up to the level of the note."
+    ]
+  }
 }

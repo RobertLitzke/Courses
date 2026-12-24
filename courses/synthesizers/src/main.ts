@@ -18,6 +18,7 @@ import { practiceView, roundView } from './game/views/round';
 import { settingsView } from './game/views/settings';
 import { BRANCHES, LESSONS } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import type { CourseRelease } from 'didactics/release';
 import course from '../course.json';
 
@@ -42,6 +43,7 @@ defineCourse({
     el('p', {}, 'At heart, a synthesizer builds sound from a few simple pieces: something that vibrates, something that carves frequencies away, and something that shapes each note in time. As you read, you test classic mysteries of acoustics on a live built-in synth: why a clarinet and a flute differ on the same note, how a throat forms vowels, and why a bell with its start cut off suddenly sounds like a flute. Headphones help.'),
     el('p', {}, 'Outside the lessons, you also get the ', el('a', { href: '#/lab' }, 'Synth lab'), ', a full synth to play with a keyboard, and ', el('a', { href: '#/ear' }, 'PatchMatch'), ', an ear-training game where you match a target sound in as few turns of the knobs as you can.')),
   figures: FIGURES,
+  fieldGuide: { plates: PLATES },
   prose,
   // "Lesson 3 of 17": the trunk's whole plan.
   lesson: { of: () => 17 },

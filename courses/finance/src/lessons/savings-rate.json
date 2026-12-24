@@ -88,5 +88,18 @@
       "title": "Both in the top and in the bottom",
       "text": "Whatever you count as saving goes into the top of the fraction and also into the take-home pay on the bottom, so that saving plus spending still adds up to the whole. If $10,000 goes into a 401(k), $4,000 arrives as an employer match and $60,000 lands in the bank (of which $12,000 is saved), total saving is $26,000 out of $74,000, or 35 percent."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "model": "years"
+    },
+    "title": "The savings rate curve",
+    "keep": [
+      "**The savings rate does two jobs.** It sets how fast the pile grows and, through the spending left over, how large the pile must be.",
+      "**Income cancels out.** At the same savings rate the date stays put, since a larger income raises the target as much as the saving.",
+      "**The target is 25 times spending at a 4 percent withdrawal rate** (1 ÷ 0.04), and about 29 times at 3.5 percent.",
+      "**Count all saving, and count it in take-home pay.** Pre-tax 401(k) money, an employer match and mortgage principal are saving too."
+    ]
   }
 }

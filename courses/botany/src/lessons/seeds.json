@@ -16,7 +16,7 @@
       "title": "Wings, plumes, hooks and ants",
       "blocks": [
         {"type": "text", "text": "A seed is an embryo packed with food and wrapped in a coat (lesson 18 followed how one is made). The plant that made it can't move. Its pollen travels, but the seed is the only time the plant itself goes anywhere, and seeds are built for the ways they go."},
-        {"type": "text", "text": "Wind seeds are light or slow to fall. A dandelion seed hangs from a parachute of about a hundred fine bristles, which drags on the air so well that it falls at about 30 centimetres a second, ten times slower than a raindrop of similar weight.[^vortex] A maple seed has a single wing, a **samara**, that spins as it falls like a helicopter blade, slowing it to about a metre a second. Water seeds float: a coconut's fibrous husk is full of air. Seeds eaten in a fruit pass through an animal and are dropped, with some fertiliser, wherever it goes next. Burdock's hooked burs catch in fur, and a Swiss engineer who looked at them under a microscope in the 1940s went on to invent Velcro.[^velcro] Some seeds carry a small fatty snack for ants.[^ants]"},
+        {"type": "text", "text": "Wind seeds are light or slow to fall. A dandelion seed hangs from a parachute of about a hundred fine bristles, which drags on the air so well that it falls at about 30 centimetres a second, ten times slower than a raindrop of similar weight.[^vortex] A maple seed has a single wing, a **samara**, that spins as it falls like a helicopter blade, slowing it to about a metre a second. Water seeds float: a coconut's fibrous husk is full of air. Seeds eaten in a fruit pass through an animal and are dropped, with some fertiliser, wherever it goes next. Burdock's hooked burs catch in fur, and a Swiss engineer who looked at them under a microscope in the 1940s went on to invent Velcro.[^velcro] Some seeds carry a small fatty snack for ants.[^ants]"},
         {"type": "diagram", "id": "photo", "caption": "A dandelion seed head: each seed hangs from its own little parachute.", "options": {"photo": "dandelion-clock", "aspect": 1.43}}
       ]
     },
@@ -91,5 +91,43 @@
       "title": "Burdock to Velcro",
       "text": "In 1941 Georges de Mestral came back from a walk in the Alps with burdock burs stuck to his trousers and his dog's coat. Under a microscope he saw that each bristle on the bur ended in a tiny flexible hook that caught in the loops of fabric or fur and sprang back when pulled free. After years of trials with nylon he patented his hook-and-loop fastener in 1955, calling it Velcro from the French *velours* (velvet) and *crochet* (hook)."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "title": "How far a wind seed goes",
+      "unit": "m",
+      "max": 85,
+      "ticks": [
+        0,
+        25,
+        50,
+        75
+      ],
+      "rows": [
+        {
+          "name": "Maple key, let go 15 m up",
+          "value": 75,
+          "label": "about 75 m",
+          "note": "falls about 1 m a second",
+          "color": "wood"
+        },
+        {
+          "name": "Dandelion seed, 40 cm up",
+          "value": 7,
+          "label": "about 7 m",
+          "note": "falls about 0.3 m a second",
+          "color": "light"
+        }
+      ],
+      "foot": "In a 5 m a second wind: distance is height times wind divided by fall speed."
+    },
+    "title": "Seeds that travel and wait",
+    "keep": [
+      "**A wind seed travels height × wind ÷ fall speed**; double the height or the wind, or halve the fall speed, and it goes twice as far.",
+      "**Seeds are built for their carrier**: wings and plumes for wind, floats for water, fruit to be eaten, hooks for fur, snacks for ants.",
+      "**Dormant seeds wait for a cue**: light on bared soil, red light in a canopy gap, a winter's chill, or a fire's heat.",
+      "**Holding some seeds back pays when years are unpredictable**: bet-hedging."
+    ]
   }
 }

@@ -82,5 +82,40 @@
       "title": "Named after the thief",
       "text": "Strigolactones take their name from *Striga*: the first one, strigol, was isolated in 1966 as the mystery substance in cotton root washings that made witchweed seeds sprout. Only in 2005 did researchers discover why plants release these chemicals in the first place, to signal mycorrhizal fungi, and in 2008 that plants also use them inside their own bodies as a hormone that keeps side buds from branching."
     }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "title": "Plants that steal",
+      "head": [
+        "Whole parasite",
+        "Half parasite"
+      ],
+      "labelWidth": 62,
+      "rows": [
+        [
+          "Color",
+          "almost no chlorophyll",
+          "green, makes its own sugar"
+        ],
+        [
+          "Takes",
+          "sugar from phloem, water from xylem",
+          "water and minerals only"
+        ],
+        [
+          "Example",
+          "dodder",
+          "leafy mistletoe on Oregon white oak"
+        ]
+      ]
+    },
+    "title": "Parasitic plants",
+    "keep": [
+      "**About one flowering plant in a hundred is a parasite** on another plant.",
+      "**Haustoria are pegs a parasite grows into its host**, joining the host's xylem and phloem cell to cell.",
+      "**Dodder finds its host by smell** and must reach one within about a week of sprouting.",
+      "**Witchweed seeds sprout at strigolactones**, the signal crop roots send to their root fungi."
+    ]
   }
 }

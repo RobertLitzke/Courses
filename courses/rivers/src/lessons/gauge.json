@@ -130,5 +130,16 @@
     "cfs": {"kind": "technical", "title": "Cubic feet a second", "text": "One cubic metre a second is 35.3 cfs. The Snoqualmie near Carnation runs at a few hundred cfs in a dry late summer and at tens of thousands in its biggest winter floods."},
     "midsection": {"kind": "technical", "title": "How many panels", "text": "USGS practice is to measure at twenty or more points across a stream, spaced so that no one panel carries much more than a twentieth of the flow. A mistake at a single point then cannot spoil the total."},
     "well": {"kind": "technical", "title": "The stilling well", "text": "The classic gauge is a vertical pipe or concrete well on the bank, joined to the river by pipes near the bottom. Ripples and waves cannot pass through the narrow pipes, so the water in the well rises and falls with the river but stays calm, and a float on it reads the stage to a hundredth of a foot."}
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"figure": "gauge-profile"},
+    "title": "Measuring a creek",
+    "keep": [
+      "**A float reads the fastest water.** The average over the depth is about 0.8 of the surface speed.",
+      "**Measure discharge in panels.** Each has its own depth and speed; at low flow the deep middle third of the width can carry two thirds of the water.",
+      "**A gauge records stage; a rating curve turns it into discharge.** The curve shifts when a flood moves the gravel below.",
+      "**A city creek peaks within hours of the heaviest rain**; a big river peaks many hours later."
+    ]
   }
 }

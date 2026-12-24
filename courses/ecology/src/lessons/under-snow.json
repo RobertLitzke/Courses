@@ -81,5 +81,36 @@
       "title": "The elk came back",
       "text": "Elk walked back into the blast zone within a year or two, eating the new growth and carrying seeds in their dung and fur. The herds grew large on the open, grassy ground, which is now some of the best elk range in Washington."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "rows": [
+        {
+          "name": "Roots and bulbs underground",
+          "note": "fireweed and thimbleberry came up through the ash",
+          "color": "plant",
+          "shape": "grass",
+          "size": 30
+        },
+        {
+          "name": "Young trees under late snow",
+          "note": "high and north-facing slopes; small firs and hemlocks",
+          "color": "plant",
+          "shape": "spruce",
+          "size": 34
+        },
+        {"name": "Burrowing animals", "note": "pocket gophers spent the blast in their tunnels", "color": "soil"},
+        {"name": "Life under lake ice", "note": "fish, frogs and salamanders came through alive", "color": "water", "shape": "fish", "size": 34},
+        {"name": "Dead trees and soil", "note": "snags, logs and soil stay behind too", "color": "rock"}
+      ]
+    },
+    "title": "Biological legacies",
+    "keep": [
+      "**Disasters leave biological legacies.** Living plants and animals, seeds and roots, dead trees and soil decide how fast and which way the land recovers.",
+      "**Survivors scattered through the damage speed recovery.** Each is a seed source in the middle of bare ground, not kilometers away at the edge.",
+      "**Shelter decides what lives.** Soil, burrows, late spring snow and lake ice shielded life from the blast; a midsummer blast would have left fewer survivors.",
+      "**Logging can leave legacies on purpose**: standing trees, dead snags and logs in the cut."
+    ]
   }
 }

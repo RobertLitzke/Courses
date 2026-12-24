@@ -72,5 +72,18 @@
     "length": {"kind": "technical", "title": "How much hypha in a gram?", "text": "Estimates vary a great deal with the soil and the method. Grassland soils hold metres to tens of metres of hyphae per gram; rich forest soils, with their root fungi, can hold far more. Laid end to end, the hyphae under one footstep in a forest might reach kilometres."},
     "dry": {"kind": "technical", "title": "Water-repellent soil", "text": "Soil under a dense mycelium becomes hydrophobic: rain beads on it and runs off rather than soaking in. That is why grass dies in that band even though it has been fed."},
     "france": {"kind": "digression", "title": "The largest rings", "text": "The ring near Belfort in France, made by the trooping funnel mushroom, is the one usually quoted, at about 600 metres across and often said to be about 700 years old. That age needs a spread of over 40 centimetres a year; at the 10 to 35 centimetres measured for most rings it would be a thousand years or more. Such figures come from the size and an assumed rate, so they are rough, but a ring that wide could not be young."}
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "fruit"
+    },
+    "title": "Fairy rings",
+    "keep": [
+      "**The fungus is the mycelium, not the mushroom.** Hyphae, tubes about a twentieth the width of a hair, make up both the net underground and the mushroom.",
+      "**Mushrooms come up at a ring's outer edge**, where the fungus reaches fresh food. Two rings that meet stop there and do not cross.",
+      "**Read the grass from the edge inward.** A dark band where the fungus frees nitrogen, then often a dead band where its dense threads keep water out.",
+      "**Half the width divided by the spread gives a ring's age.** Fairy-ring mushrooms spread about 10 to 35 cm a year, so a ring 10 m across at 20 cm a year is about 25 years old."
+    ]
   }
 }

@@ -83,5 +83,54 @@
       "title": "Picking which shares to sell",
       "text": "If you bought shares of the same fund at different times and prices, each purchase is a separate lot with its own basis and holding period. By default most brokers sell the oldest shares first, which usually carry the largest gain. Before placing an order you can tell the broker to sell specific lots with a higher basis instead, reporting a smaller gain on the same cash."
     }
+  },
+  "plate": {
+    "draw": "stack",
+    "options": {
+      "status": "joint",
+      "max": 250000,
+      "ticks": [
+        0,
+        32200,
+        133000,
+        243600
+      ],
+      "rows": [
+        {
+          "name": "$120,000 of long-term gains",
+          "blocks": [
+            {
+              "amount": 120000,
+              "color": "gains",
+              "label": "gains"
+            }
+          ],
+          "say": "$0 tax"
+        },
+        {
+          "name": "$60,000 pre-tax and $60,000 of gains",
+          "blocks": [
+            {
+              "amount": 60000,
+              "color": "pretax",
+              "label": "pre-tax"
+            },
+            {
+              "amount": 60000,
+              "color": "gains",
+              "label": "gains"
+            }
+          ],
+          "say": "$2,840 tax"
+        }
+      ]
+    },
+    "title": "The federal return",
+    "keep": [
+      "**Each rate applies only to its slice.** Brackets fill from the bottom, so moving into a higher bracket never lowers take-home pay.",
+      "**The standard deduction is a 0 percent bracket**: $32,200 for a married couple and $16,100 for a single person in 2026.",
+      "**Long-term gains and qualified dividends stack on top** and pay 0, 15 or 20 percent by where they land; for a couple, 0 percent until taxable income reaches $98,900.",
+      "**Ask what the next $1,000 costs, counting everything.** Ordinary income that pushes gains out of the 0 percent band costs 27 percent in the 12 percent bracket."
+    ]
   }
 }

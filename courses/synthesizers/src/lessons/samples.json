@@ -286,5 +286,108 @@
       "text": "Sample rate is how often the wave is measured; bit depth is how finely each measurement is written down. An 8-bit number has 256 possible steps, 12-bit has 4,096, and a CD's 16-bit number has 65,536. Fewer steps round each measurement more roughly, which adds a steady hiss and fizz to quiet sounds."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "x": {
+        "min": 0,
+        "max": 4000,
+        "ticks": [
+          [
+            0,
+            "0"
+          ],
+          [
+            2000,
+            "2 kHz"
+          ],
+          [
+            4000,
+            "4 kHz"
+          ]
+        ],
+        "label": "tone played, sampled 4,000 times a second"
+      },
+      "y": {
+        "min": 0,
+        "max": 2400,
+        "ticks": [
+          [
+            0,
+            "0"
+          ],
+          [
+            1000,
+            "1 kHz"
+          ],
+          [
+            2000,
+            "2 kHz"
+          ]
+        ],
+        "label": "tone heard"
+      },
+      "h": 230,
+      "bands": [
+        [
+          2000,
+          4000,
+          [
+            "folds back",
+            "as an alias"
+          ],
+          "grit"
+        ]
+      ],
+      "marks": [
+        [
+          2000,
+          "Nyquist",
+          "left"
+        ]
+      ],
+      "series": [
+        {
+          "pts": [
+            [
+              0,
+              0
+            ],
+            [
+              2000,
+              2000
+            ]
+          ],
+          "color": "wave",
+          "label": "the tone itself",
+          "at": [
+            100,
+            1750
+          ]
+        },
+        {
+          "pts": [
+            [
+              2000,
+              2000
+            ],
+            [
+              4000,
+              0
+            ]
+          ],
+          "color": "grit",
+          "dash": true
+        }
+      ]
+    },
+    "title": "Nyquist and aliasing",
+    "keep": [
+      "**A sample is a list of measurements of the wave**; the number taken each second is the sample rate, 44,100 on a CD.",
+      "**Only tones below half the sample rate survive.** Above this Nyquist frequency a tone folds back down as an alias.",
+      "**A simple sampler plays higher by playing faster**, so pitch, vowels and speed rise together: the chipmunk.",
+      "**Coarse sampling with nothing to remove the high tones first lets aliases through**, a gritty edge out of tune with the note."
+    ]
+  }
 }

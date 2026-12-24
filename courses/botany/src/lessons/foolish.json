@@ -85,5 +85,40 @@
       "title": "DELLA proteins and Green Revolution rice",
       "text": "The brake proteins are called DELLA proteins, after a run of five amino acids (D-E-L-L-A in the one-letter code) near one end. When gibberellin binds to its receptor in the cell, the receptor marks the DELLA protein to be broken down, releasing growth. The *Rht* gene in Norin 10 wheat alters that DELLA region so the receptor cannot grab it. Green Revolution rice (IR8) took the other route, like Mendel's pea: its *sd1* gene disables an enzyme that makes gibberellin in the stem, while another enzyme still makes enough in the flowers for normal grain."
     }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "title": "Two ways to be a dwarf",
+      "head": [
+        "Mendel's short pea",
+        "Semi-dwarf wheat"
+      ],
+      "labelWidth": 76,
+      "rows": [
+        [
+          "Why short",
+          "makes too little gibberellin",
+          "deaf to gibberellin"
+        ],
+        [
+          "The gene makes",
+          "an enzyme that works poorly",
+          "a brake on growth that can't be removed"
+        ],
+        [
+          "Sprayed",
+          "grows tall",
+          "stays short"
+        ]
+      ]
+    },
+    "title": "Gibberellin",
+    "keep": [
+      "**Gibberellin lengthens stems**, mainly by letting cells stretch further; it also wakes many seeds.",
+      "**A dwarf makes too little gibberellin or is deaf to it.** Spraying the hormone makes the first tall and does nothing to the second.",
+      "**Semi-dwarf grains stand up under heavy fertilizer**, where tall wheat lodges, lying flat after a storm.",
+      "**Ethylene ripens fruit, and ripening fruit gives it off**, so one ripe fruit in a closed bag speeds the rest."
+    ]
   }
 }

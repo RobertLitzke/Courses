@@ -274,5 +274,16 @@
       "title": "Two in a decade",
       "text": "No 100-year flood in ten years: 0.99 to the 10th power, about 0.904. Exactly one: ten possible years, each 0.01 × 0.99 to the 9th power, about 0.091. Two or more is what is left: 1 − 0.904 − 0.091, about 0.004, or 1 in 230."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"figure": "floods-rating"},
+    "title": "Discharge and the rating curve",
+    "keep": [
+      "**Discharge is width times depth times average speed**: the water that passes one spot each second.",
+      "**A rating curve turns the gauge's height into discharge.** It is drawn through flows measured by hand at many stages, and redrawn as the bed changes.",
+      "**Warm rain on snow and soaked ground make the largest floods**, and pavement brings the peak sooner and higher.",
+      "**A 100-year flood has a 1 percent chance every year.** Over 30 years the chance of at least one is about 26 percent."
+    ]
   }
 }

@@ -138,5 +138,47 @@
     "chart": {"kind": "digression", "title": "Other zeros", "text": "Not every country uses the average lower low. British charts use the lowest astronomical tide, about the lowest level the tide reaches in ordinary weather, so a minus height almost never appears. Canadian charts of the Salish Sea use a low datum of their own (lower low water, large tide), so a Canadian and an American table for nearby places can give different numbers for the same water."},
     "knot": {"kind": "digression", "title": "The knot", "text": "Sailors once measured speed by throwing a wooden board over the stern on a line with knots tied in it at even spacings, and counting how many knots ran out while a small sandglass, like an egg timer, emptied. The spacing and the glass were matched so that the count gave nautical miles an hour. A nautical mile is 1,852 m, about one minute of latitude."},
     "subordinate": {"kind": "technical", "title": "Beaches without a station", "text": "NOAA keeps long-running tide stations at a few places, such as Seattle and Port Townsend, and gives many more places as differences from one of them: add so many minutes to the times and scale the heights by so much. For a beach a few miles from the Seattle station the differences are small, so the Seattle table serves well."}
+  },
+  "plate": {
+    "draw": "graph",
+    "options": {
+      "h": 250,
+      "label": "The rule of twelfths: the rise in each hour of six",
+      "x": {"min": 0, "max": 6, "ticks": [0, 1, 2, 3, 4, 5, 6], "label": "hours after low water"},
+      "y": {
+        "min": 0,
+        "max": 12,
+        "ticks": [0, 3, 6, 9, 12],
+        "names": ["low", "3/12", "half", "9/12", "high"],
+        "label": "height, in twelfths of the range"
+      },
+      "left": 52,
+      "series": [
+        {
+          "kind": "bars",
+          "pts": [[0.5, 1], [1.5, 3], [2.5, 6], [3.5, 9], [4.5, 11], [5.5, 12]],
+          "from": [0, 1, 3, 6, 9, 11],
+          "width": 0.86,
+          "stroke": "water",
+          "opacity": 0.35
+        },
+        {"pts": [[0, 0], [1, 1], [2, 3], [3, 6], [4, 9], [5, 11], [6, 12]], "stroke": "water", "dots": true}
+      ],
+      "marks": [
+        {"at": [0.5, 1], "text": "+1", "anchor": "middle", "dy": -6, "color": "water"},
+        {"at": [1.5, 3], "text": "+2", "anchor": "middle", "dy": -6, "color": "water"},
+        {"at": [2.5, 6], "text": "+3", "anchor": "middle", "dy": -6, "color": "water"},
+        {"at": [3.5, 9], "text": "+3", "anchor": "middle", "dy": -6, "color": "water"},
+        {"at": [4.5, 11], "text": "+2", "anchor": "middle", "dy": -6, "color": "water"},
+        {"at": [5.5, 12], "text": "+1", "anchor": "middle", "dy": -6, "color": "water"}
+      ]
+    },
+    "title": "Tide tables and the rule of twelfths",
+    "keep": [
+      "**Tide heights start from mean lower low water (MLLW).** On about half of all days the lower low falls below zero, a minus tide.",
+      "**Charted depth plus the table's height is the depth now.** The water is shallower than charted only at a minus tide.",
+      "**The rule of twelfths: 1, 2, 3, 3, 2, 1.** In six equal parts of the time between low and high, the water moves that many twelfths of the range.",
+      "**Time slack water from a current table, not a tide table.** In a fast pass it can come an hour or more after high water and lasts well under an hour."
+    ]
   }
 }

@@ -82,5 +82,43 @@
       "title": "Peptidoglycan",
       "text": "This mesh is called **peptidoglycan** (from *peptide* for the short protein chains and *glycan* for the sugar chains). Lysozyme, Fleming's earlier discovery, attacks the same wall in a different place: it cuts the sugar chains themselves, whereas penicillin stops a growing bacterium from linking new chains together."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "title": "Why penicillin spares us",
+    "options": {
+      "cols": 3,
+      "tiles": [
+        {
+          "icon": "bacterium",
+          "name": "Bacterium",
+          "lines": [
+            "cross-linked wall",
+            "penicillin stops",
+            "the links"
+          ]
+        },
+        {
+          "icon": "cell",
+          "name": "Our cell",
+          "lines": [
+            "no wall at all"
+          ]
+        },
+        {
+          "icon": "hypha",
+          "name": "Fungus",
+          "lines": [
+            "a wall of chitin"
+          ]
+        }
+      ]
+    },
+    "keep": [
+      "**Penicillin jams the enzyme that cross-links a bacterium's wall**, so a growing bacterium builds a weak wall and bursts.",
+      "**Our cells have no wall**, and a fungus's wall is chitin, so penicillin has nothing to hit.",
+      "**Some bacteria keep penicillin out with an outer membrane**, as *E. coli* and its relatives do. Later penicillins such as ampicillin were altered to slip through its pores.",
+      "**Bacteria can break penicillin down**, and too small a dose breeds resistant ones."
+    ]
   }
 }

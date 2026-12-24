@@ -85,5 +85,18 @@
       "title": "What counts as earnings",
       "text": "Only wages and net self-employment income count towards the limit. Pensions, annuities, investment income, interest, capital gains, and IRA or 401(k) withdrawals do not reduce benefits. In the calendar year you reach full retirement age, a gentler test applies up to the month of your birthday: $1 withheld for every $3 above $65,160 in 2026."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "model": "pia"
+    },
+    "title": "The Social Security formula",
+    "keep": [
+      "**The benefit starts from the highest 35 years of indexed earnings**, averaged by the month (AIME); fewer years means zeros in the average.",
+      "**The formula replaces 90, 32 and 15 percent** across the bend points, $1,286 and $7,749 for someone turning 62 in 2026.",
+      "**Claiming age sets the benefit for life**: 70 percent of the full amount at 62, all of it at 67, 124 percent at 70.",
+      "**The survivor keeps the larger benefit**, so the higher earner's delay to 70 protects whichever spouse lives longer."
+    ]
   }
 }

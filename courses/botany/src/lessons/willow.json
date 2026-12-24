@@ -101,5 +101,55 @@
       "title": "Where the oxygen atoms go",
       "text": "In the 1940s, Samuel Ruben and his colleagues tracked oxygen atoms tipped with the heavy isotope oxygen-18. They showed that the oxygen atoms in water are split off and released to the air as oxygen gas ($\\text{O}_2$), while the oxygen atoms built into the plant's sugars and wood come from carbon dioxide."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "title": "A kilogram of dry wood, by its atoms",
+      "unit": "%",
+      "max": 60,
+      "ticks": [
+        0,
+        25,
+        50
+      ],
+      "rows": [
+        {
+          "name": "Carbon",
+          "value": 50,
+          "label": "50%",
+          "note": "from carbon dioxide in the air",
+          "color": "ink"
+        },
+        {
+          "name": "Oxygen",
+          "value": 43,
+          "label": "43%",
+          "note": "from carbon dioxide in the air",
+          "color": "co2"
+        },
+        {
+          "name": "Hydrogen",
+          "value": 6,
+          "label": "6%",
+          "note": "from water",
+          "color": "water"
+        },
+        {
+          "name": "Minerals",
+          "value": 1,
+          "label": "about 1%",
+          "note": "from the soil",
+          "color": "soil"
+        }
+      ]
+    },
+    "title": "What wood is made of",
+    "keep": [
+      "**A plant's mass comes mostly from the air.** Carbon dioxide gives wood its carbon and oxygen, water its hydrogen, and the soil only the minerals.",
+      "**Dry wood is about half carbon**, with 43 percent oxygen, 6 percent hydrogen and about 1 percent minerals; fresh wood is about half water.",
+      "**Photosynthesis runs burning in reverse.** With energy from light, carbon dioxide and water become sugar and then wood.",
+      "**Light supplies the energy, not the mass**: every atom in a plant comes from air, water or soil."
+    ]
   }
 }

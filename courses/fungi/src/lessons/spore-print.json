@@ -162,5 +162,18 @@
       "text": "Spores that turn blue-black in Melzer's solution are called amyloid, from the Latin for starch, because iodine gives the same colour with starch. The brittlegills and milkcaps have amyloid warts and ridges on their spores, which show up as a dark net."
     },
     "potter": {"kind": "digression", "title": "Where the paintings are", "text": "Most of Potter's paintings of fungi are kept at the Armitt Museum in Ambleside, in the Lake District, which she left them to in her will."}
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "prints"
+    },
+    "title": "Spore prints",
+    "keep": [
+      "**Take a spore print overnight.** Set a cap gills down on paper, half white and half black, under a bowl.",
+      "**Print color sorts mushrooms into families**: rusty brown for webcaps, pink for shield caps, purple-brown for the field mushroom's family.",
+      "**Spores are about 4 to 15 µm long.** Note their shape, their ornament, and whether Melzer's iodine turns them blue-black.",
+      "**Measure twenty spores or more** and give the range and the mean, since single spores vary by about a fifth either way."
+    ]
   }
 }

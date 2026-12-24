@@ -449,5 +449,45 @@
       "text": "The FM patent earned Stanford more than twenty million dollars before it expired in 1995, at the time the university's second most lucrative licence. Yamaha sold about 200,000 DX7s."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "spectra",
+    "options": {
+      "count": 8,
+      "axis": "harmonics of the note",
+      "rows": [
+        {
+          "name": "Ratio ×1",
+          "note": "every harmonic: brassy",
+          "fm": {
+            "ratio": 1,
+            "index": 1.8
+          }
+        },
+        {
+          "name": "Ratio ×2",
+          "note": "odd ones only: hollow",
+          "fm": {
+            "ratio": 2,
+            "index": 1.5
+          }
+        },
+        {
+          "name": "Ratio ×3.5",
+          "note": "between harmonics: a bell",
+          "fm": {
+            "ratio": 3.5,
+            "index": 1.5
+          }
+        }
+      ]
+    },
+    "title": "FM sidebands",
+    "keep": [
+      "**FM swings a carrier's pitch at audio rate**, so fast that the ear hears new harmonics instead of a wobble.",
+      "**Sidebands sit either side of the carrier, spaced by the modulator's frequency.** The further the pitch swings (the index), the more of them.",
+      "**Whole-number ratios keep the sidebands on harmonics.** ×1 fills every harmonic, ×2 only the odd ones, and ×3 or ×4 leave gaps that sound metallic.",
+      "**Other ratios put lines between the harmonics**, the tones that are not a harmonic series and make a bell clang."
+    ]
+  }
 }

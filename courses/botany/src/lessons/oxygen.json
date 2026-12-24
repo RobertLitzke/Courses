@@ -106,5 +106,41 @@
       "title": "Why it is called rubisco",
       "text": "Its full name is **r**ib**u**lose-1,5-**bis**phosphate **c**arb**o**xylase/**o**xygenase: it attaches either carbon dioxide (carboxylase) or oxygen (oxygenase) to the five-carbon sugar ribulose bisphosphate. In 1979 the biochemist David Eisenberg coined the nickname rubisco as a joke at a seminar, and his colleagues adopted it with relief."
     }
+  },
+  "plate": {
+    "draw": "flow",
+    "options": {
+      "title": "Photosynthesis in two halves",
+      "loopTo": 1,
+      "loop": "the cycle",
+      "steps": [
+        {
+          "name": "Light splits water",
+          "note": "oxygen gas goes off, and energy carriers are charged",
+          "color": "light"
+        },
+        {
+          "name": "Rubisco catches carbon dioxide",
+          "note": "about three a second, and sometimes oxygen by mistake",
+          "color": "co2"
+        },
+        {
+          "name": "It becomes PGA",
+          "note": "the first product, built on with the carriers' energy",
+          "color": "co2"
+        },
+        {
+          "name": "The cycle makes sugar",
+          "note": "and remakes the molecule that catches carbon dioxide",
+          "color": "sugar"
+        }
+      ]
+    },
+    "title": "Where the oxygen comes from",
+    "keep": [
+      "**The oxygen a plant gives off comes from water.** The oxygen in carbon dioxide goes into sugar and new water.",
+      "**Photosynthesis has two halves.** Light splits water and charges energy carriers; the carriers are spent building sugar from carbon dioxide.",
+      "**Rubisco catches carbon dioxide slowly** and sometimes grabs oxygen instead, so leaves make huge amounts of it."
+    ]
   }
 }

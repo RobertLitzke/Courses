@@ -303,5 +303,68 @@
       "text": "The Speak & Spell used a method called linear predictive coding, or LPC. Rather than using fixed frequency bands like a channel vocoder, LPC models the throat as a single filter set by ten numbers, enough for about five formants. Its settings update about forty times a second, driven by a buzz at the voice's pitch or by white noise."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "chain",
+    "options": {
+      "rows": [
+        {
+          "name": "Modulator",
+          "boxes": [
+            {
+              "name": "Voice",
+              "color": "wave"
+            },
+            {
+              "name": "Bands",
+              "color": "filter"
+            },
+            {
+              "name": "Levels",
+              "note": "per band"
+            }
+          ]
+        },
+        {
+          "name": "Carrier",
+          "boxes": [
+            {
+              "name": "Synth",
+              "note": "a buzz",
+              "color": "wave"
+            },
+            {
+              "name": "Same bands",
+              "color": "filter"
+            },
+            {
+              "name": "Out",
+              "note": "it speaks"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            0,
+            2
+          ],
+          "to": [
+            1,
+            1
+          ],
+          "label": "open",
+          "color": "filter"
+        }
+      ]
+    },
+    "title": "The vocoder",
+    "keep": [
+      "**The lowest two formants tell most vowels apart.** A vowel engine moves them while the keys move the buzz.",
+      "**A vocoder measures the level in each band of a voice** and opens the same bands on the carrier, which then speaks.",
+      "**More bands make clearer words.** With four every vowel sounds alike; around ten words come through; sixteen or more speak clearly.",
+      "**A speech engine stores words as formant settings**, buzz and hiss, and plays them back at the note's pitch."
+    ]
+  }
 }

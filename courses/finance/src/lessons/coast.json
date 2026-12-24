@@ -65,5 +65,20 @@
       "title": "Why a fifth, not a quarter",
       "text": "The statutory SEP limit is 25 percent of compensation, up to $72,000 in 2026. For a sole proprietor, the IRS defines compensation as net profit minus the deduction for half of self-employment tax and minus the SEP contribution itself. Dividing 0.25 by 1.25 turns the 25 percent rule into 20 percent of the adjusted profit, or about 18.6 percent of raw net profit."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "model": "coast",
+      "target": 1500000,
+      "r": 0.05
+    },
+    "title": "Coast and part-time",
+    "keep": [
+      "**Part-time pay early protects against a bad sequence** by cutting withdrawals when the portfolio is most exposed.",
+      "**$20,000 a year for ten years raised the spending $1 million sustained for 45 years** from about $32,700 to $39,600.",
+      "**A coast number is the balance that grows to the target by itself**, so saving can stop; it rests on an assumed return history does not promise.",
+      "**Part-time pay is earned income.** It allows IRA contributions, and counts against the ACA and Medicare surcharge lines."
+    ]
   }
 }

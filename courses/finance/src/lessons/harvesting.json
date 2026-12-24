@@ -81,5 +81,90 @@
       "title": "Index funds",
       "text": "An index fund is a fund that simply owns every share in a market index, such as the S&P 500, in the proportions of the index itself, rather than paying a manager to pick shares."
     }
+  },
+  "plate": {
+    "draw": "spans",
+    "options": {
+      "title": "The wash-sale window around a loss sale",
+      "from": -30,
+      "to": 30,
+      "ticks": [
+        -30,
+        0,
+        30
+      ],
+      "tickWords": {
+        "-30": "30 days before",
+        "0": "the sale",
+        "30": "30 days after"
+      },
+      "rowH": 40,
+      "marks": [
+        {
+          "at": 0,
+          "color": "taxable"
+        }
+      ],
+      "rows": [
+        {
+          "name": "Sell at a loss, book it for the return",
+          "nameAt": -30,
+          "dots": [
+            {
+              "at": 0,
+              "color": "taxable"
+            }
+          ],
+          "spans": []
+        },
+        {
+          "name": "No buying it back, in any account, IRAs too",
+          "spans": [
+            {
+              "from": -30,
+              "to": 30,
+              "color": "bad",
+              "tone": 0.75
+            }
+          ]
+        },
+        {
+          "name": "Buy a fund tracking a different index",
+          "nameAt": -30,
+          "dots": [
+            {
+              "at": 0,
+              "color": "good"
+            }
+          ],
+          "spans": [
+            {
+              "from": 0,
+              "to": 30,
+              "color": "good",
+              "tone": 0.5
+            }
+          ]
+        },
+        {
+          "name": "Automatic dividend reinvestment off",
+          "spans": [
+            {
+              "from": -30,
+              "to": 30,
+              "color": "taxable",
+              "dash": true
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Harvesting losses and gains",
+    "keep": [
+      "**Harvesting changes the basis, not the portfolio.** A harvested loss lowers the basis, so it is worth the rate saved now less the rate paid later.",
+      "**The wash-sale rule blocks a loss bought back within 30 days either side**, in an IRA too; switch to a fund that tracks a different index.",
+      "**Losses offset gains first, then up to $3,000 of income a year**, and the rest carries forward without limit.",
+      "**Gains can be harvested at 0 percent**, under $98,900 of taxable income for a couple; sell high-basis long-term lots to keep a taxed gain small."
+    ]
   }
 }

@@ -106,5 +106,16 @@
       "title": "Three kinds of niche",
       "text": "The word **niche** was first brought into ecology in 1917 by the Californian naturalist Joseph Grinnell, who used it mostly for the habitat and conditions a species needs, such as the scrubland where the California thrasher lives. Elton's 1927 definition emphasised the species' role in the food web, while Hutchinson's 1957 version combined everything into a mathematical space of resources and tolerances."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"still": "warblers"},
+    "title": "Competition and the niche",
+    "keep": [
+      "**Complete competitors cannot coexist.** Two species that depend on one limiting resource in the same way cannot live together indefinitely; one drives the other out.",
+      "**A small edge compounds fast.** A 10 percent advantage each generation cuts the loser to a tenth in about 24 generations.",
+      "**Species coexist when each crowds its own kind more than the other.** Then whichever grows rare meets less competition and recovers.",
+      "**A niche is a species' way of making a living**: what it eats, where and when it feeds, what it can stand and what eats it."
+    ]
   }
 }

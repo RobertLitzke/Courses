@@ -87,5 +87,40 @@
       "title": "The geometry of a bend",
       "text": "When a stalk of thickness *w* bends in a circular arc, the outer side has to travel round a circle whose radius is *w* larger than the inner side's. For a turn of angle *θ* (in radians, where 1 radian is about 57°), the extra length on the outside is simply *w* × *θ*. So an extra 1 millimetre across a 1-millimetre stalk is a turn of 1 radian, regardless of how long the curving section is."
     }
+  },
+  "plate": {
+    "draw": "flow",
+    "options": {
+      "title": "How a shoot bends to light",
+      "steps": [
+        {
+          "name": "The tip senses the light",
+          "note": "with phototropin, a sensor for blue light",
+          "color": "light"
+        },
+        {
+          "name": "Auxin goes down the shaded side",
+          "note": "the first plant hormone found",
+          "color": "hormone"
+        },
+        {
+          "name": "Shaded cells stretch more",
+          "note": "acid loosens their walls and turgor stretches them",
+          "color": "water"
+        },
+        {
+          "name": "The shoot curves toward the light",
+          "note": "below the tip, where it grows fastest",
+          "color": "leaf"
+        }
+      ]
+    },
+    "title": "Auxin and bending",
+    "keep": [
+      "**A shoot senses light at its very tip** but bends lower down; cover the tip and it doesn't bend.",
+      "**Auxin makes the shaded side grow faster**, and one side growing a tenth faster curves a seedling tens of degrees in a day.",
+      "**Auxin collects on the lower side of a shoot or root laid flat.** It speeds shoot cells, so shoots curl up, and slows root cells, so roots curl down.",
+      "**A root senses gravity in its cap**, where grains of starch settle to the lowest side."
+    ]
   }
 }

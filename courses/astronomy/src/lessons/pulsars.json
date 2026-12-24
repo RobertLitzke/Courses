@@ -89,5 +89,17 @@
       "title": "Baade and Zwicky",
       "text": "Walter Baade was at Mount Wilson Observatory and Fritz Zwicky at nearby Caltech, both in Pasadena. In the same 1933 presentation (published in 1934) they coined the term *supernova* and proposed that a supernova is the transition of an ordinary star into a neutron star. They did not actually speak of electrons being crushed into protons to explain why; at the time the neutron was still suspected of being a proton and an electron bound together."
     }
+  },
+  "plate": {
+    "draw": "diagram",
+    "options": {
+      "diagram": "pulsar"
+    },
+    "title": "Pulsars",
+    "keep": [
+      "**Pulsars are spinning neutron stars**: collapsed cores of more than a Sun's mass, about 20 km across, spinning up to hundreds of times a second.",
+      "**Beams from the magnetic poles sweep around** as the star spins, flashing each time one passes us.",
+      "**Fast flashes need a small star.** A white dwarf spinning 30 times a second would fly apart."
+    ]
   }
 }

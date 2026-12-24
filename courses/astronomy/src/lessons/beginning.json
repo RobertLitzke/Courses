@@ -57,5 +57,17 @@
     "**Whether time began remains an open question.** Proposals such as Hawking and Hartle's no-boundary idea are still speculation."
   ],
   "journal": [],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "epochs"
+    },
+    "title": "What is known of the beginning",
+    "keep": [
+      "**From about a second on, the hot Big Bang is well tested.** Helium and deuterium from the first minutes, the afterglow, the expansion and the ages of the oldest stars all fit it.",
+      "**General relativity predicts a singularity at the start, and its own failure there.** Describing it needs quantum gravity, which nobody has.",
+      "**Whether time had a beginning is open.** Proposals such as the no-boundary idea are untested speculation."
+    ]
+  }
 }

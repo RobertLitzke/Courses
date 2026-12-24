@@ -68,5 +68,52 @@
       "title": "Carrion insects",
       "text": "Flies and beetles that feed and lay their eggs on dead animals, drawn from afar by the smell of decay."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "title": "Flowers that make heat",
+      "unit": "°C",
+      "min": -10,
+      "max": 40,
+      "ticks": [
+        -10,
+        0,
+        10,
+        20,
+        30,
+        40
+      ],
+      "rows": [
+        {
+          "name": "Sacred lotus flower",
+          "from": 30,
+          "value": 35,
+          "label": "30 to 35 °C",
+          "color": "heat"
+        },
+        {
+          "name": "Air around it",
+          "from": 10,
+          "value": 30,
+          "label": "10 to 30 °C",
+          "color": "co2"
+        },
+        {
+          "name": "Skunk cabbage, frosty nights",
+          "from": 19,
+          "value": 21,
+          "label": "near 20 °C",
+          "note": "up to 30 °C warmer than the air",
+          "color": "heat"
+        }
+      ]
+    },
+    "title": "Heat-making flowers",
+    "keep": [
+      "**Heat-making flowers burn starch through a short cut**: the alternative oxidase lets its energy out as heat instead of into ATP.",
+      "**A sacred lotus holds itself between 30 and 35 °C**, burning more as the air cools, like a thermostat.",
+      "**The warmth rewards pollinators or spreads scent**: beetles spend the night in a warm lotus, and titan arum's heat carries its stench."
+    ]
   }
 }

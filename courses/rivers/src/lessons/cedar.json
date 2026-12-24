@@ -377,5 +377,69 @@
       "title": "Piping",
       "text": "Piping starts where seepage leaves the ground, at the toe of a slope (its foot) or of a levee, where the water's push can lift grains free. Engineers watch for sand boils, muddy springs bubbling up behind a levee in flood, for this reason, and lay filters of sand and gravel sorted by size at the toes of earth dams, so that water can leave but grains cannot."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 230,
+      "ground": "dusk",
+      "label": "Reservoir water seeping through a gravel moraine to springs beyond it",
+      "items": [
+        {"k": "box", "at": [0, 70], "w": 150, "h": 160, "fill": "#5aa6c6"},
+        {"k": "line", "pts": [[0, 70], [150, 70]], "stroke": "#e3f4f2", "w": 1.6},
+        {
+          "k": "land",
+          "pts": [[0, 200], [110, 200], [150, 64], [180, 44], [250, 46], [330, 170], [360, 176]],
+          "base": 231,
+          "fill": "#4a6158"
+        },
+        {
+          "k": "line",
+          "pts": [[140, 110], [230, 120], [318, 158]],
+          "stroke": "#3cc4bd",
+          "w": 2,
+          "dash": true,
+          "arrow": false
+        },
+        {
+          "k": "line",
+          "pts": [[144, 136], [230, 142], [318, 158]],
+          "stroke": "#3cc4bd",
+          "w": 2,
+          "dash": true,
+          "arrow": true
+        },
+        {
+          "k": "line",
+          "pts": [[148, 162], [230, 164], [318, 158]],
+          "stroke": "#3cc4bd",
+          "w": 2,
+          "dash": true,
+          "arrow": false
+        },
+        {"k": "circle", "c": [322, 162], "r": 4, "fill": "#9fd8ec"},
+        {"k": "span", "a": [22, 70], "b": [22, 200]},
+        {"k": "text", "at": [30, 140], "text": "depth", "color": "#0b3f4c", "raw": true, "as": "note"},
+        {"k": "text", "at": [30, 94], "text": "reservoir", "color": "#0b3f4c", "raw": true},
+        {"k": "text", "at": [168, 34], "text": "moraine: sand and gravel"},
+        {"k": "text", "at": [214, 196], "text": "seepage", "color": "#3cc4bd", "raw": true},
+        {"k": "text", "at": [352, 150], "text": "springs", "anchor": "end"},
+        {
+          "k": "text",
+          "at": [8, 222],
+          "text": "twice the depth: about four times the seepage",
+          "as": "note",
+          "color": "cream",
+          "raw": true
+        }
+      ]
+    },
+    "title": "A reservoir against a moraine",
+    "keep": [
+      "**A moraine bank leaks.** The sand and gravel left by the ice sheet lets reservoir water seep through, where rock would hold it.",
+      "**Twice the depth gives about four times the seepage**: twice the push, through twice the soaked thickness of gravel.",
+      "**Seepage that carries grains can collapse a slope.** Springs that wash sand out hollow it from below, and the way grows.",
+      "**Dams often fail around or under their walls**, where water finds a way through the ground, rather than by the wall breaking."
+    ]
   }
 }

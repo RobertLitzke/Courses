@@ -293,5 +293,86 @@
       "text": "An arpeggiator steps on a clock, and the clock can come from outside. Synths, drum machines and sequencers send one another clock pulses, usually twenty-four per beat: over a DIN cable as MIDI clock, or on older Roland gear as a separate sync signal. The machine that sends the clock sets the tempo, and every machine following it steps in time."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "rolls": [
+        {
+          "name": "Up, 2 octaves, 1/16",
+          "note": "holding C, E, G",
+          "rows": [
+            "G5",
+            "E5",
+            "C5",
+            "G4",
+            "E4",
+            "C4"
+          ],
+          "notes": [
+            5,
+            4,
+            3,
+            2,
+            1,
+            0,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "name": "Down, 1 octave, 1/8",
+          "note": "the same chord",
+          "rows": [
+            "G4",
+            "E4",
+            "C4"
+          ],
+          "notes": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            0,
+            0,
+            1,
+            1
+          ],
+          "tie": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        }
+      ]
+    },
+    "title": "The arpeggiator",
+    "keep": [
+      "**An arpeggiator plays the held notes one at a time**, at a steady rate, in an order: up, down, as played or random.",
+      "**Octaves repeats the pattern higher.** At 2 it plays as held, then an octave up, before going round.",
+      "**Rate is counted in notes of the beat**, 1/8, 1/16 or 1/32, and swing delays every second step.",
+      "**Hold keeps the last chord playing** after the keys come up, leaving both hands for the knobs."
+    ]
+  }
 }

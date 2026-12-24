@@ -424,5 +424,128 @@
       "text": "Ussachevsky wanted control over how each note began and ended for his tape and electronic pieces. Moog built envelope generators to his description; Moog's own panels labelled the stages differently (attack time, initial decay, sustain level, final decay). The tidy four letters A, D, S, R caught on from ARP, Moog's great rival in the early 1970s."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "time",
+    "options": {
+      "rows": [
+        {
+          "name": "Amplifier envelope",
+          "note": "bar: the key held",
+          "color": "time",
+          "h": 70,
+          "pts": [
+            [
+              0.02,
+              0
+            ],
+            [
+              0.14,
+              1
+            ],
+            [
+              0.32,
+              0.55
+            ],
+            [
+              0.7,
+              0.55
+            ],
+            [
+              0.92,
+              0
+            ]
+          ],
+          "gates": [
+            [
+              0.02,
+              0.7
+            ]
+          ],
+          "levels": [
+            [
+              0.55,
+              "sustain level"
+            ]
+          ],
+          "spans": [
+            [
+              0.02,
+              0.14,
+              "attack"
+            ],
+            [
+              0.14,
+              0.32,
+              "decay",
+              1
+            ],
+            [
+              0.7,
+              0.92,
+              "release"
+            ]
+          ]
+        },
+        {
+          "name": "Envelope on the filter",
+          "note": "starts bright, settles darker",
+          "color": "filter",
+          "h": 60,
+          "pts": [
+            [
+              0.02,
+              0.3
+            ],
+            [
+              0.06,
+              1
+            ],
+            [
+              0.4,
+              0.5
+            ],
+            [
+              0.7,
+              0.5
+            ],
+            [
+              0.92,
+              0.3
+            ]
+          ],
+          "gates": [
+            [
+              0.02,
+              0.7
+            ]
+          ],
+          "levels": [
+            [
+              0.3,
+              "cutoff knob",
+              "left",
+              "below"
+            ]
+          ],
+          "spans": [
+            [
+              0.02,
+              0.06,
+              "Env amt opens it",
+              0,
+              "start"
+            ]
+          ]
+        }
+      ]
+    },
+    "title": "The ADSR envelope",
+    "keep": [
+      "**Attack, decay and release are times; sustain is a level.** The note falls to the sustain level and holds there while the key is down.",
+      "**Release is the fade after the key comes up.**",
+      "**A piano has no sustain and an organ full sustain.**",
+      "**An envelope on the filter makes each note start bright and darken.** Env amt counts in octaves above the cutoff, so set the cutoff low."
+    ]
+  }
 }

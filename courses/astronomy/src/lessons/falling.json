@@ -68,5 +68,18 @@
     "**Inverse-square gravity explains Kepler's rules.** A pull toward the Sun that weakens with the square of distance produces ellipses, equal areas, and the period rule."
   ],
   "journal": [],
-  "footnotes": {"fishes":{"kind":"digression","title":"The book of fishes","text":"The Royal Society had agreed to publish the *Principia* but had spent its printing money on Francis Willughby's *History of Fishes*, which sold badly. Halley, who was not rich, paid for it himself, and was later offered part of his salary as the Society's clerk in unsold copies of the fish book."},"hooke":{"kind":"digression","title":"Hooke's claim","text":"Hooke had suggested in letters to Newton in 1679 and 1680 that the planets were pulled by a force falling off as the square of the distance, and he wanted credit for it. Newton, furious, struck most mentions of Hooke from the *Principia*, and the two stayed enemies until Hooke's death in 1703."}}
+  "footnotes": {"fishes":{"kind":"digression","title":"The book of fishes","text":"The Royal Society had agreed to publish the *Principia* but had spent its printing money on Francis Willughby's *History of Fishes*, which sold badly. Halley, who was not rich, paid for it himself, and was later offered part of his salary as the Society's clerk in unsold copies of the fish book."},"hooke":{"kind":"digression","title":"Hooke's claim","text":"Hooke had suggested in letters to Newton in 1679 and 1680 that the planets were pulled by a force falling off as the square of the distance, and he wanted credit for it. Newton, furious, struck most mentions of Hooke from the *Principia*, and the two stayed enemies until Hooke's death in 1703."}},
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "moon-drop"
+    },
+    "title": "Gravity and orbits",
+    "keep": [
+      "**Gravity weakens as the square of the distance.** The Moon, 60 times farther from the Earth's center than an apple, falls 3,600 times less: 1.4 mm in a second against 4.9 m.",
+      "**An orbit is falling while moving sideways** fast enough that the ground curves away as fast as you fall.",
+      "**From 400 km up, a circular orbit takes about 7.7 km/s**; about 10.9 km/s escapes for good.",
+      "**One pull explains Kepler's rules.** A pull toward the Sun that weakens as the square of the distance gives ellipses, equal areas and the period rule."
+    ]
+  }
 }

@@ -107,5 +107,32 @@
       "title": "The Lincoln–Petersen index",
       "text": "In 1930 the American ornithologist Frederick Lincoln hit on the same method independently, using leg bands on ducks flying along North American migration routes to estimate continent-wide waterfowl numbers. Ecologists now usually call the formula the **Lincoln–Petersen** estimator. Two centuries earlier, in 1802, Pierre-Simon Laplace had used an equivalent ratio to estimate the population of France from birth registers."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 260,
+      "x": {"from": 0, "to": 18, "marks": [0, 6, 12, 18], "name": "hours"},
+      "y": {"from": 0, "to": 800, "marks": [0, 200, 400, 600, 800], "name": "yeast, Carlson's units"},
+      "levels": [{"v": 665, "color": "soft"}],
+      "series": [
+        {"src": "exp", "r": 0.53, "cap": 800, "as": "dash", "color": "soft"},
+        {"src": "logistic", "r": 0.53, "k": 665, "as": "line", "color": "model"},
+        {"src": "carlson", "as": "dots", "color": "data"}
+      ],
+      "marks": [
+        {"at": [7.2, 760], "text": "no brake: doubles", "anchor": "end", "color": "soft"},
+        {"at": [18, 665], "dy": -8, "text": "carrying capacity", "anchor": "end"},
+        {"at": [10.5, 250], "text": "dots: yeast counted"},
+        {"at": [10.5, 250], "dy": 15, "text": "line: logistic model", "color": "model"}
+      ]
+    },
+    "title": "Doubling and the brake",
+    "keep": [
+      "**Growth by a fixed share doubles in a fixed time.** Divide 70 by the yearly growth in percent: at 2 percent a year a population doubles in about 35 years.",
+      "**A population is a stock with births flowing in and deaths flowing out.** It holds steady only when the two flows are equal.",
+      "**Crowding brakes growth toward a carrying capacity.** The logistic curve rises, bends and levels off where births equal deaths.",
+      "**Mark and recapture estimates a hidden population.** It is about the number tagged times the second catch, divided by the tagged animals in that catch."
+    ]
   }
 }

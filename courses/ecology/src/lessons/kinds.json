@@ -91,5 +91,24 @@
       "title": "Watch from a crane",
       "text": "Fogging knocks down whatever is in a tree at dawn, including insects just resting on the leaves with no interest in eating them. To watch living insects in the crown instead, biologists in Panama in 1990 put up a construction tower crane in the forest and rode out over the treetops in a steel gondola. Eleven canopy cranes now stand in forests from Panama to Papua New Guinea and north Queensland."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "bars": {"max": 9},
+      "rows": [
+        {"name": "Named so far", "note": "all life", "value": 2.1, "says": "about 2.1 million", "color": "ink"},
+        {"name": "Insects", "note": "estimate", "value": 5.5, "says": "about 5.5 million", "color": "prey"},
+        {"name": "All arthropods", "note": "estimate", "value": 6, "says": "about 5 to 7 million", "color": "rival"},
+        {"name": "Plants, animals and fungi", "note": "estimate", "value": 8.7, "says": "about 8.7 million", "color": "plant"}
+      ]
+    },
+    "title": "How many kinds there are",
+    "keep": [
+      "**Biologists have named about two million species.** Estimates of the real total run from a few million to ten million or more.",
+      "**An estimate built from multiplied guesses is only as good as its weakest link.** Halve a guess you multiply by and the answer halves.",
+      "**A species accumulation curve keeps climbing.** It counts kinds found against effort spent, rises steeply and bends, but almost never levels off, because most kinds are rare.",
+      "**Most small living things have no name yet.** Nearly every bird and mammal is named; most insects, mites, fungi and bacteria are not."
+    ]
   }
 }

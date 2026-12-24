@@ -71,5 +71,36 @@
     "**Helium showed up in the Sun first.** Astronomers found it there in 1868, 27 years before anyone found it on Earth."
   ],
   "journal": [],
-  "footnotes": {"palladium":{"kind":"digression","title":"Wollaston","text":"Wollaston made his fortune by finding a way to purify platinum and work it into vessels, and along the way discovered two new metals, palladium and rhodium."},"fraunhofer":{"kind":"digression","title":"Fraunhofer's early death","text":"Fraunhofer died of tuberculosis in 1826, at 39. It has often been suggested that years of breathing fumes from glass furnaces, which used lead and other heavy metals, had weakened him."},"bunsen":{"kind":"digression","title":"Bunsen's hazardous lab","text":"Bunsen was an experimentalist of alarming courage. Early in his career, an explosion of an arsenic compound cost him the sight in his right eye and nearly killed him with poison. To isolate a single drop of rubidium for study, he and Kirchhoff boiled down forty-four thousand litres of mineral water."},"twin-letters":{"kind":"digression","title":"Two letters on the same afternoon","text":"Janssen's report took two months to travel by ship from India to Paris. Lockyer's letter from London arrived at the French Academy of Sciences on the very same day, 26 October 1868, and the two papers were read out minutes apart. The French later struck a medal bearing both men's profiles."}}
+  "footnotes": {"palladium":{"kind":"digression","title":"Wollaston","text":"Wollaston made his fortune by finding a way to purify platinum and work it into vessels, and along the way discovered two new metals, palladium and rhodium."},"fraunhofer":{"kind":"digression","title":"Fraunhofer's early death","text":"Fraunhofer died of tuberculosis in 1826, at 39. It has often been suggested that years of breathing fumes from glass furnaces, which used lead and other heavy metals, had weakened him."},"bunsen":{"kind":"digression","title":"Bunsen's hazardous lab","text":"Bunsen was an experimentalist of alarming courage. Early in his career, an explosion of an arsenic compound cost him the sight in his right eye and nearly killed him with poison. To isolate a single drop of rubidium for study, he and Kirchhoff boiled down forty-four thousand litres of mineral water."},"twin-letters":{"kind":"digression","title":"Two letters on the same afternoon","text":"Janssen's report took two months to travel by ship from India to Paris. Lockyer's letter from London arrived at the French Academy of Sciences on the very same day, 26 October 1868, and the two papers were read out minutes apart. The French later struck a medal bearing both men's profiles."}},
+  "plate": {
+    "draw": "spectra",
+    "options": {
+      "rows": [
+        {
+          "name": "A hot, dense body",
+          "note": "glows at every color",
+          "kind": "all"
+        },
+        {
+          "name": "A thin hot gas",
+          "note": "bright lines at its own colors: hydrogen",
+          "kind": "bright",
+          "element": "hydrogen"
+        },
+        {
+          "name": "A cooler gas in front of a hot body",
+          "note": "dark lines at the same colors",
+          "kind": "dark",
+          "element": "hydrogen"
+        }
+      ]
+    },
+    "title": "Three kinds of spectrum",
+    "keep": [
+      "**A hot, dense body glows at every color**; a thin hot gas glows only at its own colors, as bright lines.",
+      "**A cooler gas in front of a hotter source takes out its own colors** as dark lines, at the same places as its bright ones.",
+      "**Each element's set of lines is its fingerprint.** Sodium's yellow pair matches the Sun's dark D line.",
+      "**The Sun's dark lines name the elements in its outer gas**: sodium, iron, magnesium, calcium, hydrogen and more."
+    ]
+  }
 }

@@ -396,5 +396,63 @@
       "text": "A semitone is the step from one piano key to the very next, black or white. In frequency it is a change of about 6 percent, so twelve of them double the frequency and make an octave."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "time",
+    "options": {
+      "rows": [
+        {
+          "name": "LFO on pitch: vibrato",
+          "note": "one second; dashed: the note",
+          "color": "wave",
+          "fn": "sine",
+          "cycles": 6,
+          "amp": 0.6,
+          "levels": [
+            [
+              0
+            ]
+          ],
+          "spans": [
+            [
+              0,
+              0.1667,
+              "one cycle",
+              0,
+              "start"
+            ]
+          ]
+        },
+        {
+          "name": "LFO on cutoff: wah",
+          "note": "a slow, deep sweep",
+          "color": "filter",
+          "fn": "sine",
+          "cycles": 1.5,
+          "amp": 0.8,
+          "h": 50
+        },
+        {
+          "name": "LFO on level: tremolo",
+          "note": "a pulsing volume",
+          "color": "wave",
+          "fn": "sine",
+          "cycles": 80,
+          "amp": 0.9,
+          "am": [
+            4,
+            0.85
+          ],
+          "h": 50
+        }
+      ]
+    },
+    "title": "The LFO",
+    "keep": [
+      "**An LFO is an oscillator too slow to hear that turns a knob for you.** Depth is how far it turns it, rate how fast.",
+      "**The destination decides the effect**: pitch gives vibrato, the cutoff a wah, the width a shimmer, the level tremolo.",
+      "**A singer's vibrato is about six cycles a second, half a semitone each way**, and is heard as one rich pitch.",
+      "**A Leslie speaker's spinning horn makes vibrato by the Doppler effect**, and tremolo as it turns toward the listener and away."
+    ]
+  }
 }

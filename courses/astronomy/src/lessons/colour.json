@@ -70,5 +70,18 @@
     "**Color and brightness together set star size.** Stars at the same temperature put out equal light per square meter, so a much brighter star must be much larger."
   ],
   "journal": [],
-  "footnotes": {"kelvin":{"kind":"technical","title":"Kelvin","text":"The scale is named after William Thomson, Lord Kelvin, who proposed an absolute temperature scale in 1848; he comes back in *What makes the Sun shine?*, trying to work out the age of the Sun. Temperatures on it are said in kelvin, not degrees kelvin."},"wien":{"kind":"technical","title":"Wien's law","text":"Found by Wilhelm Wien in 1893: the peak wavelength times the temperature is always the same, about 2.9 millimetre-kelvins. At 5,800 K the peak is near 500 nanometres; at 3,000 K, the temperature of a lamp filament, it is near 1,000, in the infrared, which is why old filament bulbs gave off far more heat than light."},"zubeneschemali":{"kind":"digression","title":"Green stars in the eye","text":"Stargazers sometimes report seeing a green tint in Beta Librae (Zubeneschamali), or in the fainter companion of the orange star Antares. In Beta Librae, which is really blue-white, it seems to be a quirk of how different eyes judge a dim bluish point against the night sky. Next to Antares it is a trick of contrast: the eye, flooded with orange light, shifts a neighbouring white or bluish star toward green."}}
+  "footnotes": {"kelvin":{"kind":"technical","title":"Kelvin","text":"The scale is named after William Thomson, Lord Kelvin, who proposed an absolute temperature scale in 1848; he comes back in *What makes the Sun shine?*, trying to work out the age of the Sun. Temperatures on it are said in kelvin, not degrees kelvin."},"wien":{"kind":"technical","title":"Wien's law","text":"Found by Wilhelm Wien in 1893: the peak wavelength times the temperature is always the same, about 2.9 millimetre-kelvins. At 5,800 K the peak is near 500 nanometres; at 3,000 K, the temperature of a lamp filament, it is near 1,000, in the infrared, which is why old filament bulbs gave off far more heat than light."},"zubeneschemali":{"kind":"digression","title":"Green stars in the eye","text":"Stargazers sometimes report seeing a green tint in Beta Librae (Zubeneschamali), or in the fainter companion of the orange star Antares. In Beta Librae, which is really blue-white, it seems to be a quirk of how different eyes judge a dim bluish point against the night sky. Next to Antares it is a trick of contrast: the eye, flooded with orange light, shifts a neighbouring white or bluish star toward green."}},
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "star-colours"
+    },
+    "title": "Star colors and temperature",
+    "keep": [
+      "**A star's color gives its surface temperature.** A glow turns red, orange, white, then blue as it heats, almost whatever it is made of.",
+      "**Double the temperature and each square meter gives out sixteen times the light.**",
+      "**No star looks green.** A heat glow is so broad that when green is strong, red and blue are strong too, and the mix looks white.",
+      "**Same temperature but much brighter means much bigger**, since equal temperatures give equal light per square meter."
+    ]
+  }
 }

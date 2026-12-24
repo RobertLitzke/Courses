@@ -131,5 +131,16 @@
     "clay": {"kind": "technical", "title": "Why clay holds water and keeps it", "text": "Clay particles are flakes thousandths of a millimetre across, and the gaps between them are smaller still. Water in such narrow gaps is held by its attraction to the flakes' surfaces, so a clay can be half water by volume and still pass almost none of it."},
     "hirst": {"kind": "digression", "title": "The Hirst decision", "text": "In 2016, in Whatcom County v. Hirst, the Washington Supreme Court ruled that a county could not approve a new house supplied by a household well without first checking that the well would not take water from streams that state rules guarantee a minimum flow. Building in rural areas stalled until the legislature passed the Streamflow Restoration Act in 2018. New household wells are allowed again, with a fee and a daily limit on use, and each watershed must plan projects that put back roughly what the wells capture."},
     "lens": {"kind": "technical", "title": "Forty to one", "text": "This is the Ghyben-Herzberg rule, found by Willem Badon Ghyben in the Netherlands in the 1880s and Alexander Herzberg in Germany in 1901. Seawater is about 1.025 times as dense as fresh water, so a column of fresh water balances a column of seawater 1/40 shorter: each metre of fresh water above sea level holds the boundary about 40 metres down. Real lenses blur into the salt water through a zone of mixing at their base, so the rule is a rough estimate of where the boundary lies."}
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"figure": "baseflow-pores"},
+    "title": "Groundwater and baseflow",
+    "keep": [
+      "**Groundwater fills the pores between grains.** Above the water table the pores hold air and water; below it every pore is full.",
+      "**Flow follows the drop in head (Darcy's law).** Double the drop across a layer and the flow doubles; gravel passes water easily and clay almost seals.",
+      "**A gaining stream is fed where the water table stands above its bed.** That baseflow is nearly all of an August river.",
+      "**A stream loses water where the water table lies below its bed**, which a well nearby causes once it takes more than the baseflow."
+    ]
   }
 }

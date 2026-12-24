@@ -79,5 +79,46 @@
       "title": "What Washington counts as income",
       "text": "Washington's disposable income test for the senior property tax exemption starts with federal adjusted gross income and adds back tax-exempt interest, non-taxable Social Security and capital losses, then subtracts out-of-pocket medical, prescription and care costs. Qualified Roth withdrawals, and the part of a share sale that returns what was paid for the shares, are not income for federal tax, and Washington doesn't add them back, so neither counts."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "scale",
+      "title": "Excise tax on selling a Washington home",
+      "unit": "dollars",
+      "items": [
+        {
+          "label": "Sold for $600,000",
+          "value": 9700,
+          "says": "about $9,700",
+          "color": "tax"
+        },
+        {
+          "label": "Sold for $1 million",
+          "value": 16900,
+          "says": "about $16,900",
+          "color": "tax"
+        },
+        {
+          "label": "Sold for $2 million",
+          "value": 41600,
+          "says": "about $41,600",
+          "color": "tax"
+        },
+        {
+          "label": "Sold for $4 million",
+          "value": 109100,
+          "says": "about $109,100",
+          "color": "bad"
+        }
+      ]
+    },
+    "title": "The house",
+    "keep": [
+      "**Paying off a mortgage earns its interest rate.** It pays for a high rate, rarely for a low one, and lowers the income that must be drawn.",
+      "**Up to $250,000 of gain on a main home, $500,000 for a couple, is free of federal tax** after two of the five years before the sale; Washington doesn't tax it.",
+      "**Washington's excise tax runs from 1.1 to 3 percent of the price**, plus up to 0.5 percent local, paid by the seller.",
+      "**The house is a last reserve**: a reverse mortgage line of credit from 62, or a property tax deferral for owners 61 or older."
+    ]
   }
 }

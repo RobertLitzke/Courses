@@ -82,5 +82,25 @@
       "title": "Turnover",
       "text": "In spring and autumn the water at the top and bottom of a temperate lake reaches the same temperature, and wind can mix the whole lake. That turnover carries oxygen from the surface down to the deep water, which is why it mattered so much to Spirit Lake's recovery."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 240,
+      "x": {"from": 1980, "to": 1990.4, "marks": [1980, 1982, 1984, 1986, 1988, 1990], "name": "year"},
+      "y": {"from": 0, "to": 11, "marks": [0, 5, 10], "name": "oxygen in the water, mg per liter"},
+      "series": [{"src": "spirit", "as": "ridge", "color": "water"}],
+      "marks": [
+        {"at": [1980.5, 9.4], "text": "bacteria feeding on dead forest"},
+        {"at": [1980.5, 9.4], "dy": 15, "text": "use the oxygen up"},
+        {"at": [1990.3, 10.3], "dy": 14, "text": "a model", "anchor": "end"}
+      ]
+    },
+    "title": "A lake without oxygen",
+    "keep": [
+      "**A flood of dead matter can strip a lake of oxygen.** Bacteria feeding on it use oxygen faster than the air puts it back, top to bottom.",
+      "**Water without oxygen belongs to other microbes.** Some breathe sulfate and give off hydrogen sulfide, the rotten-egg gas; others make methane.",
+      "**Oxygen returns as the dead matter runs down.** Spirit Lake had oxygen through most of its water again within a few years."
+    ]
   }
 }

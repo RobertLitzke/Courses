@@ -81,5 +81,19 @@
       "title": "The ten-year rule",
       "text": "A few non-spouse heirs still qualify for lifetime payouts: minor children of the owner (until they reach 21, when the ten-year clock starts), disabled or chronically ill beneficiaries, and anyone less than ten years younger than the owner. If the owner died after reaching the age for required withdrawals, most other heirs must also take annual withdrawals during the ten years."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "model": "torpedo",
+      "ss": 50000
+    },
+    "title": "Withdrawal order and hidden rates",
+    "keep": [
+      "**Spending taxable money first often costs most** for large pre-tax savings. Fill each year's low brackets with something.",
+      "**Required withdrawals start at 73, or 75 for those born in 1960 or later**: the year-end balance divided by the IRS figure, 24.6 at 75.",
+      "**In the Social Security torpedo range a dollar adds up to $1.85 of taxable income**, costing 22 percent in the 12 percent bracket.",
+      "**IRMAA tiers are cliffs and look back two years.** For a couple the first starts above $218,000 of MAGI."
+    ]
   }
 }

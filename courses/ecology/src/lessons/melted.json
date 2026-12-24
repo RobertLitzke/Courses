@@ -82,5 +82,77 @@
       "title": "Koch's test",
       "text": "Robert Koch used these steps to show which bacteria cause anthrax and tuberculosis. They are called Koch's postulates. They can't always be met, since some germs can't be grown alone, but when they are met they are strong evidence."
     }
+  },
+  "plate": {
+    "draw": "web",
+    "options": {
+      "h": 280,
+      "nodes": [
+        {
+          "id": "sun",
+          "at": [40, 48],
+          "shape": "star",
+          "size": 44,
+          "color": "predator",
+          "name": "Sunflower star",
+          "note": "fell by more than 90%",
+          "r": 26,
+          "anchor": "start",
+          "dx": 32.2,
+          "dy": -31.6
+        },
+        {
+          "id": "urchins",
+          "at": [40, 140],
+          "shape": "urchin",
+          "size": 30,
+          "color": "prey",
+          "name": "Urchins",
+          "note": "graze the kelp to barrens",
+          "r": 22,
+          "anchor": "start",
+          "dx": 24.5,
+          "dy": -26.0
+        },
+        {
+          "id": "kelp",
+          "at": [40, 224],
+          "shape": "grass",
+          "size": 34,
+          "color": "plant",
+          "name": "Kelp",
+          "r": 10,
+          "anchor": "start",
+          "dx": 26.700000000000003,
+          "dy": -37.6
+        },
+        {
+          "id": "ochre",
+          "at": [296, 84],
+          "shape": "star",
+          "size": 44,
+          "color": "predator",
+          "name": "Ochre star",
+          "note": "refilled many shores",
+          "r": 26,
+          "dy": -80,
+          "anchor": "middle"
+        },
+        {"id": "mussels", "at": [296, 190], "box": true, "name": "Mussels", "color": "sea"}
+      ],
+      "links": [{"from": "mussels", "to": "ochre"}, {"from": "urchins", "to": "sun"}, {"from": "kelp", "to": "urchins"}],
+      "words": [
+        {"at": [296, 240], "text": "on the shore", "anchor": "middle"},
+        {"at": [12, 272], "text": "on the seafloor"},
+        {"at": [348, 272], "text": "arrows: eaten by", "anchor": "end"}
+      ]
+    },
+    "title": "Two sea stars, two chains",
+    "keep": [
+      "**Losing one predator can strip a kelp forest.** With sunflower stars gone, purple urchins multiplied, left their crevices and grazed the kelp.",
+      "**An urchin barren can outlast its cause.** Urchins live for years on almost nothing and eat any young kelp that settles.",
+      "**Koch's test names a disease's cause.** Find the germ in every sick animal, grow it alone, give it to healthy ones and watch them fall ill; *Vibrio pectenicida* passed it for sea star wasting.",
+      "**Related species recover at different speeds.** Young ochre stars refilled many shores within a few years; the sunflower star is critically endangered."
+    ]
   }
 }

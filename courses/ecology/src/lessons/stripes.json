@@ -82,5 +82,32 @@
       "title": "Marine reserves",
       "text": "Some of the best tide pools in Washington, including Salt Creek's Tongue Point and Rosario Beach, are marine reserves where nothing may be collected. Ranger and volunteer guides often lead walks at the lowest summer tides."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "src": "shore",
+      "h": 310,
+      "scale": {
+        "from": -1,
+        "to": 4,
+        "marks": [[-1, "−1"], [0, "0"], [1, "1"], [2, "2"], [3, "3"], [4, "4 m"]],
+        "name": "height above the lowest normal low tide"
+      },
+      "rows": [
+        {"note": "wet by spray and the highest tides"},
+        {"note": "can stand being dry most of the day"},
+        {"note": "can stand less"},
+        {"note": "only a few hours dry"},
+        {"note": "bared only by the lowest tides"}
+      ]
+    },
+    "title": "Zones of a rocky shore",
+    "keep": [
+      "**A rocky shore is banded by height.** From the top: black lichen, acorn barnacles, mussels and rockweed, sea stars and red algae, then kelp and surfgrass.",
+      "**Drying sets the top of each band; other species set the bottom.** Each kind can last only so long out of water, and lower down something crowds it out or eats it.",
+      "**Waves and shade lift the bands.** They sit higher on a wave-beaten point than in a sheltered cove.",
+      "**The Salish Sea has mixed tides.** Two unequal highs and lows come each day, and the lowest fall at midday in late spring and summer and at night in winter."
+    ]
   }
 }

@@ -92,5 +92,18 @@
       "title": "The chloroplast gene",
       "text": "The gene was *rbcL*, which sits in the chloroplast, the green body inside a plant cell that carries a small ring of DNA of its own. It encodes the large subunit of RuBisCO, the enzyme that grabs carbon dioxide from the air in photosynthesis. Every green plant has it, and because the job barely allows mistakes, the gene changes slowly enough to compare across all seed plants."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "two"
+    },
+    "title": "Monocots and eudicots",
+    "keep": [
+      "**Monocots have one seed leaf, parallel veins and flower parts in threes or sixes**: grasses, lilies, onions, palms, orchids.",
+      "**Eudicots have two seed leaves, net veins and parts in fours or fives**: beans, roses, oaks, cabbages, sunflowers.",
+      "**DNA sorts flowering plants better than looks do**: the sacred lotus sits beside plane trees, not water lilies.",
+      "**Amborella is on the first branch to split off**, a cousin of all other flowering plants, not their ancestor."
+    ]
   }
 }

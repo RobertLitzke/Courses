@@ -788,5 +788,15 @@
       "title": "The White and the Green",
       "text": "Until 1906 the White River flowed north through Auburn to join the Green River, and their combined channel below Auburn was called the White River all the way to the Black River at Tukwila. In November 1906 a flood and logjam diverted the White permanently south into the Puyallup River towards Tacoma. Today the river that meets the old Black River channel at Tukwila is called the Green River."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"figure": "lowering-locks"},
+    "title": "A lake's outlet and the locks",
+    "keep": [
+      "**A lake's level is set by its outlet.** The water rises until it spills over the lowest point of its rim.",
+      "**A lake lowered below its outlet river's bed leaves the river dry**, but for rain from its own small valley.",
+      "**Every lockage lets heavy salt water in.** It slides upstream along the bottom; a barrier on the floor and a drain send it back to the Sound."
+    ]
   }
 }

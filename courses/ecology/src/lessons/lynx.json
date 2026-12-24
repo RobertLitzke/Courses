@@ -106,5 +106,29 @@
       "title": "The vedalia beetle",
       "text": "In 1888 the entomologist Albert Koebele travelled to Australia to find what kept the cottony cushion scale scarce in its native home. He shipped back a few hundred vedalia ladybirds (*Rodolia cardinalis*) packed on ice. Bred in mesh tents over infested orange trees in Los Angeles, the beetles cleared whole orchards within months and saved the Californian citrus industry for a total travel bill of about $1,500."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "x": {"from": 1900, "to": 1920, "marks": [[1900, "0"], [1905, "5"], [1910, "10"], [1915, "15"], [1920, "20"]], "name": "years"},
+      "y": {"from": 0, "to": 170, "marks": [0, 50, 100, 150], "name": "thousands"},
+      "series": [
+        {"src": "cycle", "k": 0, "as": "ridge", "color": "prey", "fill": 0.4},
+        {"src": "cycle", "k": 1, "as": "ridge", "color": "predator", "fill": 0.4}
+      ],
+      "marks": [
+        {"at": [1900.4, 140], "text": "hares", "as": "name", "color": "prey"},
+        {"at": [1907.2, 84], "text": "lynx, a year\nor two behind", "color": "predator"},
+        {"at": [1910, 155], "text": "a model", "anchor": "middle"}
+      ]
+    },
+    "title": "Predator and prey cycles",
+    "keep": [
+      "**Predator numbers trail their prey's.** In a cycle the prey peak first and the predators a year or two after.",
+      "**Prey held back by their own crowding damp the cycle.** The swings shrink until both settle at steady numbers.",
+      "**Killing predator and prey alike tends to help the prey.** Taking the same share of both lowers the predators' average and raises the prey's.",
+      "**A broad spray can make a pest worse.** It kills the pest's enemies too, and they recover more slowly than the pest."
+    ]
   }
 }

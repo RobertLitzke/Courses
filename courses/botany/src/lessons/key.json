@@ -89,5 +89,45 @@
       "title": "Sorting with a needle",
       "text": "On an edge-notched card, each species had its own card with a row of holes around the rim, one hole per feature. Where a plant had that feature, the card's hole was clipped open into a notch. Pushing a knitting needle through the hole for 'leaves opposite' and lifting the pack let all the opposite-leaved cards drop out on the table."
     }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "title": "Reading a key",
+      "labelWidth": 30,
+      "widths": [
+        2.1,
+        1
+      ],
+      "rows": [
+        [
+          "1a",
+          "Leaves narrow, parallel-veined, all from the base",
+          "Common camas"
+        ],
+        [
+          "1b",
+          "Leaves net-veined, on a leafy stem",
+          "go to 2"
+        ],
+        [
+          "2a",
+          "Leaves opposite, in pairs",
+          "go to 3"
+        ],
+        [
+          "2b",
+          "Leaves alternate, one at each node",
+          "go to 5"
+        ]
+      ]
+    },
+    "title": "Using a key",
+    "keep": [
+      "**A couplet is two statements, and exactly one fits your plant**; it sends you to another couplet or gives a name.",
+      "**Read both halves before choosing, and check the name against a description.** If it doesn't fit, go back to the last couplet you were unsure of.",
+      "**A multi-access key starts from whatever you can see**, narrowing the list in any order.",
+      "**Take notes beside the plant**: place, ground and shade, height, leaf arrangement, both sides of a leaf, the flower from front and side, any smell."
+    ]
   }
 }

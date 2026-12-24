@@ -60,5 +60,58 @@
       "title": "The black border",
       "text": "The black rim around a map lichen, and between the yellow-green islands within it, is the **prothallus**: a mat of dark fungal hyphae growing out onto the bare rock ahead of the algal partner. New islands form where those hyphae capture green algae."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "title": "Dating rock by its largest lichen",
+    "options": {
+      "x": {
+        "from": 0,
+        "to": 300,
+        "marks": [
+          0,
+          100,
+          200,
+          300
+        ],
+        "name": "years the rock has been bare"
+      },
+      "y": {
+        "from": 0,
+        "to": 130,
+        "marks": [
+          0,
+          50,
+          100
+        ],
+        "name": "largest map lichen, mm"
+      },
+      "series": [
+        {
+          "fn": "lichen",
+          "color": "model",
+          "label": "growth curve",
+          "at": [
+            170,
+            92
+          ],
+          "anchor": "end"
+        }
+      ],
+      "dots": "stones",
+      "dotsLabel": "dated gravestones",
+      "dotsAt": [
+        118,
+        28
+      ],
+      "foot": "A cold mountain region; the curve is local.",
+      "label": "The largest map lichen against the age of the surface: a delay of a few years, then steady growth"
+    },
+    "keep": [
+      "**Measure the largest lichen**, or the mean of the five largest, along its longest axis. It most likely settled first.",
+      "**The map lichen is the usual clock**: a yellow-green crust edged in black, on hard acidic rock from the Arctic to high mountains.",
+      "**Calibrate on surfaces of known age**, such as dated gravestones in the same region. After a few years' delay the largest lichen grows at a steady rate.",
+      "**Old dates are the least sure.** Growth varies with climate, rock and exposure, and slows beyond a few centuries."
+    ]
   }
 }

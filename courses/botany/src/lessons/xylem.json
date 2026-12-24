@@ -99,5 +99,48 @@
       "title": "Pits",
       "text": "Pits are thin, porous spots in the woody wall of a xylem pipe that let water pass sideways into neighbouring pipes. Under normal pull, surface tension stops air in an empty pipe from squeezing through the microscopic pores of a pit into a working neighbour, so a single broken column stays quarantined."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "title": "How high water is lifted",
+      "unit": "m",
+      "max": 135,
+      "ticks": [
+        0,
+        50,
+        100
+      ],
+      "rows": [
+        {
+          "name": "Suction pump",
+          "value": 10,
+          "label": "about 10 m",
+          "note": "the air's push can raise water no higher",
+          "color": "water"
+        },
+        {
+          "name": "Coast redwood, the tallest tree",
+          "value": 116,
+          "label": "116 m",
+          "note": "pulled up from the leaves, under tension",
+          "color": "water"
+        },
+        {
+          "name": "Estimated limit for a redwood",
+          "from": 122,
+          "value": 130,
+          "label": "122 to 130 m",
+          "color": "co2"
+        }
+      ]
+    },
+    "title": "How a tree lifts water",
+    "keep": [
+      "**Suction lifts water only about 10 meters**, since only the air's push raises it; trees lift water past 100 meters by pulling.",
+      "**Evaporation from the leaves pulls an unbroken thread of water** up the xylem, dead pipes from roots to leaves.",
+      "**Xylem water is under tension**, pressure below zero: a pull of two megapascals or more in a tall tree on a dry day.",
+      "**Too much tension snaps the column**, cavitation; in drought, broken pipes can kill branches and whole trees."
+    ]
   }
 }

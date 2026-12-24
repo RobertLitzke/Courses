@@ -93,5 +93,18 @@
       "title": "The stakes of the Cygnus X-1 bet",
       "text": "The written wager, signed in December 1974, reads: “Whereas Stephen Hawking has such a large investment in General Relativity and Black Holes and desires an insurance policy, and whereas Kip Thorne likes to live dangerously without an insurance policy, Therefore be it resolved that Stephen Hawking bets 1 year of Penthouse as against Kip Thorne's 4 years of Private Eye that Cygnus X-1 does not contain a black hole of mass above the Chandrasekhar limit.” Hawking paid up in 1990, though according to Thorne's wife Carolee, the subscription was not well received at home."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "same-orbit"
+    },
+    "title": "Black holes",
+    "keep": [
+      "**Enough mass in a small enough space traps light.** Nothing, not even light, escapes from inside the event horizon.",
+      "**The Sun would have to shrink to 6 km across** to become one; dead cores above two or three Suns collapse that far.",
+      "**From far away a black hole pulls like any other mass.** The Earth would orbit a black hole of the Sun's mass unchanged.",
+      "**A hidden black hole shows itself by its companion.** In Cygnus X-1 a blue supergiant circles an unseen partner of about 21 Suns."
+    ]
   }
 }

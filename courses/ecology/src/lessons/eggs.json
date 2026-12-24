@@ -90,5 +90,32 @@
       "title": "PCBs and the orcas",
       "text": "PCBs were used in electrical equipment and paints until they were banned in the 1970s. They linger in the mud of industrial harbours. Mother orcas pass much of their load to their first calves in their milk, which is one reason the southern residents of Puget Sound struggle to raise young."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 260,
+      "left": 56,
+      "x": {"from": -0.6, "to": 4.6, "marks": []},
+      "y": {"from": 2e-05, "to": 50, "log": true, "marks": [[0.0001, "0.0001"], [0.01, "0.01"], [1, "1"], [50, ""]], "name": "DDT, parts per million"},
+      "series": [{"src": "woodwell", "as": "bars", "color": "deaths", "width": 34, "opacity": 0.35}, {"src": "woodwell", "as": "dots", "color": "data"}],
+      "marks": [
+        {"at": [4, 13.8], "dy": -10, "text": "13.8", "anchor": "middle"},
+        {"at": [0, 5e-05], "dx": 8, "dy": -6, "text": "0.00005"},
+        {"at": [0, 2e-05], "dy": 18, "text": "water", "anchor": "middle"},
+        {"at": [1, 2e-05], "dy": 32, "text": "plankton", "anchor": "middle"},
+        {"at": [2, 2e-05], "dy": 18, "text": "small fish", "anchor": "middle"},
+        {"at": [3, 2e-05], "dy": 32, "text": "fish eaters", "anchor": "middle"},
+        {"at": [4, 2e-05], "dy": 18, "text": "osprey egg", "anchor": "middle"}
+      ],
+      "bottom": 44
+    },
+    "title": "Biomagnification",
+    "keep": [
+      "**Persistent poisons concentrate up a food chain.** Each animal burns most of its food but keeps fat-soluble poisons such as DDT, so each step multiplies the dose.",
+      "**DDE thins eggshells.** A bird of prey can carry enough to survive and still lay eggs that crack under it.",
+      "**Birds at the top of long chains are hit hardest**: peregrines, ospreys, bald eagles, brown pelicans and sparrowhawks.",
+      "**Banning persistent poisons lets top predators recover, slowly.** PCBs still build up the same way, as in Puget Sound's killer whales."
+    ]
   }
 }

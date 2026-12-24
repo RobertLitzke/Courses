@@ -82,5 +82,105 @@
       "title": "High-deductible plans",
       "text": "To qualify for an HSA in 2026, a health plan must have an annual deductible of at least $1,700 for self-only coverage or $3,400 for a family, and cap annual out-of-pocket costs at $8,500 or $17,000. You also cannot be enrolled in Medicare or covered by another non-qualifying plan."
     }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "cols": [
+        "going in",
+        "growing",
+        "coming out"
+      ],
+      "nameW": 96,
+      "rows": [
+        {
+          "name": "Pre-tax",
+          "color": "pretax",
+          "cells": [
+            {
+              "text": "untaxed"
+            },
+            {
+              "text": "untaxed"
+            },
+            {
+              "text": [
+                "ordinary",
+                "income"
+              ],
+              "tone": 0.44
+            }
+          ]
+        },
+        {
+          "name": "Roth",
+          "color": "roth",
+          "cells": [
+            {
+              "text": "taxed",
+              "tone": 0.44
+            },
+            {
+              "text": "untaxed"
+            },
+            {
+              "text": "untaxed"
+            }
+          ]
+        },
+        {
+          "name": "HSA",
+          "color": "hsa",
+          "cells": [
+            {
+              "text": "untaxed"
+            },
+            {
+              "text": "untaxed"
+            },
+            {
+              "text": [
+                "untaxed for",
+                "health care"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Taxable",
+          "color": "taxable",
+          "cells": [
+            {
+              "text": "taxed",
+              "tone": 0.44
+            },
+            {
+              "text": [
+                "dividends",
+                "taxed"
+              ],
+              "tone": 0.3
+            },
+            {
+              "text": [
+                "the gain",
+                "taxed"
+              ],
+              "tone": 0.3
+            }
+          ]
+        }
+      ],
+      "note": [
+        "Engraved: taxed, closer lines for a higher rate."
+      ]
+    },
+    "title": "Four buckets",
+    "keep": [
+      "**Accounts differ only in when tax falls.** Pre-tax and Roth end equal when the rates in and out match.",
+      "**The rate in is marginal; the rate out is an average.** A couple with no other income can take $100,000 from pre-tax accounts for $7,640, under 8 percent.",
+      "**An HSA skips tax at both ends** when spent on health care, and an old receipt can be reimbursed at any age.",
+      "**A common order of filling**: the employer match, then an HSA, then the 401(k) and IRA, then a taxable account."
+    ]
   }
 }

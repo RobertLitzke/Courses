@@ -10,6 +10,7 @@ import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import type { CourseRelease } from 'didactics/release';
 import course from '../course.json';
 
@@ -42,6 +43,7 @@ defineCourse({
   catalog: { href: '../' },
   encyclopedia: { data: encyclopedia, course: 'botany' },
   offline: { noun: 'photos' },
+  fieldGuide: { plates: PLATES },
   text: {
     files: courseFiles(import.meta.glob('/src/lessons/*.json', { eager: true, import: 'default' })),
     code: () => import('virtual:didactics/code-text').then((m) => m.default),

@@ -111,5 +111,28 @@
       "title": "Wallace's line",
       "text": "Thomas Henry Huxley coined the name \"Wallace's line\" in 1868. The transition zone between the Asian and Australian faunas, from Lombok east to New Guinea, is still called Wallacea."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 260,
+      "x": {"from": 1, "to": 200000, "log": true, "marks": [[1, "1"], [100, "100"], [10000, "10,000"]], "name": "island area, km², ratio scale"},
+      "y": {"from": 2, "to": 120, "log": true, "marks": [2, 10, 50, 100], "name": "kinds of amphibians and reptiles"},
+      "series": [{"src": "area", "z": 0.3, "as": "dash", "color": "model"}, {"src": "darlington", "as": "dots", "color": "data"}],
+      "marks": [
+        {"at": [1.6, 3], "dx": 8, "dy": 4, "text": "Redonda"},
+        {"at": [110000, 76], "dx": -10, "dy": -8, "text": "Cuba", "anchor": "end"},
+        {"at": [2, 60], "text": "ten times the area,"},
+        {"at": [2, 60], "dy": 15, "text": "about twice the kinds"},
+        {"at": [2, 60], "dy": 30, "text": "S = cA^z, z about 0.3", "color": "model"}
+      ]
+    },
+    "title": "The species-area rule",
+    "keep": [
+      "**An island's species count balances arrivals against losses.** The count settles while the list keeps turning over.",
+      "**A big island near the mainland holds the most species.** Distance sets how many arrive; size sets how many die out.",
+      "**Ten times the area holds about twice the species.** In S = cA^z, z runs from about 0.15 within a mainland to 0.35 or so for true islands.",
+      "**Lakes, mountaintops, woods in farmland and parks are islands too.** The same arithmetic of arrivals and losses applies."
+    ]
   }
 }

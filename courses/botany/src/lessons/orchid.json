@@ -94,5 +94,18 @@
       "title": "What the rest of an apple is",
       "text": "In an apple or a pear, only the tough core around the pips comes from the ovary. The crisp flesh we eat grows from the base of the flower, which wraps around the ovary and swells after fertilisation."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "parts",
+      "pad": 14
+    },
+    "title": "The parts of a flower",
+    "keep": [
+      "**A flower has four rings of parts**: sepals, petals, stamens that make pollen, and the carpel with its stigma, style and ovary.",
+      "**The ovary becomes the fruit and its ovules the seeds.** One sperm makes the embryo and a second its food store, the endosperm.",
+      "**A flower's look fits its carrier**: bee flowers blue, purple or yellow; hummingbird flowers red and tubular; moth flowers pale, sweet at night, with long tubes."
+    ]
   }
 }

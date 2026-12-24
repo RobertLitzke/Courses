@@ -90,5 +90,18 @@
       "title": "Einstein reads the thesis",
       "text": "De Broglie's supervisor, Paul Langevin, did not know whether to trust the idea and asked de Broglie for a second copy of the thesis to send to Einstein. Einstein wrote back that de Broglie had “lifted a corner of the great veil.” In 1937 George Paget Thomson shared the Nobel Prize for showing that the electron is a wave; his father, J. J. Thomson, had won it in 1906 for showing that it is a particle."
     }
+  },
+  "plate": {
+    "draw": "diagram",
+    "options": {
+      "diagram": "rungs"
+    },
+    "title": "Hydrogen's energy ladder",
+    "keep": [
+      "**An electron in an atom sits only on certain rungs of energy.** A fall between two rungs gives out one packet of light, its color set by the size of the fall.",
+      "**A packet of exactly that energy lifts it back up**, so a gas's dark and bright lines fall at the same places.",
+      "**Hydrogen's four visible lines are the falls that end on its second rung.**",
+      "**Knocking the electron off the top leaves the atom ionized.**"
+    ]
   }
 }

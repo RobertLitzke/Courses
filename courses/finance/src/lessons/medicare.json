@@ -70,5 +70,85 @@
       "title": "MAGI for Medicare",
       "text": "For IRMAA, modified adjusted gross income is adjusted gross income plus tax-exempt interest, such as interest from municipal bonds."
     }
+  },
+  "plate": {
+    "draw": "spans",
+    "options": {
+      "title": "Medicare dates around 65",
+      "from": 63,
+      "to": 66,
+      "ticks": [
+        63,
+        64,
+        65,
+        66
+      ],
+      "tickWords": {
+        "63": "63",
+        "64": "64",
+        "65": "65th birthday",
+        "66": "66"
+      },
+      "rowH": 38,
+      "unit": "age",
+      "marks": [
+        {
+          "at": 65,
+          "color": "health"
+        }
+      ],
+      "rows": [
+        {
+          "name": "This year's income sets IRMAA at 65",
+          "spans": [
+            {
+              "from": 63,
+              "to": 64,
+              "color": "tax",
+              "tone": 0.7
+            }
+          ]
+        },
+        {
+          "name": "Stop HSA contributions (up to 6 months)",
+          "spans": [
+            {
+              "from": 64.5,
+              "to": 65,
+              "color": "hsa"
+            }
+          ]
+        },
+        {
+          "name": "Enroll in Parts A, B and D: 7 months",
+          "spans": [
+            {
+              "from": 64.75,
+              "to": 65.33,
+              "color": "health"
+            }
+          ]
+        },
+        {
+          "name": "Medigap without health questions",
+          "nameAt": 66,
+          "anchor": "end",
+          "spans": [
+            {
+              "from": 65,
+              "to": 65.5,
+              "color": "good"
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Medicare and IRMAA",
+    "keep": [
+      "**Enroll in Parts A, B and D in the seven months around 65.** Each full year late adds 10 percent to the Part B premium for life.",
+      "**Buy Medigap in Part B's first six months**, the only time in most states an insurer must accept a buyer without asking about their health.",
+      "**IRMAA looks back two years.** For 2026 a couple pays a surcharge above $218,000 of MAGI ($109,000 single), and a dollar over a step costs the whole step.",
+      "**After stopping work, form SSA-44 asks Social Security to use the newer, lower income.**"
+    ]
   }
 }

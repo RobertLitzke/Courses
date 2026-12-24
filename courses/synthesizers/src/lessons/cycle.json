@@ -283,5 +283,118 @@
       "text": "Modular synthesizers of the 1970s, Serge's especially, had general-purpose 'slope' or 'function' generators: circuits that rise and fall at set rates when triggered, and can be patched to trigger themselves when they finish. The same module is then an envelope, an LFO, a slow glide or a delay, depending on how it is wired. Modern looping envelopes on small synths descend from them."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "time",
+    "options": {
+      "rows": [
+        {
+          "name": "Once a note",
+          "note": "an ordinary envelope",
+          "color": "filter",
+          "base": "foot",
+          "h": 48,
+          "gates": [
+            [
+              0.02,
+              0.5
+            ],
+            [
+              0.56,
+              0.98
+            ]
+          ],
+          "env": {
+            "mode": "once",
+            "rise": 0.12,
+            "fall": 0.12,
+            "notes": [
+              [
+                0.02,
+                0.5
+              ],
+              [
+                0.56,
+                0.98
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Loop",
+          "note": "restarts at each note",
+          "color": "filter",
+          "base": "foot",
+          "h": 48,
+          "gates": [
+            [
+              0.02,
+              0.5
+            ],
+            [
+              0.56,
+              0.98
+            ]
+          ],
+          "env": {
+            "mode": "loop",
+            "rise": 0.12,
+            "fall": 0.04,
+            "notes": [
+              [
+                0.02,
+                0.5
+              ],
+              [
+                0.56,
+                0.98
+              ]
+            ]
+          }
+        },
+        {
+          "name": "Run",
+          "note": "ignores the notes",
+          "color": "filter",
+          "base": "foot",
+          "h": 48,
+          "gates": [
+            [
+              0.02,
+              0.5
+            ],
+            [
+              0.56,
+              0.98
+            ]
+          ],
+          "env": {
+            "mode": "run",
+            "rise": 0.12,
+            "fall": 0.04,
+            "phase": -0.06
+          },
+          "spans": [
+            [
+              0.02,
+              0.5,
+              "note 1"
+            ],
+            [
+              0.56,
+              0.98,
+              "note 2"
+            ]
+          ]
+        }
+      ]
+    },
+    "title": "Envelope 2: once, loop, run",
+    "keep": [
+      "**A second envelope lets brightness or pitch take a shape of its own**, set by how long it takes to rise and to fall.",
+      "**Loop restarts at each note and keeps cycling**, so a slow rise and quick fall on the cutoff makes a pad breathe.",
+      "**Run ignores the notes**: it is an LFO with separate rise and fall times, and equal times give a triangle.",
+      "**Look for a mode switch beside an envelope**, labeled Env, Loop, Run or Cycle, to find one that can loop."
+    ]
+  }
 }

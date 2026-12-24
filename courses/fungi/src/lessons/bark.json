@@ -155,5 +155,48 @@
       "title": "Lichens and moths",
       "text": "Bare, sooty trunks also changed the peppered moth. On pale lichen-covered bark the speckled moth was hidden from birds; on blackened bark the rare dark form survived better and became common around industrial cities. As the air cleaned and lichens returned, the speckled form came back too."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "title": "Lichens as air gauges",
+    "options": {
+      "tiles": [
+        {
+          "icon": "crust",
+          "name": "Gray crusts",
+          "lines": [
+            "hold on nearest the smoke"
+          ]
+        },
+        {
+          "icon": "leafy",
+          "name": "Leafy lichens",
+          "lines": [
+            "farther out"
+          ]
+        },
+        {
+          "icon": "beard",
+          "name": "Bushy beards",
+          "lines": [
+            "clean air only",
+            "the first to go"
+          ]
+        },
+        {
+          "icon": "orange",
+          "name": "Orange lichens",
+          "lines": [
+            "thrive on nitrogen"
+          ]
+        }
+      ]
+    },
+    "keep": [
+      "**Sulfur dioxide starves lichens.** It dissolves as acid in the rain they soak up and damages the pigment their algae catch light with.",
+      "**Beards go first, leafy lichens next, and gray crusts last**, so a tree's lichens show the average sulfur in the air over years.",
+      "**Bare bark, or only a green film of algae, marks the dirtiest air**; the large leafy lungwort and long beards mark the cleanest.",
+      "**Orange and yellow lichens mark nitrogen** from traffic and farms, as the common orange wall lichen does."
+    ]
   }
 }

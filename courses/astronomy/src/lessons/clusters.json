@@ -28,7 +28,7 @@
         {"type":"text","text":"Picture a cluster on the day its stars are born: a whole main sequence, from a few heavy blue stars at the top to hosts of small red ones at the bottom. Now let time run. The heaviest run out of core hydrogen first and leave the main sequence. Then the next heaviest, and the next. The main sequence burns down from the top like a candle, and the point where it now stops, the **turnoff**, tells you how long the candle has been lit. The stars just at the turnoff are the ones whose lives are exactly as long as the cluster is old."},
         {"type":"interactive_diagram","id":"clusters","caption":"A few hundred stars born together, on the Hertzsprung–Russell diagram (light against temperature, hot on the left), each dot in its own colour. The dashed box marks where the real cluster's main sequence ends.","task":"Make a prediction, then age the cluster to match the Pleiades, and then M67","goal":"both","aspect_ratio":1.6},
         {"type":"text","text":"The Pleiades come out at around a hundred million years: young enough that stars of five or six Suns are still on the main sequence, so young that the dinosaurs were alive when they were born. M67 is around four billion years old, nearly as old as the Sun, and its turnoff sits at stars only a little heavier than the Sun. Astronomers have found stars in M67 that are near-twins of the Sun, which is a little like finding a family of strangers who share your birthday and your face."},
-        {"type":"text","text":"Clusters come in two kinds, and the clock reads both. **Open clusters** like the Pleiades and M67 are loose groups of hundreds or thousands of stars in the disc of our galaxy; most are young and drift apart within a few hundred million years. **Globular clusters** are dense balls of a hundred thousand or a million stars, swarming round the galaxy like bees round a hive. Their turnoffs sit below the Sun's mass, at stars that live longer than the Sun does. They are among the oldest things in the galaxy, twelve or thirteen billion years old."},
+        {"type":"text","text":"Clusters come in two kinds, and the clock reads both. **Open clusters** like the Pleiades and M67 are loose groups of hundreds or thousands of stars in the disc of our galaxy; most are young and drift apart within a few hundred million years. **Globular clusters** are dense balls of a hundred thousand or a million stars, swarming round the galaxy like bees round a hive. Their turnoffs sit below the Sun's mass, at stars that live longer than the Sun does. They are among the oldest things in the galaxy, twelve or thirteen billion years old."},
         {"type":"diagram","id":"photo","caption":"47 Tucanae, a globular cluster in the southern sky: perhaps a million old stars packed into a ball.","options":{"photo":"47-tucanae","aspect":1.25}}
       ]
     },
@@ -93,5 +93,17 @@
       "title": "Why the cluster ages came down",
       "text": "To tell how bright a cluster's turnoff stars truly are, you first have to know how far away the cluster is. In 1997 the European Space Agency's Hipparcos satellite measured crisp parallaxes for nearby stars and showed that the globular clusters lay slightly further away than astronomers had thought. Further away meant their turnoff stars were really brighter, and brighter stars burn through their fuel faster, so the clusters were a couple of billion years younger."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "turnoff"
+    },
+    "title": "Dating a cluster",
+    "keep": [
+      "**Mass sets how long a star lives.** Heavier stars burn so much faster that ten Suns last about 30 million years and the Sun about ten billion.",
+      "**The turnoff dates a cluster.** Its stars share an age and leave the main sequence from the top down: the Pleiades are about 100 million years old, M67 about four billion.",
+      "**Out of core hydrogen, a star becomes a red giant**: the core shrinks and heats, hydrogen burns in a shell around it, and the outer layers swell and cool."
+    ]
   }
 }

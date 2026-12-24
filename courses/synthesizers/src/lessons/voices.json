@@ -316,5 +316,75 @@
       "text": "A three-note chord (a triad) is built from the root note you press, a fifth above it (seven semitones), and a middle note that sets its colour. A major chord puts that middle note four semitones above the root and sounds bright; a minor chord puts it at three semitones and sounds darker; a suspended fourth puts it at five semitones, sounding open and unsettled."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "chain",
+    "options": {
+      "rows": [
+        {
+          "name": "Paraphonic",
+          "note": "one filter for every note",
+          "boxes": [
+            {
+              "name": "Osc ×4",
+              "note": "a note each",
+              "color": "wave",
+              "n": 4
+            },
+            {
+              "name": "Filter",
+              "color": "filter"
+            },
+            {
+              "name": "Amp",
+              "note": "one envelope",
+              "color": "time"
+            }
+          ]
+        },
+        {
+          "name": "Polyphonic",
+          "note": "a whole voice per note",
+          "boxes": [
+            {
+              "name": "Voice ×4",
+              "note": "osc, filter, envs",
+              "color": "wave",
+              "n": 4
+            },
+            {
+              "name": "Out"
+            }
+          ]
+        },
+        {
+          "name": "Unison",
+          "note": "every osc on one note",
+          "boxes": [
+            {
+              "name": "Osc ×4",
+              "note": "detuned",
+              "color": "second",
+              "n": 4
+            },
+            {
+              "name": "Filter",
+              "color": "filter"
+            },
+            {
+              "name": "Amp",
+              "color": "time"
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Mono, paraphonic, poly, unison",
+    "keep": [
+      "**A paraphonic synth shares one filter and envelope among its notes**, so a new key re-swells the whole chord.",
+      "**A polyphonic synth gives each note a whole voice**, with its own filter and envelopes; with every voice busy, a new key takes the oldest note's place.",
+      "**Unison stacks every oscillator on one note**, detuned by the spread, for a thick mono sound.",
+      "**Chord memory plays one fixed chord shape from every key**, the stab of house and techno."
+    ]
+  }
 }

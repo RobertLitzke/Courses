@@ -268,5 +268,18 @@
       "title": "The biggest specimen",
       "text": "The longest known trunk was found lying in the desert of Saudi Arabia by Hueber and his colleagues: 8.8 metres long and 1.37 metres across at its base."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "tallest"
+    },
+    "title": "Prototaxites",
+    "keep": [
+      "**Prototaxites trunks stood up to 8 m tall** about 400 million years ago, over land plants a few centimeters to a few tens of centimeters high.",
+      "**Its trunk was tangled tubes, not wood**, with no rings, no pits and no water pipes.",
+      "**Its carbon varied from trunk to trunk**, so it fed on matter in the soil rather than making its own food.",
+      "**Its fossils lack the traces chitin leaves**, so it may be an extinct lineage that lived like a fungus without being one."
+    ]
   }
 }

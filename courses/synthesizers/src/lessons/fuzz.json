@@ -402,5 +402,39 @@
       "text": "By the mid-1960s you could also buy the sound in a box. In 1960 a faulty channel in a Nashville mixing desk turned Grady Martin's six-string bass into a buzz on Marty Robbins's “Don't Worry”. Engineer Glenn Snoddy copied the flaw with three germanium transistors and sold the circuit to Gibson, which brought out the Maestro Fuzz-Tone in 1962. Keith Richards used one on “(I Can't Get No) Satisfaction” in 1965, and shops sold out of the pedal before the summer was over."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "spectra",
+    "options": {
+      "count": 10,
+      "numbered": true,
+      "rows": [
+        {
+          "name": "Sine",
+          "note": "one harmonic",
+          "shape": "sine"
+        },
+        {
+          "name": "Clipped evenly",
+          "note": "odd harmonics added",
+          "shape": "clip",
+          "gain": 4
+        },
+        {
+          "name": "Clipped lopsided",
+          "note": "even ones too: warmer",
+          "shape": "clip",
+          "gain": 4,
+          "lopsided": true
+        }
+      ]
+    },
+    "title": "Clipping",
+    "keep": [
+      "**Clipping adds harmonics**, where a filter can only take them away.",
+      "**Symmetrical clipping adds odd harmonics only.** Lopsided clipping adds even ones too, octaves of the note that sound warmer.",
+      "**Drive also compresses**: quiet tails come up nearly to the level of the start, so notes sustain longer.",
+      "**Clipped chords add sum and difference tones.** A fifth's difference tone is an octave below the root; a third's is muddy, so distorted guitars play power chords."
+    ]
+  }
 }

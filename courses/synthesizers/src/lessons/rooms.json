@@ -293,5 +293,99 @@
       "text": "The decibel (dB) compares two sound powers on a logarithmic scale, because our ears hear ratios rather than raw differences. Every drop of 10 dB means a tenth of the power, which sounds roughly half as loud. A drop of 60 dB is six steps of 10: a tenth of a tenth of a tenth of a tenth of a tenth of a tenth, or one millionth of the starting power."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "time",
+    "options": {
+      "rows": [
+        {
+          "name": "A room",
+          "note": "a clap's answer",
+          "h": 56,
+          "hits": [
+            {
+              "t": 0.02,
+              "a": 1,
+              "len": 0.04
+            },
+            {
+              "t": 0.11,
+              "a": 0.55,
+              "echo": true,
+              "len": 0.03
+            },
+            {
+              "t": 0.15,
+              "a": 0.45,
+              "echo": true,
+              "len": 0.03
+            },
+            {
+              "t": 0.2,
+              "a": 0.4,
+              "echo": true,
+              "len": 0.03
+            }
+          ],
+          "tail": [
+            0.24,
+            1,
+            0.45
+          ],
+          "spans": [
+            [
+              0.02,
+              0.06,
+              "direct",
+              0,
+              "start"
+            ],
+            [
+              0.11,
+              0.23,
+              "early",
+              1
+            ],
+            [
+              0.26,
+              1,
+              "tail, darkening as it fades"
+            ]
+          ]
+        },
+        {
+          "name": "A plate",
+          "note": "dense and bright at once",
+          "h": 56,
+          "hits": [
+            {
+              "t": 0.02,
+              "a": 1,
+              "len": 0.04
+            }
+          ],
+          "tail": [
+            0.06,
+            1,
+            0.6
+          ],
+          "seed": 3,
+          "spans": [
+            [
+              0.06,
+              1,
+              "no early reflections"
+            ]
+          ]
+        }
+      ]
+    },
+    "title": "Reverb",
+    "keep": [
+      "**Reverb is a room's reflections blurring together**: a few early reflections that tell its size, then a tail that darkens as it fades.",
+      "**Reverberation time is how long a sound takes to fall 60 decibels**, to a millionth of its power. It grows with the room's volume and shrinks with what its surfaces soak up.",
+      "**A plate is dense and bright from the start, with no early reflections**; a spring twangs.",
+      "**Convolution reverb uses a room's recorded answer to a single click**, its impulse response."
+    ]
+  }
 }

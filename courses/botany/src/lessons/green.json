@@ -90,5 +90,18 @@
       "title": "Sunlight vs gaslight",
       "text": "Engelmann tried both sunlight and Vienna gaslight. Because a gas flame gives off huge amounts of red light and very little blue, the blue clump of bacteria nearly vanished under gaslight, while in sunlight the red clump was still the larger of the two, and a glass prism crowding the red wavelengths together made that peak taller still."
     }
+  },
+  "plate": {
+    "draw": "curves",
+    "options": {
+      "model": "action"
+    },
+    "title": "The colors leaves use",
+    "keep": [
+      "**Chlorophyll absorbs blue and red most strongly**; in solution it lets most green through.",
+      "**A leaf still absorbs 70 to 90 percent of green light**, because light bounces between its cells; it looks green by sending back slightly more green.",
+      "**Autumn yellow was there all summer.** Carotenoids show when a tree breaks down its chlorophyll to save the nitrogen.",
+      "**Autumn red is made new from sugar**; sunny days and cool nights make the brightest reds."
+    ]
   }
 }

@@ -78,5 +78,38 @@
       "title": "Septa and open tubes",
       "text": "These cross walls are called septa (singular: septum). Not every fungus has them: the bread mould *Rhizopus* and its relatives have open, undivided hyphae, except where they wall off reproductive parts or damaged sections."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "title": "How a mycelium grows and feeds",
+    "options": {
+      "steps": [
+        {
+          "name": "Grows at the tip",
+          "note": "water pressure pushes the soft new wall at the tip forward",
+          "color": "hypha"
+        },
+        {
+          "name": "Digests ahead of itself",
+          "note": "enzymes from the tip cut food small enough to pass the wall",
+          "color": "enzyme"
+        },
+        {
+          "name": "Branches and fuses",
+          "note": "one network, with food streaming through it",
+          "color": "hypha"
+        },
+        {
+          "name": "Searches, then commits",
+          "note": "threads that reach food thicken into cords; the rest die back",
+          "color": "food"
+        }
+      ]
+    },
+    "keep": [
+      "**A hypha grows only at its tip**, where the wall is new and soft; behind it the wall has hardened. A fast mold extends a few millimeters an hour.",
+      "**Each food needs its own enzymes.** Starch cutters do nothing to cellulose, and only a few groups of fungi can break lignin.",
+      "**Cords are the mycelium's roads**: bundles of hyphae that carry water and food between pieces of food, like the black bootlaces of honey fungus."
+    ]
   }
 }

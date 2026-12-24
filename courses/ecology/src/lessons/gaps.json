@@ -179,5 +179,40 @@
       "title": "Why JABOWA?",
       "text": "The name comes from the first two letters of each surname: **Ja**nak, **Bo**tkin and **Wa**llis. Botkin, the ecologist of the three, teamed up with two physicists at IBM's Thomas J. Watson Research Center who knew how to turn his field notes into Fortran code."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 260,
+      "left": 22,
+      "top": 20,
+      "x": {"from": 500, "to": 2000, "marks": [500, 1000, 1500, 2000], "name": "height above sea level, m"},
+      "y": {"from": 0, "to": 1.75, "marks": []},
+      "series": [
+        {"src": "slope", "i": 0, "as": "ridge", "color": "#c98a2e", "fill": 0.22},
+        {"src": "slope", "i": 1, "as": "ridge", "color": "#2f7f9a", "fill": 0.22},
+        {"src": "slope", "i": 2, "as": "ridge", "color": "#b4553a", "fill": 0.22},
+        {"src": "slope", "i": 3, "as": "ridge", "color": "#a3b36a", "fill": 0.22},
+        {"src": "slope", "i": 4, "as": "ridge", "color": "#7a3b6e", "fill": 0.22},
+        {"src": "slope", "i": 5, "as": "ridge", "color": "#4f8a3c", "fill": 0.22},
+        {"src": "slope", "i": 6, "as": "ridge", "color": "#1f2a28", "fill": 0.22}
+      ],
+      "marks": [
+        {"at": [700, 1.12], "text": "Tulip tree", "anchor": "middle", "color": "#c98a2e", "as": "name"},
+        {"at": [950, 1.32], "text": "Hemlock", "anchor": "middle", "color": "#2f7f9a", "as": "name"},
+        {"at": [1150, 1.52], "text": "Sugar maple", "anchor": "middle", "color": "#b4553a", "as": "name"},
+        {"at": [1380, 1.12], "text": "Yellow birch", "anchor": "middle", "color": "#a3b36a", "as": "name"},
+        {"at": [1450, 1.32], "text": "Beech", "anchor": "middle", "color": "#7a3b6e", "as": "name"},
+        {"at": [1650, 1.52], "text": "Red spruce", "anchor": "middle", "color": "#4f8a3c", "as": "name"},
+        {"at": [1880, 1.12], "text": "Fraser fir", "anchor": "middle", "color": "#1f2a28", "as": "name"}
+      ]
+    },
+    "title": "Trees along a mountainside",
+    "keep": [
+      "**Each species responds to conditions on its own.** Along a slope every tree rises and falls at its own height, with no shared edges between communities.",
+      "**A forest renews itself one gap at a time.** A fallen tree lets light reach the floor and starts a race to fill the hole.",
+      "**Gap size picks the winner.** Shade-tolerant saplings such as beech, sugar maple and hemlock fill small gaps; pioneers such as birch, aspen and cherry take large sunny ones.",
+      "**A steady forest is made of patches out of step.** Its order comes from each species' abilities, with no plan for the whole."
+    ]
   }
 }

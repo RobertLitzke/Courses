@@ -90,5 +90,18 @@
       "title": "Who is the third?",
       "text": "After the London meeting, the physicist Ludwik Silberstein came up to Eddington and said that Eddington must be one of only three people in the world who understood general relativity. Eddington said nothing. When Silberstein told him not to be so modest, Eddington replied, “On the contrary, I am trying to think who the third person is.” When Einstein in Berlin was shown the 1919 cable by a student who asked what he would have done if the plates had disagreed with him, he said, “Then I would have felt sorry for the dear Lord. The theory is correct.”"
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "eclipse-1919"
+    },
+    "title": "Gravity as slowed time",
+    "keep": [
+      "**Clocks lower down run slower.** For slow-moving things, that difference in time is what gravity is.",
+      "**A falling thing follows the path on which a clock carried with it ticks the most.**",
+      "**Gravity bends light.** Stars beside the eclipsed Sun are seen pushed outward, more near its edge, and the same theory gives Mercury's extra 43 seconds of arc per century.",
+      "**GPS corrects for both theories of relativity.** Uncorrected, satellite clocks would gain about 38 millionths of a second a day, about 11 km of error."
+    ]
   }
 }

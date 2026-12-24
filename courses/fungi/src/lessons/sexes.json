@@ -82,5 +82,18 @@
       "title": "Meiosis and the basidium",
       "text": "This double division is **meiosis**, the same division that makes eggs and sperm in animals and pollen and ovules in plants. The club-shaped gill cell in which the two nuclei fuse and undergo meiosis is called a **basidium**, and mushroom fungi belong to the group named after it, the basidiomycetes."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "cycle"
+    },
+    "title": "A mushroom's life cycle",
+    "keep": [
+      "**Mushroom fungi mate by fusing hyphae**, with no eggs or sperm, and only when their mating-type genes differ.",
+      "**Each mated cell carries two nuclei**, one from each parent, through all the mycelium's growth. They fuse only in the gills.",
+      "**One fused nucleus divides twice into four spores**, each a new mix of its parents' genes.",
+      "**Many mating types make strangers into mates.** The split-gill has over 20,000, so nearly any unrelated mycelium differs, but only a quarter of siblings do."
+    ]
   }
 }

@@ -119,5 +119,28 @@
       "title": "The Big Blowup and the 10 a.m. rule",
       "text": "In two windy days in August 1910, fires across Idaho and Montana burned more than 12,000 square kilometres and killed 87 people, 78 of them firefighters. In the decades that followed, Forest Service chiefs, several of whom had fought the 1910 fires on the ground, built the agency around suppression. In 1935 they set the “10 a.m. policy”: every new fire was to be brought under control by 10 a.m. the day after it was reported."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "x": {"from": 0.02, "to": 20, "log": true, "marks": [[0.02, "0.02"], [0.2, "0.2"], [2, "2"], [20, "20"]], "name": "flips a year, ratio scale"},
+      "y": {"from": 0, "to": 3.2, "marks": [0, 1, 2, 3], "name": "kinds of seaweed on a boulder"},
+      "series": [{"src": "richness", "tradeoff": false, "as": "dash", "color": "soft"}, {"src": "richness", "as": "ridge", "color": "plant"}],
+      "marks": [
+        {"at": [0.022, 2.85], "text": "best competitor", "color": "plant"},
+        {"at": [0.022, 2.85], "dy": 14, "text": "takes over", "color": "plant"},
+        {"at": [19, 1.45], "text": "fast colonizers only", "anchor": "end", "color": "plant"},
+        {"at": [0.03, 0.45], "text": "dashes: no trade-off"},
+        {"at": [19, 3.0], "text": "a model", "anchor": "end"}
+      ]
+    },
+    "title": "Disturbance and diversity",
+    "keep": [
+      "**Moderate disturbance can keep the most kinds alive.** Too little lets the best competitor take over; too much leaves only fast colonizers.",
+      "**The hump needs a trade-off.** Fast colonizers must be weak competitors; without that, disturbance need not raise diversity.",
+      "**Putting out every fire postpones it.** Fuel builds up until an escaped fire burns hot enough to kill the old trees.",
+      "**Plants built for fire survive it.** Ponderosa pine has thick bark, lodgepole pine keeps cones sealed until heat opens them, and prairie grasses keep their growing points below ground."
+    ]
   }
 }

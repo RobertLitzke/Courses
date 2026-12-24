@@ -172,5 +172,39 @@
       "title": "True and false truffles",
       "text": "Some field guides save the word \"truffle\" for the underground sac fungi, which include the European kitchen truffles, and call all the rest, the underground relatives of boletes and gilled mushrooms, **false truffles**. In the forest they live and spread in the same way."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "title": "Tree, truffle, squirrel, owl",
+    "options": {
+      "steps": [
+        {
+          "name": "Conifer",
+          "note": "feeds sugar to the sheath fungus at its roots",
+          "color": "leaf"
+        },
+        {
+          "name": "Truffle",
+          "note": "fruits underground and smells when ripe",
+          "color": "cap"
+        },
+        {
+          "name": "Flying squirrel",
+          "note": "eats truffles; spores pass alive into its droppings near other trees",
+          "color": "spore"
+        },
+        {
+          "name": "Spotted owl",
+          "note": "eats mainly flying squirrels in Washington and northern Oregon",
+          "color": "ink"
+        }
+      ]
+    },
+    "keep": [
+      "**A truffle is a fruiting body that forms underground and stays closed.** The shape has arisen dozens of times.",
+      "**Truffles need animals to spread.** A ripe one smells, is dug up and eaten, and its thick-walled spores pass through alive.",
+      "**Northern flying squirrels live largely on truffles** and turn to horsehair lichen in the trees in deep snow.",
+      "**Old trees hold the chain together**, with the hollow trunks the squirrels nest in and the lichen they eat in winter."
+    ]
   }
 }

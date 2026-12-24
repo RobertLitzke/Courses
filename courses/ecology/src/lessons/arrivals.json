@@ -88,5 +88,24 @@
       "title": "How rough the tens rule is",
       "text": "Williamson and Fitter published the rule in 1996 from British plants and animals. Later studies found the steps for birds and mammals much less steep, often one in two rather than one in ten, since people choose to release animals that are likely to survive."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "bars": {"max": 1000, "min": 0.7, "log": true},
+      "rows": [
+        {"name": "Brought to a new place", "note": "1,000 kinds", "value": 1000, "says": "", "color": "soft"},
+        {"name": "Found living wild", "note": "1 in 10", "value": 100, "says": "100", "color": "lichen"},
+        {"name": "Settle in and breed", "note": "1 in 10", "value": 10, "says": "10", "color": "prey"},
+        {"name": "Spread as a pest", "note": "1 in 10", "value": 1, "says": "1", "color": "deaths"}
+      ]
+    },
+    "title": "The tens rule",
+    "keep": [
+      "**Most arrivals fail.** By the rough tens rule, about one in ten kinds brought in lives wild, one in ten of those breeds, and one in ten of those spreads as a pest.",
+      "**Small releases often die out by chance.** A species released many times, or arriving again and again in cargo, is likelier to take hold.",
+      "**Newcomers that leave their enemies behind can explode.** Introduced animals carry about half as many kinds of parasite as at home.",
+      "**Biological control needs testing.** Loosestrife beetles, tested for years on other plants, cut loosestrife back; the cane toad spread and poisoned native predators."
+    ]
   }
 }

@@ -94,5 +94,18 @@
       "title": "Why bond prices fall when rates rise",
       "text": "When interest rates rise, newly issued bonds pay higher interest. An older bond paying the lower old rate is worth less to a buyer, so its market price falls."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "model": "mix"
+    },
+    "title": "Stocks, bonds and the worst case",
+    "keep": [
+      "**All bonds failed most often.** At 4 percent they ran out in 63 of 123 thirty-year starts, because inflation ate the interest.",
+      "**Above half in shares the worst case is nearly flat**, so the choice is how much of a fall the retiree can stand to watch.",
+      "**Bonds give a retiree something to sell in a crash.** They protect best against recessions and worst against inflation.",
+      "**One country's shares can stay down for decades.** Japan's index took 34 years to regain its 1989 peak, so spread shares across many countries."
+    ]
   }
 }

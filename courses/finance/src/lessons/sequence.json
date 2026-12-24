@@ -83,5 +83,18 @@
       "title": "Compound return",
       "text": "The steady yearly rate that gives the same final total as a string of varying yearly returns. In the two-year example earlier, −20 percent and +25 percent have a simple average of +2.5 percent, but a compound return of 0 percent, because $1 ends at $1."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "model": "order"
+    },
+    "title": "Sequence of returns risk",
+    "keep": [
+      "**Order matters only when money moves.** With no withdrawals, the same returns in any order end in the same place.",
+      "**A withdrawal after a fall sells more shares**, and those shares are not there for the recovery.",
+      "**The first decade decides most of a retirement.** Its returns predict the safe rate far better than the thirty-year average.",
+      "**Four things reduce the risk**: flexible spending, more bonds around the retirement date, a lower start when markets are expensive, and income in the early years."
+    ]
   }
 }

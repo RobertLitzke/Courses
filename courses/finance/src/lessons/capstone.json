@@ -93,5 +93,100 @@
       "title": "1966 and 1973",
       "text": "Both starts ran into the stagflation of the 1970s, and as in lesson 3, losses in the first decade left too small a balance for the later boom to rebuild, so the money ran short decades later. A retiree in January 1966 saw the S&P 500 lose more than half its real value over the next nine years while consumer prices nearly doubled; a 1973 retiree took a 48 percent real stock drop in the very first two years."
     }
+  },
+  "plate": {
+    "draw": "spans",
+    "options": {
+      "title": "One plan by age, stopping work at 50",
+      "from": 50,
+      "to": 95,
+      "ticks": [
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        95
+      ],
+      "rowH": 38,
+      "unit": "age",
+      "marks": [
+        {
+          "at": 65,
+          "color": "health"
+        },
+        {
+          "at": 70,
+          "color": "ss"
+        }
+      ],
+      "rows": [
+        {
+          "name": "Spend the taxable account; Roth reserve",
+          "spans": [
+            {
+              "from": 50,
+              "to": 60,
+              "color": "taxable"
+            }
+          ]
+        },
+        {
+          "name": "Convert, staying under the ACA cliff",
+          "spans": [
+            {
+              "from": 50,
+              "to": 65,
+              "color": "roth",
+              "tone": 0.45
+            }
+          ]
+        },
+        {
+          "name": "Convert to the top of 12 percent",
+          "nameAt": 95,
+          "anchor": "end",
+          "spans": [
+            {
+              "from": 65,
+              "to": 70,
+              "color": "roth"
+            }
+          ]
+        },
+        {
+          "name": "Higher earner's Social Security",
+          "nameAt": 95,
+          "anchor": "end",
+          "spans": [
+            {
+              "from": 70,
+              "to": 95,
+              "color": "ss"
+            }
+          ]
+        },
+        {
+          "name": "Required withdrawals",
+          "nameAt": 95,
+          "anchor": "end",
+          "spans": [
+            {
+              "from": 75,
+              "to": 95,
+              "color": "pretax"
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Building the plan",
+    "keep": [
+      "**Test spending and tax together.** Taxes and premiums come out of the same portfolio, and their size depends on which accounts are drawn.",
+      "**Before 65 the ACA cliff caps conversions; from 65 to Social Security, convert to the top of the 12 percent bracket**, minding IRMAA's two-year look back.",
+      "**Delay the larger Social Security benefit to 70.** It protects the survivor and leaves the sixties free for conversions.",
+      "**Each autumn, check the spending rule, estimate the year's income, and reread the rules.**"
+    ]
   }
 }

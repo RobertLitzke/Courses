@@ -351,5 +351,16 @@
       "title": "The zero of a tide table",
       "text": "Mean lower low water is averaged over a 19-year period, the National Tidal Datum Epoch, long enough to take in the Moon's 18.6-year cycle. Charts give depths below the same zero, so a sailor adds the tide table's height to the charted depth to get the water under the keel."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"figure": "inequality-year"},
+    "title": "Higher and lower low tides",
+    "keep": [
+      "**Most days at Seattle have a higher and a lower low tide.** The Moon's tilt, up to about 28° either side of the equator, tilts the bulges.",
+      "**The inequality is largest when the Moon is farthest north or south**, and almost gone when it crosses the equator.",
+      "**Tide predictions add up constituent waves**, each with its own period: M2 every 12.42 hours, K1 every 23.93 hours.",
+      "**Summer's lowest tides at Seattle come in daylight**, winter's at night."
+    ]
   }
 }

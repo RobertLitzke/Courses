@@ -95,5 +95,57 @@
     "manning": {"kind": "technical", "title": "How fast a river runs", "text": "Engineers estimate a river's speed with Manning's formula: speed = R^(2/3) × S^(1/2) / n, where R is roughly the depth, S the slope of the water surface and n the roughness of the bed. Doubling the depth makes the water only about 1.6 times faster, so a squeezed flood rises much more than it speeds up. The figure's model uses this formula for the channel and the floodplain separately."},
     "boils": {"kind": "technical", "title": "Sand boils", "text": "Under many levees lies sand or gravel laid down by the river itself. In a flood, water under pressure runs through it beneath the levee and comes up on the dry side. A boil running clear is seeping; one carrying sand is eating the ground away, and that is the one flood fighters ring with sandbags, so the water inside the ring rises and pushes back."},
     "treaty": {"kind": "digression", "title": "The treaty since 2024", "text": "The treaty set a fixed amount of flood room in Canada's lakes for its first sixty years, paid for in advance. From September 2024 that changed to called-upon flood control: when a big flood is forecast, the United States can ask Canada to hold water back and pays for it then. The two countries reached an agreement in principle on the treaty's future in July 2024, including interim flood-storage arrangements while the final text is completed."}
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 236,
+      "ground": "dusk",
+      "label": "A levee in section and the three ways it fails: over, through and under",
+      "items": [
+        {"k": "land", "pts": [[0, 170], [150, 170], [255, 150], [360, 150]], "base": 237},
+        {"k": "box", "at": [0, 174], "w": 360, "h": 20, "fill": "sediment", "opacity": 0.55},
+        {"k": "poly", "pts": [[0, 70], [175, 70], [150, 170], [0, 170]], "fill": "#5aa6c6"},
+        {"k": "line", "pts": [[0, 70], [175, 70]], "stroke": "#e3f4f2", "w": 1.6},
+        {
+          "k": "poly",
+          "pts": [[148, 172], [180, 50], [210, 50], [258, 152]],
+          "fill": "#4a6158",
+          "stroke": "cream",
+          "w": 1.2
+        },
+        {"k": "line", "pts": [[150, 62], [195, 44], [232, 98]], "stroke": "flow", "w": 2.4, "arrow": true},
+        {
+          "k": "line",
+          "pts": [[160, 124], [236, 124]],
+          "stroke": "ground",
+          "w": 2.2,
+          "dash": true,
+          "arrow": true
+        },
+        {
+          "k": "line",
+          "pts": [[96, 184], [290, 184], [298, 156]],
+          "stroke": "ground",
+          "w": 2.2,
+          "arrow": true
+        },
+        {"k": "path", "d": "M290,150 q8,-10 16,0 z", "fill": "sediment"},
+        {"k": "text", "at": [214, 40], "text": "over", "color": "flow"},
+        {"k": "text", "at": [244, 118], "text": "through", "color": "ground"},
+        {"k": "text", "at": [352, 126], "text": "under:", "anchor": "end", "color": "ground"},
+        {"k": "text", "at": [352, 140], "text": "sand boil", "anchor": "end", "as": "note"},
+        {"k": "text", "at": [8, 92], "text": "river in flood", "color": "#0b3f4c", "raw": true},
+        {"k": "text", "at": [8, 214], "text": "old sand and gravel under the bank", "as": "note"},
+        {"k": "text", "at": [352, 168], "text": "dry side", "anchor": "end", "as": "note"}
+      ]
+    },
+    "title": "A levee and how it fails",
+    "keep": [
+      "**Levees close to the bank raise the flood.** The same discharge squeezed into a narrower section has to stand deeper.",
+      "**A levee fails over, through or under.** Water pours over the crest, soaks a bank until it slumps, or runs beneath it through old sand and gravel and comes up in sand boils.",
+      "**The worst remembered flood is not the limit.** The Columbia's 1894 flood, about 35,000 m³/s at The Dalles, was larger than 1948's 28,000.",
+      "**Upstream storage dams cut the Columbia's floods** by holding back snowmelt."
+    ]
   }
 }

@@ -70,5 +70,85 @@
       "title": "When foreign funds prefer an IRA",
       "text": "The foreign tax credit is worth about 0.2 percent of the fund's value a year. Foreign share funds also pay a higher dividend yield than US funds, and roughly a third of those dividends are not qualified because they come from countries without a US tax treaty or from real estate and passive companies. In the highest federal brackets, the extra tax on those non-qualified dividends can exceed the credit, tipping the balance in favour of a US share fund in taxable and the foreign fund in an IRA."
     }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "cols": [
+        "Hold it in"
+      ],
+      "nameW": 150,
+      "rows": [
+        {
+          "name": "Bonds",
+          "color": "pretax",
+          "cells": [
+            {
+              "text": "a pre-tax account",
+              "strong": true,
+              "color": "pretax"
+            }
+          ]
+        },
+        {
+          "name": "Broad share funds",
+          "color": "taxable",
+          "cells": [
+            {
+              "text": "a taxable account",
+              "strong": true,
+              "color": "taxable"
+            }
+          ]
+        },
+        {
+          "name": "Foreign share funds",
+          "color": "taxable",
+          "cells": [
+            {
+              "text": [
+                "a taxable account, for",
+                "the foreign tax credit"
+              ],
+              "strong": true,
+              "color": "taxable"
+            }
+          ]
+        },
+        {
+          "name": "The fastest growers",
+          "color": "roth",
+          "cells": [
+            {
+              "text": "the Roth",
+              "strong": true,
+              "color": "roth"
+            }
+          ]
+        },
+        {
+          "name": [
+            "REITs, active funds",
+            "with frequent gains"
+          ],
+          "color": "bonds",
+          "cells": [
+            {
+              "text": [
+                "either sheltered",
+                "account"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Where to hold what",
+    "keep": [
+      "**The mix sets how much of each asset to hold; location sets which account holds it.** It was worth about 6 percent of final wealth over 30 years.",
+      "**Bonds belong in pre-tax accounts.** Their interest is ordinary income, taxed every year when held in a taxable account.",
+      "**Broad share funds suit taxable accounts**, where their growth is taxed late and lightly, or not at all.",
+      "**The fastest growers belong in the Roth.** Rebalance inside the sheltered accounts, where trades cost no tax."
+    ]
   }
 }

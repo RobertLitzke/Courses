@@ -706,5 +706,45 @@
       "title": "Two spans on one island",
       "text": "The 1935 bridge is really two bridges placed end to end: a shorter span from Fidalgo Island across Canoe Pass to Pass Island, and a longer arch from Pass Island across Deception Pass to Whidbey Island, about 55 metres above the water. Young men from the Civilian Conservation Corps helped build the approaches and the park around them."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 220,
+      "ground": "dusk",
+      "label": "A narrows from the side, the sea higher than the bay, the current running down from one to the other",
+      "items": [
+        {
+          "k": "poly",
+          "pts": [[0, 70], [150, 70], [210, 100], [360, 100], [360, 200], [0, 200]],
+          "fill": "#1f7c84"
+        },
+        {"k": "line", "pts": [[0, 70], [150, 70], [210, 100], [360, 100]], "stroke": "#e3f4f2", "w": 1.6},
+        {"k": "line", "pts": [[150, 70], [348, 70]], "stroke": "pale", "w": 1.2, "dash": true},
+        {
+          "k": "land",
+          "pts": [[0, 196], [130, 186], [158, 140], [206, 140], [226, 186], [360, 196]],
+          "base": 221
+        },
+        {"k": "line", "pts": [[134, 92], [222, 110]], "stroke": "flow", "w": 2.2, "arrow": true},
+        {"k": "line", "pts": [[134, 106], [222, 120]], "stroke": "flow", "w": 2.2, "arrow": true},
+        {"k": "line", "pts": [[134, 120], [222, 130]], "stroke": "flow", "w": 2.2, "arrow": true},
+        {"k": "span", "a": [336, 70], "b": [336, 100]},
+        {"k": "text", "at": [8, 60], "text": "the sea, higher"},
+        {"k": "text", "at": [352, 124], "text": "the bay behind", "anchor": "end"},
+        {"k": "text", "at": [352, 138], "text": "lower", "anchor": "end", "as": "note"},
+        {"k": "text", "at": [328, 90], "text": "a little over 1 m", "anchor": "end", "as": "note"},
+        {"k": "text", "at": [126, 164], "text": "the gap", "anchor": "end", "as": "note"},
+        {"k": "text", "at": [182, 60], "text": "about 8 knots", "anchor": "middle", "color": "flow"},
+        {"k": "text", "at": [8, 214], "text": "not to scale", "as": "note"}
+      ]
+    },
+    "title": "A current through a narrows",
+    "keep": [
+      "**A tidal current runs downhill**, from the higher water to the lower, following the difference in level across the gap.",
+      "**A drop of h gives a speed of about √(2gh)**, less about a tenth for friction: a little over a meter drives about eight knots.",
+      "**Slack comes when the levels are equal.** That is after high water outside, when the basin behind reaches its own high.",
+      "**A narrower gap runs faster but carries less**, because the basin behind it cannot keep up."
+    ]
   }
 }

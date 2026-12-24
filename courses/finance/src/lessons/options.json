@@ -75,5 +75,19 @@
       "title": "Why the AMT exists",
       "text": "In January 1969, Treasury Secretary Joseph Barr told Congress that 155 households with incomes over $200,000 (about $1.8 million today) had paid no federal income tax at all on their 1967 returns. Voters sent more letters to Congress about those 155 returns than about the Vietnam War that year, and Congress created the predecessor to the AMT before December was out."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "model": "amt",
+      "wages": 300000
+    },
+    "title": "Stock options and the AMT",
+    "keep": [
+      "**An option's spread is the share price above the strike.**",
+      "**NSOs are taxed as wages at exercise** on the spread, so exercising in a low-income year lowers the tax.",
+      "**ISOs held two years from grant and one from exercise turn the whole profit into long-term gain**, but the spread counts toward the AMT; AMT paid returns later as a credit.",
+      "**An 83(b) election must be filed within 30 days** of an early exercise, and taxes the shares on today's spread, often zero."
+    ]
   }
 }

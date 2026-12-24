@@ -97,5 +97,18 @@
       "title": "Hoyle left out",
       "text": "Leaving Hoyle off the 1983 prize surprised many physicists, including Fowler himself, who had credited Hoyle with the grand concept of stellar nucleosynthesis. Why the committee passed him over was never explained in public; Hoyle had a gift for picking public fights with scientific orthodoxy (including with the Nobel committee over the 1974 pulsar prize), which cannot have helped."
     }
+  },
+  "plate": {
+    "draw": "diagram",
+    "options": {
+      "diagram": "onion"
+    },
+    "title": "Where the elements were made",
+    "keep": [
+      "**Stars made the elements heavier than helium.** The Big Bang made almost only hydrogen and helium.",
+      "**Fusion gives energy only up to iron.** Heavier elements give energy by splitting.",
+      "**A heavy star burns in shells, each fuel faster than the last**, from hydrogen for millions of years to silicon for a day, until its iron core collapses and the star explodes.",
+      "**Supernovae and neutron star mergers scatter what stars made**, the heavy elements among it."
+    ]
   }
 }

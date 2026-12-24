@@ -613,5 +613,16 @@
       "title": "The largest experiment",
       "text": "Because the removal was planned years ahead, the US Geological Survey and others surveyed the river, the delta and the sea floor before, during and after it. It is the best-watched test anywhere of what a river does when its sediment is given back, and its findings are being used for dam removals elsewhere."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"figure": "beach-swash"},
+    "title": "Longshore drift",
+    "keep": [
+      "**Waves at an angle drive longshore drift.** The swash runs up the beach slantwise and the backwash straight down, so each wave steps a pebble along the shore.",
+      "**A beach lasts only while new sand arrives.** On Puget Sound most comes from waves undercutting feeder bluffs of loose glacial sediment.",
+      "**A drift cell carries sand from a source to a sink**, often a spit where the shore turns. Sand piles against the up-drift side of a log.",
+      "**A bulkhead protects the land, not the beach.** It cuts off the bluff's supply and reflects waves that scour the beach in front."
+    ]
   }
 }

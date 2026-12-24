@@ -89,5 +89,28 @@
       "title": "The living crust",
       "text": "Between the shrubs of undisturbed steppe, the soil is covered by a dark crust of mosses, lichens and cyanobacteria. It holds the soil against wind, fixes nitrogen and slows evaporation. Hooves and tyres crush it, and it takes decades to grow back."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "x": {"from": 0, "to": 260, "marks": [0, 100, 200], "name": "km east of Seattle"},
+      "y": {"from": 0, "to": 280, "marks": [0, 100, 200], "name": "rain and snow, cm a year"},
+      "series": [{"src": "rain", "as": "ridge", "color": "water"}],
+      "levels": [{"v": 40, "color": "soil"}],
+      "marks": [
+        {"at": [0, 95], "dx": 4, "dy": -8, "text": "Seattle 95"},
+        {"at": [90, 250], "dx": 6, "dy": 4, "text": "Snoqualmie Pass 250"},
+        {"at": [165, 24], "dot": "ink", "dx": -4, "dy": -40, "text": "Ellensburg 23"},
+        {"at": [258, 40], "dy": -6, "text": "about 40", "anchor": "end", "color": "soil"}
+      ]
+    },
+    "title": "The rain shadow",
+    "keep": [
+      "**Mountains cast a rain shadow.** Snoqualmie Pass gets about 250 cm of rain and snow a year, Ellensburg east of it about 23.",
+      "**Dry summers are what trees cannot stand.** A tree must keep its tall water column through the drought; a bunchgrass lets its leaves dry and waits at ground level.",
+      "**Below about 40 cm a year, grass and sagebrush beat trees** in this climate, and the dry side's forest edge follows that line.",
+      "**A Daubenmire frame measures plant cover.** Lay a 20 by 50 cm frame at steps along a line and estimate how much of it each plant's leaves cover."
+    ]
   }
 }

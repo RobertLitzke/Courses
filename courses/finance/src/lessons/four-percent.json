@@ -91,5 +91,18 @@
       "title": "What the Trinity study changed",
       "text": "Cooley, Hubbard and Walz tested the 1926–1995 record (three years longer than Bengen's 1926–1992 data), substituted high-grade corporate bonds for government bonds and ran horizons from 15 to 30 years. Where Bengen asked for the single highest rate that never failed, they published success rates across a grid of withdrawal rates and stock-bond mixes."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "success-grid"
+    },
+    "title": "The 4 percent rule",
+    "keep": [
+      "**The 4 percent rule is a narrow historical claim.** A starting withdrawal of 4 percent of the balance, raised with inflation every year, lasted thirty years from almost every US start, with no fees.",
+      "**Success rates count overlapping starts.** The 123 starts since 1871 hold only about five separate thirty-year stretches, so the failures are one bad era.",
+      "**The worst era was the late 1960s**, when rising prices and flat shares did more harm than the crash of 1929.",
+      "**A 1 percent fee takes a quarter of a 4 percent withdrawal.** The rule also leaves out taxes and flexibility."
+    ]
   }
 }

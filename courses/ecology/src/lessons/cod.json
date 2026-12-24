@@ -12,7 +12,7 @@
       "title": "2 July 1992",
       "blocks": [
         {"type": "text", "text": "On 2 July 1992 Canada's fisheries minister, John Crosbie, stood up in a hotel in St John's, Newfoundland, and closed the northern cod fishery. For nearly five hundred years, since John Cabot's sailors reported cod so thick off Newfoundland that they could be scooped up in baskets, European and then Canadian boats had fished the shelf and the Grand Banks. Whole towns lived on it. Overnight about 30,000 people lost their work, the largest single layoff in Canadian history."},
-        {"type": "text", "text": "The closing was meant to be for two years, to let the cod recover. They didn't. Thirty years later the northern cod were still a small fraction of what they had been in the 1960s. This lesson asks how a fish that had stood five centuries of fishing could be wiped out in a few decades, and why it stayed down."},
+        {"type": "text", "text": "The closing was meant to be for two years, to let the cod recover. They didn't. Thirty years later the northern cod were still a small fraction of what they had been in the 1960s. This lesson asks how a fish that had stood five centuries of fishing could be wiped out in a few decades, and why it stayed down."},
         {"type": "diagram", "id": "photo", "caption": "French ships fishing for cod on the Grand Banks, from Duhamel du Monceau's treatise on fisheries (1769 to 1782). Below, the baited hooks of the hand lines among the cod.", "options": {"photo": "grand-banks-cod-fishery", "aspect": 0.68}}
       ]
     },
@@ -82,5 +82,24 @@
       "title": "Cannery Row",
       "text": "The Pacific sardine fishery off California, the setting of John Steinbeck's novel Cannery Row, collapsed in the late 1940s after landing hundreds of thousands of tonnes a year. A change in ocean conditions and heavy fishing together brought it down, and the canneries of Monterey closed."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "x": {"from": 0, "to": 100, "marks": [[0, "0"], [50, "50%"], [100, "100%"]], "name": "stock, share of its unfished size"},
+      "y": {"from": 0, "to": 12, "marks": [0, 5, 10], "name": "growth a year, % of unfished stock"},
+      "series": [{"src": "surplus", "r": 0.4, "k": 100, "as": "ridge", "color": "sea"}],
+      "levels": [{"v": 10, "color": "ink"}],
+      "moments": [{"v": 50, "color": "ink"}],
+      "marks": [{"at": [99, 10], "dy": -6, "text": "the most it can give", "anchor": "end"}, {"at": [3, 11.3], "text": "the logistic rule"}]
+    },
+    "title": "Maximum sustainable yield",
+    "keep": [
+      "**A stock grows fastest at half its unfished size.** The maximum sustainable yield is that growth, taken year after year.",
+      "**A fixed catch is riskier than a fixed share.** After a bad year a quota takes a larger share of fewer fish; a share takes less.",
+      "**Catch per hour can hold up while a stock collapses.** Schooling fish crowd together where the trawlers find them.",
+      "**A collapsed stock can stay down for decades.** With few big fish, the species that eat their eggs and young flourish."
+    ]
   }
 }

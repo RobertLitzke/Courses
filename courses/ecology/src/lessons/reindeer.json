@@ -93,5 +93,26 @@
       "title": "What lichen is",
       "text": "Despite the name “reindeer moss”, lichen is not a moss or even a plant. It is a partnership between a fungus, which builds the tough outer body and absorbs water and minerals, and microscopic algae or cyanobacteria living inside it, which make sugars by photosynthesis. Having no roots, it takes everything it needs from rain, snow and dust, which is why it can cover bare rock and cold tundra, and why it grows so slowly."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "x": {"from": 1944, "to": 1970, "marks": [1944, 1950, 1960, 1970], "name": "year"},
+      "y": {"from": 0, "to": 7000, "marks": [0, 2000, 4000, 6000], "name": "reindeer"},
+      "series": [{"src": "island", "regrow": 40, "as": "ridge", "color": "prey"}, {"src": "klein", "as": "dots", "color": "data"}],
+      "marks": [
+        {"at": [1944, 29], "dx": 6, "dy": -10, "text": "29 set ashore"},
+        {"at": [1963, 6000], "dx": -8, "dy": 4, "text": "about 6,000", "anchor": "end"},
+        {"at": [1966, 42], "dx": 6, "dy": -10, "text": "42"},
+        {"at": [1945, 6600], "text": "hill: a model; dots: counts"}
+      ]
+    },
+    "title": "Overshoot and crash",
+    "keep": [
+      "**A brake that acts late causes overshoot.** A population living on a slow food stock, or on its own fat, grows past its ceiling and then crashes below it.",
+      "**The ceiling is what the food regrows each year**, not the food standing; lichen grazed to the ground takes decades to grow back.",
+      "**A hard winter knocks a population down but cannot set its ceiling.** It strikes whatever the herd's size, and hardest at a herd that has outrun its food."
+    ]
   }
 }

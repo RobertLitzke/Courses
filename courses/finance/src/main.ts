@@ -10,6 +10,7 @@ import { RULES_YEAR } from './engine/rules';
 import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS } from './lessons';
+import { PLATES } from './plates';
 import type { CourseRelease } from 'didactics/release';
 import course from '../course.json';
 
@@ -38,6 +39,7 @@ defineCourse({
   lesson: { intro: adviceNote, of: () => 14 },
   catalog: { href: '../' },
   encyclopedia: { data: encyclopedia, course: 'finance' },
+  fieldGuide: { plates: PLATES },
   text: {
     files: courseFiles(import.meta.glob('/src/lessons/*.json', { eager: true, import: 'default' })),
     code: () => import('virtual:didactics/code-text').then((m) => m.default),

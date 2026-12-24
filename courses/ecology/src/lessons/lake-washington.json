@@ -86,5 +86,30 @@
       "title": "Who spotted the alga",
       "text": "It was actually Edmondson's student Richard B. Wood who took the June 1955 sample and spotted *Oscillatoria rubescens* in it. Three months later the Wisconsin limnologist Arthur Hasler visited Seattle, heard about the find, and told Edmondson what the species had done to Lake Zurich in Switzerland, where sewage had triggered blooms, foul scums and the loss of deep-water fish."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "x": {"from": 1940, "to": 1990, "marks": [1940, 1960, 1980], "name": "year"},
+      "y": {"from": 0, "to": 8, "marks": [0, 2, 4, 6, 8], "name": "clarity: Secchi disk seen to, m"},
+      "spans": [{"from": 1963, "to": 1968, "color": "water", "opacity": 0.18}],
+      "moments": [{"v": 1976, "color": "rival"}],
+      "series": [{"src": "lakewa", "k": "clear", "as": "ridge", "color": "water"}],
+      "marks": [
+        {"at": [1963.3, 7.6], "text": "sewage"},
+        {"at": [1963.3, 7.6], "dy": 14, "text": "diverted"},
+        {"at": [1976.5, 7.6], "text": "Daphnia", "color": "rival"},
+        {"at": [1976.5, 7.6], "dy": 14, "text": "graze algae", "color": "rival"},
+        {"at": [1941, 1.0], "text": "a model"}
+      ]
+    },
+    "title": "A lake that cleared",
+    "keep": [
+      "**Sewage phosphorus turns a clear lake green.** Treatment removes solids and germs but not dissolved phosphorus.",
+      "**Divert the phosphorus and a lake clears in a few years.** Lake Washington replaces its water in about two and a half years.",
+      "**A Secchi disk measures clarity.** Lower the white disk on a rope until it vanishes from sight; that depth is how clear the water is.",
+      "**A grazer can clear a lake further.** When *Daphnia* became abundant, the algae fell again and summer clarity reached six meters or more."
+    ]
   }
 }

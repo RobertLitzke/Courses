@@ -156,5 +156,38 @@
       "title": "Conserved regions and primers",
       "text": "Biologists call a stretch of DNA that changes very little across many species *conserved*. A primer is a short, made-to-order strand of DNA that binds to a matching conserved stretch and gives the copying enzyme a starting point."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "title": "A fungal DNA barcode",
+    "options": {
+      "steps": [
+        {
+          "name": "Copy the ITS",
+          "note": "one pair of primers fits the slow genes on either side in nearly any fungus",
+          "color": "ink"
+        },
+        {
+          "name": "Read it",
+          "note": "a few hundred letters, letter by letter",
+          "color": "ink"
+        },
+        {
+          "name": "Group the reads",
+          "note": "reads about 97 percent alike count as roughly one species",
+          "color": "ink"
+        },
+        {
+          "name": "Match named specimens",
+          "note": "reference collections tie barcodes to kept specimens",
+          "color": "ink"
+        }
+      ]
+    },
+    "keep": [
+      "**The ITS is the standard fungal barcode**, a spacer a few hundred letters long that changes fast, between slow ribosome genes.",
+      "**Reads are grouped at about 97 percent alike.** A stricter rule splits species into many groups; a looser one merges close relatives.",
+      "**Most groups found in soil have no name**, and a name still needs a specimen, a fruiting body or culture that others can check."
+    ]
   }
 }

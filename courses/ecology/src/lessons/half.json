@@ -91,5 +91,26 @@
       "title": "The squares today",
       "text": "Lovejoy's project, the Biological Dynamics of Forest Fragments Project, is still running more than forty years later. Some of the squares are now surrounded by regrowing forest as ranches were abandoned, and some lost species have come back across the young trees."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "x": {"from": 0, "to": 1, "marks": [[0, "0"], [0.1, "10%"], [0.5, "50%"], [1, "100%"]], "name": "share of habitat kept"},
+      "y": {"from": 0, "to": 1, "marks": [[0, "0"], [0.5, "50%"], [1, "100%"]], "name": "share of species kept, in the long run"},
+      "series": [{"src": "kept", "as": "ridge", "color": "plant"}],
+      "marks": [
+        {"at": [0.5, 0.81], "dot": "ink", "dx": 4, "dy": 22, "text": "half the land:\nabout four fifths"},
+        {"at": [0.1, 0.5], "dot": "ink", "dx": 8, "dy": 4, "text": "a tenth: about half"},
+        {"at": [1, 0.1], "text": "z = 0.3, a rough model", "anchor": "end"}
+      ]
+    },
+    "title": "Habitat kept and species kept",
+    "keep": [
+      "**Species go late after habitat is cut.** A new patch keeps most kinds at first and loses them over years and decades, a lag called extinction debt.",
+      "**Edges reach 100 meters or more into a forest.** A 1 hectare patch is all edge; a round reserve keeps more core than a long thin one.",
+      "**The species-area rule run backward gives rough losses.** Half the habitat keeps about four fifths of the species in the long run, a tenth about half.",
+      "**Corridors let species come back.** A species lost from one patch can return from the next."
+    ]
   }
 }

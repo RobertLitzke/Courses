@@ -275,5 +275,16 @@
       "title": "Seiches from earthquakes",
       "text": "Lakes can be set sloshing by distant earthquakes too. The great Alaska earthquake of March 1964 and the Denali earthquake of November 2002 set Lake Union swinging; in 2002 houseboats there broke moorings and pipes, more than 2,000 kilometres from the earthquake."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"figure": "lake-density"},
+    "title": "Water's density and a lake's layers",
+    "keep": [
+      "**Fresh water is densest near 4 °C.** Warmer water floats on it, and so does colder water, so ice forms on top.",
+      "**A summer lake has three layers**: a warm, wind-stirred epilimnion, the thermocline, and a cold hypolimnion that keeps last winter's temperature.",
+      "**Lake Washington mixes once a year.** In early winter the top cools to the bottom's temperature and the wind stirs the whole lake until spring.",
+      "**A seiche is a lake sloshing after the wind drops**, at a period set by its length and depth."
+    ]
   }
 }

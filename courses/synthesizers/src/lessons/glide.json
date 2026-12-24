@@ -259,5 +259,126 @@
       "text": "Roland built the TB-303 Bass Line in 1981 to stand in for a bass guitarist when practicing alone. Its tiny keyboard and fiddly sequencer were meant to mimic plucked and slid bass notes, with a constant-time glide of about 60 ms on steps marked with a slide. Guitarists hated it, and within two years it sat in pawn shops for a fraction of its price. In 1987 the Chicago group Phuture bought one, twisted the filter knobs while a sliding pattern played, and recorded Acid Tracks."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "time",
+    "options": {
+      "rows": [
+        {
+          "name": "Retrig, with glide",
+          "note": "every jump slides",
+          "color": "wave",
+          "base": "foot",
+          "h": 58,
+          "mode": "retrig",
+          "glide": 0.06,
+          "notes": [
+            [
+              0.02,
+              0.24,
+              0.2
+            ],
+            [
+              0.28,
+              0.52,
+              0.75
+            ],
+            [
+              0.48,
+              0.74,
+              0.45
+            ],
+            [
+              0.78,
+              0.98,
+              0.9
+            ]
+          ],
+          "gates": [
+            [
+              0.02,
+              0.24
+            ],
+            [
+              0.28,
+              0.52
+            ],
+            [
+              0.48,
+              0.74
+            ],
+            [
+              0.78,
+              0.98
+            ]
+          ]
+        },
+        {
+          "name": "Legato, with glide",
+          "note": "only the joined pair slides",
+          "color": "wave",
+          "base": "foot",
+          "h": 58,
+          "mode": "legato",
+          "glide": 0.06,
+          "notes": [
+            [
+              0.02,
+              0.24,
+              0.2
+            ],
+            [
+              0.28,
+              0.52,
+              0.75
+            ],
+            [
+              0.48,
+              0.74,
+              0.45
+            ],
+            [
+              0.78,
+              0.98,
+              0.9
+            ]
+          ],
+          "gates": [
+            [
+              0.02,
+              0.24
+            ],
+            [
+              0.28,
+              0.52
+            ],
+            [
+              0.48,
+              0.74
+            ],
+            [
+              0.78,
+              0.98
+            ]
+          ],
+          "spans": [
+            [
+              0.48,
+              0.52,
+              "keys overlap",
+              0,
+              "start"
+            ]
+          ]
+        }
+      ]
+    },
+    "title": "Glide, retrig and legato",
+    "keep": [
+      "**Glide, or portamento, slides the pitch from one note to the next.** Most useful settings are under a quarter of a second.",
+      "**On a mono synth the last key pressed wins**, and the held key sounds again when the new one is lifted.",
+      "**Retrig restarts the envelopes on every key.** Legato carries on when a key is pressed over a held one, so only the pitch moves.",
+      "**In Legato only overlapping notes glide**, so the player picks, note by note, which ones slide."
+    ]
+  }
 }

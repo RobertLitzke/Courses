@@ -75,5 +75,18 @@
     "**A star regulates its own core temperature.** When a core gets too hot it expands and cools, and when it cools gravity squeezes and heats it, keeping main-sequence stars steady."
   ],
   "journal": [],
-  "footnotes": {"tunnel":{"kind":"technical","title":"Tunnelling","text":"This is **quantum tunnelling**. A particle's position is spread out like a wave, and a little of the wave leaks through a barrier the particle lacks the energy to cross, so there is a small chance of finding it on the far side. In the Sun's core the chance for any one collision is tiny, but there are so many collisions that it is enough."},"flavours":{"kind":"technical","title":"Neutrino flavours","text":"Neutrinos come in three types, or flavours: electron, muon and tau. Fusion makes only electron neutrinos, the only kind Davis's chlorine could catch. Because neutrinos have a tiny mass, a neutrino changes type on the way out through the Sun. Finding that they have mass won the 2015 Nobel Prize in physics."}}
+  "footnotes": {"tunnel":{"kind":"technical","title":"Tunnelling","text":"This is **quantum tunnelling**. A particle's position is spread out like a wave, and a little of the wave leaks through a barrier the particle lacks the energy to cross, so there is a small chance of finding it on the far side. In the Sun's core the chance for any one collision is tiny, but there are so many collisions that it is enough."},"flavours":{"kind":"technical","title":"Neutrino flavours","text":"Neutrinos come in three types, or flavours: electron, muon and tau. Fusion makes only electron neutrinos, the only kind Davis's chlorine could catch. Because neutrinos have a tiny mass, a neutrino changes type on the way out through the Sun. Finding that they have mass won the 2015 Nobel Prize in physics."}},
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "fuels"
+    },
+    "title": "What powers the Sun",
+    "keep": [
+      "**Fusion powers the Sun.** Four hydrogen nuclei weigh 0.7% more than one helium nucleus, and fusing them turns that mass into energy (E = mc²).",
+      "**Only fusion lasts long enough.** Burning like coal would last a few thousand years and shrinking tens of millions; the Sun can burn its core hydrogen for about ten billion, and it is four and a half billion years old.",
+      "**A star regulates itself.** Too hot, its core expands and cools; too cool, it is squeezed and heats, so it stays steady on the main sequence.",
+      "**Neutrinos from the core confirm fusion**, escaping the Sun directly."
+    ]
+  }
 }

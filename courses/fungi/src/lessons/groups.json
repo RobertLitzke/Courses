@@ -81,5 +81,18 @@
       "title": "Conidia and double names",
       "text": "These asexual spores are called **conidia** (from the Greek for dust). Because the asexual stage and the sexual stage of the same fungus often look nothing alike and grow in different places, mycologists gave many species two scientific names before DNA linked them. Under a rule change passed in 2011 (taking effect in 2013), each fungus is now allowed only one name."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "makers"
+    },
+    "title": "The four spore-makers",
+    "keep": [
+      "**Sort fungi by the cell that makes spores after mating**, not by shape. Caps on stalks and truffles each arose many times.",
+      "**Sac fungi make usually eight spores inside a sac**: cup fungi, morels, true truffles, yeasts, most molds and most lichen fungi.",
+      "**Club fungi make usually four on the outside of a club-shaped cell**: gilled mushrooms, boletes, brackets, puffballs, jelly fungi and rusts.",
+      "**Pin molds and chytrids are older lineages.** Pin molds put up a black ball of spores on a stalk; chytrid spores swim with one tail."
+    ]
   }
 }

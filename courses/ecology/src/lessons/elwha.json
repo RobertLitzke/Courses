@@ -86,5 +86,23 @@
       "title": "The hatchery compromise",
       "text": "Rather than make builder Thomas Aldwell add a fish ladder to the Elwha Dam, Washington's fish commissioner let him build a small hatchery at the dam's base instead. It failed within a few years and was abandoned in 1922."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "rows": [
+        {"name": "Salmon upstream", "note": "chinook, steelhead, coho and bull trout", "color": "sea", "shape": "fish", "size": 34},
+        {"name": "Ocean nitrogen returns", "note": "in the upper river's insects, birds and plants", "color": "plant", "shape": "bird", "size": 30},
+        {"name": "Sediment comes down in pulses", "note": "the dams were lowered slowly", "color": "soil"},
+        {"name": "A new delta and beach", "note": "about 60 hectares at the river mouth", "color": "rock"},
+        {"name": "A muddy few years", "note": "silt smothered eggs and clogged the water supply", "color": "deaths"}
+      ]
+    },
+    "title": "A river after its dams",
+    "keep": [
+      "**Taking a dam down reopens a river to salmon.** Chinook, steelhead, coho and bull trout moved into the upper Elwha once both dams were gone.",
+      "**Returning salmon bring back the ocean subsidy.** Ocean nitrogen turned up again in the upper river's insects, birds and plants.",
+      "**Lowering a dam slowly releases its sediment in pulses.** The river carried it to the sea and built a new delta and beach."
+    ]
   }
 }

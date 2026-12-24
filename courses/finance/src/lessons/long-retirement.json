@@ -82,5 +82,18 @@
       "title": "Why the CAPE drifted up",
       "text": "From 2001, US accounting rules stopped making companies write off goodwill in steady yearly slices and required write-downs only during bad years, which depresses ten-year average earnings after recessions. Companies also shifted from paying dividends to buying back their own shares, which makes earnings per share grow faster. When earnings grow fast, their ten-year average lags further behind today's price, and the CAPE reads higher."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "model": "horizon"
+    },
+    "title": "Safe rates for long retirements",
+    "keep": [
+      "**Longer retirements need only slightly lower rates.** Most of the drop comes before forty years.",
+      "**Over fifty years, 3.25 percent survived every US start** and 3.5 percent failed only in the late 1960s.",
+      "**CAPE is the price of the S&P 500 over ten years of average real earnings.** A high CAPE at the start is a warning, not a forecast.",
+      "**Other countries had lower worst cases than the US**, so hold shares from many countries and a plan that can bend."
+    ]
   }
 }

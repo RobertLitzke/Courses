@@ -16,7 +16,7 @@
       "title": "Seventy metres up",
       "blocks": [
         {"type": "text", "text": "The old-growth forests of the Cascades and the Oregon and Washington coast are among the tallest on Earth. Douglas-firs there grow seventy metres high and live five hundred years or more. Until the 1970s almost nothing was known about their crowns. They were too high for ladders, and the lowest branches were often thirty metres up."},
-        {"type": "text", "text": "In the early 1970s William Denison, a lichenologist at Oregon State University, and his students began climbing them, using ropes and techniques borrowed from caving. What they found in the upper branches surprised them: a rich garden of lichens, mosses and liverworts, in some trees weighing more than the tree's own needles. The commonest large lichen was a pale green, leafy one with lobes the size of a hand, the **lettuce lichen**, *Lobaria oregana*."},
+        {"type": "text", "text": "In the early 1970s William Denison, a lichenologist at Oregon State University, and his students began climbing them, using ropes and techniques borrowed from caving. What they found in the upper branches surprised them: a rich garden of lichens, mosses and liverworts, in some trees weighing more than the tree's own needles. The commonest large lichen was a pale green, leafy one with lobes the size of a hand, the **lettuce lichen**, *Lobaria oregana*."},
         {"type": "diagram", "id": "photo", "caption": "Lettuce lichen, *Lobaria oregana*, a leafy lichen of the old-growth canopy. Small pockets inside it hold cyanobacteria that take nitrogen from the air.", "options": {"photo": "lettuce-lichen", "aspect": 1.33}}
       ]
     },
@@ -61,5 +61,39 @@
       "title": "Cephalodia",
       "text": "These packets of cyanobacteria inside a lichen whose main partner is a green alga are called *cephalodia*. Keeping the cyanobacteria sealed inside small warts or pockets helps protect their nitrogen-fixing enzyme, nitrogenase, from oxygen, which disables it."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "title": "Lettuce lichen and nitrogen",
+    "options": {
+      "steps": [
+        {
+          "name": "Lettuce lichen in old crowns",
+          "note": "green algae make sugar; packets of cyanobacteria fix nitrogen",
+          "color": "leaf"
+        },
+        {
+          "name": "Lobes fall and rot",
+          "note": "roughly 2 to 10 kg of nitrogen a hectare each year",
+          "color": "nitrogen"
+        },
+        {
+          "name": "Fragments fall, not fly",
+          "note": "the lichen spreads only a short way from its tree",
+          "color": "leaf"
+        },
+        {
+          "name": "Old trees left standing",
+          "note": "seed the young forest around them",
+          "color": "leaf"
+        }
+      ]
+    },
+    "keep": [
+      "**Lettuce lichen fixes nitrogen** with cyanobacteria in small packets inside its green lobes.",
+      "**Old canopies hold half a tonne to a tonne or more of such lichens a hectare**, adding a large share of the forest's new nitrogen.",
+      "**Young forests lack it because it arrives slowly.** Transplants grow well there.",
+      "**Old trees left standing carry the lichens** into the next forest."
+    ]
   }
 }

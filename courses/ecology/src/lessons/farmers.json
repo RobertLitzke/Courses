@@ -82,5 +82,30 @@
       "title": "Belt and Darwin",
       "text": "Darwin read The Naturalist in Nicaragua and called it the best of all the natural history journals ever published. Belt also described the acacias guarded by ants, the subject of lesson 9, and the little food bodies the trees grow for their ants are called Beltian bodies after him."
     }
+  },
+  "plate": {
+    "draw": "web",
+    "options": {
+      "h": 280,
+      "nodes": [
+        {"id": "ants", "at": [110, 56], "shape": "ant", "size": 50, "color": "prey", "name": "Leafcutter ants", "r": 50},
+        {"id": "crop", "at": [96, 214], "box": true, "name": "Crop fungus", "color": "lichen", "note": "lives only in the nests"},
+        {"id": "bact", "at": [278, 64], "box": true, "name": "Bacteria", "color": "rival", "note": "a crust on the ants"},
+        {"id": "weed", "at": [278, 214], "box": true, "name": "Escovopsis", "color": "bad", "note": "the garden weed"}
+      ],
+      "links": [
+        {"from": "ants", "to": "crop", "as": "gives", "bend": 16, "text": "cut leaves", "anchor": "end", "tx": -6},
+        {"from": "crop", "to": "ants", "bend": 16, "text": "food for larvae", "anchor": "start", "tx": 8},
+        {"from": "ants", "to": "bact", "as": "gives", "text": "fed from glands", "ty": -12},
+        {"from": "bact", "to": "weed", "as": "harms", "text": "kill it", "anchor": "start", "tx": 8},
+        {"from": "crop", "to": "weed", "text": "eaten by", "ty": -8}
+      ]
+    },
+    "title": "A leafcutter farm",
+    "keep": [
+      "**Leafcutter ants farm fungus; they do not eat the leaves.** They feed cut leaves to a fungus, and the fungus feeds the colony.",
+      "**The crop lives only in the nests.** Each young queen carries a pellet of her mother's garden to start her own.",
+      "**Bacteria on the ants are a living weedkiller.** They harm the weed fungus *Escovopsis*, which lives only in ant gardens and can destroy them."
+    ]
   }
 }

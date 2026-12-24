@@ -92,5 +92,16 @@
     "biggest": {"kind": "technical", "title": "Significant wave height", "text": "Buoys and forecasts report the significant wave height because it is close to what an experienced sailor judges by eye. In a few hundred waves a few come near twice that height. The figure counts the bar as breaking once those biggest waves reach a breaking limit."},
     "dredge": {"kind": "digression", "title": "Three depths", "text": "Before the jetties the shallowest crossings were about 6 m (20 feet) deep at low tide. Today the ship channel is dredged to about 17 m (55 feet), deeper than the river channel above it, to leave room for ships rising and falling in the swell. The shoals beside the channel are shallower, and the figure's 12 m bar sits between the two. The sand dredged out is dumped at sea, and some is placed close to shore to feed the beaches."},
     "blocking": {"kind": "technical", "title": "When the ebb stops the waves", "text": "In deep water a wave's energy travels at half the speed of its crests. A 10 second swell's crests move at about 15.6 m/s and its energy at about 7.8 m/s, far faster than any ebb. A 4 second chop's crests move at about 6.2 m/s and its energy at about 3.1 m/s, yet an ebb running at only a quarter of the crests' speed, about 1.6 m/s or 3 knots, holds its energy still, because the current also shortens the waves and shorter waves carry their energy more slowly. The chop piles up and breaks where it stands. A strong ebb on the bar does this to the wind waves while the long swell steepens."}
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"figure": "bar-mouth"},
+    "title": "A river bar",
+    "keep": [
+      "**A wave breaks when it grows too steep or the water too shallow**: in deep water at a height about a seventh of its length, over a shoal when its height nears the depth.",
+      "**Swell running into an ebb current grows taller.** Its crests crowd together, and a spring freshet makes the ebb stronger.",
+      "**Cross a bar near high slack.** The same swell can break across it at the height of the ebb.",
+      "**River sand and ocean swell build the bar**, a shifting arc of shoals at the mouth."
+    ]
   }
 }

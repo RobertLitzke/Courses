@@ -86,5 +86,19 @@
       "title": "What happened to the lily family",
       "text": "Irises, with three stamens rather than six, have long had their own family (Iridaceae). Onions, daffodils and camas were often kept inside a broad lily family (Liliaceae) in older field guides. DNA evidence showed that the three-petalled, six-stamened bulb habit was kept by cousins that had branched apart early, so botanists moved onions and daffodils into Amaryllidaceae and camas into Asparagaceae."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "ten",
+      "px": 11
+    },
+    "title": "Ten families",
+    "keep": [
+      "**Name the family first**, then use its own key, far shorter than a general one.",
+      "**A family's signature is several features together**: five petals, many stamens, toothed leaves and stipules says rose family.",
+      "**Sedges have edges, rushes are round, grasses have joints**: roll the stem between your fingers.",
+      "**Mints have square stems and opposite leaves**; mustards have four petals in a cross and six stamens, four long and two short."
+    ]
   }
 }

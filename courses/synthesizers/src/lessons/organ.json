@@ -282,5 +282,29 @@
       "text": "Each single sine that makes up a sound is a partial. When the partials sit at whole-number multiples of the lowest pitch, they are harmonics; in bells, drums and metal bars, their pitches aren't whole-number multiples, so they are called inharmonic partials."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "spectra",
+    "options": {
+      "rows": [
+        {
+          "name": "88 8000 000",
+          "note": "deep and round",
+          "drawbars": "888000000"
+        },
+        {
+          "name": "00 8000 000",
+          "note": "the 8′ alone: a sine",
+          "drawbars": "008000000"
+        }
+      ]
+    },
+    "title": "Hammond drawbars",
+    "keep": [
+      "**Additive synthesis builds a sound from sines**, each set to its own level, instead of filtering a bright wave.",
+      "**Each drawbar sets one sine, named in feet.** 8′ is the note, 4′ an octave up, 2′ two octaves; 16′ is an octave below and 5⅓′ a fifth above.",
+      "**A registration writes the nine bars as digits from 0 to 8**, left to right: 00 8000 000 is the 8′ alone.",
+      "**Additive can set each harmonic alone**, so it can thin the middle or drop the even harmonics, which a filter can't."
+    ]
+  }
 }

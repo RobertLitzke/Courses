@@ -88,5 +88,40 @@
       "title": "The Beltsville spectrograph",
       "text": "With almost no budget in 1945, Borthwick, Hendricks and the physicist Marion Parker built their ten-metre spectrograph in a basement at Beltsville out of borrowed parts: two big glass prisms on loan from the Smithsonian Institution and a 12,000-watt carbon-arc lamp from a cinema projector. It threw a rainbow more than a metre wide along a wall where a row of seedlings could stand, each in its own pure colour."
     }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "title": "Flowering by the night",
+      "head": [
+        "Short-day plant",
+        "Long-day plant"
+      ],
+      "labelWidth": 72,
+      "rows": [
+        [
+          "Flowers after",
+          "a night longer than its critical length",
+          "a night shorter than its critical length"
+        ],
+        [
+          "Season",
+          "late summer and autumn",
+          "early summer"
+        ],
+        [
+          "Examples",
+          "chrysanthemum, poinsettia, soybean",
+          "spinach, radish, winter wheat"
+        ]
+      ]
+    },
+    "title": "Clocks, nights and phytochrome",
+    "keep": [
+      "**A plant keeps time with an inner clock** that runs about a day and is set by each morning's light.",
+      "**Day-length plants time the night.** A minute of light at midnight splits a long night and stops a short-day plant flowering.",
+      "**Red light switches phytochrome on and far-red switches it off**; whichever comes last counts.",
+      "**Low red to far-red light means leaves overhead**: a shade avoider grows long and thin, a shade-tolerant plant stays short."
+    ]
   }
 }

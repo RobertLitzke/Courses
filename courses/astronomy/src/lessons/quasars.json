@@ -96,5 +96,18 @@
       "title": "Why the asterisk?",
       "text": "Bruce Balick and Robert Brown discovered the source in February 1974. Brown gave it the name Sagittarius A* in 1982: it sat inside a broader region already called Sagittarius A, and the asterisk came from atomic physics, where it marks an atom in an excited state. The source, Brown wrote later, was 'exciting'. Astronomers read it aloud as 'Sagittarius A-star'."
     }
+  },
+  "plate": {
+    "draw": "diagram",
+    "options": {
+      "diagram": "flicker"
+    },
+    "title": "Quasars and giant black holes",
+    "keep": [
+      "**Quasars are gas swirling into giant black holes** of millions to billions of Suns, at the centers of distant galaxies.",
+      "**A flicker sets a size limit.** A source that brightens and fades within days can be no more than a few light-days across.",
+      "**Infalling gas gives out a tenth or more of its mass-energy as light**, many times what fusion can.",
+      "**Our galaxy's center holds a black hole of four million Suns**, weighed from the 16-year orbit of the star S2."
+    ]
   }
 }

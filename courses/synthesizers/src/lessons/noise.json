@@ -400,5 +400,52 @@
       "text": "Tom Oberheim's SEM module of 1974 used a 12 dB 'state-variable' filter, a circuit that produces low-pass, band-pass and high-pass outputs at the same time. One knob blended from low-pass through a notch to high-pass, and a switch gave band-pass. Its gentle, round sound is still copied, and many small synths today offer the same three modes from one filter."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "spectra",
+    "options": {
+      "count": 12,
+      "numbers": false,
+      "axis": "low pitches to high",
+      "rows": [
+        {
+          "name": "Low-pass",
+          "note": "rumbles, like surf",
+          "noise": true,
+          "filter": {
+            "type": "lp",
+            "cut": 3,
+            "q": 0.707
+          }
+        },
+        {
+          "name": "Band-pass",
+          "note": "breathes",
+          "noise": true,
+          "filter": {
+            "type": "bp",
+            "cut": 6,
+            "q": 2
+          }
+        },
+        {
+          "name": "High-pass",
+          "note": "fizzes, like steam",
+          "noise": true,
+          "filter": {
+            "type": "hp",
+            "cut": 8,
+            "q": 0.707
+          }
+        }
+      ]
+    },
+    "title": "Noise through three filters",
+    "keep": [
+      "**Noise has energy at every frequency and no pitch.** White noise sounds bright because each octave up holds twice the energy.",
+      "**Low-pass keeps the lows, high-pass the highs, band-pass a band around the cutoff.**",
+      "**The slope says how hard a filter cuts past the cutoff.** 12 dB per octave cuts a harmonic to a quarter for each octave; 24 dB to a sixteenth.",
+      "**A telephone line passes about 300 to 3,400 Hz**, a band-pass that makes a voice sound thin."
+    ]
+  }
 }

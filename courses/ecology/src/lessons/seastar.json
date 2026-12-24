@@ -99,5 +99,16 @@
       "title": "Sea star wasting disease",
       "text": "Starting in 2013, sea star wasting disease killed most ochre sea stars from Alaska to Mexico. On many shores, California mussels spread downward into rock the sea stars had kept clear, just as on Paine's stretch fifty years earlier."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"still": "barnacles"},
+    "title": "Keystones and shore bands",
+    "keep": [
+      "**A keystone species changes its community far more than its numbers suggest.** Sea stars, sea otters and beavers are keystones; most species are not.",
+      "**A predator that eats the strongest competitor keeps more kinds alive.** Without ochre sea stars, California mussels took the rock and the common species fell from fifteen to eight.",
+      "**Physical stress sets where a species can live; other species set where it does.** Drying sets the top of each barnacle's band, crowding the bottom of the small one's.",
+      "**A removal experiment needs a control.** Take one species from a patch and leave a matching patch alone; only the difference belongs to the removal."
+    ]
   }
 }

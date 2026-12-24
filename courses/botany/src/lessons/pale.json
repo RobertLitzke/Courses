@@ -88,5 +88,18 @@
     "old": {"kind": "digression", "title": "Fungi in the oldest land plants", "text": "The Rhynie chert, a rock formed when a hot spring flooded a Scottish marsh 407 million years ago, preserved plants so well that the fungi inside them can still be seen. One plant, Aglaophyton, has the branched fungal trees inside the cells of its underground stems, much as a modern leek or a grass does. The fungi look much like their living relatives."},
     "dust": {"kind": "technical", "title": "Dust seeds", "text": "A large tropical orchid pod can hold a million or more seeds, each a few tenths of a millimetre long and weighing a few millionths of a gram. They blow a long way, which helps orchids reach new ground. In a laboratory they can be germinated on agar with sugar in it, which stands in for the fungus; that is how commercial orchids are raised."},
     "karst": {"kind": "digression", "title": "The 2023 reassessment", "text": "Justine Karst, Melanie Jones and Jason Hoeksema reviewed the field studies of common mycorrhizal networks in *Nature Ecology & Evolution*. They found that some papers' claims had grown in the retelling, as later papers cited them for more than they showed. They did not say networks don't exist or never matter, only that the popular picture had run ahead of the evidence."}
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "mycorrhizae"
+    },
+    "title": "Mycorrhizae",
+    "keep": [
+      "**Most land plants grow with a fungus in their roots.** Its threads, far finer than roots, gather phosphate the roots can't reach.",
+      "**Two kinds are common**: a sheath round the root tip on pines, firs, oaks, beeches and birches, or fungus inside the root's cells in about seven species in ten.",
+      "**A plant pays its fungus a twentieth to a fifth of its sugar**, a deal worth most in poor soil.",
+      "**A plant with no green lives on a fungus tied to trees**: ghost pipe and pinesap take sugar and give nothing back."
+    ]
   }
 }

@@ -70,5 +70,46 @@
       "title": "Check the 1099-B basis",
       "text": "Because the vest is already reported as wages on Form W-2, the share's basis is its vest-day value. Brokers are not allowed to include compensation income in the basis they report to the IRS on Form 1099-B for RSUs and ESPP shares, and sometimes report a basis of zero or only the cash paid. If you don't adjust the basis on Form 8949 when filing, you pay tax on the vest or discount twice."
     }
+  },
+  "plate": {
+    "draw": "stack",
+    "options": {
+      "status": "single",
+      "max": 420000,
+      "ticks": [
+        0,
+        100000,
+        200000,
+        300000,
+        420000
+      ],
+      "title": "Single: $250k salary, then $150k of RSUs vest",
+      "gains": false,
+      "rows": [
+        {
+          "name": "Vested shares stack on top of salary",
+          "blocks": [
+            {
+              "amount": 250000,
+              "color": "wages",
+              "label": "salary"
+            },
+            {
+              "amount": 150000,
+              "color": "stocks",
+              "label": "RSUs"
+            }
+          ],
+          "say": "22% withheld"
+        }
+      ]
+    },
+    "title": "RSUs and ESPP",
+    "keep": [
+      "**RSUs are taxed as wages when they vest.** Their value that day is taxed like salary and becomes the shares' basis.",
+      "**Keeping vested shares is a new purchase**, the same as buying the employer's stock with a cash bonus.",
+      "**The 22 percent withheld falls short above the 22 percent bracket.** Raise W-4 withholding or pay estimated tax, reaching the safe harbor.",
+      "**An ESPP's 15 percent discount is a 17.6 percent return**, locked in by selling on the day of purchase."
+    ]
   }
 }

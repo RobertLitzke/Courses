@@ -420,5 +420,26 @@
       "title": "Other waves in the Sound",
       "text": "The Sound has carried other long waves. The Seattle Fault earthquake about 1,100 years ago sent a tsunami that left sand at West Point in Discovery Park. The great Alaska earthquake of 1964 set Lake Union and other local waters sloshing, as seiches. And in April 1949 a landslide into the Tacoma Narrows raised a wave that struck the cabins at Salmon Beach."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "scale",
+      "title": "Daily tide range along the Sound",
+      "unit": "ft",
+      "items": [
+        {"label": "Port Townsend", "value": 8.5, "says": "8.5 ft (2.6 m)", "color": "salt"},
+        {"label": "Seattle", "value": 11.4, "says": "11.4 ft (3.5 m)", "color": "salt"},
+        {"label": "Tacoma", "value": 11.8, "says": "11.8 ft (3.6 m)", "color": "salt"},
+        {"label": "Olympia", "value": 14.6, "says": "14.6 ft (4.5 m)", "color": "salt", "bold": true}
+      ]
+    },
+    "title": "The tide as a long wave",
+    "keep": [
+      "**The tide travels as a shallow-water wave**, at √(g h): about 90 km/h over the Sound's 60 m depth.",
+      "**The range grows toward the Sound's closed south end.** The tide reflects there into a standing wave, and the basin resonates.",
+      "**King tides are the year's highest predicted tides.** Each hectopascal of low air pressure lifts the sea about a centimeter more.",
+      "**Seattle's sea level has risen about 2 mm a year** since its gauge began in 1899."
+    ]
   }
 }

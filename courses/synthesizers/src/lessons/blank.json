@@ -417,5 +417,54 @@
       "text": "On early synths, the only way to keep a sound was to draw the position of every knob on a printed paper chart. In 1978, Dave Smith and John Bowen built the Sequential Circuits Prophet-5 around a microprocessor that scanned the whole front panel and stored the voltage of every knob in memory. It held 40 programmes in five banks of eight, and a player on stage could jump from strings to brass with one button."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "chain",
+    "options": {
+      "vertical": true,
+      "numbered": true,
+      "boxes": [
+        {
+          "name": "Source",
+          "color": "wave",
+          "note": [
+            "wave or engine, osc 2,",
+            "noise, FM"
+          ]
+        },
+        {
+          "name": "Brightness",
+          "color": "filter",
+          "note": [
+            "cutoff, resonance,",
+            "filter envelope"
+          ]
+        },
+        {
+          "name": "Start and stop",
+          "color": "time",
+          "note": "amplifier envelope"
+        },
+        {
+          "name": "What moves",
+          "color": "second",
+          "note": "LFO, envelope 2, matrix"
+        },
+        {
+          "name": "Around it",
+          "note": [
+            "drive, echo, voices,",
+            "glide, arpeggiator"
+          ]
+        }
+      ]
+    },
+    "title": "Five questions for a sound",
+    "keep": [
+      "**Start a new sound from the init patch**: one saw through an open filter, an organ envelope, nothing moving.",
+      "**Ask five questions in signal order**: the source, the brightness, how it starts and stops, what moves, and what is around it.",
+      "**Most sounds rest on the biggest two or three.** A bass is mostly filter and envelope, a pad envelope and voices, a bell its source.",
+      "**Saving writes over the place saved to**, so save into an empty place or onto a copy."
+    ]
+  }
 }

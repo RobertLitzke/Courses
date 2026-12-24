@@ -120,5 +120,31 @@
       "title": "The slow cycle",
       "text": "Over millions of years carbon also moves through rock. Rain carries carbon dioxide into the ground, where it slowly dissolves rock and ends up in seashells and limestone on the ocean floor, and volcanoes return it to the air. That cycle is far too slow to soak up what people add in a century. The Geology course has the rocks."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "left": 52,
+      "x": {"from": 1958, "to": 2025, "marks": [1960, 1980, 2000, 2020], "name": "year"},
+      "y": {"from": 300, "to": 440, "marks": [300, 340, 380, 420], "name": "CO₂ at Mauna Loa, ppm"},
+      "series": [
+        {"src": "keeling", "from": 1958, "to": 2024.9, "as": "line", "color": "plant", "width": 1.2},
+        {"src": "maunaloa", "as": "dots", "color": "data", "r": 3.4}
+      ],
+      "marks": [
+        {"at": [1962, 300], "dy": -8, "text": "about 316"},
+        {"at": [2024, 425], "dx": -6, "dy": 4, "text": "about 425", "anchor": "end"},
+        {"at": [1985, 320], "text": "each year: high in May,"},
+        {"at": [1985, 320], "dy": 15, "text": "low at the end of September"}
+      ]
+    },
+    "title": "The Keeling curve",
+    "keep": [
+      "**Carbon dioxide in the air keeps rising.** Mauna Loa's yearly mean went from about 316 parts per million in 1959 to about 425 in 2024.",
+      "**The yearly wave is the northern land breathing.** It is highest in May and lowest at the end of September, about 6 or 7 parts per million from top to bottom.",
+      "**A stock falls while its outflow beats its inflow and turns where the two cross.** The low comes when growing plants' uptake falls back to match the release from rot.",
+      "**About half the carbon people add stays in the air.** The ocean and plants take up the rest, though their own yearly swaps with the air are far bigger."
+    ]
   }
 }

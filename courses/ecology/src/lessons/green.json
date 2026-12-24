@@ -103,5 +103,53 @@
       "title": "Four orcas would do it",
       "text": "Estes and his colleagues calculated how many killer whales it would take to eat 40,000 sea otters in six years. An adult orca needs so many calories that a single whale living exclusively on otters would eat about 1,800 of them a year. Fewer than four orcas could have caused the entire collapse."
     }
+  },
+  "plate": {
+    "draw": "web",
+    "options": {
+      "h": 290,
+      "nodes": [
+        {"id": "k1", "at": [92, 212], "shape": "grass", "size": 46, "color": "plant", "name": "", "r": 16},
+        {"id": "k2", "at": [166, 212], "shape": "grass", "size": 20, "color": "plant", "name": "", "r": 16},
+        {"id": "u2", "at": [166, 150], "shape": "urchin", "size": 26, "color": "prey", "name": "", "r": 14},
+        {"id": "k3", "at": [240, 212], "shape": "grass", "size": 46, "color": "plant", "name": "", "r": 16},
+        {"id": "u3", "at": [240, 150], "shape": "urchin", "size": 12, "color": "prey", "name": "", "r": 14},
+        {"id": "o3", "at": [240, 92], "shape": "otter", "size": 40, "color": "predator", "name": "", "r": 14},
+        {"id": "k4", "at": [314, 212], "shape": "grass", "size": 20, "color": "plant", "name": "", "r": 16},
+        {"id": "u4", "at": [314, 150], "shape": "urchin", "size": 26, "color": "prey", "name": "", "r": 14},
+        {"id": "o4", "at": [314, 92], "shape": "otter", "size": 12, "color": "predator", "name": "", "r": 14},
+        {"id": "w4", "at": [314, 36], "shape": "shark", "size": 40, "color": "heat", "name": "", "r": 14}
+      ],
+      "links": [
+        {"from": "k2", "to": "u2"},
+        {"from": "k3", "to": "u3"},
+        {"from": "u3", "to": "o3"},
+        {"from": "k4", "to": "u4"},
+        {"from": "u4", "to": "o4"},
+        {"from": "o4", "to": "w4"}
+      ],
+      "words": [
+        {"at": [8, 40], "text": "orcas", "color": "heat"},
+        {"at": [8, 96], "text": "otters", "color": "predator"},
+        {"at": [8, 154], "text": "urchins", "color": "prey"},
+        {"at": [8, 214], "text": "kelp", "color": "plant"},
+        {"at": [92, 254], "text": "1 level", "anchor": "middle"},
+        {"at": [166, 254], "text": "2 levels", "anchor": "middle"},
+        {"at": [240, 254], "text": "3 levels", "anchor": "middle"},
+        {"at": [314, 254], "text": "4 levels", "anchor": "middle"},
+        {"at": [92, 272], "text": "kelp", "anchor": "middle", "as": "name", "color": "plant"},
+        {"at": [166, 272], "text": "bare", "anchor": "middle", "as": "name", "color": "soil"},
+        {"at": [240, 272], "text": "kelp", "anchor": "middle", "as": "name", "color": "plant"},
+        {"at": [314, 272], "text": "bare", "anchor": "middle", "as": "name", "color": "soil"}
+      ],
+      "label": "Food chains of one to four levels: odd ones end in kelp, even ones in bare rock"
+    },
+    "title": "Trophic cascades",
+    "keep": [
+      "**A predator can protect plants it never eats.** Sea otters eat urchins, and where otters live the kelp forest stands; where they are gone, urchins graze it to a barren.",
+      "**A trophic cascade flips at every link.** Chains of one or three levels end in plenty of plants, chains of two or four in bare ground.",
+      "**Plants also defend themselves.** Much of the land stays green because leaves are tough, low in protein or poisonous.",
+      "**Switching the top back on does not always undo a cascade.** Yellowstone's willows grew tallest only where elk were kept off and the water was raised as beaver dams once had."
+    ]
   }
 }

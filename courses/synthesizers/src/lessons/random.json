@@ -289,5 +289,65 @@
       "text": "A real mainframe room was loud, but the noise was mechanical: cooling fans, spinning magnetic tape drives, card readers, and line printers hammering paper. A few early machines did have a small speaker wired to a register in the processor so engineers could hear when a programme was stuck in a loop, and bored operators soon worked out how to make them buzz out simple tunes."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "time",
+    "options": {
+      "rows": [
+        {
+          "name": "Sine",
+          "note": "glides, slowing at the turns",
+          "color": "wave",
+          "fn": "sine",
+          "cycles": 2,
+          "amp": 0.85,
+          "h": 38
+        },
+        {
+          "name": "Triangle",
+          "note": "glides at one speed",
+          "color": "wave",
+          "fn": "triangle",
+          "cycles": 2,
+          "amp": 0.85,
+          "h": 38
+        },
+        {
+          "name": "Saw",
+          "note": "ramps and drops",
+          "color": "wave",
+          "fn": "saw",
+          "cycles": 2,
+          "amp": 0.85,
+          "h": 38
+        },
+        {
+          "name": "Square",
+          "note": "two levels: on pitch, a trill",
+          "color": "wave",
+          "fn": "square",
+          "cycles": 2,
+          "amp": 0.85,
+          "h": 38
+        },
+        {
+          "name": "S&H",
+          "note": "random steps: on cutoff, a burble",
+          "color": "filter",
+          "fn": "sh",
+          "cycles": 16,
+          "amp": 0.9,
+          "h": 38,
+          "seed": 9
+        }
+      ]
+    },
+    "title": "LFO shapes",
+    "keep": [
+      "**Sine and triangle glide, a saw ramps and drops, a square jumps between two levels.** A square on pitch is a trill.",
+      "**Sample and hold takes a value of noise at each clock tick and holds it**, a random staircase; on a resonant filter it burbles.",
+      "**A synced LFO counts its rate in notes of the beat**, so it keeps step when the tempo changes.",
+      "**A retriggered LFO restarts at each note**; a free-running one carries on and catches each note somewhere different."
+    ]
+  }
 }

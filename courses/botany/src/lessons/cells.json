@@ -101,5 +101,15 @@
       "title": "Purple sap",
       "text": "A shrinking cell is hard to see when its sap is clear, because the membrane itself is nearly invisible. De Vries chose cells whose vacuoles were naturally dyed purple or red with anthocyanin pigments, such as the underside of *Tradescantia* leaves and the stalk of rhubarb. As water left the cell, the purple sac pulled cleanly back from the colourless wall, so he could see the exact strength of solution at which shrinking began."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {},
+    "title": "Turgor and plasmolysis",
+    "keep": [
+      "**Osmosis moves water across a membrane toward more dissolved stuff**, until something pushes back, such as a cell wall.",
+      "**Turgor is a cell pressing out on its wall**, about half a megapascal or more in fresh water; it holds soft stems up, and losing it is wilting.",
+      "**Water saltier than the sap draws water out of a cell**, and its living part pulls away from the wall: plasmolysis. Salt and sugar preserve food this way."
+    ]
   }
 }

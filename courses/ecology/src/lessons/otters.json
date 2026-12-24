@@ -80,5 +80,27 @@
       "title": "Amchitka",
       "text": "The United States set off three underground nuclear tests on Amchitka between 1965 and 1971. Protests against the last and largest, Cannikin, led a group in Vancouver to charter a boat to sail to the island, and the group became Greenpeace."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "left": 52,
+      "x": {"from": 1965, "to": 2022, "marks": [1970, 1990, 2010], "name": "year"},
+      "y": {"from": 0, "to": 2600, "marks": [0, 1000, 2000], "name": "Washington's sea otters"},
+      "series": [{"src": "otters", "as": "ridge", "color": "predator"}, {"src": "otterCounts", "as": "dots", "color": "data"}],
+      "marks": [
+        {"at": [1970, 59], "dx": -4, "dy": -14, "text": "59 released"},
+        {"at": [2017, 2058], "dx": -8, "dy": 4, "text": "2,058", "anchor": "end"},
+        {"at": [1966, 2400], "text": "hill: a model; dots: counts"}
+      ]
+    },
+    "title": "Sea otters on the outer coast",
+    "keep": [
+      "**Sea otters keep kelp by eating urchins.** Where they settle, urchins thin and kelp beds grow back on old barrens.",
+      "**An otter eats about a quarter of its weight a day.** It has no blubber and keeps warm by burning food.",
+      "**A returning population grows slowly, then fast, then slowly again** as the best stretches of coast fill.",
+      "**Restoring a predator has costs.** Otters also eat crabs, clams and abalone, and shellfish harvests fall where they return."
+    ]
   }
 }

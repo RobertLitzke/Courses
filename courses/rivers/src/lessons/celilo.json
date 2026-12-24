@@ -97,5 +97,16 @@
     "power": {"kind": "technical", "title": "Height and flow make power", "text": "The power in falling water is the weight of water falling each second times the height it falls. A cubic metre of water weighs about 1,000 kg, so with a flow of Q cubic metres a second dropping h metres the power is about 1,000 × 9.8 × Q × h watts. Grand Coulee's flow of about 3,000 m³/s falling about 100 m gives 1,000 × 9.8 × 3,000 × 100 ≈ 3 billion watts, from one dam. The same flow through a 25 m step gives a quarter of that."},
     "ladders": {"kind": "digression", "title": "Fish ladders", "text": "A fish ladder is a staircase of pools, each a little higher than the last, with water running down it so salmon can swim and leap up one pool at a time. Visitors at Bonneville can watch salmon pass windows beside the ladders. A ladder that climbed 100 m would have run for kilometres, and nothing like it had been built when Grand Coulee went up."},
     "kettle": {"kind": "digression", "title": "Kettle Falls", "text": "Kettle Falls, near the town of the same name in northeastern Washington, was the great fishing place of the upper Columbia. It went under Lake Roosevelt in 1940, while Grand Coulee was still being finished, and people of the upper river held a gathering at the falls that summer to mark the loss, remembered as the Ceremony of Tears."}
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"figure": "celilo-falls"},
+    "title": "A falls and a reservoir",
+    "keep": [
+      "**A falls is a difference in level**: the water above the ledge over the water below. Raise the water below and the falls shrinks.",
+      "**A reservoir's surface is nearly flat**, at about the dam's height, until the riverbed climbs above it.",
+      "**Storage dams flatten a river's year.** They keep back June snowmelt and release it in autumn and winter; most Columbia dams hold only days of flow.",
+      "**A dam too tall for a fish ladder ends the salmon runs above it.**"
+    ]
   }
 }

@@ -86,5 +86,32 @@
       "title": "Wilson and fire ants",
       "text": "Wilson grew up in Alabama, where at thirteen he found what may have been one of the first colonies of the black imported fire ant from South America, which had arrived through the port of Mobile. Years later he studied its spread for the state."
     }
+  },
+  "plate": {
+    "draw": "web",
+    "options": {
+      "h": 230,
+      "paths": [
+        {"d": "M80,150 C110,40 250,40 280,150", "color": "prey", "width": 2, "opacity": 0.6},
+        {"d": "M80,150 L280,150", "color": "prey", "width": 9, "opacity": 0.85}
+      ],
+      "nodes": [
+        {"id": "nest", "at": [52, 150], "box": true, "name": "Nest", "color": "soil"},
+        {"id": "food", "at": [308, 150], "box": true, "name": "Food", "color": "plant"}
+      ],
+      "words": [
+        {"at": [180, 170], "text": "short branch: ants return sooner,", "anchor": "middle"},
+        {"at": [180, 184], "text": "mark it more, and the trail grows", "anchor": "middle"},
+        {"at": [180, 52], "text": "long branch: the trail fades", "anchor": "middle"},
+        {"at": [180, 216], "text": "a trail lasts about two minutes unless walked", "anchor": "middle", "as": "name"}
+      ]
+    },
+    "title": "Trails that fade",
+    "keep": [
+      "**A trail is a scent that fades.** It lasts about two minutes unless ants keep walking it, so it marks only food that is still there.",
+      "**Positive feedback picks the short path.** Ants on a shorter branch return sooner and mark it more, which draws more ants.",
+      "**Fading lets a colony change its mind.** A trail that lasts too long holds ants on an old path; one that fades too fast leaves nothing to follow.",
+      "**No ant is in charge.** Simple local rules followed by thousands of workers add up to a colony that seems to choose, which biologists call self-organization."
+    ]
   }
 }

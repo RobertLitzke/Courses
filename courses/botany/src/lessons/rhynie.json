@@ -101,5 +101,39 @@
       "title": "The self-taught professor",
       "text": "Hofmeister left school at fifteen and never went to university. He was fiercely short-sighted, and worked with his nose almost touching the microscope stage, drawing cells at four in the morning before going to the shop. On the strength of his 1851 book, the University of Heidelberg made him a full professor."
     }
+  },
+  "plate": {
+    "draw": "table",
+    "options": {
+      "title": "Two generations",
+      "head": [
+        "The plant you see",
+        "Sperm reach the egg"
+      ],
+      "labelWidth": 52,
+      "rows": [
+        [
+          "Moss",
+          "the egg-and-sperm generation",
+          "swimming in rain or dew"
+        ],
+        [
+          "Fern",
+          "the spore generation",
+          "swimming in water on the soil"
+        ],
+        [
+          "Pine",
+          "the spore generation",
+          "down a pollen tube"
+        ]
+      ]
+    },
+    "title": "Alternation of generations",
+    "keep": [
+      "**Every land plant alternates two generations**: one makes spores, and each spore grows into a plant that makes eggs and sperm.",
+      "**On land a plant needs a waxy cuticle with stomata**, stiff xylem to stand up, and spores with tough walls.",
+      "**Pollen and seeds freed plants from water.** A pollen tube carries sperm to the egg, and a seed is an embryo with food in a tough coat."
+    ]
   }
 }

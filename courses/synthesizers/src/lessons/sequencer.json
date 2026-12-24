@@ -277,5 +277,59 @@
       "text": "Roland built the TB-303 from late 1981 to 1983, making around ten thousand of them. Its sequencer had no screen, and programming it meant entering pitches and timings separately, so patterns often came out stranger than intended. Phuture's 'Acid Tracks', recorded in Chicago in 1985 and released in 1987, is usually named as the first acid house record."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "rolls": [
+        {
+          "name": "Sixteen steps, one bar",
+          "note": "pink: slide; light: accent",
+          "rows": [
+            "C3",
+            "G2",
+            "D♯2",
+            "C2"
+          ],
+          "notes": [
+            3,
+            3,
+            0,
+            1,
+            3,
+            null,
+            2,
+            3,
+            3,
+            null,
+            0,
+            0,
+            3,
+            1,
+            null,
+            3
+          ],
+          "accent": [
+            0,
+            6,
+            12
+          ],
+          "slide": [
+            3,
+            12
+          ],
+          "tie": [
+            11
+          ]
+        }
+      ]
+    },
+    "title": "The step sequencer",
+    "keep": [
+      "**A step sequencer loops a pattern of steps**, usually sixteen to a bar, each a note or a rest.",
+      "**An accent strikes a step harder**, so it sounds louder and brighter through the velocity routes.",
+      "**A slide glides into the next step without a new pluck; a tie carries the note on** with no new note.",
+      "**Swing pushes every second step late**: a third of a step is gentle, half a step heavy."
+    ]
+  }
 }

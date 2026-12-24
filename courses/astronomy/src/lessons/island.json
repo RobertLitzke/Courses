@@ -87,5 +87,18 @@
       "title": "Who was in the office",
       "text": "The colleague in Shapley's office at Harvard that day was Cecilia Payne, a young English graduate student who would the very next year write what was later called the most brilliant PhD thesis in astronomy, showing that stars are made almost entirely of hydrogen and helium."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "shapley"
+    },
+    "title": "Our galaxy and others",
+    "keep": [
+      "**The Sun is far from the center of our galaxy**, about 26,000 light-years out; the globular clusters swarm around the center, toward Sagittarius.",
+      "**A Cepheid's period sets its true brightness**, so how bright it looks gives its distance by the inverse-square law.",
+      "**Andromeda is a galaxy outside ours**, about 2.5 million light-years away.",
+      "**Our galaxy is about 100,000 light-years across**, one of hundreds of billions."
+    ]
   }
 }

@@ -555,5 +555,53 @@
       "title": "Salt and temperature together",
       "text": "Sea water's density depends on salt, temperature and pressure together. Each extra gram of salt per kilogram adds about 0.8 kilograms to a cubic metre, while each degree of warming takes off only about 0.1 to 0.2, depending on the temperature. The sill figure in this lesson uses salt alone."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 240,
+      "ground": "dusk",
+      "label": "Two-layer flow over a sill: fresher water out on top, sea water in below",
+      "items": [
+        {"k": "box", "at": [0, 40], "w": 360, "h": 200, "fill": "#0f5a68"},
+        {"k": "box", "at": [0, 40], "w": 360, "h": 34, "fill": "#2f86a8"},
+        {"k": "line", "pts": [[0, 40], [360, 40]], "stroke": "#e3f4f2", "w": 1.6},
+        {
+          "k": "land",
+          "pts": [[0, 196], [90, 176], [124, 116], [156, 116], [200, 190], [270, 220], [360, 214]],
+          "base": 241
+        },
+        {"k": "line", "pts": [[350, 58], [14, 58]], "stroke": "water", "w": 2.4, "arrow": true},
+        {
+          "k": "line",
+          "pts": [[10, 160], [90, 140], [124, 104], [160, 108], [200, 160], [290, 200]],
+          "stroke": "salt",
+          "w": 2.4,
+          "arrow": true
+        },
+        {"k": "text", "at": [8, 30], "text": "ocean", "as": "note"},
+        {"k": "text", "at": [352, 30], "text": "the Sound", "anchor": "end", "as": "note"},
+        {
+          "k": "text",
+          "at": [180, 70],
+          "text": "fresher water out on top",
+          "anchor": "middle",
+          "color": "cream",
+          "raw": true,
+          "as": "note"
+        },
+        {"k": "text", "at": [214, 128], "text": "sea water in below,", "color": "salt"},
+        {"k": "text", "at": [214, 142], "text": "about 20 times", "as": "note"},
+        {"k": "text", "at": [214, 155], "text": "the river's flow", "as": "note"},
+        {"k": "text", "at": [140, 138], "text": "sill", "anchor": "middle"}
+      ]
+    },
+    "title": "An estuary's two layers",
+    "keep": [
+      "**An estuary runs in two layers.** Fresher water flows out on top; sea water, 2 to 3 percent denser, flows in below at about twenty times the river's volume.",
+      "**Neap tides renew the deep water.** Strong tides mix the layers over a sill; at weak neaps the inflow stays dense enough to sink to the basin floor.",
+      "**A salt wedge forms where little stirs the layers.** Salt water creeps upstream along a river's bed until the river's flow holds it back.",
+      "**Upwelling and stirring over the sills keep the Sound cool** in summer."
+    ]
   }
 }

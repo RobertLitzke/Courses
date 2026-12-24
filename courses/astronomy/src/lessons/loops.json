@@ -70,5 +70,18 @@
     "**Distant planets take longer to orbit.** The square of an orbital period is proportional to the cube of the planet's average distance from the Sun."
   ],
   "journal": [],
-  "footnotes": {"equant":{"kind":"technical","title":"The equant","text":"Ptolemy's most important adjustment was the **equant**, a point off the centre of the big circle about which the epicycle's centre turned at a steady rate. It let a planet speed up and slow down, as real planets do, while every circle still turned evenly about something. Copernicus thought it a cheat and replaced it with extra small circles."},"witch":{"kind":"digression","title":"Kepler's mother","text":"Kepler's life was not quiet. In 1615 his mother, Katharina, was accused of witchcraft in Württemberg, and he spent years conducting her defence himself. She was held in chains for more than a year and shown the instruments of torture before she was released in 1621; she died six months later."},"eight-minutes":{"kind":"digression","title":"The eight minutes","text":"The eight-minute discrepancy in sky position (longitude) was real, and Kepler made it the rhetorical centrepiece of *Astronomia nova*. In practice he was just as troubled by Mars's varying distance from the Sun, which he triangulated using Earth's own orbit and which his circular model also got wrong."}}
+  "footnotes": {"equant":{"kind":"technical","title":"The equant","text":"Ptolemy's most important adjustment was the **equant**, a point off the centre of the big circle about which the epicycle's centre turned at a steady rate. It let a planet speed up and slow down, as real planets do, while every circle still turned evenly about something. Copernicus thought it a cheat and replaced it with extra small circles."},"witch":{"kind":"digression","title":"Kepler's mother","text":"Kepler's life was not quiet. In 1615 his mother, Katharina, was accused of witchcraft in Württemberg, and he spent years conducting her defence himself. She was held in chains for more than a year and shown the instruments of torture before she was released in 1621; she died six months later."},"eight-minutes":{"kind":"digression","title":"The eight minutes","text":"The eight-minute discrepancy in sky position (longitude) was real, and Kepler made it the rhetorical centrepiece of *Astronomia nova*. In practice he was just as troubled by Mars's varying distance from the Sun, which he triangulated using Earth's own orbit and which his circular model also got wrong."}},
+  "plate": {
+    "draw": "diagram",
+    "options": {
+      "diagram": "kepler"
+    },
+    "title": "Kepler's three rules",
+    "keep": [
+      "**Planets move on ellipses with the Sun at one focus.**",
+      "**The line from the Sun to a planet sweeps equal areas in equal times**, so a planet moves fastest near the Sun.",
+      "**The square of the period goes as the cube of the average distance**, so farther planets take longer to go round.",
+      "**Retrograde loops come from overtaking.** An outer planet runs backward against the stars when the faster Earth passes it, opposite the Sun in our sky."
+    ]
+  }
 }

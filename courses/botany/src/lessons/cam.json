@@ -104,5 +104,17 @@
       "title": "Crassulacean acid metabolism",
       "text": "CAM stands for **crassulacean acid metabolism**, a name coined in the late 1940s by Meirion Thomas and his colleagues at Newcastle upon Tyne, who studied the overnight acid rise in *Bryophyllum* and other members of the stonecrop family, Crassulaceae."
     }
+  },
+  "plate": {
+    "draw": "curves",
+    "options": {
+      "model": "pores"
+    },
+    "title": "C3, C4 and CAM",
+    "keep": [
+      "**C3 plants live with rubisco's mistake**, photorespiration, which worsens in heat and when pores close. Wheat is C3.",
+      "**C4 plants pump carbon dioxide to a ring of cells round each vein**, which pays in heat and bright light. Corn, sugarcane and sorghum are C4.",
+      "**CAM plants open their pores at night** and store carbon dioxide as acid to use by day, saving the most water at a cost in growth. Cacti are CAM."
+    ]
   }
 }

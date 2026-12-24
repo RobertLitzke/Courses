@@ -104,5 +104,15 @@
     "cube": {"kind": "technical", "title": "Why the cube", "text": "A pull that falls as one over the distance squared, 1/d², changes across a small width a by about 2a/d of itself. The pull is mass/d², so the difference goes as (mass/d²) × (2a/d), or 2 × mass × a / d³: the cube of distance. The Sun is about 27 million times as massive as the Moon and 390 times as far, and 390³ is about 59 million, so its tide is about 27/59, or 0.46, of the Moon's."},
     "spring": {"kind": "digression", "title": "Spring", "text": "Spring tides have nothing to do with the season. The word is the old sense of spring as a leap or rising, as in a spring of water, and spring tides come every two weeks all year round. Neap is an old word for the low tides between them; where it comes from is unknown."},
     "perigee": {"kind": "technical", "title": "The Moon's distance", "text": "The Moon's orbit is not a circle. Its distance varies from about 363,000 km at its nearest (perigee) to about 406,000 km at its farthest (apogee), and since the tide-raising force goes with the cube of distance, it is about 40% stronger at perigee than at apogee. A spring tide near perigee is one ingredient of the king tides, the year's highest tides, which lesson 10 takes up."}
+  },
+  "plate": {
+    "draw": "still",
+    "options": {"figure": "tides-turn"},
+    "title": "Two tides a day",
+    "keep": [
+      "**High tides come about 12 hours 25 minutes apart**, about 50 minutes later each day, keeping the Moon's time.",
+      "**The Moon stretches the ocean into two bulges**, one under it and one opposite, because it pulls the near side harder than the far side.",
+      "**Spring tides come at new and full moon, neaps at the quarters.** The Sun's tide, a bit under half the Moon's, adds to it or lies across it."
+    ]
   }
 }

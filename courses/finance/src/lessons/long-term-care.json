@@ -79,5 +79,52 @@
       "title": "Why the 1990s policies failed",
       "text": "Actuaries pricing early long-term care policies assumed about 5 percent of buyers would let their policies lapse each year, as happens with life insurance. In practice, fewer than 1 percent did: people who bought coverage for old age held on to it. Interest rates also fell for twenty years, cutting the return on the reserves insurers had set aside, and holders lived longer into the ages where dementia claims rise."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "chart": "scale",
+      "title": "A year of care, US medians",
+      "unit": "dollars a year",
+      "items": [
+        {
+          "label": "Adult day care, weekdays",
+          "value": 25000,
+          "says": "about $25,000",
+          "color": "health"
+        },
+        {
+          "label": "Assisted living",
+          "value": 70800,
+          "says": "about $70,800",
+          "color": "health"
+        },
+        {
+          "label": "Home health aide, 44 hours a week",
+          "value": 80000,
+          "says": "about $80,000",
+          "color": "health"
+        },
+        {
+          "label": "Nursing home, shared room",
+          "value": 111300,
+          "says": "about $111,300",
+          "color": "bad"
+        },
+        {
+          "label": "Nursing home, private room",
+          "value": 127800,
+          "says": "about $127,800",
+          "color": "bad"
+        }
+      ]
+    },
+    "title": "Long-term care",
+    "keep": [
+      "**About 70 percent of people turning 65 will need some long-term care**, and about one in five for more than five years.",
+      "**Medicare pays only for skilled care after a hospital stay of three days or more**, not custodial care, which is most long-term care.",
+      "**Medicaid pays once savings are almost gone.** Gifts in the five years before applying count against eligibility, and the state recovers costs from the estate.",
+      "**Insurance is worth most for savings of about $500,000 to $2 or $3 million.** Small estates reach Medicaid and large ones can pay."
+    ]
   }
 }

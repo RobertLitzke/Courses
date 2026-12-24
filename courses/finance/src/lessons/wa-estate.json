@@ -72,5 +72,18 @@
       "title": "The 2021 opt-out rush",
       "text": "Workers who bought private long-term care insurance before November 2021 could apply for a permanent exemption from WA Cares. Nearly half a million people did, flooding insurers until most stopped selling policies in the state. Narrower exemptions remain for workers who live outside Washington, military spouses and veterans with service-connected disabilities."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "model": "estate"
+    },
+    "title": "Washington's estate tax",
+    "keep": [
+      "**WA Cares is a payroll premium of 0.58 percent of wages** for a lifetime care benefit of up to $36,500, from July 2026.",
+      "**WA Cares needs ten years of paying, or three of the last six**, so cover can lapse a few years after an early retirement.",
+      "**Washington's $3 million exclusion isn't portable between spouses.** A trust at the first death, or a disclaimer, keeps both.",
+      "**Everything counts at full value**: the house, retirement accounts and owned life insurance, taxed at 10 to 20 percent above the exclusion."
+    ]
   }
 }

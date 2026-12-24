@@ -431,5 +431,144 @@
       "text": "In 1970s Kingston, Jamaica, engineers like Osbourne “King Tubby” Ruddock and Lee “Scratch” Perry stripped vocal tracks back to bass and drums, then sent single snare hits or guitar chords flying into a tape echo with the repeats turned up until they roared."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "time",
+    "options": {
+      "rows": [
+        {
+          "name": "Slapback",
+          "note": "one quick echo",
+          "h": 48,
+          "hits": [
+            {
+              "t": 0.03,
+              "a": 1
+            },
+            {
+              "t": 0.173,
+              "a": 0.6,
+              "echo": true
+            }
+          ],
+          "spans": [
+            [
+              0.03,
+              0.173,
+              "about 1/7 s",
+              0,
+              "start"
+            ]
+          ]
+        },
+        {
+          "name": "Repeats",
+          "note": "each quieter and duller",
+          "h": 48,
+          "hits": [
+            {
+              "t": 0.03,
+              "a": 1
+            },
+            {
+              "t": 0.23,
+              "a": 0.62,
+              "echo": true,
+              "dull": 0.25
+            },
+            {
+              "t": 0.43,
+              "a": 0.4,
+              "echo": true,
+              "dull": 0.5
+            },
+            {
+              "t": 0.63,
+              "a": 0.25,
+              "echo": true,
+              "dull": 0.7
+            },
+            {
+              "t": 0.83,
+              "a": 0.15,
+              "echo": true,
+              "dull": 0.85
+            }
+          ],
+          "spans": [
+            [
+              0.03,
+              0.23,
+              "Time",
+              0,
+              "start"
+            ]
+          ]
+        },
+        {
+          "name": "Dotted eighth",
+          "note": "echoes fill the gaps",
+          "h": 48,
+          "marks": [
+            0.125,
+            0.25,
+            0.375,
+            0.5,
+            0.625,
+            0.75,
+            0.875
+          ],
+          "hits": [
+            {
+              "t": 0.0,
+              "a": 1
+            },
+            {
+              "t": 0.25,
+              "a": 1
+            },
+            {
+              "t": 0.5,
+              "a": 1
+            },
+            {
+              "t": 0.75,
+              "a": 1
+            },
+            {
+              "t": 0.375,
+              "a": 0.55,
+              "echo": true
+            },
+            {
+              "t": 0.625,
+              "a": 0.55,
+              "echo": true
+            },
+            {
+              "t": 0.875,
+              "a": 0.55,
+              "echo": true
+            }
+          ],
+          "spans": [
+            [
+              0.0,
+              0.375,
+              "three sixteenths",
+              0,
+              "start"
+            ]
+          ]
+        }
+      ]
+    },
+    "title": "Echo times",
+    "keep": [
+      "**Sound travels about 343 meters a second**, a kilometer in three seconds, so a distant wall returns a delayed copy.",
+      "**Under about 50 ms the ear hears clap and echo as one sound.** Slapback is a single echo about a seventh of a second behind.",
+      "**Echo time is counted in notes of the beat.** At 120 beats a minute a quarter note is 1/2 s, an eighth 1/4 s, a sixteenth 1/8 s; a dotted eighth is three sixteenths.",
+      "**Mix sets how loud the first echo is, Repeats how long the trail lasts.** Each tape repeat is quieter and duller."
+    ]
+  }
 }

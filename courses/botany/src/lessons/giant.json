@@ -83,5 +83,16 @@
       "title": "Genets and ramets",
       "text": "Ecologists call the whole genetic individual a *genet* (the clone) and each separate trunk, shoot or crown within it a *ramet* (from the Latin *ramus*, branch). A ramet can live on its own if its root link to the rest of the clone breaks."
     }
+  },
+  "plate": {
+    "draw": "clone",
+    "options": {},
+    "title": "An aspen clone",
+    "keep": [
+      "**A clone is everything grown without sex from one seedling**, all with the same genes; counted by clone, Pando is one plant.",
+      "**Aspen spreads by suckers from shallow roots.** A trunk lives about a century; the roots can outlive their trunks by thousands of years.",
+      "**Browsing deer, elk and cattle can shrink a clone**; where it is fenced, suckers grow up thickly.",
+      "**Aspen is among the first trees back after a fire**, sprouting from its roots."
+    ]
   }
 }

@@ -65,5 +65,17 @@
     "**The hidden-planet method failed for Mercury.** Its orbit turns 43 seconds of arc per century too fast, the proposed planet Vulcan does not exist, and Newton's gravity fell short."
   ],
   "journal": [],
-  "footnotes": {"airy":{"kind":"digression","title":"Adams and Airy","text":"Adams called twice at the house of George Airy, the Astronomer Royal, in October 1845, without an appointment, and was turned away; a note he left with a predicted position was not acted on for months. When Airy did start a search, in July 1846, it went to James Challis at Cambridge, who recorded Neptune twice in August without noticing."},"galileo":{"kind":"digression","title":"Galileo saw it first","text":"Galileo's notebooks show that he drew Neptune beside Jupiter in December 1612 and January 1613, and on one night noted that it seemed to have moved. He took it for a star. Neptune was then near one of its turning points, moving very slowly against the stars."}}
+  "footnotes": {"airy":{"kind":"digression","title":"Adams and Airy","text":"Adams called twice at the house of George Airy, the Astronomer Royal, in October 1845, without an appointment, and was turned away; a note he left with a predicted position was not acted on for months. When Airy did start a search, in July 1846, it went to James Challis at Cambridge, who recorded Neptune twice in August without noticing."},"galileo":{"kind":"digression","title":"Galileo saw it first","text":"Galileo's notebooks show that he drew Neptune beside Jupiter in December 1612 and January 1613, and on one night noted that it seemed to have moved. He took it for a star. Neptune was then near one of its turning points, moving very slowly against the stars."}},
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "mercury"
+    },
+    "title": "Reading an odd orbit",
+    "keep": [
+      "**An orbit that drifts from its predictions has two possible causes**: an unseen body pulling on it, or a law of gravity that is wrong.",
+      "**An unseen planet explained Uranus.** Uranus ran ahead of its tables, then fell behind once it passed the unseen planet, and Neptune was found within a degree of the predicted spot.",
+      "**A wrong law explained Mercury.** Its orbit turns 43 seconds of arc per century more than Newton's law allows, and the planet Vulcan proposed to cause it does not exist."
+    ]
+  }
 }

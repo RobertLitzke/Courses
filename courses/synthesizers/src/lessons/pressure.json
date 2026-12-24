@@ -321,5 +321,73 @@
       "text": "On the Minimoog, the pitch wheel had no spring: it stayed where you left it, with only a notch at the centre so your thumb could feel when the note was back in tune. Springs came later, on other synths, after enough players had nudged the wheel by mistake and played the rest of the song slightly sharp."
     }
   },
-  "journal": []
+  "journal": [],
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "x": {
+        "min": 0,
+        "max": 1,
+        "ticks": [
+          [
+            0,
+            "gentle"
+          ],
+          [
+            1,
+            "hard"
+          ]
+        ],
+        "label": "how hard a key is struck"
+      },
+      "y": {
+        "min": 1,
+        "max": 127,
+        "ticks": [
+          1,
+          64,
+          127
+        ],
+        "label": "velocity"
+      },
+      "h": 230,
+      "series": [
+        {
+          "pow": 0.5,
+          "color": "filter",
+          "label": "soft",
+          "at": [
+            0.16,
+            96
+          ]
+        },
+        {
+          "pow": 1,
+          "color": "filter",
+          "dash": true,
+          "label": "linear",
+          "at": [
+            0.62,
+            58
+          ]
+        },
+        {
+          "pow": 2,
+          "color": "filter",
+          "label": "hard",
+          "at": [
+            0.73,
+            40
+          ]
+        }
+      ]
+    },
+    "title": "Velocity curves",
+    "keep": [
+      "**Velocity is how fast a key goes down**, sent once, as a number from 1 to 127, as the note starts.",
+      "**Hand sources do nothing until routed.** Velocity to the cutoff makes harder notes brighter, the route the ear believes.",
+      "**Pressure, or aftertouch, changes all through the note**: routed to the LFO's amount it brings in vibrato note by note.",
+      "**A velocity curve decides how a strike becomes a number.** If a synth plays everything loud, try a harder curve."
+    ]
+  }
 }

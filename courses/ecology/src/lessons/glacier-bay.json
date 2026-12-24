@@ -118,5 +118,31 @@
       "title": "Not just legumes",
       "text": "The bacteria in *Dryas* and alder roots are *Frankia*, filamentous bacteria quite distinct from the *Rhizobium* that lives in peas, beans and clover. *Frankia* partners with a couple of hundred species of mostly woody plants, many of them pioneers on poor or newly exposed ground."
     }
+  },
+  "plate": {
+    "draw": "rows",
+    "options": {
+      "arrows": true,
+      "rows": [
+        {"name": "Bare till", "note": "boulders, gravel and rock flour; almost no nitrogen", "color": "rock"},
+        {"name": "Mosses, fireweed and Dryas", "note": "Dryas fixes nitrogen in root nodules", "color": "lichen", "shape": "grass", "size": 30},
+        {
+          "name": "Sitka alder thickets",
+          "note": "after 20 to 30 years; fixes nitrogen and builds soil",
+          "color": "plant",
+          "shape": "bush",
+          "size": 32
+        },
+        {"name": "Sitka spruce", "note": "grows up through the alder and shades it out", "color": "plant", "shape": "spruce", "size": 36},
+        {"name": "Hemlock", "note": "follows the spruce", "color": "plant", "shape": "pine", "size": 36}
+      ]
+    },
+    "title": "Succession on bare till",
+    "keep": [
+      "**Primary succession starts on ground with no soil; secondary on cleared ground that kept its soil.** Secondary is faster, with the soil and its seed bank ready.",
+      "**Nitrogen fixers build the first soil.** Dryas and alder, with nitrogen-fixing bacteria in their roots, enrich bare till where spruce later grows faster.",
+      "**Each stage makes the ground better for the next and worse for itself.** Spruce grows up through the alder, overtops it and shades it out.",
+      "**Arrival order can change the path.** Sites near seed went almost straight to spruce; sites far from it passed through a long alder stage."
+    ]
   }
 }
