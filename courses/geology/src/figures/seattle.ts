@@ -199,7 +199,7 @@ export const seattleFaultFigure = figure(['raised'], (ctx, t) => {
         ? `The fault slips. The south side rides up the fault over the north side, lifting the seafloor and the shore at Restoration Point.`
         : !reached
           ? `The south side has risen about 7 m. The seafloor's jump has lifted the water above it into a wave. Shaking loosens a slab of hillside above Lake Washington${slide >= 1 ? ', which slid in with its trees still standing' : ''}.`
-          : `After about five minutes the wave reaches the north shore of the Sound and leaves a sheet of sand. The old beach at Restoration Point now stands 7 m above the tide, and the slab with its forest rests on the lake floor, the trees still upright.`;
+          : `Minutes later the wave reaches the north shore of the Sound and leaves a sheet of sand. The old beach at Restoration Point now stands 7 m above the tide, and the slab with its forest rests on the lake floor, the trees still upright.`;
     if (reached && slide >= 1 && t.goal === 'raised') t.done();
   };
   const ss = slider('Time', 0, 60, 1, 0, sayClock, (v) => { s = v; paint(); }, 'heat');

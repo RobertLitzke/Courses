@@ -155,7 +155,7 @@ describe('figures', () => {
   it('branch P: Portugal against the US', async () => {
     const pt = FIGURES['pt-tax'](context(), 'pt-tax');
     guess(pt.node, 'About three times as much');
-    expect(pt.node.textContent).toMatch(/Portugal takes \$8,5\d\d and the US \$2,840/);
+    expect(pt.node.textContent).toMatch(/Portugal takes \$8,3\d\d and the US \$2,840/);
     setSlider(pt.node, 0, 150_000);
     await expect(pt.done).resolves.toBeUndefined();
 

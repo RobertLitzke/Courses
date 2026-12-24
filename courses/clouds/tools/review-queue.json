@@ -27,5 +27,13 @@
     "added": "2026-12-23",
     "what": "Two figure captions changed for the redrawn figures (twoFronts, stormRadar and occlusion).",
     "notes": "twoFronts now draws both fronts to one scale across as well as up: about 300 km of rain ahead of the warm front, 50 km at the cold front, heights stretched about 28 times. The passing storm (frontPass) now rains for the same 300 km, 10 hours ahead of the warm front, where it was 6. No other facts changed."
+  },
+  {
+    "lesson": "giants",
+    "added": "2026-12-23",
+    "what": "how far a bolt from the blue can reach",
+    "notes": [
+      "The National Weather Service has documented strikes about 40 km from the storm. Change nothing else."
+    ]
   }
 ]
