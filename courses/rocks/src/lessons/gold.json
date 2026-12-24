@@ -245,5 +245,24 @@
       "title": "Magnetised by lightning",
       "text": "Ordinary magnetite pulls on a magnet without acting as one itself. Lodestones are rare pieces of magnetite permanently magnetised in place, and the leading explanation is lightning: the enormous electrical surge of a strike generates a magnetic field powerful enough to lock surface magnetite's magnetic domains into alignment. That matches where lodestones turn up: in exposed surface outcrops, rarely deep underground."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "gold",
+        "pyrite",
+        "chalcopyrite",
+        "magnetite"
+      ]
+    },
+    "title": "Gold and its imitators",
+    "keep": [
+      "**Heft tells a heavy stone from an ordinary one.** Most rock minerals have a specific gravity of 2.6 to 3.5, metal ores 5 to 7.5, and gold 15 to 19.3.",
+      "**Water sorts grains by density**, so gold, magnetite and garnet gather where currents slow, and a gold pan keeps them.",
+      "**Gold dents and streaks yellow.** Pyrite and chalcopyrite streak greenish black, and a pin scratches chalcopyrite but not pyrite.",
+      "**A magnet grabs magnetite** and iron meteorites but not hematite. Wash your hands after handling galena, a lead ore."
+    ],
+    "story": "Archimedes tested King Hiero's crown by the water it displaced."
   }
 }

@@ -248,5 +248,23 @@
       "title": "From palace windows to sunglasses",
       "text": "Malus coined the word \"polarization\", and the effect he noticed on the Luxembourg Palace windows explains why polarized sunglasses work. Sunlight bouncing off a wet road or lake becomes polarized horizontally; polarized lenses block those horizontal waves while letting vertical light through, cutting glare without turning the whole scene dark. Liquid-crystal screens rely on the same control of polarized light."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "calcite",
+        "halite",
+        "muscovite"
+      ]
+    },
+    "title": "Cleavage and double refraction",
+    "keep": [
+      "**Cleavage is splitting along the planes of fewest bonds**, so every fragment of a mineral repeats the same flat faces and angles.",
+      "**Count the directions and check the angles.** Mica splits one way, feldspar two ways near right angles, rock salt three at right angles, and calcite three on a slant.",
+      "**Turn a stone in the light.** Cleavage faces flash together like small mirrors; quartz, glass and flint break in curved shells that never flash.",
+      "**Clear calcite doubles whatever lies under it**, because it splits light into two beams."
+    ],
+    "story": "In 1669 Rasmus Bartholin saw every letter doubled through Iceland spar."
   }
 }

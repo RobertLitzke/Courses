@@ -239,5 +239,24 @@
       "title": "Grinding jade",
       "text": "Museum jade sculptures were shaped by slow abrasion: a spinning disc, drill, or cord carried wet abrasive grit across the stone, wearing it down grain by grain over months or even years for a large piece. The word jade entered English via French from the Spanish piedra de la ijada, \"stone of the flank\", after an old belief that it eased pain in the side."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "talc",
+        "calcite",
+        "quartz",
+        "jade"
+      ]
+    },
+    "title": "Hardness and toughness",
+    "keep": [
+      "**Hardness is resistance to scratching.** Mohs's scale ranks it from talc (1) to diamond (10), with uneven steps between.",
+      "**A fingernail and a steel knife** (about 2.5 and 5.5) split stones into three bands, soft, middle and hard.",
+      "**A scratch counts only if it stays.** Wipe the mark first, since a softer stone leaves powder on a harder one that rubs off.",
+      "**Toughness is not hardness.** Jade's tangled fibers stop cracks under a hammer, while diamond splits along its weak planes."
+    ],
+    "story": "In 1908 Joseph Asscher split the Cullinan diamond with a steel blade and a rod."
   }
 }

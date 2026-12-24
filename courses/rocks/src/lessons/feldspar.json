@@ -234,5 +234,24 @@
       "title": "Muscovy glass",
       "text": "Muscovite takes its name from Muscovy, the historical Russian state centred on Moscow, where large transparent sheets of mica were mined and exported across Europe as windowpanes. Because mica tolerates sudden heating without shattering like glass, thin sheets were long fitted into the viewing windows of cast-iron stoves and lanterns."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "k-feldspar",
+        "plagioclase",
+        "quartz",
+        "biotite"
+      ]
+    },
+    "title": "Feldspar, quartz and mica",
+    "keep": [
+      "**Feldspar flashes and quartz does not.** Feldspar cleaves two ways and its faces flash together; quartz is glassy, with curved fracture.",
+      "**Pink is often potassium feldspar**, white or gray often plagioclase, and fine parallel stripes on a cleavage face mean plagioclase.",
+      "**Mica peels in thin, springy sheets**, silvery in muscovite and black in biotite.",
+      "**Weathered feldspar becomes kaolinite**, the clay that porcelain is made from."
+    ],
+    "story": "Böttger and Tschirnhaus found Meissen's porcelain recipe for Augustus the Strong."
   }
 }

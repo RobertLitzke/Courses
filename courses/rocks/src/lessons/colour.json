@@ -254,5 +254,23 @@
       "title": "Light and lustre",
       "text": "A metal's free-moving electrons reflect almost all incoming light, creating metallic lustre and keeping even paper-thin flakes opaque. Non-metallic minerals let light penetrate, and their shine depends on how strongly they slow and bend it: diamond bends light more strongly than almost any other natural mineral, producing its crisp adamantine sparkle, while glassy minerals bend light about as much as ordinary glass."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "ruby",
+        "spinel",
+        "hematite"
+      ]
+    },
+    "title": "Color, trace atoms and streak",
+    "keep": [
+      "**Color misleads.** A few trace atoms color most gems, so one mineral comes in many colors and different minerals share one.",
+      "**Chromium makes ruby red and emerald green**, and iron and titanium make corundum into blue sapphire.",
+      "**Streak is steadier than color.** A mineral's powder on unglazed porcelain is the same color from specimen to specimen, and it is most useful on metallic minerals.",
+      "**A stone harder than about 6.5 leaves no streak**; it scratches the porcelain instead."
+    ],
+    "story": "The Black Prince's Ruby in the Imperial State Crown is a red spinel."
   }
 }

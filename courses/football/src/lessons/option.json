@@ -171,5 +171,18 @@
       "title": "Oklahoma's first Heisman",
       "text": "Wilkinson's halfback Billy Vessels won the Heisman Trophy in 1952, the first Oklahoma player to win it. The split T suited backs like him: fast runners who could take a pitch on the run and turn the corner before the defense's pursuit got there."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "split-t"
+    },
+    "title": "The option",
+    "keep": [
+      "**Leave one defender unblocked on purpose.** That frees a blocker for someone else, and the quarterback makes the unblocked man wrong.",
+      "**Read the conflict defender.** If he takes the quarterback, pitch; if he widens for the pitch, keep it.",
+      "**Wide splits between linemen** stretch the defense sideways and leave the end farther from help."
+    ],
+    "story": "Don Faurot took a basketball two-on-one to Missouri's split T in 1941."
   }
 }

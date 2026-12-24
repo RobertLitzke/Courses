@@ -9,6 +9,7 @@ import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS, TRUNK } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import { makeBanner } from './banner';
 import { emptySave, store } from './store';
 import { homeTestsView } from './home-tests-page';
@@ -29,6 +30,8 @@ defineCourse({
     el('p', {}, 'A diamond burned to nothing, a famous ruby that turned out to be an impostor, a century-long hunt for a porcelain recipe, and a trail of gravel that led straight to diamonds. Behind each historical episode is a question about stone, and answering it hands you a way to tell one specimen from another.'),
     el('p', {}, 'Lessons 1 to 11 focus on minerals, from everyday rock-formers to stones behind jewelry-case glass. Lessons 12 to 19 step back to read whole rocks, and the final two look at human-made stones and what you can find in a cemetery. Every lesson includes a tray of stones to test and identify, backed up by the Home tests page with eleven tests you can run using a pocket kit.')),
   figures: FIGURES,
+  // The field guide's drawn plates, in pilot: shown only with ?plates in the address until Rob approves the look.
+  fieldGuide: { plates: new URLSearchParams(location.search).has('plates') ? PLATES : undefined },
   prose,
   // "Lesson 3 of 21": the trunk's whole plan.
   lesson: { of: () => TRUNK },

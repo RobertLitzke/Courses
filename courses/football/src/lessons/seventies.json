@@ -190,5 +190,59 @@
       "title": "Counting sacks",
       "text": "Researchers have since gone back through play-by-play sheets and film to count the sacks of the years before 1982. Their totals are unofficial, and they differ from one count to another, but they agree that Jones was among the most prolific pass rushers in the history of the game."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "steel-cover-2",
+      "variant": "jam",
+      "defense": true,
+      "space": [[16, 15, 3, 2.6]],
+      "zones": [
+        [
+          [
+            -27,
+            12
+          ],
+          [
+            1.5,
+            12
+          ],
+          [
+            1.5,
+            22
+          ],
+          [
+            -27,
+            22
+          ]
+        ],
+        [
+          [
+            1.5,
+            12
+          ],
+          [
+            27,
+            12
+          ],
+          [
+            27,
+            22
+          ],
+          [
+            1.5,
+            22
+          ]
+        ]
+      ]
+    },
+    "title": "Cover 2",
+    "keep": [
+      "**Cover 2 splits the deep field between two safeties**, while the corners jam receivers at the line and then take the flats.",
+      "**Its soft spot is the sideline hole** between the corner underneath and the safety deep, and a jam at the line makes a route late to it.",
+      "**The nickel** brings on a fifth defensive back for passing downs."
+    ],
+    "story": "In 1977 NFL teams scored 17.2 points a game, the fewest since 1942."
   }
 }

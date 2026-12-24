@@ -179,5 +179,22 @@
       "title": "The Golden Boy",
       "text": "Hornung won the Heisman Trophy at Notre Dame in 1956 and also kicked for the Packers. In 1960 he scored 176 points in twelve games, a record that stood until 2006. He missed the whole 1963 season, suspended with Detroit's Alex Karras for betting on NFL games."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "packers-sweep",
+      "ring": [
+        "LG",
+        "RG"
+      ]
+    },
+    "title": "The Packers sweep",
+    "keep": [
+      "**Pulling guards add blockers at the edge.** Both guards leave their spots and lead the back around the end.",
+      "**Block a defender the way he wants to go.** The tight end rides the linebacker whichever way he fights, and the back cuts the other way, so knowing the play does not stop it.",
+      "**Running to daylight** means reading the blocks and taking the opening instead of a numbered hole, the idea zone blocking is built on."
+    ],
+    "story": "Lombardi spent a whole coaching clinic in 1963 on this one play."
   }
 }

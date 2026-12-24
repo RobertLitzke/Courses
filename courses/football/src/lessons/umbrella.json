@@ -176,5 +176,93 @@
       "title": "A handshake coach",
       "text": "Steve Owen coached the Giants from 1931 to 1953 without a written contract, on year-by-year handshake agreements with the Mara family, and won NFL titles in 1934 and 1938. Before the umbrella he was known for the A formation, an unbalanced offense with the line shifted to one side and the backs to the other."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "umbrella",
+      "variant": "drop",
+      "defense": true,
+      "zones": [
+        [
+          [
+            -27,
+            9
+          ],
+          [
+            -8,
+            9
+          ],
+          [
+            -8,
+            18
+          ],
+          [
+            -27,
+            18
+          ]
+        ],
+        [
+          [
+            -8,
+            9
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            -8,
+            18
+          ]
+        ],
+        [
+          [
+            0,
+            9
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            0,
+            18
+          ]
+        ],
+        [
+          [
+            8,
+            9
+          ],
+          [
+            27,
+            9
+          ],
+          [
+            27,
+            18
+          ],
+          [
+            8,
+            18
+          ]
+        ]
+      ]
+    },
+    "title": "Zones and the umbrella",
+    "keep": [
+      "**A zone coverage is named for its deep defenders.** Cover 3 splits the deep field in thirds and Cover 4 in quarters.",
+      "**A man on the line may not rush.** The umbrella showed six on the line, then dropped both ends to the flats, rushing four with three underneath and four deep."
+    ],
+    "story": "Steve Owen's Giants held Paul Brown's Browns scoreless, 6 to 0, in October 1950."
   }
 }

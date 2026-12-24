@@ -249,5 +249,22 @@
       "title": "Ice is a mineral",
       "text": "A snowflake meets every part of the definition: naturally formed, solid, a fixed chemical composition (water), and an ordered atomic lattice. Glacier ice is therefore a rock made of a single mineral, while liquid water is outside the definition. Native mercury, the only metal liquid at room temperature, is grandfathered in as a mineral by historical convention."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "diamond",
+        "graphite"
+      ]
+    },
+    "title": "Diamond and graphite",
+    "keep": [
+      "**Bonds set a mineral's traits.** Strong bonds in every direction make a stone hard; a plane of weak bonds is where it splits, slides or scratches.",
+      "**A mineral is a natural crystal** with a set chemistry; natural glass such as obsidian has its atoms jumbled, so it is not a mineral.",
+      "**A rock is a mixture**, usually of a few common minerals: granite is quartz, feldspar and dark mica locked together.",
+      "**Name a stone on a wet or fresh surface.** Weathering dulls almost every outdoor stone, so wet it, or break it with safety glasses on."
+    ],
+    "story": "A diamond vanished under the Medici burning glass in 1694, and Lavoisier caught the gas it became."
   }
 }
