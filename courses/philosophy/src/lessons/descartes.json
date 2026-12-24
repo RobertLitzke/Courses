@@ -332,5 +332,35 @@
       "title": "Beast-machines",
       "text": "Because Descartes viewed animals as mindless automata (*bêtes-machines*) lacking immaterial souls, later Cartesians argued they felt no conscious pain. In a memoir of the Port-Royal abbey, Nicolas Fontaine described French followers nailing dogs to boards for dissection, mocking anyone who pitied cries they compared to creaking clockwork."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "The senses sometimes deceive, so they can be doubted."
+        },
+        {
+          "text": "There are no sure signs to tell waking from dreaming."
+        },
+        {
+          "text": "A demon could deceive me even about arithmetic."
+        },
+        {
+          "text": "But to be deceived, I must exist."
+        },
+        {
+          "text": "So I think, therefore I am.",
+          "kind": "conclusion"
+        }
+      ]
+    },
+    "title": "Method of doubt and the cogito",
+    "keep": [
+      "**Methodical doubt strips away whatever can be doubted**, from the senses and waking life (by dreams) to arithmetic (by an evil demon).",
+      "**\"I am, I exist\" survives every doubt**, because being fooled takes a thinker to fool.",
+      "**Descartes's rebuilding runs in a circle.** He used clear ideas to prove God, then God to vouch for clear ideas: the Cartesian circle.",
+      "**Substance dualism splits mind from body**, and leaves Elisabeth's question: how does something with no size or contact move flesh?"
+    ]
   }
 }

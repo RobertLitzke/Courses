@@ -199,5 +199,18 @@
       "title": "Wide right",
       "text": "Belichick's defensive game plan for the game is in the Pro Football Hall of Fame. The Bills reached the next three Super Bowls as well and lost all of them, the only team to lose four in a row."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "smash",
+      "variant": "sink"
+    },
+    "title": "Smash against the Tampa 2",
+    "keep": [
+      "**The Tampa 2 sends its middle linebacker down the middle** to close the hole between Cover 2's two deep safeties.",
+      "**Smash pairs a hitch with a corner route along the sideline**, and the quarterback throws to whichever one the cornerback leaves.",
+      "**The Tampa 2 rushes four**, with a quick under tackle, and picks its linebackers for speed rather than size."
+    ]
   }
 }

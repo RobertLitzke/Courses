@@ -270,5 +270,38 @@
       "title": "Where the names come from",
       "text": "Metaphysics gets its name from a filing decision: Aristotle's editors placed his treatises on being right after his *Physics*, and *meta* is Greek for \"after\". Epistemology derives from *episteme* (knowledge), ethics from *ethos* (character), and logic from *logos* (word, reason, or argument)."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "Plato: what the senses give, and what reason grasps",
+      "groups": [
+        {
+          "name": "Seen: opinion",
+          "color": "shadow",
+          "items": [
+            "A drawn circle",
+            "A just act",
+            "A carpenter's bed"
+          ]
+        },
+        {
+          "name": "Thought: knowledge",
+          "color": "light",
+          "items": [
+            "The circle itself",
+            "Justice itself",
+            "The Form of the bed"
+          ]
+        }
+      ]
+    },
+    "title": "The cave and the Forms",
+    "keep": [
+      "**The cave is a picture of education.** Prisoners take shadows for reality; the one who climbs out into sunlight is mocked when he returns.",
+      "**A Form is the perfect, unchanging original.** Every drawn circle and every just act falls short of the circle itself and justice itself.",
+      "**Plato held that the senses give only opinion**, because appearances shift and depend on context.",
+      "**Philosophy has four core branches.** Metaphysics asks what exists, epistemology how we know, ethics how to live, logic what makes an argument valid."
+    ]
   }
 }

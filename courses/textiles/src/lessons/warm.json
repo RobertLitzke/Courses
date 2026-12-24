@@ -119,5 +119,32 @@
     }
   ],
   "summary": ["**Still air insulates.** Air conducts heat poorly, but only when it cannot move, so fibres keep you warm by holding a thick layer of it, the loft.", "**About 2 cm of loft suffices at rest.** That keeps a sitting person warm at 0 °C, and moving makes more heat, so less insulation is needed.", "**Wind strips the warm air.** A windproof shell keeps the insulation's air still.", "**Wet cotton and wet down stop insulating.** Water conducts heat away, while polyester wicks sweat outwards and wool absorbs vapour without feeling wet."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "title": "How well heat is conducted",
+      "unit": "still air as 1",
+      "rows": [
+        {
+          "name": "Still air",
+          "value": 1,
+          "color": "weft"
+        },
+        {
+          "name": "Water",
+          "value": 25,
+          "show": "about 25",
+          "color": "water"
+        }
+      ]
+    },
+    "title": "Still air and loft",
+    "keep": [
+      "**Clothing warms by holding air still.** Warmth depends mostly on the thickness of the layer, its loft, not on the fiber.",
+      "**A centimeter of loft gives about 1.6 clo**; one clo, about a business suit, keeps a seated person comfortable at 21 °C.",
+      "**Down is graded by fill power**: the cubic inches an ounce fills, about 550 for ordinary down and 800 or more for the best.",
+      "**Wet cotton and wet down stop insulating**, and wind strips the still air away; a windproof shell and wool or polyester next to the skin help."
+    ]
+  }
 }

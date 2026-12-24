@@ -312,5 +312,38 @@
       "title": "The will to power",
       "text": "In Nietzsche's published works, from Thus Spoke Zarathustra onwards, the will to power describes a drive in living things to grow, overcome resistance and give shape to their world, closer to self-mastery or creativity than to bullying others. Elisabeth and Nietzsche's friend Heinrich Köselitz (\"Peter Gast\") arranged notebook fragments under that title into a book in 1901, making unfinished notes read like a systematic treatise."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "Which morality calls it good?",
+      "groups": [
+        {
+          "name": "Master morality",
+          "color": "light",
+          "items": [
+            "Pride in your own strength",
+            "Generosity from abundance",
+            "Openness about what you want"
+          ]
+        },
+        {
+          "name": "Slave morality",
+          "color": "claim",
+          "items": [
+            "Humility",
+            "Pity for the suffering",
+            "Patience under injustice"
+          ]
+        }
+      ]
+    },
+    "title": "Master and slave morality",
+    "keep": [
+      "**\"God is dead\" names a loss of foundations.** European morality leaned on Christianity, and Nietzsche feared nihilism once it gave way.",
+      "**Slave morality reverses master morality**, branding strength evil, a reversal Nietzsche traced to the resentment of the oppressed.",
+      "**Eternal recurrence tests how you live.** Would you want to relive this exact life, every moment, forever?",
+      "**The Übermensch creates values instead of inheriting them.** It has nothing to do with racial supremacy."
+    ]
   }
 }

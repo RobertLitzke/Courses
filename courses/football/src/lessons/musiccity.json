@@ -161,5 +161,32 @@
       "title": "The Tackle",
       "text": "Mike Jones's stop is known in St. Louis as the Tackle. The win gave the Rams their first championship since 1951, when they played in Los Angeles."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "lateral",
+      "throw": [
+        [
+          3,
+          0
+        ],
+        [
+          -13,
+          -1.2
+        ]
+      ],
+      "lines": [
+        {
+          "y": 0,
+          "label": "level with the thrower"
+        }
+      ]
+    },
+    "title": "The lateral",
+    "keep": [
+      "**A lateral may be thrown at any time.** It is judged by the ball's direction relative to the yard lines, whatever the players' positions.",
+      "**Replay keeps the call on the field unless the angles clearly show it wrong**, the standard that upheld the Music City Miracle."
+    ]
   }
 }

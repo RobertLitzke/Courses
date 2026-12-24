@@ -233,5 +233,18 @@
       "title": "Falls and finds",
       "text": "Meteorite collectors count a **fall** (a meteorite seen coming down and then picked up) separately from a **find** (one picked up later with no record of its fall). Among falls, roughly 94 in 100 are stony, about 4 are irons and about 1 is a stony-iron; since a fall is simply whatever came down and was seen, these shares are close to what arrives from space. Finds are biased: in a damp climate a stony meteorite crumbles into something like an ordinary rock within a few thousand years, while irons last far longer and stand out, so irons make up most of the weight of meteorites ever found."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "meteorite"
+    },
+    "title": "Meteorites",
+    "keep": [
+      "**Meteorites come in three kinds**: stony (silicates flecked with metal), iron (nearly solid iron-nickel) and stony-iron.",
+      "**A fresh meteorite wears a thin black fusion crust**, often with thumbprint hollows called regmaglypts.",
+      "**Inside a stony meteorite** most show bright metal specks and round chondrules about a millimeter across; one packed with chondrules is a chondrite.",
+      "**An etched Widmanstätten pattern proves an iron came from space**, since its crossing alloy plates grow only over millions of years of cooling."
+    ]
   }
 }

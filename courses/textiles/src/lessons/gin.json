@@ -161,5 +161,122 @@
     }
   ],
   "summary": ["**The saw gin freed upland cotton's fibre.** Upland cotton needs about 200 frost-free days, which much of the South had, but its clinging seeds defeated roller gins until Whitney's saw gin of 1793.", "**Speeding one step multiplied forced labour.** The gin sped cleaning, but picking and the other hand steps needed far more people, and the enslaved population rose more than fivefold by 1860.", "**Force supplied the land and the people.** Removal of Native nations opened tens of millions of acres to planters, and a domestic slave trade moved about a million people to the cotton states.", "**Historians disagree on how much slavery built industry.** From Williams to Beckert, Baptist, and Olmstead and Rhode, they weigh the profits, markets and productivity of slave-grown cotton differently."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "series",
+      "options": {
+        "from": 1790,
+        "to": 1860,
+        "ticks": [
+          1790,
+          1800,
+          1810,
+          1820,
+          1830,
+          1840,
+          1850,
+          1860
+        ],
+        "panels": [
+          {
+            "title": "Cotton grown",
+            "unit": "million pounds",
+            "lines": [
+              {
+                "name": "cotton",
+                "color": "gold",
+                "points": [
+                  [
+                    1790,
+                    1.5
+                  ],
+                  [
+                    1800,
+                    36
+                  ],
+                  [
+                    1810,
+                    85
+                  ],
+                  [
+                    1820,
+                    160
+                  ],
+                  [
+                    1830,
+                    330
+                  ],
+                  [
+                    1840,
+                    830
+                  ],
+                  [
+                    1850,
+                    1000
+                  ],
+                  [
+                    1860,
+                    2150
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Enslaved people in the US",
+            "unit": "millions",
+            "lines": [
+              {
+                "name": "enslaved",
+                "color": "enslaved",
+                "points": [
+                  [
+                    1790,
+                    0.7
+                  ],
+                  [
+                    1800,
+                    0.89
+                  ],
+                  [
+                    1810,
+                    1.19
+                  ],
+                  [
+                    1820,
+                    1.54
+                  ],
+                  [
+                    1830,
+                    2.01
+                  ],
+                  [
+                    1840,
+                    2.49
+                  ],
+                  [
+                    1850,
+                    3.2
+                  ],
+                  [
+                    1860,
+                    3.95
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "title": "The saw gin and slavery",
+    "keep": [
+      "**Upland cotton's fuzzy seeds cling to the fiber**, so roller gins crushed them; by hand a person cleaned about a pound a day.",
+      "**The saw gin pulls the fiber off.** Wire teeth or saw blades drag it through bars spaced too narrowly for the seeds.",
+      "**Upland cotton needs about 200 frost-free days**, a hot summer, rain while growing and dry weather at harvest.",
+      "**Speeding one step multiplied forced labor.** Planting, hoeing and picking stayed by hand, so more cleaning meant more enslaved workers in the fields."
+    ]
+  }
 }

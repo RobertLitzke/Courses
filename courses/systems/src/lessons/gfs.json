@@ -256,5 +256,97 @@
       "title": "Evolution on fast-forward",
       "text": "Quinlan said the single master had been a deliberate shortcut to get something working quickly, and that by 2009 Google was running several masters per cluster over different parts of the namespace as a stopgap while the replacement was built."
     }
+  },
+  "plate": {
+    "draw": "system",
+    "options": {
+      "h": 214,
+      "label": "A client asks the master where chunks are, then reads the bytes from chunkservers",
+      "parts": [
+        {
+          "id": "c",
+          "kind": "client",
+          "label": "client",
+          "x": 60,
+          "y": 120
+        },
+        {
+          "id": "m",
+          "kind": "master",
+          "label": "master",
+          "x": 250,
+          "y": 42
+        },
+        {
+          "id": "s1",
+          "kind": "store",
+          "label": "chunkserver",
+          "x": 250,
+          "y": 120
+        },
+        {
+          "id": "s2",
+          "kind": "store",
+          "label": "chunkserver",
+          "x": 250,
+          "y": 180
+        }
+      ],
+      "links": [
+        {
+          "from": "c",
+          "to": "m"
+        },
+        {
+          "from": "c",
+          "to": "s1"
+        },
+        {
+          "from": "c",
+          "to": "s2"
+        }
+      ],
+      "side": "right",
+      "names": {
+        "c": "below"
+      },
+      "subs": {
+        "m": {
+          "text": "metadata in memory",
+          "color": "leader"
+        },
+        "s1": {
+          "text": "64 MB chunks",
+          "color": "data"
+        },
+        "s2": {
+          "text": "64 MB chunks",
+          "color": "data"
+        }
+      },
+      "notes": [
+        {
+          "x": 150,
+          "y": 28,
+          "text": "where is it?",
+          "quiet": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 150,
+          "y": 206,
+          "text": "the bytes",
+          "quiet": true,
+          "anchor": "middle"
+        }
+      ]
+    },
+    "title": "One master, many chunkservers",
+    "keep": [
+      "**Control goes through the master; data goes straight to the chunkservers.**",
+      "**Master memory is about 64 bytes a chunk.** A petabyte in 64 MB chunks is about 16 million chunks and about 1 GB.",
+      "**One coordinator makes global decisions simple.** Placement, re-replication and garbage collection are decided with all the facts in one place, and an operation log copied to other machines keeps its state.",
+      "**A single coordinator is fine while its share of the work is small**, and its limits can be computed in advance."
+    ]
   }
 }

@@ -192,5 +192,19 @@
       "title": "Willie Brown",
       "text": "Brown, an undrafted cornerback, played press coverage for the Broncos and Raiders from 1963 to 1978 and returned an interception 75 yards for a touchdown in Super Bowl XI. He entered the Hall of Fame in 1984 and coached Oakland's defensive backs in the years Carroll watched him."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "legion",
+      "variant": "alert",
+      "defense": true
+    },
+    "title": "Cover 3 with a seam alert",
+    "keep": [
+      "**Cover 3 gives two corners and a safety a deep third each**, with four defenders underneath.",
+      "**The step-kick press** has the corner step, wait for the receiver to commit, then kick back and jam him within five yards.",
+      "**A seam alert sends the strong safety up the seam** with the inside receiver on his side, an answer to Four Verticals."
+    ]
   }
 }

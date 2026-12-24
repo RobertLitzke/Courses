@@ -119,5 +119,42 @@
     }
   ],
   "summary": ["**Rubberised cloth was waterproof but not breathable.** Macintosh's cloth of 1823 sealed rubber between two cottons, keeping rain out and sweat in, and vulcanisation later stopped the rubber turning sticky or stiff.", "**Tight or waxed weaves shed rain.** A tight, treated weave such as gabardine or a coat of wax keeps most rain out, and gabardine also lets vapour escape.", "**Repellent finishes make water bead.** The best were fluorinated PFAS, which are now being phased out.", "**A breathable membrane passes vapour but not drops.** Its pores are too small for liquid drops but far bigger than vapour molecules, yet hard work makes more sweat than it can let out."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "rows": [
+        {
+          "name": "Rubber or coated nylon",
+          "sub": "Keeps rain out and sweat in",
+          "color": "iron"
+        },
+        {
+          "name": "Waxed cotton",
+          "sub": "Sheds rain while the wax lasts; lets out little vapor",
+          "color": "#6b6a3c"
+        },
+        {
+          "name": "Gabardine",
+          "sub": "A tight treated twill: sheds rain, lets vapor out",
+          "color": "weft"
+        },
+        {
+          "name": "Microporous membrane",
+          "sub": [
+            "Pores too small for drops,",
+            "far bigger than vapor molecules"
+          ],
+          "color": "water"
+        }
+      ]
+    },
+    "title": "Waterproof and breathable",
+    "keep": [
+      "**Breathable means letting sweat out as vapor.** A membrane passes it only as fast as it diffuses to drier air outside, so hard work can outpace it.",
+      "**A water repellent finish makes drops bead** but is not waterproof; pressure from a strap or a knee pushes water through.",
+      "**PFAS, the old fluorinated repellents, do not break down** in the environment and are being phased out.",
+      "**Open pit zips when working hard** to let warm, humid air out directly."
+    ]
+  }
 }

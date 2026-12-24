@@ -268,5 +268,42 @@
       "title": "Custard without eggs",
       "text": "In 1837, Birmingham chemist Alfred Bird formulated a custard powder from cornflour, colouring and flavouring because his wife, Elizabeth, was allergic to eggs. Thickened by starch rather than egg protein, it boiled smoothly without curdling and became a British kitchen fixture. Six years later, Bird developed one of the first commercial baking powders for the exact same reason: Elizabeth could not tolerate yeast either."
     }
+  },
+  "plate": {
+    "draw": "scale",
+    "options": {
+      "from": 60,
+      "to": 100,
+      "step": 10,
+      "unit": "°C",
+      "heat": [
+        20,
+        110
+      ],
+      "marks": [
+        {
+          "at": 70,
+          "label": "potato starch"
+        },
+        {
+          "at": 90,
+          "label": "plain flour",
+          "anchor": "end"
+        },
+        {
+          "at": 95,
+          "label": "cornstarch",
+          "level": 1
+        }
+      ],
+      "label": "The temperature at which each starch reaches full thickness"
+    },
+    "title": "When starches thicken",
+    "keep": [
+      "**Starch thickens as its granules swell in hot water**: cornstarch near a boil, plain flour around a simmer, potato starch lower still.",
+      "**Separate the granules before they meet the heat**, in fat (a roux) or cold liquid (a slurry); dry starch in hot liquid seals into lumps.",
+      "**Long boiling, hard whisking, acid and enzymes thin a sauce again**, so thicken late and add acid at the end.",
+      "**Use cornstarch or potato starch for a clear, glossy glaze**, and plain flour for an opaque, creamy sauce."
+    ]
   }
 }

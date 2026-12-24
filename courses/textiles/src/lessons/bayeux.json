@@ -137,5 +137,18 @@
       "title": "Surviving the Revolution",
       "text": "The hanging is first recorded in an inventory of Bayeux Cathedral in 1476. During the French Revolution in 1792, local officials requisitioned it to cover military wagons, and a local lawyer rescued and hid it until the danger passed."
     }
+  },
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "stitched"
+    },
+    "title": "Tapestry and embroidery",
+    "keep": [
+      "**A tapestry is woven.** Each colored weft goes back and forth only across its own area and is packed down to hide the warp, so the back looks like the front.",
+      "**An embroidery is stitched** onto cloth already woven; the Bayeux hanging is wool stitched on plain linen.",
+      "**Stem stitch outlines; laid and couched work fills.** Long threads are laid side by side, crossed, and tied down with tiny stitches, keeping the yarn on the front.",
+      "**Woven tapestry is the slower art**, since every color change turns back the weft."
+    ]
   }
 }

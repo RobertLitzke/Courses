@@ -182,5 +182,54 @@
       "title": "How fast was the 1890 count?",
       "text": "The first totals were announced in about six weeks, though the full tabulation of all the census questions took a few years. Hollerith said the idea came from watching railway conductors punch tickets to record a passenger's description, not from the loom."
     }
+  },
+  "plate": {
+    "draw": "cloth",
+    "options": {
+      "swatches": [
+        {
+          "kind": "cards",
+          "name": "Cards",
+          "note": "one per pick, a hole lifts",
+          "rows": [
+            "..#..#..",
+            ".######.",
+            "##.##.##",
+            "########",
+            ".######.",
+            "..####..",
+            "...##...",
+            "........"
+          ]
+        },
+        {
+          "kind": "paper",
+          "name": "The cloth",
+          "note": "each square a thread and a pick",
+          "rows": [
+            "..#..#..",
+            ".######.",
+            "##.##.##",
+            "########",
+            ".######.",
+            "..####..",
+            "...##...",
+            "........"
+          ],
+          "colors": [
+            "#e6dcc2",
+            "#2b4a8a"
+          ]
+        }
+      ],
+      "height": 170
+    },
+    "title": "The Jacquard head",
+    "keep": [
+      "**A hole in the card lifts a thread.** Where there is a hole the needle passes and its hook stays on the rising griffe; a blank card pushes the hook off.",
+      "**One card per pick, laced into a chain.** A design drawn on squared paper is punched row by row, so changing one pick changes one card.",
+      "**A deck can be swapped, stored and copied** without rethreading the loom, and it needs no drawboy.",
+      "**Stored control is not computing.** The head reads its cards in order and does no arithmetic; Babbage added a store and a mill."
+    ]
   }
 }

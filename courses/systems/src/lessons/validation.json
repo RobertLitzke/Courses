@@ -269,5 +269,113 @@
       "title": "Run-to-run totals",
       "text": "Control totals originated in punched-card accounting and early mainframe batch processing in the 1950s. Operators verified run-to-run totals (record counts and arbitrary numeric sums called hash totals) after each card-sorting or magnetic-tape pass before allowing the subsequent batch job in the sequence to run."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 210,
+      "label": "Write, audit, publish: build where nobody reads, check, and only then move the pointer",
+      "rows": [
+        {
+          "x": 14,
+          "y": 40,
+          "h": 40,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 110,
+              "text": "write, unseen",
+              "color": "data",
+              "bold": false
+            },
+            {
+              "w": 20,
+              "fill": "gap"
+            },
+            {
+              "w": 90,
+              "text": "audit",
+              "color": "busy",
+              "bold": false
+            },
+            {
+              "w": 20,
+              "fill": "gap"
+            },
+            {
+              "w": 110,
+              "text": "publish",
+              "color": "answer",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "x": 144,
+          "y": 130,
+          "h": 30,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 90,
+              "text": "fails",
+              "color": "error",
+              "bold": false
+            }
+          ]
+        }
+      ],
+      "arrows": [
+        {
+          "x1": 124,
+          "y1": 60,
+          "x2": 142,
+          "y2": 60
+        },
+        {
+          "x1": 234,
+          "y1": 60,
+          "x2": 252,
+          "y2": 60
+        },
+        {
+          "x1": 189,
+          "y1": 82,
+          "x2": 189,
+          "y2": 126,
+          "color": "error"
+        }
+      ],
+      "notes": [
+        {
+          "x": 309,
+          "y": 104,
+          "text": "the pointer moves",
+          "quiet": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 144,
+          "y": 178,
+          "text": "readers keep the last good version",
+          "quiet": true
+        },
+        {
+          "x": 14,
+          "y": 200,
+          "text": "on arrival: compare a count and a checksum",
+          "quiet": true
+        }
+      ]
+    },
+    "title": "Checking data before it ships",
+    "keep": [
+      "**Bad data fails silently.** A missing region or a misread unit looks normal to every reader, so check before publishing.",
+      "**A contract states schema, meaning, units, freshness, volume and owner**, and a count and checksum compared on arrival catch lost records.",
+      "**Publish only after the audit passes**; a failed audit leaves consumers on the last good version.",
+      "**Judge a change's size statistically**, against recent history and a fixed reference, and let owners declare the changes they expect."
+    ]
   }
 }

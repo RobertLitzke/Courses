@@ -200,5 +200,36 @@
       "title": "Stealing a 14-tonne rock",
       "text": "Ellis Hughes found the meteorite on land owned by the Oregon Iron and Steel Company. Over three months in 1902, helped only by his fifteen-year-old son and a horse, he winched it three-quarters of a mile through the woods onto his own property using a homemade log cart and a capstan. The company sued, won after geologists matched the rock to the hollow it had left behind, and sold the meteorite for $20,600 to Sarah Dodge, who gave it to the museum."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 250,
+      "items": [
+        {"k": "poly", "pts": [[0, 120], [70, 123.4], [80, 138.0], [90, 152.4], [100, 165.9], [110, 177.5], [120, 187.0], [130, 194.4], [140, 199.8], [150, 203.6], [160, 206.2], [170, 207.8], [180, 208.8], [190, 209.3], [200, 209.6], [210, 209.8], [220, 209.8], [230, 209.7], [240, 209.4], [250, 208.9], [260, 208.0], [270, 206.5], [280, 204.2], [290, 200.7], [300, 195.7], [310, 188.9], [320, 180.2], [330, 169.5], [340, 157.2], [350, 144.0], [360, 130.6], [420, 120]], "fill": "#a9c9d6", "opacity": 0.85},
+        {"k": "poly", "pts": [[0, 110.1], [10, 99.4], [20, 92.4], [30, 90.0], [40, 92.4], [50, 99.4], [60, 110.1], [70, 123.4], [80, 138.0], [90, 152.4], [100, 165.9], [110, 177.5], [120, 187.0], [130, 194.4], [140, 199.8], [150, 203.6], [160, 206.2], [170, 207.8], [180, 208.8], [190, 209.3], [200, 209.6], [210, 209.8], [220, 209.8], [230, 209.7], [240, 209.4], [250, 208.9], [260, 208.0], [270, 206.5], [280, 204.2], [290, 200.7], [300, 195.7], [310, 188.9], [320, 180.2], [330, 169.5], [340, 157.2], [350, 144.0], [360, 130.6], [370, 118.5], [380, 108.6], [390, 102.2], [400, 100.0], [410, 102.2], [420, 108.6], [420, 250], [0, 250]], "fill": "#b9a37a"},
+        {"k": "line", "pts": [[0, 120], [420, 120]], "stroke": "water", "w": 1.4, "dash": true},
+        {"k": "text", "at": [6, 114], "text": "highest flood water, about 120 m", "color": "water", "as": "note"},
+        {"k": "line", "pts": [[110, 176.5], [120, 186.0], [130, 193.4], [140, 198.8], [150, 202.6], [160, 205.2], [170, 206.8], [180, 207.8], [190, 208.3], [200, 208.6], [210, 208.8], [220, 208.8], [230, 208.7], [240, 208.4], [250, 207.9], [260, 207.0], [270, 205.5], [280, 203.2], [290, 199.7], [300, 194.7], [310, 187.9]], "stroke": "#d9c9a8", "w": 5},
+        {"k": "text", "at": [210, 232], "text": "water-laid silt, no till", "anchor": "middle", "color": "cream", "raw": true, "as": "note"},
+        {"k": "poly", "pts": [[332, 110], [362, 108], [368, 144], [330, 146]], "fill": "#f2f7f9", "stroke": "#8fb0c0", "w": 1},
+        {"k": "text", "at": [350, 102], "text": "iceberg runs aground", "anchor": "middle", "as": "note"},
+        {"k": "poly", "pts": [[81, 146.7], [83, 139.7], [90, 138.7], [92, 146.7]], "fill": "#3b3a48"},
+        {"k": "poly", "pts": [[93, 163.3], [95, 156.3], [102, 155.3], [104, 163.3]], "fill": "#3b3a48"},
+        {"k": "poly", "pts": [[313, 182.1], [315, 175.1], [322, 174.1], [324, 182.1]], "fill": "#3b3a48"},
+        {"k": "poly", "pts": [[321, 174.0], [323, 167.0], [330, 166.0], [332, 174.0]], "fill": "#3b3a48"},
+        {"k": "poly", "pts": [[340, 150.7], [342, 143.7], [349, 142.7], [351, 150.7]], "fill": "#3b3a48"},
+        {"k": "poly", "pts": [[295, 195.7], [297, 188.7], [304, 187.7], [306, 195.7]], "fill": "#3b3a48"},
+        {"k": "tag", "at": [92, 149.2], "to": [100, 60], "name": "erratics", "anchor": "middle", "subs": ["clustered on the margins"]},
+        {"k": "text", "at": [410, 22], "text": "none above the line", "anchor": "end", "as": "note"}
+      ],
+      "label": "The Willamette Valley flooded to about 120 m: icebergs run aground on the margins and drop erratics into water-laid silt, none above the highest water line."
+    },
+    "title": "Ice-rafted erratics",
+    "keep": [
+      "**Icebergs on a flood carry erratics past any glacier.** Bergs from the broken ice dam carried rocks from the northern Rockies into Oregon.",
+      "**A narrows backs a flood up.** The constriction near Kalama could not pass the flood, so it ponded in the Willamette Valley to about 120 m above sea level.",
+      "**Ice-rafted erratics stop at the high-water line**, clustered on the valley margins, in water-laid silt with no till; a glacier's erratics come in till, hilltops included."
+    ]
   }
 }

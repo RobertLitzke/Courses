@@ -239,5 +239,87 @@
       "title": "Too big for JavaScript",
       "text": "JavaScript represents all numbers as IEEE 754 double-precision (64-bit) floats, which can represent integers with exact precision only up to 2^53 (9,007,199,254,740,992). Snowflake IDs exceed 2^53, so web browsers parsing Twitter's JSON responses silently rounded the least significant digits. To prevent corruption, Twitter added an `id_str` field to its API responses containing the exact ID formatted as a string."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 140,
+      "label": "The bits of a Snowflake ID",
+      "rows": [
+        {
+          "x": 14,
+          "y": 36,
+          "h": 40,
+          "name": "a 64-bit Snowflake ID",
+          "cells": [
+            {
+              "w": 22,
+              "text": "0",
+              "color": "soft",
+              "fill": "none",
+              "bold": false
+            },
+            {
+              "w": 186,
+              "text": "41 bits: milliseconds",
+              "color": "clock"
+            },
+            {
+              "w": 88,
+              "text": "10: worker",
+              "color": "leader"
+            },
+            {
+              "w": 96,
+              "text": "12: sequence",
+              "color": "request"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "x": 25,
+          "y": 96,
+          "text": "sign",
+          "quiet": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 129,
+          "y": 96,
+          "text": "69 years of time",
+          "quiet": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 274,
+          "y": 96,
+          "text": "1,024 workers",
+          "quiet": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 358,
+          "y": 96,
+          "text": "4,096 a ms",
+          "quiet": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 210,
+          "y": 126,
+          "text": "sorts by time, no coordination",
+          "anchor": "middle"
+        }
+      ]
+    },
+    "title": "Timelines and Snowflake IDs",
+    "keep": [
+      "**Precompute for the dominant operation.** Where reads far outnumber writes, fan-out on write puts each post into every follower's cached timeline.",
+      "**Fan-out on read makes a write one insert** and every read a query of hundreds of accounts, waiting on the slowest lookup.",
+      "**The hybrid fans out ordinary accounts only** and merges high-follower accounts in when a timeline is read.",
+      "**A Snowflake ID is 41 bits of milliseconds, 10 of worker and 12 of sequence.** It sorts by time with no coordination, and a generator must halt if its clock steps backwards."
+    ]
   }
 }

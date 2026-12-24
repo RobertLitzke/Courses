@@ -267,5 +267,45 @@
       "title": "The arithmetic of a warm pot",
       "text": "Inside the danger zone, common food-poisoning bacteria can double roughly every 20 minutes under favourable conditions. That looks harmless for a short while, until exponential growth catches up: one bacterium becomes 8 after an hour, 64 after two hours, and more than 4,000 after four. That curve is why two hours on the counter is worlds apart from leaving a pot out overnight."
     }
+  },
+  "plate": {
+    "draw": "scale",
+    "options": {
+      "from": 0,
+      "to": 80,
+      "step": 20,
+      "unit": "°C",
+      "heat": [
+        0,
+        90
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 60,
+          "label": "bacteria multiply fastest",
+          "color": "bad"
+        }
+      ],
+      "marks": [
+        {
+          "at": 4,
+          "label": "fridge",
+          "note": "at or below 4 °C"
+        },
+        {
+          "at": 74,
+          "label": "reheat",
+          "note": "steaming hot, 74 °C"
+        }
+      ]
+    },
+    "title": "Keeping cooked food safe",
+    "keep": [
+      "**Cook the slow components ahead**: grains, beans, roast vegetables and sauces, remixed each night with something crisp and something sharp added fresh.",
+      "**Cooked food keeps 3 to 4 days in a fridge at or below 4 °C (40 °F)**; freeze what you will not eat by then on the day it is cooked.",
+      "**Chill cooked food within 2 hours and cooked rice within 1 hour**, in shallow containers so the heat escapes.",
+      "**Beans, grains, stews and most cooked sauces freeze well**; raw watery vegetables and emulsions do not."
+    ]
   }
 }

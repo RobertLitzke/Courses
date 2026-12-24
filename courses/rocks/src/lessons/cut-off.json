@@ -197,5 +197,23 @@
     "Jackling's open pit at Bingham Canyon showed that rock with 2 percent copper, once thought worthless, could pay if mined cheaply on a huge scale; most copper now comes from such low-grade porphyry deposits.",
     "Mining low-grade ore moves vast amounts of rock, and the pyrite in its waste can make acid drainage for centuries."
   ],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "chalcopyrite",
+        "pyrite",
+        "malachite",
+        "azurite"
+      ]
+    },
+    "title": "Ore and waste",
+    "keep": [
+      "**Ore is rock that can be mined at a profit**, so it depends on grade, price and cost, not on the rock alone.",
+      "**The cut-off grade is where a tonne just pays** for its mining and processing; when the price rises or costs fall, it drops and waste becomes ore.",
+      "**Chalcopyrite is softer and more golden than pyrite**, with a greenish-black streak; green malachite or blue azurite stains on a weathered face are signs of copper.",
+      "**Only an assay tells the grade.** No one can tell 0.3 percent copper from 0.8 percent by eye."
+    ]
+  }
 }

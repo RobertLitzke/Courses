@@ -211,5 +211,22 @@
       "title": "Why a spiral flies straight",
       "text": "A football spun fast around its long axis acts like a gyroscope: its angular momentum resists tumbling, which cuts drag and gives the receiver a steady target. The air pushing on the spinning nose also tips the point down along the arc, which is why a well-thrown deep ball comes down nose first."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "dorais-rockne",
+      "view": [
+        -16,
+        16,
+        -9,
+        20
+      ]
+    },
+    "title": "Eligible receivers",
+    "keep": [
+      "**Only the two ends of the line and the backs are eligible receivers**, so a defense can work out before the snap who may catch a pass.",
+      "**A pass thrown to a spot, with the receiver arriving as the ball does**, lets him catch it at full speed."
+    ]
   }
 }

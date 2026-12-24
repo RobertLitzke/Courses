@@ -186,5 +186,41 @@
       "title": "Seventy thousand insects a pound",
       "text": "Cochineal comes from tiny scale insects (*Dactylopius coccus*) farmed for centuries by Indigenous Zapotec and Mixtec growers on prickly pear cacti in southern Mexico. Producing a single pound of dried cochineal takes roughly 70,000 insects, yielding carminic acid, a stronger red than kermes, the Old World's insect dye. Spain guarded the live insects closely and kept its monopoly for more than two centuries."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "chain": true,
+      "rows": [
+        {
+          "name": "Indigo",
+          "sub": "Blue, and insoluble in water",
+          "color": "indigo"
+        },
+        {
+          "name": "In the vat",
+          "sub": [
+            "Alkaline and without oxygen, it is reduced",
+            "to yellow-green leuco-indigo, which dissolves"
+          ],
+          "color": "leuco"
+        },
+        {
+          "name": "In the air",
+          "sub": [
+            "Oxygen turns it blue again,",
+            "locked inside the fiber"
+          ],
+          "color": "indigo"
+        }
+      ]
+    },
+    "title": "Mordants and the indigo vat",
+    "keep": [
+      "**A fugitive dye washes out or fades; a fast one stays.** Most plant colors are fugitive on their own, cotton and linen above all.",
+      "**A mordant bridges fiber and dye.** Madder over alum gives a fast red and over iron a purple brown, so mordants painted in a pattern print several colors from one dye bath.",
+      "**Indigo needs a reducing, alkaline vat**, no mordant. Each dip and airing adds a coat, and it sits in the outer fibers of the yarn, so it wears away where cloth rubs.",
+      "**A resist keeps the dye out**: wax, rice or cassava paste, or tightly tied thread leaves its area pale."
+    ]
   }
 }

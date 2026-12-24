@@ -283,5 +283,182 @@
       "title": "The yellow elephant",
       "text": "Cutting named Hadoop after his son's stuffed yellow elephant, which became the project's logo. Its distributed file system, HDFS, closely followed the 2003 GFS paper's architecture, using a single NameNode to hold all file system metadata in memory and storing file data in 64 MB blocks replicated across three DataNodes."
     }
+  },
+  "plate": {
+    "draw": "system",
+    "options": {
+      "h": 226,
+      "label": "Input splits, map tasks, the shuffle by key, and reduce tasks",
+      "parts": [
+        {
+          "id": "i1",
+          "kind": "store",
+          "label": "",
+          "x": 40,
+          "y": 70
+        },
+        {
+          "id": "i2",
+          "kind": "store",
+          "label": "",
+          "x": 40,
+          "y": 130
+        },
+        {
+          "id": "i3",
+          "kind": "store",
+          "label": "",
+          "x": 40,
+          "y": 190
+        },
+        {
+          "id": "m1",
+          "kind": "worker",
+          "label": "",
+          "x": 140,
+          "y": 70
+        },
+        {
+          "id": "m2",
+          "kind": "worker",
+          "label": "",
+          "x": 140,
+          "y": 130
+        },
+        {
+          "id": "m3",
+          "kind": "worker",
+          "label": "",
+          "x": 140,
+          "y": 190
+        },
+        {
+          "id": "r1",
+          "kind": "worker",
+          "label": "",
+          "x": 290,
+          "y": 100
+        },
+        {
+          "id": "r2",
+          "kind": "worker",
+          "label": "",
+          "x": 290,
+          "y": 160
+        },
+        {
+          "id": "o1",
+          "kind": "store",
+          "label": "",
+          "x": 380,
+          "y": 100
+        },
+        {
+          "id": "o2",
+          "kind": "store",
+          "label": "",
+          "x": 380,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": "i1",
+          "to": "m1"
+        },
+        {
+          "from": "i2",
+          "to": "m2"
+        },
+        {
+          "from": "i3",
+          "to": "m3"
+        },
+        {
+          "from": "m1",
+          "to": "r1",
+          "turn": 215
+        },
+        {
+          "from": "m1",
+          "to": "r2",
+          "turn": 237
+        },
+        {
+          "from": "m2",
+          "to": "r1",
+          "turn": 215
+        },
+        {
+          "from": "m2",
+          "to": "r2",
+          "turn": 237
+        },
+        {
+          "from": "m3",
+          "to": "r1",
+          "turn": 215
+        },
+        {
+          "from": "m3",
+          "to": "r2",
+          "turn": 237
+        },
+        {
+          "from": "r1",
+          "to": "o1"
+        },
+        {
+          "from": "r2",
+          "to": "o2"
+        }
+      ],
+      "notes": [
+        {
+          "x": 40,
+          "y": 30,
+          "text": "input",
+          "anchor": "middle"
+        },
+        {
+          "x": 140,
+          "y": 30,
+          "text": "map",
+          "anchor": "middle"
+        },
+        {
+          "x": 226,
+          "y": 30,
+          "text": "shuffle",
+          "anchor": "middle"
+        },
+        {
+          "x": 290,
+          "y": 30,
+          "text": "reduce",
+          "anchor": "middle"
+        },
+        {
+          "x": 380,
+          "y": 30,
+          "text": "output",
+          "anchor": "middle"
+        },
+        {
+          "x": 226,
+          "y": 46,
+          "text": "by key",
+          "quiet": true,
+          "anchor": "middle"
+        }
+      ]
+    },
+    "title": "Map, shuffle, reduce",
+    "keep": [
+      "**A job is two functions.** Map turns each record into key-value pairs, the shuffle groups the pairs by key, and reduce turns each key's values into output.",
+      "**Move the computation to the data.** Map tasks run on machines holding a replica of their input.",
+      "**Failed tasks rerun from their input**, safe only for deterministic tasks with no side effects; cut the work into many more tasks than machines.",
+      "**Back up the stragglers.** Near the end of each phase, run copies of the remaining tasks and take whichever finishes first."
+    ]
   }
 }

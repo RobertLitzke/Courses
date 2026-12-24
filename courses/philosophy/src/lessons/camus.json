@@ -285,5 +285,43 @@
       "title": "The Algerian War",
       "text": "Between 1954 and 1962, Algerian nationalists fought a brutal war for independence from France. As a pied-noir (a French citizen of European descent born in Algeria), Camus hated both French torture and attacks on civilians, urging a truce and a federal union that pleased neither camp."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "A world with no built-in meaning: three responses",
+      "groups": [
+        {
+          "name": "Nihilism",
+          "color": "nihilism",
+          "items": [
+            "Nothing has value",
+            "No act is better than another"
+          ]
+        },
+        {
+          "name": "Existentialism",
+          "color": "existentialism",
+          "items": [
+            "No meaning given in advance",
+            "I make meaning by choosing"
+          ]
+        },
+        {
+          "name": "Absurdism",
+          "color": "absurdism",
+          "items": [
+            "Keep asking, knowing the world will not answer",
+            "Refuse to resolve the clash"
+          ]
+        }
+      ]
+    },
+    "title": "The absurd",
+    "keep": [
+      "**The absurd is a collision**, between our hunger for meaning and the world's silence, and belongs to neither side alone.",
+      "**Camus rejected both escapes**, suicide and the leap of faith he called philosophical suicide.",
+      "**Revolt means living inside the absurd**, facing futility without giving in or pretending."
+    ]
   }
 }

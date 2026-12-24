@@ -211,5 +211,23 @@
       "title": "Rotten rock inside a volcano",
       "text": "Hot, acidic water circulating inside a volcano alters feldspar and volcanic glass into soft clay minerals, weakening entire flanks of the cone. That rotted rock can collapse even without an eruption, and the clay keeps the resulting mudflow slippery enough to travel tens of kilometres. Just such a collapse launched the Osceola mudflow and sheared off Rainier's former summit."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "andesite",
+        "dacite",
+        "pumice",
+        "tuff"
+      ]
+    },
+    "title": "Cascade lavas and ash",
+    "keep": [
+      "**The tall Cascade cones are mostly andesite and dacite**, with runny basalt from smaller vents around them.",
+      "**A Cascade lava is fine-grained and dotted with crystals** of white or glassy plagioclase, black hornblende needles or stubby pyroxene; \"andesite or dacite\" is usually the honest name.",
+      "**Tuff is compacted ash**, gritty, light for a stone and easily scratched by steel; a hot ash flow can fuse into hard welded tuff.",
+      "**A lahar deposit looks like till** but holds mostly angular volcanic stones from one peak, often in clay-rich mud."
+    ]
   }
 }

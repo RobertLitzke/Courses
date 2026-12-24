@@ -285,5 +285,38 @@
       "title": "The enzyme that makes onions sting",
       "text": "For decades chemists assumed the onion's tear gas formed spontaneously once the first enzyme acted. In 2002 Shinsuke Imai and colleagues at House Foods in Japan reported in *Nature* that a second, dedicated enzyme makes it. The discovery won them the 2013 Ig Nobel Prize in Chemistry, and House Foods later used it to breed a mild, tearless onion sold in Japan as the Smile Ball."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "join": "vs",
+      "tiles": [
+        {
+          "name": "Woody herbs",
+          "color": "warm",
+          "lines": [
+            "rosemary, thyme, bay",
+            "in early, to simmer"
+          ],
+          "shape": "leaf"
+        },
+        {
+          "name": "Tender herbs",
+          "color": "aroma",
+          "lines": [
+            "basil, cilantro, mint",
+            "at the end or at the table"
+          ],
+          "shape": "leaf"
+        }
+      ]
+    },
+    "title": "Woody herbs and tender herbs",
+    "keep": [
+      "**Aroma has to evaporate to be smelled**, so heat releases it and steam carries it away.",
+      "**Woody herbs go in early, tender herbs at the end.** Rosemary, thyme and bay simmer; basil, cilantro and mint go in off the heat or at the table.",
+      "**The finer you cut raw garlic or onion, the sharper it tastes**: cutting lets an enzyme make the sharp compounds, and heat stops it and mellows them.",
+      "**Buy spices whole** and toast and grind them as needed; ground spice loses its aroma within months."
+    ]
   }
 }

@@ -265,5 +265,38 @@
       "title": "From a Dutch kitchen",
       "text": "The Dutch inventor Fred van der Weij began experimenting in 2005 because he wanted crisp chips without a vat of oil. Over several years of prototypes, he paired a high-speed fan and grill element right above a perforated basket with a starfish-shaped base that bounced hot air back up from below; Philips launched his design as the Airfryer in 2010."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "join": "vs",
+      "tiles": [
+        {
+          "name": "Dense roots",
+          "color": "starch",
+          "lines": [
+            "potatoes, carrots, squash, beets",
+            "cut small"
+          ],
+          "shape": "bean"
+        },
+        {
+          "name": "Watery vegetables",
+          "color": "pectin",
+          "lines": [
+            "zucchini, peppers, broccoli",
+            "cut large or add halfway"
+          ],
+          "shape": "leaf"
+        }
+      ]
+    },
+    "title": "Cutting a mixed sheet pan",
+    "keep": [
+      "**Roasting runs on radiation and the pan**: oven air delivers heat slowly, so a dark metal sheet browns undersides best.",
+      "**Leave space between pieces** so their steam escapes and the surfaces dry and brown.",
+      "**A fan oven or air fryer browns faster**, as long as the moving air reaches every piece.",
+      "**Cut dense roots small and watery vegetables large** so a mixed pan finishes together."
+    ]
   }
 }

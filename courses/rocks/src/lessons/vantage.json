@@ -207,5 +207,18 @@
       "title": "How much lava",
       "text": "The Columbia River basalts total roughly 200,000 cubic kilometres, enough lava to bury all of Washington State about a kilometre deep. Most of that volume, the Grande Ronde basalts, erupted within a few hundred thousand years around 16 million years ago. Vast lava provinces on this scale are called large igneous provinces, and even larger ones in Earth's past coincided with mass extinctions."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "flow"
+    },
+    "title": "A basalt flow in a road cut",
+    "keep": [
+      "**A basalt flow reads from the bottom up**: pillows where it met water, a thick-columned colonnade, a wavy thin-columned entablature and a bubbly top.",
+      "**The Columbia River basalts are flood basalts**, poured from long fissures in flows covering tens of thousands of square kilometers each.",
+      "**Petrified wood usually scratches glass** and shows growth rings and wood fibers when wet; no real wood scratches glass.",
+      "**Collecting is prohibited inside the state park.**"
+    ]
   }
 }

@@ -180,5 +180,18 @@
       "title": "Bryant's switch",
       "text": "Bryant's Alabama had gone 6 and 5 in 1969 and 6, 5 and 1 in 1970. He spent part of the 1971 off-season in Austin learning the wishbone from Royal and installed it in secret before the season opener, a 17 to 10 win at USC."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "veer",
+      "variant": "sits"
+    },
+    "title": "The veer and the triple option",
+    "keep": [
+      "**The veer reads one defender for give or keep and the next for pitch or keep**, the triple option.",
+      "**The mesh is the ball in the diving back's stomach** while the quarterback reads, in about half a second.",
+      "**Assignment football answers it**, one defender each for the dive, the quarterback and the pitch."
+    ]
   }
 }

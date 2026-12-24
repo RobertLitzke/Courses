@@ -280,5 +280,107 @@
       "title": "Inbox search",
       "text": "Lakshman and Prashant Malik built Cassandra for Facebook's inbox search and released it as open source in 2008. It took Dynamo's ring, gossip, hinted handoff and tunable quorums and Bigtable's data model and log-structured storage (lesson 10). It resolves conflicting writes by timestamp, last writer wins, which lesson 13 shows can lose a write."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 214,
+      "label": "N = 3 replicas; a write waits for W = 2, a read asks R = 2, and they always share one",
+      "rows": [
+        {
+          "x": 60,
+          "y": 34,
+          "h": 32,
+          "gap": 0,
+          "name": "N = 3 replicas, the next three servers on the ring",
+          "cells": [
+            {
+              "w": 100,
+              "text": "A",
+              "color": "data"
+            },
+            {
+              "w": 100,
+              "text": "B",
+              "color": "data"
+            },
+            {
+              "w": 100,
+              "text": "C",
+              "color": "data"
+            }
+          ]
+        },
+        {
+          "x": 60,
+          "y": 98,
+          "h": 32,
+          "gap": 0,
+          "name": "a write waits for W = 2",
+          "cells": [
+            {
+              "w": 100,
+              "text": "A",
+              "color": "write",
+              "fill": "solid"
+            },
+            {
+              "w": 100,
+              "text": "B",
+              "color": "write",
+              "fill": "solid"
+            },
+            {
+              "w": 100,
+              "text": "C",
+              "color": "soft",
+              "fill": "none"
+            }
+          ]
+        },
+        {
+          "x": 60,
+          "y": 162,
+          "h": 32,
+          "gap": 0,
+          "name": "a read asks R = 2",
+          "cells": [
+            {
+              "w": 100,
+              "text": "A",
+              "color": "soft",
+              "fill": "none"
+            },
+            {
+              "w": 100,
+              "text": "B",
+              "color": "request",
+              "fill": "solid"
+            },
+            {
+              "w": 100,
+              "text": "C",
+              "color": "request",
+              "fill": "solid"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "x": 210,
+          "y": 210,
+          "text": "R + W > N: every read meets the latest write",
+          "anchor": "middle"
+        }
+      ]
+    },
+    "title": "Quorums on a ring",
+    "keep": [
+      "**Give each server many points on the ring**, so a dead server's keys spread over every server instead of landing on one neighbor.",
+      "**Quorums overlap when R + W > N.** Each key lives on the first N distinct servers clockwise, so a read of R replicas meets every write acknowledged by W.",
+      "**A sloppy quorum keeps writes flowing.** A copy meant for a dead server goes to the next healthy one with a hint and is handed back later.",
+      "**Merkle trees find the ranges that differ**, compared from the root down, so anti-entropy copies only what diverged."
+    ]
   }
 }

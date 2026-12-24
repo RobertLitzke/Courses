@@ -287,5 +287,31 @@
       "title": "Enstatite chondrites",
       "text": "Stony meteorites that formed in the inner solar system and never melted, named after the magnesium silicate mineral enstatite that makes up much of their bulk."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 230,
+      "items": [
+        {"k": "circle", "c": [110, 120], "r": 86, "fill": "#7d8aa3"},
+        {"k": "circle", "c": [110, 120], "r": 47.3, "fill": "#c4462f"},
+        {"k": "circle", "c": [310, 120], "r": 37.2, "fill": "#bdb6ab"},
+        {"k": "circle", "c": [310, 120], "r": 7.4, "fill": "#c4462f"},
+        {"k": "text", "at": [110, 226], "text": "Earth: 5.51 g/cm³", "anchor": "middle"},
+        {"k": "text", "at": [110, 241], "text": "core about 32% of its mass", "anchor": "middle", "as": "note"},
+        {"k": "text", "at": [310, 177.2], "text": "Moon: 3.34 g/cm³", "anchor": "middle"},
+        {"k": "text", "at": [310, 192.2], "text": "core 1 to 2%", "anchor": "middle", "as": "note"},
+        {"k": "text", "at": [110, 124], "text": "iron core", "anchor": "middle", "color": "cream", "raw": true, "as": "note"},
+        {"k": "text", "at": [10, 20], "text": "iron (red) inside each, cut in half; Moon drawn larger than scale", "as": "note"}
+      ],
+      "label": "The Earth and the Moon cut in half: the Earth with a large iron core, the Moon, drawn larger than scale, with a tiny one."
+    },
+    "title": "Where the Moon came from",
+    "keep": [
+      "**Apollo ruled out three older ideas.** A dry, iron-poor Moon with Earth's oxygen fits neither fission, capture nor side by side formation.",
+      "**A giant impact explains most of it.** A glancing blow by a body about the size of Mars threw rocky outer layers into orbit while the iron cores merged into Earth, boiled off volatile elements and set Earth spinning.",
+      "**The Moon has little iron**: a density of 3.34 g/cm³ against Earth's 5.51, and a core of 1 to 2 percent of its mass against Earth's 32.",
+      "**The oxygen match is still a puzzle.** Simulations build most of the Moon from the impactor, yet its oxygen matches Earth's within a few parts per million."
+    ]
   }
 }

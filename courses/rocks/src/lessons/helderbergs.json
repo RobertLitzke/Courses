@@ -211,5 +211,18 @@
       "title": "How fast a stalactite grows",
       "text": "Stalactites lengthen by anything from about a millimetre a century to a few millimetres a year, depending on drip rate and how much calcite the water carries. Because trace uranium in the calcite can be dated precisely, their thin growth layers preserve detailed records of past rainfall and climate, much like tree rings."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "karst"
+    },
+    "title": "Karst in limestone",
+    "keep": [
+      "**Groundwater dissolves limestone.** Made mildly acidic by soil carbon dioxide, it widens fractures into caves, sinkholes, disappearing streams and springs.",
+      "**Cave water runs the chemistry in reverse**: dripping into cave air, it loses carbon dioxide and builds stalactites from the ceiling and stalagmites from the floor.",
+      "**Helderberg limestone is gray and full of fossils**, glinting with calcite cleavage and fizzing readily in vinegar; brachiopods, corals and crinoid discs crowd it.",
+      "**Chert knobs stand out on weathered limestone**, since chert resists the acid that dissolves the rock around it."
+    ]
   }
 }

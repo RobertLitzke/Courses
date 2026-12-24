@@ -189,5 +189,18 @@
       "title": "The I formation",
       "text": "The quarterback, fullback and tailback line up behind each other like the letter I. It is usually credited to Tom Nugent at Virginia Military Institute around 1950 and became the formation of college football's great tailbacks in the 1960s and 1970s. Brown's Browns lined up their backs side by side."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "power-box",
+      "variant": "eight"
+    },
+    "title": "Counting the box",
+    "keep": [
+      "**More defenders in the box than blockers leaves one unblocked**, but the pass coverage behind him gets thinner.",
+      "**Down blocks, double teams and pulls give blockers leverage**, a body between the defender and where the ball is going.",
+      "**A defense with every man in his fit** makes the runner meet a second tackler wherever he turns."
+    ]
   }
 }

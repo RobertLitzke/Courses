@@ -210,5 +210,23 @@
       "title": "Why indicators beat diamonds",
       "text": "In a typical kimberlite, diamonds make up well under one part per million of the rock, so a single bag of gravel almost never contains one. Indicator minerals from the same depth are thousands of times more common, and their chemistry adds a second clue: garnets low in calcium and high in chromium form in the same part of the mantle as diamond, showing that a pipe sampled rock deep enough for diamonds to form."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "brick",
+        "concrete",
+        "glass",
+        "slag"
+      ]
+    },
+    "title": "Gravel and its impostors",
+    "keep": [
+      "**A gravel bar samples what lies upstream or up-ice**, so its stones often do not match the bedrock underneath.",
+      "**Ice dumps every size together; water sorts.** Rivers and waves sort stones by size and wear soft ones away, leaving hard, tough stones rounded.",
+      "**Indicator minerals lead to their source.** Follow them up-ice or upstream to where they are most concentrated.",
+      "**Brick, concrete, glass, asphalt and slag fit no rock family.** Don't collect slag, which can contain lead and arsenic."
+    ]
   }
 }

@@ -176,5 +176,162 @@
     "watermark": { "kind": "technical", "title": "Perfect and heuristic watermarks", "text": "A bounded or static data source whose timestamps are completely known in advance, such as a closed set of log files, can emit a perfect watermark that never underestimates late data. Open distributed sources, such as mobile devices over cellular networks, can only support heuristic watermarks estimated from network lag distributions. The 2015 Dataflow paper also formalised triggers, which are rules specifying when a window emits results (for example, when the watermark passes, periodically every 1 minute of processing time, or upon every late arrival) and accumulation modes that determine whether revised outputs overwrite or increment previous emissions." },
     "gap": { "kind": "technical", "title": "At-most-once to exactly-once", "text": "The Photon authors define their consistency guarantee in three stages: at-most-once billing at any point in time, near-exact completeness within seconds, and exactly-once completeness eventually. In advertising billing, this asymmetry is deliberate: delaying a charge by a few minutes during crash recovery is acceptable, whereas overcharging an advertiser is a critical failure." },
     "hll": { "kind": "digression", "title": "Coins and leading zeros", "text": "If you repeatedly flip a fair coin until it lands heads, a run of k consecutive tails before the first heads occurs with probability 2^(-k), or roughly once every 2^k trials. Observing a maximum run of 9 tails suggests you have performed roughly 512 trials. HyperLogLog applies this principle by hashing each item into a uniform pseudo-random bit string and measuring the run of leading zero bits before the first 1 bit. To prevent a single outlier hash from skewing the estimate, the algorithm partitions the stream into m = 2^b buckets using the first b bits of the hash, tracks the maximum leading-zero run in each bucket, and computes the harmonic mean across all m buckets. The standard error of the resulting cardinality estimate is approximately 1.04 / √m. Redis implements HyperLogLog natively using 16,384 buckets (b = 14) of 6-bit registers, occupying 12 KB of memory to achieve a standard error of 0.81%." }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 260,
+      "label": "Events by event time and processing time, with the watermark trailing behind",
+      "x": {
+        "min": 0,
+        "max": 10,
+        "ticks": [
+          [
+            0,
+            "12:00"
+          ],
+          [
+            5,
+            "12:05"
+          ],
+          [
+            10,
+            "12:10"
+          ]
+        ],
+        "name": "processing time: when the pipeline sees it"
+      },
+      "y": {
+        "min": 0,
+        "max": 10,
+        "ticks": [
+          [
+            0,
+            "12:00"
+          ],
+          [
+            5,
+            "12:05"
+          ],
+          [
+            10,
+            "12:10"
+          ]
+        ],
+        "name": "event time"
+      },
+      "left": 56,
+      "series": [
+        {
+          "pts": [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "color": "soft",
+          "wide": 1,
+          "dash": "2 4"
+        },
+        {
+          "pts": [
+            [
+              0.5,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3.5,
+              2.2
+            ],
+            [
+              5,
+              3.2
+            ],
+            [
+              6.5,
+              4.6
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              10,
+              7.6
+            ]
+          ],
+          "color": "clock",
+          "dash": "6 4"
+        }
+      ],
+      "dots": [
+        {
+          "x": 1.0,
+          "y": 0.6,
+          "color": "clock"
+        },
+        {
+          "x": 2.2,
+          "y": 1.8,
+          "color": "clock"
+        },
+        {
+          "x": 3.1,
+          "y": 2.6,
+          "color": "clock"
+        },
+        {
+          "x": 4.4,
+          "y": 3.6,
+          "color": "clock"
+        },
+        {
+          "x": 5.6,
+          "y": 4.9,
+          "color": "clock"
+        },
+        {
+          "x": 7.0,
+          "y": 6.2,
+          "color": "clock"
+        },
+        {
+          "x": 8.4,
+          "y": 7.6,
+          "color": "clock"
+        },
+        {
+          "x": 8.0,
+          "y": 2.4,
+          "color": "error",
+          "text": "late event",
+          "dx": 8,
+          "dy": 4
+        }
+      ],
+      "notes": [
+        {
+          "x": 300,
+          "y": 136,
+          "text": "watermark",
+          "color": "clock"
+        }
+      ]
+    },
+    "title": "Event time and watermarks",
+    "keep": [
+      "**Window by event time, not processing time.** Windowing by processing time turns a draining network backlog into a false traffic spike.",
+      "**A watermark estimates how far event time has got.** When it passes a window's end the count is emitted, and later events revise it.",
+      "**Exactly-once means effects, not delivery.** Give each event a unique ID at the client and deduplicate, or write idempotently.",
+      "**Sketches bound memory.** A count-min sketch overestimates frequencies within a bound, and HyperLogLog counts distinct items within about 2% in 1.5 KB."
+    ]
   }
 }

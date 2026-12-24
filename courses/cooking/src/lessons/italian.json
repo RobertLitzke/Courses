@@ -249,5 +249,44 @@
       "title": "Tomato sauce, 1692",
       "text": "Tomatoes arrived in Europe from the Americas in the sixteenth century and were initially grown in Italy as ornamental curiosities. In 1544, botanist Pietro Andrea Mattioli described a yellow variety as *pomi d'oro* (golden apples), giving the fruit its Italian name, *pomodoro*. One of the earliest printed tomato sauce recipes appeared in Naples in 1692 in Antonio Latini's *Lo scalco alla moderna*: a sauce \"in the Spanish style\" of roasted tomatoes chopped with onion, peppers and wild thyme, dressed with salt, oil and vinegar. Pairing tomato sauce with pasta only reached print in the 1830s, in the Neapolitan nobleman Ippolito Cavalcanti's cookbook."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "tiles": [
+        {
+          "name": "Tomato sauce",
+          "color": "",
+          "lines": [
+            "an uncovered 45-minute simmer"
+          ],
+          "shape": "disc",
+          "food": "tomato"
+        },
+        {
+          "name": "Parmesan",
+          "color": "rich",
+          "lines": [
+            "salt and glutamate together"
+          ],
+          "shape": "block"
+        },
+        {
+          "name": "Pasta water",
+          "color": "starch",
+          "lines": [
+            "finish pasta in its sauce"
+          ],
+          "shape": "bowl"
+        }
+      ]
+    },
+    "title": "Few ingredients, each with a job",
+    "keep": [
+      "**With few ingredients, every one shows**: build the plate on one star ingredient and give each companion a clear job.",
+      "**An uncovered 45-minute simmer** concentrates canned tomatoes, mellows their sharp edge and knits fat and juice into a glossy sauce.",
+      "**Long-aged hard cheeses season as much as they top**, bringing salt and free glutamate together.",
+      "**Finish pasta in its sauce over the heat** with a splash of starchy cooking water, so the sauce clings instead of pooling."
+    ]
   }
 }

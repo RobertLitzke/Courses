@@ -219,5 +219,111 @@
       "title": "Turns",
       "text": "A no-left-turn restriction or a slow turn across oncoming traffic cannot be stored as the weight of a single road segment because it depends on both the incoming and outgoing roads. Route planners represent this either by making each road segment a node and each permitted turn an edge, which roughly triples the size of the graph, or by storing a small table of turn penalties at each junction."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "label": "Junctions a long route settles, Dijkstra against a contraction hierarchy, on a log scale",
+      "x": {
+        "min": 0.4,
+        "max": 2.6,
+        "ticks": [
+          [
+            1,
+            "Dijkstra"
+          ],
+          [
+            2,
+            "contraction hierarchy"
+          ]
+        ],
+        "name": "a long route across Europe"
+      },
+      "y": {
+        "min": 10,
+        "max": 100000000,
+        "log": true,
+        "ticks": [
+          [
+            100,
+            "100"
+          ],
+          [
+            10000,
+            "10,000"
+          ],
+          [
+            1000000,
+            "1 million"
+          ],
+          [
+            100000000,
+            "100 million"
+          ]
+        ],
+        "name": "junctions settled"
+      },
+      "left": 74,
+      "series": [
+        {
+          "pts": [
+            [
+              1,
+              2000000
+            ],
+            [
+              2,
+              300
+            ]
+          ],
+          "bars": true,
+          "width": 60,
+          "color": "request"
+        }
+      ],
+      "levels": [
+        {
+          "y": 18000000,
+          "color": "soft"
+        }
+      ],
+      "dots": [
+        {
+          "x": 1,
+          "y": 2000000,
+          "color": "request",
+          "text": "millions",
+          "dx": 0,
+          "dy": -10,
+          "anchor": "middle"
+        },
+        {
+          "x": 2,
+          "y": 300,
+          "color": "request",
+          "text": "a few hundred",
+          "dx": 0,
+          "dy": -10,
+          "anchor": "middle"
+        }
+      ],
+      "notes": [
+        {
+          "x": 392,
+          "y": 66,
+          "text": "all 18 million junctions",
+          "quiet": true,
+          "anchor": "end"
+        }
+      ]
+    },
+    "title": "Route planning at continental scale",
+    "keep": [
+      "**Dijkstra is exact but settles every junction closer than the destination.** Millions for a long route, a few seconds a query.",
+      "**Contraction hierarchies precompute shortcuts**, removing junctions in order of importance, so a query climbs from both ends and settles a few hundred.",
+      "**Customizable route planning separates structure from weights.** Partition the graph once, and recompute a jammed cell's shortcuts in milliseconds.",
+      "**A continental road graph fits in one server's RAM**, so more replicas serve more queries."
+    ]
   }
 }

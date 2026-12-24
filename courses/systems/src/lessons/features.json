@@ -266,5 +266,126 @@
       "title": "Columnar data layouts",
       "text": "Storage formats such as Apache Parquet and Apache ORC store record attributes in contiguous blocks grouped by column rather than row. When an offline training query selects 10 features out of hundreds stored, the query engine can skip unreferenced columns entirely and apply lightweight compression, such as run-length or dictionary encoding, across homogeneous data types."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 230,
+      "label": "A feature value describing 12:30 becomes available at 12:38; serving at 12:30 sees only the value for 12:22",
+      "x": {
+        "min": 0,
+        "max": 30,
+        "ticks": [
+          [
+            0,
+            "12:15"
+          ],
+          [
+            7,
+            "12:22"
+          ],
+          [
+            15,
+            "12:30"
+          ],
+          [
+            23,
+            "12:38"
+          ],
+          [
+            30,
+            "12:45"
+          ]
+        ],
+        "name": "clock time"
+      },
+      "y": {
+        "min": 0,
+        "max": 3,
+        "ticks": [],
+        "name": ""
+      },
+      "left": 22,
+      "series": [
+        {
+          "pts": [
+            [
+              15,
+              2
+            ],
+            [
+              23,
+              2
+            ]
+          ],
+          "color": "clock",
+          "dash": "5 4"
+        },
+        {
+          "pts": [
+            [
+              7,
+              1
+            ],
+            [
+              15,
+              1
+            ]
+          ],
+          "color": "clock",
+          "dash": "5 4"
+        }
+      ],
+      "levels": [
+        {
+          "x": 15,
+          "color": "request"
+        }
+      ],
+      "dots": [
+        {
+          "x": 15,
+          "y": 2,
+          "color": "clock",
+          "text": "describes 12:30",
+          "dx": -8,
+          "dy": 4,
+          "anchor": "end"
+        },
+        {
+          "x": 23,
+          "y": 2,
+          "color": "answer",
+          "text": "available",
+          "dx": 0,
+          "dy": -10,
+          "anchor": "middle"
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "color": "clock",
+          "text": "describes 12:22",
+          "dx": -8,
+          "dy": 4,
+          "anchor": "end"
+        },
+        {
+          "x": 15,
+          "y": 1,
+          "color": "answer",
+          "text": "the newest serving can read",
+          "dx": 8,
+          "dy": 4
+        }
+      ]
+    },
+    "title": "Point-in-time joins",
+    "keep": [
+      "**Skew is any difference between training and serving.** Two implementations, different defaults, or values serving could not have known in time; define each feature once.",
+      "**Join on availability time, not event time.** A value describing 12:30 that is ready at 12:38 was unknown at 12:30.",
+      "**One definition feeds two stores.** Columnar history for training scans and a key-value store of latest values for millisecond lookups.",
+      "**Compare logged and backfilled values** to catch skew before a model ships; logs have no skew but no history, backfills give history at once."
+    ]
   }
 }

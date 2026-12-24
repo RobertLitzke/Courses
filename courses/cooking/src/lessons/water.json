@@ -251,5 +251,36 @@
       "title": "A magnet that lets go",
       "text": "Most simple rice cookers today pair a permanent magnet with a piece of ferrite, a magnetic ceramic, under the pot. The magnet clings to the ferrite and holds the power switch closed until the ferrite hits its **Curie temperature**, formulated to sit just above boiling (often near 103 °C, or 217 °F). At that point the ferrite abruptly stops being magnetic, the magnet drops away with a click, and the heater switches off. Pierre Curie described the effect in 1895, decades before anyone built it into a kitchen appliance."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "join": "vs",
+      "tiles": [
+        {
+          "name": "Wide, no lid",
+          "color": "water",
+          "lines": [
+            "reduces a sauce"
+          ],
+          "shape": "pan"
+        },
+        {
+          "name": "Lid on",
+          "color": "water",
+          "lines": [
+            "keeps a stew's liquid"
+          ],
+          "shape": "jar"
+        }
+      ]
+    },
+    "title": "Where the water goes",
+    "keep": [
+      "**Boiling water stays at 100 °C (212 °F) however hard it boils**; once it boils, turn down to a gentle boil or a simmer.",
+      "**Rice takes about a cup of water per cup of rice**, plus what the pot loses as steam, which depends on its width and lid, not on how much rice.",
+      "**Liquid leaves through the surface**: a wide pan with no lid reduces a sauce, and a lid keeps a stew's liquid.",
+      "**Rice is done when its free water is gone** and the base of the pot climbs past 100 °C, which a rice cooker's switch detects; rest it covered 10 minutes."
+    ]
   }
 }

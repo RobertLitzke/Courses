@@ -205,5 +205,23 @@
       "title": "Carnelian and orange agates",
       "text": "Carnelian gets its warm orange-red colour from traces of iron oxide dispersed through the chalcedony. Many beach agates also pick up an orange or yellow rind from iron-bearing water in gravel beds, so a pebble that looks brightly coloured on the beach can turn out milky white or clear inside."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "agate",
+        "chalcedony",
+        "jasper",
+        "glass"
+      ]
+    },
+    "title": "Beach agates",
+    "keep": [
+      "**Agate grows in layers** where silica-rich groundwater fills cavities in lava and ash; nearly pure quartz, it survives ice and rivers to reach the beaches.",
+      "**Light shines through agate** while nearly every pebble around it stays opaque, so hunt walking toward a low sun on wet gravel.",
+      "**Carnelian is translucent orange-red chalcedony**; opaque red silica is jasper.",
+      "**Agate scratches glass and beach glass does not scratch agate.** Beach glass has one even color, no bands and sometimes bubbles."
+    ]
   }
 }

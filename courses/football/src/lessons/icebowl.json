@@ -240,5 +240,21 @@
       "title": "A bite of coffee",
       "text": "In the CBS booth Frank Gifford, the former Giants star, said on the air that he would take a bite of his coffee. Only fragments of the television broadcast survive, but complete radio calls from Dallas and Milwaukee stations do."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "goal-wedge",
+      "ring": [
+        "C",
+        "RG"
+      ]
+    },
+    "title": "The wedge",
+    "keep": [
+      "**On a wedge two linemen block one defender together**, straight ahead, and the runner follows them in.",
+      "**With no timeouts left, a run stopped short lets the clock run out**, while an incomplete pass stops it.",
+      "**A guard who pulls can draw a defender out of the hole**, and the runner goes straight through the spot he left."
+    ]
   }
 }

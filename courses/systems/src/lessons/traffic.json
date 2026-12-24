@@ -287,5 +287,105 @@
       "title": "Supersegments",
       "text": "DeepMind's traffic model groups adjacent road segments with correlated traffic flow into supersegments, modelling each as a graph over which congestion propagates between neighbouring edges. Trained on historical segment speeds and ground-truth traversal times, the graph neural network predicts supersegment travel times up to an hour ahead. DeepMind and Google announced the production deployment in September 2020 and published the paper at the ACM CIKM conference in 2021."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 190,
+      "label": "From phone positions to road speeds: map matching, windows by segment, then the published speed",
+      "rows": [
+        {
+          "x": 20,
+          "y": 30,
+          "h": 40,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 80,
+              "text": "positions",
+              "color": "request",
+              "bold": false
+            },
+            {
+              "w": 16,
+              "fill": "gap"
+            },
+            {
+              "w": 100,
+              "text": "map matching",
+              "color": "model",
+              "bold": false
+            },
+            {
+              "w": 16,
+              "fill": "gap"
+            },
+            {
+              "w": 90,
+              "text": "windows",
+              "color": "clock",
+              "bold": false
+            },
+            {
+              "w": 16,
+              "fill": "gap"
+            },
+            {
+              "w": 60,
+              "text": "speed",
+              "color": "answer",
+              "bold": false
+            }
+          ]
+        }
+      ],
+      "arrows": [
+        {
+          "x1": 100,
+          "y1": 50,
+          "x2": 116,
+          "y2": 50
+        },
+        {
+          "x1": 216,
+          "y1": 50,
+          "x2": 232,
+          "y2": 50
+        },
+        {
+          "x1": 322,
+          "y1": 50,
+          "x2": 338,
+          "y2": 50
+        }
+      ],
+      "notes": [
+        {
+          "x": 20,
+          "y": 104,
+          "text": "map matching: a drivable path (HMM, Viterbi)",
+          "quiet": true
+        },
+        {
+          "x": 20,
+          "y": 124,
+          "text": "windows: median, a minimum of phones, history",
+          "quiet": true
+        },
+        {
+          "x": 20,
+          "y": 166,
+          "text": "most segments get no report in a minute"
+        }
+      ]
+    },
+    "title": "Road speeds from phones",
+    "keep": [
+      "**Most road segments get no reports in a minute**, so size the window and the minimum count for the sparsest segments and fall back on history.",
+      "**Map matching follows drivable roads.** A hidden Markov model solved by Viterbi, where snapping to the nearest road jumps between parallel roads.",
+      "**Use the median of a window**, which ignores stopped buses and pedestrians, and publish only above a minimum number of devices, for privacy.",
+      "**True positions can still fake a jam**, so cluster devices that move together into one observer and check a jam for an upstream queue."
+    ]
   }
 }

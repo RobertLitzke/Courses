@@ -9,6 +9,7 @@ import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS, TRUNK } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import { makeBanner } from './banner';
 import { emptySave, store } from './store';
 import type { CourseRelease } from 'didactics/release';
@@ -41,6 +42,8 @@ defineCourse({
   },
   catalog: { href: '../' },
   encyclopedia: { data: encyclopedia, course: 'cooking' },
+  // The field guide's drawn plates (src/plates.ts).
+  fieldGuide: { plates: PLATES },
   offline: { noun: 'photos' },
   text: {
     files: courseFiles(import.meta.glob('/src/lessons/*.json', { eager: true, import: 'default' })),

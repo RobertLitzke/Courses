@@ -251,5 +251,71 @@
       "title": "Isotopes",
       "text": "Isotopes are forms of the same chemical element that differ slightly in weight. Because the mix of isotopes in a plant's cellulose reflects the local soil, water and climate, laboratory tests can match cotton fibre to the region where it grew."
     }
+  },
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "series",
+      "options": {
+        "from": 1960,
+        "to": 2015,
+        "ticks": [
+          1960,
+          1980,
+          2000,
+          2015
+        ],
+        "panels": [
+          {
+            "title": "Area of the Aral Sea",
+            "unit": "thousand square kilometres",
+            "max": 70,
+            "lines": [
+              {
+                "name": "area",
+                "color": "bysea",
+                "points": [
+                  [
+                    1960,
+                    68
+                  ],
+                  [
+                    1970,
+                    60
+                  ],
+                  [
+                    1980,
+                    51
+                  ],
+                  [
+                    1990,
+                    36.5
+                  ],
+                  [
+                    2000,
+                    24
+                  ],
+                  [
+                    2010,
+                    13.5
+                  ],
+                  [
+                    2015,
+                    8.3
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "title": "The Aral Sea",
+    "keep": [
+      "**Irrigated cotton drained the Aral Sea.** From the 1960s its two rivers were diverted through mostly unlined canals.",
+      "**Fiber mixes at the mill**, so tracing cotton to its region takes supply chain records and isotope tests.",
+      "**Fashion's share of greenhouse gas emissions is about 2 to 8 percent**, by published estimates; the common 10 percent claim has no clear source.",
+      "**Ask three questions of an environmental figure**: who calculated it and from what data, which stages of a garment's life it includes, and what it is compared with."
+    ]
   }
 }

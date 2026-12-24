@@ -343,5 +343,45 @@
       "title": "The three camps",
       "text": "Consequentialists judge actions by their outcomes; deontologists (Kant among the best known) by whether they satisfy duties such as honesty; and virtue ethicists by what a person of good character would do. The 2020 survey allowed philosophers to accept or lean towards more than one."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "Each virtue is a mean between two vices",
+      "groups": [
+        {
+          "name": "Too little",
+          "items": [
+            "Cowardice",
+            "Stinginess",
+            "Being a bore"
+          ]
+        },
+        {
+          "name": "The mean",
+          "color": "good",
+          "items": [
+            "Courage",
+            "Generosity",
+            "Wit"
+          ]
+        },
+        {
+          "name": "Too much",
+          "items": [
+            "Rashness",
+            "Wastefulness",
+            "Playing the buffoon"
+          ]
+        }
+      ]
+    },
+    "title": "Virtue and the mean",
+    "keep": [
+      "**Virtue is built by habit, like a skill.** We become just by doing just acts, as builders learn by building.",
+      "**The mean is relative to us**, not an average: the right feeling, toward the right person, at the right time. Practical wisdom (*phronesis*) finds it.",
+      "**Eudaimonia is a life going well**, reason used well across a whole life, helped by luck in health, friends and circumstances.",
+      "**A sound argument is valid with true premises.** Validity tests form alone, so most disputes are about whether a premise is true."
+    ]
   }
 }

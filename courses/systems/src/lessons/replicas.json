@@ -253,5 +253,98 @@
       "title": "Waiting for a position",
       "text": "MySQL provides built-in SQL functions that block until a replica has replayed the binary log up to a specified coordinate (`MASTER_POS_WAIT`, and in newer releases `WAIT_FOR_EXECUTED_GTID_SET` using global transaction IDs). Before running a read query, the web server calls this function with the log coordinate returned by the user's last write, ensuring the replica's response includes that write."
     }
+  },
+  "plate": {
+    "draw": "system",
+    "options": {
+      "h": 220,
+      "label": "A primary taking every write, and read replicas that each apply its whole log",
+      "parts": [
+        {
+          "id": "app",
+          "kind": "server",
+          "label": "app",
+          "x": 50,
+          "y": 110
+        },
+        {
+          "id": "p",
+          "kind": "master",
+          "label": "primary",
+          "x": 165,
+          "y": 110
+        },
+        {
+          "id": "r1",
+          "kind": "replica",
+          "label": "replica",
+          "x": 270,
+          "y": 40
+        },
+        {
+          "id": "r2",
+          "kind": "replica",
+          "label": "replica",
+          "x": 270,
+          "y": 110
+        },
+        {
+          "id": "r3",
+          "kind": "replica",
+          "label": "replica",
+          "x": 270,
+          "y": 180
+        }
+      ],
+      "links": [
+        {
+          "from": "app",
+          "to": "p"
+        },
+        {
+          "from": "p",
+          "to": "r1"
+        },
+        {
+          "from": "p",
+          "to": "r2"
+        },
+        {
+          "from": "p",
+          "to": "r3"
+        }
+      ],
+      "names": {
+        "r1": "right",
+        "r2": "right",
+        "r3": "right"
+      },
+      "subs": {
+        "p": {
+          "text": "every write",
+          "color": "write"
+        },
+        "r1": "writes + reads",
+        "r2": "writes + reads",
+        "r3": "writes + reads"
+      },
+      "notes": [
+        {
+          "x": 215,
+          "y": 100,
+          "text": "log",
+          "quiet": true,
+          "color": "write",
+          "anchor": "middle"
+        }
+      ]
+    },
+    "title": "Read replicas",
+    "keep": [
+      "**Each replica's load is all the writes plus its share of the reads**, so replicas scale reads, not writes.",
+      "**Read your own writes** by reading from the primary briefly after a write, or by waiting for the write's log position.",
+      "**Promoting a lagging replica loses writes** the old primary had not yet sent, under asynchronous replication.",
+      "**Sharding divides the writes.** The shard key decides which queries stay on one machine."
+    ]
   }
 }

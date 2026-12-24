@@ -276,5 +276,24 @@
       "title": "The Freezer Bowl",
       "text": "Eight days after the Miami game the Chargers played the AFC championship in Cincinnati, where the air temperature was 9 degrees below zero and the wind chill, as it was then calculated, was 59 below. Coryell's passing game could do little in the wind, and the Bengals won 27 to 7. It was the coldest game in NFL history by wind chill."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "release",
+      "variant": "after",
+      "lines": [
+        {
+          "y": 5,
+          "label": "5 yards"
+        }
+      ]
+    },
+    "title": "The five-yard chuck zone",
+    "keep": [
+      "**Since 1978 a defender may touch a receiver only within five yards of the line**, the Mel Blount rule, and blockers may open their hands.",
+      "**A numbered route tree sets every receiver's route with one short call.**",
+      "**A vertical stretch puts two receivers at different depths in one safety's zone.**"
+    ]
   }
 }

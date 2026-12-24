@@ -407,5 +407,86 @@
       "title": "Why five minutes",
       "text": "Choosing a lease duration balances recovery latency against database write load. A short lease detects crashed workers quickly, but requires frequent heartbeats: 6,000 active workers renewing a lease every 10 seconds generate 600 writes per second on the job store solely for lease maintenance. A long lease reduces database load, but leaves a crashed worker's task idle until the timer expires. A 5-minute lease renewed every 60 seconds suits batch tasks that run for 20 to 30 minutes."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 200,
+      "label": "Pinned inputs for deterministic replay, and the same answer every run",
+      "rows": [
+        {
+          "x": 14,
+          "y": 34,
+          "h": 36,
+          "gap": 0,
+          "name": "pin every input",
+          "cells": [
+            {
+              "w": 98,
+              "text": "clock",
+              "color": "clock",
+              "bold": false
+            },
+            {
+              "w": 98,
+              "text": "seeds",
+              "color": "clock",
+              "bold": false
+            },
+            {
+              "w": 98,
+              "text": "sum order",
+              "color": "clock",
+              "bold": false
+            },
+            {
+              "w": 98,
+              "text": "build hash",
+              "color": "clock",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "x": 110,
+          "y": 120,
+          "h": 36,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 200,
+              "text": "the same answer",
+              "color": "answer",
+              "fill": "solid"
+            }
+          ]
+        }
+      ],
+      "arrows": [
+        {
+          "x1": 210,
+          "y1": 76,
+          "x2": 210,
+          "y2": 114
+        }
+      ],
+      "notes": [
+        {
+          "x": 210,
+          "y": 184,
+          "text": "compare builds by aggregate outcomes",
+          "quiet": true,
+          "anchor": "middle"
+        }
+      ]
+    },
+    "title": "Deterministic replay",
+    "keep": [
+      "**Deterministic replay pins every input.** A simulated clock, seeded random number generators, a fixed order for floating-point sums and builds pinned by hash.",
+      "**Compare builds by aggregate outcomes, not exact paths**; a rounding difference grows into a different trajectory after a few collisions.",
+      "**Retried batch work must be idempotent.** Write each output under the hash of its inputs, and cap retries.",
+      "**A release gate states its rules before the run**, re-runs a failure once and quarantines flaky scenarios openly."
+    ]
   }
 }

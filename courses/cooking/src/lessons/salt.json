@@ -283,5 +283,48 @@
       "title": "Why is it called kosher salt?",
       "text": "The name is short for koshering salt, not a claim that the mineral itself is specially blessed. Under Jewish dietary law, coarse salt is packed onto meat to draw out residual blood by osmosis, and big crystals cling without dissolving all at once. The huge weight gap between brands comes from how they are made: Morton rolls dense flat flakes, while Diamond Crystal's plant in St. Clair, Michigan uses an open-pan evaporation method, the Alberger process, that grows hollow, airy pyramids."
     }
+  },
+  "plate": {
+    "draw": "scale",
+    "options": {
+      "from": 0,
+      "to": 2,
+      "step": 0.5,
+      "unit": "% salt by weight",
+      "bands": [
+        {
+          "from": 0,
+          "to": 0.7,
+          "label": "flat",
+          "color": "steel"
+        },
+        {
+          "from": 0.7,
+          "to": 1.5,
+          "label": "well seasoned",
+          "color": "salt"
+        },
+        {
+          "from": 1.5,
+          "to": 2,
+          "label": "salty",
+          "color": "bad"
+        }
+      ],
+      "marks": [
+        {
+          "at": 1,
+          "label": "1 percent",
+          "note": "10 g per kg"
+        }
+      ]
+    },
+    "title": "Salt by weight",
+    "keep": [
+      "**Season soups, sauces, stews and cooking water near 1 percent salt by weight**, 10 g per kg; below 0.7 percent tastes flat, above 1.5 percent salty.",
+      "**Salt thick things early and thin things late.** Salt diffuses in slowly, and the time grows with the square of thickness: twice as thick takes four times as long.",
+      "**Salt draws water out of cut plant cells by osmosis**, wilting leaves and collapsing eggplant so it soaks up less oil.",
+      "**Weigh salt rather than spooning it**, since table and kosher salts differ twofold by volume. Only dilution fixes an oversalted dish."
+    ]
   }
 }

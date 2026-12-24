@@ -333,5 +333,205 @@
       "title": "Compaction",
       "text": "Broker background threads clean a compacted topic by scanning closed segments and discarding older records whenever a newer record with the same key exists. Publishing a tombstone record (a key with a null payload) removes the key entirely after a grace period. A consumer reading from offset 0 receives the latest value for every active key, which is enough to reconstruct a database table or in-memory cache from scratch."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 226,
+      "label": "Two partitions of a log, numbered by offset, and two consumer groups reading at their own pace",
+      "rows": [
+        {
+          "x": 40,
+          "y": 40,
+          "h": 28,
+          "gap": 0,
+          "name": "partition 0",
+          "cells": [
+            {
+              "w": 32,
+              "text": "0",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "1",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "2",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "3",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "4",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "5",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "6",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "7",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "8",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "9",
+              "color": "write",
+              "mono": true
+            }
+          ]
+        },
+        {
+          "x": 40,
+          "y": 104,
+          "h": 28,
+          "gap": 0,
+          "name": "partition 1",
+          "cells": [
+            {
+              "w": 32,
+              "text": "0",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "1",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "2",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "3",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "4",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "5",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "6",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 32,
+              "text": "7",
+              "color": "write",
+              "mono": true
+            }
+          ]
+        }
+      ],
+      "arrows": [
+        {
+          "x1": 390,
+          "y1": 54,
+          "x2": 364,
+          "y2": 54,
+          "color": "write"
+        },
+        {
+          "x1": 326,
+          "y1": 118,
+          "x2": 300,
+          "y2": 118,
+          "color": "write"
+        },
+        {
+          "x1": 248,
+          "y1": 172,
+          "x2": 248,
+          "y2": 136,
+          "color": "request"
+        },
+        {
+          "x1": 120,
+          "y1": 172,
+          "x2": 120,
+          "y2": 136,
+          "color": "busy"
+        }
+      ],
+      "notes": [
+        {
+          "x": 330,
+          "y": 123,
+          "text": "appended",
+          "quiet": true
+        },
+        {
+          "x": 248,
+          "y": 188,
+          "text": "group A at offset 6",
+          "anchor": "middle",
+          "color": "request"
+        },
+        {
+          "x": 120,
+          "y": 188,
+          "text": "group B at 2, behind",
+          "anchor": "middle",
+          "color": "busy"
+        },
+        {
+          "x": 40,
+          "y": 216,
+          "text": "each record's offset is one more than the last",
+          "quiet": true
+        }
+      ]
+    },
+    "title": "A partitioned log",
+    "keep": [
+      "**A durable log decouples writers from readers.** Each consumer reads at its own pace by offset, and a new consumer group can replay what is retained.",
+      "**Sequential disk I/O is fast.** Appends stream at hundreds of megabytes a second, where random writes manage well under 1 MB/s.",
+      "**Order holds only within a partition.** Key records by what needs ordering; one consumer in a group reads each partition, so partitions cap parallelism.",
+      "**Delivery is at least once**, resumed from the last committed offset after a rebalance, so processing must be idempotent."
+    ]
   }
 }

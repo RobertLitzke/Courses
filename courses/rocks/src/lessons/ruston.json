@@ -211,5 +211,22 @@
       "title": "Frank Herbert's Tacoma",
       "text": "Frank Herbert grew up in Tacoma and on the Kitsap Peninsula during the 1920s and 1930s, under the smelter's smokestack. He later wrote often about environments scarred by careless industry, and in the late 1950s reported on efforts to stabilise the coastal dunes near Florence, Oregon with beach grass, research that helped shape the desert ecology of *Dune*."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "slag",
+        "obsidian",
+        "vesicular-basalt",
+        "glass"
+      ]
+    },
+    "title": "Slag and its look-alikes",
+    "keep": [
+      "**Slag is smelter waste**, the lighter iron silicate that floats on copper-rich matte in the furnace, cooled to dark glass or fine crystals.",
+      "**Slag is dark, heavy, bubbly and glassy**, sometimes magnetic and often iridescent.",
+      "**Don't collect slag from near a smelter, and wash your hands after touching it.** The dust and soil around it carry lead and arsenic, a hazard above all for young children."
+    ]
   }
 }

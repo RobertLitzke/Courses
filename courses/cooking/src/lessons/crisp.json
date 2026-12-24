@@ -278,5 +278,38 @@
       "title": "Ancient monks, modern name",
       "text": "Though the word *seitan* sounds ancient, it was coined only in 1961 by Japanese macrobiotic writer George Ohsawa. The food itself is far older: Chinese Buddhist cooks were making washed wheat gluten (*miànjīn*) more than a thousand years ago for temple kitchens, and it remains a staple of Chinese and Japanese Buddhist cooking."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "join": "vs",
+      "tiles": [
+        {
+          "name": "A thin dusting",
+          "color": "crunch",
+          "lines": [
+            "dries into a brittle shell"
+          ],
+          "shape": "block",
+          "coat": 2
+        },
+        {
+          "name": "A thick coat",
+          "color": "crunch",
+          "lines": [
+            "traps moisture and steams"
+          ],
+          "shape": "block",
+          "coat": 9
+        }
+      ]
+    },
+    "title": "Crisp coatings",
+    "keep": [
+      "**Crisp is dry and glassy**: starch and protein dried rigid. A little water from the center or a sauce softens it, so serve crisp food right away.",
+      "**A thin dusting of cornstarch or potato starch** dries in seconds into a brittle shell; a thick coat traps moisture and steams.",
+      "**Cold marinades barely get into dense tofu**: cut it smaller, simmer it in seasoned broth, soak it in hot salted water, or freeze and thaw the block first.",
+      "**Re-crisp in a hot, dry oven or air fryer**, never a microwave."
+    ]
   }
 }

@@ -281,5 +281,39 @@
       "title": "Base and superstructure",
       "text": "In an 1859 preface, Marx called the economy society's \"base\" and its laws, politics and culture the \"superstructure\" rising on top. Critics accused him of reducing all ideas to money; late in life Engels pushed back in private letters, insisting that laws and beliefs interact with the economy rather than simply obeying it."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "Marx, read back: what held up?",
+      "groups": [
+        {
+          "name": "Still taken seriously",
+          "color": "argued",
+          "items": [
+            "Capitalism spreads across the globe",
+            "Repeated booms and crises",
+            "Alienated work",
+            "Economic interests shape ideas"
+          ]
+        },
+        {
+          "name": "Did not happen",
+          "color": "abandoned",
+          "items": [
+            "Wages fall to bare survival",
+            "Revolution first where industry is greatest",
+            "The state withers away"
+          ]
+        }
+      ]
+    },
+    "title": "Alienation and its forecasts",
+    "keep": [
+      "**The point is to change the world**, Marx wrote, not only to interpret it.",
+      "**Wage work alienates** workers from their product, their activity, their nature as makers and each other.",
+      "**Production shapes history**, and dominant ideas tend to favor the ruling class.",
+      "**His diagnosis outlasted his forecasts.** Real wages rose and states built in his name grew stronger."
+    ]
   }
 }

@@ -280,5 +280,43 @@
       "title": "Cheese that cannot split",
       "text": "In 1911 two Swiss cheesemakers in Thun, Walter Gerber and Fritz Stettler, tried to stop Emmental spoiling during export to hot climates. Melting the cheese with sodium citrate produced a smooth, shelf-stable block that never oiled off. Five years later, James L. Kraft patented his own emulsifying-salt method in the United States and supplied tinned processed cheese to the US Army during the First World War. Those same salts give a slice of American cheese its glossy melt on a burger."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "tiles": [
+        {
+          "name": "Paneer",
+          "color": "protein",
+          "lines": [
+            "acid and heat: holds its shape"
+          ],
+          "shape": "block"
+        },
+        {
+          "name": "Mild cheddar",
+          "color": "rich",
+          "lines": [
+            "rennet, calcium kept: melts smoothly"
+          ],
+          "shape": "block"
+        },
+        {
+          "name": "Mozzarella",
+          "color": "sweet",
+          "lines": [
+            "kneaded in hot water: melts and stretches"
+          ],
+          "shape": "disc"
+        }
+      ]
+    },
+    "title": "Cheese in the heat",
+    "keep": [
+      "**Acid and heat set a cheese that holds**: paneer loses its calcium bridges and locks into a mesh that keeps its shape in a hot pan.",
+      "**Rennet keeps most of milk's calcium**, so moist rennet cheeses soften and melt when warm.",
+      "**Melt grated cheese off the heat**, with starch or sodium citrate in the liquid, for a smooth sauce.",
+      "**Keep yogurt from splitting in a hot curry**: use full-fat yogurt, temper it off the heat, or whisk in a little flour first."
+    ]
   }
 }

@@ -172,5 +172,19 @@
       "title": "Five field goals",
       "text": "Alabama's first 15 points in the rematch came from Jeremy Shelley, who kicked five field goals, tying the record for a bowl game, and had another blocked. Its only touchdown, a run by Trent Richardson, came late in the fourth quarter."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "quarters",
+      "variant": "vertical",
+      "defense": true
+    },
+    "title": "Quarters match",
+    "keep": [
+      "**In pattern matching every defender starts in a zone** and turns to man coverage on the receiver who comes into it.",
+      "**A Quarters safety reads #2 on his side.** A deep release is his man, a short one frees him to double #1, and a block sends him into the run fit.",
+      "**Cover 6 plays Quarters to one half of the field and Cover 2 to the other**, to handle trips formations."
+    ]
   }
 }

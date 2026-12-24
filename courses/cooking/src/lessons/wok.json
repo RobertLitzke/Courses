@@ -241,5 +241,34 @@
       "title": "Why water makes an oil fire explode",
       "text": "Burning cooking oil sits above 300 °C, far past water's boiling point, and water is denser than oil. Throw water onto a flaming pan and it sinks straight to the bottom, flashes instantaneously to steam, and expands to roughly 1,600 times its liquid volume, violently blasting droplets of burning oil outward as a fireball. For the same reason many fire services now advise a lid or a fire blanket rather than a damp tea towel: water dripping from a cloth that is too wet triggers the same flare-up, and the cloth itself can catch fire."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "steps": [
+        {
+          "name": "Everything cut and mixed",
+          "color": "steel",
+          "note": "before the burner goes on"
+        },
+        {
+          "name": "Small batches",
+          "color": "hot",
+          "note": "so the burner can recover"
+        },
+        {
+          "name": "The sauce last",
+          "color": "crunch",
+          "note": "thickened with cornstarch, the final 30 seconds"
+        }
+      ]
+    },
+    "title": "A stir-fry",
+    "keep": [
+      "**A stir-fry sears only while the burner puts heat back faster than the food's water takes it**, so cook in batches small enough to recover.",
+      "**A wok's fierce center and gentler walls make zones**; on a flat stove, use a flat-bottomed carbon-steel wok or a wide skillet.",
+      "**Cut, prep and mix everything before lighting the burner**, and add a cornstarch-thickened sauce in the last 30 seconds.",
+      "**Never put water on an oil fire.** Turn off the heat and smother it with a metal lid or baking sheet until cool."
+    ]
   }
 }

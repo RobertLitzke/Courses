@@ -257,5 +257,16 @@
       "title": "Washington, last to integrate",
       "text": "Marshall gave in only under federal pressure. Washington's new stadium stood on federal land, and in 1961 Interior Secretary Stewart Udall warned that the team could not use it with an all-white roster. In 1962 Washington traded for Bobby Mitchell, who became a Hall of Fame receiver."
     }
+  },
+  "plate": {
+    "draw": "field",
+    "options": {
+      "show": "hashes"
+    },
+    "title": "Hash marks",
+    "keep": [
+      "**Hash marks bring the ball in from the sideline** before the next play, so the offense has room to go either way.",
+      "**The NFL's own rules of 1933 were written for scoring**: hash marks, passes from anywhere behind the line, and goalposts on the goal line."
+    ]
   }
 }

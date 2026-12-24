@@ -133,5 +133,31 @@
     }
   ],
   "summary": ["**Each knot wraps two warp threads.** The cut ends make the pile, and rows of weft lock the knots in place.", "**Knot density sets the resolution.** More knots per square centimetre draw smoother curves, and at 50 per cm² a 2 by 3 metre carpet takes one weaver about 300 working days.", "**Knot names do not locate a carpet.** Symmetric (Turkish) and asymmetric (Persian) knots are both found across Iran, Turkey, the Caucasus and Central Asia.", "**Most rugs were nomadic or village work.** Export demand made rug weaving an industry from the 19th century, and women and children did much of the knotting."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "cloth",
+    "options": {
+      "swatches": [
+        {
+          "kind": "knots",
+          "name": "Coarse",
+          "note": "straight lines and steps",
+          "rosette": 11
+        },
+        {
+          "kind": "knots",
+          "name": "Fine",
+          "note": "curves",
+          "rosette": 27
+        }
+      ],
+      "height": 170
+    },
+    "title": "Knotted pile",
+    "keep": [
+      "**Each knot wraps two warp threads** and is cut so both ends stand up as pile; a row or two of weft beaten down locks each row of knots.",
+      "**Knots are pixels.** Knot density, knots per square centimeter, sets how fine the design can be: about 5 to 15 for bold geometry, 50 or more for curving vines and lettering.",
+      "**Symmetric (Turkish) and asymmetric (Persian) knots name the knot, not the place**; both are tied across Iran, Turkey, the Caucasus and Central Asia."
+    ]
+  }
 }

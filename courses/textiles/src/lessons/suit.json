@@ -126,5 +126,34 @@
     }
   ],
   "summary": ["**Brummell made plain dark wool elegant.** Where court men had worn silk and embroidery, fit, clean linen and fine cloth replaced ornament.", "**Tailors can mould fulled wool.** Heat and steam let them shape fulled broadcloth to the body.", "**Skill replaced display.** A plain coat showed its quality only to those who knew, the shift Flügel named the Great Male Renunciation.", "**The lounge suit became the business suit.** Sold in ready-made sizes, it spread to clerks and workers."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "cloth",
+    "options": {
+      "swatches": [
+        {
+          "kind": "satin",
+          "name": "Court silk",
+          "note": "cut and padded to shape",
+          "warp": "#d98aa0",
+          "weft": "#c9a13a",
+          "threads": 14
+        },
+        {
+          "kind": "felt",
+          "name": "Fulled broadcloth",
+          "note": "pressed to shape",
+          "color": "#26305e"
+        }
+      ],
+      "height": 150
+    },
+    "title": "Silk to wool",
+    "keep": [
+      "**Fulled broadcloth can be cut without fraying**, its fibers matted into a dense surface.",
+      "**A tailor molds wool with heat and steam**, stretching it over the chest and shrinking it at the waist, so flat cloth takes the body's shape; silk must be shaped by cutting and padding.",
+      "**Quiet fit became the status**: a plain coat that shows its quality only to those who know what to look for.",
+      "**The lounge suit**, coat, waistcoat and trousers of matching cloth, is the ancestor of the business suit."
+    ]
+  }
 }

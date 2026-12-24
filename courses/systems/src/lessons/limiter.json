@@ -357,5 +357,105 @@
       "title": "Launching a limiter in the dark",
       "text": "When you deploy a new rate limiter, its initial thresholds are estimates until you test them against production traffic. Running the limiter in dark mode, where it logs requests that exceed the threshold without actually rejecting them, shows which legitimate customers would be affected and lets you tune the limits from real traffic data before returning a single HTTP 429 response."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 210,
+      "label": "Four ways to count requests for a rate limit, and what each keeps",
+      "rows": [
+        {
+          "x": 14,
+          "y": 30,
+          "h": 36,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 130,
+              "text": "fixed window",
+              "color": "busy",
+              "bold": false
+            },
+            {
+              "w": 262,
+              "text": "one counter; twice the limit at a boundary",
+              "color": "soft",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "x": 14,
+          "y": 72,
+          "h": 36,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 130,
+              "text": "sliding log",
+              "color": "busy",
+              "bold": false
+            },
+            {
+              "w": 262,
+              "text": "a timestamp a request; exact, kilobytes",
+              "color": "soft",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "x": 14,
+          "y": 114,
+          "h": 36,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 130,
+              "text": "sliding counter",
+              "color": "busy",
+              "bold": false
+            },
+            {
+              "w": 262,
+              "text": "two counters; close enough",
+              "color": "soft",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "x": 14,
+          "y": 156,
+          "h": 36,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 130,
+              "text": "token bucket",
+              "color": "busy",
+              "fill": "solid"
+            },
+            {
+              "w": 262,
+              "text": "two numbers; a rate plus a burst",
+              "color": "soft",
+              "bold": false
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Rate limits",
+    "keep": [
+      "**A token bucket passes at most b + rT requests in any span T.** A sustained rate r plus a burst b, from two numbers a key, refilled lazily.",
+      "**Spend a shared token in one atomic step.** Read, decide and write inside a single Redis Lua script, so two gateways cannot spend it twice.",
+      "**Choose fail open or fail closed.** Fail open for flood protection, closed for login limits, and always put a short timeout on the store.",
+      "**Per-key limits cannot save an overloaded fleet.** Concurrency limits catch slow requests, and shedding by priority protects critical work."
+    ]
   }
 }

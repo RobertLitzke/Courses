@@ -157,5 +157,23 @@
       "title": "A Super Bowl at home",
       "text": "No team had played a Super Bowl in its home stadium before 2018. The Tampa Bay Buccaneers became the first in Super Bowl LV, in February 2021, and the Los Angeles Rams did it the next year; both won."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "minneapolis",
+      "view": [
+        -24,
+        24,
+        -10,
+        34
+      ]
+    },
+    "title": "The Minneapolis Miracle",
+    "keep": [
+      "**With seconds left and the offense out of timeouts, keep the receiver in front and tackle him in bounds.**",
+      "**The safety's dive missed Stefon Diggs** and knocked over his own cornerback, and Diggs ran the rest of the way.",
+      "**It was the first NFL playoff game won on a touchdown on the last play of regulation.**"
+    ]
   }
 }

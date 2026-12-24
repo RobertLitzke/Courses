@@ -243,5 +243,37 @@
       "title": "The poker",
       "text": "In October 1946 Karl Popper gave a talk at Cambridge with Wittgenstein in attendance. According to Popper, Wittgenstein waved a fireplace poker and demanded an example of a moral rule, prompting Popper to answer, \"Not to threaten visiting lecturers with pokers\", after which Wittgenstein stormed out. Other witnesses remembered the exchange very differently, and the conflicting accounts inspired a 2001 book, *Wittgenstein's Poker*."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "A word has meaning only if using it correctly differs from seeming to."
+        },
+        {
+          "text": "For a word defined by a private sensation, only the speaker's impression can check it."
+        },
+        {
+          "text": "So there is no difference between being right and seeming right."
+        },
+        {
+          "text": "So there cannot be a purely private language.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "Memory can be the standard.",
+          "kind": "objection",
+          "against": 2
+        }
+      ]
+    },
+    "title": "The private language argument",
+    "keep": [
+      "**Meaning is use within language games.** Words are tools with varied jobs.",
+      "**A category like games holds together by family resemblance**, overlapping likenesses rather than one shared definition.",
+      "**A private language breaks down** with no public standard for correct use.",
+      "**Sensation words rely on public context.** In the beetle in the box, whatever sits in each box drops out."
+    ]
   }
 }

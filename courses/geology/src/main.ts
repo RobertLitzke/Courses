@@ -10,6 +10,7 @@ import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import { makeBanner } from './banner';
 import { GLOBE_PREVIEW } from './figures/globe-preview';
 import globePreview from './previews/globe.json';
@@ -58,6 +59,7 @@ defineCourse({
   catalog: { href: '../' },
   offline: { noun: 'photos and maps' },
   encyclopedia: { data: encyclopedia, course: 'geology' },
+  fieldGuide: { plates: PLATES },
   text: {
     files: courseFiles(import.meta.glob('/src/lessons/*.json', { eager: true, import: 'default' })),
     code: () => import('virtual:didactics/code-text').then((m) => m.default),

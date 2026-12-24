@@ -254,5 +254,365 @@
       "title": "From web caches to Akamai",
       "text": "Karger's group designed consistent hashing to distribute web pages across proxy caches so that a popular page would not overload any single machine. Two of the paper's co-authors, Tom Leighton and Danny Lewin, founded Akamai in 1998 using this research, building the first large content delivery network (Lesson 19)."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 250,
+      "label": "Twelve keys: which server each goes to, before and after an eleventh server joins",
+      "rows": [
+        {
+          "x": 20,
+          "y": 30,
+          "h": 28,
+          "name": "hash mod 10",
+          "cells": [
+            {
+              "w": 31,
+              "text": "7",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "2",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "5",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "8",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "3",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "9",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "1",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "6",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "4",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "0",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "2",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "7",
+              "color": "cache",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "x": 20,
+          "y": 80,
+          "h": 28,
+          "name": "hash mod 11: 11 of 12 keys move",
+          "cells": [
+            {
+              "w": 31,
+              "text": "6",
+              "color": "write",
+              "fill": "solid",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "9",
+              "color": "write",
+              "fill": "solid",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "5",
+              "color": "cache",
+              "fill": "pale",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "0",
+              "color": "write",
+              "fill": "solid",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "8",
+              "color": "write",
+              "fill": "solid",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "7",
+              "color": "write",
+              "fill": "solid",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "5",
+              "color": "cache",
+              "fill": "pale",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "3",
+              "color": "write",
+              "fill": "solid",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "6",
+              "color": "write",
+              "fill": "solid",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "6",
+              "color": "write",
+              "fill": "solid",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "1",
+              "color": "write",
+              "fill": "solid",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "0",
+              "color": "write",
+              "fill": "solid",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "x": 20,
+          "y": 150,
+          "h": 28,
+          "name": "ring, ten servers",
+          "cells": [
+            {
+              "w": 31,
+              "text": "C",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "H",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "A",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "J",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "F",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "D",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "G",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "B",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "I",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "E",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "C",
+              "color": "cache",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "G",
+              "color": "cache",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "x": 20,
+          "y": 200,
+          "h": 28,
+          "name": "ring, server K joins: only its arc moves",
+          "cells": [
+            {
+              "w": 31,
+              "text": "C",
+              "color": "cache",
+              "fill": "pale",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "H",
+              "color": "cache",
+              "fill": "pale",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "A",
+              "color": "cache",
+              "fill": "pale",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "K",
+              "color": "write",
+              "fill": "solid",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "F",
+              "color": "cache",
+              "fill": "pale",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "D",
+              "color": "cache",
+              "fill": "pale",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "G",
+              "color": "cache",
+              "fill": "pale",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "B",
+              "color": "cache",
+              "fill": "pale",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "I",
+              "color": "cache",
+              "fill": "pale",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "E",
+              "color": "cache",
+              "fill": "pale",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "C",
+              "color": "cache",
+              "fill": "pale",
+              "bold": false
+            },
+            {
+              "w": 31,
+              "text": "G",
+              "color": "cache",
+              "fill": "pale",
+              "bold": false
+            }
+          ]
+        }
+      ]
+    },
+    "title": "A cache and its hash ring",
+    "keep": [
+      "**Database load = (1 − hit rate) × read rate.** Raising the hit rate from 90% to 99% cuts it to a tenth, so a database sized for misses fails when the cache does.",
+      "**Delete the cache entry on a write, never update it**, and set a TTL as a fallback.",
+      "**With cache-aside, the application fills the cache after a miss**; memcached servers know nothing of each other and the client hashes each key to pick one.",
+      "**Adding the nth server to a ring moves about 1/n of the keys**; hash modulo n moves almost all of them."
+    ]
   }
 }

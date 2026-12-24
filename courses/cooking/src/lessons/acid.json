@@ -298,5 +298,47 @@
       "title": "The berry that flips sour to sweet",
       "text": "The West African miracle fruit (Synsepalum dulcificum) contains a protein called miraculin that tastes neutral on its own. It latches onto human sweet taste receptors without switching them on, until acid arrives. Low pH changes the protein's shape so it activates those sweet receptors directly, making a bite of raw lemon taste like sweet lemonade for an hour or more."
     }
+  },
+  "plate": {
+    "draw": "scale",
+    "options": {
+      "from": 1,
+      "to": 9,
+      "step": 1,
+      "unit": "pH",
+      "bands": [
+        {
+          "from": 4,
+          "to": 7,
+          "label": "most foods",
+          "color": "sour"
+        }
+      ],
+      "foods": [
+        "lemon juice",
+        "tomato",
+        "milk",
+        "baking soda in water"
+      ],
+      "foodLevels": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "foodLabels": [
+        "lemon juice",
+        "tomato",
+        "milk",
+        "baking soda"
+      ]
+    },
+    "title": "The pH scale",
+    "keep": [
+      "**Each step down the pH scale is ten times more acid**: lemon juice near pH 2 is about 100 times more acidic than tomato near pH 4. Most foods fall between 4 and 7.",
+      "**Acid brightens a heavy dish.** It balances sweetness and cuts richness; add citrus late, since its aroma fades with heat.",
+      "**Acid added early keeps vegetables and pulses firm**, because it slows the breakdown of pectin.",
+      "**A quick pickle** is vinegar, water, sugar and salt over raw vegetables, ready in about half an hour and still crisp."
+    ]
   }
 }

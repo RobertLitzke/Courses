@@ -206,5 +206,18 @@
       "title": "A stonemason's park",
       "text": "Robert Ritchie cleared the soil off the limestone ledge on his property and opened it to visitors in 1924, when early motorists were touring the roads around the spa town. Guests walked among the exposed rings and visited a small museum; a nonprofit group later operated the site for education until it closed in 2006."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "stromatolite"
+    },
+    "title": "Stromatolites",
+    "keep": [
+      "**Stromatolites are domes built by microbial mats**, mainly cyanobacteria, that trap fine mud and grow upward toward sunlight.",
+      "**Look for thin wavy layers that arch over each dome**, a millimeter or so apart, unlike flat sedimentary beds; planed flat by ice, the domes show as rings.",
+      "**The host rock is limestone or dolostone**: steel scratches it, and scraped powder fizzes at once on limestone but slowly on dolostone.",
+      "**Look-alikes each fail a check.** Agate resists steel and never fizzes, concretions grow outward in spheres, and travertine is porous."
+    ]
   }
 }

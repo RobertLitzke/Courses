@@ -226,5 +226,23 @@
       "title": "Why dolomite holds on",
       "text": "In calcite every carbonate group sits between calcium atoms. In dolomite, layers of calcium alternate with layers of smaller magnesium atoms, packing the crystal tighter so cold acid breaks it down far more slowly; warming the vinegar or grinding a finer powder speeds up the bubbles. Geologists also debate the \"dolomite problem\": why dolostone is vast in ancient rock beds yet rarely precipitates directly in modern oceans despite abundant dissolved magnesium."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "limestone",
+        "dolostone",
+        "chalk",
+        "fluorite"
+      ]
+    },
+    "title": "Limestone, dolostone and fluorite",
+    "keep": [
+      "**Calcite fizzes at once in vinegar**, best on scraped powder, while dolomite fizzes slowly even as powder and quartz never fizzes.",
+      "**Most limestone is made by living things**, from shells in fossil limestone and coquina to plankton in chalk and microbial mats in stromatolites; travertine forms at springs.",
+      "**Fluorite is scratched by steel and does not fizz**; it grows as cubes of purple, green, yellow or blue.",
+      "**Never look into an ultraviolet flashlight**, or shine it near anyone's eyes."
+    ]
   }
 }

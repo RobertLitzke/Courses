@@ -178,5 +178,18 @@
     }
   ],
   "summary": ["**Rayon is regenerated cellulose.** From the 1880s cellulose was dissolved and spun into filaments, and viscose rayon from wood pulp followed.", "**Nylon was a polymer built from scratch.** Fibres are long chains of repeating units, and Carothers's group at DuPont made nylon in 1935, with stockings on sale from 15 May 1940.", "**Synthetics are about two thirds of fibre today.** They passed cotton in the 1990s, and polyester alone is more than half of all fibre made.", "**Synthetics are strong, cheap and quick-drying.** They also feel clammy, come from fossil fuels, shed tiny fibres in the wash and are hard to recycle in blends."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "polymers"
+    },
+    "title": "Three ways to make a fiber",
+    "keep": [
+      "**A polymer is a very long molecule of repeating units**, and a fiber is a bundle of such chains lying side by side; the better they line up, the stronger it is.",
+      "**Rayon is regenerated cellulose**: wood pulp dissolved and pushed through a spinneret, so its molecules are natural but its shape is made.",
+      "**Nylon and polyester are synthetic**, built from small molecules; nylon is a polyamide whose two building blocks alternate.",
+      "**Polyester holds about 0.4 percent of its weight in moisture**, against about 8 for cotton and 15 for wool, so it feels clammy."
+    ]
+  }
 }

@@ -259,5 +259,150 @@
       "title": "Gossip",
       "text": "Ringpop's membership protocol was based on SWIM (Abhinandan Das, Indranil Gupta and Ashish Motivala, 2002). Each server periodically pings a randomly chosen peer, asks a few other peers to probe the target if the ping times out, and piggybacks cluster membership changes onto its ping messages. News of a server joining or failing reaches the entire cluster in a few rounds without requiring a central coordinator."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 250,
+      "label": "A search circle over a grid of cells: every cell it touches is searched",
+      "rows": [
+        {
+          "x": 110,
+          "y": 20,
+          "h": 50,
+          "name": "",
+          "cells": [
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "pale"
+            }
+          ]
+        },
+        {
+          "x": 110,
+          "y": 70,
+          "h": 50,
+          "name": "",
+          "cells": [
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "solid"
+            },
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "solid"
+            },
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "pale"
+            }
+          ]
+        },
+        {
+          "x": 110,
+          "y": 120,
+          "h": 50,
+          "name": "",
+          "cells": [
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "solid"
+            },
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "solid"
+            },
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "pale"
+            }
+          ]
+        },
+        {
+          "x": 110,
+          "y": 170,
+          "h": 50,
+          "name": "",
+          "cells": [
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 50,
+              "color": "data",
+              "fill": "pale"
+            }
+          ]
+        }
+      ],
+      "rings": [
+        {
+          "x": 210,
+          "y": 120,
+          "r": 36,
+          "color": "request",
+          "dot": true
+        }
+      ],
+      "notes": [
+        {
+          "x": 210,
+          "y": 240,
+          "text": "search every cell the circle touches",
+          "anchor": "middle"
+        }
+      ]
+    },
+    "title": "Cells for nearby search",
+    "keep": [
+      "**Keep live positions in memory and log a copy.** Updates from a million drivers every 4 seconds expire within seconds.",
+      "**Cells turn two coordinates into one key.** Geohash interleaves longitude and latitude bits, so a cell's points share a prefix.",
+      "**Search every cell within the radius**, since a neighbor can sit across a cell boundary.",
+      "**S2 numbers cells along a Hilbert curve**, so a few cells cover a region as range scans; shard by cell and split busy city cells finer."
+    ]
   }
 }

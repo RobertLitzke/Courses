@@ -192,5 +192,23 @@
       "title": "A statue in the airport",
       "text": "A life-size statue of Harris making the catch stands in Pittsburgh International Airport. Harris died on December 20, 2022, three days before the play's fiftieth anniversary and four days before the Steelers retired his number 32."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "immaculate",
+      "view": [
+        -22,
+        22,
+        -12,
+        30
+      ]
+    },
+    "title": "The Immaculate Reception",
+    "keep": [
+      "**Under the double-touch rule of 1972, a second offensive player could catch a pass only if a defender had touched it in between.**",
+      "**The NFL dropped the double-touch rule in 1978**, so the same catch would be legal today whoever touched the ball.",
+      "**There was no replay**, and the films have not settled who touched the ball."
+    ]
   }
 }

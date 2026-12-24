@@ -208,5 +208,42 @@
       "title": "Halfback and flanker",
       "text": "A flanker is a back who lines up outside, a yard off the line of scrimmage, rather than in the backfield. Because he is still a back, he can go in motion before the snap, and a team with a back who can play both spots can change formation without changing personnel."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "unit": "yards",
+      "items": [
+        {
+          "label": "Clarke Hinkle, Packers, 1932 to 1941",
+          "value": 3860,
+          "color": "steel"
+        },
+        {
+          "label": "Steve Van Buren, 1944 to 1951",
+          "value": 5860,
+          "color": "offense",
+          "bold": true
+        },
+        {
+          "label": "Joe Perry, 1950 to 1963 in the NFL",
+          "value": 8378,
+          "color": "offense",
+          "bold": true
+        },
+        {
+          "label": "Jim Brown, 1957 to 1965",
+          "value": 12312,
+          "color": "steel"
+        }
+      ],
+      "note": "NFL games only; Perry's total with his AAFC seasons is 9,723. Source: Pro Football Reference",
+      "chart": "scale"
+    },
+    "title": "The career rushing record",
+    "keep": [
+      "**All-purpose yards are the total of rushing, receiving and return yards.**",
+      "**A back who moves between halfback and flanker** makes the defense find him before each snap to know whether he will run or catch."
+    ]
   }
 }

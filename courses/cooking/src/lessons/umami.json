@@ -213,5 +213,36 @@
       "title": "Rome's umami obsession",
       "text": "Two thousand years before Ikeda isolated glutamate from kelp, Roman cooks relied on garum, a fermented fish sauce rich in both free glutamate and inosinate. Made by packing small fish and salt into stone vats and letting the fish's own enzymes break proteins down in the sun, it was poured over everything from lentils to roast vegetables. Pliny the Elder wrote that almost no liquid except perfume fetched a higher price, and industrial garum factories still stand at Pompeii and along the coast of southern Spain."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "join": "+",
+      "tiles": [
+        {
+          "name": "Kombu",
+          "color": "umami",
+          "lines": [
+            "glutamate"
+          ],
+          "shape": "leaf"
+        },
+        {
+          "name": "Dried shiitake",
+          "color": "umami",
+          "lines": [
+            "guanylate, a nucleotide"
+          ],
+          "shape": "disc"
+        }
+      ]
+    },
+    "title": "Glutamate and its partner",
+    "keep": [
+      "**Umami is the taste of free glutamate**, which builds as foods ripen, age, ferment or dry: tomatoes, parmesan, soy sauce, miso, kombu.",
+      "**Pair glutamate with a nucleotide** such as the guanylate in dried shiitake to multiply the savory taste; more glutamate alone gives smaller and smaller gains.",
+      "**A spoon of miso or soy sauce fixes a thin savory dish**, until its salt sets the limit.",
+      "**MSG is the same glutamate as in a tomato**; controlled trials find no consistent reaction to it at the amounts used in food."
+    ]
   }
 }

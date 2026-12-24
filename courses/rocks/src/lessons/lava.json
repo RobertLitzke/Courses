@@ -222,5 +222,23 @@
       "title": "Carving the statues of Easter Island",
       "text": "Nearly all of Rapa Nui's *moai* statues were carved from compacted volcanic tuff at a single crater quarry, Rano Raraku. Sculptors chipped out the soft ash rock using hand picks of tough, fine-grained basalt (the same toughness that made dolerite pounders work at Aswan), then crowned selected statues with heavy red scoria topknots hauled from a separate quarry."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "basalt",
+        "andesite",
+        "pumice",
+        "obsidian"
+      ]
+    },
+    "title": "Lavas and their froth",
+    "keep": [
+      "**Fine-grained lavas go from dark to pale**, basalt to gray andesite and dacite to pale rhyolite, and an honest pair such as \"andesite or dacite\" is good field practice.",
+      "**Pumice floats and scoria sinks.** Viscous pale magma traps enough sealed bubbles to float; runny basalt lets gas escape and freezes into scoria.",
+      "**Filled gas holes are amygdules**, tuff is volcanic ash compacted into rock, and obsidian is lava cooled too fast for any crystals.",
+      "**A weak tug on a magnet** usually flags basalt with magnetite in it."
+    ]
   }
 }

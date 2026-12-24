@@ -411,5 +411,29 @@
       "title": "The PhilPapers Survey",
       "text": "Conducted by David Bourget and David Chalmers in 2009 and again in 2020. The 2020 survey polled faculty in major philosophy departments (mostly in the United States, Britain, Canada, and Australia), drawing 1,785 responses on 100 questions. The percentages shown later in this course report the share who \"accept or lean towards\" each view."
     }
+  },
+  "plate": {
+    "draw": "fork",
+    "options": {
+      "ask": "Is it good because God commands it, or does God command it because it is good?",
+      "horns": [
+        {
+          "if": "Good because God commands it",
+          "so": "Morality is arbitrary",
+          "color": "objection"
+        },
+        {
+          "if": "Commanded because it is good",
+          "so": "A standard stands beyond God",
+          "color": "claim"
+        }
+      ]
+    },
+    "title": "The Euthyphro dilemma",
+    "keep": [
+      "**The Socratic method tests a definition against cases.** Ask for a general rule, look for a counterexample or a contradiction, and revise.",
+      "**A hidden premise is where an argument can break.** Euthyphro assumed the gods agree; exposing that assumption undid his definition.",
+      "**The Euthyphro dilemma has a cost on each horn.** If God's command makes acts right, morality is arbitrary; if God commands them because they are right, the standard lies outside God."
+    ]
   }
 }

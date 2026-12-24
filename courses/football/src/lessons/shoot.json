@@ -180,5 +180,17 @@
       "title": "Chuck and duck",
       "text": "The phrase is most often credited to Buddy Ryan, who had built the 46 in Chicago and became Houston's defensive coordinator in 1993, and who criticized the offense on his own team openly. In the last game of that season he threw a punch at the Oilers' offensive coordinator, Kevin Gilbride, on the sideline."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "choice-route",
+      "variant": "man"
+    },
+    "title": "The option route",
+    "keep": [
+      "**On an option route the receiver breaks away from a man defender's leverage or sits in a zone's hole**, and the quarterback reads the same.",
+      "**The run and shoot spread four receivers who chose their routes after the snap.** It struggled near the goal line and on short yardage."
+    ]
   }
 }

@@ -180,5 +180,18 @@
       "title": "The man on the field",
       "text": "With the Colts near the Giants' goal line in overtime, a cable came loose and NBC's national picture went dead. A man ran onto the field, the game stopped while police chased him, and by the time play resumed the picture was back. Stories have long said he was an NBC employee sent out to stall; the network never confirmed it."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "two-minute",
+      "variant": "bail"
+    },
+    "title": "The timed route",
+    "keep": [
+      "**On a timed route the ball is thrown before the receiver makes his cut.**",
+      "**Sudden-death overtime keeps playing until someone scores.**",
+      "**Pooled television money, shared equally**, lets small-market teams compete."
+    ]
   }
 }

@@ -271,5 +271,60 @@
       "title": "Corn cooked with lime",
       "text": "Tortilla masa is made by simmering dried corn kernels with slaked lime (calcium hydroxide), a technique called nixtamalisation practised in Mesoamerica for over 3,000 years. The alkaline bath strips the tough outer hulls, turns the ground grain into cohesive dough that holds together as a tortilla (ordinary cornmeal simply crumbles), and unlocks bound niacin (vitamin B3) that the human body cannot otherwise absorb. When corn spread to Europe and the American South without nixtamalisation, diets heavy in plain cornmeal triggered widespread pellagra. In the 1910s and 1920s, physician Joseph Goldberger proved pellagra was a nutritional deficiency rather than an infection, and biochemists pinpointed niacin as the missing vitamin in 1937."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "cols": 3,
+      "tiles": [
+        {
+          "name": "Ancho",
+          "color": "#6a2a1f",
+          "lines": [
+            "mild, sweet, raisiny"
+          ],
+          "shape": "pod"
+        },
+        {
+          "name": "Guajillo",
+          "color": "#a3261f",
+          "lines": [
+            "bright red, tangy"
+          ],
+          "shape": "pod"
+        },
+        {
+          "name": "Pasilla",
+          "color": "#2e2420",
+          "lines": [
+            "near black, earthy"
+          ],
+          "shape": "pod"
+        },
+        {
+          "name": "Chipotle",
+          "color": "#7a4a2e",
+          "lines": [
+            "jalapeño dried over smoke"
+          ],
+          "shape": "pod"
+        },
+        {
+          "name": "Árbol",
+          "color": "#c0301e",
+          "lines": [
+            "brisk, clean heat"
+          ],
+          "shape": "pod"
+        }
+      ]
+    },
+    "title": "Dried chilies",
+    "keep": [
+      "**A dried chili is its own ingredient**, ripened and sometimes smoked, chosen for fruitiness and color as much as heat.",
+      "**Toast dried chilies briefly, until fragrant and pliable**; once the skin smokes and blackens, the sauce turns bitter.",
+      "**Soak, blend and sieve, then fry the purée in hot fat** until it darkens, before thinning and seasoning.",
+      "**Raw salsas stay crisp and bright**; charring the same ingredients on a dry pan adds sweetness and smoky depth."
+    ]
   }
 }

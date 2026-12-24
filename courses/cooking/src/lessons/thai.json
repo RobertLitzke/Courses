@@ -278,5 +278,52 @@
       "title": "How sugar tames lime without neutralising it",
       "text": "Stirring sugar into lime juice barely budges its pH, meaning the dressing is just as chemically acidic as before. What changes happens in your brain: sensory scientists call it mixture suppression. When sweet and sour signals arrive together, each dials down the perceived intensity of the other, letting Thai cooks pack bold layers of flavour into a spoonful without any single note shouting over the rest."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "tiles": [
+        {
+          "name": "Sour",
+          "color": "sour",
+          "lines": [
+            "lime: bright, off the heat",
+            "tamarind: fruity, simmers"
+          ],
+          "shape": "drop"
+        },
+        {
+          "name": "Sweet",
+          "color": "sweet",
+          "lines": [
+            "palm sugar: soft, caramel"
+          ],
+          "shape": "disc"
+        },
+        {
+          "name": "Salty",
+          "color": "salt",
+          "lines": [
+            "fish sauce or light soy sauce"
+          ],
+          "shape": "drop"
+        },
+        {
+          "name": "Hot",
+          "color": "chilli",
+          "lines": [
+            "fresh and dried chilies"
+          ],
+          "shape": "pod"
+        }
+      ]
+    },
+    "title": "Four tastes in balance",
+    "keep": [
+      "**A Thai dish balances sour, sweet, salty and hot**, each source picked for its aroma and how it takes heat: lime is bright and fragile, tamarind fruity and heat-proof.",
+      "**Mixed tastes temper one another**: a touch of sugar rounds off sourness, and all four in proportion read as one flavor.",
+      "**A shared meal balances across the table**, so a sharp salad and a rich coconut curry play off plain rice.",
+      "**Simmer woody aromatics early and season last, off the heat**, against the dish's order of tastes."
+    ]
   }
 }

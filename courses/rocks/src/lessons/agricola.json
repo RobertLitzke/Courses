@@ -201,5 +201,23 @@
     "Joachimsthal's silver coins, thalers, gave English the word dollar, and the miners' names for troublesome ores gave chemistry cobalt and nickel.",
     "The miners' lung disease of the Ore Mountains was lung cancer caused by radon from the uranium in the rock."
   ],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "galena",
+        "chalcopyrite",
+        "fluorite",
+        "quartz"
+      ]
+    },
+    "title": "Ores of a Renaissance vein",
+    "keep": [
+      "**Renaissance mines were drained by tunnels** driven from the valley, and by water-driven pumps where tunnels could not reach.",
+      "**Ore was sorted by hand**, crushed by water-driven stamps, washed on sloping tables to separate the heavy ore, and smelted with charcoal.",
+      "**Cobalt and nickel keep miners' names** for ores that gave no silver or copper: the kobold, a mine goblin, and Old Nick, the devil.",
+      "**Radon from uranium-bearing rock** caused the miners' lung disease, a lung cancer."
+    ]
+  }
 }

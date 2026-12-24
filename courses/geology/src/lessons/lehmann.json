@@ -236,5 +236,36 @@
       "title": "The Bowie Medal",
       "text": "When the American Geophysical Union awarded Lehmann its highest honour, the William Bowie Medal, in 1971, Francis Birch said in the citation that the boundary of the inner core had been discovered \"through a scrutiny of seismic records with a thoroughness that no black box could match.\""
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "ground": "dusk",
+      "h": 280,
+      "items": [
+        {"k": "circle", "c": [210, 150], "r": 126, "fill": "#b08a6a"},
+        {"k": "circle", "c": [210, 150], "r": 68.8, "fill": "#c4462f"},
+        {"k": "circle", "c": [210, 150], "r": 24.1, "fill": "#f0c25a"},
+        {"k": "line", "pts": [[332.3, 180.5], [331.1, 184.7], [329.8, 188.9], [328.4, 193.1], [326.8, 197.2], [325.1, 201.2], [323.2, 205.2], [321.3, 209.2], [319.1, 213.0], [316.9, 216.8], [314.5, 220.5], [311.9, 224.1], [309.3, 227.6], [306.5, 231.0], [303.6, 234.3], [300.6, 237.5], [297.5, 240.6], [294.3, 243.6], [291.0, 246.5], [287.6, 249.3]], "stroke": "#1a1a2a", "w": 6},
+        {"k": "line", "pts": [[87.7, 180.5], [88.9, 184.7], [90.2, 188.9], [91.6, 193.1], [93.2, 197.2], [94.9, 201.2], [96.8, 205.2], [98.7, 209.2], [100.9, 213.0], [103.1, 216.8], [105.5, 220.5], [108.1, 224.1], [110.7, 227.6], [113.5, 231.0], [116.4, 234.3], [119.4, 237.5], [122.5, 240.6], [125.7, 243.6], [129.0, 246.5], [132.4, 249.3]], "stroke": "#1a1a2a", "w": 6},
+        {"k": "circle", "c": [210, 24], "r": 5, "fill": "cream", "raw": true},
+        {"k": "path", "d": "M210,24 Q308.8243603829854,100 334.1,171.9", "fill": "none", "stroke": "#fbeedb", "w": 1.2},
+        {"k": "path", "d": "M210,24 Q171.87191963584993,125.87191963584995 181.87191963584993,154 Q165.87191963584993,198.8243603829854 100.9,213.0", "fill": "none", "stroke": "#f0c25a", "w": 1.6, "dash": "4 3"},
+        {"k": "text", "at": [8, 22], "text": "quake", "as": "name"},
+        {"k": "line", "pts": [[44, 20], [202, 24]], "stroke": "cream", "w": 0.8},
+        {"k": "tag", "at": [314.5, 220.5], "to": [372, 262], "name": "shadow zone", "anchor": "middle", "subs": ["104° to 143°"]},
+        {"k": "tag", "at": [100.9, 213.0], "to": [40, 258], "name": "faint wave", "anchor": "middle", "subs": ["bent by the inner core"]},
+        {"k": "tag", "at": [222.1, 159.7], "to": [414, 186], "name": "inner core", "anchor": "end", "subs": ["solid, from 5,150 km"]},
+        {"k": "tag", "at": [265.1, 129.4], "to": [414, 56], "name": "outer core", "anchor": "end", "subs": ["liquid iron"]}
+      ],
+      "label": "The Earth cut through: a wave from a quake at the top bends off the solid inner core into the shadow zone where direct waves do not arrive."
+    },
+    "title": "The inner core",
+    "keep": [
+      "**Faint waves inside the shadow zone reveal the inner core**, bent outward by its faster rock.",
+      "**The inner core begins 5,150 km down.** It is solid iron and nickel, 1,220 km in radius.",
+      "**Pressure keeps the center solid** though it is over 5,000 °C: below 5,150 km the iron is cooler than its melting point and freezes.",
+      "**The inner core grows as the outer core freezes onto it**, which helps stir the liquid iron that makes the magnetic field."
+    ]
   }
 }

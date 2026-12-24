@@ -185,5 +185,23 @@
       "title": "Four years later",
       "text": "In Super Bowl XLVI, in February 2012, Manning led a late drive against Brady's Patriots again, opened by a 38-yard sideline catch by Mario Manningham, and the Giants won 21 to 17."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "helmet",
+      "view": [
+        -22,
+        22,
+        -12,
+        32
+      ]
+    },
+    "title": "The Helmet Catch",
+    "keep": [
+      "**On third and 5 with 1:15 left, Eli Manning escaped linemen holding his jersey** and threw deep down the middle.",
+      "**David Tyree pinned the ball to his helmet against Rodney Harrison** for 32 yards.",
+      "**The Giants won Super Bowl XLII 17 to 14**, ending New England's unbeaten season."
+    ]
   }
 }

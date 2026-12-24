@@ -163,5 +163,17 @@
       "title": "The Dutchman's last title",
       "text": "Van Brocklin, called the Dutchman, was traded to the Philadelphia Eagles in 1958. In his last season as a player he led them to the 1960 NFL title, a 17 to 13 win over Lombardi's Packers, the only playoff loss of Lombardi's career. A few weeks later he became the first coach of the Minnesota Vikings."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "rams-stretch",
+      "variant": "sinks"
+    },
+    "title": "The high-low read",
+    "keep": [
+      "**A high-low read sends two receivers at one defender** and throws to whichever one he leaves.",
+      "**A flanker lines up outside**, and with Hirsch there the Rams effectively had three ends and only two backs behind the quarterback."
+    ]
   }
 }

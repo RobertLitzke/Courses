@@ -364,5 +364,40 @@
       "title": "Splitting in two",
       "text": "Parfit also drew on real split-brain surgery (cutting the nerve bridge between brain hemispheres) to imagine transplanting each half of your brain into a separate empty body. Both survivors carry your memories and personality equally, yet cannot both *be* the single person you are, supporting his claim that what matters in survival is mental continuity rather than strict one-to-one identity."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "The officer remembers the boy, so on Locke's theory he is the boy."
+        },
+        {
+          "text": "The general remembers the officer, so he is the officer."
+        },
+        {
+          "text": "So the general is the boy."
+        },
+        {
+          "text": "But the general remembers nothing of the boy, so he is not the boy."
+        },
+        {
+          "text": "So Locke's simple memory theory contradicts itself.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "Count overlapping chains of memory, not direct memory.",
+          "kind": "objection",
+          "against": 4
+        }
+      ]
+    },
+    "title": "Memory and personal identity",
+    "keep": [
+      "**Locke tied a person to memory.** A person reaches as far back as consciousness extends, which puts the prince inside the cobbler's body.",
+      "**Simple memory fails transitivity**, as Reid's brave officer shows.",
+      "**Psychological continuity repairs it.** Overlapping chains of memory, belief, character and intention tie a self together over time.",
+      "**Parfit held that identity is not what matters**; gradual mental continuity matters more than strict sameness."
+    ]
   }
 }

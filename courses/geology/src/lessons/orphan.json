@@ -280,5 +280,54 @@
       "title": "Turbidites",
       "text": "When strong shaking triggers underwater landslides along the continental slope, dense slurries of mud and sand race down submarine canyons and settle out on the deep ocean floor in graded layers called turbidites. Marine geologist Chris Goldfinger and colleagues cored dozens of these layers off the Cascadia coast to extend the earthquake record back 10,000 years."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 270,
+      "items": [
+        {"k": "poly", "pts": [[0, 70], [420, 70], [420, 270], [0, 270]], "fill": "#8b7a66"},
+        {"k": "bed", "top": [[0.0, 70.0], [14.3, 71.5], [28.6, 70.4], [42.9, 68.7], [57.2, 69.3], [71.5, 71.0], [85.8, 70.9], [100.1, 69.3], [114.4, 69.0], [128.7, 70.4], [143.0, 70.9], [157.3, 69.8], [171.6, 69.3], [185.9, 70.1], [200.2, 70.5], [214.5, 69.8], [228.8, 69.6], [243.1, 70.3], [257.4, 70.5], [271.7, 69.6], [286.0, 69.4]], "fill": "#a8a29a", "seed": 130, "brush": 0.5, "base": [[0, 128], [286, 128]]},
+        {"k": "bed", "top": [[0.0, 129.4], [14.3, 128.3], [28.6, 126.8], [42.9, 127.4], [57.2, 128.9], [71.5, 128.7], [85.8, 127.4], [100.1, 127.4], [114.4, 128.4], [128.7, 128.5], [143.0, 127.6], [157.3, 127.6], [171.6, 128.4], [185.9, 128.3], [200.2, 127.5], [214.5, 127.7], [228.8, 128.7], [243.1, 128.5], [257.4, 127.2], [271.7, 127.3], [286.0, 128.8]], "fill": "#e3c27a", "seed": 131, "brush": 0.5, "base": [[0, 140], [286, 140]]},
+        {"k": "bed", "top": [[0.0, 140.2], [14.3, 139.0], [28.6, 139.6], [42.9, 140.7], [57.2, 140.4], [71.5, 139.5], [85.8, 139.7], [100.1, 140.5], [114.4, 140.1], [128.7, 139.5], [143.0, 140.0], [157.3, 140.7], [171.6, 140.1], [185.9, 139.1], [200.2, 139.8], [214.5, 141.0], [228.8, 140.5], [243.1, 138.9], [257.4, 139.2], [271.7, 141.0], [286.0, 141.1]], "fill": "#4a3a2a", "seed": 132, "brush": 0.5, "base": [[0, 170], [286, 170]]},
+        {"k": "bed", "top": [[0.0, 169.3], [14.3, 169.9], [28.6, 170.6], [42.9, 170.0], [57.2, 169.5], [71.5, 170.1], [85.8, 170.6], [100.1, 169.8], [114.4, 169.3], [128.7, 170.2], [143.0, 171.0], [157.3, 169.9], [171.6, 168.8], [185.9, 169.8], [200.2, 171.3], [214.5, 170.5], [228.8, 168.8], [243.1, 169.1], [257.4, 171.0], [271.7, 171.2], [286.0, 169.3]], "fill": "#a8a29a", "seed": 133, "brush": 0.5, "base": [[0, 200], [286, 200]]},
+        {"k": "bed", "top": [[0.0, 200.3], [14.3, 200.4], [28.6, 199.6], [42.9, 199.5], [57.2, 200.5], [71.5, 200.7], [85.8, 199.4], [100.1, 199.1], [114.4, 200.4], [128.7, 201.2], [143.0, 199.8], [157.3, 198.6], [171.6, 199.8], [185.9, 201.4], [200.2, 200.6], [214.5, 198.7], [228.8, 199.1], [243.1, 201.0], [257.4, 201.2], [271.7, 199.3], [286.0, 198.7]], "fill": "#e3c27a", "seed": 134, "brush": 0.5, "base": [[0, 210], [286, 210]]},
+        {"k": "bed", "top": [[0.0, 210.3], [14.3, 209.2], [28.6, 209.5], [42.9, 210.8], [57.2, 210.8], [71.5, 209.2], [85.8, 208.9], [100.1, 210.6], [114.4, 211.4], [128.7, 209.8], [143.0, 208.5], [157.3, 209.8], [171.6, 211.5], [185.9, 210.5], [200.2, 208.7], [214.5, 209.1], [228.8, 211.0], [243.1, 211.0], [257.4, 209.4], [271.7, 209.0], [286.0, 210.3]], "fill": "#4a3a2a", "seed": 135, "brush": 0.5, "base": [[0, 236], [286, 236]]},
+        {"k": "bed", "top": [[0.0, 234.9], [14.3, 235.4], [28.6, 237.1], [42.9, 236.9], [57.2, 235.1], [71.5, 234.8], [85.8, 236.6], [100.1, 237.4], [114.4, 235.7], [128.7, 234.5], [143.0, 235.8], [157.3, 237.4], [171.6, 236.5], [185.9, 234.9], [200.2, 235.3], [214.5, 236.8], [228.8, 236.8], [243.1, 235.4], [257.4, 235.3], [271.7, 236.4], [286.0, 236.6]], "fill": "#a8a29a", "seed": 136, "brush": 0.5, "base": [[0, 271], [286, 271]]},
+        {"k": "poly", "pts": [[286, 70], [420, 70], [420, 270], [286, 270]], "fill": "#faf4e8"},
+        {"k": "text", "at": [294, 100], "text": "tidal mud", "as": "name"},
+        {"k": "text", "at": [294, 114], "text": "the sea came in", "as": "note"},
+        {"k": "text", "at": [294, 138], "text": "tsunami sand", "as": "name"},
+        {"k": "text", "at": [294, 160], "text": "marsh soil", "as": "name"},
+        {"k": "text", "at": [294, 174], "text": "grew near high tide", "as": "note"},
+        {"k": "text", "at": [294, 212], "text": "an earlier quake", "as": "name"},
+        {"k": "text", "at": [294, 226], "text": "the same pattern", "as": "note"},
+        {"k": "line", "pts": [[40, 150], [37, 166]], "stroke": "#2a2018", "w": 1},
+        {"k": "line", "pts": [[46, 150], [49, 164]], "stroke": "#2a2018", "w": 1},
+        {"k": "line", "pts": [[90, 150], [87, 166]], "stroke": "#2a2018", "w": 1},
+        {"k": "line", "pts": [[96, 150], [99, 164]], "stroke": "#2a2018", "w": 1},
+        {"k": "line", "pts": [[150, 150], [147, 166]], "stroke": "#2a2018", "w": 1},
+        {"k": "line", "pts": [[156, 150], [159, 164]], "stroke": "#2a2018", "w": 1},
+        {"k": "line", "pts": [[220, 150], [217, 166]], "stroke": "#2a2018", "w": 1},
+        {"k": "line", "pts": [[226, 150], [229, 164]], "stroke": "#2a2018", "w": 1},
+        {"k": "poly", "pts": [[176, 150], [186, 150], [184, 20], [180, 16], [178, 20]], "fill": "#8a8178"},
+        {"k": "line", "pts": [[181, 40], [167, 30]], "stroke": "#8a8178", "w": 2},
+        {"k": "line", "pts": [[181, 56], [197, 46]], "stroke": "#8a8178", "w": 2},
+        {"k": "line", "pts": [[181, 76], [163, 66]], "stroke": "#8a8178", "w": 2},
+        {"k": "line", "pts": [[181, 92], [195, 82]], "stroke": "#8a8178", "w": 2},
+        {"k": "text", "at": [196, 34], "text": "ghost cedar", "as": "name"},
+        {"k": "text", "at": [196, 48], "text": "last ring 1699", "as": "note"},
+        {"k": "line", "pts": [[0, 70], [286, 70]], "w": 1.6},
+        {"k": "text", "at": [10, 62], "text": "marsh today", "as": "note"}
+      ],
+      "label": "A riverbank on the Washington coast: an old marsh soil buried under tsunami sand and tidal mud, an earlier buried soil below it, and a dead cedar still standing in the marsh."
+    },
+    "title": "A coast that dropped",
+    "keep": [
+      "**A buried marsh soil means the coast dropped suddenly.** Marsh grows only near high tide; capped by tsunami sand and tidal mud, it sank a meter or two at once.",
+      "**Cascadia's last great earthquake struck on 26 January 1700**, magnitude 9, dated by drowned cedars' last rings and by the orphan tsunami recorded in Japan.",
+      "**About twenty great Cascadia earthquakes** struck in the last 10,000 years, about 500 years apart on average, and the fault is locked today.",
+      "**Shaking that lasts for minutes means go to high ground at once.** The tsunami may arrive in 15 to 30 minutes."
+    ]
   }
 }

@@ -353,5 +353,43 @@
       "title": "Edible to the dot",
       "text": "The rind of a true Parmigiano Reggiano is the cheese itself, dried and hardened by at least a year of ageing with no wax or plastic coating, and the makers' consortium treats it as edible once scraped. Its outside is pricked with the name in rows of tiny dots pressed into the young wheel by a mould, so even a small offcut proves where it came from. Italian cooks stash leftover rinds in the freezer for soups just like this one."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "steps": [
+        {
+          "name": "Aromatics in fat",
+          "color": "oil"
+        },
+        {
+          "name": "Spices and pastes",
+          "color": "oil",
+          "note": "fried until the oil separates"
+        },
+        {
+          "name": "The liquid",
+          "color": "water",
+          "note": "it lifts the fond off the pan"
+        },
+        {
+          "name": "The rest, longest first",
+          "color": "water",
+          "note": "so everything finishes together"
+        },
+        {
+          "name": "The finish, off the heat",
+          "color": "aroma",
+          "note": "acid, fresh fat or tender herbs; salt last"
+        }
+      ]
+    },
+    "title": "Building a soup, stew or curry",
+    "keep": [
+      "**Build in order**: aromatics in fat, then spices and pastes fried until the oil separates, then the liquid.",
+      "**Brown anything before the liquid goes in**, since a pot of liquid stays near 100 °C.",
+      "**Add each ingredient by how long it needs**, longest first.",
+      "**Finish off the heat** with acid, fresh fat or tender herbs, and check the salt last."
+    ]
   }
 }

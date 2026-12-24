@@ -268,5 +268,162 @@
       "title": "A web page and its copies",
       "text": "Versions of the same page are nearly identical, and so are pages of one site, which sit next to each other in the Webtable. The paper used a compression scheme that looks for long repeated strings across a whole block, and reports the Webtable shrinking to about a tenth of its size, much better than compressing each page alone."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 256,
+      "label": "A write goes to the commit log and the memtable; full memtables become SSTables, merged by compaction",
+      "rows": [
+        {
+          "x": 20,
+          "y": 30,
+          "h": 26,
+          "name": "commit log: appended, in order of arrival",
+          "cells": [
+            {
+              "w": 48,
+              "text": "k",
+              "color": "write",
+              "mono": true
+            },
+            {
+              "w": 48,
+              "text": "c",
+              "color": "write",
+              "mono": true
+            },
+            {
+              "w": 48,
+              "text": "s",
+              "color": "write",
+              "mono": true
+            },
+            {
+              "w": 48,
+              "text": "a",
+              "color": "write",
+              "mono": true
+            },
+            {
+              "w": 48,
+              "text": "m",
+              "color": "write",
+              "mono": true
+            },
+            {
+              "w": 48,
+              "text": "f",
+              "color": "write",
+              "mono": true
+            },
+            {
+              "w": 48,
+              "text": "b",
+              "color": "write",
+              "mono": true
+            }
+          ]
+        },
+        {
+          "x": 20,
+          "y": 90,
+          "h": 26,
+          "name": "memtable: sorted, in memory",
+          "cells": [
+            {
+              "w": 48,
+              "text": "a",
+              "color": "cache",
+              "mono": true
+            },
+            {
+              "w": 48,
+              "text": "b",
+              "color": "cache",
+              "mono": true
+            },
+            {
+              "w": 48,
+              "text": "c",
+              "color": "cache",
+              "mono": true
+            },
+            {
+              "w": 48,
+              "text": "f",
+              "color": "cache",
+              "mono": true
+            },
+            {
+              "w": 48,
+              "text": "k",
+              "color": "cache",
+              "mono": true
+            },
+            {
+              "w": 48,
+              "text": "m",
+              "color": "cache",
+              "mono": true
+            },
+            {
+              "w": 48,
+              "text": "s",
+              "color": "cache",
+              "mono": true
+            }
+          ]
+        },
+        {
+          "x": 20,
+          "y": 150,
+          "h": 26,
+          "gap": 12,
+          "name": "SSTables on disk: sorted, never changed",
+          "cells": [
+            {
+              "w": 88,
+              "text": "a d g",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 88,
+              "text": "b e h",
+              "color": "data",
+              "mono": true
+            },
+            {
+              "w": 88,
+              "text": "c f k",
+              "color": "data",
+              "mono": true
+            }
+          ]
+        },
+        {
+          "x": 20,
+          "y": 210,
+          "h": 26,
+          "name": "compaction merges them into one",
+          "cells": [
+            {
+              "w": 288,
+              "text": "a b c d e f g h k",
+              "color": "data",
+              "mono": true
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Log-structured storage",
+    "keep": [
+      "**A value is found by row key, column and timestamp.** Rows are kept in key order, and only a single row changes atomically.",
+      "**Every write is sequential.** Appended to the commit log, put in the sorted memtable, and a full memtable written out whole as an immutable SSTable.",
+      "**A Bloom filter of about 10 bits per key** skips files without the row at a 1% false-positive rate, and background compaction merges SSTables.",
+      "**Choose the row key from the queries.** A key that starts with the time sends every new write to one tablet; put what is read together next to each other."
+    ]
   }
 }

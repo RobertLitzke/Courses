@@ -236,5 +236,37 @@
       "title": "Parfit at work",
       "text": "Parfit worked almost relentlessly, wearing the same outfit every day so he never wasted time choosing clothes. His main break from philosophy was architectural photography: for years he travelled to Venice and St Petersburg to photograph familiar buildings, sometimes waiting days for the exact light he wanted."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "An act is wrong only if it makes someone worse off."
+        },
+        {
+          "text": "The people born under depletion would not exist under conservation."
+        },
+        {
+          "text": "Their lives are worth living."
+        },
+        {
+          "text": "So depletion wrongs no one.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "An act can be wrong by making the world worse.",
+          "kind": "objection",
+          "against": 1,
+          "who": "Parfit"
+        }
+      ]
+    },
+    "title": "The non-identity problem",
+    "keep": [
+      "**A different choice produces a different person**, who was not made worse off by the choice that made them.",
+      "**Some wrongs have no particular victim.** Parfit: an act can be wrong by making the world worse overall.",
+      "**Summing well-being leads to the repugnant conclusion.** A vast population with lives barely worth living outscores a smaller, flourishing one."
+    ]
   }
 }

@@ -279,5 +279,40 @@
       "title": "New Nyāya",
       "text": "Launched by Gaṅgeśa Upādhyāya's 14th-century treatise Tattvacintāmaṇi, Navya-Nyāya stacked precise Sanskrit qualifiers (\"limiters\" of properties and relations) to strip out the fuzziness of everyday speech. The notation looks dense on first reading; 20th-century scholars such as Daniel Ingalls and Bimal Krishna Matilal compared it with modern formal logic."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "The hill has fire. (The thesis.)"
+        },
+        {
+          "text": "Because it has smoke. (The reason.)"
+        },
+        {
+          "text": "Wherever there is smoke, there is fire, as in a hearth."
+        },
+        {
+          "text": "This hill has that kind of smoke."
+        },
+        {
+          "text": "So the hill has fire.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "No one has seen all smoke.",
+          "kind": "objection",
+          "against": 3,
+          "who": "Cārvāka"
+        }
+      ]
+    },
+    "title": "The five-step inference",
+    "keep": [
+      "**Only honest discussion aims at truth.** Nyāya told *vāda* (honest discussion) from *jalpa* (wrangling to win) and *vitaṇḍā* (attacking without defending a view).",
+      "**Nyāya inference turns on a general rule** (*vyāpti*), such as wherever there is smoke there is fire.",
+      "**The Cārvāka accepted perception alone**, and argued nobody can verify a general rule without seeing every case, an early form of the problem of induction."
+    ]
   }
 }

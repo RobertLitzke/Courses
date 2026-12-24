@@ -224,5 +224,59 @@
       "title": "The Foolish Club",
       "text": "The AFL's eight original owners, Hunt and Bud Adams of Houston among them, called themselves the Foolish Club. All eight teams were still playing when the leagues merged, though several had moved or changed hands."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "key": [
+        {
+          "color": "defense",
+          "label": "AFL"
+        },
+        {
+          "color": "steel",
+          "label": "both"
+        }
+      ],
+      "events": [
+        {
+          "at": 1959.6,
+          "label": "The AFL is founded",
+          "color": "defense",
+          "when": "Aug 1959"
+        },
+        {
+          "at": 1964.0,
+          "label": "NBC's five-year, $36 million AFL contract",
+          "color": "defense",
+          "when": "Jan 1964"
+        },
+        {
+          "at": 1965.0,
+          "label": "Namath signs with the Jets",
+          "color": "defense",
+          "when": "Jan 1965"
+        },
+        {
+          "at": 1966.45,
+          "label": "The merger is announced",
+          "color": "steel",
+          "when": "Jun 8, 1966"
+        },
+        {
+          "at": 1967.0,
+          "label": "Super Bowl I",
+          "color": "steel",
+          "when": "Jan 1967"
+        }
+      ],
+      "spacing": "time",
+      "chart": "timeline"
+    },
+    "title": "The bidding war",
+    "keep": [
+      "**From 1960 to 1966 the two leagues drafted separately**, and the bidding drove signing bonuses up.",
+      "**The 1966 merger brought a common draft and the Super Bowl.**"
+    ]
   }
 }

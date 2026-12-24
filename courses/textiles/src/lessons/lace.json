@@ -141,5 +141,37 @@
     }
   ],
   "summary": ["**Lace is cloth made of holes.** It grew from cutwork and drawn-thread embroidery in the 16th century.", "**Lace is made with a needle or bobbins.** Needle lace loops stitches into a tacked outline, as in Venice, while bobbin lace crosses and twists thread pairs on a pillow, as in Flanders.", "**The hours made lace dear.** A lacemaker made a few square centimetres a day in costly fine linen thread, and women and children did the work at piece rates.", "**Machines made lace cheap.** Heathcoat's bobbinet machine made net from 1809, and Nottingham's machines later made patterned lace."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "rows": [
+        {
+          "name": "Cross",
+          "sub": "Bobbin 2 passes over bobbin 3",
+          "mark": "×"
+        },
+        {
+          "name": "Twist",
+          "sub": "In each pair, the right bobbin over the left",
+          "mark": "↻"
+        },
+        {
+          "name": "Cloth stitch",
+          "sub": [
+            "Cross, twist, cross: one pair passes",
+            "through another, as weft through warp"
+          ],
+          "mark": "#"
+        }
+      ]
+    },
+    "title": "Needle and bobbin lace",
+    "keep": [
+      "**Lace is openwork cloth** in which the holes are as much the design as the thread.",
+      "**Needle lace loops rows of tiny stitches** into an outline tacked on parchment; bobbin lace crosses and twists pairs of threads pinned on a pillow.",
+      "**Every bobbin lace stitch is two moves on four bobbins**, numbered 1 to 4 from the left: the cross and the twist.",
+      "**Hand lace was dear because of the hours**: a few square centimeters a day, in very fine linen thread."
+    ]
+  }
 }

@@ -204,5 +204,17 @@
       "title": "The brine and its gas",
       "text": "The saltiest Saratoga water, from the Hathorn 3 well, contains roughly 1.8 percent dissolved salts, about half as salty as sea water, yet with chemical ratios closer to deep oil-field brines than trapped ocean water. That chemistry points to a deep sedimentary origin, though rapid reactions with the surrounding limestone blur the water's earlier history."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "springs"
+    },
+    "title": "A spring along a fault",
+    "keep": [
+      "**Mineral springs can rise along a fault**, as at Saratoga, where gas-charged brine climbs from limestone and dolostone sealed under shale.",
+      "**Falling pressure lets the gas out**: near the surface, dissolved carbon dioxide fizzes out like an opened soda bottle.",
+      "**Losing its gas, the water drops calcite**, as porous tufa or denser banded travertine; both fizz at once in vinegar and often trap plant molds."
+    ]
   }
 }

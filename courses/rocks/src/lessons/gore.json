@@ -210,5 +210,18 @@
     "Gore garnet cuts well because it is hard and breaks along parting into flat plates with sharp edges, and its black rims of hornblende formed later as water reached the cooling rock.",
     "The High Peaks are anorthosite, almost all plagioclase, sometimes with the blue flash of labradorite; wear **safety glasses** when breaking garnet."
   ],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "gore"
+    },
+    "title": "Gore Mountain garnet",
+    "keep": [
+      "**Garnet cuts because it is hard and breaks along parting** into flat plates with sharp edges; parting looks like cleavage but comes from strain.",
+      "**Gore garnets wear black rims of hornblende**, formed later as water reached the cooling rock.",
+      "**Garnet scratches glass easily**; black hornblende barely scratches it or not at all.",
+      "**Wear safety glasses when breaking garnet**, since its flakes are sharp."
+    ]
+  }
 }

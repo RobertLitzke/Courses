@@ -239,5 +239,38 @@
       "title": "Fox noodles",
       "text": "*Kitsune* means fox in Japanese. In folklore, foxes are messengers of Inari, the Shinto deity of rice and prosperity, and sweet simmered fried tofu pouches (*aburaage*) are said to be their favourite food. Lay them over hot udon noodles and the dish becomes *kitsune udon*; stuff them with sushi rice and they become *inarizushi*."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "max": 15,
+      "step": 5,
+      "unit": "parts dashi",
+      "bars": [
+        {
+          "name": "Dipping sauce for cold soba or tempura",
+          "value": 4,
+          "color": "salt"
+        },
+        {
+          "name": "Hot broth for udon or soba",
+          "value": 10,
+          "color": "salt"
+        },
+        {
+          "name": "Simmering liquid for kabocha",
+          "value": 13,
+          "color": "salt"
+        }
+      ],
+      "label": "Parts of dashi for each part of soy sauce"
+    },
+    "title": "Dashi and soy by strength",
+    "keep": [
+      "**Dashi in place of water** gives savory depth, so dishes taste complete with less soy sauce and salt.",
+      "**Dashi, soy sauce and mirin make one sauce family**, with about as much mirin as soy: concentrated for dipping, dilute for sipping.",
+      "**Sugar goes in before soy (sa-shi-su-se-so)**: sugar diffuses slowly, while aromatic soy and miso wait until near the end.",
+      "**A drop lid resting on the food** circulates a shallow broth evenly and keeps delicate pieces whole."
+    ]
   }
 }

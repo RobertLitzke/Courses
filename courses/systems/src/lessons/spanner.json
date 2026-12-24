@@ -269,5 +269,111 @@
       "title": "Hybrid logical clocks",
       "text": "Sandeep Kulkarni, Murat Demirbas, and colleagues published the hybrid logical clock (HLC) algorithm in 2014. Each node maintains a timestamp combining the highest physical clock reading it has observed (either locally or in messages from peers) with a logical counter to order concurrent events. HLC timestamps preserve causal ordering like Lamport clocks while remaining close to physical wall-clock time, allowing the database to serve snapshot reads at specific timestamps."
     }
+  },
+  "plate": {
+    "draw": "sequence",
+    "options": {
+      "h": 290,
+      "label": "Two-phase commit with commit wait: prepare, votes, a timestamp and a wait of about 2ε, then commit",
+      "lanes": [
+        {
+          "id": "a",
+          "label": "shard A"
+        },
+        {
+          "id": "c",
+          "label": "coordinator"
+        },
+        {
+          "id": "b",
+          "label": "shard B"
+        }
+      ],
+      "tMax": 100,
+      "messages": [
+        {
+          "from": "c",
+          "to": "a",
+          "send": 4,
+          "arrive": 14,
+          "label": "prepare",
+          "color": "request"
+        },
+        {
+          "from": "c",
+          "to": "b",
+          "send": 4,
+          "arrive": 14,
+          "label": "prepare",
+          "color": "request"
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "send": 20,
+          "arrive": 30,
+          "label": "yes",
+          "color": "answer"
+        },
+        {
+          "from": "b",
+          "to": "c",
+          "send": 20,
+          "arrive": 30,
+          "label": "yes",
+          "color": "answer"
+        },
+        {
+          "from": "c",
+          "to": "a",
+          "send": 70,
+          "arrive": 80,
+          "label": "commit",
+          "color": "write"
+        },
+        {
+          "from": "c",
+          "to": "b",
+          "send": 70,
+          "arrive": 80,
+          "label": "commit",
+          "color": "write"
+        }
+      ],
+      "marks": [
+        {
+          "lane": "c",
+          "at": 34,
+          "text": "timestamp s",
+          "color": "clock"
+        },
+        {
+          "lane": "c",
+          "at": 64,
+          "text": "waited 2ε",
+          "color": "clock"
+        },
+        {
+          "lane": "a",
+          "at": 48,
+          "text": "locks held",
+          "color": "busy"
+        },
+        {
+          "lane": "b",
+          "at": 48,
+          "text": "locks held",
+          "color": "busy",
+          "side": "left"
+        }
+      ]
+    },
+    "title": "Two-phase commit and commit wait",
+    "keep": [
+      "**A clock reading is an estimate.** NTP keeps servers within about 1 ms inside a datacenter and tens of milliseconds across the internet, and a reset clock can jump backwards.",
+      "**Two-phase commit blocks if its coordinator fails.** A participant that voted yes holds its locks until it hears the decision, so Spanner replicates the decision through Paxos.",
+      "**Commit wait is about 2ε.** TrueTime bounds the uncertainty ε, and a commit holds its locks until later transactions are sure to get higher timestamps.",
+      "**A contended row takes at most about 1/(2ε) conflicting writes a second**, so keep strong consistency for data that needs it, such as balances and seats."
+    ]
   }
 }

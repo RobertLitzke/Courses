@@ -230,5 +230,23 @@
       "title": "Larvikite's blue flash",
       "text": "Named after the coastal town of Larvik in southern Norway, larvikite contains almost no quartz, making it a monzonite rather than a true granite. Its silvery-blue glint comes from the same microscopic alternating feldspar layers responsible for structural color in labradorite and moonstone (see the lesson on labradorite)."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "granite",
+        "diorite",
+        "gabbro",
+        "pegmatite"
+      ]
+    },
+    "title": "Coarse igneous rocks",
+    "keep": [
+      "**Crystal size records cooling.** Slow cooling underground grows coarse crystals, fast cooling at the surface makes fine grains, and two stages make porphyry.",
+      "**The share of dark minerals names the rock**: granite under a fifth, diorite about a fifth to half and salt and pepper, gabbro half or more.",
+      "**An honest pair is a good name.** Compositions grade into one another, so \"granite or granodiorite\" is a fair call for a pale rock.",
+      "**Pegmatite has giant crystals**, grown from the last water-rich fluid of a granite."
+    ]
   }
 }

@@ -160,5 +160,64 @@
       "title": "Weaving algebraical patterns",
       "text": "Jacquard built directly on 18th-century Lyon precursors, including Basile Bouchon's 1725 perforated paper roll, Jean-Baptiste Falcon's 1728 chained pasteboard cards, and Jacques de Vaucanson's 1745 automated mechanism. When mathematician Ada Lovelace published her 1843 notes on Charles Babbage's Analytical Engine, she captured the conceptual leap in a famous line: \"We may say most aptly that the Analytical Engine weaves algebraical patterns just as the Jacquard-loom weaves flowers and leaves.\""
     }
+  },
+  "plate": {
+    "draw": "cloth",
+    "options": {
+      "swatches": [
+        {
+          "kind": "paper",
+          "name": "Diamond",
+          "note": "mirrored threads share shafts",
+          "rows": [
+            ".....#.....",
+            "....###....",
+            "...##.##...",
+            "..##...##..",
+            ".##..#..##.",
+            "##..###..##",
+            ".##..#..##.",
+            "..##...##..",
+            "...##.##...",
+            "....###....",
+            ".....#....."
+          ],
+          "colors": [
+            "#c8b48a",
+            "#2b4a8a"
+          ]
+        },
+        {
+          "kind": "paper",
+          "name": "Bird",
+          "note": "almost every thread its own",
+          "rows": [
+            "...........",
+            "......##...",
+            ".....####..",
+            ".....#.###.",
+            "....####...",
+            "..#######..",
+            ".########..",
+            "#########..",
+            "..######...",
+            "....#..#...",
+            "...##.##..."
+          ],
+          "colors": [
+            "#c8b48a",
+            "#b8342e"
+          ]
+        }
+      ],
+      "height": 170
+    },
+    "title": "A pattern stored in the loom",
+    "keep": [
+      "**A woven picture is a list of lifts**: on every pick, set warp threads rise and the rest stay down.",
+      "**Each warp thread that behaves differently needs its own shaft**, so a mirrored motif needs far fewer shafts than a lopsided figure such as a bird.",
+      "**Pattern shafts store a motif in the loom**, so one weaver can repeat it yard after yard without memorizing a lift.",
+      "**A drawloom stores the pattern in cords.** A drawboy pulls one bundle, a lash, per pick: any design, at the cost of weeks of setup and a second worker."
+    ]
   }
 }

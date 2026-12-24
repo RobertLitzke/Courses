@@ -163,5 +163,23 @@
       "title": "Why Paracas textiles survived 2,000 years",
       "text": "While ancient textiles in damp Europe or Asia almost always rotted away, coastal Peru ranks among the driest deserts on Earth. Buried in arid sand inside multi-layered funerary bundles, Paracas cotton and alpaca embroideries escaped moisture and microbial decay, preserving vivid cochineal reds, indigo blues, and intricate figures two millennia later."
     }
+  },
+  "plate": {
+    "draw": "khipu",
+    "options": {
+      "values": [
+        352,
+        41,
+        1203,
+        7
+      ]
+    },
+    "title": "Reading a khipu",
+    "keep": [
+      "**One pendant cord holds one number, in base 10.** Units sit lowest, then tens, hundreds and thousands toward the main cord; an empty space is a zero.",
+      "**Knots name the digit.** Clusters of single knots count tens, hundreds and thousands; the units are one long knot with a turn for each, and a figure eight means 1.",
+      "**Colors and attachments code the category**, such as the district or the goods.",
+      "**Inca cloth came in two grades**: everyday *awasqa* woven by households as tax, and fine tapestry *cumbi* from specialist weavers."
+    ]
   }
 }

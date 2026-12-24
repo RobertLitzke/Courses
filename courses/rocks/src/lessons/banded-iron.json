@@ -204,5 +204,23 @@
     "The richest ores formed where water later dissolved the chert and left hematite, and poorer taconite became ore when a new process crushed it and pulled out its magnetite with magnets.",
     "Banded iron shows dark bands that streak red or pull a magnet, between bands of red jasper or grey chert."
   ],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "banded-iron",
+        "hematite",
+        "magnetite",
+        "jasper"
+      ]
+    },
+    "title": "Banded iron formation",
+    "keep": [
+      "**Nearly all iron ore comes from banded iron formation**: thin layers of iron oxide and chert laid on the sea floor, mostly 2.8 to 1.8 billion years ago.",
+      "**Oxygen rusted the iron out of the sea.** The early oceans held dissolved iron because they had almost no oxygen; oxygen from cyanobacteria made it drop out.",
+      "**The dark bands streak red or pull a magnet**, between bands of red jasper or gray chert.",
+      "**Laid down, it holds about 30 percent iron**; where water later dissolved the chert, hematite ore reaches more than 60 percent."
+    ]
+  }
 }

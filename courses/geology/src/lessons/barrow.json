@@ -75,5 +75,49 @@
     "**Worn mountains expose their metamorphic roots.** The Scottish Highlands are the eroded metamorphic core of an ancient mountain belt."
   ],
   "journal": [],
-  "footnotes": {"polymorphs": {"kind": "technical", "title": "One recipe, three minerals", "text": "Kyanite, andalusite and sillimanite have the same chemical formula, Al₂SiO₅: two aluminium atoms, one silicon and five oxygen. Minerals that share a formula but pack it differently are **polymorphs**. Kyanite is the densest packing and wins at high pressure, andalusite the loosest and wins at low pressure, and sillimanite wins at high temperature. All three meet near 500 °C at the pressure about 14 km down, so whichever a rock holds narrows down where it has been."}, "barrovian": {"kind": "digression", "title": "Barrovian zones", "text": "Barrow published his zones in 1893 and 1912. In 1925 Cecil Tilley traced them across the southern Highlands and gave them their modern form, and geologists still speak of Barrovian zones in the Alps or the Himalaya."}, "isostasy": {"kind": "technical", "title": "Isostasy", "text": "This floating balance between the lighter crust and the denser mantle beneath it is called **isostasy**, from the Greek for equal standing. Because continental crust is about five-sixths as dense as the mantle, removing six kilometres of rock by erosion lets the root rise by about five kilometres, so a mountain range must lose many times its height in rock before it is worn flat."}}
+  "footnotes": {"polymorphs": {"kind": "technical", "title": "One recipe, three minerals", "text": "Kyanite, andalusite and sillimanite have the same chemical formula, Al₂SiO₅: two aluminium atoms, one silicon and five oxygen. Minerals that share a formula but pack it differently are **polymorphs**. Kyanite is the densest packing and wins at high pressure, andalusite the loosest and wins at low pressure, and sillimanite wins at high temperature. All three meet near 500 °C at the pressure about 14 km down, so whichever a rock holds narrows down where it has been."}, "barrovian": {"kind": "digression", "title": "Barrovian zones", "text": "Barrow published his zones in 1893 and 1912. In 1925 Cecil Tilley traced them across the southern Highlands and gave them their modern form, and geologists still speak of Barrovian zones in the Alps or the Himalaya."}, "isostasy": {"kind": "technical", "title": "Isostasy", "text": "This floating balance between the lighter crust and the denser mantle beneath it is called **isostasy**, from the Greek for equal standing. Because continental crust is about five-sixths as dense as the mantle, removing six kilometres of rock by erosion lets the root rise by about five kilometres, so a mountain range must lose many times its height in rock before it is worn flat."}},
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 270,
+      "items": [
+        {"k": "poly", "pts": [[0.0, 40], [70.0, 40], [70.0, 130], [0.0, 130]], "fill": "#e9dcc0"},
+        {"k": "text", "at": [35.0, 92], "text": "chlorite", "anchor": "middle", "as": "note"},
+        {"k": "poly", "pts": [[70.0, 40], [140.0, 40], [140.0, 130], [70.0, 130]], "fill": "#e3c2a7"},
+        {"k": "text", "at": [105.0, 92], "text": "biotite", "anchor": "middle", "as": "note"},
+        {"k": "poly", "pts": [[140.0, 40], [210.0, 40], [210.0, 130], [140.0, 130]], "fill": "#dca98f"},
+        {"k": "text", "at": [175.0, 92], "text": "garnet", "anchor": "middle", "as": "note"},
+        {"k": "poly", "pts": [[210.0, 40], [280.0, 40], [280.0, 130], [210.0, 130]], "fill": "#d69076"},
+        {"k": "text", "at": [245.0, 92], "text": "staurolite", "anchor": "middle", "color": "cream", "raw": true, "as": "note"},
+        {"k": "poly", "pts": [[280.0, 40], [350.0, 40], [350.0, 130], [280.0, 130]], "fill": "#d0765d"},
+        {"k": "text", "at": [315.0, 92], "text": "kyanite", "anchor": "middle", "color": "cream", "raw": true, "as": "note"},
+        {"k": "poly", "pts": [[350.0, 40], [420.0, 40], [420.0, 130], [350.0, 130]], "fill": "#ca5c45"},
+        {"k": "text", "at": [385.0, 92], "text": "sillimanite", "anchor": "middle", "color": "cream", "raw": true, "as": "note"},
+        {"k": "line", "pts": [[70.0, 40], [70.0, 130]], "stroke": "ink", "w": 0.8, "dash": "3 3"},
+        {"k": "line", "pts": [[140.0, 40], [140.0, 130]], "stroke": "ink", "w": 0.8, "dash": "3 3"},
+        {"k": "line", "pts": [[210.0, 40], [210.0, 130]], "stroke": "ink", "w": 0.8, "dash": "3 3"},
+        {"k": "line", "pts": [[280.0, 40], [280.0, 130]], "stroke": "ink", "w": 0.8, "dash": "3 3"},
+        {"k": "line", "pts": [[350.0, 40], [350.0, 130]], "stroke": "ink", "w": 0.8, "dash": "3 3"},
+        {"k": "text", "at": [6, 26], "text": "index minerals, in order of first appearance", "as": "note"},
+        {"k": "line", "pts": [[10, 150], [410, 150]], "arrow": true, "stroke": "heat", "w": 1.8},
+        {"k": "text", "at": [210, 168], "text": "hotter and deeper burial", "anchor": "middle", "color": "heat"},
+        {"k": "grains", "at": [12, 182], "w": 90, "h": 56, "size": 3, "fills": ["#7a7068", "#8b7a66", "#9c9087", "#6a625c"], "long": 3, "seed": 20},
+        {"k": "text", "at": [57, 256], "text": "slate", "anchor": "middle"},
+        {"k": "grains", "at": [114, 182], "w": 90, "h": 56, "size": 4, "fills": ["#7a7068", "#8b7a66", "#9c9087", "#6a625c"], "long": 4, "seed": 21},
+        {"k": "text", "at": [159, 256], "text": "phyllite", "anchor": "middle"},
+        {"k": "grains", "at": [216, 182], "w": 90, "h": 56, "size": 6, "fills": ["#7a7068", "#8b7a66", "#9c9087", "#6a625c"], "long": 4, "seed": 22},
+        {"k": "text", "at": [261, 256], "text": "schist", "anchor": "middle"},
+        {"k": "grains", "at": [318, 182], "w": 90, "h": 56, "size": 9, "fills": ["#e8dcc8", "#e8dcc8", "#4b4540", "#cfc2ad"], "long": 3, "seed": 23},
+        {"k": "text", "at": [363, 256], "text": "gneiss", "anchor": "middle"}
+      ],
+      "label": "Six zones of index minerals from chlorite to sillimanite, hotter to the right; below, the textures slate, phyllite, schist and gneiss."
+    },
+    "title": "Index minerals and foliation",
+    "keep": [
+      "**Metamorphic rock recrystallizes while solid.** Heat and pressure grow new minerals in it without melting it.",
+      "**A squeeze lines up platy minerals**, so the rock splits along them. As the flakes grow, mud becomes slate, then silky phyllite, then glittering schist.",
+      "**Index minerals mark burial**: chlorite, biotite, garnet, staurolite, kyanite and sillimanite appear in that order as heat and pressure rise.",
+      "**Temperature rises about 25 °C per kilometer** in most continental crust, so mudstone reaches the garnet zone near 20 km down."
+    ]
+  }
 }

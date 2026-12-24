@@ -233,5 +233,35 @@
       "title": "The string skirt",
       "text": "String skirts worn low on the hips appear on carved figures from France to Russia, and Barber notes that very similar skirts survived in women's folk dress in parts of eastern Europe into recent times, where they marked a woman as marriageable or married. Whether the two are connected over 20,000 years is unknown."
     }
+  },
+  "plate": {
+    "draw": "cloth",
+    "options": {
+      "swatches": [
+        {
+          "kind": "Z",
+          "name": "Z twist",
+          "note": "rises to the right"
+        },
+        {
+          "kind": "S",
+          "name": "S twist",
+          "note": "rises to the left"
+        },
+        {
+          "kind": "plied",
+          "name": "Plied S",
+          "note": "two Z singles"
+        }
+      ],
+      "height": 190
+    },
+    "title": "S and Z twist, and plying",
+    "keep": [
+      "**Every cloth has four layers**: fiber, yarn, structure and finish. A label's \"100% cotton\" names only the fiber.",
+      "**Twist holds short fibers by friction.** A pulled yarn squeezes its spiraling fibers together; too little twist slips, and too much makes a lively yarn that snarls.",
+      "**Name the twist by its slant.** Hold the yarn upright: fibers rising to the right like the middle of a Z are Z twist, rising to the left S twist. Most machine-spun yarn is Z.",
+      "**A ply runs opposite to its singles.** Two Z singles plied S cancel each other's pull to untwist, so the yarn lies still."
+    ]
   }
 }

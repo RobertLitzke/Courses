@@ -248,5 +248,43 @@
     }
   ],
   "summary": ["**A label tells little about a garment.** It gives fibres by weight, where it was sewn and how to wash it, but not where its cotton, yarn or cloth was made.", "**A stretch test shows the structure.** Knits stretch both ways and show loops, while woven cloth gives only on the diagonal.", "**A burn test sorts fibre groups.** Cellulose burns like paper, protein smoulders and smells of burning hair, and synthetics melt into a bead.", "**Each step of a garment has a who.** For any garment, ask what was done at each step, how, by whom and under what rules."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "rows": [
+        {
+          "name": "Cellulose: cotton, linen, rayon",
+          "sub": [
+            "Burns fast with a yellow flame, smells of",
+            "burning paper, leaves soft gray ash"
+          ],
+          "color": "#a7a59f"
+        },
+        {
+          "name": "Protein: wool, silk",
+          "sub": [
+            "Smolders, smells of burning hair,",
+            "leaves a black ash that crushes"
+          ],
+          "color": "#2a2522"
+        },
+        {
+          "name": "Synthetic: polyester, nylon",
+          "sub": [
+            "Shrinks from the flame and melts",
+            "into a hard bead"
+          ],
+          "color": "synthetic"
+        }
+      ]
+    },
+    "title": "Reading a garment",
+    "keep": [
+      "**A label gives the fiber by weight, where it was sewn and how to wash it**, and little else; \"Made in\" usually means only the sewing.",
+      "**Stretch it to find the structure.** A knit gives both ways and shows loops; woven cloth gives only on the diagonal.",
+      "**A burn test sorts the fiber families.** Test a snippet from an inside seam allowance, held in tweezers over a sink, with water near.",
+      "**Turn the cloth over to tell a print**: a print is paler on the back, while a pattern woven from dyed yarn shows on both sides."
+    ]
+  }
 }

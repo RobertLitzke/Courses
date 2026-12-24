@@ -214,5 +214,30 @@
       "title": "Weighing the mountain",
       "text": "In 1801 the geologist John Playfair rode to Schiehallion to sample its rocks and replace Hutton's guess with real measurements. Finding the peak was mostly dense quartzite (about 2.75 g/cm³) flanked by heavier schists and limestones (up to 3.0), he recalculated the Earth's density at between 4.56 and 4.87."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 240,
+      "x": {"min": 0.4, "max": 3.6, "ticks": [1, 2, 3], "names": ["surface rock", "whole Earth", "core (average)"]},
+      "y": {"min": 0, "max": 12, "ticks": [0, 3, 6, 9, 12], "label": "density, g/cm³"},
+      "series": [
+        {"kind": "bars", "pts": [[1, 2.7]], "stroke": "landCrust", "width": 64},
+        {"kind": "bars", "pts": [[2, 5.51]], "stroke": "lid", "width": 64},
+        {"kind": "bars", "pts": [[3, 11]], "stroke": "heat", "width": 64}
+      ],
+      "marks": [
+        {"at": [1, 2.7], "text": "2.7", "anchor": "middle", "dy": -6},
+        {"at": [2, 5.51], "text": "5.51", "anchor": "middle", "dy": -6},
+        {"at": [3, 11], "text": "about 11", "anchor": "middle", "dy": -6}
+      ],
+      "label": "Densities: surface rock about 2.7, the whole Earth 5.51 and its iron core about 11 grams per cubic centimeter."
+    },
+    "title": "Weighing the Earth",
+    "keep": [
+      "**A mountain pulls a plumb line sideways**, by an amount set by the mountain's density against the whole Earth's.",
+      "**The Earth is twice as dense as its surface rock**: 5.51 g/cm³ against about 2.7. Cavendish's lead balls gave 5.45.",
+      "**Squeezing alone cannot explain it.** The Earth's moment of inertia, read from its precession, needs a dense core, iron, reaching a little over halfway out."
+    ]
   }
 }

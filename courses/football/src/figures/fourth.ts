@@ -81,10 +81,10 @@ const LO = -4;
 const HI = 6;
 const px = (v: number) => BX + ((v - LO) / (HI - LO)) * BW;
 
-const CHOICES = ['go', 'fg', 'punt'] as const;
+export const CHOICES = ['go', 'fg', 'punt'] as const;
 type Choice = (typeof CHOICES)[number];
-const NAMES = { go: 'Go for it', fg: 'Field goal', punt: 'Punt' };
-const COLORS = { go: COL.offense, fg: COL.ball, punt: COL.steel };
+export const NAMES = { go: 'Go for it', fg: 'Field goal', punt: 'Punt' };
+export const COLORS = { go: COL.offense, fg: COL.ball, punt: COL.steel };
 
 /** What each choice is worth, and which is worth the most. */
 function weigh(toGoal: number, toGo: number) {
@@ -94,10 +94,10 @@ function weigh(toGoal: number, toGo: number) {
 }
 
 /** The map: every spot on the field across, every distance up, each cell in the color of its best choice. */
-const MAP = { x: 92, y: 172, w: 296, h: 100 };
-const mx = (yard: number) => MAP.x + ((yard - 20) / 80) * MAP.w;
-const my = (toGo: number) => MAP.y + MAP.h - (toGo / 10) * MAP.h;
-function bestMap(): SVGElement {
+export const MAP = { x: 92, y: 172, w: 296, h: 100 };
+export const mx = (yard: number) => MAP.x + ((yard - 20) / 80) * MAP.w;
+export const my = (toGo: number) => MAP.y + MAP.h - (toGo / 10) * MAP.h;
+export function bestMap(): SVGElement {
   const g = svg('g');
   for (let d = 1; d <= 10; d++) {
     // One bar for each run of yards with the same answer.

@@ -271,5 +271,36 @@
       "title": "Dextrose in the gelateria",
       "text": "Freezing-point depression depends on the *number* of dissolved molecules in the water, not their size or how sweet they taste. A molecule of dextrose (glucose) weighs roughly half as much as a molecule of table sugar (sucrose), so gram for gram it packs nearly twice as many molecules, giving almost double the antifreeze power at only about 70 percent of the sweetness. That is why Italian gelaterias replace part of the table sugar in fruit sorbets with dextrose: they stay soft and scoopable without tasting cloying."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "join": "vs",
+      "tiles": [
+        {
+          "name": "Takes a quarter less",
+          "color": "good",
+          "lines": [
+            "quick breads, crumbles, stewed fruit"
+          ],
+          "shape": "disc"
+        },
+        {
+          "name": "Needs its sugar",
+          "color": "bad",
+          "lines": [
+            "meringue, sorbet, keeping jam, light sponges"
+          ],
+          "shape": "disc"
+        }
+      ]
+    },
+    "title": "Where sugar can be cut",
+    "keep": [
+      "**Sugar binds water**, keeping sorbet scoopable, cake moist and sealed jam safe in the cupboard.",
+      "**Cut too far, a cake bakes denser and paler** and a meringue weeps and collapses.",
+      "**Quick breads, crumbles and stewed fruit take a quarter less sugar easily**; meringue, sorbet, keeping jam and light sponges do not.",
+      "**Ripe or roasted fruit and sweet spices** make food taste sweeter without more sugar, and warm desserts taste sweeter than cold ones."
+    ]
   }
 }

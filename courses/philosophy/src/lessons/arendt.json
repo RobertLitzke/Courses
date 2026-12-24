@@ -215,5 +215,36 @@
       "title": "Ordinary Men",
       "text": "In *Ordinary Men* (1992), Christopher Browning studied Reserve Police Battalion 101 in Poland. Told by their commander, Major Wilhelm Trapp, that anyone unable to shoot civilians could step aside, only about a dozen of nearly 500 men did. Historian Daniel Goldhagen countered in 1996 that deeply rooted German antisemitism, rather than peer pressure, drove them."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "Eichmann said he had only done his job, obeying orders and the law."
+        },
+        {
+          "text": "Psychiatrists declared him normal."
+        },
+        {
+          "text": "Ordinary people carried out much of the Holocaust."
+        },
+        {
+          "text": "So great evil needs no demonic character, only thoughtlessness.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "Eichmann was more fanatical than Arendt saw.",
+          "kind": "objection",
+          "against": 1
+        }
+      ]
+    },
+    "title": "The banality of evil",
+    "keep": [
+      "**Great evil needs no demonic character.** Arendt traced it to thoughtlessness, failing to picture your acts from anyone else's standpoint, and called it the banality of evil.",
+      "**Ordinary people often obey harmful orders.** In Milgram's best-known version, 26 of 40 volunteers went to 450 volts.",
+      "**In politics, obedience counts as support**, so following orders is no defense."
+    ]
   }
 }

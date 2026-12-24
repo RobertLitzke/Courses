@@ -297,5 +297,110 @@
       "title": "Borgmon and Prometheus",
       "text": "Former Google engineers Matt Proud and Julius Volz created Prometheus at SoundCloud in 2012. They modelled its label-based data format, pull architecture and query language on Borgmon, Google's internal time-series monitoring system for its Borg cluster orchestrator."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "label": "An error budget over 30 days, spent evenly and burned fast",
+      "x": {
+        "min": 0,
+        "max": 30,
+        "ticks": [
+          [
+            0,
+            "day 0"
+          ],
+          [
+            10,
+            "10"
+          ],
+          [
+            20,
+            "20"
+          ],
+          [
+            30,
+            "30"
+          ]
+        ],
+        "name": "days of the 30-day window"
+      },
+      "y": {
+        "min": 0,
+        "max": 43,
+        "ticks": [
+          [
+            0,
+            "0"
+          ],
+          [
+            21.5,
+            "21"
+          ],
+          [
+            43,
+            "43 min"
+          ]
+        ],
+        "name": "error budget left, 99.9% over 30 days"
+      },
+      "left": 56,
+      "series": [
+        {
+          "pts": [
+            [
+              0,
+              43
+            ],
+            [
+              30,
+              0
+            ]
+          ],
+          "color": "soft",
+          "dash": "6 4",
+          "wide": 1.6
+        },
+        {
+          "pts": [
+            [
+              0,
+              43
+            ],
+            [
+              2.08,
+              0
+            ]
+          ],
+          "color": "error"
+        }
+      ],
+      "dots": [
+        {
+          "x": 2.08,
+          "y": 0,
+          "color": "error",
+          "text": "burn rate 14.4: page",
+          "dx": 8,
+          "dy": -8
+        },
+        {
+          "x": 20,
+          "y": 14.3,
+          "color": "soft",
+          "text": "burn rate 1",
+          "dx": 8,
+          "dy": -6
+        }
+      ]
+    },
+    "title": "Error budgets and burn rate",
+    "keep": [
+      "**An SLI is good events over valid events**, measured as close to users as possible; latency is the share of requests faster than a threshold.",
+      "**A 99.9% SLO over 30 days leaves about 43 minutes** of error budget, spent on shipping changes; releases freeze when it runs out.",
+      "**Page on a fast burn, ticket a slow one**, and keep causes such as CPU on dashboards beside latency, traffic, errors and saturation.",
+      "**Every label combination is its own time series**, so user IDs go in logs, and latencies go in histograms because percentiles cannot be averaged."
+    ]
   }
 }

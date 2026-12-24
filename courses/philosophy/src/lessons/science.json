@@ -286,5 +286,36 @@
       "title": "Hard core and protective belt",
       "text": "Imre Lakatos bridged Popper and Kuhn by picturing a scientific \"research programme\" with a protected **hard core** (like Newton's laws) wrapped in a **protective belt** of adjustable assumptions (like unseen planets). Programmes count as *progressive* when tweaks forecast surprising new facts (Neptune), and *degenerating* when they merely patch failures after the fact (Vulcan)."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "Could an observation refute it?",
+      "groups": [
+        {
+          "name": "Falsifiable",
+          "color": "testable",
+          "items": [
+            "Water at sea level boils at 100 °C",
+            "All swans are white"
+          ]
+        },
+        {
+          "name": "Not falsifiable",
+          "color": "untestable",
+          "items": [
+            "Everything happens for a reason",
+            "Every action is selfish"
+          ]
+        }
+      ]
+    },
+    "title": "Falsification",
+    "keep": [
+      "**A universal claim is easier to refute than to prove.** A thousand white swans do not prove \"all swans are white\"; one black swan disproves it.",
+      "**Popper: a scientific theory must be falsifiable.** The Vienna Circle's rule that unverifiable claims are meaningless refuted itself.",
+      "**A failed prediction tests a bundle of assumptions.** Uranus's stray orbit led to Neptune; the same move for Mercury predicted Vulcan, which does not exist.",
+      "**Kuhn: normal science works inside a paradigm** until mounting anomalies force a revolution."
+    ]
   }
 }

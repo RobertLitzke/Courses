@@ -190,5 +190,39 @@
    "title": "Fish that need sand",
    "text": "Surf smelt and Pacific sand lance, small fish that salmon, seabirds and orcas’ prey depend on, lay their eggs in the fine sand and gravel of the upper beach. Where a bulkhead has stripped the beach to cobbles, or buried the upper beach under the wall itself, they lose their spawning ground. Washington now encourages removing old bulkheads where houses are not at risk."
   }
- }
+ },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 250,
+      "items": [
+        {"k": "poly", "pts": [[0, 120.0], [10, 121.4], [20, 122.8], [30, 124.2], [40, 125.4], [50, 126.6], [60, 127.6], [70, 128.4], [80, 129.1], [90, 129.6], [100, 129.9], [110, 130.0], [120, 129.9], [130, 129.6], [140, 129.1], [150, 128.4], [160, 127.6], [170, 126.5], [180, 125.4], [190, 124.1], [200, 122.8], [210, 121.4], [220, 120.0], [230, 118.6], [240, 117.2], [250, 115.8], [260, 114.6], [270, 113.4], [280, 112.4], [290, 111.6], [300, 110.9], [310, 110.4], [320, 110.1], [330, 110.0], [340, 110.1], [350, 110.4], [360, 110.9], [370, 111.6], [380, 112.5], [390, 113.5], [400, 114.6], [410, 115.9], [420, 117.2], [420, 250], [0, 250]], "fill": "#c9dbe3"},
+        {"k": "poly", "pts": [[0, 0], [420, 0], [420, 117.2], [410, 115.9], [400, 114.6], [390, 113.5], [380, 112.5], [370, 111.6], [360, 110.9], [350, 110.4], [340, 110.1], [330, 110.0], [320, 110.1], [310, 110.4], [300, 110.9], [290, 111.6], [280, 112.4], [270, 113.4], [260, 114.6], [250, 115.8], [240, 117.2], [230, 118.6], [220, 120.0], [210, 121.4], [200, 122.8], [190, 124.1], [180, 125.4], [170, 126.5], [160, 127.6], [150, 128.4], [140, 129.1], [130, 129.6], [120, 129.9], [110, 130.0], [100, 129.9], [90, 129.6], [80, 129.1], [70, 128.4], [60, 127.6], [50, 126.6], [40, 125.4], [30, 124.2], [20, 122.8], [10, 121.4], [0, 120.0]], "fill": "#e7dcc4"},
+        {"k": "poly", "pts": [[0, 0], [170, 0], [170, 100.5], [160, 101.6], [150, 102.4], [140, 103.1], [130, 103.6], [120, 103.9], [110, 104.0], [100, 103.9], [90, 103.6], [80, 103.1], [70, 102.4], [60, 101.6], [50, 100.6], [40, 99.4], [30, 98.2], [20, 96.8], [10, 95.4], [0, 94.0]], "fill": "#a08a68"},
+        {"k": "text", "at": [10, 22], "text": "feeder bluff", "as": "name"},
+        {"k": "text", "at": [10, 38], "text": "slides drop sand on the beach", "color": "cream", "raw": true, "as": "note"},
+        {"k": "path", "d": "M360,122 Q395,150 418,190 L420,180 Q400,140 380,118Z", "fill": "#e3c27a"},
+        {"k": "text", "at": [330, 96], "text": "spit and lagoon", "as": "name"},
+        {"k": "poly", "pts": [[392, 128], [420, 130], [420, 170]], "fill": "#a9c9d6"},
+        {"k": "line", "pts": [[40, 129.4], [58, 119.4], [60, 131.6], [60, 131.6], [78, 121.0], [80, 133.1], [80, 133.1], [98, 121.9], [100, 133.9], [100, 133.9], [118, 121.9], [120, 133.9], [120, 133.9], [138, 121.2], [140, 133.1], [140, 133.1], [158, 119.7], [160, 131.6], [160, 131.6], [178, 117.6], [180, 129.4], [180, 129.4], [198, 115.1], [200, 126.8]], "stroke": "ink", "w": 1.3},
+        {"k": "line", "pts": [[220, 124.0], [320, 114.1]], "arrow": true, "w": 1.6},
+        {"k": "text", "at": [210, 170], "text": "sand steps along the shore", "as": "note"},
+        {"k": "line", "pts": [[30, 230], [80, 160]], "stroke": "#ffffff", "w": 2.4, "opacity": 0.8},
+        {"k": "line", "pts": [[90, 230], [140, 160]], "stroke": "#ffffff", "w": 2.4, "opacity": 0.8},
+        {"k": "line", "pts": [[150, 230], [200, 160]], "stroke": "#ffffff", "w": 2.4, "opacity": 0.8},
+        {"k": "line", "pts": [[210, 230], [260, 160]], "stroke": "#ffffff", "w": 2.4, "opacity": 0.8},
+        {"k": "line", "pts": [[270, 230], [320, 160]], "stroke": "#ffffff", "w": 2.4, "opacity": 0.8},
+        {"k": "line", "pts": [[330, 230], [380, 160]], "stroke": "#ffffff", "w": 2.4, "opacity": 0.8},
+        {"k": "text", "at": [14, 214], "text": "waves arrive at a slant", "as": "note"}
+      ],
+      "label": "A drift cell from above: a feeder bluff drops sand on the beach, slanting waves move it step by step along the shore, and it piles up in a spit enclosing a lagoon."
+    },
+    "title": "A drift cell",
+    "keep": [
+      "**Bluffs fail where water builds up above clay** and waves undercut the toe; the sand that falls feeds the beaches.",
+      "**Longshore drift moves sand along the shore.** Each wave runs up the beach at a slant and drains straight back down, carrying sand a step along.",
+      "**A drift cell carries sand mostly one way**, from feeder bluffs to a spit or lagoon at its far end.",
+      "**A bulkhead starves the beach.** It cuts the bluff off from the beach while waves keep carrying sand away, so beaches in front and downdrift turn to cobbles."
+    ]
+  }
 }

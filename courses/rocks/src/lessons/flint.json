@@ -260,5 +260,23 @@
       "title": "How wood turns to stone",
       "text": "Mineralising a buried log happens in stages: silica-rich water first fills open cell cavities (permineralisation), then gradually replaces the organic cell walls themselves. Silica often precipitates initially as amorphous opal before slowly recrystallising over millions of years into chalcedony and quartz, which is why geologically younger petrified wood is more often opalised."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "flint",
+        "chalcedony",
+        "agate",
+        "jasper"
+      ]
+    },
+    "title": "Quartz too fine to see",
+    "keep": [
+      "**Fine quartz is waxy and breaks in shells.** Flint, chert, chalcedony, agate and jasper have quartz hardness, a waxy luster and curved conchoidal fracture.",
+      "**A thin edge glows against a flashlight** in flint, chalcedony and agate; jasper, loaded with iron oxides or clay, stays opaque.",
+      "**The names follow the setting.** Chert comes in beds or lumps in sedimentary rock, flint is dark chert in chalk, and agate is banded chalcedony grown in a cavity.",
+      "**Wear safety glasses to break flint or obsidian.** Fresh edges are razor sharp."
+    ]
   }
 }

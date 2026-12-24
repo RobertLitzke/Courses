@@ -319,5 +319,38 @@
       "title": "QALYs",
       "text": "A quality-adjusted life year scores one year in full health as 1 and death as 0, with years spent in serious illness or disability somewhere between. Health agencies like the NHS in Britain use QALYs to compare the payoff of expensive treatments per pound spent, though disability advocates argue the scale risks valuing disabled lives below others."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "The harm principle: may the law stop it?",
+      "groups": [
+        {
+          "name": "The law may stop it",
+          "color": "bad",
+          "items": [
+            "Driving home after six pints",
+            "A police officer drunk on duty",
+            "A lie that costs someone a job"
+          ]
+        },
+        {
+          "name": "The law may not",
+          "color": "good",
+          "items": [
+            "Six pints at home alone",
+            "A motorbike without a helmet",
+            "An essay for an unpopular religion"
+          ]
+        }
+      ]
+    },
+    "title": "Utility and the harm principle",
+    "keep": [
+      "**Utilitarianism judges acts by their results**, the greatest balance of pleasure over pain for all affected, animals included.",
+      "**Mill ranked some pleasures higher**, judged by those who know both: better Socrates dissatisfied than a fool satisfied.",
+      "**Only harm to others justifies compulsion.** A person's own good is no reason to force them; others may warn and advise.",
+      "**We value more than how life feels.** Most people would refuse Nozick's experience machine."
+    ]
   }
 }

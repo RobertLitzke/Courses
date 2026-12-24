@@ -315,5 +315,42 @@
       "title": "From a jammed gas cylinder to a frying pan",
       "text": "PTFE turned up by accident in April 1938, when DuPont chemist Roy Plunkett and his assistant Jack Rebok opened a full cylinder of tetrafluoroethylene gas and nothing came out. Sawing the cylinder open revealed a waxy white powder: the gas had polymerised on its own into a slippery, inert plastic later named Teflon. It took sixteen years to reach the stove, when French engineer Marc Grégoire figured out how to bond PTFE to aluminium for his fishing gear and his wife Colette talked him into coating a frying pan, launching Tefal."
     }
+  },
+  "plate": {
+    "draw": "scale",
+    "options": {
+      "from": 50,
+      "to": 300,
+      "step": 50,
+      "unit": "°C",
+      "heat": [
+        20,
+        280
+      ],
+      "marks": [
+        {
+          "at": 100,
+          "label": "butter foams",
+          "note": "gentle heat"
+        },
+        {
+          "at": 190,
+          "label": "drops skate",
+          "note": "searing heat"
+        },
+        {
+          "at": 260,
+          "label": "non-stick limit",
+          "level": 1
+        }
+      ]
+    },
+    "title": "Reading pan heat",
+    "keep": [
+      "**Read the pan, not the dial.** Water drops that bead and skate mean searing heat, near 190 °C (375 °F).",
+      "**Butter that foams without browning means gentle heat**, held near 100 °C (212 °F) by its boiling water: right for tender eggs, garlic and shallots.",
+      "**Preheat the pan, then the fat, then add the food**, and let it release on its own once its crust has formed.",
+      "**Cast iron's weight holds heat for searing**; aluminum and copper spread it evenly; keep non-stick below about 260 °C (500 °F)."
+    ]
   }
 }

@@ -277,5 +277,151 @@
       "title": "Ranking by links",
       "text": "PageRank scores each web page according to the pages that link to it, weighting each incoming link by the source page's own score. The model represents a random surfer who clicks links endlessly, where a page's score is the fraction of time the surfer spends on that page. As shown in lesson 8, MapReduce fits this calculation naturally, running one map-and-reduce pass per step of the random walk."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 214,
+      "label": "An inverted index: each word points to a sorted list of document IDs",
+      "rows": [
+        {
+          "x": 20,
+          "y": 34,
+          "h": 30,
+          "gap": 0,
+          "name": "posting lists, sorted by document ID",
+          "cells": [
+            {
+              "w": 80,
+              "text": "map",
+              "color": "data"
+            },
+            {
+              "w": 10,
+              "fill": "gap"
+            },
+            {
+              "w": 44,
+              "text": "3",
+              "color": "request",
+              "mono": true,
+              "fill": "pale"
+            },
+            {
+              "w": 44,
+              "text": "8",
+              "color": "request",
+              "mono": true,
+              "fill": "solid"
+            },
+            {
+              "w": 44,
+              "text": "15",
+              "color": "request",
+              "mono": true,
+              "fill": "pale"
+            },
+            {
+              "w": 44,
+              "text": "42",
+              "color": "request",
+              "mono": true,
+              "fill": "solid"
+            },
+            {
+              "w": 44,
+              "text": "57",
+              "color": "request",
+              "mono": true,
+              "fill": "pale"
+            }
+          ]
+        },
+        {
+          "x": 20,
+          "y": 74,
+          "h": 30,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 80,
+              "text": "tile",
+              "color": "data"
+            },
+            {
+              "w": 10,
+              "fill": "gap"
+            },
+            {
+              "w": 44,
+              "text": "8",
+              "color": "request",
+              "mono": true,
+              "fill": "solid"
+            },
+            {
+              "w": 44,
+              "text": "9",
+              "color": "request",
+              "mono": true,
+              "fill": "pale"
+            },
+            {
+              "w": 44,
+              "text": "42",
+              "color": "request",
+              "mono": true,
+              "fill": "solid"
+            }
+          ]
+        },
+        {
+          "x": 20,
+          "y": 140,
+          "h": 30,
+          "gap": 0,
+          "name": "map tile: documents in both lists",
+          "cells": [
+            {
+              "w": 80,
+              "text": "both",
+              "color": "answer"
+            },
+            {
+              "w": 10,
+              "fill": "gap"
+            },
+            {
+              "w": 44,
+              "text": "8",
+              "color": "answer",
+              "mono": true
+            },
+            {
+              "w": 44,
+              "text": "42",
+              "color": "answer",
+              "mono": true
+            }
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "x": 20,
+          "y": 200,
+          "text": "partitioned by document: ask every shard, merge the top results",
+          "quiet": true
+        }
+      ]
+    },
+    "title": "Crawling, indexing, completing",
+    "keep": [
+      "**Precompute in batch, serve by lookup.** Crawling, indexing and building completions run ahead of time.",
+      "**A crawler keeps a queue per host** and a min-heap of the time each host may next be fetched, so the politeness delay never stalls the fetchers.",
+      "**An inverted index maps each word to a sorted list of document IDs**; partitioned by document, a query asks every shard and merges the top results.",
+      "**Precompute each prefix's top completions**, hash prefixes across shards, cache the hottest short ones at the edge, and let a slow shard return nothing."
+    ]
   }
 }

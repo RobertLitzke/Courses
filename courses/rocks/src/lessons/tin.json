@@ -209,5 +209,23 @@
       "title": "The tin islands",
       "text": "Herodotus, writing about 430 BC, said he knew nothing for certain of the islands called the Cassiterides 'from which our tin comes'. Later writers placed them somewhere off the Atlantic coast of Spain or Britain, and nobody has settled which islands, if any, were meant."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "cassiterite",
+        "magnetite",
+        "hematite",
+        "tourmaline"
+      ]
+    },
+    "title": "Cassiterite and its look-alikes",
+    "keep": [
+      "**Bronze is copper with about a tenth tin**, harder and easier to cast than copper.",
+      "**Almost all tin comes from cassiterite**, which forms in veins in and around granites.",
+      "**Cassiterite is very heavy and scratches glass**, ignores a magnet and leaves a pale, almost white streak; it gathers in stream gravels below its granite as a placer.",
+      "**Its look-alikes differ.** Magnetite pulls a magnet and streaks black, hematite streaks red-brown, and tourmaline and garnet are much lighter in the hand."
+    ]
   }
 }

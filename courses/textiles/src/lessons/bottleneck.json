@@ -144,5 +144,47 @@
     }
   ],
   "summary": ["**The flying shuttle deepened the yarn shortage.** Kay's shuttle of 1733 let weavers work faster and wider, so they needed even more yarn from hand spinners.", "**A spinning machine had to draft.** Twisting is easy, but drawing fibres out thin and even was the skill every spinning machine had to copy.", "**Three machines each met a different need.** Hargreaves's jenny spun weak weft at home, Arkwright's water frame spun strong warp in mills, and Crompton's mule matched India's finest yarn.", "**Each fix moved the bottleneck.** Once spinning got faster, weaving became the slow step again, and home spinners lost their income."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "timeline",
+    "options": {
+      "from": 1730,
+      "to": 1790,
+      "ticks": [
+        1730,
+        1750,
+        1770,
+        1790
+      ],
+      "height": 300,
+      "events": [
+        [
+          1733,
+          "Kay's flying shuttle"
+        ],
+        [
+          1738,
+          "Paul and Wyatt's roller drafting"
+        ],
+        [
+          1765,
+          "Hargreaves's spinning jenny, mid 1760s"
+        ],
+        [
+          1769,
+          "Arkwright's water frame"
+        ],
+        [
+          1779,
+          "Crompton's mule"
+        ]
+      ]
+    },
+    "title": "The spinning machines",
+    "keep": [
+      "**Every spinning machine had to draft.** Twist is easy; drawing the fibers out thin and even was the skill to copy.",
+      "**Each machine met a different need.** The jenny spun soft weft in a cottage, the water frame strong warp in a mill, and the mule yarn both strong and very fine.",
+      "**Each fix moved the bottleneck.** The flying shuttle made spinning the slow step, the spinning machines made weaving slow again, and carding engines freed the preparing of fiber."
+    ]
+  }
 }

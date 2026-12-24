@@ -286,5 +286,121 @@
       "title": "TAO",
       "text": "TAO, described by Nathan Bronson and colleagues at the USENIX Annual Technical Conference in June 2013, stores graph objects (users, posts, locations) and associations (likes, friendships, comments). It is optimised for social graph queries such as fetching the most recent 50 comments on a post, using a two-tier hierarchy of follower and leader caches in front of sharded MySQL databases."
     }
+  },
+  "plate": {
+    "draw": "sequence",
+    "options": {
+      "h": 290,
+      "label": "A lease: one reader refills a missing key while the others wait and read the cache again",
+      "lanes": [
+        {
+          "id": "a",
+          "label": "reader A"
+        },
+        {
+          "id": "b",
+          "label": "reader B"
+        },
+        {
+          "id": "mc",
+          "label": "memcache"
+        },
+        {
+          "id": "db",
+          "label": "database"
+        }
+      ],
+      "tMax": 100,
+      "messages": [
+        {
+          "from": "a",
+          "to": "mc",
+          "send": 2,
+          "arrive": 10,
+          "label": "get",
+          "color": "request",
+          "at": 0.25
+        },
+        {
+          "from": "mc",
+          "to": "a",
+          "send": 12,
+          "arrive": 20,
+          "label": "miss, token",
+          "color": "clock",
+          "at": 0.3
+        },
+        {
+          "from": "b",
+          "to": "mc",
+          "send": 18,
+          "arrive": 26,
+          "color": "request"
+        },
+        {
+          "from": "mc",
+          "to": "b",
+          "send": 28,
+          "arrive": 36,
+          "label": "wait",
+          "color": "busy"
+        },
+        {
+          "from": "a",
+          "to": "db",
+          "send": 26,
+          "arrive": 40,
+          "label": "read",
+          "color": "request",
+          "at": 0.82
+        },
+        {
+          "from": "db",
+          "to": "a",
+          "send": 44,
+          "arrive": 58,
+          "color": "answer"
+        },
+        {
+          "from": "a",
+          "to": "mc",
+          "send": 62,
+          "arrive": 70,
+          "label": "set, token",
+          "color": "write",
+          "at": 0.3
+        },
+        {
+          "from": "b",
+          "to": "mc",
+          "send": 76,
+          "arrive": 84,
+          "color": "request"
+        },
+        {
+          "from": "mc",
+          "to": "b",
+          "send": 86,
+          "arrive": 94,
+          "label": "hit",
+          "color": "answer"
+        }
+      ],
+      "marks": [
+        {
+          "lane": "db",
+          "at": 41,
+          "text": "one query",
+          "color": "answer"
+        }
+      ]
+    },
+    "title": "Leases against a thundering herd",
+    "keep": [
+      "**A miss on a hot key sends every reader to the database** while the value is refilled: a thundering herd.",
+      "**A lease lets one client refill a key.** Memcache gives a key's token at most once every 10 seconds; others wait and read the cache again.",
+      "**A delete voids outstanding lease tokens**, so a slow reader cannot set a stale value.",
+      "**Send invalidations from the database's commit log**, so a delete arrives for every committed write even if a web server crashes."
+    ]
   }
 }

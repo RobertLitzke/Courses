@@ -256,5 +256,37 @@
       "title": "The marketplace of ideas",
       "text": "Mill never used the phrase \"marketplace of ideas\". It grew out of American Supreme Court opinions echoing him: Justice Oliver Wendell Holmes Jr. defended \"free trade in ideas\" in 1919, and Justice Louis Brandeis wrote in 1927 that the remedy for bad speech is \"more speech, not enforced silence\"."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "Most people cannot weigh the evidence on technical questions."
+        },
+        {
+          "text": "For them the reliable guide is expert consensus."
+        },
+        {
+          "text": "Giving a fringe view equal weight makes the consensus look weaker."
+        },
+        {
+          "text": "So on settled questions, equal time can leave people believing less of the truth.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "Consensus is kept honest only if dissenters are heard.",
+          "kind": "objection",
+          "against": 2
+        }
+      ]
+    },
+    "title": "Free speech and its limits",
+    "keep": [
+      "**Silencing a view assumes infallibility**, and even true beliefs go stale as dead dogma without challenge.",
+      "**Mill drew the line at direct harm.** \"Corn dealers starve the poor\" may be printed, not shouted at a mob outside a dealer's house.",
+      "**A bubble leaves outside voices unheard; an echo chamber teaches members to distrust them.**",
+      "**Testimonial injustice discounts a speaker through prejudice.** Speaking freely falls short without being heard."
+    ]
   }
 }

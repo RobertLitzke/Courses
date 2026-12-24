@@ -131,5 +131,42 @@
     }
   ],
   "summary": ["**Japanese indigo comes from a knotweed.** Tade-ai holds the same dye molecule as Indian indigo, and Tokushima composted it into sukumo that was shipped across Japan.", "**Bacteria make the Japanese indigo vat work.** Feeding on bran in a fermented vat, they turn the insoluble indigo soluble so it can dye the cloth.", "**Deep shades come from many dips.** Each dip adds only a thin layer of colour, so the darkest blue takes twenty or more.", "**Sumptuary laws dressed Edo commoners in indigo cotton.** Barred from silk, they wore indigo cotton because it was tough, cheap and allowed."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "chain": true,
+      "rows": [
+        {
+          "name": "Tade-ai leaves",
+          "sub": "A knotweed with the same dye as Indian indigo"
+        },
+        {
+          "name": "Sukumo",
+          "sub": "Leaves composted about three months",
+          "color": "iron"
+        },
+        {
+          "name": "The vat",
+          "sub": [
+            "Wood ash lye, slaked lime, wheat bran, warmth;",
+            "bacteria make the indigo soluble"
+          ],
+          "color": "leuco"
+        },
+        {
+          "name": "Dip and air, again and again",
+          "sub": "Twenty or more dips for the darkest blue",
+          "color": "indigo"
+        }
+      ]
+    },
+    "title": "Japanese indigo",
+    "keep": [
+      "**Each dip adds only a thin layer**, so a pale blue takes one or two dips and *kachi-iro*, a blue so deep it looks black, twenty or more.",
+      "**A fermentation vat is tended like a living thing**, fed and stirred daily, and lasts for months.",
+      "**A kimono is cut from one bolt** of about 36 to 40 cm by 12 to 13 m, in straight pieces with almost no waste, so it can be unpicked and remade.",
+      "**Boro is cloth patched over generations**, held with *sashiko*, rows of small running stitches that also quilt the layers."
+    ]
+  }
 }

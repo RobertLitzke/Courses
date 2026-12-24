@@ -297,5 +297,43 @@
       "title": "Clarified butter versus ghee",
       "text": "French clarified butter and Indian ghee start the same way, by melting butter to separate fat from water and milk solids, but stop at different moments. Clarified butter is skimmed and strained as soon as the water evaporates, keeping a clean, mild dairy taste; ghee cooks longer so the milk solids toast and brown by Maillard reactions before straining, leaving behind its deeper nutty aroma."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "tiles": [
+        {
+          "name": "High heat",
+          "color": "hot",
+          "lines": [
+            "refined neutral oils, ghee"
+          ],
+          "shape": "drop"
+        },
+        {
+          "name": "Moderate heat",
+          "color": "warm",
+          "lines": [
+            "butter, olive oil"
+          ],
+          "shape": "drop"
+        },
+        {
+          "name": "Off the heat",
+          "color": "rich",
+          "lines": [
+            "toasted and fine oils"
+          ],
+          "shape": "drop"
+        }
+      ]
+    },
+    "title": "Fats by the heat they take",
+    "keep": [
+      "**Aroma dissolves in fat**, so spices fried in oil or ghee taste far stronger than the same spices simmered in the pot.",
+      "**Bloom in order**: whole spices first, then fresh aromatics, then ground spices for only a few seconds, since their fine powder burns fast.",
+      "**Pick a fat by the heat, then by its flavor**: refined neutral oil or ghee to sear and fry, butter and olive oil for moderate heat, toasted oils to finish.",
+      "**Keep garlic or herbs in oil in the fridge** and use them within four days; botulism can grow in oil at room temperature."
+    ]
   }
 }

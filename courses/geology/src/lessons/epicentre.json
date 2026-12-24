@@ -237,5 +237,35 @@
       "title": "Distant quakes",
       "text": "For distant quakes the waves dive deep into the mantle, where rock is stiffer and they travel faster, so the simple 8-kilometre-per-second rule no longer holds. Seismologists instead use tables of travel times measured from many past earthquakes."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 250,
+      "items": [
+        {"k": "circle", "c": [70, 70], "r": 160.8, "stroke": "pressure", "w": 1.4, "fill": "none"},
+        {"k": "poly", "pts": [[64, 75], [76, 75], [70, 64]], "fill": "ink"},
+        {"k": "text", "at": [79, 74], "text": "A", "as": "name"},
+        {"k": "circle", "c": [350, 60], "r": 146.7, "stroke": "pressure", "w": 1.4, "fill": "none"},
+        {"k": "poly", "pts": [[344, 65], [356, 65], [350, 54]], "fill": "ink"},
+        {"k": "text", "at": [359, 64], "text": "B", "as": "name"},
+        {"k": "circle", "c": [260, 226], "r": 105.8, "stroke": "pressure", "w": 1.4, "fill": "none"},
+        {"k": "poly", "pts": [[254, 231], [266, 231], [260, 220]], "fill": "ink"},
+        {"k": "text", "at": [269, 230], "text": "C", "as": "name"},
+        {"k": "circle", "c": [220, 128], "r": 5, "fill": "heat"},
+        {"k": "tag", "at": [220, 128], "to": [150, 150], "name": "epicenter", "anchor": "end", "subs": ["where all three meet"]},
+        {"k": "poly", "pts": [[6, 6], [196, 6], [196, 48], [6, 48]], "fill": "#faf4e8", "opacity": 0.85},
+        {"k": "text", "at": [12, 22], "text": "each second of S minus P", "as": "name"},
+        {"k": "text", "at": [12, 38], "text": "adds about 8 km of distance", "as": "note"}
+      ],
+      "label": "Three seismic stations, each with a circle of the distance read from its S minus P lag; the circles meet at the epicenter."
+    },
+    "title": "Finding an epicenter",
+    "keep": [
+      "**An earthquake sends two body waves.** P waves squeeze the rock, about 6 km/s in the upper crust; S waves shake it sideways, about 3.5 km/s, and cannot cross a liquid.",
+      "**The S minus P lag gives the distance.** For a nearby quake each second between the arrivals adds about 8 km.",
+      "**Three stations find the epicenter**, where their distance circles meet.",
+      "**Each step of magnitude is ten times the ground motion** and about 32 times the energy."
+    ]
   }
 }

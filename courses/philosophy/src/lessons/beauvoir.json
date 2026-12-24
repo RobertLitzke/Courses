@@ -327,5 +327,37 @@
       "title": "Gender performativity",
       "text": "In Gender Trouble (1990), the American philosopher Judith Butler pushed Beauvoir's idea further. Rather than an inner self wearing gender roles like clothes, gender is created through repeated acts, gestures, speech and dress. Butler also argued that cultural categories already guide how we read bodily \"sex\" itself."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "Bodies differ, but what a difference means depends on the society."
+        },
+        {
+          "text": "Societies make men the standard and women the Other."
+        },
+        {
+          "text": "Girls are raised to fit that role, and come to see it as their nature."
+        },
+        {
+          "text": "So one is not born, but rather becomes, a woman.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "Biology shapes average differences in behavior too.",
+          "kind": "objection",
+          "against": 1
+        }
+      ]
+    },
+    "title": "One is not born a woman",
+    "keep": [
+      "**Femininity is made, not born.** The qualities labeled feminine are taught, not fixed by nature.",
+      "**The body is a situation, not a fate.** Physical differences are real; society decides how much they weigh.",
+      "**Men cast women as the Other.** Men took themselves as the default human being and defined women in relation to them.",
+      "**Situation shapes freedom.** Others can narrow your real options, so to will yourself free is to will others free."
+    ]
   }
 }

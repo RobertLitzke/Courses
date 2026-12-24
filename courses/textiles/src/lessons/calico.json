@@ -174,5 +174,48 @@
     }
   ],
   "summary": ["**India led the world in cotton.** Its spinners made the finest yarn and its dyers the fastest colours on cotton, for markets all round the Indian Ocean.", "**Indian cloth bought spices.** In Southeast Asia it worked as currency, so the European companies had to buy cloth in India first.", "**European demand for cotton came first.** Households worked more to buy goods like printed cotton, and by the 1680s the East India Company shipped over a million pieces in some years.", "**Bans on Indian cotton helped Lancashire.** England's Acts of 1700 and 1721 banned printed Indian cotton and then its wearing, but they protected fustian, so Lancashire's part-cotton industry grew."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "hours",
+      "options": {
+        "item": "10 m of fine chintz, India, about 1680",
+        "stages": [
+          {
+            "stage": "Cleaning fibre",
+            "hours": 150,
+            "who": "household"
+          },
+          {
+            "stage": "Spinning",
+            "hours": 1350,
+            "who": "household"
+          },
+          {
+            "stage": "Weaving",
+            "hours": 250,
+            "who": "waged"
+          },
+          {
+            "stage": "Bleaching",
+            "hours": 60,
+            "who": "waged"
+          },
+          {
+            "stage": "Printing, dyeing",
+            "hours": 300,
+            "who": "waged"
+          }
+        ]
+      }
+    },
+    "title": "Hours in Indian chintz",
+    "keep": [
+      "**Spinning was most of the work** in a printed cotton, as in any handmade cloth.",
+      "**Chintz is mordant painting.** Two mordants painted on one cloth and dyed once give two colors.",
+      "**Calico is plain white cotton; chintz is painted and printed.** The English bans of 1700 and 1721 struck at the printed cloth.",
+      "**Fustian, linen warp and cotton weft, was exempt**, so Lancashire's part cotton cloth grew behind the ban."
+    ]
+  }
 }

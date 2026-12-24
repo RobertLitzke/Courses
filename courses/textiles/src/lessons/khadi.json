@@ -164,5 +164,173 @@
     }
   ],
   "summary": ["**British machine cloth ruined India's hand spinners.** Cheap British yarn and cloth entered India at low duties from the early 19th century, though many handloom weavers adapted to machine yarn.", "**Indian-owned mills grew despite policy.** From 1854 merchants opened mills in Bombay and Ahmedabad, while low tariffs and the cotton excise of 1896 favoured Lancashire.", "**Cloth became politics.** The swadeshi boycott of 1905 and the bonfires of 1921 targeted British cloth, and by the 1930s Indian mills wove several times what India imported.", "**Gandhi's khadi was a symbol.** Daily spinning offered work to idle farmers and made support for independence a visible daily practice."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "series",
+      "options": {
+        "from": 1900,
+        "to": 1940,
+        "ticks": [
+          1900,
+          1910,
+          1920,
+          1930,
+          1940
+        ],
+        "panels": [
+          {
+            "title": "Cotton cloth in India",
+            "unit": "million yards a year",
+            "max": 4000,
+            "lines": [
+              {
+                "name": "Imported",
+                "color": "britain",
+                "points": [
+                  [
+                    1900,
+                    2000
+                  ],
+                  [
+                    1905,
+                    2400
+                  ],
+                  [
+                    1910,
+                    2600
+                  ],
+                  [
+                    1913,
+                    3200
+                  ],
+                  [
+                    1916,
+                    1900
+                  ],
+                  [
+                    1920,
+                    1500
+                  ],
+                  [
+                    1925,
+                    1800
+                  ],
+                  [
+                    1929,
+                    1900
+                  ],
+                  [
+                    1931,
+                    900
+                  ],
+                  [
+                    1935,
+                    950
+                  ],
+                  [
+                    1940,
+                    580
+                  ]
+                ],
+                "at": [
+                  1913,
+                  3200
+                ]
+              },
+              {
+                "name": "Indian mills",
+                "color": "india",
+                "points": [
+                  [
+                    1900,
+                    420
+                  ],
+                  [
+                    1905,
+                    650
+                  ],
+                  [
+                    1910,
+                    1040
+                  ],
+                  [
+                    1913,
+                    1160
+                  ],
+                  [
+                    1916,
+                    1580
+                  ],
+                  [
+                    1920,
+                    1640
+                  ],
+                  [
+                    1925,
+                    1970
+                  ],
+                  [
+                    1929,
+                    2420
+                  ],
+                  [
+                    1931,
+                    2560
+                  ],
+                  [
+                    1935,
+                    3570
+                  ],
+                  [
+                    1940,
+                    4000
+                  ]
+                ]
+              },
+              {
+                "name": "Handlooms (rough)",
+                "color": "soft",
+                "dashed": true,
+                "points": [
+                  [
+                    1900,
+                    1000
+                  ],
+                  [
+                    1910,
+                    1100
+                  ],
+                  [
+                    1920,
+                    1100
+                  ],
+                  [
+                    1930,
+                    1300
+                  ],
+                  [
+                    1940,
+                    1500
+                  ]
+                ],
+                "at": [
+                  1928,
+                  560
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "title": "Cloth in India, 1900 to 1940",
+    "keep": [
+      "**Machine yarn nearly wiped out hand spinning** in India; many handloom weavers survived by weaving it.",
+      "**Swadeshi means of one's own country**: the boycott of British cloth from 1905, and the bonfires of foreign cloth in 1921.",
+      "**Khadi is cloth hand-spun and hand-woven in India.** It was a few percent of the supply at most; Indian mills replaced most imports.",
+      "**Gandhi's spinning was politics**: work for idle farmers, and a daily, visible practice of support for independence."
+    ]
+  }
 }

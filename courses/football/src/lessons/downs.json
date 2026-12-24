@@ -212,5 +212,17 @@
       "title": "The last drop-kick score",
       "text": "Drop kicks are still legal in the NFL. On January 1, 2006, Patriots quarterback Doug Flutie drop-kicked an extra point against Miami, the first successful drop kick for points in an NFL game since the Bears' Ray McLean made one in the 1941 championship game, and still the most recent."
     }
+  },
+  "plate": {
+    "draw": "field",
+    "options": {
+      "show": "downs"
+    },
+    "title": "Downs and the line to gain",
+    "keep": [
+      "**A down is a deadline.** Gain ten yards in four downs or give up the ball where the last play ended.",
+      "**Teams play for whatever the scoring rewards.** When a field goal was worth more than a touchdown, offenses worked to set up kicks.",
+      "**Field position is worth something by itself**, which is why a team will punt the ball away to move the other side back."
+    ]
   }
 }

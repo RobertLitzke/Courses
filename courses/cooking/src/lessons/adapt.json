@@ -306,5 +306,51 @@
       "title": "Why melted ice cream tastes too sweet",
       "text": "In 2005 Karel Talavera and colleagues in Leuven found that TRPM5, a microscopic channel in taste cells that helps fire sweet signals to the brain, responds far more strongly warm than cold. Chilling a custard mutes its sweetness, which is why ice-cream makers pack in far more sugar than you would ever enjoy in a warm drink. Let a scoop melt on the counter, and all that hidden sugar hits at once."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "tiles": [
+        {
+          "name": "Acid",
+          "color": "sour",
+          "lines": [
+            "tamarind for lime"
+          ],
+          "shape": "drop"
+        },
+        {
+          "name": "Richness",
+          "color": "rich",
+          "lines": [
+            "coconut milk for cream"
+          ],
+          "shape": "drop"
+        },
+        {
+          "name": "Savory depth",
+          "color": "umami",
+          "lines": [
+            "white miso for parmesan"
+          ],
+          "shape": "disc"
+        },
+        {
+          "name": "Thickening",
+          "color": "starch",
+          "lines": [
+            "potato starch for cornstarch"
+          ],
+          "shape": "disc"
+        }
+      ]
+    },
+    "title": "Swap by the job",
+    "keep": [
+      "**Scale by weight, then adjust the cookware**: evaporation follows surface area, crowding stops browning, and cooking time follows the size of each piece.",
+      "**Substitute by the job an ingredient does**, acid, fat, umami or starch, not by how it looks.",
+      "**Baking soda and baking powder cannot stand in for each other**, and bread flour and cake flour behave very differently.",
+      "**Taste at every layer**: only dilution lowers salt, and food eaten cold tastes flatter, so check a cold dish's seasoning chilled."
+    ]
   }
 }

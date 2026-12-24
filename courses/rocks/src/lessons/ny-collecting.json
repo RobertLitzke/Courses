@@ -187,5 +187,49 @@
     "Road cuts are for looking at from a safe place, private land needs the owner's word, and fee-dig mines give it to anyone who pays.",
     "Take a few pieces, note where each came from, keep back from rock faces, and wear **safety glasses** whenever a hammer touches rock."
   ],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "rules",
+    "options": {
+      "rows": [
+        [
+          "no",
+          "State parks and historic sites",
+          "rocks and fossils stay"
+        ],
+        [
+          "ask",
+          "State conservation land",
+          "only with a permit"
+        ],
+        [
+          "no",
+          "National park sites",
+          "no collecting"
+        ],
+        [
+          "look",
+          "Road cuts",
+          "look from a safe place"
+        ],
+        [
+          "ask",
+          "Private land and streams",
+          "ask the owner"
+        ],
+        [
+          "yes",
+          "Fee-dig sites",
+          "open to anyone who pays"
+        ]
+      ]
+    },
+    "title": "Collecting in New York",
+    "keep": [
+      "**A stone belongs to whoever owns or manages the land it lies on**, so collecting needs their permission.",
+      "**State parks and national park sites forbid collecting**; state conservation land forbids it without a permit.",
+      "**Road cuts are for looking at** from a safe place; private land needs the owner's word, and fee-dig mines give it to anyone who pays.",
+      "**Keep back from rock faces and wear safety glasses** whenever a hammer touches rock."
+    ]
+  }
 }

@@ -155,5 +155,123 @@
     "budget": { "kind": "technical", "title": "Retry budgets", "text": "A budget tracks the ratio of retries to initial requests over a recent time window, and a client stops retrying when the budget is spent. Google's SRE book recommends capping retries at 10% of total requests per client, alongside a maximum of three attempts per request." },
     "fuse": { "kind": "digression", "title": "From the fuse box", "text": "An electrical circuit breaker trips when current is too high so a fault in one appliance does not set the building's wiring on fire, and a person must flip it back once the fault is fixed. The software version resets itself automatically via half-open test calls so engineers do not have to be paged to reset it." },
     "sps": { "kind": "technical", "title": "Stream starts per second", "text": "Netflix chose stream starts per second as its primary health metric because it directly reflects user experience: when playback breaks, users press play and nothing happens, causing the rate to drop within seconds. Its daily and weekly traffic curve is predictable enough that an unexpected dip stands out immediately." }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "label": "Calls at each layer when every one of five layers tries three times",
+      "x": {
+        "min": 0.5,
+        "max": 5.5,
+        "ticks": [
+          [
+            1,
+            "layer 1"
+          ],
+          [
+            2,
+            "2"
+          ],
+          [
+            3,
+            "3"
+          ],
+          [
+            4,
+            "4"
+          ],
+          [
+            5,
+            "5"
+          ]
+        ],
+        "name": "three tries at each of five layers"
+      },
+      "y": {
+        "min": 0,
+        "max": 260,
+        "ticks": [
+          [
+            0,
+            "0"
+          ],
+          [
+            100,
+            "100"
+          ],
+          [
+            200,
+            "200"
+          ]
+        ],
+        "name": "calls from one request"
+      },
+      "series": [
+        {
+          "pts": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              3,
+              27
+            ],
+            [
+              4,
+              81
+            ],
+            [
+              5,
+              243
+            ]
+          ],
+          "bars": true,
+          "width": 40,
+          "color": "busy"
+        }
+      ],
+      "dots": [
+        {
+          "x": 3,
+          "y": 27,
+          "color": "busy",
+          "text": "27",
+          "dx": 0,
+          "dy": -10,
+          "anchor": "middle"
+        },
+        {
+          "x": 4,
+          "y": 81,
+          "color": "busy",
+          "text": "81",
+          "dx": 0,
+          "dy": -10,
+          "anchor": "middle"
+        },
+        {
+          "x": 5,
+          "y": 243,
+          "color": "busy",
+          "text": "243",
+          "dx": -26,
+          "dy": 5,
+          "anchor": "end"
+        }
+      ]
+    },
+    "title": "Retry storms",
+    "keep": [
+      "**A slow dependency is worse than a dead one.** Threads in use = arrival rate × holding time, so a call slowing from 30 ms to 3 s can drain a shared pool.",
+      "**Time out just above the 99.9th-percentile latency**; a circuit breaker stops calls for a cooldown once failures cross a threshold, and a bulkhead gives a dependency its own bounded pool.",
+      "**Retry at one layer only**, cap the attempts, and back off with random jitter: three tries at each of five layers make 243 calls at the bottom.",
+      "**Exercise fault handling on purpose**, in production, while engineers are there to fix what breaks."
+    ]
   }
 }

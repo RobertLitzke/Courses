@@ -177,5 +177,19 @@
       "title": "Fifty-one yards a punt, 1940",
       "text": "Baugh averaged 51.4 yards a punt in 1940, an NFL record that stood until Ryan Stonehouse of Tennessee beat it in 2022. Like other single-wing tailbacks he often quick-kicked on third down from his usual spot, catching the defense with nobody back to field the ball."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "man-zone",
+      "variant": "man",
+      "defense": true
+    },
+    "title": "Man and zone",
+    "keep": [
+      "**In man coverage each defender follows one receiver.** In zone coverage defenders guard areas and watch the passer.",
+      "**Watch a defender when a receiver crosses the field.** He goes along in man and stays in his area in zone.",
+      "**The threat of a long pass moves the defensive backs deeper**, and that leaves room for shorter throws."
+    ]
   }
 }

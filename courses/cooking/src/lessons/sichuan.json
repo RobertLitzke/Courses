@@ -294,5 +294,36 @@
       "title": "A pepper from the citrus family",
       "text": "Sichuan pepper is not true pepper at all, but the dried fruit husk of prickly ash trees (*Zanthoxylum*) in the citrus family alongside lemons and limes, which explains its bright peel-like scent. In 1968, the United States banned imports over fears the husks could introduce citrus canker, a bacterial crop disease. Imports resumed legally only in 2005, once suppliers agreed to heat-treat shipments to kill the bacterium."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "join": "+",
+      "tiles": [
+        {
+          "name": "Chili",
+          "color": "chilli",
+          "lines": [
+            "capsaicin: hot"
+          ],
+          "shape": "pod"
+        },
+        {
+          "name": "Sichuan pepper",
+          "color": "steel",
+          "lines": [
+            "sanshool: numbing"
+          ],
+          "shape": "disc"
+        }
+      ]
+    },
+    "title": "Hot and numbing, málà",
+    "keep": [
+      "**Sichuan cooking names its compound flavors**, each a fixed balance: fish-fragrant is sweet, sour, garlicky and hot, with no fish.",
+      "**Chili and Sichuan pepper work on different nerves**, so hot and numbing (málà) stack together.",
+      "**Buy Sichuan pepper whole**, pick out black seeds and twigs, toast gently and grind fresh; fry chopped doubanjiang over medium-low heat until the oil turns red.",
+      "**Dry-frying drives the water out of green beans** until blistered and tender; fragile chilies and peppercorns go in for the last 30 seconds."
+    ]
   }
 }

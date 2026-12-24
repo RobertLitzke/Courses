@@ -180,5 +180,18 @@
     "Coloured stones are judged mainly by hue, tone and saturation, and origin can matter as much as appearance.",
     "Laboratory-grown diamonds are real diamond and pass every home test; only a gem laboratory can tell them from natural ones, and the same goes for most treatments."
   ],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "carat"
+    },
+    "title": "The four Cs",
+    "keep": [
+      "**Diamonds are graded by the four Cs**: color from D (colorless) to Z, clarity under a 10× loupe, cut, and carat weight.",
+      "**A carat is 0.2 g**, a measure of weight, not size; width grows only as the cube root of weight, while price climbs much faster than weight.",
+      "**Colored stones are judged mainly by hue, tone and saturation**, and origin can matter as much as appearance.",
+      "**Laboratory-grown diamonds are real diamond** and pass every home test; only a gem laboratory can tell them from natural ones."
+    ]
+  }
 }

@@ -299,5 +299,49 @@
       "title": "Locke on land in America",
       "text": "In the *Second Treatise*, Locke wrote, \"In the beginning all the world was America\", treating hunter-gatherer or lightly farmed territory as unowned commons open to anyone who ploughed and fenced it. English colonists and later legal theorists invoked that logic to argue indigenous nations lacked true title to land they had inhabited for millennia."
     }
+  },
+  "plate": {
+    "draw": "matrix",
+    "options": {
+      "corner": "points: yours, theirs",
+      "rows": [
+        "You cooperate",
+        "You defect"
+      ],
+      "cols": [
+        "They cooperate",
+        "They defect"
+      ],
+      "cells": [
+        [
+          "3, 3",
+          "0, 5"
+        ],
+        [
+          "5, 0",
+          "1, 1"
+        ]
+      ],
+      "mark": [
+        {
+          "r": 1,
+          "c": 0,
+          "color": "defect",
+          "label": "Defecting scores more whatever they do"
+        },
+        {
+          "r": 1,
+          "c": 1,
+          "color": "defect"
+        }
+      ]
+    },
+    "title": "The prisoner's dilemma",
+    "keep": [
+      "**Hobbes's state of nature is a war of all against all.** Equality, scarcity and mistrust make life \"solitary, poor, nasty, brutish, and short\".",
+      "**In a one-off prisoner's dilemma, defecting always pays more**, yet both defecting leaves both worse off than both cooperating.",
+      "**Repeated meetings favor tit for tat**, which cooperates first and then copies the partner's last move. Axelrod called it the shadow of the future.",
+      "**Hobbes rests government on a sovereign's sword; Locke on consent.** For Locke, government guards life, liberty and property, and citizens may resist a ruler who breaks that trust."
+    ]
   }
 }

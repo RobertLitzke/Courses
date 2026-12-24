@@ -336,5 +336,38 @@
       "title": "Russell and the tobacco tin",
       "text": "Bertrand Russell recalled walking back from buying a tin of tobacco one day in 1894, tossing it into the air, and shouting, \"Great Scott, the ontological argument is sound.\" He soon reversed course and became one of the 20th century's best-known atheists."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "God is all-powerful, all-knowing and wholly good."
+        },
+        {
+          "text": "A wholly good being prevents suffering whenever it can."
+        },
+        {
+          "text": "There is suffering."
+        },
+        {
+          "text": "So there is no God of that kind.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "A good being may allow suffering as the price of free will.",
+          "kind": "objection",
+          "against": 2,
+          "who": "Augustine"
+        }
+      ]
+    },
+    "title": "The problem of evil",
+    "keep": [
+      "**The problem of evil sets suffering against a God** who is all-powerful, all-knowing and wholly good.",
+      "**Augustine answered with free will.** A world of free creatures is worth the evil they choose, and evil is a lack of good, not a thing God made.",
+      "**Natural evils are the harder case.** Plantinga's free-will defense largely answered the strict contradiction, leaving evils like earthquakes harder to explain.",
+      "**Anselm's ontological argument proves too much.** The same reasoning would prove Gaunilo's perfect island exists, and Kant argued existence is no added quality."
+    ]
   }
 }

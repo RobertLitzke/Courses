@@ -208,5 +208,54 @@
     "Vinegar can dissolve calcite from around quartz crystals, but test every mineral on a specimen first and soak it in several changes of plain water afterwards.",
     "Store specimens dry and out of sun in stable plastic or acid-free card, keep pyrite driest of all, and wet any rock that may hold asbestos before brushing it."
   ],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "rules",
+    "options": {
+      "rows": [
+        [
+          "yes",
+          "Most stones",
+          "lukewarm water, a little soap, a soft brush"
+        ],
+        [
+          "no",
+          "Halite",
+          "no water: brush it dry"
+        ],
+        [
+          "care",
+          "Gypsum, mica, soft stones",
+          "a quick rinse, no scrubbing"
+        ],
+        [
+          "no",
+          "Calcite, malachite, pearl, coral",
+          "no vinegar on what you keep"
+        ],
+        [
+          "no",
+          "Fluorite, opal, emerald",
+          "no hot water, no ultrasonic"
+        ],
+        [
+          "care",
+          "Serpentinite",
+          "wet it before brushing"
+        ]
+      ],
+      "key": {
+        "yes": "safe",
+        "no": "harms it",
+        "care": "take care"
+      }
+    },
+    "title": "Cleaning a specimen",
+    "keep": [
+      "**Start gently.** Lukewarm water, a little soap and a soft brush clean most stones.",
+      "**Test a scraping of each mineral with vinegar** before soaking; vinegar frees quartz from calcite, then soak the stone in several changes of plain water.",
+      "**Store specimens dry and out of sun** in stable plastic or acid-free card; keep pyrite driest of all.",
+      "**Wet any rock that may hold asbestos before brushing it**, and never sand or saw it."
+    ]
+  }
 }

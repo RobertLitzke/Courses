@@ -329,5 +329,42 @@
       "title": "Shoemaker on the Moon",
       "text": "Addison's disease, a disorder of the adrenal glands, kept Shoemaker off the astronaut roster; he later recommended Harrison Schmitt for the flight he could not make. After Shoemaker died in a car crash in Australia in 1997 while studying impact craters, a capsule of his ashes was carried to the Moon aboard the Lunar Prospector spacecraft in 1998."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 250,
+      "items": [
+        {"k": "poly", "pts": [[0, 110], [420, 110], [420, 251], [0, 251]], "fill": "#d9b98a"},
+        {"k": "poly", "pts": [[0, 140], [420, 140], [420, 251], [0, 251]], "fill": "#b4553a"},
+        {"k": "poly", "pts": [[0, 170], [420, 170], [420, 251], [0, 251]], "fill": "#e3c27a"},
+        {"k": "poly", "pts": [[0, 200], [420, 200], [420, 251], [0, 251]], "fill": "#8f9aa3"},
+        {"k": "poly", "pts": [[100, 96.0], [105, 105.6], [110, 114.2], [115, 122.0], [120, 128.9], [125, 135.2], [130, 140.9], [135, 146.1], [140, 150.7], [145, 155.0], [150, 158.8], [155, 162.3], [160, 165.4], [165, 168.2], [170, 170.7], [175, 172.9], [180, 174.8], [185, 176.4], [190, 177.7], [195, 178.7], [200, 179.4], [205, 179.9], [210, 180.0], [215, 179.9], [220, 179.4], [225, 178.7], [230, 177.7], [235, 176.4], [240, 174.8], [245, 172.9], [250, 170.7], [255, 168.2], [260, 165.4], [265, 162.3], [270, 158.8], [275, 155.0], [280, 150.7], [285, 146.1], [290, 140.9], [295, 135.2], [300, 128.9], [305, 122.0], [310, 114.2], [315, 105.6], [320, 96.0], [320, 110], [100, 110]], "fill": "#faf4e8"},
+        {"k": "path", "d": "M130,142.90357825669 Q210,206 290,142.90357825669 Q210,184 130,142.90357825669Z", "fill": "#9c9087"},
+        {"k": "path", "d": "M100,110 Q78,84 52,104 L60,110 Z", "fill": "#8f9aa3"},
+        {"k": "path", "d": "M96,104 Q80,90 60,104", "fill": "none", "stroke": "#e3c27a", "w": 3},
+        {"k": "path", "d": "M320,110 Q342,84 368,104 L360,110 Z", "fill": "#8f9aa3"},
+        {"k": "path", "d": "M324,104 Q340,90 360,104", "fill": "none", "stroke": "#e3c27a", "w": 3},
+        {"k": "line", "pts": [[0, 110.0], [5, 110.0], [10, 110.0], [15, 110.0], [20, 110.0], [25, 110.0], [30, 109.9], [35, 109.9], [40, 109.7], [45, 109.5], [50, 109.1], [55, 108.5], [60, 107.6], [65, 106.4], [70, 104.8], [75, 103.0], [80, 101.0], [85, 99.1], [90, 97.5], [95, 96.4], [100, 96.0], [105, 105.6], [110, 114.2], [115, 122.0], [120, 128.9], [125, 135.2], [130, 140.9], [135, 146.1], [140, 150.7], [145, 155.0], [150, 158.8], [155, 162.3], [160, 165.4], [165, 168.2], [170, 170.7], [175, 172.9], [180, 174.8], [185, 176.4], [190, 177.7], [195, 178.7], [200, 179.4], [205, 179.9], [210, 180.0], [215, 179.9], [220, 179.4], [225, 178.7], [230, 177.7], [235, 176.4], [240, 174.8], [245, 172.9], [250, 170.7], [255, 168.2], [260, 165.4], [265, 162.3], [270, 158.8], [275, 155.0], [280, 150.7], [285, 146.1], [290, 140.9], [295, 135.2], [300, 128.9], [305, 122.0], [310, 114.2], [315, 105.6], [320, 96.0], [325, 96.4], [330, 97.5], [335, 99.1], [340, 101.0], [345, 103.0], [350, 104.8], [355, 106.4], [360, 107.6], [365, 108.5], [370, 109.1], [375, 109.5], [380, 109.7], [385, 109.9], [390, 109.9], [395, 110.0], [400, 110.0], [405, 110.0], [410, 110.0], [415, 110.0], [420, 110.0]], "w": 1.6},
+        {"k": "tag", "at": [88, 98], "to": [18, 80], "name": "rim beds folded back", "anchor": "start", "subs": ["upside down near the crest"]},
+        {"k": "text", "at": [210, 200], "text": "broken, shocked rock", "anchor": "middle", "color": "cream", "raw": true, "as": "note"},
+        {"k": "poly", "pts": [[60, 236], [84, 236], [72, 196]], "fill": "#6e6258"},
+        {"k": "line", "pts": [[72, 198], [60, 236]], "stroke": "#d9c9b8", "w": 0.7},
+        {"k": "line", "pts": [[72, 198], [68, 236]], "stroke": "#d9c9b8", "w": 0.7},
+        {"k": "line", "pts": [[72, 198], [76, 236]], "stroke": "#d9c9b8", "w": 0.7},
+        {"k": "line", "pts": [[72, 198], [84, 236]], "stroke": "#d9c9b8", "w": 0.7},
+        {"k": "text", "at": [92, 226], "text": "shatter cone: tip points to the shock", "color": "cream", "raw": true, "as": "note"},
+        {"k": "text", "at": [10, 30], "text": "impact crater, about 1.2 km across", "as": "name"},
+        {"k": "text", "at": [10, 46], "text": "round from almost any angle", "as": "note"}
+      ],
+      "label": "A simple impact crater in section: a round bowl floored with broken rock, rim beds folded back upside down, and a shatter cone below."
+    },
+    "title": "An impact crater",
+    "keep": [
+      "**A fast impact is an explosion.** At 10 to 30 km/s the body stops within a fraction of a second and its energy leaves as a shock wave, digging a round crater from almost any angle.",
+      "**Only grazing hits below about 15° leave oval craters**, a few percent of all impacts.",
+      "**An impact rim has its beds flipped.** The layers are bent up and folded back, so they lie upside down near the crest.",
+      "**Shock minerals mark an impact**: coesite, shatter cones and shocked quartz, which no volcano makes near the surface."
+    ]
   }
 }

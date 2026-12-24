@@ -354,5 +354,18 @@
       "title": "Ophiolites",
       "text": "A slice of ocean crust and the upper mantle beneath it that has been thrust onto land is called an **ophiolite**, from the Greek for snake, after the greenish, mottled look of the altered mantle rock. The Tablelands are part of the Bay of Islands ophiolite; others mark closed oceans in Cyprus, Oman and California."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "figure": "wilson"
+    },
+    "title": "The Wilson cycle",
+    "keep": [
+      "**Oceans open and close in Wilson cycles**: a rift, a widening ocean with a ridge, trenches that swallow its floor, and a collision that leaves mountains and a suture.",
+      "**Rock magnetism gives latitude, not longitude.** A frozen dip needle lies level at the equator and steepens toward the poles; longitude comes from fits, matching rocks and hotspot tracks.",
+      "**Supercontinents gather and break apart.** Nuna, Rodinia and Pangaea came together some 500 to 700 million years apart.",
+      "**Fast ridges raise sea level**, because young ocean floor stands high, and long ice ages need land near a pole."
+    ]
   }
 }

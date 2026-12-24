@@ -278,5 +278,37 @@
       "title": "Precooking potatoes",
       "text": "Makers of frozen chips and tinned potatoes precook them at around 60 to 70 °C before final cooking so the pieces stay firm. The work is done by an enzyme called pectin methylesterase. In that temperature band it trims tiny chemical groups off the pectin chains, exposing sites where the potato's own calcium can cross-link them into a sturdier network. Above about 70 °C the enzyme denatures, so potatoes plunged straight into boiling water miss the effect."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "join": "vs",
+      "tiles": [
+        {
+          "name": "Stays bright green",
+          "color": "pectin",
+          "lines": [
+            "cooked quickly, or blanched and shocked",
+            "acid at the table"
+          ],
+          "shape": "leaf"
+        },
+        {
+          "name": "Turns olive",
+          "color": "#7d7a45",
+          "lines": [
+            "long heat, or heat with acid"
+          ],
+          "shape": "leaf"
+        }
+      ]
+    },
+    "title": "Green or olive",
+    "keep": [
+      "**Pectin glues plant cells together**: acid and calcium keep it firm, while alkali and long cooking dissolve it.",
+      "**Heat and acid turn chlorophyll olive-brown**, so cook greens quickly and add acidic dressings at the table.",
+      "**Blanch, then shock in iced water** to cook green vegetables ahead and keep their color.",
+      "**For potatoes that hold their shape**, pick a waxy variety and start them in cold salted water."
+    ]
   }
 }

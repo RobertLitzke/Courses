@@ -252,5 +252,37 @@
       "title": "Negative and positive liberty",
       "text": "In a famous 1958 lecture, Isaiah Berlin split freedom in two: negative liberty means being left free from interference, while positive liberty means mastering yourself and steering your own life. Berlin warned that once states claim to represent your \"true\" self, positive liberty easily slides into justifying coercion."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "Each citizen voting on the common good is more likely right than wrong."
+        },
+        {
+          "text": "Citizens vote independently, without factions."
+        },
+        {
+          "text": "With many such voters, the majority is very likely right."
+        },
+        {
+          "text": "So such a majority reveals the general will.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "Real voters follow parties and their own interests.",
+          "kind": "objection",
+          "against": 2
+        }
+      ]
+    },
+    "title": "The general will",
+    "keep": [
+      "**Citizens must author the laws they obey** for political authority to be legitimate.",
+      "**The general will seeks the common good; the will of all sums private interests.**",
+      "**Condorcet's jury theorem backs a majority** only when voters are independent and each more likely right than wrong.",
+      "**Rousseau claimed dissenters may be forced to be free**, a line critics see as opening the door to states overriding citizens' choices."
+    ]
   }
 }

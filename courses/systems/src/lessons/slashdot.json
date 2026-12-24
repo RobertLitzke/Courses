@@ -264,5 +264,103 @@
       "title": "Two million connections",
       "text": "WhatsApp ran on Erlang, a language built at Ericsson for telephone switches, where each connection is a very light process of its own. The team tuned the operating system and Erlang's runtime for months to reach that number on one server with many cores and plenty of memory."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "label": "Time at a server against utilization",
+      "x": {
+        "min": 0,
+        "max": 1,
+        "ticks": [
+          [
+            0,
+            "0%"
+          ],
+          [
+            0.5,
+            "50%"
+          ],
+          [
+            0.9,
+            "90%"
+          ],
+          [
+            1,
+            "100%"
+          ]
+        ],
+        "name": "utilization"
+      },
+      "y": {
+        "min": 1,
+        "max": 100,
+        "log": true,
+        "ticks": [
+          [
+            1,
+            "×1"
+          ],
+          [
+            2,
+            "×2"
+          ],
+          [
+            10,
+            "×10"
+          ],
+          [
+            100,
+            "×100"
+          ]
+        ],
+        "name": "time at the server, in work times"
+      },
+      "series": [
+        {
+          "fn": "queue",
+          "from": 0,
+          "to": 0.99,
+          "color": "busy"
+        }
+      ],
+      "dots": [
+        {
+          "x": 0.5,
+          "y": 2,
+          "color": "busy",
+          "text": "×2",
+          "dx": 0,
+          "dy": -10,
+          "anchor": "middle"
+        },
+        {
+          "x": 0.9,
+          "y": 10,
+          "color": "busy",
+          "text": "×10",
+          "dx": -9,
+          "dy": -4,
+          "anchor": "end"
+        },
+        {
+          "x": 0.99,
+          "y": 100,
+          "color": "busy",
+          "text": "×100",
+          "dx": -9,
+          "dy": 8,
+          "anchor": "end"
+        }
+      ]
+    },
+    "title": "Queueing near full load",
+    "keep": [
+      "**Time at a server is about work time / (1 − utilization)** under random arrivals: twice the work time at 50%, ten times at 90%, a hundred times at 99%.",
+      "**Little's law: requests in the system = arrival rate × time per request.** Rising delay fills thread pools and socket queues before the processor runs out.",
+      "**The bottleneck is whatever saturates first.** Capacity added anywhere else does not raise throughput.",
+      "**Keep headroom at the peak.** One well-written server handles a great deal, so check whether the load needs more than one before designing for many."
+    ]
   }
 }

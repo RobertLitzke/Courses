@@ -262,5 +262,95 @@
       "title": "Stable, eventually",
       "text": "Overture's early releases did not promise stable IDs, and the general-availability release of GERS in June 2025 replaced every ID with a new one, so IDs from before it no longer resolve. Its changelog lists a retired ID as removed and its successor as added, without a replaced-by link between them. Keeping an ID stable while the sources underneath it change is hard enough that Overture describes the guarantee carefully, in terms of which kinds of change keep an ID and which retire it."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 214,
+      "label": "Versions as manifests, one pointer naming the current one, and a consumer pinned to an older one",
+      "rows": [
+        {
+          "x": 14,
+          "y": 70,
+          "h": 36,
+          "gap": 0,
+          "name": "manifests, never changed",
+          "cells": [
+            {
+              "w": 110,
+              "text": "v41",
+              "color": "data",
+              "bold": false
+            },
+            {
+              "w": 14,
+              "fill": "gap"
+            },
+            {
+              "w": 110,
+              "text": "v42",
+              "color": "data",
+              "bold": false
+            },
+            {
+              "w": 14,
+              "fill": "gap"
+            },
+            {
+              "w": 110,
+              "text": "v43 building",
+              "color": "data",
+              "fill": "none",
+              "dash": true,
+              "bold": false
+            }
+          ]
+        }
+      ],
+      "arrows": [
+        {
+          "x1": 193,
+          "y1": 34,
+          "x2": 193,
+          "y2": 64,
+          "color": "leader"
+        },
+        {
+          "x1": 69,
+          "y1": 146,
+          "x2": 69,
+          "y2": 112,
+          "color": "request"
+        }
+      ],
+      "notes": [
+        {
+          "x": 193,
+          "y": 26,
+          "text": "current",
+          "anchor": "middle",
+          "color": "leader"
+        },
+        {
+          "x": 14,
+          "y": 162,
+          "text": "a consumer pinned to v41",
+          "color": "request"
+        },
+        {
+          "x": 14,
+          "y": 200,
+          "text": "publish or roll back: swap one pointer",
+          "quiet": true
+        }
+      ]
+    },
+    "title": "A versioned dataset",
+    "keep": [
+      "**A published version never changes.** Consumers pin a version and move when their own checks pass; publishing or rolling back swaps one pointer to a manifest.",
+      "**Conflation needs stable IDs.** A registry carries IDs across versions, never reuses one, and records merges and splits with replaced-by pointers.",
+      "**Deletion is the one exception.** Every build reads a suppression list, kept versions are rewritten with a log entry, and forward lineage finds copies elsewhere.",
+      "**Check incremental builds with full rebuilds.** A deterministic rolling rebuild of one region a day, from the same pinned inputs."
+    ]
   }
 }

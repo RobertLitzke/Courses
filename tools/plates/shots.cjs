@@ -2,6 +2,7 @@
 // lesson with a plate is marked done, the guide is opened at phone width and
 // each plate is saved as <out>/<lesson id>.png, with the whole page as
 // <out>/page.png. Build the course first (cd courses/<course> && npx vite build).
+// If playwright does not resolve, run with NODE_PATH=/opt/node-tools/node_modules.
 //
 //   node tools/plates/shots.cjs <course> <out folder> [port] [width]
 
@@ -15,7 +16,8 @@ const root = path.join(dir, 'dist');
 const lessonsDir = ['src/lessons', 'src/data/lessons'].map((d) => path.join(dir, d)).find((d) => fs.existsSync(d));
 const all = fs.readdirSync(lessonsDir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(lessonsDir, f), 'utf8')));
 const ids = all.filter((l) => l.plate).map((l) => l.id);
-const storeKey = (fs.readFileSync(path.join(dir, 'src/store.ts'), 'utf8').match(/key: '([^']+)'/) ?? [])[1] ?? `${course}.save`;
+const storeFile = ['src/store.ts', 'src/main.ts'].map((f) => path.join(dir, f)).find((f) => fs.existsSync(f) && /key: '[^']+\.save'/.test(fs.readFileSync(f, 'utf8')));
+const storeKey = (storeFile && fs.readFileSync(storeFile, 'utf8').match(/key: '([^']+\.save)'/)?.[1]) ?? `${course}.save`;
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = path.join(root, p); fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(b); } }); }).listen(+port);
 (async () => {
@@ -33,6 +35,8 @@ const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split
   await pg.goto(`http://localhost:${port}/index.html#/field-guide`);
   await pg.reload();
   await pg.waitForTimeout(1200);
+  // The sticky top bar would cover the top of each plate.
+  await pg.addStyleTag({ content: '.topbar, .navtabs { position: static !important; }' });
   for (const id of ids) {
     const el = pg.locator(`#fg-${id}`);
     if (await el.count()) await el.screenshot({ path: path.join(out, `${id}.png`) });

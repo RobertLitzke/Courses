@@ -226,5 +226,31 @@
       "title": "How coal tar ended purple's rarity",
       "text": "Purple stayed relatively expensive even after Tyrian purple disappeared, until an 18-year-old British chemistry student named William Henry Perkin accidentally synthesized **mauveine** from coal tar in 1856 while trying to make the malaria drug quinine. Bright synthetic purple sparked an immediate \"mauve mania\" across Europe (lesson 20), and for the first time purple was a cheap color."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "title": "Diocletian's price edict, 301 AD",
+      "unit": "top price for a Roman pound, in denarii",
+      "rows": [
+        {
+          "name": "Silk dyed the finest purple",
+          "value": 150000,
+          "color": "purple"
+        },
+        {
+          "name": "Gold",
+          "value": 72000,
+          "color": "gold"
+        }
+      ]
+    },
+    "title": "Tyrian purple",
+    "keep": [
+      "**Tyrian purple comes from murex sea snails**, roughly 9,000 of them for a gram of dye.",
+      "**It is a cousin of indigo** carrying two bromine atoms, dyed the same way: reduced in an alkaline vat, then turned purple by the air. It is fast even in sunlight.",
+      "**Costly cloth signals rank only while it is hard to fake.** When new money could buy the same silks, rulers passed sumptuary laws about who could wear what.",
+      "**Sumptuary laws were reissued again and again**, a sign that people kept breaking them; taxing luxury and cheap printed cotton ended most of them."
+    ]
   }
 }

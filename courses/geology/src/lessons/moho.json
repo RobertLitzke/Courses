@@ -204,5 +204,40 @@
       "title": "Project Mohole",
       "text": "Because the Moho is shallowest under the oceans, an American team set out in 1961 to reach the mantle by drilling from a ship in deep water off Guadalupe Island, Mexico. Project Mohole proved that a ship could hold position without anchors and drill into the deep sea floor, though Congress cancelled it in 1966 after only 183 metres of rock. No drill hole has yet reached the Moho in place."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 260,
+      "items": [
+        {"k": "poly", "pts": [[0, 30.0], [150, 30.0], [150, 43.6], [0, 43.6]], "fill": "#a9c9d6"},
+        {"k": "poly", "pts": [[0, 67.4], [120, 67.4], [150, 132.0], [250, 159.2], [300, 217.0], [360, 268.0], [420, 240.8], [420, 261], [0, 261]], "fill": "#7c8f6a"},
+        {"k": "poly", "pts": [[0, 43.6], [120, 43.6], [150, 30.0], [250, 28.3], [300, 23.2], [360, 16.4], [420, 23.2], [420, 240.8], [360, 268.0], [300, 217.0], [250, 159.2], [150, 132.0], [120, 67.4], [0, 67.4]], "fill": "#cdb07f"},
+        {"k": "poly", "pts": [[0, 43.6], [130, 43.6], [130, 67.4], [0, 67.4]], "fill": "#3b3a48"},
+        {"k": "line", "pts": [[0, 67.4], [120, 67.4], [150, 132.0], [250, 159.2], [300, 217.0], [360, 268.0], [420, 240.8]], "w": 1.6},
+        {"k": "text", "at": [10, 60.6], "text": "ocean crust, 7 km", "color": "cream", "raw": true, "as": "note"},
+        {"k": "text", "at": [200, 98.0], "text": "continent, 30 to 50 km", "as": "name"},
+        {"k": "text", "at": [330, 132.0], "text": "mountains", "as": "name"},
+        {"k": "text", "at": [330, 146.0], "text": "roots to 70 km", "as": "note"},
+        {"k": "text", "at": [14, 166.0], "text": "Moho: the base of the crust", "color": "cream", "raw": true, "as": "name"},
+        {"k": "text", "at": [14, 180.0], "text": "mantle peridotite, P waves about 8 km/s", "color": "cream", "raw": true, "as": "note"},
+        {"k": "line", "pts": [[416, 30.0], [420, 30.0]], "w": 1},
+        {"k": "text", "at": [414, 34.0], "text": "0 km", "anchor": "end", "as": "note"},
+        {"k": "line", "pts": [[416, 98.0], [420, 98.0]], "w": 1},
+        {"k": "text", "at": [414, 102.0], "text": "20 km", "anchor": "end", "as": "note"},
+        {"k": "line", "pts": [[416, 166.0], [420, 166.0]], "w": 1},
+        {"k": "text", "at": [414, 170.0], "text": "40 km", "anchor": "end", "as": "note"},
+        {"k": "line", "pts": [[416, 234.0], [420, 234.0]], "w": 1},
+        {"k": "text", "at": [414, 238.0], "text": "60 km", "anchor": "end", "as": "note"}
+      ],
+      "label": "A section to scale in depth: thin ocean crust, thicker continental crust and a deep root under mountains, all above the Moho and the mantle."
+    },
+    "title": "The Moho",
+    "keep": [
+      "**A wave along a faster layer overtakes the direct wave** beyond the crossover distance, which grows with the depth of the layer.",
+      "**The Moho is the base of the crust.** Below it P waves speed up to about 8 km/s, in the olivine-rich peridotite of the mantle.",
+      "**Crust is about 7 km thick under the oceans**, 30 to 50 km under continents, and up to 70 km under high mountains.",
+      "**Mountains float on roots of light crust**, a balance called isostasy."
+    ]
   }
 }

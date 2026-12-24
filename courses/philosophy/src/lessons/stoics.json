@@ -363,5 +363,36 @@
       "title": "The stool",
       "text": "Stockdale was scheduled to be paraded before foreign journalists as proof of humane treatment. He sliced his scalp with a razor and battered his face with a wooden stool until it swelled shut, leaving him unusable for propaganda."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "Epictetus: up to you, or not up to you?",
+      "groups": [
+        {
+          "name": "Up to you",
+          "color": "good",
+          "items": [
+            "Your effort in an interview",
+            "What you decide a rude remark means",
+            "Whether you keep a promise"
+          ]
+        },
+        {
+          "name": "Not up to you",
+          "items": [
+            "Whether you get the job",
+            "Whether a stranger is rude",
+            "Your health next year"
+          ]
+        }
+      ]
+    },
+    "title": "The dichotomy of control",
+    "keep": [
+      "**Only your judgments and choices are up to you.** Body, property and reputation are not; the archer governs the shot, not the wind.",
+      "**Emotions rest on judgments.** \"It is not things that disturb us, but our judgments about things\"; cognitive therapy grew from this idea.",
+      "**Stoic does not mean unemotional.** The Stoics prized joy, caution and goodwill, and aimed to correct faulty judgments, not to suppress feeling."
+    ]
   }
 }

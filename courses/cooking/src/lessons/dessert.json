@@ -247,5 +247,48 @@
       "title": "The fruit that digests you back",
       "text": "If eating fresh pineapple makes your tongue tingle or feel raw, you are feeling bromelain at work. That protein-snipping enzyme breaks down the protective mucus proteins on your tongue, just as it thins a milk pudding and turns it bitter. Heating pineapple to a simmer (or buying it tinned, since canning cooks the fruit) permanently destroys the enzyme."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "max": 480,
+      "step": 120,
+      "unit": "minutes",
+      "bars": [
+        {
+          "name": "Agar, small cups, room temperature",
+          "value": 40,
+          "color": "sweet"
+        },
+        {
+          "name": "Chocolate pots, small cups, fridge",
+          "value": 120,
+          "color": "rich"
+        },
+        {
+          "name": "Cornstarch pudding, a bowl, fridge",
+          "value": 150,
+          "color": "starch"
+        },
+        {
+          "name": "Crème caramel, chilled",
+          "value": 240,
+          "color": "warm"
+        },
+        {
+          "name": "Baked cheesecake, chilled",
+          "value": 480,
+          "color": "rich"
+        }
+      ],
+      "label": "Rough minutes from the end of cooking until each dessert is set"
+    },
+    "title": "Time to set",
+    "keep": [
+      "**Agar gels below about 40 °C (104 °F) and holds up to 85 °C (185 °F)**, setting a dessert at room temperature in about 40 minutes.",
+      "**Boil agar for a minute or two to dissolve it fully**, and stir strong acids in afterwards, off the heat.",
+      "**Small portions set far faster than one large dish.**",
+      "**Sugar competes for water and shapes texture**, so test a small batch before cutting it sharply."
+    ]
   }
 }

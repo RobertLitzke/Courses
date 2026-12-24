@@ -204,5 +204,23 @@
       "title": "Cleopatra's pearl",
       "text": "Pliny the Elder, writing about a century later, says Cleopatra wagered Mark Antony that she could spend ten million sesterces on a single banquet, then dropped one of her two great pearl earrings into a cup of vinegar, let it dissolve and drank it. Modern attempts show that ordinary vinegar does dissolve a pearl, but over a day or more, not in moments, so if the story is true she must have crushed it first or used something stronger."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "pearl",
+        "amber",
+        "jet",
+        "coral"
+      ]
+    },
+    "title": "Gems from living things",
+    "keep": [
+      "**A pearl is nacre**, thin even tiles of aragonite laid by a mollusc, which give the shimmer called orient; real pearls feel faintly gritty rubbed gently together.",
+      "**Never test pearls or coral with vinegar**, which dissolves them.",
+      "**Amber is fossil tree resin and jet is fossil wood**, both light and warm; precious coral is the skeleton of colonial sea animals.",
+      "**The lens finds plastic**: perfectly round bubbles, a mold line or too-perfect insects; strong salt water only rules out glass, since amber and many plastics float in it."
+    ]
   }
 }

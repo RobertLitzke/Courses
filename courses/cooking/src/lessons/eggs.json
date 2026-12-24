@@ -291,5 +291,51 @@
       "title": "Why American eggs live in the fridge",
       "text": "A newly laid egg carries a thin natural coating called the cuticle, or bloom, which seals the shell's microscopic pores against bacteria. Commercial packers in the US, Canada, Japan and Australia wash eggs to clean the outside, stripping off that cuticle and making continuous refrigeration mandatory. In the UK and most of the EU, washing Grade A eggs is forbidden so the cuticle stays intact, and laying flocks are widely vaccinated against *Salmonella* instead. That is why European supermarkets stack eggs on unchilled shelves, though refrigerating them at home still slows staling."
     }
+  },
+  "plate": {
+    "draw": "scale",
+    "options": {
+      "from": 50,
+      "to": 100,
+      "step": 10,
+      "unit": "°C",
+      "heat": [
+        20,
+        110
+      ],
+      "bands": [
+        {
+          "from": 80,
+          "to": 88,
+          "label": "custard thickens",
+          "color": "warm"
+        }
+      ],
+      "marks": [
+        {
+          "at": 63,
+          "label": "63 °C",
+          "note": "sets in an hour"
+        },
+        {
+          "at": 71,
+          "label": "71 °C",
+          "note": "kills Salmonella",
+          "level": 1
+        },
+        {
+          "at": 88,
+          "label": "88 °C",
+          "note": "custard curdles"
+        }
+      ]
+    },
+    "title": "Egg temperatures",
+    "keep": [
+      "**A whole-egg custard thickens near 80 °C (176 °F) and curdles around 88 °C (190 °F)**; yolk sauces curdle a little lower. Tempering, a low oven and a water bath keep it in between.",
+      "**Time counts as well as heat**: eggs held at 63 °C for an hour set evenly, and scrambled eggs should leave the heat looking slightly wet.",
+      "**Heating an egg dish to 71 °C (160 °F) kills Salmonella.**",
+      "**Starch lets pastry cream boil without curdling.**"
+    ]
   }
 }

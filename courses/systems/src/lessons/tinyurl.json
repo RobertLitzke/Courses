@@ -242,5 +242,98 @@
       "title": "Hiding a counter",
       "text": "For modular multiplication to permute the keyspace without collisions, the multiplier must be coprime to 62⁷ (meaning it shares no prime factors with 62, so it cannot be divisible by 2 or 31). That guarantees a one-to-one mapping across all 62⁷ values in a pseudo-random order. Because a determined observer can still recover a linear multiplier from a few sequential outputs, production systems often use a format-preserving block cipher (such as a Feistel network), which encrypts a 42-bit integer into another 42-bit integer under a secret key. Because decryption is deterministic, the cipher is guaranteed never to map two different counter values to the same output."
     }
+  },
+  "plate": {
+    "draw": "system",
+    "options": {
+      "h": 220,
+      "label": "A link shortener: load balancer, stateless servers, cache, database and key service",
+      "parts": [
+        {
+          "id": "u",
+          "kind": "client",
+          "label": "readers",
+          "x": 34,
+          "y": 80
+        },
+        {
+          "id": "lb",
+          "kind": "lb",
+          "label": "balancer",
+          "x": 112,
+          "y": 80
+        },
+        {
+          "id": "app",
+          "kind": "server",
+          "label": "app servers",
+          "x": 206,
+          "y": 80
+        },
+        {
+          "id": "cache",
+          "kind": "cache",
+          "label": "cache",
+          "x": 344,
+          "y": 40
+        },
+        {
+          "id": "db",
+          "kind": "db",
+          "label": "links table",
+          "x": 344,
+          "y": 128
+        },
+        {
+          "id": "keys",
+          "kind": "service",
+          "label": "key service",
+          "x": 206,
+          "y": 172
+        }
+      ],
+      "links": [
+        {
+          "from": "u",
+          "to": "lb"
+        },
+        {
+          "from": "lb",
+          "to": "app"
+        },
+        {
+          "from": "app",
+          "to": "cache"
+        },
+        {
+          "from": "app",
+          "to": "db"
+        },
+        {
+          "from": "app",
+          "to": "keys"
+        }
+      ],
+      "subs": {
+        "keys": {
+          "text": "1,000 codes a time",
+          "color": "write"
+        },
+        "cache": {
+          "text": "most redirects",
+          "color": "cache"
+        }
+      },
+      "names": {
+        "keys": "below"
+      }
+    },
+    "title": "A link shortener",
+    "keep": [
+      "**Work in order: requirements, numbers, API, data, then boxes.** Each decision constrains the ones that follow.",
+      "**Random codes collide sooner than expected.** Collisions reach even odds after about 1.2 √N draws, so every random code needs a uniqueness check.",
+      "**A counter handed out in blocks never collides** and keeps the central counter off the write path; permuting the numbers hides the sequence.",
+      "**301 is cached by browsers, 302 comes back on every click.** 301 saves load; 302 keeps click logs and lets a bad link be disabled."
+    ]
   }
 }

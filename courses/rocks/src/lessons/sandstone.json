@@ -238,5 +238,23 @@
       "title": "Ripples underfoot",
       "text": "Because flagstones part right along ancient depositional surfaces, split slabs frequently preserve snapshots of prehistoric riverbeds and tidal flats: wave ripple marks, raindrop craters, worm burrows, and occasional vertebrate footprints preserved hundreds of millions of years ago."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "sandstone",
+        "greywacke",
+        "conglomerate",
+        "shale"
+      ]
+    },
+    "title": "Sedimentary rocks by grain size",
+    "keep": [
+      "**Grain size names the rock first.** Mud makes mudstone and shale, silt makes siltstone, sand makes sandstone, and gravel makes conglomerate if rounded or breccia if angular.",
+      "**Sorting and rounding tell how far sand traveled.** Graywacke and arkose are near their source; mature quartz sandstone is sorted, rounded quartz.",
+      "**The cement decides how a sandstone wears.** Quartz-cemented sandstone scratches glass and holds tight; weak cement sheds loose grains when rubbed.",
+      "**A flagstone splits flat**, from hard quartz cement with thin films of mica along its beds."
+    ]
   }
 }

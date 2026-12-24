@@ -251,5 +251,61 @@
       "title": "The myth of same-meal protein combining",
       "text": "In 1971, Frances Moore Lappé's bestseller *Diet for a Small Planet* popularised the idea that plant eaters had to pair beans and grains at the very same meal to get complete protein. Nutrition research later confirmed that the body maintains a rolling pool of amino acids across the day, and in the 1981 tenth-anniversary edition Lappé stepped back from the strict same-meal rule, noting that in fighting one myth, she had inadvertently created another. Traditional pairings like rice and dal still work brilliantly together; you just do not need a stopwatch."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "max": 30,
+      "step": 10,
+      "unit": "g protein",
+      "lines": [
+        {
+          "at": 20
+        },
+        {
+          "at": 30
+        }
+      ],
+      "bars": [
+        {
+          "name": "150 g Greek yogurt",
+          "value": 15,
+          "color": "protein"
+        },
+        {
+          "name": "100 g firm tofu",
+          "value": 14,
+          "color": "protein"
+        },
+        {
+          "name": "150 g cooked lentils",
+          "value": 13,
+          "color": "protein"
+        },
+        {
+          "name": "2 eggs",
+          "value": 12,
+          "color": "protein"
+        },
+        {
+          "name": "150 g cooked quinoa",
+          "value": 7,
+          "color": "protein"
+        },
+        {
+          "name": "150 g cooked rice",
+          "value": 4,
+          "color": "protein"
+        }
+      ],
+      "label": "Protein in an ordinary portion, against 20 to 30 g a meal"
+    },
+    "title": "Protein in a portion",
+    "keep": [
+      "**Aim for 20 to 30 g of protein a meal**; a standard portion of lentils, firm tofu, Greek yogurt or two eggs brings 12 to 15 g.",
+      "**Protein and fat slow the stomach's emptying and curb appetite**, so a bowl lasts the afternoon only when it pairs them with bulk.",
+      "**Legumes and grains cover each other's amino acid gaps**, and the body pools them across the day as well as within one bowl.",
+      "**Start the bowl with about 20 g of protein**, then finish with a sauce that carries fat and something crisp or sharp."
+    ]
   }
 }

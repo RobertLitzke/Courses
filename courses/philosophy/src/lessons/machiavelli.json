@@ -274,5 +274,38 @@
       "title": "The stage villain",
       "text": "English playwrights turned Machiavelli into a cartoon bogeyman decades before most readers saw his Italian text. Christopher Marlowe's The Jew of Malta (around 1589) opens with the ghost of \"Machevil\" calling religion \"a childish toy\", and in Shakespeare's Henry VI, Part 3 the future Richard III vows to \"set the murderous Machiavel to school\"."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "Does The Prince say it?",
+      "groups": [
+        {
+          "name": "In The Prince",
+          "color": "said",
+          "items": [
+            "Safer to be feared than loved, if not both",
+            "Learn how not to be good",
+            "Be both fox and lion"
+          ]
+        },
+        {
+          "name": "Not in The Prince",
+          "color": "unsaid",
+          "items": [
+            "The ends justify the means",
+            "Make yourself hated",
+            "Monarchy is always best"
+          ]
+        }
+      ]
+    },
+    "title": "What The Prince says",
+    "keep": [
+      "**A ruler must learn how not to be good**, and use that knowledge as necessity demands.",
+      "**It is safer to be feared than loved**, if you cannot be both, but a ruler must never be hated: leave subjects' property alone.",
+      "**Machiavelli never wrote that the ends justify the means**, and his *Discourses on Livy* argue for republics.",
+      "**A leader may be right to do wrong**, Walzer held, and stays guilty all the same."
+    ]
   }
 }

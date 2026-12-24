@@ -227,5 +227,21 @@
       "title": "A dismantled circle in Wales?",
       "text": "At Waun Mawn in the Preseli Hills, archaeologists uncovered a few surviving standing stones and empty stone sockets tracing a 110-meter circle, the exact diameter of Stonehenge's outer ditch. One empty socket even matched the unusual five-sided cross-section of a bluestone now at Stonehenge, though archaeologists still debate whether the circle was ever complete and whether any of its stones went to Stonehenge."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "granite",
+        "sandstone",
+        "gneiss"
+      ]
+    },
+    "title": "Three textures, three families",
+    "keep": [
+      "**Read texture before color.** Start every rock with its texture, then look at its color and its minerals.",
+      "**Interlocking crystals mean igneous**, cemented grains mean sedimentary, and aligned flakes or bands mean metamorphic.",
+      "**Three kinds of stone break the rule.** They are single-mineral metamorphic rocks such as marble and quartzite, glassy or bubbly lavas, and stones too fine for a hand lens."
+    ]
   }
 }

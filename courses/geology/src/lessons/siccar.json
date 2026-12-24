@@ -69,5 +69,61 @@
     "**Rocks cycle continuously into one another.** Burial, heating, melting, uplift, and erosion recycle sediment along with sedimentary, metamorphic, and igneous rock."
   ],
   "journal": [],
-  "footnotes": {"graded": {"kind": "technical", "title": "Graded beds", "text": "A graded bed is what one pulse of muddy water leaves as it slows: the coarse grains settle first and the fine ones last. Many of the grey beds at Siccar Point were laid down by **turbidity currents**, underwater avalanches of sediment-laden water that pour down the slope at the edge of a sea floor and spread across the deep floor below."}, "theory": {"kind": "digression", "title": "Hutton's unread book", "text": "Hutton expanded his paper into the two-volume *Theory of the Earth* in 1795, two years before he died, more than a thousand pages that few finished. A third volume stayed in manuscript until 1899, and John Clerk of Eldin's drawings for it, including the one of Jedburgh, turned up only in 1968."}, "actualism": {"kind": "technical", "title": "Uniformitarianism", "text": "Whewell coined it, with **catastrophism** for the rival view that sudden upheavals had shaped the Earth. Lyell meant two things by it: that the same processes acted in the past as now, and that they acted at the same gentle rates. Geologists keep the first idea and have dropped the second; the ice-age floods and the craters of the Moon, in branches of this course, show why."}, "buffon": {"kind": "digression", "title": "Buffon's iron balls", "text": "In his private notebooks, Buffon calculated ages of up to three million years to allow time for thick sedimentary strata to accumulate, but in print he stuck to the safer 75,000-year figure from his cooling experiments so as not to provoke the theology faculty in Paris."}}
+  "footnotes": {"graded": {"kind": "technical", "title": "Graded beds", "text": "A graded bed is what one pulse of muddy water leaves as it slows: the coarse grains settle first and the fine ones last. Many of the grey beds at Siccar Point were laid down by **turbidity currents**, underwater avalanches of sediment-laden water that pour down the slope at the edge of a sea floor and spread across the deep floor below."}, "theory": {"kind": "digression", "title": "Hutton's unread book", "text": "Hutton expanded his paper into the two-volume *Theory of the Earth* in 1795, two years before he died, more than a thousand pages that few finished. A third volume stayed in manuscript until 1899, and John Clerk of Eldin's drawings for it, including the one of Jedburgh, turned up only in 1968."}, "actualism": {"kind": "technical", "title": "Uniformitarianism", "text": "Whewell coined it, with **catastrophism** for the rival view that sudden upheavals had shaped the Earth. Lyell meant two things by it: that the same processes acted in the past as now, and that they acted at the same gentle rates. Geologists keep the first idea and have dropped the second; the ice-age floods and the craters of the Moon, in branches of this course, show why."}, "buffon": {"kind": "digression", "title": "Buffon's iron balls", "text": "In his private notebooks, Buffon calculated ages of up to three million years to allow time for thick sedimentary strata to accumulate, but in print he stuck to the safer 75,000-year figure from his cooling experiments so as not to provoke the theology faculty in Paris."}},
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 260,
+      "items": [
+        {"k": "poly", "pts": [[-34, 110], [-17, 110], [-23, 261], [-40, 261]], "fill": "#a3acb3"},
+        {"k": "poly", "pts": [[-17, 110], [0, 110], [-6, 261], [-23, 261]], "fill": "#7f8a93"},
+        {"k": "poly", "pts": [[0, 110], [17, 110], [11, 261], [-6, 261]], "fill": "#8f9aa3"},
+        {"k": "poly", "pts": [[17, 110], [34, 110], [28, 261], [11, 261]], "fill": "#a3acb3"},
+        {"k": "poly", "pts": [[34, 110], [51, 110], [45, 261], [28, 261]], "fill": "#7f8a93"},
+        {"k": "poly", "pts": [[51, 110], [68, 110], [62, 261], [45, 261]], "fill": "#8f9aa3"},
+        {"k": "poly", "pts": [[68, 110], [85, 110], [79, 261], [62, 261]], "fill": "#a3acb3"},
+        {"k": "poly", "pts": [[85, 110], [102, 110], [96, 261], [79, 261]], "fill": "#7f8a93"},
+        {"k": "poly", "pts": [[102, 110], [119, 110], [113, 261], [96, 261]], "fill": "#8f9aa3"},
+        {"k": "poly", "pts": [[119, 110], [136, 110], [130, 261], [113, 261]], "fill": "#a3acb3"},
+        {"k": "poly", "pts": [[136, 110], [153, 110], [147, 261], [130, 261]], "fill": "#7f8a93"},
+        {"k": "poly", "pts": [[153, 110], [170, 110], [164, 261], [147, 261]], "fill": "#8f9aa3"},
+        {"k": "poly", "pts": [[170, 110], [187, 110], [181, 261], [164, 261]], "fill": "#a3acb3"},
+        {"k": "poly", "pts": [[187, 110], [204, 110], [198, 261], [181, 261]], "fill": "#7f8a93"},
+        {"k": "poly", "pts": [[204, 110], [221, 110], [215, 261], [198, 261]], "fill": "#8f9aa3"},
+        {"k": "poly", "pts": [[221, 110], [238, 110], [232, 261], [215, 261]], "fill": "#a3acb3"},
+        {"k": "poly", "pts": [[238, 110], [255, 110], [249, 261], [232, 261]], "fill": "#7f8a93"},
+        {"k": "poly", "pts": [[255, 110], [272, 110], [266, 261], [249, 261]], "fill": "#8f9aa3"},
+        {"k": "poly", "pts": [[272, 110], [289, 110], [283, 261], [266, 261]], "fill": "#a3acb3"},
+        {"k": "poly", "pts": [[289, 110], [306, 110], [300, 261], [283, 261]], "fill": "#7f8a93"},
+        {"k": "poly", "pts": [[306, 110], [323, 110], [317, 261], [300, 261]], "fill": "#8f9aa3"},
+        {"k": "poly", "pts": [[323, 110], [340, 110], [334, 261], [317, 261]], "fill": "#a3acb3"},
+        {"k": "poly", "pts": [[340, 110], [357, 110], [351, 261], [334, 261]], "fill": "#7f8a93"},
+        {"k": "poly", "pts": [[357, 110], [374, 110], [368, 261], [351, 261]], "fill": "#8f9aa3"},
+        {"k": "poly", "pts": [[374, 110], [391, 110], [385, 261], [368, 261]], "fill": "#a3acb3"},
+        {"k": "poly", "pts": [[391, 110], [408, 110], [402, 261], [385, 261]], "fill": "#7f8a93"},
+        {"k": "poly", "pts": [[408, 110], [425, 110], [419, 261], [402, 261]], "fill": "#8f9aa3"},
+        {"k": "poly", "pts": [[425, 110], [442, 110], [436, 261], [419, 261]], "fill": "#a3acb3"},
+        {"k": "bed", "top": [[0, 20], [420, 34]], "fill": "#b4553a", "seed": 50, "base": [[0, 50], [420, 64]]},
+        {"k": "bed", "top": [[0, 50], [420, 64]], "fill": "#c0674a", "seed": 51, "base": [[0, 80], [420, 94]]},
+        {"k": "bed", "top": [[0, 80], [420, 94]], "fill": "#a84e35", "seed": 52, "base": [[0.0, 110.6], [21.0, 108.6], [42.0, 109.1], [63.0, 111.5], [84.0, 111.4], [105.0, 108.6], [126.0, 108.0], [147.0, 111.0], [168.0, 112.4], [189.0, 109.6], [210.0, 107.3], [231.0, 109.7], [252.0, 112.6], [273.0, 111.0], [294.0, 107.7], [315.0, 108.5], [336.0, 111.7], [357.0, 111.8], [378.0, 108.9], [399.0, 108.1], [420.0, 110.6]]},
+        {"k": "line", "pts": [[0.0, 110.6], [21.0, 108.6], [42.0, 109.1], [63.0, 111.5], [84.0, 111.4], [105.0, 108.6], [126.0, 108.0], [147.0, 111.0], [168.0, 112.4], [189.0, 109.6], [210.0, 107.3], [231.0, 109.7], [252.0, 112.6], [273.0, 111.0], [294.0, 107.7], [315.0, 108.5], [336.0, 111.7], [357.0, 111.8], [378.0, 108.9], [399.0, 108.1], [420.0, 110.6]], "w": 1.8},
+        {"k": "poly", "pts": [[40, 104], [47, 101], [50, 106], [43, 108]], "fill": "#8f9aa3", "stroke": "ink", "w": 0.5},
+        {"k": "poly", "pts": [[120, 102], [127, 99], [130, 104], [123, 106]], "fill": "#8f9aa3", "stroke": "ink", "w": 0.5},
+        {"k": "poly", "pts": [[205, 106], [212, 103], [215, 108], [208, 110]], "fill": "#8f9aa3", "stroke": "ink", "w": 0.5},
+        {"k": "poly", "pts": [[300, 103], [307, 100], [310, 105], [303, 107]], "fill": "#8f9aa3", "stroke": "ink", "w": 0.5},
+        {"k": "poly", "pts": [[360, 105], [367, 102], [370, 107], [363, 109]], "fill": "#8f9aa3", "stroke": "ink", "w": 0.5},
+        {"k": "text", "at": [14, 44], "text": "red sandstone, about 370 million years", "color": "cream", "raw": true, "as": "note"},
+        {"k": "text", "at": [14, 170], "text": "gray beds, about 435 million years", "as": "name"},
+        {"k": "tag", "at": [250, 110], "to": [250, 140], "name": "unconformity", "anchor": "start", "subs": ["a buried erosion surface"]}
+      ],
+      "label": "Hutton’s unconformity: grey beds standing on end, planed off, under gently tilted red sandstone with grey rubble at its base."
+    },
+    "title": "An unconformity",
+    "keep": [
+      "**An unconformity is a buried erosion surface** between two sets of rock of very different ages: a span when rock was worn away, not laid down.",
+      "**Upright beds under flat ones** were laid flat, folded deep underground, lifted and worn down before the upper beds covered them.",
+      "**Rubble of the lower rock in the base of the upper one** shows the lower beds were already hard and eroding.",
+      "**Rock cycles**: worn down, laid as sediment, buried, heated or melted, and lifted to be worn down again."
+    ]
+  }
 }

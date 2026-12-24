@@ -286,5 +286,18 @@
       "title": "Degumming raw silk",
       "text": "Freshly reeled silk still coated in sericin is surprisingly dull and stiff. Weavers often keep that natural gum on during weaving to shield the delicate threads from abrasion, then boil the finished cloth in hot soapy water to dissolve the sericin. That \"degumming\" step removes roughly a quarter of the silk's weight and reveals its soft drape and glossy sheen."
     }
+  },
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "fibres"
+    },
+    "title": "Cotton, flax, wool and silk",
+    "keep": [
+      "**Fibers come in three families.** Cotton, linen and rayon are cellulose; wool and silk are protein; polyester and nylon are synthetic plastics.",
+      "**Tell the families apart with a match.** Cellulose burns like paper to soft gray ash, protein smells of burnt hair and leaves a crushable black bead, and synthetics melt into a hard bead.",
+      "**Wool prickles when its fibers are thick.** Fibers wider than about 30 microns are too stiff to bend against the skin; fine merino has few of them.",
+      "**Staple length gauges cotton.** Fibers are typically 2 to 4 cm, and longer staples spin finer, smoother, stronger yarn."
+    ]
   }
 }

@@ -177,5 +177,17 @@
       "title": "The engineer",
       "text": "Landry flew 30 combat missions as a B-17 co-pilot over Europe in World War II, then played at the University of Texas. He earned a degree in industrial engineering at the University of Houston in 1952, during his playing years with the Giants."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "gaps"
+    },
+    "title": "Gaps and techniques",
+    "keep": [
+      "**Gaps are lettered out from the center.** A is between center and guard, B between guard and tackle, C outside the tackle and D outside the tight end.",
+      "**A technique number names where a lineman lines up.** Even numbers are head up on a blocker, most odd ones a shade outside.",
+      "**The 4-3 has four linemen, three linebackers and four defensive backs.**"
+    ]
   }
 }

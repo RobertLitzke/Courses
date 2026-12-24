@@ -264,5 +264,39 @@
       "title": "The curry-house shortcut",
       "text": "A British-Indian takeaway can turn out twenty different curries to order in five minutes because nearly all of them start from a pre-made \"base gravy\": a huge stockpot of onions simmered soft with ginger, garlic, mild spices, a little tomato or carrot and plenty of oil, then blended smooth. To order, the chef fries a spoonful of spice paste over a roaring burner, ladles in the hot base and boils it down fast until the tinted oil splits back to the surface, a cue Indian cooks call *tel chhodna* (\"releasing the oil\"). Steaming onions under a lid at home mimics that sweet, soft base without the ocean of oil."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "steps": [
+        {
+          "name": "Onions under a lid",
+          "color": "water",
+          "note": "a splash of water, then uncover to brown"
+        },
+        {
+          "name": "Oil that does a job",
+          "color": "oil",
+          "note": "to bloom spices and fry the paste"
+        },
+        {
+          "name": "Roast, do not deep-fry",
+          "color": "hot",
+          "note": "sauce on at the table"
+        },
+        {
+          "name": "Richness at the end",
+          "color": "rich",
+          "note": "a little cream, yogurt or sesame oil"
+        }
+      ]
+    },
+    "title": "Takeout at home, lighter",
+    "keep": [
+      "**Keep only the oil that does a job**: blooming spices, frying the paste and browning vegetables. Much of a takeout's oil is gloss.",
+      "**Soften onions under a lid with a splash of water**, then uncover to brown, all in one spoonful of oil.",
+      "**A little cream, yogurt or toasted sesame oil added at the end** tastes richer than far more oil cooked in from the start.",
+      "**Roast what a takeout would deep-fry**, and toss crisp pieces with their sauce only at the table."
+    ]
   }
 }

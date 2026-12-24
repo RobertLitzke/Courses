@@ -295,5 +295,90 @@
       "title": "Change data capture",
       "text": "Relational databases record every committed modification in an internal log to support crash recovery and replication (as covered in lesson 4), such as MySQL's binary log (binlog) or Postgres's write-ahead log (WAL). Change data capture (CDC) tools such as Debezium connect to the database as a replica, stream the committed changes from that log, and publish each row modification as an event to a message broker like Kafka."
     }
+  },
+  "plate": {
+    "draw": "sequence",
+    "options": {
+      "h": 270,
+      "label": "A retry with the same idempotency key gets the saved result instead of a second charge",
+      "lanes": [
+        {
+          "id": "c",
+          "label": "client"
+        },
+        {
+          "id": "s",
+          "label": "payment server"
+        }
+      ],
+      "x": 40,
+      "w": 340,
+      "tMax": 100,
+      "messages": [
+        {
+          "from": "c",
+          "to": "s",
+          "send": 4,
+          "arrive": 16,
+          "label": "charge, key k7",
+          "color": "request"
+        },
+        {
+          "from": "s",
+          "to": "c",
+          "send": 24,
+          "arrive": 36,
+          "label": "reply",
+          "color": "answer",
+          "lost": true
+        },
+        {
+          "from": "c",
+          "to": "s",
+          "send": 56,
+          "arrive": 68,
+          "label": "retry, key k7",
+          "color": "request"
+        },
+        {
+          "from": "s",
+          "to": "c",
+          "send": 74,
+          "arrive": 86,
+          "label": "saved result",
+          "color": "answer"
+        }
+      ],
+      "marks": [
+        {
+          "lane": "s",
+          "at": 18,
+          "text": "charges once,\nsaves result",
+          "color": "write",
+          "side": "right"
+        },
+        {
+          "lane": "c",
+          "at": 46,
+          "text": "no reply:\nretry",
+          "color": "busy",
+          "side": "left"
+        },
+        {
+          "lane": "s",
+          "at": 70,
+          "text": "seen k7",
+          "color": "write",
+          "side": "right"
+        }
+      ]
+    },
+    "title": "Idempotency keys and the ledger",
+    "keep": [
+      "**A request with no reply may have succeeded**, so the client sends one idempotency key per operation, reused on every retry, and the server returns the saved result.",
+      "**Every ledger transaction sums to zero** and entries are never modified; a balance is the sum of entries, and a mistake is fixed by a reversing entry.",
+      "**Write the event to an outbox table in the same transaction** as the order, and a relay publishes it at least once.",
+      "**Reconcile against the bank's settlement files** line by line; every line matches a ledger entry or raises an alert."
+    ]
   }
 }

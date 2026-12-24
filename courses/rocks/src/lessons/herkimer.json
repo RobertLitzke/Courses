@@ -222,5 +222,23 @@
       "title": "Why the bubble is there",
       "text": "When the crystal grew, the drop filled its pocket completely. Liquid shrinks more than quartz as it cools, so by the time the rock cooled to the surface temperature, the drop no longer filled the space and a bubble of vapour or gas opened in it. Warming the crystal reverses this, and the temperature at which the bubble vanishes is the lowest temperature the water can have had when it was trapped. Crystals with a visible moving bubble are called enhydros and are prized by collectors."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "quartz",
+        "diamond",
+        "cubic-zirconia",
+        "glass"
+      ]
+    },
+    "title": "Herkimer diamonds",
+    "keep": [
+      "**Herkimer diamonds are quartz**, grown loose in cavities of dolostone: loose growth gave a point at each end, and slow growth kept them clear.",
+      "**A Herkimer crystal usually has 18 faces**, 6 on the prism and 6 on each point, with faint horizontal lines across the prism faces.",
+      "**Quartz scratches glass and leaves a diamond tester silent**, and its six-sided points set it apart from diamond and cubic zirconia.",
+      "**Wear safety glasses when splitting rock**, since dolostone throws sharp chips."
+    ]
   }
 }

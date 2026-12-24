@@ -201,5 +201,23 @@
       "title": "Mapping the heat",
       "text": "Starting in the 1890s, the British geologist George Barrow mapped schists across the Scottish Highlands by tracking the order in which index minerals first appeared as burial temperature rose: chlorite, then biotite, garnet, and hotter-grade minerals beyond. Contour lines marking each mineral's first appearance map ancient heat across whole mountain belts, a story followed in the Geology course."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "slate",
+        "phyllite",
+        "schist",
+        "gneiss"
+      ]
+    },
+    "title": "Foliated rocks",
+    "keep": [
+      "**Foliation is a plane of aligned flat minerals**, grown across the squeeze, along which rock splits or glitters.",
+      "**More heat, coarser rock**: dull slate, silky phyllite, glittering schist, banded gneiss.",
+      "**Slate rings when tapped** and splits into broad hard sheets, often across old beds; shale is soft and splits only along its beds.",
+      "**Banding tells gneiss from granite.** Gneiss sets its light and dark minerals in bands, often folded or swirled."
+    ]
   }
 }

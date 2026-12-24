@@ -237,5 +237,41 @@
       "title": "The hot room of 1775",
       "text": "In 1775 the physician Charles Blagden joined George Fordyce and fellow Royal Society members in a London room heated as high as 127 °C (260 °F). Protected by dry air's poor heat transfer and heavy sweating, they walked out with normal body temperatures, as did a dog brought along in a basket. Meanwhile, eggs on a tin frame roasted hard in 20 minutes, a beefsteak cooked through in 33, and a second steak fanned with a pair of bellows was done in 13, an accidental preview of the air fryer."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "max": 9,
+      "step": 3,
+      "unit": "times as long",
+      "bars": [
+        {
+          "name": "1 cm thick",
+          "value": 1,
+          "color": "steel",
+          "tag": "1"
+        },
+        {
+          "name": "2 cm thick",
+          "value": 4,
+          "color": "steel",
+          "tag": "4 times"
+        },
+        {
+          "name": "3 cm thick",
+          "value": 9,
+          "color": "steel",
+          "tag": "9 times"
+        }
+      ],
+      "label": "Time to cook through grows with the square of thickness"
+    },
+    "title": "Thickness squared",
+    "keep": [
+      "**Cooking time grows with the square of thickness**: half as thick cooks in about a quarter of the time, so cut pieces evenly to finish together.",
+      "**Boiling water heats a surface about a hundred times faster than still oven air**, and condensing steam faster still.",
+      "**Thin pieces in air are slowed at the surface**, so a hotter oven or a fan helps them more than cutting thinner.",
+      "**Take large pieces off the heat a little early**; carry-over cooking finishes them."
+    ]
   }
 }

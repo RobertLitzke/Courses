@@ -217,5 +217,17 @@
       "title": "Signed twice",
       "text": "When Hutson left Alabama in 1935 he signed contracts with both the Packers and the NFL's Brooklyn Dodgers. The league president, Joe Carr, gave him to Green Bay, whose contract came first. The story usually told is that Green Bay's envelope was postmarked 17 minutes ahead of Brooklyn's, though the Packers' own historians call the postmark a legend."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "route-tree"
+    },
+    "title": "The route tree",
+    "keep": [
+      "**A route is a stem followed by a break.** Routes that share a stem look alike until the receiver cuts.",
+      "**The route tree gives each common break a number**, so a whole pass play can be called in a few digits.",
+      "**Changing speed can beat a defender as well as pure speed**, because he settles into the pace he sees."
+    ]
   }
 }

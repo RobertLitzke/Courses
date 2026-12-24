@@ -215,5 +215,68 @@
       "title": "The sack's name",
       "text": "Deacon Jones is usually credited with naming the sack, saying it was like sacking a city. He played for the Rams from 1961 to 1971, and researchers working from film and play-by-play later counted 173.5 sacks for him, though the NFL did not record sacks until 1982."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "events": [
+        {
+          "at": 1957,
+          "label": "Parker joins the Colts",
+          "color": "offense"
+        },
+        {
+          "at": 1958,
+          "label": "Colts win the title with Parker at left tackle",
+          "color": "offense"
+        },
+        {
+          "at": 1963,
+          "label": "Parker moves to guard",
+          "color": "offense"
+        },
+        {
+          "at": 1971,
+          "label": "Gregg retires after 188 straight games",
+          "color": "good"
+        },
+        {
+          "at": 1973,
+          "label": "Parker, the first pure offensive lineman in the Hall",
+          "color": "offense"
+        },
+        {
+          "at": 1977,
+          "label": "The head slap is banned",
+          "color": "defense"
+        },
+        {
+          "at": 1978,
+          "label": "Blockers allowed to extend their arms",
+          "color": "defense"
+        }
+      ],
+      "spacing": "time",
+      "key": [
+        {
+          "color": "offense",
+          "label": "Parker"
+        },
+        {
+          "color": "good",
+          "label": "Gregg"
+        },
+        {
+          "color": "defense",
+          "label": "the rules"
+        }
+      ],
+      "chart": "timeline"
+    },
+    "title": "Blocking with hands tied",
+    "keep": [
+      "**Before 1978 blockers had to keep their hands close to the chest**, while rushers could grab, shove and, until 1977, slap the helmet.",
+      "**Pass blocking under those rules depended on footwork**: setting up square and giving ground a step at a time."
+    ]
   }
 }

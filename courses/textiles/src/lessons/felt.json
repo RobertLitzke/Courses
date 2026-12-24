@@ -137,5 +137,32 @@
     }
   ],
   "summary": ["**Felt is made without yarn.** Loose wool locks into a sheet under heat, water, soap and rubbing, which is how steppe peoples covered their gers and yurts without a loom.", "**Fibre scales do the locking.** Each rub carries fibres root first, so the mat shrinks and thickens, and only scaled fibres such as wool wet-felt.", "**Fulling felts woven wool.** Beaten by feet and, from the 12th century, by water-powered hammers, woven cloth thickens into a denser fabric.", "**Needle felting needs no water.** Barbed needles tangle any fibre, which is how modern non-wovens are made."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "cloth",
+    "options": {
+      "swatches": [
+        {
+          "kind": "scales",
+          "name": "A wool fiber",
+          "note": "scales point to the tip",
+          "color": "#d9c7a0"
+        },
+        {
+          "kind": "felt",
+          "name": "Felt",
+          "note": "fibers locked every way",
+          "color": "#8a6d4f"
+        }
+      ],
+      "height": 150
+    },
+    "title": "Felt",
+    "keep": [
+      "**Felt is wool locked without spinning or weaving.** Heat, water, soap and rubbing nudge each fiber root first until the mat holds together.",
+      "**Only scaled fibers wet-felt**: wool and other animal hair, not cotton, linen or synthetics.",
+      "**Felt shrinks as it forms**, often to well under two thirds of the area, so felt makers lay out the wool larger.",
+      "**Needle felting uses barbed needles** to tangle any fiber, with no water; it makes modern non-wovens."
+    ]
+  }
 }

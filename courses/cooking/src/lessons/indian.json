@@ -290,5 +290,34 @@
       "title": "A Roman substitute",
       "text": "Asafoetida (*hing*) is the dried sap of giant fennel species (*Ferula*) native to Iran and Afghanistan, usually sold ground with a little rice or wheat flour to keep the pungent resin from clumping. Raw it smells sharply of sulphur; sizzled in hot oil for a few seconds, it turns mellow, savoury and oniony, making it a staple for Jain cooks who avoid onion and garlic. Ancient Roman cooks prized a related North African plant called silphium from Cyrene in Libya, harvesting it to extinction. Pliny the Elder recorded that the single stalk found in his lifetime was sent to Emperor Nero as a marvel, and noted that cooks turned instead to a cheaper Persian resin, most likely asafoetida."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "steps": [
+        {
+          "name": "Whole spices in hot fat",
+          "color": "ink",
+          "note": "cumin seeds, cardamom, bay"
+        },
+        {
+          "name": "Ground spices after the onions",
+          "color": "soft",
+          "note": "with a splash of water"
+        },
+        {
+          "name": "A fresh finish",
+          "color": "steel",
+          "note": "garam masala, kasuri methi, cilantro"
+        }
+      ]
+    },
+    "title": "Spices three times",
+    "keep": [
+      "**Heat and time change a spice**: cumin gives a roasted base early in hot fat, an earthy body in the masala, and bright top notes at the finish.",
+      "**Bloom whole spices in hot oil first**, then cook ground spices after the onions with a splash of water so they lose their raw taste without scorching.",
+      "**Add fragile finishes off the heat**, such as garam masala, kasuri methi and fresh cilantro, to bring back aromas lost in the simmer.",
+      "**Much of South India tempers first**: popping mustard seeds, curry leaves and crunchy dal open the dish."
+    ]
   }
 }

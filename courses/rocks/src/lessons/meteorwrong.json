@@ -230,5 +230,23 @@
       "title": "A disputed discovery",
       "text": "The American inventor Edward Acheson had already synthesised silicon carbide in a furnace in 1891 and sold it as an abrasive called carborundum. Some later scientists suspected Moissan's grains were stray grit from a carborundum saw used to slice the meteorite. Natural moissanite has since been verified in other meteorites and a few rocks on Earth, confirming the mineral is real whatever the origin of Moissan's first crystals. Moissan went on to win the 1906 Nobel Prize in Chemistry for isolating fluorine."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "stony-meteorite",
+        "slag",
+        "limonite",
+        "magnetite"
+      ]
+    },
+    "title": "Meteorite or meteorwrong",
+    "keep": [
+      "**A stony meteorite is heavy, pulls a weak magnet and leaves little or no streak**; a small filed window shows bright metal flecks, and it rarely has gas holes, layers or quartz.",
+      "**Use a fridge magnet, not a strong rare-earth one**, which tugs on plenty of ordinary rocks.",
+      "**Each impostor has a tell.** Slag is glassy and bubbly, iron concretions streak red or yellow-brown, magnetite streaks black, and basalt is rarely much heavier than ordinary rock.",
+      "**Keep a candidate dry and uncleaned.** Photograph it; don't scrub it with acid or saw it in half, since only a laboratory can confirm it."
+    ]
   }
 }

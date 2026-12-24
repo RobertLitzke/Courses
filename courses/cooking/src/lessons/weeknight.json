@@ -279,5 +279,33 @@
       "title": "A sausage poisoning in Württemberg",
       "text": "Botulism gets its name from the Latin *botulus*, meaning sausage. In the 1810s and 1820s, the German physician and poet Justinus Kerner catalogued over 200 cases of a paralysing illness in Württemberg linked to stored blood sausage. He guessed that a poison formed in the absence of air, and even predicted that tiny doses might one day treat muscle spasms, more than a century before Botox. In 1895, Émile van Ermengem isolated the bacterium, now *Clostridium botulinum*, from a smoked ham that killed three musicians after a funeral in Ellezelles, Belgium. Its spores live in soil (which is how they reach garlic and herbs) and survive boiling, though thorough boiling destroys the toxin itself, a toxin that gives off no taste or smell."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "steps": [
+        {
+          "name": "Find the longest chain",
+          "color": "steel",
+          "note": "usually a simmer, a rest or a bake"
+        },
+        {
+          "name": "Start it first",
+          "color": "hot"
+        },
+        {
+          "name": "Fit the hands-on work into its gaps",
+          "color": "ink",
+          "note": "prepped and measured before the heat"
+        }
+      ]
+    },
+    "title": "The critical path",
+    "keep": [
+      "**The longest chain of steps sets the finish**: start it first, usually something simmering, resting or baking on its own, and fit the other dishes' hands-on work into its gaps.",
+      "**Prep and measure before the heat goes on**, so hands-on cooking comes in short, clean bursts.",
+      "**A frozen flavor base** of onions and aromatics, cooked in a batch, takes the slowest step out of weeknight curries, soups and stews.",
+      "**Keep raw garlic, ginger or herbs under oil in the fridge** and use them within 4 days, or freeze them."
+    ]
   }
 }

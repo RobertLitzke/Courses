@@ -270,5 +270,48 @@
       "title": "Hypocrisy and arguments",
       "text": "A common cousin of ad hominem is *tu quoque* (\"you too\"), dismissing a claim because the speaker fails to practise it. A heavy smoker warning a friend that smoking ruins lungs may be hypocritical, yet the argument stays just as true."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "Four common fallacies",
+      "groups": [
+        {
+          "name": "Straw man",
+          "color": "strawman",
+          "items": [
+            "Attacking a weaker view than the one held"
+          ]
+        },
+        {
+          "name": "Ad hominem",
+          "color": "personal",
+          "items": [
+            "Attacking the speaker, not the claim"
+          ]
+        },
+        {
+          "name": "False dilemma",
+          "color": "falsechoice",
+          "items": [
+            "\"Either with us or against us\""
+          ]
+        },
+        {
+          "name": "Begging the question",
+          "color": "circular",
+          "items": [
+            "Assuming the conclusion in the premise"
+          ]
+        }
+      ]
+    },
+    "title": "Fallacies and charity",
+    "keep": [
+      "**A fallacy looks valid but fails.** Straw man, ad hominem, false dilemma and begging the question are among the most common.",
+      "**Context decides whether it fails.** A motive counts in testimony, and some slippery slopes rest on real evidence.",
+      "**Spotting a fallacy never refutes the conclusion**; assuming it does is the fallacy fallacy.",
+      "**Read a view charitably before replying.** Charity takes its most sensible reading; steelmanning builds its strongest case."
+    ]
   }
 }

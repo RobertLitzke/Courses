@@ -213,5 +213,32 @@
       "title": "Nabokov's butterfly",
       "text": "Beyond writing novels, Vladimir Nabokov was an accomplished lepidopterist. In 1944 he named this small blue butterfly as a distinct subspecies; its common name comes from Karner, a former hamlet and rail stop inside the Albany Pine Bush where early specimens were collected. Now federally endangered, it relies on controlled burns in the Pine Bush preserve to keep wild lupine thriving."
     }
+  },
+  "plate": {
+    "draw": "column",
+    "options": {
+      "repeat": 4,
+      "beds": [
+        [
+          "summer silt",
+          "pale, faintly gritty",
+          "#d9c9a3",
+          26
+        ],
+        [
+          "winter clay",
+          "dark, smooth and sticky",
+          "#6f6356",
+          12
+        ]
+      ],
+      "drop": "a stone dropped by an iceberg"
+    },
+    "title": "Varves",
+    "keep": [
+      "**A varve is one year of glacial-lake mud**: a pale summer layer of silt over a dark winter layer of clay, counted like tree rings.",
+      "**Rub it to tell the layers apart.** Damp lake clay feels smooth and sticky; silt from a summer layer feels faintly gritty.",
+      "**A lone stone in lake clay was dropped by an iceberg**, and a boulder from far away on the clay is an erratic carried by the ice."
+    ]
   }
 }

@@ -176,5 +176,19 @@
       "title": "The night before Christmas",
       "text": "Every December LeBeau recited Clement Clarke Moore's poem A Visit from St. Nicholas, which begins \"'Twas the night before Christmas,\" to his players from memory."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "fire-zone",
+      "variant": "zone",
+      "defense": true
+    },
+    "title": "The fire zone",
+    "keep": [
+      "**A fire zone sends five rushers and keeps three underneath and three deep**, with a dropped lineman often in the hot throw's lane.",
+      "**A zone blitz pressures without leaving the cornerbacks alone in man coverage.**",
+      "**Simulated pressures rush four from unexpected spots.**"
+    ]
   }
 }

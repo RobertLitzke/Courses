@@ -257,5 +257,36 @@
       "title": "Tobacco knives in Sakai",
       "text": "Many of those fine-angled Japanese knives are forged in Sakai, near Osaka, where smiths have worked steel for more than six centuries. Its culinary blade industry took off after Portuguese traders introduced tobacco to Japan in the sixteenth century: Sakai smiths forged ultra-sharp blades for shredding tobacco leaves, earning an official seal of quality from the Tokugawa shogunate. When Japan banned public sword-carrying in 1876, swordmakers pivoted to kitchen knives, and Sakai still supplies a huge share of Japan's professional chefs."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "join": "vs",
+      "tiles": [
+        {
+          "name": "Mild and sweet",
+          "color": "sweet",
+          "lines": [
+            "whole, or sliced thin and cooked"
+          ],
+          "shape": "bean"
+        },
+        {
+          "name": "Sharp and pungent",
+          "color": "chilli",
+          "lines": [
+            "grated, crushed or minced raw"
+          ],
+          "shape": "bean"
+        }
+      ]
+    },
+    "title": "How the cut changes garlic",
+    "keep": [
+      "**A sharp knife is safer**: it bites cleanly with little force and stays under control instead of skidding.",
+      "**Hone often to straighten a rolled edge**, and sharpen on a stone once or twice a year when honing no longer brings the bite back.",
+      "**Hold the knife in a pinch grip and guide it with a claw**, anchor the board on a damp cloth, and cut evenly so pieces cook together.",
+      "**The more cells you break, the sharper garlic and onion taste**; whole, or sliced thin and cooked, they turn sweet and mellow."
+    ]
   }
 }

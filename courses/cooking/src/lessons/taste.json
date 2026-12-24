@@ -361,5 +361,51 @@
       "title": "Is fat a sixth taste?",
       "text": "In 2015 nutrition scientist Richard Mattes at Purdue University proposed oleogustus ('fat taste') as a sixth basic taste after showing people could tell free fatty acids apart from the other five tastes. On its own, however, pure fatty-acid taste is unpleasant, closer to rancid oil than to cream. The richness cooks chase comes mainly from smooth mouthfeel and fat-soluble aromas."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "tiles": [
+        {
+          "name": "Flat",
+          "color": "salt",
+          "lines": [
+            "wants salt"
+          ],
+          "shape": "disc"
+        },
+        {
+          "name": "Heavy",
+          "color": "sour",
+          "lines": [
+            "wants acid"
+          ],
+          "shape": "disc"
+        },
+        {
+          "name": "Thin",
+          "color": "umami",
+          "lines": [
+            "wants umami or fat"
+          ],
+          "shape": "disc"
+        },
+        {
+          "name": "Right but boring",
+          "color": "crunch",
+          "lines": [
+            "wants texture contrast"
+          ],
+          "shape": "disc"
+        }
+      ]
+    },
+    "title": "Tasting a dish for what it lacks",
+    "keep": [
+      "**Flavor is taste, smell and touch together.** Taste buds detect salty, sour, sweet, bitter and umami; smell from inside the mouth gives most specific flavors; touch registers richness, chili heat and texture.",
+      "**Name the fault before you fix it.** Flat wants salt, heavy wants acid, thin wants umami or fat, and a dish that starts well then bores you wants texture contrast.",
+      "**Adjust in small steps** on a spoonful at eating temperature: salt first, then acid, then body, then texture.",
+      "**Every part of the tongue with taste buds detects all five tastes**; the textbook tongue map is wrong."
+    ]
   }
 }

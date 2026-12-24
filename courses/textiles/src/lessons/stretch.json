@@ -126,5 +126,43 @@
       "title": "Core-spun yarn",
       "text": "In a **core-spun yarn**, a continuous filament of elastane is fed through the spinning frame under tension while staple fibres such as cotton are twisted around it. When the tension is released, the elastane contracts slightly, leaving the cotton on the outside."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "title": "Elastane in a cloth",
+      "unit": "percent by weight",
+      "max": 32,
+      "rows": [
+        {
+          "name": "Stretch jeans",
+          "value": [
+            1,
+            3
+          ],
+          "color": "synthetic"
+        },
+        {
+          "name": "T-shirt or trousers that recover",
+          "value": 5,
+          "color": "synthetic"
+        },
+        {
+          "name": "Swimwear, leggings, cycling shorts",
+          "value": [
+            15,
+            30
+          ],
+          "color": "synthetic"
+        }
+      ]
+    },
+    "title": "Stretch and elastane",
+    "keep": [
+      "**A knit stretches by changing the shape of its loops**; cotton jersey gives by a third with little force but recovers poorly, so knees bag.",
+      "**Elastane springs back.** Coiled soft segments uncoil to five or six times their length, and hard segments tying the chains together pull it back.",
+      "**Elastane is called spandex in North America**; Lycra is a trade name.",
+      "**Heat and chlorine wear elastane out**, so keep it from a hot dryer or a hot iron; slack knees and puckers mean it has broken."
+    ]
   }
 }

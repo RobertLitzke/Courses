@@ -166,5 +166,33 @@
     }
   ],
   "summary": ["**Kashmir shawls were woven in twill tapestry.** Each colour of pashm, a goat's winter undercoat, came from its own small spool, and a fine shawl took a team a year or more.", "**The buta became the paisley teardrop.** A Mughal flower spray grew more stylised over two centuries.", "**Paisley copied the shawls by machine.** When Europe craved shawls around 1800, Paisley's drawlooms and Jacquards copied them with cut floats instead of spools, and the motif took the town's name.", "**Shahtoosh is banned because the antelope dies.** The Tibetan antelope must be killed for its wool, while pashmina from goats has returned to the market."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "title": "Hours in a shawl, about 1.5 by 3 m",
+      "unit": "rough estimates",
+      "rows": [
+        {
+          "name": "Kashmir kani shawl, about 1810",
+          "value": 11100,
+          "show": "11,100 h",
+          "color": "waged"
+        },
+        {
+          "name": "Paisley Jacquard shawl, about 1850",
+          "value": 140,
+          "show": "140 h",
+          "color": "waged"
+        }
+      ]
+    },
+    "title": "Kashmir and Paisley shawls",
+    "keep": [
+      "**Pashm is the winter undercoat of plateau goats**, about 15 microns; it is the fiber sold as cashmere.",
+      "**Kashmir kani shawls are twill tapestry**: each color of weft on its own small spool, passed only across its own area.",
+      "**Paisley copies ran each patterned weft the full width**, floating loose on the back where not needed, then cut away; a few shuttles replaced hundreds of spools.",
+      "**The buta became the paisley teardrop**, a Mughal flower spray stylized over two centuries."
+    ]
+  }
 }

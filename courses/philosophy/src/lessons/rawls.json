@@ -245,5 +245,18 @@
       "title": "The capabilities approach",
       "text": "The economist Amartya Sen (and later the philosopher Martha Nussbaum) argued that income alone misleads: give the same salary to a healthy runner and a wheelchair user in a city lacking ramps, and their actual freedom differs sharply. Sen urged societies to judge justice by people's capabilities, meaning what they are genuinely free to do and be."
     }
+  },
+  "plate": {
+    "draw": "matrix",
+    "options": {
+      "from": "veil"
+    },
+    "title": "The veil of ignorance",
+    "keep": [
+      "**Choose the rules before you know your place.** Behind the veil of ignorance nobody can tilt them toward their own position.",
+      "**Equal basic liberties come first**: free speech, conscience and the vote are never traded for money.",
+      "**The difference principle allows only inequality that benefits the least advantaged.**",
+      "**Harsanyi picks the best average; Rawls picks the best worst outcome.** Rawls argued for this rule, maximin, because you choose once, with no firm basis for probabilities."
+    ]
   }
 }

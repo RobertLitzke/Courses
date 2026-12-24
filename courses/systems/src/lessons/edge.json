@@ -230,5 +230,86 @@
       "title": "A ladder per title",
       "text": "In December 2015, Netflix replaced its fixed encoding ladder with per-title encoding optimisation. Because animation with flat colours compresses much more efficiently than a grainy action film, Netflix generated a custom bitrate ladder for each video based on its visual complexity, reducing bandwidth consumption on simple scenes and improving visual quality on complex ones."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "label": "Share of views an edge cache serves against the share of the catalog it holds",
+      "x": {
+        "min": 0,
+        "max": 1,
+        "ticks": [
+          [
+            0,
+            "0%"
+          ],
+          [
+            0.1,
+            "10%"
+          ],
+          [
+            0.5,
+            "50%"
+          ],
+          [
+            1,
+            "100%"
+          ]
+        ],
+        "name": "share of the catalog in the cache"
+      },
+      "y": {
+        "min": 0,
+        "max": 1,
+        "ticks": [
+          [
+            0,
+            "0%"
+          ],
+          [
+            0.5,
+            "50%"
+          ],
+          [
+            1,
+            "100%"
+          ]
+        ],
+        "name": "share of views it serves"
+      },
+      "series": [
+        {
+          "fn": "zipf",
+          "s": 1,
+          "from": 0.0001,
+          "to": 1,
+          "color": "cache"
+        }
+      ],
+      "levels": [
+        {
+          "x": 0.1,
+          "color": "soft"
+        }
+      ],
+      "dots": [
+        {
+          "x": 0.1,
+          "y": 0.765,
+          "color": "cache",
+          "text": "about 75%",
+          "dx": 10,
+          "dy": 16
+        }
+      ]
+    },
+    "title": "Caching at the edge",
+    "keep": [
+      "**Popularity has a long tail**, so caching 10% of a catalog can serve about 75% of requests, and each further doubling of the cache gains less.",
+      "**Shorter network paths cost less.** Traffic served inside an ISP's own network avoids transit fees, which are billed by peak throughput.",
+      "**Fill caches off-peak.** Download predicted titles overnight, out of the billed evening peak.",
+      "**Adaptive bitrate prevents stalls.** Video is cut into segments of a few seconds at a ladder of bitrates, and the player steps down when throughput drops."
+    ]
   }
 }

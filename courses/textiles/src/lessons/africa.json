@@ -146,5 +146,17 @@
       "title": "The Calico Acts",
       "text": "To protect English wool and silk weavers, Parliament passed the Calico Act of 1700 (effective 1701), banning the wearing of imported dyed or printed Indian cottons while allowing re-export. A second act in 1721 banned most printed cottons from being sold at home, though exports and linen-cotton mixtures were exempt."
     }
+  },
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "flows"
+    },
+    "title": "Cloth in the Atlantic trade",
+    "keep": [
+      "**Cloth was the leading good given for captives**: in 18th century British cargoes, textiles were often more than half the value.",
+      "**West Africa wove its own cloth**: narrow strips 10 to 20 cm wide sewn edge to edge, and Kano's indigo. In places cloth worked as money.",
+      "**African buyers set the terms.** A stripe, a check or a length that did not match was refused, so Gujarati and then Manchester makers copied what they asked for."
+    ]
   }
 }

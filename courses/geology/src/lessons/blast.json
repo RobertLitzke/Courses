@@ -201,5 +201,41 @@
       "title": "Cryptodome",
       "text": "A shallow body of viscous magma that pushes up the overlying rock without breaking through to the surface is called a **cryptodome** (from the Greek for \"hidden dome\")."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 240,
+      "items": [
+        {"k": "poly", "pts": [[8, 200], [140, 200], [140, 232], [8, 232]], "fill": "#8b7a66"},
+        {"k": "poly", "pts": [[8, 200], [58, 56], [74, 56], [108, 120], [126, 150], [140, 200]], "fill": "#9c9087"},
+        {"k": "path", "d": "M68,200 Q66,150 86,120 Q96,110 94,140 Q88,170 82,200Z", "fill": "heat"},
+        {"k": "line", "pts": [[96, 118], [116, 108]], "arrow": true, "w": 1.6, "head": 6},
+        {"k": "text", "at": [12, 20], "text": "1. magma bulges", "as": "name"},
+        {"k": "text", "at": [12, 36], "text": "the north flank", "as": "note"},
+        {"k": "poly", "pts": [[146, 200], [278, 200], [278, 232], [146, 232]], "fill": "#8b7a66"},
+        {"k": "poly", "pts": [[146, 200], [196, 56], [212, 60], [220, 110], [226, 170], [278, 200]], "fill": "#9c9087"},
+        {"k": "path", "d": "M206,200 Q204,150 222,120 Q228,150 220,200Z", "fill": "heat"},
+        {"k": "poly", "pts": [[232, 150], [262, 170], [278, 196], [242, 196]], "fill": "#7b6b5e"},
+        {"k": "line", "pts": [[242, 140], [268, 176]], "arrow": true, "w": 1.6, "head": 6},
+        {"k": "text", "at": [150, 20], "text": "2. the flank", "as": "name"},
+        {"k": "text", "at": [150, 36], "text": "slides away", "as": "note"},
+        {"k": "poly", "pts": [[284, 200], [416, 200], [416, 232], [284, 232]], "fill": "#8b7a66"},
+        {"k": "poly", "pts": [[284, 200], [334, 64], [344, 68], [356, 120], [360, 200]], "fill": "#9c9087"},
+        {"k": "path", "d": "M360,130 C390,100 420,120 416,150 L416,196 C410,190 380,180 362,170Z", "fill": "#6b625c", "opacity": 0.9},
+        {"k": "line", "pts": [[368, 150], [410, 160]], "arrow": true, "stroke": "heat", "w": 2.4, "head": 8},
+        {"k": "text", "at": [288, 20], "text": "3. the blast", "as": "name"},
+        {"k": "text", "at": [288, 36], "text": "goes sideways", "as": "note"},
+        {"k": "text", "at": [8, 236], "text": "north is to the right", "color": "cream", "raw": true, "as": "note"}
+      ],
+      "label": "Three stages of Mount St Helens in 1980: magma bulges the north flank, the flank slides away, and the blast bursts out sideways through the gap."
+    },
+    "title": "A sideways blast",
+    "keep": [
+      "**A bulging flank means magma is pushing in.** At Mount St Helens the north side swelled outward 1.5 to 2 m a day.",
+      "**A landslide can uncork a volcano.** When the flank slid away, the pressure on the shallow magma dropped, and its gas and superheated water exploded.",
+      "**The blast goes out the opened side**, flattening forest in a fan, the fallen trees laid in rows pointing away from the crater.",
+      "**A horseshoe crater open to one side** marks a flank collapse; it is a common way for steep volcanoes to erupt."
+    ]
   }
 }

@@ -222,5 +222,37 @@
       "title": "Why Pardee waited",
       "text": "Pardee worked for the US Geological Survey, whose senior geologists were among Bretz's sharpest critics at the 1927 meeting, and any paper he wrote had to pass the Survey's internal review. He waited until 1940, near the end of his career, to present the Camas Prairie evidence, and published the full paper in 1942, the year he retired."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 250,
+      "items": [
+        {"k": "poly", "pts": [[0, 220], [420, 220], [420, 250], [0, 250]], "fill": "#8f9aa3"},
+        {"k": "text", "at": [10, 240], "text": "valley floor", "color": "cream", "raw": true, "as": "note"},
+        {"k": "poly", "pts": [[0, 67.0], [250, 67.0], [250, 220], [0, 220]], "fill": "#a9c9d6"},
+        {"k": "poly", "pts": [[250, 50], [420, 40], [420, 220], [262, 220], [250, 200]], "fill": "#e4eef2", "stroke": "#8fb0c0", "w": 1},
+        {"k": "line", "pts": [[0, 67.0], [250, 67.0]], "stroke": "water", "w": 1.4},
+        {"k": "span", "a": [236, 220], "b": [236, 67.0], "stroke": "water"},
+        {"k": "text", "at": [226, 143.5], "text": "lake: 9/10 as deep", "anchor": "end", "color": "water"},
+        {"k": "span", "a": [404, 220], "b": [404, 42]},
+        {"k": "text", "at": [396, 76], "text": "ice dam", "anchor": "end"},
+        {"k": "text", "at": [396, 90], "text": "full thickness", "anchor": "end", "as": "note"},
+        {"k": "path", "d": "M250,220 Q300,206 420,214 L420,220 Z", "fill": "#3d7ea6"},
+        {"k": "line", "pts": [[270, 216], [330, 214]], "arrow": true, "stroke": "cream", "raw": true, "w": 2},
+        {"k": "text", "at": [396, 200], "text": "a tunnel melts under it", "anchor": "end", "as": "note"},
+        {"k": "line", "pts": [[300, 150], [300, 112]], "arrow": true, "w": 1.8},
+        {"k": "text", "at": [308, 138], "text": "the dam lifts", "as": "note"},
+        {"k": "text", "at": [10, 22], "text": "ice is about nine-tenths as dense as water", "as": "note"}
+      ],
+      "label": "An ice dam in section: when the lake behind it reaches about nine-tenths of the ice’s thickness, the dam lifts and water forces a tunnel underneath it."
+    },
+    "title": "An ice dam floats",
+    "keep": [
+      "**Giant current ripples mean deep, fast water.** Gravel ripples up to 15 m high needed water over 100 m deep moving many meters a second, the current of a lake draining fast.",
+      "**An ice dam floats when the lake is about nine-tenths as deep as the ice is thick**, because ice is about nine-tenths as dense as water.",
+      "**A lifted dam cuts itself through.** Water runs in tunnels under the ice and melts their walls, so they widen and the dam fails within hours or days.",
+      "**An ice-dammed lake can drain again and again.** The glacier closes the valley, the lake refills and floats the dam once more, as in Iceland's jökulhlaups."
+    ]
   }
 }

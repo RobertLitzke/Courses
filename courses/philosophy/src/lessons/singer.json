@@ -350,5 +350,36 @@
       "title": "Longtermism",
       "text": "Ord and MacAskill helped steer part of effective altruism towards longtermism: the claim that because vast numbers of people could exist in future centuries, protecting humanity's long-term future from extinction risks (engineered pandemics or runaway AI) ranks among our top moral priorities. Critics argue that multiplying speculative odds by huge hypothetical populations pulls money away from concrete suffering today."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "Death and suffering from lack of food and medical care are bad."
+        },
+        {
+          "text": "If we can prevent something bad without sacrificing anything of comparable moral importance, we ought to."
+        },
+        {
+          "text": "Distance and other helpers do not change this duty."
+        },
+        {
+          "text": "So most people in rich countries ought to give much more than they do.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "Morality cannot demand so much.",
+          "kind": "objection",
+          "against": 2
+        }
+      ]
+    },
+    "title": "The drowning child",
+    "keep": [
+      "**Prevent harm when it costs nothing comparable.** Singer: distance and bystanders leave the duty to the drowning child intact.",
+      "**The trolley cases trade one life for five**, yet most pull the switch, few push the man, and almost nobody lets the surgeon kill.",
+      "**Doing versus allowing, and double effect,** try to explain why using a death as a means seems worse than causing it as a side effect."
+    ]
   }
 }

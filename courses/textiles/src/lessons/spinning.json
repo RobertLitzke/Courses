@@ -165,5 +165,44 @@
       "title": "Spinning Dhaka muslin at dawn",
       "text": "Bengal's finest muslins relied on *phuti karpas*, a short-staple cotton grown along the banks of the Meghna and Shitalakshya rivers. Spinners worked mostly in the humid hours around dawn or over shallow bowls of water, because dry midday air caused the gossamer thread to snap, twisting it on slender bamboo spindles weighted with tiny clay whorls."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "chain": true,
+      "rows": [
+        {
+          "name": "Draft",
+          "sub": [
+            "Draw the fibers out to an even thickness",
+            "just before the twist reaches them"
+          ],
+          "color": "fibre"
+        },
+        {
+          "name": "Twist",
+          "sub": [
+            "The spindle turns, its whorl a flywheel,",
+            "and twist locks the fibers at that size"
+          ],
+          "color": "yarn"
+        },
+        {
+          "name": "Wind on",
+          "sub": [
+            "Wind each arm's length onto the shaft",
+            "and spin the next stretch"
+          ],
+          "color": "yarn"
+        }
+      ]
+    },
+    "title": "Spinning by hand",
+    "keep": [
+      "**Spinning pairs drafting with twist.** Too few fibers drawn out and the strand snaps; too many and the yarn turns thick and lumpy.",
+      "**A hand spindle makes about 30 to 100 meters of yarn an hour**, depending on how fine the thread is; a heavy whorl suits thick yarn and a light one fine thread.",
+      "**Cloth holds a great length of yarn.** A square meter at 20 threads per centimeter each way takes 4,000 m, about 67 hours of spinning at 60 m an hour.",
+      "**Yarn count measures fineness.** In the English cotton count, the number of 840-yard hanks to a pound, a higher number is a finer yarn; everyday fabrics use 10 to 40."
+    ]
   }
 }

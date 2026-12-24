@@ -124,5 +124,37 @@
     }
   ],
   "summary": ["**Denim is a warp-faced 3/1 twill.** The indigo warp covers about three quarters of the face, and the white weft shows mostly on the back.", "**Indigo ring-dyes the warp.** The colour sits in a ring round a white core, so knees and creases fade first as wear exposes the core.", "**Riveted work trousers became youth fashion.** Davis and Strauss patented riveted pockets in 1873, and dude ranches, servicemen and 1950s films later carried jeans beyond work.", "**Factory fading imitates wear.** Stonewashing, bleach and lasers fade new jeans, and sandblasting gave the workers who did it silicosis."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "cloth",
+    "options": {
+      "swatches": [
+        {
+          "kind": "twill",
+          "name": "Face",
+          "note": "indigo warp over three",
+          "threads": 12
+        },
+        {
+          "kind": "twill-back",
+          "name": "Back",
+          "note": "white weft shows",
+          "threads": 12
+        },
+        {
+          "kind": "end",
+          "name": "A warp yarn, cut",
+          "note": "dyed in a ring"
+        }
+      ],
+      "height": 140
+    },
+    "title": "Denim",
+    "keep": [
+      "**Denim is a warp-faced 3/1 twill**: indigo warp over three white weft threads and under one, so the face is about three quarters blue and the back pale.",
+      "**Ring dyeing leaves a white core.** Indigo barely enters a tight cotton yarn, so color builds in a ring at its surface.",
+      "**Jeans fade where they rub**, at knees, thighs and creases, as wear exposes the white core; yarn dyed to the core lightens but does not show white.",
+      "**Sandblasting gives workers silicosis**; stonewashing, enzymes and lasers fade jeans instead."
+    ]
+  }
 }

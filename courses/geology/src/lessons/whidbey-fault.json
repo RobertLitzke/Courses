@@ -257,5 +257,38 @@
       "title": "Trenching the South Whidbey Island fault",
       "text": "USGS geologist Brian Sherrod and colleagues dug the first trench across a lidar scarp in the zone near Langley on Whidbey Island in 2002 (published in 2008). Further trenches on the mainland near Snohomish and Woodinville, reported by Harvey Kelsey, Sherrod and colleagues in 2012, pieced together the record of at least four surface-breaking earthquakes since the ice retreated."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 260,
+      "items": [
+        {"k": "bed", "top": [[0, 30], [420, 30]], "fill": "#e8d8b5", "seed": 90, "base": [[0, 60], [420, 60]]},
+        {"k": "bed", "top": [[0, 36], [420, 36]], "fill": "#e8d8b5", "seed": 91, "brush": 0, "base": [[0, 60], [420, 60]]},
+        {"k": "bed", "top": [[0, 60], [420, 60]], "fill": "#c99a6b", "seed": 92, "base": [[0, 118], [420, 118]]},
+        {"k": "bed", "top": [[0, 92], [198.0, 92]], "fill": "#e3c27a", "seed": 94, "base": [[0, 124], [206.0, 124]]},
+        {"k": "bed", "top": [[198.0, 110], [420, 110]], "fill": "#e3c27a", "seed": 99, "base": [[206.0, 142], [420, 142]]},
+        {"k": "bed", "top": [[0, 124], [206.0, 124]], "fill": "#8b7a66", "seed": 95, "base": [[0, 156], [214.0, 156]]},
+        {"k": "bed", "top": [[206.0, 142], [420, 142]], "fill": "#8b7a66", "seed": 100, "base": [[214.0, 174], [420, 174]]},
+        {"k": "bed", "top": [[0, 156], [214.0, 156]], "fill": "#d9b98a", "seed": 96, "base": [[0, 200], [225.0, 200]]},
+        {"k": "bed", "top": [[214.0, 174], [420, 174]], "fill": "#d9b98a", "seed": 101, "base": [[225.0, 218], [420, 218]]},
+        {"k": "bed", "top": [[0, 200], [225.0, 200]], "fill": "#7c8f6a", "seed": 97, "base": [[0, 261], [240.2, 261]]},
+        {"k": "bed", "top": [[225.0, 218], [420, 218]], "fill": "#7c8f6a", "seed": 102, "base": [[240.2, 279], [420, 279]]},
+        {"k": "line", "pts": [[198.0, 92], [240.2, 261]], "stroke": "heat", "w": 1.8},
+        {"k": "line", "pts": [[0, 60], [420, 60]], "w": 1.6},
+        {"k": "tag", "at": [300, 76], "to": [300, 50], "name": "unbroken: laid down after the quake", "anchor": "middle"},
+        {"k": "tag", "at": [120, 108], "to": [110, 150], "name": "broken: older than the quake", "anchor": "middle"},
+        {"k": "text", "at": [227.0, 244], "text": "fault", "color": "heat", "anchor": "end"},
+        {"k": "text", "at": [10, 20], "text": "a trench wall across the fault", "as": "note"}
+      ],
+      "label": "A trench wall across a fault: the lower layers are broken and offset, and the layers above lie across the break unbroken, so the earthquake falls between them."
+    },
+    "title": "Dating a fault in a trench",
+    "keep": [
+      "**Centuries of quiet prove nothing.** A locked fault stores strain for hundreds of years, so only a record thousands of years long shows whether it is active.",
+      "**Lidar sees the bare ground through forest** by keeping only the last echoes; a scarp that cuts glacial landforms is younger than the ice.",
+      "**A trench pins each earthquake** between the youngest layer it broke and the oldest layer lying unbroken over the break; radiocarbon dates the layers.",
+      "**The South Whidbey Island fault is active.** It has broken at least four times since the ice left and can make shallow earthquakes near magnitude 7."
+    ]
   }
 }

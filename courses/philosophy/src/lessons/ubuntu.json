@@ -236,5 +236,36 @@
       "title": "The court challenge",
       "text": "In AZAPO v President of South Africa (1996), the Azanian People's Organisation and the families of Steve Biko, Griffiths and Victoria Mxenge, and Fabian and Florence Ribeiro challenged the amnesty law, arguing it blocked their right to prosecute killers in court. The court upheld the law; writing for it, the court's deputy president, Ismail Mahomed, argued that amnesty was the price of uncovering the truth and of a peaceful transition."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "An act is right insofar as it honors relationships of identity and solidarity."
+        },
+        {
+          "text": "Apartheid's crimes broke those relationships."
+        },
+        {
+          "text": "Punishment alone leaves them broken; truth told in public can begin to restore them."
+        },
+        {
+          "text": "So amnesty for the full truth honored ubuntu better than prosecution.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "Victims have a right to justice.",
+          "kind": "objection",
+          "against": 3
+        }
+      ]
+    },
+    "title": "A person through other persons",
+    "keep": [
+      "**Ubuntu means humanness.** A person is a person through other persons.",
+      "**Personhood is moral in ubuntu thought.** Menkiti: it is achieved. Metz: right acts honor identity and solidarity.",
+      "**South Africa's truth commission traded amnesty for the full truth**, and is criticized for vagueness, pressure to conform, and victims still waiting for justice."
+    ]
   }
 }

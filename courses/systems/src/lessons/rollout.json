@@ -358,5 +358,152 @@
       "title": "Burn rates for a fleet",
       "text": "Given a 30-day error budget of 0.1% failed starts, a cohort experiencing a 1.44% failure rate for one hour consumes 2% of its monthly budget in that hour, corresponding to a burn rate of 14.4 (the fast-burn paging threshold recommended in Google's SRE Workbook). The workbook pairs this immediate page with a slower alert threshold at a burn rate of 6 sustained over six hours, which consumes 5% of the monthly budget. Engineers can apply the same error-budget arithmetic to any fleet telemetry metric, including failed installations, partition fallbacks or missing heartbeats."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "label": "A staged rollout: 1%, 10%, 50%, 100%, each stage passing a health gate, and one halted",
+      "x": {
+        "min": 0,
+        "max": 8,
+        "ticks": [
+          [
+            0,
+            "start"
+          ],
+          [
+            2,
+            "gate"
+          ],
+          [
+            4,
+            "gate"
+          ],
+          [
+            6,
+            "gate"
+          ]
+        ],
+        "name": "time, a health gate between stages"
+      },
+      "y": {
+        "min": 0,
+        "max": 1,
+        "ticks": [
+          [
+            0.1,
+            "10%"
+          ],
+          [
+            0.5,
+            "50%"
+          ],
+          [
+            1,
+            "100%"
+          ]
+        ],
+        "name": "share of the fleet updated"
+      },
+      "series": [
+        {
+          "pts": [
+            [
+              0,
+              0.01
+            ],
+            [
+              2,
+              0.01
+            ],
+            [
+              2,
+              0.1
+            ],
+            [
+              4,
+              0.1
+            ],
+            [
+              4,
+              0.5
+            ],
+            [
+              6,
+              0.5
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          "color": "answer"
+        },
+        {
+          "pts": [
+            [
+              0,
+              0.01
+            ],
+            [
+              2,
+              0.01
+            ],
+            [
+              2,
+              0.1
+            ],
+            [
+              4,
+              0.1
+            ]
+          ],
+          "color": "error",
+          "wide": 2,
+          "dash": "5 4"
+        }
+      ],
+      "dots": [
+        {
+          "x": 1,
+          "y": 0.01,
+          "color": "answer",
+          "text": "1%",
+          "dx": 0,
+          "dy": -9,
+          "anchor": "middle"
+        },
+        {
+          "x": 4,
+          "y": 0.1,
+          "color": "error",
+          "text": "halted, falls back",
+          "dx": -8,
+          "dy": -9,
+          "anchor": "end"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "color": "answer",
+          "text": "healthy",
+          "dx": -8,
+          "dy": -8,
+          "anchor": "end"
+        }
+      ]
+    },
+    "title": "Staged rollouts",
+    "keep": [
+      "**Stage every change behind a health gate.** 1%, 10%, 50%, 100%, compared with devices not updated, missing heartbeats counted as failures, halting automatically.",
+      "**Configuration, maps and models roll out like code**, and a wrong model may break nothing visibly, so its gate measures accuracy.",
+      "**A/B partitions and a retry counter in the bootloader** let a device return to its previous version when an update fails to boot.",
+      "**Every version in the field must keep working.** Deploy new readers before new writers, and never repurpose a flag."
+    ]
   }
 }

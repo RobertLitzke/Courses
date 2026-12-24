@@ -74,5 +74,49 @@
     "**Shrinking lava cracks into columns.** Fractures grow inward from cooling surfaces and settle into a mostly six-sided pattern."
   ],
   "journal": [],
-  "footnotes": {"plutonists": {"kind": "digression", "title": "Neptunists and Plutonists", "text": "Their opponents were called Vulcanists, after the god of fire, or Plutonists, after the god of the underworld. Plutonist came to mean Hutton's followers in particular, who looked to heat deep underground rather than to volcanoes at the surface."}, "finn": {"kind": "digression", "title": "Finn McCool's road", "text": "Irish legend says the giant Fionn mac Cumhaill (Finn McCool) built the causeway as a road across the sea to fight a Scottish giant. Fingal's Cave on the island of Staffa, cut into lava of the same age, about 60 million years old, has columns just like it and is the far end of the road in the story."}, "sills": {"kind": "technical", "title": "Dykes and sills", "text": "Dolerite often forms in **dykes** and **sills**: sheets of magma that forced their way up through cracks, or spread between layers of older rock, and cooled there, too deep to chill fast and too thin to cool as slowly as gabbro. The Palisades, the cliffs along the Hudson River opposite Manhattan, are a dolerite sill about 300 metres thick."}, "hall-promise": {"kind": "digression", "title": "Why Hall waited", "text": "Hutton distrusted laboratory experiments on rock, arguing that a chemist's crucible could never match the immense heat and pressure deep in the Earth: men should not 'judge of the great operations of the mineral kingdom, from having kindled a fire, and looked into the bottom of a little crucible.' Out of respect for his friend, Hall held back his full furnace experiments until after Hutton died in 1797."}, "crystal-mineral": {"kind": "technical", "title": "Crystals and minerals", "text": "A **crystal** is any solid whose atoms are arranged in a repeating, three-dimensional lattice. A **mineral** is a naturally occurring crystalline substance with a definite chemical composition, such as quartz or feldspar. Most rocks are aggregates of mineral crystals interlocking like pieces of a three-dimensional jigsaw puzzle."}}
+  "footnotes": {"plutonists": {"kind": "digression", "title": "Neptunists and Plutonists", "text": "Their opponents were called Vulcanists, after the god of fire, or Plutonists, after the god of the underworld. Plutonist came to mean Hutton's followers in particular, who looked to heat deep underground rather than to volcanoes at the surface."}, "finn": {"kind": "digression", "title": "Finn McCool's road", "text": "Irish legend says the giant Fionn mac Cumhaill (Finn McCool) built the causeway as a road across the sea to fight a Scottish giant. Fingal's Cave on the island of Staffa, cut into lava of the same age, about 60 million years old, has columns just like it and is the far end of the road in the story."}, "sills": {"kind": "technical", "title": "Dykes and sills", "text": "Dolerite often forms in **dykes** and **sills**: sheets of magma that forced their way up through cracks, or spread between layers of older rock, and cooled there, too deep to chill fast and too thin to cool as slowly as gabbro. The Palisades, the cliffs along the Hudson River opposite Manhattan, are a dolerite sill about 300 metres thick."}, "hall-promise": {"kind": "digression", "title": "Why Hall waited", "text": "Hutton distrusted laboratory experiments on rock, arguing that a chemist's crucible could never match the immense heat and pressure deep in the Earth: men should not 'judge of the great operations of the mineral kingdom, from having kindled a fire, and looked into the bottom of a little crucible.' Out of respect for his friend, Hall held back his full furnace experiments until after Hutton died in 1797."}, "crystal-mineral": {"kind": "technical", "title": "Crystals and minerals", "text": "A **crystal** is any solid whose atoms are arranged in a repeating, three-dimensional lattice. A **mineral** is a naturally occurring crystalline substance with a definite chemical composition, such as quartz or feldspar. Most rocks are aggregates of mineral crystals interlocking like pieces of a three-dimensional jigsaw puzzle."}},
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 270,
+      "items": [
+        {"k": "grains", "at": [14, 30], "w": 90, "h": 90, "size": 0, "fills": ["#3b3a48"], "seed": 5},
+        {"k": "text", "at": [59, 136], "text": "glass", "anchor": "middle"},
+        {"k": "grains", "at": [116, 30], "w": 90, "h": 90, "size": 3.5, "fills": ["#2f2e38", "#4a4752", "#6b6870", "#3b3a48", "#55606a", "#8b8a93"], "seed": 6},
+        {"k": "text", "at": [161, 136], "text": "basalt", "anchor": "middle"},
+        {"k": "grains", "at": [218, 30], "w": 90, "h": 90, "size": 7, "fills": ["#2f2e38", "#4a4752", "#6b6870", "#3b3a48", "#55606a", "#8b8a93"], "seed": 7},
+        {"k": "text", "at": [263, 136], "text": "dolerite", "anchor": "middle"},
+        {"k": "grains", "at": [320, 30], "w": 90, "h": 90, "size": 13, "fills": ["#2f2e38", "#4a4752", "#6b6870", "#3b3a48", "#55606a", "#8b8a93"], "seed": 8},
+        {"k": "text", "at": [365, 136], "text": "gabbro", "anchor": "middle"},
+        {"k": "line", "pts": [[20, 160], [400, 160]], "arrow": true, "w": 1.3},
+        {"k": "text", "at": [210, 178], "text": "slower cooling, bigger crystals", "anchor": "middle", "as": "note"},
+        {"k": "text", "at": [14, 22], "text": "one dark melt, rich in iron and magnesium", "as": "note"},
+        {"k": "bed", "top": [[0, 200], [420, 200]], "fill": "glass", "seed": 3, "brush": 0.7, "base": [[0, 262], [420, 262]]},
+        {"k": "line", "pts": [[20, 203], [22, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[46, 203], [48, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[72, 203], [74, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[98, 203], [100, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[124, 203], [126, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[150, 203], [152, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[176, 203], [178, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[202, 203], [204, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[228, 203], [230, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[254, 203], [256, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[280, 203], [282, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[306, 203], [308, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[332, 203], [334, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[358, 203], [360, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[384, 203], [386, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "line", "pts": [[410, 203], [412, 259]], "stroke": "#9a97a6", "w": 1.1},
+        {"k": "text", "at": [210, 222], "text": "columns crack in from the cool top and base", "anchor": "middle", "color": "cream", "raw": true, "as": "note"}
+      ],
+      "label": "Four swatches of one dark melt: glass, basalt, dolerite and gabbro, with crystals growing larger as cooling slows; below, a lava flow cracked into columns."
+    },
+    "title": "Cooling sets the grain",
+    "keep": [
+      "**Cooling rate sets grain size.** A melt chilled in a minute or two freezes to glass; the slower it cools, the fewer and larger the crystals.",
+      "**Basalt, dolerite and gabbro are the same dark melt**: basalt cooled at the surface, dolerite over decades to centuries, gabbro over tens of thousands of years deep in the crust.",
+      "**Shrinking lava cracks into columns** growing in from its cool top and base, mostly six-sided; faster cooling makes narrower columns."
+    ]
+  }
 }

@@ -247,5 +247,147 @@
       "title": "Peaks within peaks",
       "text": "The throughput during the peak hour is still an hourly average. Within that hour, requests arrive in short bursts lasting only seconds, and a server provisioned strictly for the hourly average will build up a queue of waiting requests during those bursts. In lesson 2, we will see how rapidly queueing delay grows as a server approaches 100 per cent utilisation."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 260,
+      "left": 50,
+      "label": "Latencies on a log scale, from L1 cache to an ocean round trip",
+      "x": {
+        "min": 0.5,
+        "max": 5.5,
+        "ticks": [
+          [
+            1,
+            "L1 cache"
+          ],
+          [
+            2,
+            "memory"
+          ],
+          [
+            3,
+            "datacenter"
+          ],
+          [
+            4,
+            "disk seek"
+          ],
+          [
+            5,
+            "Atlantic"
+          ]
+        ],
+        "name": "datacenter and Atlantic are round trips"
+      },
+      "y": {
+        "min": 0.3,
+        "max": 1000000000,
+        "log": true,
+        "ticks": [
+          [
+            1,
+            "1 ns"
+          ],
+          [
+            1000,
+            "1 µs"
+          ],
+          [
+            1000000,
+            "1 ms"
+          ],
+          [
+            1000000000,
+            "1 s"
+          ]
+        ],
+        "name": "time, each line 1,000 times the last"
+      },
+      "series": [
+        {
+          "pts": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              100
+            ],
+            [
+              3,
+              500000
+            ],
+            [
+              4,
+              10000000
+            ],
+            [
+              5,
+              150000000
+            ]
+          ],
+          "bars": true,
+          "width": 34,
+          "color": "clock"
+        }
+      ],
+      "dots": [
+        {
+          "x": 1,
+          "y": 1,
+          "color": "clock",
+          "text": "1 ns",
+          "dx": 0,
+          "dy": -10,
+          "anchor": "middle"
+        },
+        {
+          "x": 2,
+          "y": 100,
+          "color": "clock",
+          "text": "100 ns",
+          "dx": 0,
+          "dy": -10,
+          "anchor": "middle"
+        },
+        {
+          "x": 3,
+          "y": 500000,
+          "color": "clock",
+          "text": "0.5 ms",
+          "dx": 0,
+          "dy": -10,
+          "anchor": "middle"
+        },
+        {
+          "x": 4,
+          "y": 10000000,
+          "color": "clock",
+          "text": "10 ms",
+          "dx": 0,
+          "dy": -10,
+          "anchor": "middle"
+        },
+        {
+          "x": 5,
+          "y": 150000000,
+          "color": "clock",
+          "text": "150 ms",
+          "dx": 0,
+          "dy": -10,
+          "anchor": "middle"
+        }
+      ]
+    },
+    "title": "Numbers every design rests on",
+    "keep": [
+      "**Memory 100 ns, datacenter round trip 0.5 ms, disk seek 10 ms, across a continent or ocean 50 to 150 ms.** L1 cache is about 1 ns.",
+      "**Light in fiber goes 200 km a millisecond**, so every 100 km of distance adds at least 1 ms to a round trip.",
+      "**A day is about 10⁵ seconds and a year about 3 × 10⁷.** A million events a day is about 10 a second.",
+      "**Size for the peak**, typically two to ten times the daily average."
+    ]
   }
 }

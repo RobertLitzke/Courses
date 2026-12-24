@@ -187,5 +187,23 @@
     "Tolkowsky's 1919 calculation set the round brilliant's proportions, with back facets at about 40¾°.",
     "**Dispersion** splits white light into the coloured flashes called fire; cubic zirconia and moissanite show more of it than diamond."
   ],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "diamond",
+        "cubic-zirconia",
+        "glass",
+        "sapphire"
+      ]
+    },
+    "title": "Brightness and fire",
+    "keep": [
+      "**Past the critical angle, light reflects back entirely.** A brilliant's back facets slope so that light entering the top reflects twice and comes back out.",
+      "**A higher refractive index means a smaller critical angle**: diamond (2.42) about 24°, glass and quartz (about 1.5) about 41°, so glass leaks light unless cut almost perfectly.",
+      "**Dispersion makes fire**, the colored flashes; cubic zirconia and moissanite show more of it than diamond.",
+      "**Brightness, fire and scintillation** are the white light returned, the colored flashes and the flickering pattern of light and dark facets."
+    ]
+  }
 }

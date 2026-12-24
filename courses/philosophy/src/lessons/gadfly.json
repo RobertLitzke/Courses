@@ -307,5 +307,47 @@
       "title": "How hospital ethics committees began",
       "text": "Modern hospital ethics grew out of real crises over scarce care and end-of-life rules. In 1962 a Seattle panel famously nicknamed the \"God committee\" had to decide which kidney patients received scarce dialysis machines, and in 1976 the New Jersey Supreme Court's ruling in the Karen Ann Quinlan right-to-die case urged hospitals to establish ethics committees to handle hard withdrawals of life support."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "Where ideas from this course stand now",
+      "groups": [
+        {
+          "name": "Still argued over",
+          "color": "argued",
+          "items": [
+            "The Euthyphro dilemma",
+            "Virtue ethics",
+            "The problem of induction",
+            "The hard problem"
+          ]
+        },
+        {
+          "name": "Respected history",
+          "color": "history",
+          "items": [
+            "Plato's Forms",
+            "Anselm's first proof",
+            "Kant's ban on lying"
+          ]
+        },
+        {
+          "name": "Abandoned",
+          "color": "abandoned",
+          "items": [
+            "Natural slaves",
+            "The pineal gland",
+            "Behaviorism"
+          ]
+        }
+      ]
+    },
+    "title": "What philosophy settles",
+    "keep": [
+      "**Very little in philosophy is settled.** On most PhilPapers Survey questions, no answer reached two thirds support.",
+      "**Experimental philosophy tests everyday intuitions.** People call a harmful side effect intentional far more readily than a helpful one.",
+      "**Philosophy's successes tend to leave it.** Physics, biology and psychology began inside philosophy."
+    ]
   }
 }

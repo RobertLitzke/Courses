@@ -188,5 +188,26 @@
       "title": "Watching it live",
       "text": "The network built a web page that showed the stadium's sensors in real time during a later playoff game, and it crashed when fans tried to watch. Seismic networks elsewhere started recording big games too. Washington and Oregon began sending public earthquake warnings in 2021."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "beast-quake",
+      "ring": [
+        "FB",
+        "RG"
+      ],
+      "view": [
+        -17,
+        17,
+        -9,
+        15
+      ]
+    },
+    "title": "Power",
+    "keep": [
+      "**On Power the play-side linemen block down**, the fullback kicks out the end, and the far-side guard pulls through the hole to lead.",
+      "**Crowd noise forces a visiting offense into a silent count**, which costs it the snap-count advantage and adds false starts."
+    ]
   }
 }

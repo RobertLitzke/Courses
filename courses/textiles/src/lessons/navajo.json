@@ -200,5 +200,47 @@
     }
   ],
   "summary": ["**Navajo weaving is tapestry on an upright loom.** Packed wefts hide the warp, and each colour fills its own area.", "**Churro wool suits hand spinning.** Churro sheep, brought by the Spanish, give long, low-grease wool, and the breed, nearly lost to livestock reduction, has been revived since 1977.", "**Trading posts turned blankets into rugs.** After the Long Walk of 1864 to 1868 broke the old economy, traders such as Hubbell sold heavy Navajo rugs to the East.", "**Bought yarn removed spinning and dyeing.** Germantown yarn cut a weaver's hours, though traders often paid for rugs by weight."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "hours",
+      "options": {
+        "item": "A rug from the weaver's own wool, about 1880",
+        "stages": [
+          {
+            "stage": "Shearing and cleaning",
+            "hours": 15,
+            "who": "household"
+          },
+          {
+            "stage": "Combing and spinning",
+            "hours": 150,
+            "who": "household"
+          },
+          {
+            "stage": "Dyeing",
+            "hours": 20,
+            "who": "household"
+          },
+          {
+            "stage": "Setting up the warp",
+            "hours": 20,
+            "who": "household"
+          },
+          {
+            "stage": "Weaving",
+            "hours": 200,
+            "who": "household"
+          }
+        ]
+      }
+    },
+    "title": "Navajo weaving",
+    "keep": [
+      "**Navajo weaving is tapestry on an upright loom**: the weft is packed with a comb to hide the warp, each color woven only in its own area.",
+      "**Churro wool suits hand spinning**: little grease, long fibers spun after light combing with no carding, in natural white, gray, brown and black.",
+      "**Bought yarn cut the hours.** Machine-spun, dyed Germantown yarn removed shearing, spinning and dyeing, though traders often paid for rugs by weight."
+    ]
+  }
 }

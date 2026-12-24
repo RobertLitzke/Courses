@@ -346,5 +346,141 @@
       "title": "Tombstones",
       "text": "In a log-structured store (lesson 10) a delete can't erase data already written to an immutable file, so it writes a marker, a **tombstone**, that hides the old value until compaction removes both. A read over a range with many deletes has to step over every tombstone in it, which is how a channel where many messages were deleted can make reads slow."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 214,
+      "label": "One conversation numbered by sequence, with a read-up-to pointer for each member",
+      "rows": [
+        {
+          "x": 30,
+          "y": 70,
+          "h": 32,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 40,
+              "text": "1",
+              "color": "write",
+              "mono": true
+            },
+            {
+              "w": 40,
+              "text": "2",
+              "color": "write",
+              "mono": true
+            },
+            {
+              "w": 40,
+              "text": "3",
+              "color": "write",
+              "mono": true
+            },
+            {
+              "w": 40,
+              "text": "4",
+              "color": "write",
+              "mono": true
+            },
+            {
+              "w": 40,
+              "text": "5",
+              "color": "write",
+              "mono": true
+            },
+            {
+              "w": 40,
+              "text": "6",
+              "color": "write",
+              "mono": true
+            },
+            {
+              "w": 40,
+              "text": "7",
+              "color": "write",
+              "mono": true
+            },
+            {
+              "w": 40,
+              "text": "8",
+              "color": "write",
+              "mono": true
+            },
+            {
+              "w": 40,
+              "text": "9",
+              "color": "write",
+              "mono": true
+            }
+          ]
+        }
+      ],
+      "arrows": [
+        {
+          "x1": 210,
+          "y1": 40,
+          "x2": 210,
+          "y2": 64,
+          "color": "answer"
+        },
+        {
+          "x1": 330,
+          "y1": 40,
+          "x2": 330,
+          "y2": 64,
+          "color": "answer"
+        },
+        {
+          "x1": 170,
+          "y1": 140,
+          "x2": 170,
+          "y2": 108,
+          "color": "request"
+        }
+      ],
+      "notes": [
+        {
+          "x": 216,
+          "y": 32,
+          "text": "one member read up to 5",
+          "anchor": "end",
+          "color": "answer"
+        },
+        {
+          "x": 298,
+          "y": 32,
+          "text": "another up to 8",
+          "color": "answer"
+        },
+        {
+          "x": 170,
+          "y": 156,
+          "text": "a phone back online fetches after 4",
+          "anchor": "middle",
+          "color": "request"
+        },
+        {
+          "x": 30,
+          "y": 182,
+          "text": "one conversation, numbered by its owner;",
+          "quiet": true
+        },
+        {
+          "x": 30,
+          "y": 200,
+          "text": "a gap in the numbers shows a lost message",
+          "quiet": true
+        }
+      ]
+    },
+    "title": "Ordering messages in a conversation",
+    "keep": [
+      "**Hold a connection instead of polling.** An idle connection costs kernel memory and a heartbeat, and a registry refreshed by heartbeats maps each user to their gateway.",
+      "**One owner numbers each conversation's messages**, so members see one order, a gap shows a lost message, and an offline phone fetches everything after its last number.",
+      "**Say \"sent\" only after a durable write**, and a client message ID makes a retry idempotent.",
+      "**A read receipt is one pointer a member**, \"read up to n\", not a row for every message and reader."
+    ]
   }
 }

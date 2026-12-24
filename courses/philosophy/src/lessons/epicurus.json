@@ -358,5 +358,44 @@
       "title": "Reading burned books",
       "text": "The Villa of the Papyri at Herculaneum held roughly 1,800 scrolls carbonised by Vesuvius. In the Vesuvius Challenge (launched in 2023), researchers used X-ray scans and machine learning to reveal ink on rolls too fragile to open. After the first single word (*porphyras*, \"purple\") emerged in late 2023, the February 2024 prize-winning passage (probably by Philodemus) examined music, food, and whether scarcity sharpens pleasure."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "Epicurus sorts desires three ways",
+      "groups": [
+        {
+          "name": "Natural and necessary",
+          "color": "good",
+          "items": [
+            "A meal when hungry",
+            "A friend to talk to",
+            "A warm coat"
+          ]
+        },
+        {
+          "name": "Natural, not necessary",
+          "items": [
+            "A tasting menu",
+            "Sleeping with someone attractive"
+          ]
+        },
+        {
+          "name": "Empty",
+          "items": [
+            "A bigger house than the neighbors",
+            "Fame",
+            "Your name on a building"
+          ]
+        }
+      ]
+    },
+    "title": "Sorting desires",
+    "keep": [
+      "**Epicurean pleasure is tranquility**, freedom from bodily pain (*aponia*) and from mental turmoil (*ataraxia*).",
+      "**Empty desires have no limit.** Natural, necessary ones are cheap to satisfy; fame and great wealth always demand more.",
+      "**Death is nothing to us, said Epicurus**, since good and bad lie in sensation and death ends sensation.",
+      "**Death may still harm by deprivation.** Nagel answered that it cuts off the goods a longer life would have brought."
+    ]
   }
 }

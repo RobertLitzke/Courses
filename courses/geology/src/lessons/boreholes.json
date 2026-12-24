@@ -320,5 +320,42 @@
       "title": "Drilling mud",
       "text": "Drilling mud is a dense slurry of water (or oil) weighted with minerals such as barite. Pumped down the inside of the drill pipe, it jets out through the bit and returns up the outside, cooling and lubricating the cutters, carrying rock chips to the surface, and pressing outward on the borehole walls so that surrounding rock and fluids do not push the hole shut."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 270,
+      "items": [
+        {"k": "bed", "top": [[0, 30.0], [420, 30.0]], "fill": "#cdb07f", "seed": 150, "brush": 0.6, "base": [[0, 198.0], [420, 198.0]]},
+        {"k": "poly", "pts": [[0, 198.0], [420, 198.0], [420, 271], [0, 271]], "fill": "#7c8f6a"},
+        {"k": "line", "pts": [[0, 198.0], [420, 198.0]], "w": 1.6, "dash": true},
+        {"k": "text", "at": [12, 192.0], "text": "Moho, about 35 km under a continent", "as": "note"},
+        {"k": "line", "pts": [[120, 30.0], [120, 88.9]], "stroke": "ink", "w": 3},
+        {"k": "text", "at": [128, 88.9], "text": "Kola", "as": "name"},
+        {"k": "text", "at": [128, 102.9], "text": "12,262 m, about 180 °C", "as": "note"},
+        {"k": "line", "pts": [[250, 30.0], [250, 73.7]], "stroke": "ink", "w": 3},
+        {"k": "text", "at": [258, 73.7], "text": "KTB", "as": "name"},
+        {"k": "text", "at": [258, 87.7], "text": "9,101 m, 265 °C", "as": "note"},
+        {"k": "poly", "pts": [[112, 30.0], [128, 30.0], [120, 16.0]], "fill": "ink"},
+        {"k": "poly", "pts": [[242, 30.0], [258, 30.0], [250, 16.0]], "fill": "ink"},
+        {"k": "line", "pts": [[416, 30.0], [420, 30.0]], "w": 1},
+        {"k": "text", "at": [414, 34.0], "text": "0 km", "anchor": "end", "as": "note"},
+        {"k": "line", "pts": [[416, 78.0], [420, 78.0]], "w": 1},
+        {"k": "text", "at": [414, 82.0], "text": "10 km", "anchor": "end", "as": "note"},
+        {"k": "line", "pts": [[416, 126.0], [420, 126.0]], "w": 1},
+        {"k": "text", "at": [414, 130.0], "text": "20 km", "anchor": "end", "as": "note"},
+        {"k": "line", "pts": [[416, 174.0], [420, 174.0]], "w": 1},
+        {"k": "text", "at": [414, 178.0], "text": "30 km", "anchor": "end", "as": "note"},
+        {"k": "text", "at": [12, 20], "text": "deepest holes, drawn to scale", "as": "note"},
+        {"k": "text", "at": [12, 145.2], "text": "crust warms about 25 °C per km", "as": "note"}
+      ],
+      "label": "The Kola and KTB boreholes drawn to scale against the crust: both end far above the Moho."
+    },
+    "title": "The deepest holes",
+    "keep": [
+      "**No hole has reached the Moho.** The deepest, Kola, stopped at 12,262 m, about a third of the way down through the continental crust.",
+      "**Deep drilling found surprises**: no basalt layer where one was expected, but cracked rock full of water.",
+      "**Heat stops deep drilling.** Continental crust warms about 25 °C per kilometer on average; KTB stopped at 9,101 m where the rock was 265 °C."
+    ]
   }
 }

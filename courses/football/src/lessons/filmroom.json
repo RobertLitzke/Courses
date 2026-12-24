@@ -318,5 +318,18 @@
       "title": "End zone and sideline",
       "text": "Coaches' film is shot from two angles: the end-zone view shows the line and the depth of the safeties, and the sideline view shows depth and the routes. A coach watches each snap from both before moving on."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "rpo",
+      "variant": "widens"
+    },
+    "title": "Reading a snap",
+    "keep": [
+      "**Read a snap in order**: personnel, formation, front and deep safeties before it, the defender the play reads at it, and the conflict after it.",
+      "**A conflict defender stands where either choice leaves something open.**",
+      "**Defenses answer by helping that defender or changing his job**, as the zone blitz, Quarters and the two-high rotation do."
+    ]
   }
 }

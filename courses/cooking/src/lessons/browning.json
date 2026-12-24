@@ -277,5 +277,45 @@
       "title": "Why the crust is called the fond",
       "text": "In French, *fond* means \"base\" or \"bottom\", from the same Latin root as the English \"foundation\". Long before anyone knew about Maillard chemistry, French cooks treated the browned glaze stuck to a roasting pan as the literal foundation of the sauce that followed, scraping it up with wine, stock or water to carry its roasted flavour into the dish."
     }
+  },
+  "plate": {
+    "draw": "scale",
+    "options": {
+      "from": 80,
+      "to": 180,
+      "step": 20,
+      "unit": "°C",
+      "heat": [
+        20,
+        200
+      ],
+      "bands": [
+        {
+          "from": 140,
+          "to": 180,
+          "label": "browning",
+          "color": "umami"
+        }
+      ],
+      "marks": [
+        {
+          "at": 100,
+          "label": "wet food stalls",
+          "note": "water boils off"
+        },
+        {
+          "at": 140,
+          "label": "browning starts",
+          "level": 1
+        }
+      ]
+    },
+    "title": "Water holds food at 100 °C",
+    "keep": [
+      "**Wet food is held near 100 °C (212 °F)**; browning needs about 140 °C (285 °F), so it starts only once the water has boiled off.",
+      "**Cook in a single layer, in batches if need be**, and let the pan recover; crowding adds water without adding hot surface.",
+      "**The Maillard reaction** of sugars and amino acids makes the browns and roasted aromas, faster at higher heat and in alkaline conditions.",
+      "**Brown onions faster** by running the pan hotter and deglazing with a splash of water each time the fond darkens."
+    ]
   }
 }

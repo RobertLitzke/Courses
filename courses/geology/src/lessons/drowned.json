@@ -241,5 +241,34 @@
       "title": "Five papers, one issue",
       "text": "The December 1992 issue of Science carried papers by Bucknam, Hemphill-Haley and Leopold (the raised platform), Atwater and Moore (the tsunami), Jacoby, Williams and Buckley (the tree rings), Karlin and Abella (the lake slides), and Schuster, Logan and Pringle (rock avalanches in the Olympics). It is a rare case of a whole earthquake reconstructed at once from several independent kinds of evidence."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 250,
+      "items": [
+        {"k": "poly", "pts": [[0, 80], [420, 80], [420, 250], [0, 250]], "fill": "#c9dbe3"},
+        {"k": "poly", "pts": [[0, 90], [200, 90], [250, 140], [320, 200], [380, 250], [0, 250]], "fill": "#d9c9a8"},
+        {"k": "path", "d": "M0,140 Q100,200 260,160 L320,200 L380,250 L0,250Z", "fill": "#b9a37a"},
+        {"k": "poly", "pts": [[200, 90], [230, 66], [420, 60], [420, 250], [380, 250], [320, 200], [250, 140]], "fill": "#8f9aa3"},
+        {"k": "line", "pts": [[200, 90], [250, 140], [320, 200], [380, 250]], "stroke": "heat", "w": 2},
+        {"k": "line", "pts": [[300, 170], [262, 142]], "arrow": true, "stroke": "cream", "raw": true, "w": 2.2},
+        {"k": "text", "at": [12, 72], "text": "north: downtown", "as": "note"},
+        {"k": "text", "at": [412, 206], "text": "south: Bainbridge,", "anchor": "end", "color": "cream", "raw": true, "as": "note"},
+        {"k": "text", "at": [412, 220], "text": "West Seattle", "anchor": "end", "color": "cream", "raw": true, "as": "note"},
+        {"k": "line", "pts": [[240, 65], [300, 63]], "stroke": "ink", "w": 2.4},
+        {"k": "tag", "at": [270, 64], "to": [290, 40], "name": "old wave-cut platform", "anchor": "middle", "subs": ["raised about 7 m at once"]},
+        {"k": "text", "at": [60, 210], "text": "basin of soft sediment", "as": "note"},
+        {"k": "text", "at": [330, 232], "text": "thrust", "color": "heat", "anchor": "end"}
+      ],
+      "label": "A section across the Seattle fault, a thrust dipping south: the south block is pushed up over the north one, lifting an old wave-cut platform, while a basin of soft sediment lies to the north."
+    },
+    "title": "The Seattle fault",
+    "keep": [
+      "**One date at many sites means one earthquake.** A raised shore platform, tsunami sand on marshes and forests drowned in landslides all date to about 1,100 years ago.",
+      "**A single raised platform means sudden uplift**: no ladder of beaches lies between the old bench and today's shore.",
+      "**The Seattle fault is a thrust that dips south.** Squeezed north to south, the block south of it rides up and over the north side.",
+      "**A repeat would start only a few to about 20 km down**, right under the city, much shallower than the deep earthquakes Seattle usually feels."
+    ]
   }
 }

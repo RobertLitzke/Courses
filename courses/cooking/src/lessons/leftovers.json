@@ -251,5 +251,43 @@
       "title": "A painter's bread salad",
       "text": "The sixteenth-century Florentine painter Agnolo Bronzino, famed for his cool, porcelain-smooth portraits of the Medici court, also wrote earthy comic verse. In a poem praising onions, he urges anyone seeking bliss to dip their bread into a salad of chopped onion, purslane and cucumber, declaring it beats \"every other pleasure of this life\". That is panzanella before tomatoes, which had only recently arrived in Italy from the Americas and were still treated with suspicion. Traditional Tuscan bread is baked without salt, goes hard quickly, and inspired a whole family of frugal bread salads and soups."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "tiles": [
+        {
+          "name": "Day-old rice",
+          "color": "starch",
+          "lines": [
+            "firm grains that fry apart"
+          ],
+          "shape": "bowl"
+        },
+        {
+          "name": "Bread in the fridge",
+          "color": "crunch",
+          "lines": [
+            "stales fastest"
+          ],
+          "shape": "block"
+        },
+        {
+          "name": "Bread in the freezer",
+          "color": "cold",
+          "lines": [
+            "scarcely stales"
+          ],
+          "shape": "block"
+        }
+      ]
+    },
+    "title": "Starch that sets again",
+    "keep": [
+      "**Cooked starch firms as it cools**, so day-old rice fries into separate grains where fresh rice smears.",
+      "**Bread stales fastest in the fridge and scarcely at all in the freezer**; warming it above 60 °C (140 °F) softens it again.",
+      "**Chill cooked rice within an hour**: the toxin Bacillus cereus makes in warm rice survives boiling and frying.",
+      "**Reheat leftovers until steaming hot throughout, 74 °C (165 °F)**, with steam for wet dishes and dry heat for anything meant to be crisp."
+    ]
   }
 }

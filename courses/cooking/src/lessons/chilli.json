@@ -293,5 +293,43 @@
       "title": "Why chillies are hot",
       "text": "Wild chillies did not evolve capsaicin to season curries; they evolved it to keep mammals away. Mammals grind seeds with their molars and destroy them, whereas birds swallow berries whole and scatter intact seeds across wide distances. Birds carry a slightly different version of TRPV1 that ignores capsaicin, so they eat chillies freely while mammals back off, a selective defence demonstrated by Joshua Tewksbury and Gary Nabhan in 2001."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "tiles": [
+        {
+          "name": "Chili",
+          "color": "chilli",
+          "lines": [
+            "capsaicin: a burn that lasts"
+          ],
+          "shape": "pod"
+        },
+        {
+          "name": "Mustard, wasabi",
+          "color": "chilli",
+          "lines": [
+            "brief, and up the nose"
+          ],
+          "shape": "drop"
+        },
+        {
+          "name": "Sichuan pepper",
+          "color": "steel",
+          "lines": [
+            "numbs instead of burning"
+          ],
+          "shape": "disc"
+        }
+      ]
+    },
+    "title": "Three kinds of heat",
+    "keep": [
+      "**Chili heat is a burn, not a taste**: capsaicin sets off the pain receptor that warns of scalding, and it survives long cooking.",
+      "**Add chili in stages, tasting after a few minutes**; fruits vary tenfold in heat, and the burn builds over a meal.",
+      "**Capsaicin cannot be taken out of a pot**, so dilute with more of everything but chili. At the table, milk, yogurt and starchy sides calm the burn; water does not.",
+      "**Mustard, wasabi and horseradish burn briefly and up the nose**, because their compound is volatile; Sichuan pepper numbs instead."
+    ]
   }
 }

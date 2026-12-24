@@ -273,5 +273,110 @@
       "title": "Sharding an inventory counter",
       "text": "When inventory is partitioned across ten sharded counters, a buyer routed to an exhausted shard must retry against remaining shards before the system reports that the item is sold out, which adds a few extra internal requests as the final items sell. Alternatively, workers can dynamically reallocate inventory from a central database pool to individual shard counters as they deplete."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 200,
+      "label": "The conditional write that claims a seat only if it has no holder or the hold has expired",
+      "rows": [
+        {
+          "x": 14,
+          "y": 30,
+          "h": 26,
+          "gap": 0,
+          "name": "one statement, the database's own clock",
+          "cells": [
+            {
+              "w": 392,
+              "text": "UPDATE seats SET holder = me,",
+              "color": "write",
+              "mono": true,
+              "fill": "none"
+            }
+          ]
+        },
+        {
+          "x": 14,
+          "y": 56,
+          "h": 26,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 392,
+              "text": "  hold_until = now() + 10 min",
+              "color": "write",
+              "mono": true,
+              "fill": "none"
+            }
+          ]
+        },
+        {
+          "x": 14,
+          "y": 82,
+          "h": 26,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 392,
+              "text": "WHERE seat = s AND (holder IS NULL",
+              "color": "write",
+              "mono": true,
+              "fill": "none"
+            }
+          ]
+        },
+        {
+          "x": 14,
+          "y": 108,
+          "h": 26,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 392,
+              "text": "  OR hold_until < now())",
+              "color": "write",
+              "mono": true,
+              "fill": "none"
+            }
+          ]
+        },
+        {
+          "x": 14,
+          "y": 154,
+          "h": 30,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 190,
+              "text": "a row changed: yours",
+              "color": "answer",
+              "bold": false
+            },
+            {
+              "w": 12,
+              "fill": "gap"
+            },
+            {
+              "w": 190,
+              "text": "no row changed: taken",
+              "color": "error",
+              "bold": false
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Selling scarce seats",
+    "keep": [
+      "**Most of a sale is turning traffic away.** Two million seats over four hours need about 140 writes a second, while refreshing users send millions of reads a second.",
+      "**A waiting room matches admission to capacity** with signed tokens, a static waiting page from a CDN and a token bucket at checkout.",
+      "**One conditional write claims a seat** only if it has no holder or the hold has expired, which also reclaims abandoned holds.",
+      "**Match consistency to each step.** The seat map may be stale from a cache, a hold must be atomic, payment needs an idempotency key, and the sale checks the hold."
+    ]
   }
 }

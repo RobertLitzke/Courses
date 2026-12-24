@@ -208,5 +208,41 @@
       "title": "Why the cutoff stays hidden",
       "text": "Williamson backs epistemicism with a margin-for-error principle: if 75 grains forms a heap while 74 does not, our rough judgement cannot distinguish adjacent piles. Even if someone guessed 75 correctly, they could never *know* it, because 74 would look identical."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "Three answers to the sorites paradox",
+      "groups": [
+        {
+          "name": "Degrees of truth",
+          "color": "fuzzy",
+          "items": [
+            "Truth slides from true to false"
+          ]
+        },
+        {
+          "name": "Supervaluation",
+          "color": "superval",
+          "items": [
+            "True if true on every acceptable line"
+          ]
+        },
+        {
+          "name": "Epistemicism",
+          "color": "epistemic",
+          "items": [
+            "A sharp line exists; we cannot know where"
+          ]
+        }
+      ]
+    },
+    "title": "The sorites paradox",
+    "keep": [
+      "**The sorites removes one grain at a time.** If no single grain unmakes a heap, then one grain makes a heap.",
+      "**Vague words have borderline cases, not sharp edges.** Laws draw sharp lines by decision, useful and arbitrary for the same reason.",
+      "**Degrees of truth, supervaluation and epistemicism all remain live theories.**",
+      "**The border of the borderline cases is fuzzy too**, a problem called higher-order vagueness."
+    ]
   }
 }

@@ -232,5 +232,17 @@
       "title": "The Magician",
       "text": "Briscoe had been a quarterback at Omaha, where his scrambling earned him the nickname the Magician. Denver drafted him in the fourteenth round as a defensive back, and he had asked for a tryout at quarterback as a condition of signing. His 14 touchdown passes stood as a Broncos rookie record until 2024."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "browns-draw",
+      "variant": "rush"
+    },
+    "title": "The draw",
+    "keep": [
+      "**The draw turns a strong pass rush against itself.** The line sets to pass block, and the rushers run past the back about to take the ball.",
+      "**A draw needs the defense to commit to the pass.** It works when the back stays in to block on most passes, so the defense cannot tell the draw from a dropback."
+    ]
   }
 }

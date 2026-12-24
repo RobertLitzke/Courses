@@ -127,5 +127,43 @@
     }
   ],
   "summary": ["**Lancashire mechanised before Bengal.** Bengal had the finer industry, but the machines appeared in Britain, and within fifty years British cloth undercut Indian cloth in India.", "**Machines went where labour was dear.** Allen argues high wages and cheap capital and coal made machines pay in Britain, though Humphries and Schneider found English spinners earned less than he assumed.", "**Coal and colonies lifted the land limit.** Pomeranz argues that coal and the ghost acres of American land freed Britain from the limit the Yangzi delta faced.", "**Indian competition and state protection mattered.** Parthasarathi argues that Indian cloth gave the incentive, and bans, tariffs and empire gave British producers room.", "**Useful knowledge turned incentives into machines.** Mokyr credits a culture of experiment and skilled mechanics, and historians argue over the weight of each cause, not which one alone is true."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "rows": [
+        {
+          "name": "Allen: dear labor, cheap coal",
+          "sub": "Machines paid where wages were high",
+          "mark": "1"
+        },
+        {
+          "name": "Humphries and Schneider",
+          "sub": "English spinners earned less than assumed",
+          "mark": "2"
+        },
+        {
+          "name": "Pomeranz: coal and colonies",
+          "sub": "The ghost acres of American land",
+          "mark": "3"
+        },
+        {
+          "name": "Parthasarathi: India and the state",
+          "sub": "Indian competition, protected by state power",
+          "mark": "4"
+        },
+        {
+          "name": "Mokyr: useful knowledge",
+          "sub": "Skilled mechanics and a culture of experiment",
+          "mark": "5"
+        }
+      ]
+    },
+    "title": "Why Lancashire mechanized first",
+    "keep": [
+      "**A machine pays where labor is dear** compared with capital and fuel: Allen's case for 18th century Britain.",
+      "**Ghost acres** are the land a country would need to grow what it imports, Pomeranz's name for the American land Britain drew on.",
+      "**The arguments mostly combine.** Historians dispute the weight of each cause, not which one alone is true."
+    ]
+  }
 }

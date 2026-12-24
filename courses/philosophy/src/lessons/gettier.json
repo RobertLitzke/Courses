@@ -270,5 +270,37 @@
       "title": "The archer analogy",
       "text": "Virtue epistemologist Ernest Sosa compares belief to firing an arrow. A shot can be **accurate** (hits the target), **adroit** (shows genuine skill) and **apt** (hits *because* of that skill). A lucky gust pushing a bad shot onto the bullseye makes it accurate without being apt; Gettier beliefs fail in the same way."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "You believe it."
+        },
+        {
+          "text": "It is true."
+        },
+        {
+          "text": "You are justified in believing it."
+        },
+        {
+          "text": "So you know it.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "A belief can meet all three and still be true by luck.",
+          "kind": "objection",
+          "against": 3,
+          "who": "Gettier"
+        }
+      ]
+    },
+    "title": "Justified true belief",
+    "keep": [
+      "**Knowledge was defined as justified true belief**, from Plato's *Theaetetus* until Gettier.",
+      "**A justified true belief can hold by luck.** Reading three o'clock off a stopped clock at three is not knowledge.",
+      "**No fourth condition has won agreement.** Causal theories, reliabilism and safety each met counterexamples."
+    ]
   }
 }

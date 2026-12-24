@@ -283,5 +283,17 @@
       "title": "Where the posts stand",
       "text": "College football moved its goalposts to the end line in 1927, to protect players running into them near the goal line. The NFL's 1933 move to the goal line went the other way, and pro and college posts stood in different places until 1974. Padded single-stem posts, offset behind the end line, came in from 1966."
     }
+  },
+  "plate": {
+    "draw": "field",
+    "options": {
+      "show": "posts"
+    },
+    "title": "Where the goalposts stand",
+    "keep": [
+      "**Since 1974 NFL goalposts stand on the end line**, at the back of the end zone, which added ten yards to every kick.",
+      "**A missed field goal from beyond the 20 gives the other team the ball at the line of scrimmage**, not at its own 20.",
+      "**A soccer-style kicker comes from the side and strikes with the instep**, a broader surface than the toe, so a slight mishit still goes close to straight."
+    ]
   }
 }

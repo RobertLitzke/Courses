@@ -119,5 +119,60 @@
     }
   ],
   "summary": ["**Cloth shrinks by relaxing or by felting.** Relaxation shrinkage happens in the first wash or two of most cloth, while felting shrinkage keeps going in wool.", "**Wash wool cool and gently.** Warmth, water and rubbing together make its scaled fibres creep and lock, so a cool, gentle wash avoids felting.", "**Superwash wool resists felting.** Chlorine and a resin film smooth its scales, at some environmental cost.", "**Fibres thicker than about 30 microns prickle.** Their ends press into the skin, so merino at about 20 microns and finer cashmere feel soft."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "title": "Wool fiber thickness",
+      "unit": "microns, thousandths of a millimeter",
+      "max": 40,
+      "rows": [
+        {
+          "name": "Cashmere",
+          "value": [
+            15,
+            19
+          ],
+          "color": "fibre"
+        },
+        {
+          "name": "Fine merino",
+          "value": [
+            18,
+            20
+          ],
+          "color": "fibre"
+        },
+        {
+          "name": "Typical sweater wool",
+          "value": [
+            25,
+            30
+          ],
+          "color": "fibre"
+        },
+        {
+          "name": "Carpet wool",
+          "value": [
+            35,
+            40
+          ],
+          "show": "35 or more",
+          "open": true,
+          "color": "fibre"
+        }
+      ],
+      "mark": {
+        "at": 30,
+        "name": "prickles above about 30"
+      }
+    },
+    "title": "Shrinking and prickle",
+    "keep": [
+      "**Relaxation shrinkage stops; felting shrinkage does not.** Most cloth relaxes a few percent in its first wash or two, while wool shrinks a little more every hot wash.",
+      "**Wash wool cool and gently.** Warmth, water and rubbing together make the scaled fibers creep root first and lock into felt.",
+      "**Superwash wool is chlorinated and coated with resin**, so its scales no longer catch and it does not felt.",
+      "**Prickle starts when more than about 5 percent of fiber ends are thicker than 30 microns**, so wool for next to the skin averages about 21 microns or less."
+    ]
+  }
 }

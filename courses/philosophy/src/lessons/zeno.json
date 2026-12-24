@@ -245,5 +245,36 @@
       "title": "Smallest possible lengths?",
       "text": "Some theories of quantum gravity hint at the Planck length (roughly 1.6 × 10⁻³⁵ metres) and Planck time as limits where smooth classical space and time break down. Physicists still have no confirmed evidence that space and time actually come in indivisible chunks rather than remaining continuous."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "To catch the tortoise, Achilles must reach every point where it has been."
+        },
+        {
+          "text": "There are infinitely many such points."
+        },
+        {
+          "text": "Infinitely many tasks cannot all be completed."
+        },
+        {
+          "text": "So Achilles never catches the tortoise.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "Infinitely many shrinking times add up to a finite total.",
+          "kind": "objection",
+          "against": 3
+        }
+      ]
+    },
+    "title": "Achilles and the tortoise",
+    "keep": [
+      "**An infinite series can have a finite sum.** 10 + 1 + 0.1 + 0.01 + … seconds adds up to about 11.11 seconds.",
+      "**The dichotomy halves any distance endlessly; the arrow is motionless at every instant.** Limits also give meaning to speed at an instant.",
+      "**Supertasks are still argued over**, as in Thomson's lamp."
+    ]
   }
 }

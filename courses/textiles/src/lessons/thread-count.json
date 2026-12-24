@@ -130,5 +130,38 @@
       "title": "Cloth weight (gsm)",
       "text": "Cloth weight is usually measured in grams per square metre (gsm). Towels, for example, are sold by gsm rather than thread count: a light towel might be 300 gsm and a heavy bath sheet 600 gsm or more."
     }
+  },
+  "plate": {
+    "draw": "cloth",
+    "options": {
+      "swatches": [
+        {
+          "kind": "plain",
+          "name": "Percale",
+          "note": "close plain weave",
+          "threads": 16
+        },
+        {
+          "kind": "satin",
+          "name": "Sateen",
+          "note": "long floats, a sheen",
+          "threads": 16
+        },
+        {
+          "kind": "loops",
+          "name": "Terry",
+          "note": "loops of pile",
+          "color": "#dfe6f2"
+        }
+      ],
+      "height": 150
+    },
+    "title": "Thread count and pile",
+    "keep": [
+      "**Thread count is warp plus weft threads in one square inch.** High counts need fine yarn of long staple cotton such as Egyptian or Pima.",
+      "**A count far above 600 is usually counting plies.** A sheet of 150 three-ply yarns each way is no denser than an honest 300.",
+      "**Percale is a crisp plain weave; sateen's long floats** feel smooth and shine, but snag and wear more easily.",
+      "**Pile is a third set of threads** standing up: loops in a towel, cut ends in velvet, ridges called wales in corduroy."
+    ]
   }
 }

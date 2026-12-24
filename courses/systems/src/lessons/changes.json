@@ -225,5 +225,142 @@
       "title": "Where the edit came from",
       "text": "Mapbox's post, \"Zero tolerance for hate speech\", published on 30 August 2018, said the edit had come in through one of its data sources, and that its tool had flagged it and a reviewer had approved it. Gundersen told TechCrunch the same day that OpenStreetMap was only one part of what Mapbox used, and cautioned against blaming its volunteer community."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 210,
+      "label": "A proposed map change: independent evidence, a risk tier, review, then publishing that can be reverted by source",
+      "rows": [
+        {
+          "x": 14,
+          "y": 40,
+          "h": 40,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 80,
+              "text": "evidence",
+              "color": "request",
+              "bold": false
+            },
+            {
+              "w": 14,
+              "fill": "gap"
+            },
+            {
+              "w": 74,
+              "text": "risk tier",
+              "color": "busy",
+              "bold": false
+            },
+            {
+              "w": 14,
+              "fill": "gap"
+            },
+            {
+              "w": 70,
+              "text": "review",
+              "color": "leader",
+              "bold": false
+            },
+            {
+              "w": 14,
+              "fill": "gap"
+            },
+            {
+              "w": 70,
+              "text": "publish",
+              "color": "answer",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "x": 194,
+          "y": 120,
+          "h": 28,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 58,
+              "text": "auto",
+              "color": "leader",
+              "bold": false
+            },
+            {
+              "w": 58,
+              "text": "one",
+              "color": "leader",
+              "bold": false
+            },
+            {
+              "w": 58,
+              "text": "two",
+              "color": "leader",
+              "bold": false
+            }
+          ]
+        }
+      ],
+      "arrows": [
+        {
+          "x1": 94,
+          "y1": 60,
+          "x2": 106,
+          "y2": 60
+        },
+        {
+          "x1": 182,
+          "y1": 60,
+          "x2": 194,
+          "y2": 60
+        },
+        {
+          "x1": 266,
+          "y1": 60,
+          "x2": 278,
+          "y2": 60
+        }
+      ],
+      "notes": [
+        {
+          "x": 54,
+          "y": 104,
+          "text": "shared source",
+          "quiet": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 54,
+          "y": 120,
+          "text": "counts once",
+          "quiet": true,
+          "anchor": "middle"
+        },
+        {
+          "x": 194,
+          "y": 172,
+          "text": "reviewers by tier: none, one, two",
+          "quiet": true
+        },
+        {
+          "x": 400,
+          "y": 104,
+          "text": "revert by source",
+          "quiet": true,
+          "anchor": "end"
+        }
+      ]
+    },
+    "title": "Detecting map changes",
+    "keep": [
+      "**A change needs independent evidence.** Observations that share a source count as one.",
+      "**Calibrate confidence.** Among changes scored at 95%, about 95% should be real, checked on a sample people verify.",
+      "**Review follows risk.** How many people a wrong change would reach and what it would cost them; the most prominent places get two independent reviewers.",
+      "**Keep every change reversible by source**, with provenance, and pass approved changes through whole-map checks before publishing."
+    ]
   }
 }

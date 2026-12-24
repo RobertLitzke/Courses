@@ -71,5 +71,43 @@
     "**Soft ground amplifies earthquake shaking.** Waves slow and grow in soft clay or fill, shaking buildings hardest when their sway period, about 0.1 s per story, matches the ground."
   ],
   "journal": [],
-  "footnotes": {"triangulation":{"kind":"technical","title":"Triangulation","text":"Surveyors fixed the positions of hilltop marks by measuring the angles between them with a telescope on a precise circle (a theodolite). If one distance in a network of triangles is known exactly, the angles give all the others. Before satellite positioning this was how countries were mapped, and repeating the angles years later showed which marks had moved."},"parkfield":{"kind":"digression","title":"The Parkfield experiment","text":"The small town of Parkfield, on the San Andreas in central California, had magnitude 6 earthquakes in 1857, 1881, 1901, 1922, 1934 and 1966, roughly every 22 years. In 1985 the US Geological Survey predicted the next one for about 1988, give or take five years, and surrounded the fault with instruments to catch it. It came in 2004, sixteen years late, and gave no clear warning beforehand. The instruments still produced the most detailed record of a fault breaking that had ever been made."},"magnitude":{"kind":"technical","title":"From Richter to moment magnitude","text":"Charles Richter's 1935 scale was based on how far the needle of a particular seismograph swung at a set distance from the earthquake. It stops growing for very large earthquakes, because the waves it measures stop growing too. Moment magnitude, introduced in 1979 by Thomas Hanks and Hiroo Kanamori, is calculated from the seismic moment: the rock's rigidity times the area that slipped times the average slip. It was set up to agree with Richter's scale for moderate earthquakes."}}
+  "footnotes": {"triangulation":{"kind":"technical","title":"Triangulation","text":"Surveyors fixed the positions of hilltop marks by measuring the angles between them with a telescope on a precise circle (a theodolite). If one distance in a network of triangles is known exactly, the angles give all the others. Before satellite positioning this was how countries were mapped, and repeating the angles years later showed which marks had moved."},"parkfield":{"kind":"digression","title":"The Parkfield experiment","text":"The small town of Parkfield, on the San Andreas in central California, had magnitude 6 earthquakes in 1857, 1881, 1901, 1922, 1934 and 1966, roughly every 22 years. In 1985 the US Geological Survey predicted the next one for about 1988, give or take five years, and surrounded the fault with instruments to catch it. It came in 2004, sixteen years late, and gave no clear warning beforehand. The instruments still produced the most detailed record of a fault breaking that had ever been made."},"magnitude":{"kind":"technical","title":"From Richter to moment magnitude","text":"Charles Richter's 1935 scale was based on how far the needle of a particular seismograph swung at a set distance from the earthquake. It stops growing for very large earthquakes, because the waves it measures stop growing too. Moment magnitude, introduced in 1979 by Thomas Hanks and Hiroo Kanamori, is calculated from the seismic moment: the rock's rigidity times the area that slipped times the average slip. It was set up to agree with Richter's scale for moderate earthquakes."}},
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 230,
+      "items": [
+        {"k": "poly", "pts": [[10, 30], [140, 30], [140, 190], [10, 190]], "fill": "#e9dfc9", "stroke": "soft", "w": 0.8},
+        {"k": "line", "pts": [[75.0, 30], [75.0, 190]], "stroke": "heat", "w": 1.8},
+        {"k": "line", "pts": [[19.0, 110], [131.0, 110]], "stroke": "ink", "w": 2.4},
+        {"k": "text", "at": [75.0, 20], "text": "built straight", "anchor": "middle", "as": "name"},
+        {"k": "line", "pts": [[24, 170], [24, 150]], "arrow": true, "w": 1.3, "head": 6},
+        {"k": "line", "pts": [[126, 50], [126, 70]], "arrow": true, "w": 1.3, "head": 6},
+        {"k": "poly", "pts": [[147, 30], [277, 30], [277, 190], [147, 190]], "fill": "#e9dfc9", "stroke": "soft", "w": 0.8},
+        {"k": "line", "pts": [[212.0, 30], [212.0, 190]], "stroke": "heat", "w": 1.8},
+        {"k": "line", "pts": [[156.0, 127.8], [160.0, 127.7], [164.0, 127.5], [168.0, 127.4], [172.0, 127.1], [176.0, 126.7], [180.0, 126.1], [184.0, 125.4], [188.0, 124.3], [192.0, 123.0], [196.0, 121.2], [200.0, 118.9], [204.0, 116.3], [208.0, 113.2], [212.0, 110.0], [216.0, 106.8], [220.0, 103.7], [224.0, 101.1], [228.0, 98.8], [232.0, 97.0], [236.0, 95.7], [240.0, 94.6], [244.0, 93.9], [248.0, 93.3], [252.0, 92.9], [256.0, 92.6], [260.0, 92.5], [264.0, 92.3], [268.0, 92.2]], "stroke": "ink", "w": 2.4},
+        {"k": "text", "at": [212.0, 20], "text": "bent by strain", "anchor": "middle", "as": "name"},
+        {"k": "line", "pts": [[161, 170], [161, 150]], "arrow": true, "w": 1.3, "head": 6},
+        {"k": "line", "pts": [[263, 50], [263, 70]], "arrow": true, "w": 1.3, "head": 6},
+        {"k": "poly", "pts": [[284, 30], [414, 30], [414, 190], [284, 190]], "fill": "#e9dfc9", "stroke": "soft", "w": 0.8},
+        {"k": "line", "pts": [[349.0, 30], [349.0, 190]], "stroke": "heat", "w": 1.8},
+        {"k": "line", "pts": [[293.0, 92], [348.0, 92]], "stroke": "ink", "w": 2.4},
+        {"k": "line", "pts": [[350.0, 128], [405.0, 128]], "stroke": "ink", "w": 2.4},
+        {"k": "span", "a": [358.0, 92], "b": [358.0, 128], "stroke": "heat"},
+        {"k": "text", "at": [363.0, 114], "text": "offset", "as": "note"},
+        {"k": "text", "at": [349.0, 20], "text": "after the quake", "anchor": "middle", "as": "name"},
+        {"k": "line", "pts": [[298, 170], [298, 150]], "arrow": true, "w": 1.3, "head": 6},
+        {"k": "line", "pts": [[400, 50], [400, 70]], "arrow": true, "w": 1.3, "head": 6},
+        {"k": "text", "at": [10, 212], "text": "fault (red) seen from above; the plates move steadily (arrows)", "as": "note"}
+      ],
+      "label": "Three views from above of a fence across a fault: built straight, bent as the locked fault stores strain, and offset after the earthquake."
+    },
+    "title": "Elastic rebound",
+    "keep": [
+      "**A locked fault bends the rock beside it**, storing the plates' steady motion as elastic strain; stations far from the fault keep moving while those near it barely shift.",
+      "**An earthquake is the snap back.** Once the strain beats friction the fault slips and the bent rock springs straight, offsetting whatever crossed it.",
+      "**A fault that sticks hard breaks rarely and big**; one that sticks weakly slips often, or creeps without large earthquakes.",
+      "**Soft ground shakes harder.** Waves slow and grow in soft clay or fill, and a building, swaying about 0.1 s per story, suffers most when its period matches the ground's."
+    ]
+  }
 }

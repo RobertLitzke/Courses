@@ -186,5 +186,18 @@
       "title": "The Eagle defense",
       "text": "Neale's 5-2 put a middle guard over the center and four linemen beside him to crowd the inside running lanes of the T formation, with two linebackers behind them. Its four defensive backs covered the short areas near the sidelines and the deep field."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "six-two",
+      "variant": "run"
+    },
+    "title": "The 6-2 and the 5-3",
+    "keep": [
+      "**Fronts are named by counting.** A 6-2 has six men on the line and two linebackers, and a 5-3 has five and three.",
+      "**Each man added against the run is one fewer against the pass**, since a defense has eleven players for the line and the space behind it.",
+      "**A linebacker can wait and see whether a play is a run or a pass**, which is why defenses moved men off the line as offenses threw more."
+    ]
   }
 }

@@ -295,5 +295,215 @@
       "title": "Encoding vector geometry",
       "text": "The Mapbox Vector Tile format serialises geometric commands and coordinate deltas using Google's Protocol Buffers. Because coordinates are expressed as relative integer offsets on a 4,096 by 4,096 grid, variable-length integer encoding (varint) and zigzag encoding compress consecutive vertices into one or two bytes each."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 200,
+      "label": "The first three zoom levels of a tile pyramid: 1, 4 and 16 tiles",
+      "rows": [
+        {
+          "x": 30,
+          "y": 40,
+          "h": 96,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 96,
+              "color": "data"
+            }
+          ]
+        },
+        {
+          "x": 162,
+          "y": 40,
+          "h": 48,
+          "name": "",
+          "cells": [
+            {
+              "w": 48,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 48,
+              "color": "data",
+              "fill": "pale"
+            }
+          ]
+        },
+        {
+          "x": 162,
+          "y": 88,
+          "h": 48,
+          "name": "",
+          "cells": [
+            {
+              "w": 48,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 48,
+              "color": "data",
+              "fill": "pale"
+            }
+          ]
+        },
+        {
+          "x": 294,
+          "y": 40,
+          "h": 24,
+          "name": "",
+          "cells": [
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            }
+          ]
+        },
+        {
+          "x": 294,
+          "y": 64,
+          "h": 24,
+          "name": "",
+          "cells": [
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            }
+          ]
+        },
+        {
+          "x": 294,
+          "y": 88,
+          "h": 24,
+          "name": "",
+          "cells": [
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            }
+          ]
+        },
+        {
+          "x": 294,
+          "y": 112,
+          "h": 24,
+          "name": "",
+          "cells": [
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            },
+            {
+              "w": 24,
+              "color": "data",
+              "fill": "pale"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "x": 78,
+          "y": 28,
+          "text": "zoom 0: 1",
+          "anchor": "middle"
+        },
+        {
+          "x": 210,
+          "y": 28,
+          "text": "zoom 1: 4",
+          "anchor": "middle"
+        },
+        {
+          "x": 342,
+          "y": 28,
+          "text": "zoom 2: 16",
+          "anchor": "middle"
+        },
+        {
+          "x": 210,
+          "y": 166,
+          "text": "zoom z has 4^z tiles of 256 × 256 pixels",
+          "anchor": "middle"
+        },
+        {
+          "x": 210,
+          "y": 186,
+          "text": "zoom 18: about 69 billion",
+          "quiet": true,
+          "anchor": "middle"
+        }
+      ]
+    },
+    "title": "A tile pyramid",
+    "keep": [
+      "**Zoom z has 4^z tiles of 256 by 256 pixels**; zoom 18, at about 60 cm a pixel, has about 69 billion.",
+      "**Pre-render the low zooms and render deep zooms on demand**, since most deep tiles are ocean or empty land that few view.",
+      "**Never overwrite a tile at an existing URL.** A map version in each URL lets caches keep tiles indefinitely.",
+      "**Vector tiles send geometry instead of images**; the client renders any style or orientation, at the cost of a rendering engine on every device."
+    ]
   }
 }

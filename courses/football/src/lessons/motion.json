@@ -263,5 +263,19 @@
       "title": "Sid Luckman Day",
       "text": "Luckman threw his seven touchdown passes on November 14, 1943, at the Polo Grounds, on a day New York fans had organized to honor him, a Brooklyn native. Seven in a game is still the NFL record, tied several times since and never beaten."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "motion-tells",
+      "variant": "man",
+      "defense": true
+    },
+    "title": "The man in motion",
+    "keep": [
+      "**In the modern T the quarterback takes the ball straight from the center**, so he can hand off, fake or throw at once.",
+      "**A defender who follows the man in motion suggests man coverage**, and one who stays put suggests zone.",
+      "**A counter starts one way to draw defenders over**, then runs the other way."
+    ]
   }
 }

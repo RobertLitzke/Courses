@@ -195,5 +195,23 @@
     "Lithium is mined from hard rock, from brine evaporated in desert ponds and from clay, and in the early 2020s most of it was refined in China.",
     "The rare earths, several named after the quarry at Ytterby, are seldom concentrated and hard to separate, and their most important modern use is in strong neodymium magnets."
   ],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "spodumene",
+        "lepidolite",
+        "tourmaline",
+        "beryl"
+      ]
+    },
+    "title": "Minerals of a lithium pegmatite",
+    "keep": [
+      "**Pegmatites gather the elements that fit nowhere else**: lithium in spodumene and lepidolite, beryllium in beryl, boron in tourmaline.",
+      "**Spodumene grows in long flat laths**, gray, white or pale green, hard, with flashing cleavage faces; lepidolite is a soft lilac to pink mica that peels into sheets.",
+      "**Pink or green tourmaline in a pegmatite** often means lithium is present.",
+      "**Lithium is mined from hard rock, desert brines and clay.**"
+    ]
+  }
 }

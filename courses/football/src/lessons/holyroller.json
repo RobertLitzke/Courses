@@ -152,5 +152,24 @@
       "title": "The man who scored",
       "text": "Herm Edwards, an undrafted cornerback, later coached the New York Jets and the Kansas City Chiefs. He is remembered for a news conference line about the purpose of games: \"You play to win the game.\""
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "holy-roller",
+      "variant": "since",
+      "view": [
+        -20,
+        20,
+        -12,
+        18
+      ]
+    },
+    "title": "The Holy Roller rule",
+    "keep": [
+      "**Since 1979 only the player who fumbles may advance the ball** on fourth down or in the last two minutes of a half.",
+      "**Officials cannot judge intent**, so a ball pushed forward on purpose was played as a fumble in 1978.",
+      "**The victory formation ends a game a team is winning**: the quarterback kneels, with backs set behind him to recover any loose ball."
+    ]
   }
 }

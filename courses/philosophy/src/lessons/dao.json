@@ -255,5 +255,35 @@
       "title": "What the De means",
       "text": "Daodejing translates roughly as \"Classic of the Way and Its Power\". Here de (often rendered \"virtue\" or \"power\") differs from Confucian moral goodness: it describes the quiet, natural potency a thing expresses when it moves in line with the Dao without forcing."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "Two ways to accept what cannot be changed",
+      "groups": [
+        {
+          "name": "Stoic",
+          "color": "stoic",
+          "items": [
+            "Sort what is up to you, and put your effort there",
+            "Do your duty, whatever you feel"
+          ]
+        },
+        {
+          "name": "Daoist",
+          "color": "daoist",
+          "items": [
+            "Be like water, which yields and wears down stone",
+            "Follow the natural joints"
+          ]
+        }
+      ]
+    },
+    "title": "Wu wei",
+    "keep": [
+      "**The Dao cannot be captured in words.** It is the course of nature; \"The way that can be told is not the constant way.\"",
+      "**Wu wei is action without forcing**, like Cook Ding's knife moving through the natural joints.",
+      "**Daoists distrust forcing where Stoics stress effort**, though both accept what cannot be changed."
+    ]
   }
 }

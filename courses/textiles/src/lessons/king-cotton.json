@@ -165,5 +165,410 @@
     }
   ],
   "summary": ["**The Confederacy expected cotton to win recognition.** Its leaders assumed Britain would back them to keep its mills running, but record crops in 1859 and 1860 had filled British warehouses.", "**Embargo and blockade starved Lancashire of cotton.** By the end of 1862 about a quarter of a million cotton workers were out of work and living on relief.", "**Britain stayed neutral.** Lancashire opinion was divided, and after Antietam and the Emancipation Proclamation siding with the South became riskier and less popular.", "**Other suppliers filled the gap for a time.** India, Egypt and Brazil grew more cotton, but by the 1870s American cotton had passed its pre-war level."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "series",
+      "options": {
+        "from": 1855,
+        "to": 1870,
+        "ticks": [
+          1855,
+          1860,
+          1865,
+          1870
+        ],
+        "panels": [
+          {
+            "title": "Raw cotton imported into Britain",
+            "unit": "million pounds",
+            "lines": [
+              {
+                "name": "US",
+                "color": "usa",
+                "points": [
+                  [
+                    1855,
+                    680
+                  ],
+                  [
+                    1856,
+                    780
+                  ],
+                  [
+                    1857,
+                    650
+                  ],
+                  [
+                    1858,
+                    830
+                  ],
+                  [
+                    1859,
+                    960
+                  ],
+                  [
+                    1860,
+                    1120
+                  ],
+                  [
+                    1861,
+                    820
+                  ],
+                  [
+                    1862,
+                    14
+                  ],
+                  [
+                    1863,
+                    6
+                  ],
+                  [
+                    1864,
+                    14
+                  ],
+                  [
+                    1865,
+                    140
+                  ],
+                  [
+                    1866,
+                    520
+                  ],
+                  [
+                    1867,
+                    530
+                  ],
+                  [
+                    1868,
+                    570
+                  ],
+                  [
+                    1869,
+                    460
+                  ],
+                  [
+                    1870,
+                    720
+                  ]
+                ],
+                "at": [
+                  1860,
+                  1120
+                ]
+              },
+              {
+                "name": "India",
+                "color": "india",
+                "points": [
+                  [
+                    1855,
+                    145
+                  ],
+                  [
+                    1856,
+                    180
+                  ],
+                  [
+                    1857,
+                    250
+                  ],
+                  [
+                    1858,
+                    130
+                  ],
+                  [
+                    1859,
+                    190
+                  ],
+                  [
+                    1860,
+                    200
+                  ],
+                  [
+                    1861,
+                    370
+                  ],
+                  [
+                    1862,
+                    390
+                  ],
+                  [
+                    1863,
+                    430
+                  ],
+                  [
+                    1864,
+                    510
+                  ],
+                  [
+                    1865,
+                    450
+                  ],
+                  [
+                    1866,
+                    620
+                  ],
+                  [
+                    1867,
+                    500
+                  ],
+                  [
+                    1868,
+                    490
+                  ],
+                  [
+                    1869,
+                    510
+                  ],
+                  [
+                    1870,
+                    340
+                  ]
+                ],
+                "at": [
+                  1864,
+                  510
+                ]
+              },
+              {
+                "name": "Egypt",
+                "color": "egypt",
+                "points": [
+                  [
+                    1855,
+                    33
+                  ],
+                  [
+                    1856,
+                    37
+                  ],
+                  [
+                    1857,
+                    24
+                  ],
+                  [
+                    1858,
+                    38
+                  ],
+                  [
+                    1859,
+                    38
+                  ],
+                  [
+                    1860,
+                    44
+                  ],
+                  [
+                    1861,
+                    41
+                  ],
+                  [
+                    1862,
+                    60
+                  ],
+                  [
+                    1863,
+                    94
+                  ],
+                  [
+                    1864,
+                    126
+                  ],
+                  [
+                    1865,
+                    177
+                  ],
+                  [
+                    1866,
+                    135
+                  ],
+                  [
+                    1867,
+                    125
+                  ],
+                  [
+                    1868,
+                    133
+                  ],
+                  [
+                    1869,
+                    132
+                  ],
+                  [
+                    1870,
+                    142
+                  ]
+                ],
+                "at": [
+                  1869.3,
+                  200
+                ]
+              },
+              {
+                "name": "Elsewhere",
+                "color": "elsewhere",
+                "points": [
+                  [
+                    1855,
+                    31
+                  ],
+                  [
+                    1856,
+                    26
+                  ],
+                  [
+                    1857,
+                    41
+                  ],
+                  [
+                    1858,
+                    31
+                  ],
+                  [
+                    1859,
+                    34
+                  ],
+                  [
+                    1860,
+                    27
+                  ],
+                  [
+                    1861,
+                    27
+                  ],
+                  [
+                    1862,
+                    57
+                  ],
+                  [
+                    1863,
+                    135
+                  ],
+                  [
+                    1864,
+                    245
+                  ],
+                  [
+                    1865,
+                    220
+                  ],
+                  [
+                    1866,
+                    107
+                  ],
+                  [
+                    1867,
+                    113
+                  ],
+                  [
+                    1868,
+                    128
+                  ],
+                  [
+                    1869,
+                    119
+                  ],
+                  [
+                    1870,
+                    140
+                  ]
+                ],
+                "at": [
+                  1865.4,
+                  250
+                ]
+              }
+            ],
+            "max": 1200
+          },
+          {
+            "title": "Price of American cotton at Liverpool",
+            "unit": "pence per pound",
+            "lines": [
+              {
+                "name": "price",
+                "color": "usa",
+                "points": [
+                  [
+                    1855,
+                    5.9
+                  ],
+                  [
+                    1856,
+                    6.4
+                  ],
+                  [
+                    1857,
+                    7.7
+                  ],
+                  [
+                    1858,
+                    6.7
+                  ],
+                  [
+                    1859,
+                    6.7
+                  ],
+                  [
+                    1860,
+                    6.2
+                  ],
+                  [
+                    1861,
+                    8.5
+                  ],
+                  [
+                    1862,
+                    17.3
+                  ],
+                  [
+                    1863,
+                    23.3
+                  ],
+                  [
+                    1864,
+                    27.5
+                  ],
+                  [
+                    1865,
+                    19
+                  ],
+                  [
+                    1866,
+                    15.3
+                  ],
+                  [
+                    1867,
+                    10.8
+                  ],
+                  [
+                    1868,
+                    10.5
+                  ],
+                  [
+                    1869,
+                    12.1
+                  ],
+                  [
+                    1870,
+                    9.9
+                  ]
+                ]
+              }
+            ],
+            "max": 30
+          }
+        ]
+      }
+    },
+    "title": "The cotton famine",
+    "keep": [
+      "**Record crops in 1859 and 1860 filled British warehouses**, so the South's embargo and the blockade bit only in 1862.",
+      "**The cotton famine left about a quarter of a million Lancashire workers wholly out of work** by the end of 1862.",
+      "**Indian Surat cotton has a shorter staple** than American upland and was harder to spin; Egypt grew long staple cotton on irrigated land.",
+      "**The price of raw cotton rose more than fourfold** from 1860 to 1864, and Britain learned to draw on several continents."
+    ]
+  }
 }

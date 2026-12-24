@@ -294,5 +294,105 @@
       "title": "Downtime on purpose",
       "text": "The story is in \"Site Reliability Engineering\" (2016). Chubby's global instance was meeting its target so well that other services stopped handling its failures. When it did fail, they failed with it. Its team then took it down for short, planned periods whenever it had run well above its target, so that hidden dependencies showed up in a controlled way."
     }
+  },
+  "plate": {
+    "draw": "sequence",
+    "options": {
+      "h": 300,
+      "label": "Fencing tokens: storage rejects a write from a client whose lease has run out",
+      "lanes": [
+        {
+          "id": "c1",
+          "label": "client 1"
+        },
+        {
+          "id": "lock",
+          "label": "lock service"
+        },
+        {
+          "id": "st",
+          "label": "storage"
+        },
+        {
+          "id": "c2",
+          "label": "client 2"
+        }
+      ],
+      "tMax": 100,
+      "messages": [
+        {
+          "from": "lock",
+          "to": "c1",
+          "send": 4,
+          "arrive": 12,
+          "label": "token 33",
+          "color": "leader"
+        },
+        {
+          "from": "lock",
+          "to": "c2",
+          "send": 44,
+          "arrive": 54,
+          "label": "token 34",
+          "color": "leader",
+          "at": 0.3
+        },
+        {
+          "from": "c2",
+          "to": "st",
+          "send": 60,
+          "arrive": 68,
+          "label": "write, 34",
+          "color": "write"
+        },
+        {
+          "from": "c1",
+          "to": "st",
+          "send": 78,
+          "arrive": 90,
+          "label": "write, 33",
+          "color": "write",
+          "at": 0.3
+        }
+      ],
+      "marks": [
+        {
+          "lane": "c1",
+          "at": 20,
+          "text": "pauses",
+          "color": "busy"
+        },
+        {
+          "lane": "lock",
+          "at": 36,
+          "text": "lease ends",
+          "color": "clock",
+          "side": "left"
+        },
+        {
+          "lane": "st",
+          "at": 69,
+          "text": "accepts 34",
+          "color": "answer",
+          "side": "left",
+          "drop": 10
+        },
+        {
+          "lane": "st",
+          "at": 91,
+          "text": "rejects 33",
+          "color": "error",
+          "side": "left",
+          "drop": 10
+        }
+      ]
+    },
+    "title": "Majorities, leases and fencing tokens",
+    "keep": [
+      "**Two servers alone cannot elect a leader safely.** When the link between them fails, each promotes itself, which is split brain.",
+      "**A write commits once a majority holds it.** Any two majorities overlap, so five servers survive two failures and a cut-off minority commits nothing.",
+      "**Every lock grant carries a fencing token that only increases**, and storage rejects a write with an older token than one it has seen.",
+      "**Keep consensus to small, rarely changing data** such as leader elections and configuration, off the high-throughput request path."
+    ]
   }
 }

@@ -204,5 +204,18 @@
     "Thin sections show texture at once, interlocking, cemented or aligned grains, and tiny fluid inclusions in crystals record how hot they grew.",
     "Sorby turned the same approach on polished steel, showing that its strength depends on how carbon is arranged among its grains."
   ],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "thinsection"
+    },
+    "title": "A granite thin section",
+    "keep": [
+      "**A thin section is rock sliced to 0.03 mm**, where most minerals are transparent, so grains show in their true shapes and in place.",
+      "**Between crossed polarizers each mineral shows its own way**: quartz in grays, plagioclase in barcode stripes of twinning, mica in bright colors, and garnet stays black.",
+      "**Tiny fluid inclusions record how hot a crystal grew.**",
+      "**The hand lens is the field version**: wet the stone and look again."
+    ]
+  }
 }

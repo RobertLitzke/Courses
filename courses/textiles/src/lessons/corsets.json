@@ -131,5 +131,18 @@
     }
   ],
   "summary": ["**Corsets were engineered garments.** Shaped panels, bones, a busk and lacing spread the pull over the body, and metal eyelets and steel bones made them cheap.", "**Most lacing was moderate.** Most women took a few inches off the waist, and extreme tight-lacing was rarer than legend says.", "**Childhood corseting reshaped the ribs.** Skeletons of women corseted from childhood show ribs curved inward, yet many of them lived long and bore children.", "**No evidence supports rib removal.** No record of the operation has been found, and chest surgery was then deadly."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "corset"
+    },
+    "title": "The corset",
+    "keep": [
+      "**A corset is engineered**: shaped panels of coutil, bones in sewn channels to spread the pull of the laces, a front steel busk, and metal eyelets.",
+      "**Most lacing was moderate**, a few inches off the waist; surviving corsets mostly measure 20 to 30 inches (51 to 76 cm).",
+      "**Corseting from girlhood curves the lower ribs inward**, as skeletons show, yet many such women lived long and bore children.",
+      "**No evidence supports cosmetic rib removal**, and chest surgery was then usually deadly."
+    ]
+  }
 }

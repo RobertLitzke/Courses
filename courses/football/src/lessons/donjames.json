@@ -211,5 +211,22 @@
       "title": "Two quarterbacks",
       "text": "Mark Brunell, the starter in 1990, hurt his knee that spring, and Hobert, a sophomore, started the season. Brunell came back as the backup and threw a touchdown pass in the Rose Bowl, and both played in the NFL; Brunell started for Jacksonville in two AFC championship games."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "hot-route",
+      "variant": "six",
+      "ring": [
+        "LDT",
+        "NT",
+        "RDT"
+      ]
+    },
+    "title": "The 46 front",
+    "keep": [
+      "**The 46 covers the center and both guards** with defenders, so none of the three is free to help.",
+      "**Strong play inside frees the linebackers behind it**, as Steve Emtman's did in Washington's 46."
+    ]
   }
 }

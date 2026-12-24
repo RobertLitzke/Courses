@@ -124,5 +124,39 @@
     }
   ],
   "summary": ["**Veblen saw dress as a display of wealth.** Conspicuous consumption, leisure and waste in clothing signal that the wearer can afford them.", "**Simmel described fashion trickling down.** The elite adopt a style, others copy it, and the elite move on.", "**Many styles trickle up.** Denim, punk and streetwear began below and were copied above, while mass media spread styles across classes within weeks.", "**Fast change needs cheap cloth.** Falling prices sped the fashion cycle up to a matter of weeks."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "rows": [
+        {
+          "name": "Trickle down",
+          "sub": [
+            "The elite adopt a style, others copy it,",
+            "the elite move on (Simmel)"
+          ],
+          "mark": "↓"
+        },
+        {
+          "name": "Trickle across",
+          "sub": "Mass media show a style to every class at once",
+          "mark": "→"
+        },
+        {
+          "name": "Trickle up",
+          "sub": [
+            "Denim, punk, streetwear: begun below,",
+            "copied by luxury houses"
+          ],
+          "mark": "↑"
+        }
+      ]
+    },
+    "title": "Why styles change",
+    "keep": [
+      "**Veblen's three displays**: conspicuous consumption shows you can afford it, conspicuous leisure that you need not work, conspicuous waste that you can discard good clothes.",
+      "**Fashion moves on because people want to belong and to stand out**, so a style that becomes common loses its point.",
+      "**Fast change needs cheap cloth.** When a coat took months to make, it was worn for years and styles changed slowly."
+    ]
+  }
 }

@@ -272,5 +272,183 @@
       "title": "Cheaper repairs",
       "text": "Engineers have since designed erasure codes that cut the repair cost. Microsoft's Azure storage introduced Local Reconstruction Codes in 2012, which add extra parity blocks over smaller subgroups of data blocks so that any single block loss can be reconstructed by reading only a few blocks rather than all k. Facebook's f4 also kept an extra XOR parity block across datacentres so the system could survive the loss of an entire building."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 214,
+      "label": "Three copies in one rack against one copy in each of three racks, when a rack fails",
+      "rows": [
+        {
+          "x": 22,
+          "y": 34,
+          "h": 32,
+          "name": "three copies in one rack",
+          "cells": [
+            {
+              "w": 40,
+              "text": "copy",
+              "color": "data",
+              "bold": false,
+              "cross": true
+            },
+            {
+              "w": 40,
+              "text": "copy",
+              "color": "data",
+              "bold": false,
+              "cross": true
+            },
+            {
+              "w": 40,
+              "text": "copy",
+              "color": "data",
+              "bold": false,
+              "cross": true
+            },
+            {
+              "w": 8,
+              "fill": "gap"
+            },
+            {
+              "w": 40,
+              "color": "soft",
+              "fill": "none"
+            },
+            {
+              "w": 40,
+              "color": "soft",
+              "fill": "none"
+            },
+            {
+              "w": 40,
+              "color": "soft",
+              "fill": "none"
+            },
+            {
+              "w": 8,
+              "fill": "gap"
+            },
+            {
+              "w": 40,
+              "color": "soft",
+              "fill": "none"
+            },
+            {
+              "w": 40,
+              "color": "soft",
+              "fill": "none"
+            },
+            {
+              "w": 40,
+              "color": "soft",
+              "fill": "none"
+            }
+          ]
+        },
+        {
+          "x": 22,
+          "y": 126,
+          "h": 32,
+          "name": "one copy in each of three racks",
+          "cells": [
+            {
+              "w": 40,
+              "text": "copy",
+              "color": "data",
+              "bold": false,
+              "cross": true
+            },
+            {
+              "w": 40,
+              "color": "soft",
+              "fill": "none"
+            },
+            {
+              "w": 40,
+              "color": "soft",
+              "fill": "none"
+            },
+            {
+              "w": 8,
+              "fill": "gap"
+            },
+            {
+              "w": 40,
+              "text": "copy",
+              "color": "data",
+              "bold": false
+            },
+            {
+              "w": 40,
+              "color": "soft",
+              "fill": "none"
+            },
+            {
+              "w": 40,
+              "color": "soft",
+              "fill": "none"
+            },
+            {
+              "w": 8,
+              "fill": "gap"
+            },
+            {
+              "w": 40,
+              "text": "copy",
+              "color": "data",
+              "bold": false
+            },
+            {
+              "w": 40,
+              "color": "soft",
+              "fill": "none"
+            },
+            {
+              "w": 40,
+              "color": "soft",
+              "fill": "none"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "x": 82,
+          "y": 86,
+          "text": "rack fails",
+          "color": "error",
+          "anchor": "middle"
+        },
+        {
+          "x": 398,
+          "y": 86,
+          "text": "data lost",
+          "color": "error",
+          "anchor": "end"
+        },
+        {
+          "x": 82,
+          "y": 178,
+          "text": "rack fails",
+          "color": "error",
+          "anchor": "middle"
+        },
+        {
+          "x": 398,
+          "y": 178,
+          "text": "two copies left",
+          "color": "answer",
+          "anchor": "end"
+        }
+      ]
+    },
+    "title": "Replicas across failure domains",
+    "keep": [
+      "**Failures a day = disks × annual failure rate / 365.** Ten thousand disks at 3% a year is nearly one dead disk a day.",
+      "**Put replicas in separate failure domains**, so copies in three racks survive any one rack.",
+      "**Repair the most endangered chunks first, from many machines in parallel.**",
+      "**Reed-Solomon k+m stores (k + m) / k bytes per byte**, survives m losses and reads k blocks to rebuild one: 6+3 stores 1.5 bytes per byte, suited to cold data."
+    ]
   }
 }

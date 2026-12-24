@@ -291,5 +291,37 @@
       "title": "Getting an ought from an is",
       "text": "In 1964 American philosopher John Searle argued that the factual claim that Jones said \"I promise to pay you five dollars\" implies Jones ought to pay, given the rules of promising. Critics reply that those institutional rules smuggle an *ought* in beforehand."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "Induction assumes the future will resemble the past."
+        },
+        {
+          "text": "Reason cannot prove it: the sun not rising is no contradiction."
+        },
+        {
+          "text": "Experience cannot prove it without using induction."
+        },
+        {
+          "text": "So expecting the future to resemble the past has no rational justification.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "Induction needs no proof; it is part of being reasonable.",
+          "kind": "objection",
+          "against": 1
+        }
+      ]
+    },
+    "title": "The problem of induction",
+    "keep": [
+      "**Every idea comes from an impression.** To test a word, ask which sensory or inner impression lies behind it.",
+      "**Induction cannot be justified without circularity.** Reason cannot guarantee it, and experience supports it only by assuming it.",
+      "**We see constant conjunction, never causal force.** Habit, not proof, drives our expectation.",
+      "**No ought follows from facts alone.** Moving from *is* to *ought* needs an explicit moral premise."
+    ]
   }
 }

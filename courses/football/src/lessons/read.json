@@ -237,5 +237,19 @@
       "title": "The quick throws",
       "text": "A slant breaks inward at an angle after two or three steps. A bubble is a slot receiver drifting back and outside to catch a pass behind the line, with blockers in front of him. A hitch runs five yards and turns back to the quarterback, and a glance is a short post thrown on a line into the space behind a linebacker. Each leaves the hand in under a second."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "zone-read",
+      "variant": "crashes"
+    },
+    "title": "The zone read",
+    "keep": [
+      "**The zone read leaves the backside end unblocked.** The quarterback hands off if the end stays outside and keeps the ball if he chases the back.",
+      "**In the scrape exchange the end and the linebacker behind him swap jobs** before the snap.",
+      "**An RPO reads a defender with both a run gap and a pass job**, and throws behind him if he plays the run.",
+      "**NFL linemen may be no more than a yard downfield when a pass is thrown**, college linemen three, so NFL RPOs throw quickly and short."
+    ]
   }
 }

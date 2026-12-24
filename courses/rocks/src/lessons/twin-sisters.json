@@ -197,5 +197,18 @@
       "title": "Which serpentine is fibrous",
       "text": "Serpentine occurs in three closely related forms: antigorite and lizardite, which build platy or massive rock, and chrysotile, which grows as fine, flexible fibres. Chrysotile is the commonest type of asbestos, and inhaling its dust can cause severe lung disease decades later. Handling a solid piece of serpentinite is safe; the danger comes from airborne dust created by cutting or grinding."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "dunite"
+    },
+    "title": "Dunite and serpentinite",
+    "keep": [
+      "**Dunite is rock of almost pure olivine**, from Earth's mantle; the mantle is mostly peridotite, olivine with pyroxene.",
+      "**Olivine rusts fast at the surface.** Dunite wears an orange rind over glassy green rock; wet a broken corner to see the green.",
+      "**Hot water turns olivine into serpentinite**, waxy green and laced with magnetite, so it often tugs strongly on a magnet; fresh dunite pulls weakly if at all.",
+      "**Don't saw, sand or grind serpentinite dry or indoors**, as some contains asbestos."
+    ]
   }
 }

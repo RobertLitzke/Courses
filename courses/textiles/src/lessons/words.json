@@ -162,5 +162,18 @@
       "title": "Two muslins",
       "text": "Marco Polo's *mosulin* were rich cloths of silk and gold thread. The gossamer Bengal cottons that English merchants bought in the 17th and 18th centuries were an entirely different fabric, inheriting the name simply because traders already used \"muslin\" for fine imported cloth."
     }
+  },
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "words"
+    },
+    "title": "Cloth words and where they came from",
+    "keep": [
+      "**Many cloth names are places.** Damask is from Damascus, muslin from Mosul and calico from Calicut.",
+      "**Others are borrowed words**: cotton from Arabic *quṭn*, taffeta and khaki from Persian, chintz from Hindi *chīṇṭ*, gingham from Malay.",
+      "**Damask shows its pattern by sheen**, satin floats running two ways, so the motif is light on dark on one face and dark on light on the back.",
+      "**Fustian has a linen warp and a cotton weft**, the cloth European weavers made before they could spin cotton strong enough for warp."
+    ]
   }
 }

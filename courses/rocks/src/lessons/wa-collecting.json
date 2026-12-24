@@ -213,5 +213,49 @@
       "title": "Where the rules are written",
       "text": "The national park collecting ban sits in federal regulations (36 CFR 2.1); BLM casual collecting and petrified wood limits are set in 43 CFR 8365.1-5 and 43 CFR 3622. Washington's state park ban is in state law alongside Parks and Recreation Commission rules. Check primary agency pages before heading out, since rockhounding blogs often carry outdated summaries."
     }
+  },
+  "plate": {
+    "draw": "rules",
+    "options": {
+      "rows": [
+        [
+          "no",
+          "National parks",
+          "no rock, mineral or fossil"
+        ],
+        [
+          "no",
+          "State parks",
+          "rocks stay where they are"
+        ],
+        [
+          "ask",
+          "National forests",
+          "small amounts; check the district"
+        ],
+        [
+          "yes",
+          "BLM land",
+          "casual collecting, set limits"
+        ],
+        [
+          "ask",
+          "State trust land",
+          "written authorization"
+        ],
+        [
+          "ask",
+          "Tribal and private land",
+          "the owner's permission"
+        ]
+      ]
+    },
+    "title": "Collecting in Washington",
+    "keep": [
+      "**A stone belongs to whoever owns or manages the land it sits on**, so collecting always needs permission: agency rules, a permit or the owner's word.",
+      "**National and state parks forbid collecting.** Most national forests allow small personal amounts, sometimes with a free permit; BLM land allows casual collecting with limits on petrified wood.",
+      "**Many Puget Sound tidelands are private**, so check shoreline access, and posted signs always govern.",
+      "**Leave vertebrate fossils and artifacts untouched**, keep clear of unstable bluff bases and watch the tide."
+    ]
   }
 }

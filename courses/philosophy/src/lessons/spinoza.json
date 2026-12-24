@@ -357,5 +357,38 @@
       "title": "The Pantheism Controversy",
       "text": "For a century after his death, calling a thinker a \"Spinozist\" functioned as an insult. In 1785 Friedrich Jacobi revealed that the admired German writer Gotthold Ephraim Lessing had embraced Spinoza, sparking a national feud that rescued Spinoza's reputation for Goethe, Herder, and Hegel."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "If determinism is true, every choice is fixed by the past and the laws of nature."
+        },
+        {
+          "text": "Nobody controls the past or the laws of nature."
+        },
+        {
+          "text": "Free will requires being able to do otherwise."
+        },
+        {
+          "text": "So if determinism is true, nobody has free will.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "Free will needs only acting on your own reasons, unforced.",
+          "kind": "objection",
+          "against": 3,
+          "who": "compatibilists"
+        }
+      ]
+    },
+    "title": "Determinism and free will",
+    "keep": [
+      "**Spinoza equates God with Nature**, one infinite substance with no plans or purposes, from which everything follows by necessity.",
+      "**Feeling free is not escaping causes.** Spinoza's flying stone thinks it chooses; freedom comes from understanding causes.",
+      "**Determinism is not fatalism.** Determinism counts your choices among the causes; fatalism says the outcome comes whatever you do.",
+      "**Compatibilists keep free will under determinism.** Hume: liberty is acting on your own will without constraint."
+    ]
   }
 }

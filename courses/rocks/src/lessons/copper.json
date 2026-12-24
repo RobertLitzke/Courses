@@ -233,5 +233,23 @@
       "title": "Why copper roofs turn green",
       "text": "Exposed to rain, air, and trace atmospheric sulfur, metallic copper slowly grows a tight green crust of copper sulfates and carbonates, the same patina that gives the Statue of Liberty its color. Unlike flaking iron rust, that thin mineral skin seals the metal underneath and protects it from further corrosion for centuries."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "malachite",
+        "azurite",
+        "epidote",
+        "serpentine"
+      ]
+    },
+    "title": "Copper minerals and green rocks",
+    "keep": [
+      "**An ophiolite is old ocean floor on land.** From the top down: pillow lavas, sheeted dikes, gabbro, then serpentinite.",
+      "**Malachite is green and azurite deep blue**, copper carbonates where copper ore weathers; never grind or sand them, since the dust is toxic.",
+      "**Greenstone is altered basalt**, dull green and tough, with flakes of soft chlorite and specks of hard, pistachio-green epidote.",
+      "**Steel scratches serpentine easily and leaves jade unmarked.** Leave silky or fibrous veins in green rock undisturbed."
+    ]
   }
 }

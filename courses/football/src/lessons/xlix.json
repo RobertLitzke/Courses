@@ -174,5 +174,17 @@
       "title": "The comeback",
       "text": "Brady completed 37 of 50 passes for 328 yards and four touchdowns, with two interceptions. The 37 completions were then a Super Bowl record."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "xlix",
+      "variant": "jam"
+    },
+    "title": "Second and goal at the 1",
+    "keep": [
+      "**An incompletion stops the clock.** With 26 seconds and one timeout left, three plays fit only if one of them stopped the clock.",
+      "**Stacked receivers let the front man screen a defender** for the one behind, and a jam at the line breaks it up. A stack is most useful against man coverage."
+    ]
   }
 }

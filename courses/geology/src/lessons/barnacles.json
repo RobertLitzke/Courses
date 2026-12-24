@@ -506,5 +506,18 @@
       "title": "The jump on Montague Island",
       "text": "Most of the coast rose above the main megathrust without the fault itself breaking the surface on land. On Montague Island, however, a steep branch fault rising off the megathrust, the Patton Bay fault, broke right through to the surface and lifted one side of the island by up to 11.3 metres."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "figure": "barnacles"
+    },
+    "title": "Barnacles above the tide",
+    "keep": [
+      "**Barnacles mark how far a coast rose.** They grow up to just below ordinary high tide, so a band of dead, bleached shells above it shows sudden uplift.",
+      "**A megathrust moves a coast both ways at once.** When it slips 10 m or more, shores near the trench rise while land farther inland sinks.",
+      "**Between earthquakes the motion reverses.** The locked fault drags the trench edge down and bulges the land behind it up.",
+      "**Sea floor thrust up suddenly launches a tsunami**, a long, fast wave spreading out from above the rupture."
+    ]
   }
 }

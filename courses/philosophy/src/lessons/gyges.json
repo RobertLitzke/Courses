@@ -285,5 +285,30 @@
       "title": "Tolerance",
       "text": "Relativism is frequently defended in the name of tolerance. Yet claiming that every culture ought to tolerate others is itself a universal moral claim, which a consistent relativist cannot make. Many philosophers ground tolerance in a positive moral principle instead of the absence of universal morality."
     }
+  },
+  "plate": {
+    "draw": "fork",
+    "options": {
+      "ask": "With a ring that makes you invisible, would you still be just?",
+      "horns": [
+        {
+          "if": "Glaucon: the just and the unjust would do the same",
+          "so": "Justice is a bargain made from fear of punishment",
+          "color": "objection"
+        },
+        {
+          "if": "Plato: reason steers, spirit backs it, appetite obeys",
+          "so": "The just soul is happier than the tyrant's",
+          "color": "claim"
+        }
+      ]
+    },
+    "title": "The ring of Gyges",
+    "keep": [
+      "**A thought experiment isolates one question.** The ring removes punishment and reputation, to test whether anything else makes people just.",
+      "**Thrasymachus called justice the advantage of the stronger.** Laws, he said, serve whoever writes them.",
+      "**Disagreement does not prove relativism.** People disagree about plain facts too, and on pure cultural relativism every moral reformer is wrong by definition.",
+      "**Plato's justice is harmony in the soul.** Reason steers, backed by spirit, and keeps appetite in check; the tyrant is ruled by appetite."
+    ]
   }
 }

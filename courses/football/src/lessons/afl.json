@@ -206,5 +206,17 @@
       "title": "Two teams in Dallas",
       "text": "The NFL answered the AFL by putting a new team, the Cowboys, in Dallas in 1960, Hunt's own city. Hunt's Dallas Texans won the 1962 AFL title, beating Houston 20 to 17 in the second overtime, the longest pro championship game to that point, and then he moved them to Kansas City, where they became the Chiefs."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "gillman-deep",
+      "variant": "post"
+    },
+    "title": "Two deep routes on one safety",
+    "keep": [
+      "**One free safety can help on only one side.** Send deep routes on both sides of him and throw to the one he does not help on.",
+      "**Gillman's passing game used the whole width of the field**, sending receivers deep outside and down the middle."
+    ]
   }
 }

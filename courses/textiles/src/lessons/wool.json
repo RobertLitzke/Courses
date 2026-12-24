@@ -159,5 +159,45 @@
       "title": "Why finishers used teasels instead of wire",
       "text": "Fuller's teasel (*Dipsacus sativus*) grows spiny seedheads whose tips curve into tiny springy hooks. Mounted in wooden hand frames or rotating drums, dried teasels combed out soft wool nap without snagging: whenever a spine hit a knot, it bent or broke harmlessly instead of ripping wet cloth the way iron wire hooks did, keeping teasels in fine woolen mills well into the 20th century."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "chain": true,
+      "rows": [
+        {
+          "name": "Weave",
+          "sub": "Woolen broadcloth comes off the loom",
+          "color": "weft"
+        },
+        {
+          "name": "Full",
+          "sub": [
+            "Wet, with fuller's earth, and pounded until",
+            "the scales felt the cloth dense and windproof"
+          ],
+          "color": "cloth"
+        },
+        {
+          "name": "Nap and shear",
+          "sub": [
+            "Teasel heads brush up a nap,",
+            "then the surface is sheared even"
+          ],
+          "color": "cloth"
+        },
+        {
+          "name": "Dye",
+          "color": "madder"
+        }
+      ]
+    },
+    "title": "Finishing woolen broadcloth",
+    "keep": [
+      "**Fulling felts woven wool.** Pounded wet, the fibers' scales lock together, shrinking and thickening the cloth.",
+      "**Fulling mills ran on water.** Waterwheels lifted and dropped wooden hammers, and clothmaking moved to fast hill streams.",
+      "**A sack of wool weighed 364 pounds**, about 165 kg, the fleeces of roughly 200 to 250 medieval sheep.",
+      "**The wool staple was a clearinghouse**, the one port all exports passed through to be taxed, not the fiber's staple length."
+    ]
   }
 }

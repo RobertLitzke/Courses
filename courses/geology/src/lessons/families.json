@@ -348,5 +348,42 @@
       "title": "Arkose",
       "text": "A sandstone rich in feldspar (at least a quarter of its grains) is called **arkose**. Because feldspar weathers to clay if it travels far or sits long in wet soil, arkose shows that the sand was eroded rapidly from granite or gneiss and buried nearby."
     }
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 280,
+      "items": [
+        {"k": "text", "at": [136, 30], "text": "rich in silica", "anchor": "middle", "as": "note"},
+        {"k": "grains", "at": [88, 40], "w": 96, "h": 80, "size": 4, "fills": ["#efe6da", "#d9cbbd", "#f4d9c8", "#b8b0a8", "#4a4540"], "seed": 30},
+        {"k": "text", "at": [136, 138], "text": "rhyolite", "anchor": "middle"},
+        {"k": "grains", "at": [88, 150], "w": 96, "h": 80, "size": 14, "fills": ["#efe6da", "#d9cbbd", "#f4d9c8", "#b8b0a8", "#4a4540"], "seed": 40},
+        {"k": "text", "at": [136, 248], "text": "granite", "anchor": "middle"},
+        {"k": "text", "at": [248, 30], "text": "in between", "anchor": "middle", "as": "note"},
+        {"k": "grains", "at": [200, 40], "w": 96, "h": 80, "size": 4, "fills": ["#a9a39c", "#d2ccc3", "#6f6a66", "#4a4540"], "seed": 31},
+        {"k": "text", "at": [248, 138], "text": "andesite", "anchor": "middle"},
+        {"k": "grains", "at": [200, 150], "w": 96, "h": 80, "size": 14, "fills": ["#a9a39c", "#d2ccc3", "#6f6a66", "#4a4540"], "seed": 41},
+        {"k": "text", "at": [248, 248], "text": "diorite", "anchor": "middle"},
+        {"k": "text", "at": [360, 30], "text": "iron and magnesium", "anchor": "middle", "as": "note"},
+        {"k": "grains", "at": [312, 40], "w": 96, "h": 80, "size": 4, "fills": ["#2f2e38", "#4a4752", "#6b6870", "#55606a"], "seed": 32},
+        {"k": "text", "at": [360, 138], "text": "basalt", "anchor": "middle"},
+        {"k": "grains", "at": [312, 150], "w": 96, "h": 80, "size": 14, "fills": ["#2f2e38", "#4a4752", "#6b6870", "#55606a"], "seed": 42},
+        {"k": "text", "at": [360, 248], "text": "gabbro", "anchor": "middle"},
+        {"k": "text", "at": [10, 84], "text": "fine", "as": "name"},
+        {"k": "text", "at": [10, 100], "text": "erupted", "as": "note"},
+        {"k": "text", "at": [10, 194], "text": "coarse", "as": "name"},
+        {"k": "text", "at": [10, 210], "text": "cooled deep", "as": "note"},
+        {"k": "line", "pts": [[88, 268], [408, 268]], "arrow": true, "w": 1.2},
+        {"k": "text", "at": [84, 272], "text": "darker", "anchor": "end", "as": "note"}
+      ],
+      "label": "Six igneous rocks in a grid: fine-grained rhyolite, andesite and basalt above coarse granite, diorite and gabbro, pale silica-rich melts on the left and dark ones on the right."
+    },
+    "title": "The igneous grid",
+    "keep": [
+      "**Three families by how a rock formed.** Sedimentary rock forms at the surface below about 200 °C, metamorphic rock changes while solid above it, igneous rock cools from a melt.",
+      "**Igneous rocks are named on two axes**: grain size from how fast the melt cooled, and silica. Granite and rhyolite are one pale melt; gabbro and basalt one dark melt.",
+      "**A one-mineral rock only coarsens**: quartz sandstone becomes quartzite, limestone becomes marble.",
+      "**Minerals crystallize in order and weather in the same order.** Olivine forms first and breaks down fastest; quartz forms last and barely weathers, so most beach sand is quartz."
+    ]
   }
 }

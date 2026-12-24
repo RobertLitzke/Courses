@@ -264,5 +264,36 @@
       "title": "The enzyme behind brown basil (and apples)",
       "text": "The culprit darkening chopped basil is an enzyme called polyphenol oxidase, the same one that browns cut apples and avocados. Once damaged cells let it meet oxygen, it converts plant phenols into dark pigments. Cold slows it down and oil blocks oxygen, while a 5-second dip in boiling water followed by ice water permanently shuts the enzyme off. And the name *pesto* itself comes straight from the Italian verb *pestare*, meaning to pound."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "steps": [
+        {
+          "name": "Dry spices with salt",
+          "color": "umami"
+        },
+        {
+          "name": "Fibrous aromatics",
+          "color": "aroma"
+        },
+        {
+          "name": "Chilies",
+          "color": "chilli"
+        },
+        {
+          "name": "Shallots and garlic",
+          "color": "sweet",
+          "note": "soft and wet, last"
+        }
+      ]
+    },
+    "title": "Pounding a curry paste",
+    "keep": [
+      "**A mortar crushes cells and frees their oils** into a dense paste; an ordinary blender slices and needs added liquid, which thins it.",
+      "**Pound from hard and dry to soft and wet**: spices with salt, then fibrous aromatics, then chilies, then shallots and garlic.",
+      "**Use a food processor to chop without liquid**, and a blender to purée in liquid.",
+      "**Keep blender pesto green** with a chilled bowl, cold oil and short pulses."
+    ]
   }
 }

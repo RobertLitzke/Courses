@@ -469,5 +469,32 @@
       "title": "Rutherford and Kelvin",
       "text": "When Rutherford lectured on radium and the Earth's heat at the Royal Institution in 1904, the eighty-year-old Kelvin sat in the audience. Rutherford, seeing him doze off, began to warm to his theme, only for Kelvin to sit up and glare as he reached the age of the Earth. Thinking fast, Rutherford announced that Kelvin had limited the Earth's age \"provided no new source of heat was discovered\", and that Kelvin's own caveat had foreseen radium. The old man beamed."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "x": {"min": 0, "max": 4, "ticks": [0, 1, 2, 3, 4], "label": "half-lives passed"},
+      "y": {"min": 0, "max": 1, "ticks": [0, 0.25, 0.5, 1], "names": ["0", "1/4", "1/2", "all"], "label": "atoms of uranium left"},
+      "series": [
+        {"pts": [[0.0, 1.0], [0.1, 0.933], [0.2, 0.8706], [0.3, 0.8123], [0.4, 0.7579], [0.5, 0.7071], [0.6, 0.6598], [0.7, 0.6156], [0.8, 0.5743], [0.9, 0.5359], [1.0, 0.5], [1.1, 0.4665], [1.2, 0.4353], [1.3, 0.4061], [1.4, 0.3789], [1.5, 0.3536], [1.6, 0.3299], [1.7, 0.3078], [1.8, 0.2872], [1.9, 0.2679], [2.0, 0.25], [2.1, 0.2333], [2.2, 0.2176], [2.3, 0.2031], [2.4, 0.1895], [2.5, 0.1768], [2.6, 0.1649], [2.7, 0.1539], [2.8, 0.1436], [2.9, 0.134], [3.0, 0.125], [3.1, 0.1166], [3.2, 0.1088], [3.3, 0.1015], [3.4, 0.0947], [3.5, 0.0884], [3.6, 0.0825], [3.7, 0.0769], [3.8, 0.0718], [3.9, 0.067], [4.0, 0.0625]], "stroke": "crystal", "w": 2.2},
+        {"pts": [[0.0, 0.0], [0.1, 0.067], [0.2, 0.1294], [0.3, 0.1877], [0.4, 0.2421], [0.5, 0.2929], [0.6, 0.3402], [0.7, 0.3844], [0.8, 0.4257], [0.9, 0.4641], [1.0, 0.5], [1.1, 0.5335], [1.2, 0.5647], [1.3, 0.5939], [1.4, 0.6211], [1.5, 0.6464], [1.6, 0.6701], [1.7, 0.6922], [1.8, 0.7128], [1.9, 0.7321], [2.0, 0.75], [2.1, 0.7667], [2.2, 0.7824], [2.3, 0.7969], [2.4, 0.8105], [2.5, 0.8232], [2.6, 0.8351], [2.7, 0.8461], [2.8, 0.8564], [2.9, 0.866], [3.0, 0.875], [3.1, 0.8834], [3.2, 0.8912], [3.3, 0.8985], [3.4, 0.9053], [3.5, 0.9116], [3.6, 0.9175], [3.7, 0.9231], [3.8, 0.9282], [3.9, 0.933], [4.0, 0.9375]], "stroke": "#5d5a63", "w": 1.6, "dash": true},
+        {"kind": "dots", "pts": [[0, 1], [1, 0.5], [2, 0.25], [3, 0.125]], "stroke": "crystal"}
+      ],
+      "marks": [
+        {"at": [1, 0.5], "text": "half", "dx": 8, "dy": -6, "color": "crystal"},
+        {"at": [2, 0.25], "text": "a quarter", "dx": 8, "dy": -6, "color": "crystal"},
+        {"at": [3, 0.125], "text": "an eighth", "dx": 6, "dy": -8, "color": "crystal"},
+        {"at": [2.4, 0.86], "text": "lead made by decay", "as": "note"}
+      ],
+      "label": "A decay curve: the uranium left halves with each half-life, from all to a half, a quarter and an eighth, while lead made by decay rises."
+    },
+    "title": "Half-lives",
+    "keep": [
+      "**Each half-life halves what is left** of a radioactive parent, a half, then a quarter, then an eighth, at a rate that heat, pressure and chemistry do not change.",
+      "**Zircon is the stopwatch.** It takes in uranium as it crystallizes but rejects lead, so its lead to uranium ratio gives the time since it grew.",
+      "**Two clocks check each other**: uranium-238 becomes lead-206 with a half-life of 4.47 billion years, uranium-235 becomes lead-207 with one of 704 million.",
+      "**The Earth is about 4.55 billion years old.** Meteorites that formed with it lie on one lead line, and Earth's average lead, from deep-sea mud, falls on the same line."
+    ]
   }
 }

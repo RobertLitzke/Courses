@@ -68,5 +68,53 @@
     "**Slab water triggers volcanic arc magma.** Water released near 100 km depth lowers the mantle's melting point, placing volcanoes farther from the trench when the slab dips gently."
   ],
   "journal": [],
-  "footnotes": {"testban": {"kind": "digression", "title": "Listening for bombs", "text": "The network grew out of talks on banning nuclear tests: an underground explosion and an earthquake both send waves through the Earth, and a treaty would need a way to tell them apart. An explosion pushes the ground outward in every direction at once, so its first motion everywhere is a push, while an earthquake pushes in some directions and pulls in others."}, "transform": {"kind": "technical", "title": "Transform fault", "text": "J. Tuzo Wilson named transform faults in 1965. Many mid-ocean ridges are broken into offset pieces joined by such faults, and Wilson saw that between the offset crests the plates must slide past each other the opposite way to the one the offset seems to show. Earthquake studies soon proved him right."}, "lithosphere": {"kind": "technical", "title": "Lithosphere and asthenosphere", "text": "Geologists call the stiff outer shell that makes up the plates the **lithosphere** (from the Greek for \"stone\") and the hotter, softer mantle layer creeping beneath it the **asthenosphere** (\"without strength\"). The boundary between them is not a change in rock type, as between crust and mantle, but a change in temperature: deeper than about 100 kilometres, mantle rock is hot enough to flow slowly under stress instead of snapping."}, "magnitude": {"kind": "technical", "title": "Earthquake magnitude", "text": "The magnitude scale is logarithmic: each whole step up represents about 32 times more energy released, and two steps represent 1,000 times more. A magnitude 9 earthquake releases roughly a thousand times the energy of a magnitude 7."}}
+  "footnotes": {"testban": {"kind": "digression", "title": "Listening for bombs", "text": "The network grew out of talks on banning nuclear tests: an underground explosion and an earthquake both send waves through the Earth, and a treaty would need a way to tell them apart. An explosion pushes the ground outward in every direction at once, so its first motion everywhere is a push, while an earthquake pushes in some directions and pulls in others."}, "transform": {"kind": "technical", "title": "Transform fault", "text": "J. Tuzo Wilson named transform faults in 1965. Many mid-ocean ridges are broken into offset pieces joined by such faults, and Wilson saw that between the offset crests the plates must slide past each other the opposite way to the one the offset seems to show. Earthquake studies soon proved him right."}, "lithosphere": {"kind": "technical", "title": "Lithosphere and asthenosphere", "text": "Geologists call the stiff outer shell that makes up the plates the **lithosphere** (from the Greek for \"stone\") and the hotter, softer mantle layer creeping beneath it the **asthenosphere** (\"without strength\"). The boundary between them is not a change in rock type, as between crust and mantle, but a change in temperature: deeper than about 100 kilometres, mantle rock is hot enough to flow slowly under stress instead of snapping."}, "magnitude": {"kind": "technical", "title": "Earthquake magnitude", "text": "The magnitude scale is logarithmic: each whole step up represents about 32 times more energy released, and two steps represent 1,000 times more. A magnitude 9 earthquake releases roughly a thousand times the energy of a magnitude 7."}},
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 280,
+      "items": [
+        {"k": "poly", "pts": [[0, 60], [420, 60], [420, 280], [0, 280]], "fill": "mantle"},
+        {"k": "poly", "pts": [[0, 70], [10, 70], [20, 70], [30, 70], [40, 70], [50, 70], [60, 70], [70, 70], [80, 70], [90, 70], [100, 70], [110, 70], [120, 70], [130, 70], [140, 70], [150, 70.0], [160, 77.6], [170, 85.5], [180, 93.6], [190, 101.9], [200, 110.5], [210, 119.3], [220, 128.4], [230, 137.7], [240, 147.2], [250, 157.0], [260, 167.0], [270, 177.3], [280, 187.8], [290, 198.5], [300, 209.5], [310, 220.7], [320, 232.2], [330, 243.9], [340, 255.8], [350, 268.0], [360, 280.4], [370, 293.1], [380, 306.0], [390, 319.1], [400, 332.5], [410, 346.1], [420, 360.0], [420, 394.0], [410, 380.1], [400, 366.5], [390, 353.1], [380, 340.0], [370, 327.1], [360, 314.4], [350, 302.0], [340, 289.8], [330, 277.9], [320, 266.2], [310, 254.7], [300, 243.5], [290, 232.5], [280, 221.8], [270, 211.3], [260, 201.0], [250, 191.0], [240, 181.2], [230, 171.7], [220, 162.4], [210, 153.3], [200, 144.5], [190, 135.9], [180, 127.6], [170, 119.5], [160, 111.6], [150, 104.0], [140, 104], [130, 104], [120, 104], [110, 104], [100, 104], [90, 104], [80, 104], [70, 104], [60, 104], [50, 104], [40, 104], [30, 104], [20, 104], [10, 104], [0, 104]], "fill": "lid"},
+        {"k": "poly", "pts": [[0, 70], [10, 70], [20, 70], [30, 70], [40, 70], [50, 70], [60, 70], [70, 70], [80, 70], [90, 70], [100, 70], [110, 70], [120, 70], [130, 70], [140, 70], [150, 70.0], [160, 77.6], [170, 85.5], [180, 93.6], [190, 101.9], [200, 110.5], [210, 119.3], [220, 128.4], [230, 137.7], [240, 147.2], [250, 157.0], [260, 167.0], [270, 177.3], [280, 187.8], [290, 198.5], [300, 209.5], [310, 220.7], [320, 232.2], [330, 243.9], [340, 255.8], [350, 268.0], [360, 280.4], [370, 293.1], [380, 306.0], [390, 319.1], [400, 332.5], [410, 346.1], [420, 360.0], [420, 367.0], [410, 353.1], [400, 339.5], [390, 326.1], [380, 313.0], [370, 300.1], [360, 287.4], [350, 275.0], [340, 262.8], [330, 250.9], [320, 239.2], [310, 227.7], [300, 216.5], [290, 205.5], [280, 194.8], [270, 184.3], [260, 174.0], [250, 164.0], [240, 154.2], [230, 144.7], [220, 135.4], [210, 126.3], [200, 117.5], [190, 108.9], [180, 100.6], [170, 92.5], [160, 84.6], [150, 77.0], [140, 77], [130, 77], [120, 77], [110, 77], [100, 77], [90, 77], [80, 77], [70, 77], [60, 77], [50, 77], [40, 77], [30, 77], [20, 77], [10, 77], [0, 77]], "fill": "oceanCrust"},
+        {"k": "poly", "pts": [[170, 60], [220, 52], [300, 40], [420, 36], [420, 105], [300, 100], [240, 92], [195, 74]], "fill": "landCrust"},
+        {"k": "poly", "pts": [[0, 40], [185, 40], [185, 60], [0, 60]], "fill": "#c9dbe3", "opacity": 0.9},
+        {"k": "line", "pts": [[0, 40], [170, 40]], "stroke": "water", "w": 1.2},
+        {"k": "circle", "c": [160, 93.6], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [176, 110.3], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [192, 115.6], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [208, 133.5], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [224, 152.1], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [240, 159.2], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [256, 179.0], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [272, 199.4], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [288, 208.4], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [304, 230.0], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [320, 252.2], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [336, 263.0], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [352, 286.5], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [368, 310.5], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [384, 323.2], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [400, 348.5], "r": 3.2, "fill": "heat"},
+        {"k": "circle", "c": [416, 374.4], "r": 3.2, "fill": "heat"},
+        {"k": "poly", "pts": [[248, 46], [270, 22], [292, 46]], "fill": "#6b5a4a"},
+        {"k": "line", "pts": [[270, 171.3], [272, 110], [270, 40]], "stroke": "heat", "w": 2, "dash": "4 3"},
+        {"k": "text", "at": [296, 30], "text": "arc volcano", "as": "name"},
+        {"k": "tag", "at": [270, 173.3], "to": [250, 186], "name": "water from the slab", "anchor": "end", "subs": ["lowers the mantle’s melting point"]},
+        {"k": "text", "at": [10, 30], "text": "trench", "as": "note"},
+        {"k": "line", "pts": [[40, 90], [110, 90]], "arrow": true, "stroke": "cream", "raw": true, "w": 2.2},
+        {"k": "text", "at": [20, 120], "text": "ocean plate", "color": "cream", "raw": true},
+        {"k": "text", "at": [14, 240], "text": "earthquakes (red) follow the slab", "as": "note"},
+        {"k": "text", "at": [14, 256], "text": "down to nearly 700 km; not to scale", "as": "note"}
+      ],
+      "label": "A subduction zone in section: an ocean plate bends down under a continent, earthquakes follow the slab, and an arc volcano stands where water from the slab melts the mantle above it."
+    },
+    "title": "A subduction zone",
+    "keep": [
+      "**Earthquake belts outline the plates**, a dozen or so large rigid ones and many smaller, moving a few centimeters a year.",
+      "**Plates meet in three ways**: they pull apart at ridges, slide past along transform faults, and converge at trenches and mountain belts.",
+      "**Deep earthquakes trace a sinking slab**, shallow at the trench and deeper inland, to nearly 700 km.",
+      "**Arc volcanoes stand where the slab is about 100 km down.** Water released there lowers the mantle's melting point, so a gentler dip puts the volcanoes farther from the trench."
+    ]
+  }
 }

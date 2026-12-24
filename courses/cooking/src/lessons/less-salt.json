@@ -248,5 +248,43 @@
       "title": "Salt versus sodium on food labels",
       "text": "Food labels in Britain and Europe list **salt**, whereas US labels list **sodium**, and confusing the two can throw your count off by more than double. Table salt (sodium chloride) is roughly 40 percent sodium and 60 percent chloride by weight. That is why 5 g of salt equals about 2,000 mg (2 g) of sodium, and a quick rule of thumb converts either way: multiply sodium by 2.5 to get salt, or divide salt by 2.5 to get sodium."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "max": 2400,
+      "step": 600,
+      "unit": "mg sodium",
+      "bars": [
+        {
+          "name": "Fine table salt",
+          "value": 2300,
+          "color": "salt"
+        },
+        {
+          "name": "MSG",
+          "value": 450,
+          "color": "umami"
+        },
+        {
+          "name": "Soy sauce",
+          "value": 300,
+          "color": "salt"
+        },
+        {
+          "name": "White miso",
+          "value": 220,
+          "color": "salt"
+        }
+      ],
+      "label": "Sodium in a level teaspoon of each"
+    },
+    "title": "Sodium in a teaspoon",
+    "keep": [
+      "**The salt palate adapts**: after two to three months of less salt, the old levels taste too salty.",
+      "**Salt on the surface tastes strongest**, so save part of the allowance for flaky crystals on top.",
+      "**Glutamate, acid and bold aromas carry flavor with less sodium**; MSG has under a third of salt's sodium by weight, about a fifth per teaspoon.",
+      "**Watch hidden salt** in stock cubes, soy sauce and cheese, and ask a doctor before using potassium salt substitutes with kidney disease or blood pressure medication."
+    ]
   }
 }

@@ -282,5 +282,135 @@
       "title": "Measuring calibration",
       "text": "A model is well calibrated when its predicted probability matches empirical frequency: among predictions assigned a confidence score of 0.90, exactly 90% should be correct. Machine-learning pipelines quantify this using Expected Calibration Error (ECE), which partitions predictions into confidence bins, computes the absolute difference between accuracy and confidence in each bin, and takes a weighted average across all bins. When neural networks become overconfident, engineers restore calibration using techniques such as temperature scaling on a held-out validation dataset."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 214,
+      "label": "Label events appended for one item, and the current label derived from them",
+      "rows": [
+        {
+          "x": 14,
+          "y": 34,
+          "h": 30,
+          "gap": 0,
+          "name": "label events, appended, never changed",
+          "cells": [
+            {
+              "w": 110,
+              "text": "labeler 12",
+              "color": "write",
+              "bold": false
+            },
+            {
+              "w": 110,
+              "text": "guideline v3",
+              "color": "write",
+              "bold": false
+            },
+            {
+              "w": 70,
+              "text": "car",
+              "color": "write",
+              "bold": false
+            },
+            {
+              "w": 102,
+              "text": "shown: car",
+              "color": "write",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "x": 14,
+          "y": 64,
+          "h": 30,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 110,
+              "text": "labeler 40",
+              "color": "write",
+              "bold": false
+            },
+            {
+              "w": 110,
+              "text": "guideline v3",
+              "color": "write",
+              "bold": false
+            },
+            {
+              "w": 70,
+              "text": "truck",
+              "color": "write",
+              "bold": false
+            },
+            {
+              "w": 102,
+              "text": "shown: none",
+              "color": "write",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "x": 14,
+          "y": 94,
+          "h": 30,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 110,
+              "text": "expert audit",
+              "color": "write",
+              "bold": false
+            },
+            {
+              "w": 110,
+              "text": "guideline v4",
+              "color": "write",
+              "bold": false
+            },
+            {
+              "w": 70,
+              "text": "truck",
+              "color": "write",
+              "bold": false
+            },
+            {
+              "w": 102,
+              "text": "shown: none",
+              "color": "write",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "x": 14,
+          "y": 156,
+          "h": 30,
+          "gap": 0,
+          "name": "current label: a view of the events",
+          "cells": [
+            {
+              "w": 180,
+              "text": "truck",
+              "color": "data",
+              "fill": "solid"
+            }
+          ]
+        }
+      ]
+    },
+    "title": "The label record",
+    "keep": [
+      "**Even test sets have wrong labels**, enough to change which model ranks first.",
+      "**Store labels as append-only events** with source, guideline version and the suggestion shown; the current label is a view derived from them.",
+      "**Agreement is not correctness.** Labelers who share a wrong reading agree on it, and only an expert audit of a random sample measures that.",
+      "**Check a model in the loop.** Deliberately wrong suggestions measure anchoring, and a random stream is kept for audits because active learning biases the sample."
+    ]
   }
 }

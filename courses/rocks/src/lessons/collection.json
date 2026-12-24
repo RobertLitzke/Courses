@@ -202,5 +202,18 @@
     "A copy of the catalogue kept away from the collection lets lost labels or a lost catalogue be rebuilt.",
     "Small specimens that show fresh and weathered faces or a crystal's shape, a theme, and trays that keep stones apart make a collection easy to keep."
   ],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "label"
+    },
+    "title": "A stone and its records",
+    "keep": [
+      "**A collection is the stones and their records together**; a stone that loses its record can no longer say where it came from.",
+      "**One number ties them**, painted on the stone, written on its label and on its line in a catalog, and never reused.",
+      "**Keep a copy of the catalog away from the collection**, so lost labels or a lost catalog can be rebuilt.",
+      "**Sizes have names**: a thumbnail fits a box about 2.5 cm across, a miniature is up to about 5 cm, and a cabinet specimen is larger."
+    ]
+  }
 }

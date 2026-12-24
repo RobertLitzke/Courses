@@ -348,5 +348,19 @@
       "title": "Open and closed",
       "text": "Coaches shorten the two pictures to MOFO and MOFC, middle of the field open and closed. A quarterback's first read before the snap is often just that: one safety or two. A defense that shows one picture and plays the other is disguising, and a safety who moves to a new spot after the snap is rotating."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "rotation",
+      "variant": "rotate",
+      "defense": true
+    },
+    "title": "The two-high shell",
+    "keep": [
+      "**Every zone leaves some grass open, so defenses disguise their coverage.** From a two-high shell they can stay deep or rotate a safety after the snap.",
+      "**An audible changes the play at the line**, and motion and hard counts make the defense show itself.",
+      "**Teams study an opponent's tendencies by down, distance and formation**, and scout themselves to break their own."
+    ]
   }
 }

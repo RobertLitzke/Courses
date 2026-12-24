@@ -296,5 +296,43 @@
       "title": "The three stages of life",
       "text": "Across his early works Kierkegaard sketched three ways of living: the aesthetic (chasing pleasure, beauty and novelty), the ethical (committing to duty, marriage and social rules) and the religious (standing alone before God, as Abraham does). He presented them as ways people move from detachment towards serious commitment, though he left the path open-ended."
     }
+  },
+  "plate": {
+    "draw": "matrix",
+    "options": {
+      "rows": [
+        "Live as a believer",
+        "Do not believe"
+      ],
+      "cols": [
+        "God exists",
+        "God does not exist"
+      ],
+      "cells": [
+        [
+          "Infinite gain",
+          "Lose a little"
+        ],
+        [
+          "Risk losing the infinite gain",
+          "A few finite pleasures"
+        ]
+      ],
+      "mark": [
+        {
+          "r": 0,
+          "c": 0,
+          "color": "claim",
+          "label": "Any chance of this outweighs a finite loss"
+        }
+      ]
+    },
+    "title": "Pascal's wager",
+    "keep": [
+      "**Pascal's wager treats belief as a bet**, weighing each outcome's value against its chance: an early case of expected-value reasoning.",
+      "**Rival gods break the wager.** If several offer infinite stakes, the bet cannot pick one.",
+      "**For Kierkegaard, faith is a leap** that no evidence carries you across; Abraham looks like either a murderer or a knight of faith.",
+      "**Anxiety is the dizziness of freedom**, the feeling of knowing you could do anything at all."
+    ]
   }
 }

@@ -212,5 +212,21 @@
       "title": "Sound ranging",
       "text": "Lawrence Bragg learned of his Nobel Prize in 1915 while serving as an artillery officer on the Western Front, where he was working on a way to locate German guns by the sound of their firing, recorded by microphones spread along the front. The method, sound ranging, was widely used by both sides by the end of the war."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "halite",
+        "diamond"
+      ]
+    },
+    "title": "Crystals seen with X-rays",
+    "keep": [
+      "**Crystals diffract X-rays**, which showed at once that X-rays are waves and crystals are regular lattices of atoms.",
+      "**Bragg's law gives the spacing of atom layers.** A stack of layers reflects X-rays strongly only at angles where reflections from successive layers differ by whole wavelengths.",
+      "**Salt has no molecules**, only a continuous grid of alternating sodium and chlorine; diamond is a framework of carbon, each atom bonded to four others.",
+      "**X-ray powder diffraction identifies minerals too fine to see**, by their layer spacings."
+    ]
   }
 }

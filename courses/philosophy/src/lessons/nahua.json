@@ -244,5 +244,44 @@
       "title": "Paired metaphors (difrasismos)",
       "text": "Nahuatl frequently pairs two concrete nouns to express one larger concept, a device scholars call a difrasismo. Besides in ixtli in yollotl (\"face and heart\" for a mature person), two famous examples are in xochitl in cuicatl (\"flower and song\" for poetry and sage speech) and in atl in tepetl (\"water and mountain\", fused into altepetl for a city-state)."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "On slippery earth, a good life puts down roots in",
+      "groups": [
+        {
+          "name": "The body",
+          "items": [
+            "Disciplined eating, sleep and work"
+          ]
+        },
+        {
+          "name": "The mind",
+          "items": [
+            "Balancing thought and heart"
+          ]
+        },
+        {
+          "name": "The community",
+          "items": [
+            "Family and civic duty"
+          ]
+        },
+        {
+          "name": "Teotl",
+          "items": [
+            "Ritual"
+          ]
+        }
+      ]
+    },
+    "title": "Rootedness on slippery earth",
+    "keep": [
+      "**The Nahua sages called the earth slippery.** Everyone loses footing sooner or later, and a good life keeps its footing and gets back up.",
+      "***Teotl* is a world always in motion**, in which nothing stays fixed or permanent.",
+      "**Truth means being well rooted.** *Neltiliztli*, truth, comes from a root meaning \"well-rooted\".",
+      "**The sources passed through Christian hands**, mostly recorded after the conquest, as in the *Florentine Codex*."
+    ]
   }
 }

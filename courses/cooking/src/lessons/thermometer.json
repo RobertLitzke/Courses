@@ -268,5 +268,39 @@
       "title": "The same trick behind vacuum flasks",
       "text": "Physicists call a surface's ability to radiate thermal energy its *emissivity*. Dark, matte surfaces like seasoned cast iron sit near 0.95 (almost ideal radiators), which is what handheld infrared thermometers expect. Mirror-shiny stainless steel or aluminium sits closer to 0.1 to 0.2, shedding very little radiant heat even when scorching hot. Vacuum flasks and foil emergency blankets exploit that exact same physics in reverse, using shiny metallic layers to stop radiant heat from escaping."
     }
+  },
+  "plate": {
+    "draw": "scale",
+    "options": {
+      "from": 150,
+      "to": 210,
+      "step": 20,
+      "unit": "°C",
+      "heat": [
+        20,
+        240
+      ],
+      "bands": [
+        {
+          "from": 165,
+          "to": 195,
+          "label": "the air swings",
+          "color": "warm"
+        }
+      ],
+      "marks": [
+        {
+          "at": 180,
+          "label": "the dial"
+        }
+      ]
+    },
+    "title": "An oven around its dial",
+    "keep": [
+      "**An oven cycles above and below its dial** and often averages 10 to 20 °C off; find its true midpoint with an oven thermometer and set the dial to match.",
+      "**Wait 15 to 20 minutes past the preheat signal** so the walls soak up heat, and map hot spots with a tray of white bread.",
+      "**Use an instant-read probe inside food**, checked at 0 °C (32 °F) in packed ice; save infrared for dark, matte surfaces.",
+      "**Judge a burner by what happens in the pan**, not by the numbers on its knob."
+    ]
   }
 }

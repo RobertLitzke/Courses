@@ -144,5 +144,15 @@
       "title": "Draping on a wooden doll",
       "text": "Vionnet rarely sketched on paper. Instead she pinned and draped fabric directly on an 80 cm wooden mannequin to see how the bias grain would hang and twist, and she had silk mills weave extra-wide cloth so she could cut full-length dresses in one piece."
     }
+  },
+  "plate": {
+    "draw": "layout",
+    "title": "Draped and cut cloth",
+    "keep": [
+      "**A loom makes rectangles**, and draped clothes such as the peplos, toga and sari use them uncut.",
+      "**Gores are triangles** cut from the leftover strip and sewn into a tunic's skirt; gussets are small squares under the arms.",
+      "**Fit costs cloth.** Shaped panels with curved seams and set-in sleeves follow the body but leave offcuts between them.",
+      "**A bias cut drapes and clings** because woven cloth gives on the diagonal, but pieces turned at 45 degrees waste the most cloth."
+    ]
   }
 }

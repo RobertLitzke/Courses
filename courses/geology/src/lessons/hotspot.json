@@ -70,5 +70,34 @@
     "**The Hawaiian-Emperor bend records a shift.** Formed 47 million years ago, this bend reflects a change in plate motion and the end of the plume's drift."
   ],
   "journal": [],
-  "footnotes": {"solid": {"kind": "technical", "title": "A plume is not liquid", "text": "Like the rest of the mantle, a plume is solid rock, only a few hundred degrees hotter than its surroundings and so slightly lighter, rising perhaps a few centimetres to tens of centimetres a year. It starts to melt only in its last hundred kilometres or so, as the pressure on it falls, and even then only a few per cent of the rock turns to liquid, in films between the grains. That melt is lighter still, and seeps upward to collect beneath the volcano."}, "renamed": {"kind": "digression", "title": "A new name", "text": "The seamount was renamed in 2021. Kamaʻehuakanaloa, roughly 'the red child of Kanaloa', comes from a traditional chant that names it as a child of the ocean god Kanaloa; Lōʻihi, 'long', was given in the 1950s for its shape."}, "enewetak": {"kind": "digression", "title": "Drilling Darwin's atolls", "text": "Darwin's theory predicted that beneath an atoll's reef lies a great thickness of coral resting on volcanic rock. The Royal Society drilled Funafuti in the 1890s and reached 340 metres without finding the bottom. In 1952, before a hydrogen bomb test, American geologists drilled Enewetak in the Marshall Islands and hit basalt beneath about 1,300 metres of coral rock, as Darwin had said."}, "wilson-paper": {"kind": "digression", "title": "A rejected paper", "text": "Leading geophysical journals turned down Wilson's 1963 paper on Hawaii because the idea of moving plates was still too speculative. In frustration he sent it to the *Canadian Journal of Physics*, which hardly ever published geology, and it became one of the founding papers of plate tectonics."}, "guyot": {"kind": "digression", "title": "Harry Hess's flat-topped mountains", "text": "Harry Hess, the geologist who later proposed seafloor spreading, discovered scores of these flat-topped seamounts in the Pacific while commanding a Navy transport ship during the Second World War and running its echo sounder day and night. He named them after Arnold Guyot, the nineteenth-century Swiss-American geographer who founded the geology department at Princeton."}}
+  "footnotes": {"solid": {"kind": "technical", "title": "A plume is not liquid", "text": "Like the rest of the mantle, a plume is solid rock, only a few hundred degrees hotter than its surroundings and so slightly lighter, rising perhaps a few centimetres to tens of centimetres a year. It starts to melt only in its last hundred kilometres or so, as the pressure on it falls, and even then only a few per cent of the rock turns to liquid, in films between the grains. That melt is lighter still, and seeps upward to collect beneath the volcano."}, "renamed": {"kind": "digression", "title": "A new name", "text": "The seamount was renamed in 2021. Kamaʻehuakanaloa, roughly 'the red child of Kanaloa', comes from a traditional chant that names it as a child of the ocean god Kanaloa; Lōʻihi, 'long', was given in the 1950s for its shape."}, "enewetak": {"kind": "digression", "title": "Drilling Darwin's atolls", "text": "Darwin's theory predicted that beneath an atoll's reef lies a great thickness of coral resting on volcanic rock. The Royal Society drilled Funafuti in the 1890s and reached 340 metres without finding the bottom. In 1952, before a hydrogen bomb test, American geologists drilled Enewetak in the Marshall Islands and hit basalt beneath about 1,300 metres of coral rock, as Darwin had said."}, "wilson-paper": {"kind": "digression", "title": "A rejected paper", "text": "Leading geophysical journals turned down Wilson's 1963 paper on Hawaii because the idea of moving plates was still too speculative. In frustration he sent it to the *Canadian Journal of Physics*, which hardly ever published geology, and it became one of the founding papers of plate tectonics."}, "guyot": {"kind": "digression", "title": "Harry Hess's flat-topped mountains", "text": "Harry Hess, the geologist who later proposed seafloor spreading, discovered scores of these flat-topped seamounts in the Pacific while commanding a Navy transport ship during the Second World War and running its echo sounder day and night. He named them after Arnold Guyot, the nineteenth-century Swiss-American geographer who founded the geology department at Princeton."}},
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "x": {"min": 0, "max": 6000, "ticks": [0, 2000, 4000, 6000], "names": ["0", "2,000", "4,000", "6,000"], "label": "km from Kīlauea along the chain"},
+      "y": {"min": 0, "max": 80, "ticks": [0, 20, 40, 60, 80], "label": "age, million years"},
+      "series": [
+        {"pts": [[0, 0], [6000, 75]], "stroke": "soft", "w": 1.2, "dash": true},
+        {"pts": [[0, 0], [6000, 60]], "stroke": "soft", "w": 1.2, "dash": true},
+        {"kind": "dots", "pts": [[0, 0], [213, 1.3], [253, 1.8], [347, 2.6], [390, 3.7], [543, 5.1], [815, 7.2], [1104, 10.3], [1258, 12], [2479, 27.7], [3782, 48], [4828, 61], [5565, 79]], "stroke": "heat", "r": 3.6}
+      ],
+      "marks": [
+        {"at": [542.9018192295125, 5.1], "text": "Kauaʻi", "dx": 8, "dy": 12},
+        {"at": [2478.8614862176137, 27.7], "text": "Midway", "dx": 8, "dy": 10},
+        {"at": [5565.373305860306, 79], "text": "Detroit", "dx": -8, "dy": 4, "anchor": "end"},
+        {"at": [3782.30516013358, 48], "text": "the bend, 47 million years", "dx": -8, "dy": -4, "anchor": "end", "as": "note"},
+        {"at": [5000, 73], "text": "8 cm a year", "anchor": "end", "dx": -6, "as": "note"},
+        {"at": [5900, 55], "text": "10", "dy": 12, "anchor": "end", "as": "note"}
+      ],
+      "label": "Ages of the Hawaiian and Emperor volcanoes against distance from Kīlauea: they lie near lines for 8 and 10 cm a year, with the bend at about 47 million years."
+    },
+    "title": "A hotspot track",
+    "keep": [
+      "**A hotspot builds a line of volcanoes** that grow older in the direction the plate moves: each is carried off the magma source while a new one grows behind it.",
+      "**Plate speed is distance over age.** The Hawaiian chain gives the Pacific plate 8 to 10 cm a year.",
+      "**A plume melts by rising.** Hot solid rock partly melts as the pressure on it drops, with no water needed.",
+      "**The Hawaiian-Emperor bend is about 47 million years old**, from a change in the plate's motion and a plume that had been drifting south."
+    ]
+  }
 }

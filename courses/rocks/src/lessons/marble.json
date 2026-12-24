@@ -214,5 +214,23 @@
       "title": "Why marble glows",
       "text": "Because calcite is nearly transparent, light entering polished marble does not simply bounce off the surface. It scatters between crystal boundaries below the skin of the stone before emerging a short distance away. Human skin scatters light the same way, which is why marble statues look lifelike, and why modern computer graphics renders skin and marble using the same subsurface-scattering technique."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "marble",
+        "quartzite",
+        "hornfels",
+        "serpentinite"
+      ]
+    },
+    "title": "Rocks with no direction",
+    "keep": [
+      "**Steel and vinegar split marble from quartzite.** Marble is recrystallized limestone, soft and fizzing; quartzite is recrystallized sandstone, hard and never fizzing.",
+      "**Quartzite breaks through its grains** to a smooth glassy face; sandstone breaks around its grains, through the weaker cement.",
+      "**Hornfels is mud rock baked hard** beside magma, with no splitting plane.",
+      "**Never saw or sand serpentinite**, often sold as green marble, and leave alone any specimen with fibrous veins."
+    ]
   }
 }

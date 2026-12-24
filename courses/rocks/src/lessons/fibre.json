@@ -219,5 +219,23 @@
       "title": "Garnets at Sutton Hoo",
       "text": "The gold shoulder clasps, purse lid, and sword fittings recovered from the early seventh-century ship burial at Sutton Hoo in Suffolk contain more than four thousand individually cut garnets, each fitted into a tiny gold cell backed by stamped gold foil that glints through the stone. Trace-element analyses show that many of these early Anglo-Saxon garnets travelled all the way from India and Sri Lanka."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "hornblende",
+        "augite",
+        "garnet",
+        "tourmaline"
+      ]
+    },
+    "title": "The dark minerals",
+    "keep": [
+      "**How the tetrahedra link sets the break.** Chains and sheets cleave along the weak planes between them; isolated tetrahedra leave no cleavage.",
+      "**Hornblende's cleavages meet at about 56° and 124°**, giving a diamond-shaped broken end; augite's meet near 90°, giving a nearly square end.",
+      "**Garnet and tourmaline go by shape.** Garnet grows rounded twelve-sided crystals; tourmaline grows long black grooved prisms with a rounded triangular cross section.",
+      "**Leave fibrous stone alone.** Never hammer, scrape, sand or saw a stone with silky, hairlike or splintery veins, since inhaled asbestos fibers scar the lungs and cause cancer."
+    ]
   }
 }

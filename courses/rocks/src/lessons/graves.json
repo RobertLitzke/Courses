@@ -244,5 +244,23 @@
       "title": "Geikie's other clock",
       "text": "Geikie also noticed that the same marble wore unevenly on one stone: faces turned towards the rain wore smoothly, while the sheltered undersides of ledges grew black crusts of gypsum and soot that blistered and fell away. Conservators today see the same pattern on the marble of old city buildings."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "granite",
+        "marble",
+        "slate",
+        "sandstone"
+      ]
+    },
+    "title": "Stones of the churchyard",
+    "keep": [
+      "**Marble weathers fastest**, since acid rain dissolves calcite, most of all in smoky air; granite and slate stay sharp for centuries.",
+      "**Sandstone lasts only as long as its cement**, flaking in sheets where calcite or clay binds the grains.",
+      "**Never scratch a headstone or put vinegar on it.** Read it with your eyes and a hand lens from the path.",
+      "**A label gives an honest name**, where and when the stone was found, the test results and how sure you are."
+    ]
   }
 }

@@ -277,5 +277,30 @@
       "title": "In-itself and for-itself",
       "text": "In Being and Nothingness, Sartre separates objects from conscious beings. An inkwell is être-en-soi (\"being-in-itself\"): fixed, complete and coinciding cleanly with what it is. Human consciousness is être-pour-soi (\"being-for-itself\"): open, self-aware and never finished while alive."
     }
+  },
+  "plate": {
+    "draw": "fork",
+    "options": {
+      "ask": "Which comes first, what a thing is for or that it exists?",
+      "horns": [
+        {
+          "if": "A paper knife: planned for a purpose before it is made",
+          "so": "Essence precedes existence",
+          "color": "shadow"
+        },
+        {
+          "if": "A person: exists first, then defines himself by acting",
+          "so": "Existence precedes essence",
+          "color": "existentialism"
+        }
+      ]
+    },
+    "title": "Existence before essence",
+    "keep": [
+      "**Existence precedes essence.** People arrive with no blueprint and become what they make of themselves.",
+      "**We are condemned to be free**, responsible for every choice with no rulebook, and that brings anguish.",
+      "**Bad faith pretends a choice is a fixed nature**, as in \"I'm just not a math person\" or the waiter playing a waiter.",
+      "**Choosing for yourself chooses for everyone**, which is what keeps existentialism apart from nihilism."
+    ]
   }
 }

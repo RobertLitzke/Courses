@@ -330,5 +330,37 @@
       "title": "Kant on race",
       "text": "In lectures and essays starting in 1775, Kant developed a hierarchy of human races placing white Europeans at the top. Scholars debate whether he reversed course in the 1790s or kept the view; either way, his own doctrine of equal human dignity condemns those writings."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "Could you will this maxim as a law for everyone?",
+      "groups": [
+        {
+          "name": "Passes the test",
+          "color": "good",
+          "items": [
+            "Keep promises when breaking one is convenient",
+            "Take a turn at the washing up"
+          ]
+        },
+        {
+          "name": "Fails the test",
+          "color": "bad",
+          "items": [
+            "Borrow on a promise you will break",
+            "Never help anyone in need",
+            "Cheat when sure not to be caught"
+          ]
+        }
+      ]
+    },
+    "title": "The categorical imperative",
+    "keep": [
+      "**Moral worth requires acting from duty.** Doing right only for profit or reputation may be right, but earns no moral credit.",
+      "**Act only on a maxim you could will as a law for everyone.** A false promise fails, because if everyone made one, nobody would trust a promise.",
+      "**Never treat a person merely as a means.** Deceiving or coercing someone overrides their own reason.",
+      "**Kant barred lying even to a murderer at the door**; most Kantians think he misapplied his own theory there."
+    ]
   }
 }

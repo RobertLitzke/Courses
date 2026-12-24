@@ -332,5 +332,17 @@
       "title": "Ambush",
       "text": "The best-known surprise onside kick came in Super Bowl XLIV, on February 7, 2010. The New Orleans Saints, trailing Indianapolis 10 to 6, opened the second half with one, recovered it, and scored a touchdown on the drive; they won 31 to 17."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "fourth"
+    },
+    "title": "Fourth down by expected points",
+    "keep": [
+      "**Expected points are the average net points of the next score** from first and ten at each yard line, and they price all three fourth-down choices.",
+      "**Going for it on short yardage beats punting across most of the field.**",
+      "**Late in games win probability decides the call**, since it adds the score and the clock."
+    ]
   }
 }

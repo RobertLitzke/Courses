@@ -286,5 +286,51 @@
       "title": "Meringue from bean water",
       "text": "The cloudy liquid drained from tinned or cooked chickpeas carries dissolved proteins and starches that whip into a glossy white foam much like egg white. Cooks only pinned down the trick recently: in late 2014 French tenor Joël Roessel posted foams made from chickpea liquid, and in 2015 American software engineer Goose Wohlt worked out a crisp, stable meringue and coined the name **aquafaba**, Latin for bean water. It is now a go-to egg-free stand-in for mayonnaise, mousse and macarons."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "tiles": [
+        {
+          "name": "Salt in the soak",
+          "color": "water",
+          "lines": [
+            "softens the skins"
+          ],
+          "shape": "bean"
+        },
+        {
+          "name": "Baking soda",
+          "color": "water",
+          "lines": [
+            "softens fast; too much tastes soapy"
+          ],
+          "shape": "bean"
+        },
+        {
+          "name": "Acid",
+          "color": "sour",
+          "lines": [
+            "keeps them firm; add it once tender"
+          ],
+          "shape": "bean"
+        },
+        {
+          "name": "Hard water, old beans",
+          "color": "sour",
+          "lines": [
+            "calcium, magnesium and age keep them firm"
+          ],
+          "shape": "bean"
+        }
+      ]
+    },
+    "title": "What softens beans",
+    "keep": [
+      "**Beans soften as the pectin between their cells breaks down**; calcium, magnesium, acid and age keep it firm.",
+      "**Soak beans in salted water** to soften the skins and season them; add tomatoes and other acids once they are tender.",
+      "**A pinch of baking soda** softens stubborn beans fast; too much makes them soapy.",
+      "**Boil dried kidney beans hard for at least 10 minutes** before simmering or slow cooking them."
+    ]
   }
 }

@@ -268,5 +268,50 @@
       "title": "A Portuguese word in a Japanese kitchen",
       "text": "Batter-frying reached Japan via Portuguese traders in the 1540s, Jesuit missionaries from 1549, and the trading port established at Nagasaki in the 1570s. The likeliest origin of the word *tempura* is the Latin *quattuor tempora*, the Ember Days when Catholics abstained from meat and ate fried fish and vegetables instead, though some linguists link it to the Portuguese *tempero* (seasoning). By the eighteenth century, vendors in Edo (modern Tokyo) were frying tempura on skewers at street stalls to eat standing up."
     }
+  },
+  "plate": {
+    "draw": "scale",
+    "options": {
+      "from": 100,
+      "to": 200,
+      "step": 20,
+      "unit": "°C",
+      "heat": [
+        20,
+        210
+      ],
+      "bands": [
+        {
+          "from": 140,
+          "to": 150,
+          "label": "first fry",
+          "color": "warm"
+        },
+        {
+          "from": 170,
+          "to": 190,
+          "label": "frying",
+          "color": "oil"
+        }
+      ],
+      "marks": [
+        {
+          "at": 100,
+          "label": "inside steams"
+        },
+        {
+          "at": 180,
+          "label": "bread cube",
+          "note": "golden in 30 to 40 s"
+        }
+      ]
+    },
+    "title": "Frying oil temperatures",
+    "keep": [
+      "**Fry at 170 to 190 °C (340 to 375 °F)**: steam rushing out of the food holds the oil back while the surface dries crisp.",
+      "**Most oil gets in after frying**, as cooling steam draws it into the crust: fry hot, in small batches, and drain at once on a rack.",
+      "**Keep wheat batters ice-cold and barely stirred** so gluten stays undeveloped and the shell fries light.",
+      "**Never put water on an oil fire.** Turn off the heat and smother the pan with a lid, tray or fire blanket until cold."
+    ]
   }
 }

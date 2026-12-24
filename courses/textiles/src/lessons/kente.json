@@ -124,5 +124,30 @@
     }
   ],
   "summary": ["**West African looms wove narrow strips.** A light treadle loom made strips a hand wide and many metres long, sewn edge to edge so the loom never limited the cloth's size.", "**Kente alternates stripes and blocks.** Two sets of heddles switch between plain and weft-faced weave, and offset strips line the blocks up into a checkerboard.", "**Asante weavers unpicked imported silk.** The finest named silk patterns were reserved for the Asantehene, who decided who else might wear them.", "**Adire patterns indigo with resists.** Yoruba women tied the cloth or painted cassava paste on it to keep the dye out."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "cloth",
+    "options": {
+      "swatches": [
+        {
+          "kind": "kente",
+          "name": "Kente",
+          "note": "strips sewn edge to edge"
+        },
+        {
+          "kind": "adire",
+          "name": "Adire oniko",
+          "note": "tied, then dyed in indigo"
+        }
+      ],
+      "height": 170
+    },
+    "title": "Kente and adire",
+    "keep": [
+      "**A narrow strip loom weaves strips 5 to 25 cm wide**, many meters long, cut and sewn side by side into a cloth of any size.",
+      "**Kente alternates warp stripes with weft-faced blocks**, and every other strip is shifted by one block, so the blocks form a checkerboard.",
+      "**Each kente pattern has a name**, often from a proverb, an event or a person.",
+      "**Adire is resist-dyed indigo cotton.** Tied bunches open as pale rings (*oniko*); cassava paste painted or stenciled on leaves a pale pattern (*eleko*)."
+    ]
+  }
 }

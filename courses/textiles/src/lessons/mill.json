@@ -149,5 +149,57 @@
     }
   ],
   "summary": ["**Factories began with water power.** Mills such as Arkwright's Cromford of 1771 ran every machine from one water wheel, and steam later freed them from rivers to move into towns.", "**Women and children were the early workforce.** Machines needed tending rather than craft, pauper apprentices filled remote mills, and the Factory Acts of 1802 and 1833 protected children only slowly.", "**The factory day ran by the clock.** Twelve-hour shifts, locked gates and fines taught a new time discipline.", "**The power loom ruined handloom weavers.** Cheap mill yarn first swelled their numbers, but the power loom spread in the 1810s and 1820s and their piece rates collapsed."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "timeline",
+    "options": {
+      "from": 1715,
+      "to": 1840,
+      "ticks": [
+        1720,
+        1760,
+        1800,
+        1840
+      ],
+      "height": 320,
+      "events": [
+        [
+          1721,
+          "Lombe's silk mill, Derby"
+        ],
+        [
+          1771,
+          "Arkwright's Cromford mill"
+        ],
+        [
+          1785,
+          "Cartwright's power loom"
+        ],
+        [
+          1802,
+          "First Factory Act"
+        ],
+        [
+          1811,
+          "Luddites",
+          1816
+        ],
+        [
+          1822,
+          "Roberts's iron power loom"
+        ],
+        [
+          1833,
+          "Factory Act: none under 9"
+        ]
+      ]
+    },
+    "title": "The first factories",
+    "keep": [
+      "**Early mills ran every machine from one water wheel**; steam later freed them from rivers to move into towns.",
+      "**Women and children were most of the early workforce**, tending machines rather than practicing a craft; in the 1830s about half of cotton mill workers were women and girls.",
+      "**The factory ran by the clock**: shifts of twelve hours or more, a gate locked at the start, fines for lateness.",
+      "**The power loom ruined handloom weavers.** It spread from the 1810s, one worker minded two or more, and piece rates collapsed."
+    ]
+  }
 }

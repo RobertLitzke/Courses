@@ -168,5 +168,40 @@
       "title": "Queen Elizabeth and the stocking frame",
       "text": "When William Lee demonstrated his knitting frame to Queen Elizabeth I, she refused to grant him a patent, reportedly fearing the machine would throw thousands of poor hand knitters out of work. Lee built an improved frame fine enough to knit silk stockings, but found no patron under Elizabeth or her successor James I, and eventually took his machines to France. Branch lesson K4 tells the rest."
     }
+  },
+  "plate": {
+    "draw": "cloth",
+    "options": {
+      "swatches": [
+        {
+          "kind": "plain",
+          "name": "Plain weave",
+          "note": "over one, under one"
+        },
+        {
+          "kind": "twill",
+          "name": "3/1 twill",
+          "note": "diagonal ribs, as denim"
+        },
+        {
+          "kind": "satin",
+          "name": "Satin",
+          "note": "long floats, scattered ties"
+        },
+        {
+          "kind": "knit",
+          "name": "Jersey knit",
+          "note": "columns of V loops",
+          "color": "yarn"
+        }
+      ]
+    },
+    "title": "Plain, twill, satin and knit",
+    "keep": [
+      "**Warp runs lengthwise and weft across.** Shafts lift chosen warp threads to open a shed for each pick, the weft passes through, and the reed beats it in.",
+      "**The weave is in how far threads float.** Plain weave crosses at every thread, twill steps its floats into diagonal ribs, and satin's long scattered floats give a gloss but snag.",
+      "**Knits stretch because their loops deform.** One yarn looped into courses and wales gives easily; woven cloth gives only on the bias, the 45 degree diagonal.",
+      "**Read your clothes with a magnifier.** A checkerboard is plain weave, angled ribs are twill, columns of tiny Vs are jersey, and loops standing up from a base are pile."
+    ]
   }
 }

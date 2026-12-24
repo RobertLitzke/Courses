@@ -9,6 +9,7 @@ import { FIGURES } from './figures';
 import { prose } from './figures/kit';
 import { BRANCHES, LESSONS, TRUNK } from './lessons';
 import { PHOTOS } from './photos';
+import { PLATES } from './plates';
 import { makeBanner } from './banner';
 import { emptySave, store } from './store';
 import type { CourseRelease } from 'didactics/release';
@@ -42,6 +43,7 @@ defineCourse({
   catalog: { href: '../' },
   encyclopedia: { data: encyclopedia, course: 'textiles' },
   offline: { noun: 'photos' },
+  fieldGuide: { plates: PLATES },
   text: {
     files: courseFiles(import.meta.glob('/src/lessons/*.json', { eager: true, import: 'default' })),
     code: () => import('virtual:didactics/code-text').then((m) => m.default),

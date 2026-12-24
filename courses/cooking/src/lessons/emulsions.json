@@ -252,5 +252,38 @@
       "title": "Aioli without an egg",
       "text": "The oldest versions of the sauce use no egg at all. Catalan *allioli* (literally \"garlic and oil\") is made by pounding garlic cloves and coarse salt into a sticky paste in a mortar, then working olive oil in drop by drop with the pestle until it rises into a thick, pungent white cream. Garlic crushed that finely releases enough cell proteins and carbohydrates to hold the oil on its own, though the emulsion is famously fragile. Adding egg yolk, standard in Provence and beyond, made the sauce far more forgiving."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "steps": [
+        {
+          "name": "Oil a few drops at a time",
+          "color": "oil",
+          "note": "until the sauce thickens"
+        },
+        {
+          "name": "Then a thin thread",
+          "color": "oil"
+        },
+        {
+          "name": "Too stiff and greasy",
+          "color": "water",
+          "note": "whisk in a splash of water"
+        },
+        {
+          "name": "Split? Start a fresh base",
+          "color": "rich",
+          "note": "warm water, mustard or a yolk; whisk the split sauce in"
+        }
+      ]
+    },
+    "title": "Mayonnaise and aioli",
+    "keep": [
+      "**An emulsion holds tiny drops of oil apart in water**, kept separate by emulsifiers: egg yolk's lecithin and proteins, mustard, tahini.",
+      "**Add oil a few drops at a time until it thickens**, then in a thin thread; a splash of water loosens a stiff, greasy sauce.",
+      "**Rescue a split sauce from a fresh base**: a tablespoon of warm water, mustard or a fresh yolk, with the broken sauce whisked in slowly like the oil.",
+      "**Mayonnaise and aioli contain raw yolk**: use pasteurized eggs for anyone at risk, refrigerate at once and eat within 3 to 4 days."
+    ]
   }
 }

@@ -181,5 +181,47 @@
       "title": "The painful part",
       "text": "Wilson told Sports Illustrated in 1995 that the only painful thing about the play was that he should have scored. Triplett's touchdown gave St. Louis a 7 to 3 lead at halftime."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "unit": "interceptions",
+      "items": [
+        {
+          "label": "Emlen Tunnell",
+          "value": 79,
+          "color": "defense"
+        },
+        {
+          "label": "Night Train Lane",
+          "value": 68,
+          "color": "defense"
+        },
+        {
+          "label": "Dick LeBeau",
+          "value": 62,
+          "color": "defense"
+        },
+        {
+          "label": "Larry Wilson",
+          "value": 52,
+          "color": "defense",
+          "bold": true
+        },
+        {
+          "label": "Willie Wood",
+          "value": 48,
+          "color": "defense",
+          "bold": true
+        }
+      ],
+      "note": "Source: Pro Football Hall of Fame",
+      "chart": "scale"
+    },
+    "title": "Career interceptions",
+    "keep": [
+      "**A safety blitz comes from depth**, after the blockers have counted the defenders near the line and assigned someone to each.",
+      "**Dick Butkus retired with the record of 27 fumble recoveries**, playing middle linebacker hard enough to strip the ball."
+    ]
   }
 }

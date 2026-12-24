@@ -139,5 +139,47 @@
       "title": "Who was Ned Ludd?",
       "text": "According to a story told in the Midlands, Ned Ludd (or Ludlam) was a young apprentice in Anstey, near Leicester, who in 1779 smashed two stocking frames with a hammer in a fit of anger. Whenever a frame was broken in the years that followed, workers joked that Ned Ludd had done it."
     }
+  },
+  "plate": {
+    "draw": "timeline",
+    "options": {
+      "from": 1580,
+      "to": 1860,
+      "ticks": [
+        1600,
+        1700,
+        1800
+      ],
+      "height": 320,
+      "events": [
+        [
+          1589,
+          "Lee's stocking frame, by tradition"
+        ],
+        [
+          1657,
+          "Framework knitters' London charter"
+        ],
+        [
+          1759,
+          "Strutt's rib attachment"
+        ],
+        [
+          1811,
+          "Luddite frame breaking"
+        ],
+        [
+          1849,
+          "Latch needle patented"
+        ]
+      ]
+    },
+    "title": "The stocking frame",
+    "keep": [
+      "**The frame knits a whole row at once**, one needle for every loop, where a hand knitter makes one loop at a time.",
+      "**A bearded needle closes its own hook.** The springy beard is pressed into a groove, so the old loop slides over and off onto the new loop inside.",
+      "**The latch needle**, a small swinging latch in place of the beard, replaced it.",
+      "**The Luddites broke chosen frames**, of hosiers who paid below the agreed rates or made cut-ups, not every machine."
+    ]
   }
 }

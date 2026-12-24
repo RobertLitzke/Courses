@@ -195,5 +195,18 @@
       "title": "The Ancient Letters",
       "text": "They are called the Ancient Letters, and are now in the British Library. They are dated to about 313 because one letter reports the sack of Luoyang in 311 as recent news."
     }
+  },
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "sericulture"
+    },
+    "title": "Raising silkworms",
+    "keep": [
+      "**Silkworms eat only mulberry leaves**, for about four weeks, then each spins a cocoon of one filament several hundred meters long.",
+      "**Cocoons are heated to kill the pupa** before the moth breaks the filament, then soaked in hot water so the gum softens and the filament can be reeled.",
+      "**Reeled silk unwinds into long smooth filaments; spun silk shows short fibers**, made from broken cocoons, as wild silk usually was.",
+      "**There were silk routes, not one road.** Goods moved in short stages over many tracks and by sea, and silk was one cargo among many."
+    ]
   }
 }

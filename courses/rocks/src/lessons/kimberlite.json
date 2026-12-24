@@ -195,5 +195,17 @@
     "Prospectors find pipes by tracing indicator minerals such as purple pyrope garnet and green chrome diopside back to their source.",
     "Diamonds are sealed samples of the deep Earth, and the specks trapped inside them suggest that parts of the deep mantle hold water."
   ],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "kimberlite"
+    },
+    "title": "A kimberlite pipe",
+    "keep": [
+      "**Diamonds form more than about 150 km down**, mostly in the cold keels under the oldest parts of continents.",
+      "**Kimberlite is a gas-rich magma that rises in hours to days**, leaving a carrot-shaped pipe; only that fast ride brings diamonds up before they dissolve or turn to graphite.",
+      "**Indicator minerals lead to the pipes**: purple-red pyrope garnet, bright green chrome diopside and black ilmenite, heavy and tough enough to survive in gravel and till."
+    ]
+  }
 }

@@ -278,5 +278,89 @@
       "title": "The warehouse-scale computer",
       "text": "Barroso, together with Urs Hölzle, also wrote \"The Datacenter as a Computer\" (2009), which argues that a datacentre containing tens of thousands of servers should be designed and programmed as a single machine. \"The Tail at Scale\" applies that perspective to latency, showing that engineers must optimise the response time of the entire cluster rather than individual servers."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "h": 250,
+      "label": "The chance a fan-out request is slow, against how many servers it asks",
+      "x": {
+        "min": 1,
+        "max": 200,
+        "ticks": [
+          [
+            1,
+            "1"
+          ],
+          [
+            50,
+            "50"
+          ],
+          [
+            100,
+            "100"
+          ],
+          [
+            150,
+            "150"
+          ],
+          [
+            200,
+            "200"
+          ]
+        ],
+        "name": "servers a request fans out to, each slow 1% of the time"
+      },
+      "y": {
+        "min": 0,
+        "max": 1,
+        "ticks": [
+          [
+            0,
+            "0%"
+          ],
+          [
+            0.5,
+            "50%"
+          ],
+          [
+            1,
+            "100%"
+          ]
+        ],
+        "name": "requests that are slow"
+      },
+      "series": [
+        {
+          "fn": "fanout",
+          "p": 0.01,
+          "color": "busy"
+        }
+      ],
+      "levels": [
+        {
+          "x": 100,
+          "color": "soft"
+        }
+      ],
+      "dots": [
+        {
+          "x": 100,
+          "y": 0.634,
+          "color": "busy",
+          "text": "63%",
+          "dx": -10,
+          "dy": -8,
+          "anchor": "end"
+        }
+      ]
+    },
+    "title": "The tail at scale",
+    "keep": [
+      "**A fan-out waits for its slowest server.** With n servers each slow with chance p, it is slow with chance 1 − (1 − p)ⁿ: 63% for 100 servers at 1%.",
+      "**A leaf's 99th percentile is roughly the median of a query that fans out to 100 leaves**, so measure at the root, as a histogram, with p99 and p99.9.",
+      "**Hedge after the 95th-percentile delay.** It adds at most 5% load; cap the hedges and stop them when the service is overloaded.",
+      "**Cut data into many more partitions than machines**, so a hot machine's share can move."
+    ]
   }
 }

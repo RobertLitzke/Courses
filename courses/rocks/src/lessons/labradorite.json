@@ -206,5 +206,23 @@
       "title": "Why a spacing of a few hundred nanometres",
       "text": "To reinforce visible light (wavelengths of 400 to 700 nm in air), a repeating structure must match that scale once two factors are included: reflected light makes a round trip across each layer, and light travels roughly one and a half times slower inside silica or feldspar than in air. Together those factors shrink the needed spacing to roughly 150 to 300 nm; much smaller spheres scatter only violet or ultraviolet light, while much larger ones overlap all colours back into white."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "labradorite",
+        "moonstone",
+        "opal",
+        "anorthosite"
+      ]
+    },
+    "title": "Labradorite, moonstone and opal",
+    "keep": [
+      "**Structural color comes from spacing, not atoms.** It shifts as the stone tilts and is gone when the stone is crushed to powder.",
+      "**Labradorite flashes one color at one tilt.** Stacked layers of two plagioclases reinforce one color, and the layer spacing sets it: blue near 150 nanometers, green to orange wider.",
+      "**Moonstone glows softly and precious opal flashes in patches.** Moonstone has finer layers in potassium feldspar; opal has orderly rows of same-sized silica spheres.",
+      "**Anorthosite is a coarse rock of almost pure plagioclase**, blocky and flashing on flat cleavage faces; it hosts labradorite and makes the Moon's bright highlands."
+    ]
   }
 }

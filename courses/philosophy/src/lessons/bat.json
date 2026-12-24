@@ -311,5 +311,38 @@
       "title": "Panpsychism",
       "text": "Some philosophers who find neither physicalism nor dualism satisfying, Chalmers among them, take seriously panpsychism: the idea that basic forms of consciousness are fundamental features of matter itself, alongside mass and charge. Critics press the \"combination problem\": how could billions of tiny, simple experiences fuse into one unified human mind?"
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "A man in a room matches Chinese characters by a rule book."
+        },
+        {
+          "text": "The room's answers fool fluent readers outside."
+        },
+        {
+          "text": "He understands no Chinese; he is matching shapes."
+        },
+        {
+          "text": "So running a program is not enough for understanding.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "The whole room, as a system, understands.",
+          "kind": "objection",
+          "against": 3,
+          "who": "the systems reply"
+        }
+      ]
+    },
+    "title": "Consciousness and the Chinese room",
+    "keep": [
+      "**A creature is conscious if there is something it is like to be it**, a subjective point of view.",
+      "**The hard problem asks why processing is felt.** Easy problems are functions such as attention and report; explaining them all may leave experience unexplained.",
+      "**Syntax is not semantics**, Searle argued: shuffling symbols by rules is not understanding them.",
+      "**Whether a machine could feel pain turns on functionalism**, the view that consciousness comes from what a system does, not what it is made of."
+    ]
   }
 }

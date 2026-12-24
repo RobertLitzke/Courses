@@ -196,5 +196,48 @@
       "title": "Why machines struggle to sew",
       "text": "Knitted cotton stretches, curls and shifts when pulled, unlike the rigid metal or plastic parts that factory robots handle easily. Automated sewing machines have long managed flat, straight operations such as hemming a sleeve, but aligning two curved pieces of fabric into a collar or an armhole still defeats most mechanical grippers."
     }
+  },
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "hours",
+      "options": {
+        "item": "A cotton T-shirt, 2020s",
+        "stages": [
+          {
+            "stage": "Growing cotton",
+            "hours": 0.05,
+            "who": "waged"
+          },
+          {
+            "stage": "Spinning",
+            "hours": 0.02,
+            "who": "overseas"
+          },
+          {
+            "stage": "Knitting",
+            "hours": 0.01,
+            "who": "overseas"
+          },
+          {
+            "stage": "Dyeing, finishing",
+            "hours": 0.03,
+            "who": "overseas"
+          },
+          {
+            "stage": "Cutting, sewing",
+            "hours": 0.15,
+            "who": "overseas"
+          }
+        ]
+      }
+    },
+    "title": "Hours in a T-shirt today",
+    "keep": [
+      "**A T-shirt takes about a quarter of an hour of work**, against roughly a year for 10 m of hand-made chintz.",
+      "**Sewing is the step machines cannot take over**: limp cloth needs a person guiding every seam, so garment making follows cheap labor.",
+      "**Sewers get a tiny share of the price**, often under 1 percent; the factory's costs and profit are around 5 percent.",
+      "**Fast fashion runs on a short cycle**: small first batches, daily sales data and restocks within weeks."
+    ]
   }
 }

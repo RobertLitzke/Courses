@@ -189,5 +189,17 @@
       "title": "Both leagues",
       "text": "Ewbank is the only coach to win championships in both the NFL and the AFL, with the Colts in 1958 and 1959 and with the Jets in 1968. The three NFL teams that moved to the new AFC in 1970 were paid by the other NFL owners to switch, a reported $3 million each, spread over several years."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "namath-check",
+      "variant": "strong"
+    },
+    "title": "The audible",
+    "keep": [
+      "**An audible is a play changed at the line**, after the quarterback reads where the defense has left itself thin.",
+      "**Namath read where the Colts' blitzes and rotating zone left them thin**, and Matt Snell ran behind left tackle Winston Hill."
+    ]
   }
 }

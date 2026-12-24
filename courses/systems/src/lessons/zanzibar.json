@@ -260,5 +260,91 @@
       "title": "Open-source descendants",
       "text": "Authzed released SpiceDB in September 2021; Auth0, by then part of Okta, released OpenFGA in June 2022. SpiceDB calls its consistency token a ZedToken. Both systems let developers define userset rewrite rules in a schema DSL modelled on Zanzibar's namespace configurations."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 230,
+      "label": "Relation tuples: object, relation and user, where a user can be a set of users",
+      "rows": [
+        {
+          "x": 20,
+          "y": 34,
+          "h": 30,
+          "gap": 0,
+          "name": "object#relation@user",
+          "cells": [
+            {
+              "w": 380,
+              "text": "doc:readme#owner@user:alice",
+              "color": "data",
+              "mono": true
+            }
+          ]
+        },
+        {
+          "x": 20,
+          "y": 74,
+          "h": 30,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 380,
+              "text": "doc:readme#viewer@group:eng#member",
+              "color": "data",
+              "mono": true
+            }
+          ]
+        },
+        {
+          "x": 20,
+          "y": 114,
+          "h": 30,
+          "gap": 0,
+          "name": "",
+          "cells": [
+            {
+              "w": 380,
+              "text": "group:eng#member@user:bob",
+              "color": "data",
+              "mono": true
+            }
+          ]
+        },
+        {
+          "x": 20,
+          "y": 174,
+          "h": 30,
+          "gap": 0,
+          "name": "a check, at a snapshot no older than the zookie",
+          "cells": [
+            {
+              "w": 290,
+              "text": "check(doc:readme, viewer, user:bob)",
+              "color": "request",
+              "mono": true
+            },
+            {
+              "w": 10,
+              "fill": "gap"
+            },
+            {
+              "w": 80,
+              "text": "yes",
+              "color": "answer",
+              "fill": "solid"
+            }
+          ]
+        }
+      ]
+    },
+    "title": "Permissions as relation tuples",
+    "keep": [
+      "**A tuple reads object#relation@user**, and the user can be a userset such as group:eng#member; rewrite rules derive implied permissions at check time.",
+      "**The new enemy problem.** A revoked user sees new content when the check reads a snapshot older than the permission change.",
+      "**A zookie carries a Spanner timestamp** from the content change, and the check must use a snapshot at least that recent; checks without one use cheaper cached snapshots.",
+      "**Centralized permissions are a critical dependency** for every product that relies on them, so the service is built for 99.999% availability."
+    ]
   }
 }

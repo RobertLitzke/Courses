@@ -269,5 +269,51 @@
       "title": "How chocolate lost its grit",
       "text": "Until the late nineteenth century, eating chocolate was dry, crumbly and noticeably gritty. In 1879, Swiss chocolatier Rodolphe Lindt invented the *conche*, a shell-shaped granite trough in which heavy rollers worked warm chocolate for hours or days. The long agitation rounded off the sugar and cocoa particles, coated every grain in cocoa butter and drove off harsh, acidic aromas; with fine grinding beforehand to bring the particles under the tongue's threshold, it gave the first chocolate that melted smoothly in the mouth."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "tiles": [
+        {
+          "name": "Fat in droplets",
+          "color": "oil",
+          "lines": [
+            "cashew cream, coconut milk"
+          ],
+          "shape": "drop"
+        },
+        {
+          "name": "Starch",
+          "color": "starch",
+          "lines": [
+            "white beans, oats"
+          ],
+          "shape": "bean"
+        },
+        {
+          "name": "Cell walls",
+          "color": "pectin",
+          "lines": [
+            "roast squash, cauliflower"
+          ],
+          "shape": "leaf"
+        },
+        {
+          "name": "Protein",
+          "color": "protein",
+          "lines": [
+            "thick yogurt, silken tofu"
+          ],
+          "shape": "block"
+        }
+      ]
+    },
+    "title": "Four ways to creamy",
+    "keep": [
+      "**Creaminess is thickness, smoothness and slip**, and dairy fat is only one way to build it.",
+      "**Particles below about 30 micrometers feel smooth**, so a strong blender or a fine sieve is part of the recipe.",
+      "**Cashew cream can boil without splitting**; beans and roasted vegetables give body through starch and broken cell walls.",
+      "**Keep potatoes out of long blending**: ruptured starch cells turn a soup gluey."
+    ]
   }
 }

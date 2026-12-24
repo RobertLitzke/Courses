@@ -13,6 +13,7 @@
 import { el, svg } from 'didactics/dom';
 import { COL, tint, type FigureFactory, type Options } from './kit';
 import { border, CLAY, GLAZE, LOOK, onClay, onGlaze, wrap } from './look';
+import { sheet } from '../../../../models/diagram-art/src/sheet';
 
 export interface ArgumentStep {
   text: string;
@@ -45,8 +46,11 @@ export function argumentProblems(o: Options | undefined): string[] {
 const STEP = 16;
 const LEFT = 48;
 
-/** The map drawn `w` units wide. The type stays one size, so a wide column gets a wider drawing and not longer lines of small print. */
-function map(steps: readonly ArgumentStep[], w: number): HTMLElement {
+/**
+ * The map drawn `w` units wide. The type stays one size, so a wide column gets a wider drawing and not longer lines of small print.
+ * `still` frames it as a lesson's still; false gives the bare sheet, for a field guide plate.
+ */
+export function argumentMap(steps: readonly ArgumentStep[], w: number, still = true): HTMLElement {
   const claim = onClay(COL.claim);
   const against = onClay(COL.objection);
   const attacked = new Set(steps.filter((s) => s.kind === 'objection').map((s) => s.against! - 1));
@@ -66,7 +70,7 @@ function map(steps: readonly ArgumentStep[], w: number): HTMLElement {
     y += h + (kind === 'premise' ? 6 : 8);
     return row;
   });
-  const art = LOOK.still(w, y + 8);
+  const art = still ? LOOK.still(w, y + 8) : sheet(w, y + 8, ...LOOK.paper, LOOK.grain);
   const out: SVGElement[] = [];
   const end = rows.find((r) => r.kind === 'conclusion')!;
   const mid = (r: (typeof rows)[number]) => r.y + r.pad + STEP / 2;
@@ -101,13 +105,13 @@ export const argumentFigure: FigureFactory = Object.assign(
   (_ctx: unknown, _goal?: string, options?: Options) => {
     const { steps } = options as unknown as ArgumentOptions;
     let w = 400;
-    const node = el('div', {}, map(steps, w));
+    const node = el('div', {}, argumentMap(steps, w));
     if (typeof ResizeObserver !== 'undefined') {
       new ResizeObserver(() => {
         const next = node.clientWidth > 560 ? 610 : 400;
         if (!node.clientWidth || next === w) return;
         w = next;
-        node.replaceChildren(map(steps, w));
+        node.replaceChildren(argumentMap(steps, w));
       }).observe(node);
     }
     return { node };

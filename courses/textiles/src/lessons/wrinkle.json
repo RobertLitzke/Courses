@@ -141,5 +141,48 @@
     }
   ],
   "summary": ["**Cellulose holds a fold.** Hydrogen bonds between cotton and linen chains re-form in the bent shape, more so when wet and hot, which an iron uses to set cloth flat.", "**Durable press cross-links cotton.** Resin bonds between the chains pull them back after a fold, at the cost of weaker fibres.", "**Polyester is a glass at room temperature.** Its chains spring back from a fold and move only above about 80 °C, so pleats pressed hot and then cooled stay.", "**Sulphur bonds spring wool back.** Steam loosens wool's hydrogen bonds and lets the sulphur bonds restore the shape."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "rows": [
+        {
+          "name": "Cotton and linen",
+          "sub": [
+            "Hydrogen bonds re-form in the bent shape,",
+            "faster when wet and hot"
+          ],
+          "color": "weft"
+        },
+        {
+          "name": "Durable press cotton",
+          "sub": "Resin cross-links pull the chains back",
+          "color": "weft"
+        },
+        {
+          "name": "Polyester",
+          "sub": [
+            "Glassy below about 80 °C, so it springs back;",
+            "pressed hot and cooled, pleats stay"
+          ],
+          "color": "synthetic"
+        },
+        {
+          "name": "Wool",
+          "sub": [
+            "Sulfur bonds pull it back;",
+            "steam loosens the hydrogen bonds"
+          ],
+          "color": "yarn"
+        }
+      ]
+    },
+    "title": "What holds a crease",
+    "keep": [
+      "**An iron resets cellulose.** Heat and moisture break the hydrogen bonds, the iron presses the fibers flat, and the bonds re-form straight as the cloth cools and dries.",
+      "**Crease recovery angle measures wrinkling**: a strip folded under a weight opens back to 180 degrees if it springs flat, close to 0 if it stays folded.",
+      "**Iron polyester cool.** A hot iron sets any crease it presses in, and above about 250 °C the fiber melts.",
+      "**Hang wool in steam** to let its creases relax."
+    ]
+  }
 }

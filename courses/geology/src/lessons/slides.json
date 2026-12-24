@@ -178,5 +178,39 @@
    "title": "The rain threshold",
    "text": "The USGS threshold for Seattle, worked out by Alan Chleborad from the slides of 1933 to 1997, is a line on a graph of the rain in the last 3 days against the rain in the 15 days before. Above the line, landslides become likely. It works because the 15-day rain says how full the sand already is, and the 3-day rain says how much more is coming."
   }
- }
+ },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 260,
+      "items": [
+        {"k": "poly", "pts": [[0, 50], [150, 50], [190, 90], [230, 150], [0, 150]], "fill": "#e3c27a"},
+        {"k": "poly", "pts": [[0, 150], [230, 150], [270, 200], [330, 240], [420, 250], [420, 260], [0, 260]], "fill": "#8b7a66"},
+        {"k": "poly", "pts": [[0, 42], [150, 42], [150, 50], [0, 50]], "fill": "#8f9aa3"},
+        {"k": "text", "at": [8, 36], "text": "till", "as": "note"},
+        {"k": "line", "pts": [[0, 150], [230, 150]], "w": 1.6},
+        {"k": "poly", "pts": [[0, 124], [205, 128], [230, 150], [0, 150]], "fill": "#3d7ea6", "opacity": 0.35},
+        {"k": "line", "pts": [[0, 124], [205, 128]], "stroke": "water", "w": 1.2, "dash": "4 3"},
+        {"k": "line", "pts": [[30, 70], [30, 116]], "arrow": true, "stroke": "water", "w": 1.2, "head": 5},
+        {"k": "line", "pts": [[70, 70], [70, 116]], "arrow": true, "stroke": "water", "w": 1.2, "head": 5},
+        {"k": "line", "pts": [[110, 70], [110, 116]], "arrow": true, "stroke": "water", "w": 1.2, "head": 5},
+        {"k": "line", "pts": [[150, 70], [150, 116]], "arrow": true, "stroke": "water", "w": 1.2, "head": 5},
+        {"k": "line", "pts": [[190, 70], [190, 116]], "arrow": true, "stroke": "water", "w": 1.2, "head": 5},
+        {"k": "text", "at": [12, 84], "text": "rain soaks through the sand", "color": "water", "as": "note"},
+        {"k": "line", "pts": [[214, 144], [244, 152]], "arrow": true, "stroke": "water", "w": 1.8},
+        {"k": "tag", "at": [230, 148], "to": [280, 120], "name": "springs at the contact", "anchor": "start", "subs": ["slides start here"]},
+        {"k": "text", "at": [12, 112], "text": "Esperance Sand", "as": "name"},
+        {"k": "text", "at": [12, 172], "text": "Lawton Clay: water cannot pass", "color": "cream", "raw": true, "as": "name"},
+        {"k": "path", "d": "M160,58 Q200,90 226,148", "fill": "none", "stroke": "heat", "w": 1.6, "dash": "5 3"}
+      ],
+      "label": "A Seattle bluff in section: rain soaks through Esperance Sand and builds up above the Lawton Clay, seeping out as springs at the contact, where slides begin."
+    },
+    "title": "Sand over clay",
+    "keep": [
+      "**Water stops on clay and builds up in the sand above it.** Its pressure pushes the grains apart, cutting their friction until the slope fails.",
+      "**Slides start along the sand to clay contact**, at one height around a hill because the beds lie flat, often marked by a row of springs and ferns.",
+      "**Slides follow weeks of rain**, when rain comes faster than it drains. The USGS warning compares the last 3 days of rain with the 15 before.",
+      "**Keep water off a bluff.** Do not pour roof water or a pool over it or pile fill at its edge; keep its plants and drain the sand."
+    ]
+  }
 }

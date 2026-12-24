@@ -180,5 +180,18 @@
       "title": "How the plays are called",
       "text": "Walsh's descendants name a pass play by a formation, a protection and a word for the combination of routes, so a call can run to a dozen words, where a Coryell team called routes by number. Many NFL teams now pair West Coast passes with the outside-zone running game that Mike Shanahan brought to Denver after three years as the 49ers' offensive coordinator, under coaches such as his son Kyle and Sean McVay."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "sprint-option",
+      "variant": "catch"
+    },
+    "title": "The progression",
+    "keep": [
+      "**Each read in a progression is matched to a step of the quarterback's drop**, with a back underneath as the last outlet.",
+      "**Short, timed throws can gain yards like runs**, the idea of the West Coast offense.",
+      "**A script of the first fifteen or so plays probes the defense**, in an order that has nothing to do with down and distance."
+    ]
   }
 }

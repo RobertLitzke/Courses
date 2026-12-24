@@ -206,5 +206,33 @@
       "title": "How long did a shirt take?",
       "text": "Figures of about 14 hours by hand and a little over an hour by machine come from comparisons published by sewing machine makers and reformers in the 1860s. They are rough, and the time depended on the shirt and the sewer."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "title": "Sewing a man's shirt, about 1860",
+      "unit": "hours",
+      "rows": [
+        {
+          "name": "By hand",
+          "value": 14,
+          "show": "14 h",
+          "color": "household"
+        },
+        {
+          "name": "On a treadle machine",
+          "value": 1.25,
+          "show": "1.25 h",
+          "color": "household"
+        }
+      ]
+    },
+    "title": "Sewing machines and sizes",
+    "keep": [
+      "**The lockstitch locks two threads**: a needle with its eye near the point carries one through the cloth, and a shuttle or hook below passes the other through its loop.",
+      "**Ready-made clothes need standard sizes**, because cutting many layers at once pays only if they share a pattern.",
+      "**Men's sizes came first, by chest and waist**, from tailors' drafting systems and uniforms; collar and sleeve size shirts.",
+      "**Bust alone does not predict a body.** Women with the same bust differ widely in hip, waist and height; vanity sizing labels garments smaller."
+    ]
   }
 }

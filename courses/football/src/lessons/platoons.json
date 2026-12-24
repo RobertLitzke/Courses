@@ -220,5 +220,18 @@
       "title": "Nickel and dime",
       "text": "By the 1960s a standard pro defense had four defensive backs. A fifth made five, so coaches called him the nickel back, after the five-cent coin, and a sixth back made the package a dime."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "personnel",
+      "group": "11"
+    },
+    "title": "Personnel groups",
+    "keep": [
+      "**A personnel group is named by its running backs and tight ends, in that order.** 11 personnel has one of each, which leaves three wide receivers.",
+      "**Defenses match the group with their own.** A fifth defensive back makes the nickel and a sixth makes the dime.",
+      "**Free substitution made specialists possible.**"
+    ]
   }
 }

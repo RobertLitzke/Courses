@@ -157,5 +157,16 @@
       "title": "The statue",
       "text": "A statue of Foles and Pederson in conversation on the sideline, titled Philly Philly, stands outside Lincoln Financial Field. Foles finished the game with 373 passing yards and three touchdown passes, and caught one."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "philly-special"
+    },
+    "title": "The Philly Special",
+    "keep": [
+      "**A quarterback who does not take the snap under center is an eligible receiver.** One in the shotgun or set as a back may catch a pass.",
+      "**The snap went to Corey Clement, who tossed to Trey Burton on a reverse**, and Burton threw to Nick Foles in the end zone."
+    ]
   }
 }

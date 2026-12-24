@@ -269,5 +269,44 @@
       "title": "Why canning needs 121 °C",
       "text": "That 121 °C (250 °F) threshold at 15 psi is also the benchmark for hospital autoclaves and safe home canning. Spores of *Clostridium botulinum*, the bacterium behind botulism, can survive hours in 100 °C boiling water; in low-acid jars of beans or vegetables they can wake up without oxygen and produce deadly toxin. At 121 °C under pressure, those spores are wiped out within minutes."
     }
+  },
+  "plate": {
+    "draw": "scale",
+    "options": {
+      "from": 80,
+      "to": 130,
+      "step": 10,
+      "unit": "°C",
+      "heat": [
+        20,
+        140
+      ],
+      "bands": [
+        {
+          "from": 115,
+          "to": 121,
+          "label": "pressure cooker",
+          "color": "heat:0.85"
+        }
+      ],
+      "marks": [
+        {
+          "at": 88,
+          "label": "3,600 m up"
+        },
+        {
+          "at": 100,
+          "label": "sea level",
+          "level": 1
+        }
+      ]
+    },
+    "title": "Boiling point and pressure",
+    "keep": [
+      "**A pressure cooker raises water's boiling point** to about 115 to 121 °C (239 to 250 °F).",
+      "**Softening reactions roughly double in speed for every 10 °C**, so hours of simmering beans, grains and stock become minutes.",
+      "**A pressure cooker cannot sear or reduce**: brown before sealing, and reduce with the lid off afterwards.",
+      "**At altitude water boils below 100 °C**, about 1 °C lower per 300 m (1,000 ft), so add time or use pressure."
+    ]
   }
 }

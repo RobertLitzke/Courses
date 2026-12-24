@@ -230,5 +230,23 @@
       "title": "How a diamond tester works",
       "text": "The pen's tip holds a tiny heater beside a temperature sensor and times how fast the tip cools on contact. Diamond carries heat away roughly five times faster than copper and far faster than any other gem, so the tip cools instantly and the pen beeps. Moissanite conducts heat well enough to fool older thermal-only testers, which is why modern dual testers also check electrical conductivity: moissanite conducts electricity slightly, while almost all diamonds, apart from rare blue ones, do not."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "diamond",
+        "cubic-zirconia",
+        "moissanite",
+        "synthetic-ruby"
+      ]
+    },
+    "title": "Synthetics and imitations",
+    "keep": [
+      "**Synthetic, imitation and treated mean different things.** A synthetic is the real mineral grown by people, an imitation is another material made to look alike, and a treated stone is natural but altered.",
+      "**Curved growth lines and round bubbles mark a flame-grown ruby or sapphire**; natural stones show straight bands and mineral needles.",
+      "**Cubic zirconia feels heavy and stays silent on a diamond tester.** Moissanite makes the tester beep but shows doubled back facet edges.",
+      "**A synthetic tests the same as its natural twin**, so only the lens tells them apart."
+    ]
   }
 }

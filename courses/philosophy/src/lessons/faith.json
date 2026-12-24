@@ -339,5 +339,37 @@
       "title": "The \"double truth\" charge",
       "text": "Critics accused Parisian masters such as Siger of Brabant of claiming a proposition (for instance, that the world is eternal) could be true in philosophy and false in theology. Surviving texts suggest Siger usually wrote that he was reporting what *Aristotle's natural reason* concluded while affirming Christian faith as truth, a nuance that failed to stop Bishop Tempier's 1277 condemnation."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "Scripture is true."
+        },
+        {
+          "text": "What a strict proof shows is true."
+        },
+        {
+          "text": "One truth cannot contradict another."
+        },
+        {
+          "text": "So where a proof and the plain sense of a verse disagree, the verse has another meaning.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "Reason's proofs are less certain than they seem.",
+          "kind": "objection",
+          "against": 2
+        }
+      ]
+    },
+    "title": "Truth cannot contradict truth",
+    "keep": [
+      "**We observe events together, never a hidden cause.** Al-Ghazali: we see fire and burning side by side, with God creating the burning each time.",
+      "**Occasionalism makes God the only real cause.** Created things are occasions for God's action, and a miracle is God departing from a habit.",
+      "**Denying natural causes undermines science.** Ibn Rushd replied that if things lack natures of their own, science has nothing stable to study.",
+      "**Truth cannot contradict truth.** Where a strict proof clashes with a literal reading of scripture, read the verse figuratively."
+    ]
   }
 }

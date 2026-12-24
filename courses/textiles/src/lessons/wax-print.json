@@ -127,5 +127,18 @@
     }
   ],
   "summary": ["**Batik is wax-resist dyeing.** Javanese makers drew or stamped wax onto cotton before each dye, and Dutch firms copied it by printing resin by machine.", "**Java rejected the Dutch copies.** The crackle looked like a flaw, and local stamped batik was cheap.", "**The Gold Coast prized the crackle.** By 1900 Dutch wax prints sold well there, and the crackle, different on each piece, became a mark of quality.", "**Market women gave the cloth its meaning.** They chose designs and named them after proverbs and events, so a European copy of an Asian cloth became African fashion."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "waxprint"
+    },
+    "title": "Wax print",
+    "keep": [
+      "**Batik is wax resist**: wax drawn or stamped on cotton keeps the dye out, and is removed and laid again for each color.",
+      "**Wax print is machine batik.** Rollers print a resin resist on both sides of the cloth before it is dyed in indigo.",
+      "**The crackle marks a real resist**: the resin cracks and indigo seeps in as fine veins, different on every piece; cheaper prints only imitate them.",
+      "**West African market women chose and named the designs**, often after proverbs, so a print can carry a message."
+    ]
+  }
 }

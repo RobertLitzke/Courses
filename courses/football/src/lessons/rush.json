@@ -175,5 +175,18 @@
       "title": "Plank's number",
       "text": "Doug Plank, a hard-hitting strong safety, played for Chicago from 1975 to 1982, and Ryan built the front around a safety who played like a linebacker. By 1985 the role belonged to Dave Duerson, who wore 22, but the name stayed."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "hot-route",
+      "variant": "seven"
+    },
+    "title": "The hot receiver",
+    "keep": [
+      "**Against an extra rusher a hot receiver cuts his route short** into the space the blitzer left, a read he and the quarterback share.",
+      "**The 46 puts a defender over the center and both guards**, so none can help, and threatens more rushers than the offense can block.",
+      "**A rusher off the quarterback's blind side made the left tackle a premium position.**"
+    ]
   }
 }

@@ -251,5 +251,23 @@
       "title": "Where amethyst's color comes from",
       "text": "Trace iron atoms occasionally replace silicon inside quartz's lattice. Gamma rays from tiny amounts of naturally radioactive elements in the surrounding rock knock an electron off those iron atoms, creating a state that absorbs yellow-green light and leaves the crystal purple. Heating lets the electrons return, erasing the purple and leaving yellow iron tones; years of direct sunlight can fade some amethyst the same way."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "amethyst",
+        "citrine",
+        "fluorite",
+        "gypsum"
+      ]
+    },
+    "title": "Crystals grown in open space",
+    "keep": [
+      "**Flat crystal faces need open space**: fractures, gas holes or caves; slow growth from gently supersaturated water makes a few large crystals.",
+      "**The angles between faces never change.** However lopsided a crystal grows, its lattice fixes the angles between neighboring faces (Steno's law of constant angles).",
+      "**The slowest-growing faces shape a crystal**, so one mineral can grow as cubes or as octahedra.",
+      "**A geode is lined with chalcedony, then crystals pointing inward.** Most rock-shop citrine is amethyst heated to about 400 to 500 °C."
+    ]
   }
 }

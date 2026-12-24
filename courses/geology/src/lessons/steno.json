@@ -81,5 +81,40 @@
     "tongues": {"kind": "digression", "title": "Tongue stones as medicine", "text": "In Maltese folklore they were the tongues of vipers turned to stone when Saint Paul was shipwrecked on the island. Across Europe, wealthy diners hung them from coral branches in silver mounts or dipped them into wine to detect or neutralise poison, and apothecaries sold them ground into powder well into the eighteenth century."},
     "strata": {"kind": "technical", "title": "Stratum and stratigraphy", "text": "A **stratum** (plural *strata*, from the Latin for a spread-out covering or paving) is a single distinct layer of sedimentary rock. The branch of geology concerned with rock strata and their order in time is **stratigraphy**."},
     "prodromus": {"kind": "digression", "title": "Steno's Prodromus", "text": "The treatise is usually cited as the *Prodromus* (*De solido intra solidum naturaliter contento dissertationis prodromus*), Latin for a preliminary discourse to a longer work. Steno never wrote the full treatise. Having converted from Lutheranism to Catholicism in 1667, he was ordained a priest in 1675, became a missionary bishop in northern Germany, and died in self-imposed poverty in 1686."}
+  },
+  "plate": {
+    "draw": "section",
+    "options": {
+      "h": 250,
+      "items": [
+        {"k": "bed", "top": [[0.0, 40.3], [21.0, 38.6], [42.0, 39.5], [63.0, 41.1], [84.0, 40.5], [105.0, 39.2], [126.0, 39.6], [147.0, 40.7], [168.0, 40.2], [189.0, 39.2], [210.0, 39.9], [231.0, 41.0], [252.0, 40.1], [273.0, 38.7], [294.0, 39.7], [315.0, 41.5], [336.0, 40.7], [357.0, 38.4], [378.0, 38.8], [399.0, 41.4], [420.0, 41.7]], "fill": "b3", "seed": 4, "base": [[0, 95], [420, 95]]},
+        {"k": "bed", "top": [[0, 95], [205.0, 95]], "fill": "b2", "seed": 3, "base": [[0, 140], [220.8, 140]]},
+        {"k": "bed", "top": [[0, 140], [220.8, 140]], "fill": "b1", "seed": 2, "base": [[0, 190], [238.2, 190]]},
+        {"k": "bed", "top": [[0, 190], [238.2, 190]], "fill": "b0", "seed": 1, "base": [[0, 251], [259.6, 251]]},
+        {"k": "bed", "top": [[205.0, 95], [420, 95]], "fill": "b2", "seed": 6, "base": [[231.2, 170], [420, 170]]},
+        {"k": "bed", "top": [[231.2, 170], [420, 170]], "fill": "b1", "seed": 7, "base": [[248.8, 220], [420, 220]]},
+        {"k": "bed", "top": [[248.8, 220], [420, 220]], "fill": "b0", "seed": 8, "base": [[259.6, 251], [420, 251]]},
+        {"k": "line", "pts": [[205.0, 95], [259.6, 251]], "w": 1.6},
+        {"k": "line", "pts": [[0, 95], [420, 95]], "w": 1.6},
+        {"k": "poly", "pts": [[318, 251], [332, 251], [306, 38], [294, 38]], "fill": "glass"},
+        {"k": "text", "at": [40, 74], "text": "D", "as": "title"},
+        {"k": "text", "at": [40, 123], "text": "C", "as": "title"},
+        {"k": "text", "at": [40, 170], "text": "B", "as": "title"},
+        {"k": "text", "at": [40, 225], "text": "A", "as": "title"},
+        {"k": "tag", "at": [224.2, 150], "to": [150, 150], "name": "fault", "anchor": "end", "subs": ["cuts A to C"]},
+        {"k": "tag", "at": [150, 95], "to": [110, 118], "name": "erosion surface", "anchor": "start"},
+        {"k": "tag", "at": [301, 60], "to": [285, 26], "name": "dike: cuts every bed, so youngest", "anchor": "end"},
+        {"k": "line", "pts": [[18, 236], [18, 110]], "arrow": true, "w": 1.3},
+        {"k": "text", "at": [26, 246], "text": "older below", "as": "note"}
+      ],
+      "label": "A cliff of four beds, A at the bottom to D at the top. A fault offsets A to C, an erosion surface planes them off under D, and a dike cuts through everything."
+    },
+    "title": "Reading a cliff in order",
+    "keep": [
+      "**Lower beds are older.** In a stack that has not been overturned, the lowest bed was laid down first (superposition).",
+      "**Sediment settles in nearly flat sheets**, so beds that stand tilted or buckled were deformed after they formed.",
+      "**Whatever cuts a bed is younger than the bed.** Faults, dikes and erosion surfaces came after the rock they cross.",
+      "**Loose sediment becomes rock** as the weight above squeezes out water and groundwater cements the grains with quartz or calcite."
+    ]
   }
 }

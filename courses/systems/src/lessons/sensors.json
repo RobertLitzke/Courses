@@ -323,5 +323,131 @@
       "title": "Warm storage",
       "text": "Facebook's Haystack storage system kept newly uploaded photos in three full replicas (plus geographic backups, totalling 3.6x overhead) to serve high read traffic. Its 2014 f4 paper showed that request rates for photos drop sharply after the first few weeks, and described migrating older photos to Reed-Solomon erasure-coded storage within and across datacentres, reducing the storage footprint from 3.6 bytes per byte of photo to 2.1 bytes."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 200,
+      "label": "Urgent data over cellular in minutes, bulk recordings through depots or shipped drives in hours or days",
+      "rows": [
+        {
+          "x": 14,
+          "y": 30,
+          "h": 34,
+          "gap": 0,
+          "name": "urgent: within minutes",
+          "cells": [
+            {
+              "w": 160,
+              "text": "telemetry, fault logs",
+              "color": "error",
+              "bold": false
+            },
+            {
+              "w": 18,
+              "fill": "gap"
+            },
+            {
+              "w": 90,
+              "text": "cellular",
+              "color": "request",
+              "bold": false
+            },
+            {
+              "w": 18,
+              "fill": "gap"
+            },
+            {
+              "w": 90,
+              "text": "cloud",
+              "color": "data",
+              "bold": false
+            }
+          ]
+        },
+        {
+          "x": 14,
+          "y": 100,
+          "h": 34,
+          "gap": 0,
+          "name": "bulk: hours or days",
+          "cells": [
+            {
+              "w": 160,
+              "text": "triggered segments",
+              "color": "data",
+              "bold": false
+            },
+            {
+              "w": 18,
+              "fill": "gap"
+            },
+            {
+              "w": 90,
+              "text": "depot, drives",
+              "color": "request",
+              "bold": false
+            },
+            {
+              "w": 18,
+              "fill": "gap"
+            },
+            {
+              "w": 90,
+              "text": "cloud",
+              "color": "data",
+              "bold": false
+            }
+          ]
+        }
+      ],
+      "arrows": [
+        {
+          "x1": 176,
+          "y1": 47,
+          "x2": 192,
+          "y2": 47
+        },
+        {
+          "x1": 284,
+          "y1": 47,
+          "x2": 300,
+          "y2": 47
+        },
+        {
+          "x1": 176,
+          "y1": 117,
+          "x2": 192,
+          "y2": 117
+        },
+        {
+          "x1": 284,
+          "y1": 117,
+          "x2": 300,
+          "y2": 117
+        }
+      ],
+      "notes": [
+        {
+          "x": 14,
+          "y": 162,
+          "text": "a ring buffer on the vehicle; only triggered segments are kept",
+          "quiet": true
+        },
+        {
+          "x": 14,
+          "y": 182,
+          "text": "uploads in chunks named by their hash",
+          "quiet": true
+        }
+      ]
+    },
+    "title": "Data from a fleet",
+    "keep": [
+      "**Filter at the source.** A ring buffer and event triggers keep only the segments worth sending, which shrinks every later stage.",
+      "**Send urgent and bulk data separately.** Telemetry and fault logs over cellular in minutes, bulk recordings through depots or shipped drives.",
+      "**A vehicle must reach a safe state on its own** when the link drops.",
+      "**Upload content-addressed chunks.** A dropped link wastes at most one chunk, and a chunk the store already holds is never sent again."
+    ]
   }
 }

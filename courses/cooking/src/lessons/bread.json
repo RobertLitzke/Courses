@@ -250,5 +250,38 @@
       "title": "What a covered pot copies from a bakery",
       "text": "During the first ten minutes in a hot oven, trapped gas expands, water flashes to steam, and yeast puts out one final burst of carbon dioxide before heat kills it around 60 °C. Bakers call this rapid lift \"oven spring\". Commercial deck ovens inject steam so the dough's skin stays moist and stretchy instead of baking into a rigid shell too early, while surface starch gelatinises into a glossy, blistered glaze. At home, a preheated lidded pot traps the loaf's own moisture to do the same job."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "join": "vs",
+      "tiles": [
+        {
+          "name": "Kneaded",
+          "color": "starch",
+          "lines": [
+            "10 minutes of work,",
+            "risen 2 hours"
+          ],
+          "shape": "bowl"
+        },
+        {
+          "name": "No-knead",
+          "color": "starch",
+          "lines": [
+            "stirred 30 seconds,",
+            "rested 12 hours"
+          ],
+          "shape": "bowl"
+        }
+      ]
+    },
+    "title": "Kneading or time",
+    "keep": [
+      "**Gluten forms as soon as flour gets wet**, and a wet dough rested 12 hours or more lines up the network without kneading.",
+      "**A slow, cool rise tastes better**: yeast turns flour sugars into gas and flavor, and the flavor takes hours.",
+      "**Keep cakes, muffins and pastry tender by limiting gluten**: mix minimally, use lower-protein flour, rub in fat.",
+      "**Baking soda fizzes at once with an acid** such as yogurt or buttermilk; double-acting baking powder saves much of its gas for the oven."
+    ]
   }
 }

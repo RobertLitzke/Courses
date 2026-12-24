@@ -256,5 +256,35 @@
       "title": "An iron fish in the soup pot",
       "text": "Iron leached from a pan ends up in the meal, an idea Canadian researcher Christopher Charles put to work in Cambodia in 2008. To help tackle widespread anaemia, he cast a small iron ingot shaped like a local lucky fish to boil in soup or drinking water alongside a squeeze of lemon so the acid would release dietary iron. A 2017 randomised trial among Cambodian women found the fish did not raise their haemoglobin, largely because much of the anaemia there stemmed from inherited blood conditions rather than iron deficiency, yet the leaching chemistry is identical to what makes a long-simmered tomato sauce taste of the pan."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "steps": [
+        {
+          "name": "Wash without soaking",
+          "color": "water"
+        },
+        {
+          "name": "Dry over a low flame",
+          "color": "hot"
+        },
+        {
+          "name": "Wipe with a few drops of oil",
+          "color": "oil"
+        },
+        {
+          "name": "Rust? Scrub it off and re-season",
+          "color": "crunch"
+        }
+      ]
+    },
+    "title": "Caring for cast iron",
+    "keep": [
+      "**Seasoning is oil baked on in thin layers** until it polymerizes into a hard, smooth coat that keeps water off the iron.",
+      "**Wash without soaking, dry over a low flame and wipe with a few drops of oil**; scrub off rust spots and re-season.",
+      "**Keep long acidic simmers out of bare iron and carbon steel**; use enameled cast iron or stainless steel.",
+      "**Cast iron heats slowly and stores a great deal of heat**, so preheat it patiently and lean on it for searing and baking."
+    ]
   }
 }

@@ -269,5 +269,36 @@
       "title": "The Sokal hoax",
       "text": "In 1996 the physicist Alan Sokal submitted a deliberately nonsensical parody paper loaded with trendy jargon to the cultural studies journal *Social Text*, which published it. Sokal revealed the prank immediately afterward. Though his target was sloppy postmodern commentary on physics rather than continental philosophy as a whole, critics cited the episode widely in debates over academic jargon."
     }
+  },
+  "plate": {
+    "draw": "sorts",
+    "options": {
+      "ask": "Two traditions of 20th-century philosophy",
+      "groups": [
+        {
+          "name": "Analytic",
+          "color": "analytic",
+          "items": [
+            "Russell, Carnap",
+            "Small, precise claims tested with examples"
+          ]
+        },
+        {
+          "name": "Continental",
+          "color": "continental",
+          "items": [
+            "Heidegger, Beauvoir",
+            "How an experience feels from the inside"
+          ]
+        }
+      ]
+    },
+    "title": "Analytic and continental",
+    "keep": [
+      "**Analytic philosophy prizes clarity, logic and small steps.**",
+      "**Continental philosophy starts from lived experience and history.**",
+      "**The labels mix a style with a geography**, like sorting cars into front-wheel drive and Japanese.",
+      "**Heidegger: practical action comes before detached observation.** A working hammer is ready-to-hand, and becomes an object to stare at only when it fails."
+    ]
   }
 }

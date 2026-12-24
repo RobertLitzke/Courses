@@ -183,5 +183,23 @@
     "Cubic minerals such as garnet, spinel and fluorite, and glass, do not split light and stay dark at every angle, a quick test for clear gems.",
     "The colours come from one beam lagging behind the other, which depends on the mineral and its thickness, so in a thin section quartz shows greys and mica bright colours."
   ],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "calcite",
+        "quartz",
+        "spinel",
+        "garnet"
+      ]
+    },
+    "title": "Crossed polarizers",
+    "keep": [
+      "**A polarizer passes one direction of vibration**, so two crossed at right angles let almost nothing through.",
+      "**A doubly refracting grain shines between crossed polarizers**, except at four positions a turn where it goes dark (extinction).",
+      "**Cubic minerals and glass stay dark at every angle**: a clear gem that stays dark as it turns, checked in more than one direction, is cubic or glass, such as spinel or garnet.",
+      "**The colors come from one beam lagging the other**, which depends on the mineral and its thickness."
+    ]
+  }
 }

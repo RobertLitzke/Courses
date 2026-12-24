@@ -214,5 +214,18 @@
       "title": "Till and outwash",
       "text": "You can usually separate till from outwash in a road cut. Till is completely unsorted: clay, sand, pebbles and boulders jammed together and compacted so tightly beneath the ice that it stands in steep faces and resists a shovel. Outwash was sorted into sandy and gravelly layers by meltwater and crumbles easily. Groundwater drains freely through outwash but stalls against dense till or lake clay underneath, which is why springs and bluff landslides often break out along that boundary."
     }
+  },
+  "plate": {
+    "draw": "still",
+    "options": {
+      "still": "sources"
+    },
+    "title": "Where Puget Sound cobbles come from",
+    "keep": [
+      "**Most beach cobbles weather out of glacial bluffs.** Waves undercut till and outwash, so a handful samples rocks from across the region.",
+      "**Till is unsorted and outwash is sorted.** Till is a concrete-hard mix of clay, sand and stones laid under the ice; outwash is sand and gravel spread by meltwater.",
+      "**Each rock points to a source**: speckled granitic rocks and gneiss to the north, greenstone and chert to the San Juans, andesite and dacite to the Cascade volcanoes, basalt and graywacke to the Olympics.",
+      "**Sort by texture first**, name each stone as closely as it allows, then work out where it came from."
+    ]
   }
 }

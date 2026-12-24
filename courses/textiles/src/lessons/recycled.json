@@ -124,5 +124,36 @@
     }
   ],
   "summary": ["**Recycled polyester comes mostly from bottles.** Bottles and polyester are the same PET plastic, and about an eighth of polyester is recycled, nearly all from bottles rather than clothes.", "**Bottle polyester saves energy but leaves the loop.** A fleece made from bottles is rarely recycled again, and wearing clothes longer still saves the most.", "**Shredding shortens fibres.** Recycled cotton needs long new fibre blended in to spin well, while chemical recycling rebuilds the molecule as good as new but costs more.", "**Blends and trims block recycling.** Mixed fibres, elastane, dyes and zips need separating, and under 1 percent of clothing material comes from old clothes."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "chain": true,
+      "rows": [
+        {
+          "name": "PET bottles",
+          "sub": "The same polymer as polyester",
+          "color": "#cfe3e6"
+        },
+        {
+          "name": "Sorted, washed, chopped into flakes"
+        },
+        {
+          "name": "Melted and pushed through a spinneret"
+        },
+        {
+          "name": "Polyester fiber",
+          "sub": "Almost the same as new fiber from oil",
+          "color": "synthetic"
+        }
+      ]
+    },
+    "title": "Recycled fiber",
+    "keep": [
+      "**Recycled polyester comes nearly all from bottles**, about an eighth of polyester; under 1 percent of clothing material comes from old clothes.",
+      "**Shredding shortens fibers.** Shredded cotton needs long new fiber blended in to spin, and after a few rounds it is fit only for stuffing or rags.",
+      "**Chemical recycling rebuilds the molecule** as good as new, but costs more.",
+      "**Blends, elastane, dyes and trims block recycling**, which needs one clean fiber; wearing clothes longer saves the most."
+    ]
+  }
 }

@@ -294,5 +294,44 @@
       "title": "Five sauces for a whole kitchen",
       "text": "French chefs systematised sauces long before modern books distilled cooking into ratios. In the early nineteenth century, Marie-Antoine Carême grouped French sauces around four foundations. In *Le Guide culinaire* (1903), Auguste Escoffier refined the structure into the five hot mother sauces still taught today (béchamel, velouté, espagnole, tomato and hollandaise) and showed how hundreds of named sauces branch off them with a single added reduction, herb or garnish."
     }
+  },
+  "plate": {
+    "draw": "steps",
+    "options": {
+      "steps": [
+        {
+          "name": "Fat",
+          "color": "oil"
+        },
+        {
+          "name": "Aromatics",
+          "color": "aroma"
+        },
+        {
+          "name": "Main ingredients",
+          "color": "steel",
+          "note": "each cooked to suit it"
+        },
+        {
+          "name": "Liquid, or none",
+          "color": "water"
+        },
+        {
+          "name": "Seasoning",
+          "color": "salt"
+        },
+        {
+          "name": "A finish",
+          "color": "sour"
+        }
+      ]
+    },
+    "title": "The skeleton of a savory dish",
+    "keep": [
+      "**Most savory dishes share one order**: fat, aromatics, the main ingredients each cooked to suit it, liquid or none, seasoning, a finish.",
+      "**Take the aromatics and the finish from one cuisine** to keep an improvised dish coherent.",
+      "**A few ratios replace most recipes**: 1 percent salt, 3 parts oil to 1 of acid for a vinaigrette, and equal weights of butter and flour for a roux.",
+      "**Taste before serving and change one thing at a time**; reach for acid when a well-salted dish feels heavy."
+    ]
   }
 }

@@ -200,5 +200,23 @@
       "title": "Granite in the stone trade",
       "text": "Quarries and stone dealers use \"granite\" loosely for almost any hard crystalline rock that takes a polish: true granite, granodiorite, gneiss, gabbro and anorthosite (often sold as black or blue granite). Trade \"marble\" similarly covers any polishable calcite rock, including some limestones. Geologists use narrower definitions, so a kitchen worktop sold as granite is often something else."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "sandstone",
+        "granodiorite",
+        "limestone",
+        "marble"
+      ]
+    },
+    "title": "Building stones of a downtown",
+    "keep": [
+      "**Sandstone shows sand grains and bedding** under a lens, often cross-beds; its edges and carvings soften or flake where the cement weathers.",
+      "**Granite and granodiorite show interlocking crystals** and are barely worn after a century, so they make steps, bases and curbs.",
+      "**Marble sparkles with calcite** and dulls in rain, so it stays mostly indoors; limestone is pale, even and fine, sometimes with tiny fossil shells.",
+      "**Terra cotta is glazed clay in molded blocks**, laid in a crisp grid, with orange or buff clay showing at chipped corners."
+    ]
   }
 }

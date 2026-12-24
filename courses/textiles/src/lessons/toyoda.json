@@ -180,5 +180,34 @@
       "title": "How sure is the story?",
       "text": "The blood rumour and the recruitment of samurai daughters are told in histories of the mill and by the Tomioka Silk Mill museum. The mill is now a UNESCO World Heritage Site, listed in 2014."
     }
+  },
+  "plate": {
+    "draw": "bars",
+    "options": {
+      "title": "Looms one weaver can keep running",
+      "unit": "round, illustrative numbers",
+      "max": 30,
+      "rows": [
+        {
+          "name": "Plain power looms",
+          "value": 5,
+          "show": "about 5",
+          "color": "cloth"
+        },
+        {
+          "name": "Automatic looms",
+          "value": 25,
+          "show": "about 25",
+          "color": "japan"
+        }
+      ]
+    },
+    "title": "The automatic loom",
+    "keep": [
+      "**An automatic loom changes its own weft.** On a plain power loom the shuttle runs out every few minutes and the weaver stops to replace it.",
+      "**Toyoda's Type G of 1924 swapped the whole shuttle at full speed**, with devices that stop the loom when anything goes wrong.",
+      "**A loom that stops at a broken thread** spoils no cloth: Toyota's *jidoka*, a machine that stops itself at a fault.",
+      "**Ring spinning spins continuously**, not in the mule's stop and start, so less skilled workers could run it."
+    ]
   }
 }

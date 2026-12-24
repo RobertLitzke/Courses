@@ -323,5 +323,34 @@
       "title": "Sublimis Deus",
       "text": "In 1537 Pope Paul III issued the bull *Sublimis Deus*, declaring indigenous Americans true human beings capable of receiving the faith and forbidding anyone from stripping their liberty or property. Colonists largely ignored it, and a year later, pressured by the Spanish crown, Paul III revoked the companion letter that threatened excommunication for enslavers."
     }
+  },
+  "plate": {
+    "draw": "argument",
+    "options": {
+      "steps": [
+        {
+          "text": "People who cannot govern themselves by reason may rightly be ruled by others."
+        },
+        {
+          "text": "The peoples of the Americas cannot govern themselves by reason."
+        },
+        {
+          "text": "So they may rightly be ruled by the Spanish.",
+          "kind": "conclusion"
+        },
+        {
+          "text": "They had cities, laws, kingdoms and crafts, which only reasoning people make.",
+          "kind": "objection",
+          "against": 2,
+          "who": "Las Casas"
+        }
+      ]
+    },
+    "title": "Natural slavery and its refutation",
+    "keep": [
+      "**Sepúlveda used Aristotle's \"natural slaves\" to justify conquest**, claiming the peoples of the Americas lacked self-governing reason.",
+      "**Las Casas attacked the factual premise.** Cities, laws and crafts showed self-government, and whole peoples cannot be born defective.",
+      "**Both sides appealed to natural law**, a moral law built into human nature and found by reason, so the clash turned on which premise broke."
+    ]
   }
 }

@@ -252,5 +252,132 @@
       "title": "Turning a datacentre back on",
       "text": "When a datacentre jumps from idle to full load, its power draw spikes all at once, which can trip electrical breakers. Its caches also start cold, so every request in the first wave misses the cache and hits the underlying databases (the thundering herd problem from lesson 15). Facebook ramped traffic back up in stages to prevent both problems."
     }
+  },
+  "plate": {
+    "draw": "system",
+    "options": {
+      "h": 214,
+      "label": "Cells: a thin router in front of independent copies of the stack, one of them failed",
+      "parts": [
+        {
+          "id": "u",
+          "kind": "client",
+          "label": "customers",
+          "x": 40,
+          "y": 110
+        },
+        {
+          "id": "r",
+          "kind": "lb",
+          "label": "router",
+          "x": 130,
+          "y": 110
+        },
+        {
+          "id": "a",
+          "kind": "service",
+          "label": "",
+          "x": 250,
+          "y": 46
+        },
+        {
+          "id": "ad",
+          "kind": "db",
+          "label": "",
+          "x": 350,
+          "y": 46
+        },
+        {
+          "id": "b",
+          "kind": "service",
+          "label": "",
+          "x": 250,
+          "y": 110,
+          "down": true
+        },
+        {
+          "id": "bd",
+          "kind": "db",
+          "label": "",
+          "x": 350,
+          "y": 110
+        },
+        {
+          "id": "c",
+          "kind": "service",
+          "label": "",
+          "x": 250,
+          "y": 174
+        },
+        {
+          "id": "cd",
+          "kind": "db",
+          "label": "",
+          "x": 350,
+          "y": 174
+        }
+      ],
+      "links": [
+        {
+          "from": "u",
+          "to": "r"
+        },
+        {
+          "from": "r",
+          "to": "a"
+        },
+        {
+          "from": "r",
+          "to": "b"
+        },
+        {
+          "from": "r",
+          "to": "c"
+        },
+        {
+          "from": "a",
+          "to": "ad"
+        },
+        {
+          "from": "b",
+          "to": "bd"
+        },
+        {
+          "from": "c",
+          "to": "cd"
+        }
+      ],
+      "groups": [
+        {
+          "label": "cell 1",
+          "x": 176,
+          "y": 14,
+          "w": 232,
+          "h": 58
+        },
+        {
+          "label": "cell 2",
+          "x": 176,
+          "y": 78,
+          "w": 232,
+          "h": 58,
+          "color": "error"
+        },
+        {
+          "label": "cell 3",
+          "x": 176,
+          "y": 142,
+          "w": 232,
+          "h": 58
+        }
+      ]
+    },
+    "title": "Cells and blast radius",
+    "keep": [
+      "**Cells limit the blast radius.** Independent copies of the stack each serve some customers behind a thin router, at the cost of pooling less capacity.",
+      "**A statically stable data plane keeps running on its last known configuration** when the control plane fails; three zones that must survive losing one run at 1.5 times peak.",
+      "**Recovery tools must not depend on the system they fix.** Keep an out-of-band management network.",
+      "**Most outages follow planned changes.** Rate-limit admin tools, roll out in stages, keep cells small enough to restart quickly, and practice cold restarts."
+    ]
   }
 }

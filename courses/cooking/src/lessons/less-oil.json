@@ -267,5 +267,36 @@
       "title": "Not a fryer",
       "text": "Despite the name, an air fryer does not fry at all; it is a miniature, high-velocity fan oven. Any piece of food in an oven is wrapped in a thin, stagnant blanket of cooler, humid air that slows down heat transfer; blasting air across it strips that layer away, the same physics as wind chill in reverse. Dutch inventor Fred van der Weij spent years perfecting a compact chamber, strong fan and contoured base that bounces hot air back up through a perforated basket, launching the first Philips Airfryer in 2010."
     }
+  },
+  "plate": {
+    "draw": "tiles",
+    "options": {
+      "join": "vs",
+      "tiles": [
+        {
+          "name": "Tossed in a bowl",
+          "color": "oil",
+          "lines": [
+            "1 tbsp coats 750 g of fries"
+          ],
+          "shape": "bowl"
+        },
+        {
+          "name": "Drizzled on the tray",
+          "color": "oil",
+          "lines": [
+            "pools and misses"
+          ],
+          "shape": "pan"
+        }
+      ]
+    },
+    "title": "A film, not a puddle",
+    "keep": [
+      "**With little oil, a dry surface and fast hot air stand in for deep oil**, which carries heat fast and touches every surface.",
+      "**Toss the oil with the food in a bowl**: one tablespoon coats 750 g of fries evenly, while drizzled on a tray it pools and misses.",
+      "**Preheat a dark tray or basket** so it sears the underside on contact, with the food in a single spaced layer.",
+      "**Toast breadcrumbs in a pan first**, so the oven only has to heat them through."
+    ]
   }
 }

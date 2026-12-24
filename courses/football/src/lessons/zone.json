@@ -180,5 +180,18 @@
       "title": "Thirty years old",
       "text": "McVay was 30 when the Rams hired him in January 2017, the youngest head coach in the modern NFL. He had been Washington's offensive coordinator, and before that its tight ends coach under Mike Shanahan, with Kyle Shanahan as the coordinator."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "wide-zone",
+      "variant": "cutback"
+    },
+    "title": "The wide zone",
+    "keep": [
+      "**In zone blocking the linemen move together and block whoever enters their area**, so the hole forms where the defense lets it.",
+      "**On the wide zone the back runs at an aiming point and makes one cut**, bouncing outside if the edge is reached and cutting back if the defense flows.",
+      "**A bootleg fakes the wide zone handoff exactly**, then the quarterback turns the other way and rolls out."
+    ]
   }
 }

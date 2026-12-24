@@ -270,5 +270,63 @@
       "title": "Gifford's return",
       "text": "Gifford came back in 1962 as a flanker rather than a halfback and played three more seasons, then became a broadcaster, for years one of the voices of Monday Night Football."
     }
+  },
+  "plate": {
+    "draw": "chart",
+    "options": {
+      "events": [
+        {
+          "at": 1926,
+          "label": "Nevers plays 1,714 of 1,740 minutes for Duluth",
+          "color": "offense"
+        },
+        {
+          "at": 1929,
+          "label": "Nevers scores 40 points against the Bears",
+          "color": "offense"
+        },
+        {
+          "at": 1949,
+          "label": "Bednarik drafted first overall",
+          "color": "defense"
+        },
+        {
+          "at": 1950,
+          "label": "NFL adopts free substitution for good",
+          "color": "steel"
+        },
+        {
+          "at": 1960,
+          "label": "Bednarik's 58 minutes in the title game",
+          "color": "defense"
+        },
+        {
+          "at": 1967,
+          "label": "Bednarik enters the Hall of Fame",
+          "color": "defense"
+        }
+      ],
+      "spacing": "time",
+      "key": [
+        {
+          "color": "offense",
+          "label": "Nevers"
+        },
+        {
+          "color": "defense",
+          "label": "Bednarik"
+        },
+        {
+          "color": "steel",
+          "label": "the rules"
+        }
+      ],
+      "chart": "timeline"
+    },
+    "title": "The last iron men",
+    "keep": [
+      "**Before free substitution a player taken out could not return until the next quarter**, so starters played offense, defense and every kick.",
+      "**Free substitution, permanent in the NFL from 1950, split teams into platoons**, one for offense and one for defense."
+    ]
   }
 }

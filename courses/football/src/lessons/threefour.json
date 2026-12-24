@@ -188,5 +188,17 @@
       "title": "Shades and techniques",
       "text": "Coaches describe a lineman's alignment by technique numbers. A nose tackle head-up on the center plays a 0 technique; a 3-4 end over a tackle plays a 4 or 5. In the 1980s some 3-4 teams began shading the nose tackle onto one shoulder of the center, a 1 technique, so he could penetrate more easily."
     }
+  },
+  "plate": {
+    "draw": "play",
+    "options": {
+      "play": "fourth-rusher",
+      "variant": "left"
+    },
+    "title": "The 3-4 and its fourth rusher",
+    "keep": [
+      "**The 3-4 lines up three linemen and four linebackers.** Its nose tackle plays two-gap, holding blockers so the linebackers run free.",
+      "**A 3-4 usually rushes four, and either outside linebacker may be the fourth**, so the running back must read which one is coming."
+    ]
   }
 }

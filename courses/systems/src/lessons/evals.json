@@ -322,5 +322,111 @@
       "title": "Tempe, 18 March 2018",
       "text": "The US National Transportation Safety Board found that the test vehicle's automated driving system first detected the pedestrian 5.6 seconds before impact, and classified her in turn as a vehicle, as another object and as a bicycle, without predicting that her path would cross the vehicle's. The system was not designed to expect pedestrians outside crosswalks. The pedestrian died. The Board found the probable cause to be the safety driver's failure to watch the road, distracted by a phone, with Uber's inadequate safety risk assessment contributing. The Board's report, HAR-19/03, was published in November 2019."
     }
+  },
+  "plate": {
+    "draw": "cells",
+    "options": {
+      "h": 190,
+      "label": "Release gates for a model, from cheap offline sets to a staged rollout, then sign-off",
+      "rows": [
+        {
+          "x": 14,
+          "y": 40,
+          "h": 40,
+          "gap": 0,
+          "name": "cheapest first",
+          "cells": [
+            {
+              "w": 84,
+              "text": "offline sets",
+              "color": "model",
+              "bold": false
+            },
+            {
+              "w": 12,
+              "fill": "gap"
+            },
+            {
+              "w": 56,
+              "text": "replay",
+              "color": "model",
+              "bold": false
+            },
+            {
+              "w": 12,
+              "fill": "gap"
+            },
+            {
+              "w": 96,
+              "text": "shadow mode",
+              "color": "model",
+              "bold": false
+            },
+            {
+              "w": 12,
+              "fill": "gap"
+            },
+            {
+              "w": 104,
+              "text": "staged rollout",
+              "color": "answer",
+              "bold": false
+            }
+          ]
+        }
+      ],
+      "arrows": [
+        {
+          "x1": 98,
+          "y1": 60,
+          "x2": 110,
+          "y2": 60
+        },
+        {
+          "x1": 166,
+          "y1": 60,
+          "x2": 178,
+          "y2": 60
+        },
+        {
+          "x1": 274,
+          "y1": 60,
+          "x2": 286,
+          "y2": 60
+        }
+      ],
+      "notes": [
+        {
+          "x": 14,
+          "y": 112,
+          "text": "each protected slice checked on its own",
+          "quiet": true
+        },
+        {
+          "x": 14,
+          "y": 132,
+          "text": "paired on the same examples; a gain must beat seed noise",
+          "quiet": true
+        },
+        {
+          "x": 14,
+          "y": 152,
+          "text": "held out by place and time, by a stable hash",
+          "quiet": true
+        },
+        {
+          "x": 14,
+          "y": 176,
+          "text": "a named owner signs off from a stored report"
+        }
+      ]
+    },
+    "title": "Gating a model release",
+    "keep": [
+      "**An average hides a regressing slice**, so check each protected slice on its own, oversampled to thousands of examples.",
+      "**Compare models paired on the same examples.** Only disagreements carry information, and a gain counts only beyond the spread from retraining with other seeds.",
+      "**Hold out whole areas and weeks by a stable hash**, since neighboring frames are near-copies, and keep them where training jobs cannot read them.",
+      "**Run cheap offline gates before shadow mode**, then replay, shadow mode and a staged rollout, with a named owner signing off."
+    ]
   }
 }

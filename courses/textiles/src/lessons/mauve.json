@@ -174,5 +174,141 @@
     }
   ],
   "summary": ["**Coal tar became a source of dyes.** Gasworks waste gave aniline, from which Perkin, trying to make quinine in 1856, made mauve, the first mass-produced synthetic dye.", "**Synthetic alizarin ended madder growing.** Made from coal tar from 1869, it was the same molecule as madder's red and wiped out the crop within about a decade.", "**Synthetic indigo shrank India's plantations.** BASF's indigo of 1897 cut India's indigo trade to a small fraction within fifteen years, ending a trade built on coercive planting.", "**Dye chemistry led to drugs.** Staining inspired Ehrlich's Salvarsan, and a red dye, Prontosil, became the first sulfa drug."],
-  "footnotes": {}
+  "footnotes": {},
+  "plate": {
+    "draw": "figure",
+    "options": {
+      "figure": "series",
+      "options": {
+        "from": 1895,
+        "to": 1914,
+        "ticks": [
+          1895,
+          1900,
+          1905,
+          1910,
+          1914
+        ],
+        "panels": [
+          {
+            "title": "India's natural indigo exports",
+            "unit": "thousand tonnes",
+            "max": 10,
+            "lines": [
+              {
+                "name": "natural",
+                "color": "india",
+                "points": [
+                  [
+                    1895,
+                    9.4
+                  ],
+                  [
+                    1897,
+                    7.5
+                  ],
+                  [
+                    1899,
+                    5
+                  ],
+                  [
+                    1901,
+                    4
+                  ],
+                  [
+                    1903,
+                    2.5
+                  ],
+                  [
+                    1905,
+                    1.6
+                  ],
+                  [
+                    1907,
+                    1.7
+                  ],
+                  [
+                    1909,
+                    0.9
+                  ],
+                  [
+                    1911,
+                    0.9
+                  ],
+                  [
+                    1913,
+                    0.55
+                  ],
+                  [
+                    1914,
+                    0.5
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "German synthetic indigo, as 20 percent paste",
+            "unit": "thousand tonnes",
+            "max": 40,
+            "lines": [
+              {
+                "name": "synthetic",
+                "color": "indigo",
+                "points": [
+                  [
+                    1897,
+                    0.6
+                  ],
+                  [
+                    1899,
+                    3
+                  ],
+                  [
+                    1901,
+                    9
+                  ],
+                  [
+                    1903,
+                    14
+                  ],
+                  [
+                    1905,
+                    18
+                  ],
+                  [
+                    1907,
+                    22
+                  ],
+                  [
+                    1909,
+                    26
+                  ],
+                  [
+                    1911,
+                    29
+                  ],
+                  [
+                    1913,
+                    33
+                  ],
+                  [
+                    1914,
+                    30
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "title": "Dyes from coal tar",
+    "keep": [
+      "**Coal tar, waste from making gas, gave benzene and aniline**, from which Perkin made mauve in 1856, the first mass-produced synthetic dye.",
+      "**Synthetic alizarin is madder's red**, the same molecule; made from coal tar from 1869, it ended madder growing within about a decade.",
+      "**BASF's synthetic indigo of 1897** was purer and more consistent than plantation indigo, and India's trade shrank to a small fraction.",
+      "**Dye chemistry led to drugs**: dyes that stain germs inspired Salvarsan, and a red dye, Prontosil, was the first sulfa drug."
+    ]
+  }
 }

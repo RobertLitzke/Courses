@@ -258,5 +258,36 @@
       "title": "A candy bar in a radar lab",
       "text": "In 1945, Raytheon engineer Percy Spencer was testing a radar magnetron when he noticed a peanut-cluster candy bar melting in his pocket. Curious, he held popcorn kernels near the tube (they popped) and then an egg (which famously exploded in a colleague's face). Raytheon filed a patent that October, and its first commercial Radarange in 1947 stood nearly two metres tall, weighed over 340 kg, needed water cooling, and went to restaurants and ships. You can even measure the speed of light with your own oven: remove the turntable, microwave a plate of grated cheese until spots melt, double the roughly 6 cm spacing between spots to get the wavelength, and multiply by the 2.45 GHz printed on the label."
     }
+  },
+  "plate": {
+    "draw": "scale",
+    "options": {
+      "from": 0,
+      "to": 5,
+      "step": 1,
+      "unit": "cm below the surface",
+      "bands": [
+        {
+          "from": 0,
+          "to": 2,
+          "label": "heated by the waves",
+          "color": "hot"
+        },
+        {
+          "from": 2,
+          "to": 5,
+          "label": "warmed by conduction",
+          "color": "heat:0.3",
+          "row": 1
+        }
+      ]
+    },
+    "title": "How deep microwaves reach",
+    "keep": [
+      "**Microwaves heat water mostly in the outer 1 to 2 cm (½ to ¾ in)**; the center warms by slow conduction.",
+      "**Hot and cold spots stay put**, so use the turntable, a ring of food, stirring and standing time.",
+      "**Ice barely absorbs microwaves**: thaw on defrost and stir before switching to full power.",
+      "**Microwaves steam and reheat but cannot brown.** Beware eggs in their shells, superheated water and sharp-edged metal."
+    ]
   }
 }

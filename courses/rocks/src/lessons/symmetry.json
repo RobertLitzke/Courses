@@ -240,5 +240,23 @@
       "title": "A quasicrystal from space",
       "text": "The physicist Paul Steinhardt spent years searching collections for a natural quasicrystal, and the mineralogist Luca Bindi found it in a museum grain; an expedition in 2011 went back to the Koryak stream for more. The grains turned out to come from a meteorite, now called Khatyrka, and the quasicrystal formed, as best anyone can tell, in a collision between bodies in the early solar system."
     }
+  },
+  "plate": {
+    "draw": "stones",
+    "options": {
+      "species": [
+        "fluorite",
+        "garnet",
+        "quartz",
+        "gypsum"
+      ]
+    },
+    "title": "Crystal shapes and systems",
+    "keep": [
+      "**A repeating pattern turns only by a half, third, quarter or sixth of a turn**, so no crystal has five-fold symmetry.",
+      "**Seven crystal systems hold every mineral**, from cubic to triclinic, whatever the shape of one crystal.",
+      "**Shape is a quick first sort.** Cubes and octahedra are cubic minerals such as pyrite, galena and fluorite; twelve-faced balls are garnet; six-sided prisms are quartz, beryl or apatite.",
+      "**Symmetry shows in the angles, not the outline**: a lopsided crystal keeps the angles between its faces."
+    ]
   }
 }
