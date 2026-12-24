@@ -18,10 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.1",
+    "version": "0.2",
     "stage": "beta",
-    "date": "2026-12-01",
-    "note": "First draft of the bridge between Clouds and Astronomy: blue sky, sunsets and the green flash, halos, rainbows and twinkling stars.",
-    "history": []
+    "date": "2026-12-24",
+    "note": "Every diagram redrawn: larger words, a clearer first look, and a few scenes to play with",
+    "history": [
+      {
+        "version": "0.1",
+        "stage": "beta",
+        "date": "2026-12-01",
+        "note": "First draft of the bridge between Clouds and Astronomy: blue sky, sunsets and the green flash, halos, rainbows and twinkling stars."
+      }
+    ]
   }
 }

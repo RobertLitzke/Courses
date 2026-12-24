@@ -18,11 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.3",
+    "version": "0.4",
     "stage": "beta",
-    "date": "2026-11-28",
-    "note": "Shorter lesson summaries: each lesson now ends with its three or four main takeaways, which also make up the field guide.",
+    "date": "2026-12-24",
+    "note": "Every diagram redrawn: larger words, a clearer first look, and a few scenes to play with",
     "history": [
+      {
+        "version": "0.3",
+        "stage": "beta",
+        "date": "2026-11-28",
+        "note": "Shorter lesson summaries: each lesson now ends with its three or four main takeaways, which also make up the field guide."
+      },
       {
         "version": "0.2",
         "stage": "beta",

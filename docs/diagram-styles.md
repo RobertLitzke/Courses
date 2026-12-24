@@ -67,6 +67,13 @@ Botany's look: a hand-colored botanical plate.
 
 Grounds: light #f1f4e3 to #dfe8d0, dark #1d3d2d to #10261d. Kept in [courses/botany/src/figures/look.ts](../courses/botany/src/figures/look.ts).
 
+## Building an oscillator
+
+A bridge has no look of its own. A figure about the circuit takes Circuitry's (drafting vellum, a line that carries a voltage drawn as a ribbon); a figure about the sound takes Synthesizers' (a dark screen, waves as beams of light). The values are copied from those two courses' look.ts. Colors keep this course's meanings in both (kit.ts): amber the capacitor, cyan pin 3, green the filter, violet a control voltage.
+
+
+Grounds: light #eef4e4 to #d6e3cf, dark #100f1a to #241d3d. Kept in [courses/oscillator/src/figures/look.ts](../courses/oscillator/src/figures/look.ts).
+
 ## Circuitry
 
 The Circuitry course's look: a circuit board come alive, and the drafting sheet it was drawn on.
@@ -74,7 +81,7 @@ The Circuitry course's look: a circuit board come alive, and the drafting sheet 
 - DARK is solder-mask green. Boards, real parts and every marquee stand on it.
 - LIGHT is drafting vellum with a green cast. Schematics, scope traces, graphs and anything read for a number.
 - Material: the trace. A line that carries something is a ribbon of color between two darker edges (`trace` in SVG, `copper` on a canvas), and the point being measured is a ringed solder pad (`pad`).
-- Voltage is the ribbon's color, ground blue through plum to orange (`volt`); on the dark ground a higher voltage also glows more. Current is yellow light moving along it, faster for more. Never swap the two.
+- Voltage is the ribbon's color, ground blue through plum to orange (`volt`); on the dark ground a higher voltage also glows more. Current is yellow marks moving along it (circuit/current.ts), twice as fast for twice as much. Never swap the two.
 - Lines: 3 for a wire or a curve, 2 for a symbol's own ink, 1.4 for axes, 0.7 for the grid. Dashes are a guess or a reading.
 - Schematics keep standard symbols, square corners and level wires. Round pads at wires only where three meet. On a board, traces turn at 45 degrees.
 - Resistance is violet, power and heat red, as in COL. Words in a color use `deep(key)` on the light ground.
@@ -82,6 +89,13 @@ The Circuitry course's look: a circuit board come alive, and the drafting sheet 
 - Avoid circuit-board wallpaper, neon, chrome, glow on the light ground, and traces that go nowhere near the subject.
 
 Grounds: light #eef4e4 to #d6e3cf, dark #124b38 to #0a2c22. Kept in [courses/electronics/src/app/figures/look.ts](../courses/electronics/src/app/figures/look.ts).
+
+## Clocks in living things
+
+The look of this bridge's figures. A bridge has none of its own: a figure about wood and what a tree records takes Botany's (its herbarium sheet, `pen` and `wash`), and one about the ice and the ground takes Geology's (its dusk, `dryBrush`). The values are copied from those two courses' look.ts, so a change there is made here too.
+
+
+Grounds: light #f1f4e3 to #dfe8d0, dark #232a45 to #74392e. Kept in [courses/clocks/src/figures/look.ts](../courses/clocks/src/figures/look.ts).
 
 ## Clouds
 
@@ -140,6 +154,13 @@ The look of Fabric & Form. Lines are yarn and fills are cloth.
 
 Grounds: light #eff1ec to #dce1dc, dark #141a44 to #28356f. Kept in [courses/textiles/src/figures/look.ts](../courses/textiles/src/figures/look.ts).
 
+## From rock to soil
+
+The look of this bridge's figures. A bridge has none of its own: a figure about rock and what wind and ice did with it takes Geology's (its limestone ground, `bed`), and one about the soil itself takes Dirt's (its humus ground, `torn`, `grit`). The values are copied from those two courses' look.ts, so a change there is made here too.
+
+
+Grounds: light #faf4e8 to #f1e7d5, dark #40301f to #1e150d. Kept in [courses/rock-soil/src/figures/look.ts](../courses/rock-soil/src/figures/look.ts).
+
 ## Fungi
 
 The look of Fungi: a spore print and the threads that made it.
@@ -185,6 +206,16 @@ The look of Kitchen Theory: a printed cookbook illustration.
 
 Grounds: light #f6f6ea to #e3e6d0, dark #2b3118 to #444c27. Kept in [courses/cooking/src/figures/look.ts](../courses/cooking/src/figures/look.ts).
 
+## Light in the sky
+
+How the bridge's figures look. A bridge has no look of its own: charts and daytime skies are Clouds' gouache, and the night, space and light in the dark are Astronomy's star atlas. The values are copied from those two courses' figures/look.ts; keep them in step.
+
+- Light ground: Clouds' high-altitude blue down to peach, with its inks.
+- Dark ground: Astronomy's deep blue night, with its cream and pale.
+- A sky seen as a sky is painted in soft bands (`sky`), light at the horizon.
+
+Grounds: light #d6e3f8 to #fee3d8, dark #0a1030 to #1b2b5b. Kept in [courses/sky-light/src/figures/look.ts](../courses/sky-light/src/figures/look.ts).
+
 ## Money That Lasts
 
 Money That Lasts: the course's look, banknote and ledger engraving.
@@ -199,6 +230,13 @@ Money That Lasts: the course's look, banknote and ledger engraving.
 - Avoid: coins, bills, dollar signs as decoration, guilloche behind a chart, gold on the light ground, hatching under small words without a paper edge.
 
 Grounds: light #e9f0e0 to #d3e0ca, dark #240a16 to #5b2439. Kept in [courses/finance/src/figures/look.ts](../courses/finance/src/figures/look.ts).
+
+## Old weather in the rocks
+
+The look of this bridge's figures. A bridge has none of its own: a figure about rock, sand, silt or mud takes Geology's (its limestone ground, `bed`), and one about the air takes Clouds' (its dusk, `wind`). The values are copied from those two courses' look.ts, so a change there is made here too.
+
+
+Grounds: light #faf4e8 to #f1e7d5, dark #2c2458 to #87527e. Kept in [courses/old-weather/src/figures/look.ts](../courses/old-weather/src/figures/look.ts).
 
 ## Philosophy
 
@@ -231,6 +269,13 @@ The photography course's look: light through glass, on neutral grounds.
 
 Grounds: light #e6e7e8 to #d2d4d6, dark #3b3c3f to #242528. Kept in [courses/photography/src/app/figures/look.ts](../courses/photography/src/app/figures/look.ts).
 
+## Plants into cloth
+
+A bridge has no look of its own. A figure about the plant takes Botany's (a pressed sheet, a pen line and a wash of color); a figure about the fiber or the dye takes Fabric & Form's (cloth out of a deep indigo vat, lines that are thread, measures in running stitch). The values and the small tools are copied from those two courses' look.ts.
+
+
+Grounds: light #f1f4e3 to #dfe8d0, dark #141a44 to #28356f. Kept in [courses/plants-cloth/src/figures/look.ts](../courses/plants-cloth/src/figures/look.ts).
+
 ## Rivers and the Salish Sea
 
 The look of Rivers and the Salish Sea: a hydrographic chart, tinted by hand.
@@ -261,6 +306,13 @@ The look of Rocks & Minerals: a stone in the hand, and the ground cut open.
 
 Kept in [courses/rocks/src/figures/art.ts](../courses/rocks/src/figures/art.ts).
 
+## Shores that move
+
+The look of this bridge's figures. A bridge has none of its own: a figure about what lives on the shore takes Ecology's (its lichen-gray page, filled hills under a firm line), and one about the coast lifting takes Geology's (its dusk, `dryBrush`). The values are copied from those two courses' look.ts, so a change there is made here too.
+
+
+Grounds: light #f0f3e6 to #dce3cd, dark #232a45 to #74392e. Kept in [courses/shores/src/figures/look.ts](../courses/shores/src/figures/look.ts).
+
 ## Synthesizers
 
 The look of Synthesizers: phosphor and front panel.
@@ -290,6 +342,32 @@ The look of Systems at Scale: a city's machinery at night, and the engineer's dr
 
 Grounds: light #e9f0f5 to #d7e2eb, dark #1b2942 to #2a3b57. Kept in [courses/systems/src/figures/look.ts](../courses/systems/src/figures/look.ts).
 
+## Testing a theory
+
+How the bridge's figures look. A bridge has no look of its own: arguments and charts sit on Philosophy's fired clay, and the sky is Astronomy's star atlas. The values and the clay panel are copied from those two courses' figures/look.ts; keep them in step.
+
+- Light ground: Philosophy's clay. What is given is dark on clay; what follows from it is reversed, clay on a black slab. Square corners.
+- Dark ground: Astronomy's deep blue night, with its cream and pale.
+
+Grounds: light #f2dac9 to #e8c5ae, dark #0a1030 to #1b2b5b. Kept in [courses/testing/src/figures/look.ts](../courses/testing/src/figures/look.ts).
+
+## The rot under the forest
+
+A bridge has no look of its own. A figure about the soil or a store of carbon takes Dirt's (the pale green of a seed packet, torn soil with grains pressed into it); a figure about the rot and its fungi takes Fungi's (plum-brown dark, the fungus as thread with a pale core). The values and the small tools are copied from those two courses' look.ts.
+
+
+Grounds: light #eff2dc to #dae2ba, dark #2c1922 to #452b36. Kept in [courses/forest-floor/src/figures/look.ts](../courses/forest-floor/src/figures/look.ts).
+
+## The sky at 2000 mm
+
+How the bridge's figures look. A bridge has no look of its own: the sky and bodies in space are Astronomy's star atlas, and charts and the camera's own numbers sit on Photography's gray card. The values and the engraved orb are copied from those two courses' figures/look.ts; keep them in step.
+
+- Light ground: Photography's neutral gray card, with its inks.
+- Dark ground: Astronomy's deep blue night, with its cream and pale.
+- What the camera takes in has an amber edge, as in both courses.
+
+Grounds: light #e6e7e8 to #d2d4d6, dark #0a1030 to #1b2b5b. Kept in [courses/big-zoom/src/figures/look.ts](../courses/big-zoom/src/figures/look.ts).
+
 ## Xs and Os
 
 The look of Xs and Os: a grass field at the end of the day, seen from nearly overhead.
@@ -304,7 +382,3 @@ The look of Xs and Os: a grass field at the end of the day, seen from nearly ove
 - Avoid crowds, stadium scenery behind the players, and words over a path.
 
 Kept in [courses/football/src/figures/kit.ts](../courses/football/src/figures/kit.ts).
-
-## Bridges
-
-A bridge has no look of its own: each figure takes the look of the course its subject comes from. (The sky at 2000 mm, Clocks in living things, The rot under the forest, Old weather in the rocks, Building an oscillator, Plants into cloth, From rock to soil, Shores that move, Light in the sky, Testing a theory.)

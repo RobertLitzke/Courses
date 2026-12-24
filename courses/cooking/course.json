@@ -18,11 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.4",
+    "version": "0.5",
     "stage": "beta",
-    "date": "2026-12-13",
-    "note": "Every lesson has been fact-checked and copy-edited, with recipes tightened for the steps that most often go wrong and each cuisine's traditional staples named honestly.",
+    "date": "2026-12-24",
+    "note": "Every diagram redrawn: larger words, a clearer first look, and a few scenes to play with",
     "history": [
+      {
+        "version": "0.4",
+        "stage": "beta",
+        "date": "2026-12-13",
+        "note": "Every lesson has been fact-checked and copy-edited, with recipes tightened for the steps that most often go wrong and each cuisine's traditional staples named honestly."
+      },
       {
         "version": "0.3",
         "stage": "beta",

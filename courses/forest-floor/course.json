@@ -18,10 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.1",
+    "version": "0.2",
     "stage": "beta",
-    "date": "2026-12-01",
-    "note": "First version: four lessons joining Dirt and Fungi, on what the rots leave in soil, the fungi in a compost heap, wood chip mulch and nitrogen, and where humus comes from. Photos come later.",
-    "history": []
+    "date": "2026-12-24",
+    "note": "Every diagram redrawn: larger words, a clearer first look, and a few scenes to play with",
+    "history": [
+      {
+        "version": "0.1",
+        "stage": "beta",
+        "date": "2026-12-01",
+        "note": "First version: four lessons joining Dirt and Fungi, on what the rots leave in soil, the fungi in a compost heap, wood chip mulch and nitrogen, and where humus comes from. Photos come later."
+      }
+    ]
   }
 }

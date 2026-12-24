@@ -18,11 +18,17 @@
     "display": "Georgia, serif"
   },
   "release": {
-    "version": "0.4",
+    "version": "0.5",
     "stage": "beta",
-    "date": "2026-12-20",
-    "note": "Every lesson has been through a copy edit: clearer wording, corrected details and new footnotes.",
+    "date": "2026-12-24",
+    "note": "Every diagram redrawn: larger words, a clearer first look, and a few scenes to play with",
     "history": [
+      {
+        "version": "0.4",
+        "stage": "beta",
+        "date": "2026-12-20",
+        "note": "Every lesson has been through a copy edit: clearer wording, corrected details and new footnotes."
+      },
       {
         "version": "0.3",
         "stage": "beta",

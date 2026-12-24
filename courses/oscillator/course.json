@@ -18,10 +18,17 @@
     "display": "'Space Grotesk', system-ui, sans-serif"
   },
   "release": {
-    "version": "0.1",
+    "version": "0.2",
     "stage": "beta",
-    "date": "2026-12-01",
-    "note": "First draft of all four lessons, with a simulated 555 you can play in every one.",
-    "history": []
+    "date": "2026-12-24",
+    "note": "Every diagram redrawn: larger words, a clearer first look, and a few scenes to play with",
+    "history": [
+      {
+        "version": "0.1",
+        "stage": "beta",
+        "date": "2026-12-01",
+        "note": "First draft of all four lessons, with a simulated 555 you can play in every one."
+      }
+    ]
   }
 }
