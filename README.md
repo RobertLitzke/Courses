@@ -108,6 +108,9 @@ New lesson prose waits for its final Gemini copy edit in each course's
 `OPENROUTER_API_KEY=… npm run review-queue -- --run` edits and writes it all
 in one batch and empties the queues (reports in each course's
 `tools/copyedit-out/`; check their fact notes before committing).
+Teasers and field guide plates go through Gemini by hand:
+`node tools/plate-text.mjs export <folder>`, then `import <file>` for what
+comes back.
 The requests go one lesson at a time with a strict JSON reply schema, at
 medium reasoning effort (`EFFORT=low|medium|high`). For speed, run the
 courses side by side (`node tools/copyedit.mjs <course> --queue --write`

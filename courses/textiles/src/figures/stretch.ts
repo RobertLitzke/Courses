@@ -77,7 +77,7 @@ export const stretchFigure = figure(['compare'], (_ctx, t) => {
     parts.push(a.dot(s, kept, COL.you, 5.4));
     redraw(g, ...parts);
     f.readout.textContent = pull > c.max
-      ? `The woven threads lie straight along the pull, so they take the load directly. The cloth gives about ${c.max}%, and then the threads would break before it stretched further.`
+      ? `The woven threads lie straight along the pull, so they take the load directly. The cloth gives about ${c.max}% and then resists: a cotton fiber breaks when it is only 6 to 10% longer.`
       : kept < 1
         ? `Stretched ${s}%, it springs back to within ${kept.toFixed(1)}% of its length. ${k === 2 ? 'The elastane fibers pull the loops back into shape.' : 'The threads straighten slightly and then recover.'}`
         : `Stretched ${s}%, it keeps ${kept.toFixed(0)}% of extra length. ${k === 2 ? 'The elastane fibers pull the loops almost all the way back.' : `The loops have been pulled out of shape, and ${k === 3 ? 'the damaged elastane no longer pulls them back.' : 'cotton has little elastic recovery to pull them back.'}`}`;
