@@ -75,7 +75,7 @@ describe('the figure', () => {
     const fig = FIGURES.range(context(), 'coast');
     let done = false;
     void fig.done?.then(() => { done = true; });
-    expect(fig.node.textContent).toContain('every one of 123 retirements lasted');
+    expect(fig.node.textContent).toContain('All 123 lasted');
     setSlider(fig.node, 1, 2);
     await Promise.resolve();
     expect(done).toBe(false);

@@ -1,7 +1,7 @@
 // The feeding round a root, and the true sizes the dive is drawn at.
 import { describe, expect, it } from 'vitest';
 import { HAIRS, hairY, inPore, outsideAir, toHair, trackX } from '../src/app/figures/dive-place';
-import { barFor, CELLS, CLOSEST, crowd, drawn, givesBack, lengthOf, run, setGrazers, settle, SIZE, SPEED, STEP, total, valueAt, WIDEST } from '../src/core/rhizosphere';
+import { barFor, CELLS, CLOSEST, crowd, drawn, givesBack, grow, lengthOf, run, setGrazers, settle, SIZE, SPEED, STEP, total, valueAt, WIDEST } from '../src/core/rhizosphere';
 
 const days = (care: { sugar: boolean; grazers: boolean }, n: number) => {
   const p = settle();
@@ -16,6 +16,12 @@ describe('the feeding round a root', () => {
   it('gives back three quarters of the nitrogen in each bacterium eaten', () => {
     // Bacteria hold 1 nitrogen to 5 carbon, a grazer 1 to 10, and half the carbon is burned: 1 - 0.5 * 5 / 10.
     expect(givesBack()).toBeCloseTo(0.75, 6);
+  });
+
+  it('opens where 90 days of feeding end', () => {
+    const p = grow(90);
+    for (const k of ['sugar', 'bacteria', 'grazers', 'nitrogen'] as const) p[k].forEach((v, i) => expect(usual[k][i] / v, `${k} ${i}`).toBeCloseTo(1, 1));
+    expect(usual.taken / p.taken).toBeCloseTo(1, 2);
   });
 
   it('holds steady with everyone there', () => {

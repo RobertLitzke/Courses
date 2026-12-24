@@ -156,7 +156,7 @@
         {
           "type": "interactive_diagram",
           "id": "tail-hall",
-          "caption": "Each machine answers in about 8 ms, or 1 time in 100 in 150 ms or more, as above. Time moves evenly along the log scale: 70 times slowed at 8 ms, about real past 500 ms. Queues and shared causes of delay are left out.",
+          "caption": "Each machine takes about 8 ms, or 1 time in 100, 150 ms or more. Time runs evenly along the log scale, slowed 70 times at 8 ms. Queues and shared delays are left out.",
           "task": "Get half of 1,000 queries home within 50 ms, each waiting for all 2,000 machines",
           "goal": "home",
           "aspect_ratio": 0.92

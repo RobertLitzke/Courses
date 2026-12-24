@@ -28,13 +28,15 @@ const SLATE = paint('#10162a', '#2a3b62', '#6f8fc4');
 const PARTS: readonly (readonly [number, number, number, number, number])[] = [ // x, y, half width, half height, lean
   [19.5, -86, 15.2, 13.4, 0.12], [12, -69, 18.5, 17, 0.3], [11, -47, 24, 26, 0.2], [3, -25, 21, 21, 0.5], [-13, -9, 10.5, 17, 0.62], [-22, 6, 5.5, 14, 0.52],
 ];
+const LEANS = PARTS.map(([x, y, rx, ry, lean]) => ({ x, y, rx, ry, cos: Math.cos(lean), sin: Math.sin(lean), least: Math.min(rx, ry) }));
 /** How far inside the body's edge a point is, about, mm (negative outside). */
 function inside(x: number, y: number, melt = 2.6): number {
   let s = 0;
-  for (const [cx, cy, rx, ry, lean] of PARTS) {
-    const [dx, dy] = [x - cx, y - cy];
-    const [u, v] = [dx * Math.cos(lean) + dy * Math.sin(lean), -dx * Math.sin(lean) + dy * Math.cos(lean)];
-    s += Math.exp((1 - Math.hypot(u / rx, v / ry)) * Math.min(rx, ry) / melt);
+  for (let i = 0; i < LEANS.length; i++) {
+    const p = LEANS[i];
+    const dx = x - p.x, dy = y - p.y;
+    const u = (dx * p.cos + dy * p.sin) / p.rx, v = (dy * p.cos - dx * p.sin) / p.ry;
+    s += Math.exp(((1 - Math.sqrt(u * u + v * v)) * p.least) / melt);
   }
   return Math.log(s) * melt;
 }
@@ -64,12 +66,12 @@ function coat(x: number, y: number, l: number, n: number): Rgb {
   return c;
 }
 
-function body(c: Ctx): void {
+/** The body in four sittings, so that no frame waits long for it. */
+function body(): ((c: Ctx) => void)[] {
   const rng = makeRng(11);
-  c.lineCap = 'round';
   // Underpaint, then feathers from the tail to the head, so each lies over the one behind it.
   const rows: { x: number; y: number }[] = [];
-  for (let y = -104; y < 24; y += 0.75) for (let x = -34; x < 38; x += 0.75) {
+  const under = (from: number, to: number) => (c: Ctx) => { for (let y = from; y < to; y += 0.75) for (let x = -34; x < 38; x += 0.75) {
     const d = inside(x, y);
     if (d < 0.1) continue;
     if (d > 1.4) {
@@ -77,9 +79,9 @@ function body(c: Ctx): void {
       c.fillRect(x - 0.5, y - 0.5, 1.1, 1.1);
     }
     if (rng() < (d < 3 ? 1 : 0.82)) rows.push({ x: x + rng() - 0.5, y: y + rng() - 0.5 });
-  }
-  rows.sort((a, b) => (b.y - b.x * 0.35) - (a.y - a.x * 0.35) + (a.x * 7.13 % 1));
-  for (const { x, y } of rows) {
+  } };
+  const sort = () => rows.sort((a, b) => (b.y - b.x * 0.35) - (a.y - a.x * 0.35) + (a.x * 7.13 % 1));
+  const feathers = (from: number, to: number) => (c: Ctx) => { c.lineCap = 'round'; if (!from) sort(); for (const { x, y } of rows.slice(from * rows.length, to * rows.length)) {
     const { d, l, out } = light(x, y);
     if (d < 0.2) continue;
     const head = 1 - step(-80, -66, y);
@@ -97,7 +99,8 @@ function body(c: Ctx): void {
     c.beginPath(); c.moveTo(x, y);
     c.quadraticCurveTo(x + Math.cos(a) * long * 0.6, y + Math.sin(a) * long * 0.6, x + Math.cos(a + 0.18) * long, y + Math.sin(a + 0.18) * long);
     c.stroke();
-  }
+  } };
+  return [under(-104, -44), under(-44, 24), feathers(0, 0.5), feathers(0.5, 1)];
 }
 
 // ---- Flight feathers, one at a time ------------------------------------------
@@ -290,7 +293,8 @@ function lichen(c: Ctx, x: number, y: number, size: number, seed: number): void 
 /** The branch's drops of water, mm: they hang at its underside. */
 export const DROPS: readonly V2[] = [[-63, 19.5], [44, 6.2], [93, 0.5], [118, 34.5], [-112, 30]];
 
-export function paintBird(c: Ctx): void {
+/** The bird on its branch, in the order it is painted, a sitting at a time. */
+export const birdParts = (): ((c: Ctx) => void)[] => [(c) => {
   tail(c);
   const main: V2[] = [[-190, 28], [-130, 20], [-80, 12], [-30, 7], [15, 5.5], [60, 0], [110, -10], [165, -31], [200, -42]];
   limb(c, [[70, -1], [92, 14], [120, 31], [158, 40]], 5.2, 1.8, 7);
@@ -303,9 +307,9 @@ export function paintBird(c: Ctx): void {
   // The bird's own shadow where it sits.
   c.save(); c.filter = 'blur(3px)'; c.fillStyle = 'rgba(16,10,14,0.5)'; c.beginPath(); c.ellipse(0, 6, 26, 4, -0.06, 0, 7); c.fill(); c.restore();
   feet(c);
-  body(c);
+}, ...body(), (c) => {
   // The wing's shadow on the flank.
   c.save(); c.globalCompositeOperation = 'source-atop'; c.filter = 'blur(7px)'; c.strokeStyle = 'rgba(50,16,12,0.55)'; c.lineWidth = 4; c.beginPath(); c.moveTo(9, -52); c.quadraticCurveTo(4, -34, -14, -12); c.stroke(); c.restore();
   wing(c);
   face(c);
-}
+}];

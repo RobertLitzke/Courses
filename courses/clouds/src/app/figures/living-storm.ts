@@ -91,9 +91,10 @@ export const livingStormFigure = figure(['lives'], (ctx, t) => {
     const part = off < PATCH - FOOT + 400 ? 'all over' : off < FOOT + 1200 ? 'over most of' : 'over part of';
     if (first.died !== null && towers.length === 1) {
       const gone = bodyOf(first, minutes) <= 0;
-      return `Its own rain cooled the air feeding it, and the updraft died after ${Math.round(first.died)} minutes. ${gone ? 'Only the anvil is left, drifting away.' : 'The tower is coming apart, and the rain is easing.'}`;
+      return `Its own rain cooled the air feeding it, and the updraft died after ${Math.round(first.died)} minutes. ${gone ? kmh ? 'Only the anvil is left, drifting away.' : 'Only the anvil is left, and it is thinning.' : 'The tower is coming apart, and the rain is easing.'}`;
     }
     if (towers.length > 1) {
+      if (first.died === null && minutes > 75) return `The rain cools part of the first tower’s foot, and after ${long(minutes)} its updraft still blows, at ${speed(first.w)}. The cold air runs into the wind along the ground and lifts smaller towers beside it.`;
       const dead = towers.filter((x) => x.died !== null).length;
       return `${dead ? `The first tower lasted ${Math.round(first.died!)} minutes. Its` : 'Rain is choking the first tower. Its'} cold air runs into the wind along the ground and lifts new towers beside it: ${towers.length} so far, none of them long-lived.`;
     }

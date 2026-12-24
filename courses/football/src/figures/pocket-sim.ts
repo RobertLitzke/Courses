@@ -107,19 +107,28 @@ export function openNear(frame: Float32Array, t: number): (x: number, y: number)
   };
 }
 
-/** One snap against a coverage, with a throw or without one, to the whistle. */
-export function run(cover: Coverage, thrown?: Throw): Run {
+/** One snap against a coverage, with a throw or without one, to the whistle. With `before`, the same snap with no throw, only what follows the throw is worked out. */
+export function run(cover: Coverage, thrown?: Throw, before?: Run): Run {
   const p = new Float32Array(N * STRIDE);
   DEFS.forEach((q, i) => { [p[i * STRIDE], p[i * STRIDE + 1]] = spot(q); p[i * STRIDE + 4] = onOffense(i) ? 0 : Math.PI; });
   const frames: Float32Array[] = [p.slice()];
   const out: Run = { cover, frames, duration: LONGEST, end: 'whistle', gain: 0 };
+  let first = 1;
+  if (thrown && before && before.cover === cover && !before.thrown) {
+    first = Math.max(1, Math.min(before.frames.length - 1, Math.floor(thrown.t / DT) - 1));
+    for (let k = 1; k < first; k++) frames.push(before.frames[k]);
+    p.set(before.frames[first - 1]);
+  }
   const target = new Float32Array(N * 6); // x, y, top speed, acceleration, and the velocity to arrive with
   let ball: Run['thrown'];
   let holder = QB;
   let tackled = -1;
   const lag = Math.round(REACT / DT);
 
-  const aim = (i: number, x: number, y: number, top: number, accel = ACCEL, vx = 0, vy = 0) => target.set([x, y, top, accel, vx, vy], i * 6);
+  const aim = (i: number, x: number, y: number, top: number, accel = ACCEL, vx = 0, vy = 0) => {
+    const n = i * 6;
+    target[n] = x; target[n + 1] = y; target[n + 2] = top; target[n + 3] = accel; target[n + 4] = vx; target[n + 5] = vy;
+  };
   /** Where a receiver will be shortly, as a defender a moment behind would guess it. */
   const seen = (i: number): [number, number, number, number] => {
     const f = frames[Math.max(0, frames.length - 1 - lag)];
@@ -175,7 +184,7 @@ export function run(cover: Coverage, thrown?: Throw): Run {
     }
   };
 
-  for (let step = 1; step * DT <= LONGEST + 1e-6; step++) {
+  for (let step = first; step * DT <= LONGEST + 1e-6; step++) {
     const t = step * DT;
     if (thrown && !ball && t >= thrown.t) {
       const from: [number, number] = [p[QB * STRIDE], p[QB * STRIDE + 1]];
@@ -244,7 +253,8 @@ export function run(cover: Coverage, thrown?: Throw): Run {
     for (let i = 0; i < N; i++) {
       const k = i * STRIDE;
       const free = onOffense(i) && !LINE.includes(i) && !(holder >= 0 && holder !== QB);
-      const [gx, gy, top, accel, wx, wy] = target.subarray(i * 6, i * 6 + 6);
+      const n = i * 6;
+      const [gx, gy, top, accel, wx, wy] = [target[n], target[n + 1], target[n + 2], target[n + 3], target[n + 4], target[n + 5]];
       const [dx, dy] = [gx - p[k], gy - p[k + 1]];
       const far = Math.hypot(dx, dy) || 1e-6;
       if (!free) {
@@ -273,8 +283,12 @@ export function run(cover: Coverage, thrown?: Throw): Run {
     for (let round = 0; round < 3; round++)
       for (let i = 0; i < N; i++)
         for (let j = i + 1; j < N; j++) {
-          const [a, b] = [i * STRIDE, j * STRIDE];
-          const [dx, dy] = [p[b] - p[a], p[b + 1] - p[a + 1]];
+          // Gone through a quarter of a million times a play, so with no arrays made on the way.
+          const a = i * STRIDE;
+          const b = j * STRIDE;
+          const dx = p[b] - p[a];
+          const dy = p[b + 1] - p[a + 1];
+          if (dx >= ROOM || dx <= -ROOM || dy >= ROOM || dy <= -ROOM) continue;
           const far = Math.hypot(dx, dy) || 0.01;
           if (far >= ROOM) continue;
           const push = Math.min(ROOM - far, 0.07);

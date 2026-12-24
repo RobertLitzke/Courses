@@ -31,16 +31,23 @@ function crowns(): ImageData {
     const [tone, tall] = [rng(), 0.75 + 0.5 * rng()];
     const ragged = rng() * 7;
     for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) {
-      const [dx, dy] = [(x - cx) / r, (y - cy) / r];
-      const d = Math.hypot(dx, dy) * (1 + 0.1 * Math.sin(5 * Math.atan2(dy, dx) + ragged));
-      if (d >= 1) continue;
+      const dx = (x - cx) / r;
+      const dy = (y - cy) / r;
+      const plain = dx * dx + dy * dy;
       const k = wrap(y) * TILE + wrap(x);
+      // Off the crown, or under a taller one, however ragged its edge.
+      if (plain > 1.24 || tall * (1 - plain * 0.729) <= top[k]) continue;
+      const d = Math.sqrt(plain) * (1 + 0.1 * Math.sin(5 * Math.atan2(dy, dx) + ragged));
+      if (d >= 1) continue;
       const h = tall * (1 - d * d * 0.9);
       if (h <= top[k]) continue;
       top[k] = h;
       // Light from the upper left, on a dome.
       const lit = 0.52 - 0.62 * (dx * 0.72 + dy * 0.69) - 0.28 * d * d;
-      out.set([Math.max(0, Math.min(1, lit)) * 255, 20 + tone * 235, 128 - (dx * r * 40) / at, 128 - (dy * r * 40) / at], k * 4);
+      out[k * 4] = lit * 255;
+      out[k * 4 + 1] = 20 + tone * 235;
+      out[k * 4 + 2] = 128 - (dx * r * 40) / at;
+      out[k * 4 + 3] = 128 - (dy * r * 40) / at;
     }
   }
   return new ImageData(out, TILE, TILE);

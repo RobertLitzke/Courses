@@ -49,7 +49,8 @@ export const twoShadowsFigure = figure(['seen'], (ctx, t) => {
 
   const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const glass = shade(CAVE);
-  glass?.picture('rock', rockTile(), { repeat: true });
+  /** Whether the shader has its rock yet. */
+  let ready = !glass;
   /** How finely the cave is worked out while it moves: coarser on a phone that falls behind. Standing still it is always finer. */
   let fine = 0.54;
   let slowly = 0;
@@ -57,7 +58,10 @@ export const twoShadowsFigure = figure(['seen'], (ctx, t) => {
 
   const art: Stage = stage(W, H, (c) => {
     const v = viewAt(way, tug);
-    if (glass) {
+    if (glass && !ready) {
+      c.fillStyle = '#1c0e0a';
+      c.fillRect(0, 0, W, H);
+    } else if (glass) {
       const k = Math.min(2, c.getTransform().a) * (on ? fine : 0.85);
       const live = Math.min(1, left / 1.5);
       const waver = (a: number, b: number) => (Math.sin(clock * a) * 0.6 + Math.sin(clock * b + 1) * 0.4) * live;
@@ -76,6 +80,15 @@ export const twoShadowsFigure = figure(['seen'], (ctx, t) => {
   const box = frame({ drawing: art.node, lines: 5 });
   const names = svg('g');
   sheet.append(names);
+
+  if (glass) {
+    t.waitFor(rockTile(() => new Promise((next) => requestAnimationFrame(() => next()))).then((tile) => {
+      if (ctx.closed.aborted) return;
+      glass.picture('rock', tile, { repeat: true });
+      ready = true;
+      art.paint();
+    }));
+  }
 
   // ---- What it says ----
   const moved = () => {

@@ -59,7 +59,8 @@ export const bokehFigure = figure(['head-wide'], (ctx, t) => {
     c.fillRect(0, 0, W, H);
     const l = view();
     if (scene) {
-      const k = c.getTransform().a;
+      // Coarser while a slider or the focus moves: a phone has seven blurred layers to work out.
+      const k = c.getTransform().a * (quick ? 0.7 : 1);
       const o = { round: l.round, turn: TURN };
       if (through) c.drawImage(through.draw(Math.round(W * k), Math.round(PIC * k), scene.sheets(l), o, quick), 0, 0, W, PIC);
       else paintFlat(c, W, PIC, scene.sheets(l), o);
@@ -102,7 +103,7 @@ export const bokehFigure = figure(['head-wide'], (ctx, t) => {
       pale(openAt.x, MID - 8, 'the lens opening', { color: GLOW.aperture }),
       cream(openAt.x, MID + 13, `${mm(l.open)} mm`, { as: 'title', color: GLOW.aperture }),
       pale(200 + discAt.x, MID - 8, 'a light far behind', { color: GLOW.light }),
-      cream(200 + discAt.x, MID + 13, disc < 0.5 ? 'a point' : `${mm(disc)} mm`, { as: 'title', color: GLOW.light }),
+      cream(200 + discAt.x, MID + 13, disc < 0.5 ? 'a point' : disc * m < 1.5 ? 'nearly a point' : `${mm(disc)} mm`, { as: 'title', color: GLOW.light }),
     );
     ring.setAttribute('transform', `translate(${bx.toFixed(1)} ${by.toFixed(1)})`);
     art.paint();
@@ -112,7 +113,7 @@ export const bokehFigure = figure(['head-wide'], (ctx, t) => {
       ? `The focus is on ${there}, ${distance(l.focusAt, units)} away${birdSharp ? '.' : `, and the bird, at ${distance(l.stand, units)}, is soft. Tap the bird to bring it back.`}${held}`
       : disc >= HEAD_MM
         ? `The bird is sharp, and each light in the pines is a disc wider than its head. The opening is ${mm(l.open)} mm across, and every disc is an image of it.`
-        : `The bird is sharp. Beside it, a light in the far pines is a disc ${mm(disc)} mm wide, nearly the width of the opening. The bird’s head is ${HEAD_MM} mm wide.${held}`;
+        : `The bird is sharp. Beside it, a light in the far pines is a disc ${mm(disc)} mm wide, nearly as wide as the opening. The bird’s head is ${HEAD_MM} mm.${held}`;
     if (t.goal === 'head-wide' && thing.id === 'bird' && pull.k >= 1 && birdSharp && disc >= HEAD_MM) t.done();
   };
 
@@ -157,9 +158,20 @@ export const bokehFigure = figure(['head-wide'], (ctx, t) => {
   art.node.style.touchAction = 'pan-y';
   art.node.style.cursor = 'crosshair';
   let down = false;
-  art.node.addEventListener('pointerdown', (e) => { down = true; art.node.setPointerCapture?.(e.pointerId); touch(e); });
-  art.node.addEventListener('pointermove', (e) => { if (down) touch(e); });
-  for (const end of ['pointerup', 'pointercancel']) art.node.addEventListener(end, () => { down = false; });
+  /** A finger that has not lifted or moved sideways yet: it may be about to scroll the page. */
+  let maybe: PointerEvent | null = null;
+  art.node.addEventListener('pointerdown', (e) => {
+    down = true;
+    art.node.setPointerCapture?.(e.pointerId);
+    if (e.pointerType === 'touch') maybe = e; else touch(e);
+  });
+  art.node.addEventListener('pointermove', (e) => {
+    if (!down || (maybe && Math.abs(e.clientX - maybe.clientX) < Math.max(8, Math.abs(e.clientY - maybe.clientY)))) return;
+    maybe = null;
+    touch(e);
+  });
+  art.node.addEventListener('pointerup', () => { if (maybe) touch(maybe); });
+  for (const end of ['pointerup', 'pointercancel']) art.node.addEventListener(end, () => { down = false; maybe = null; });
   art.node.tabIndex = 0;
   art.node.addEventListener('keydown', (e) => {
     const by = ({ ArrowUp: -1, ArrowRight: -1, ArrowDown: 1, ArrowLeft: 1 } as Record<string, number>)[e.key];

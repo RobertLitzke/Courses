@@ -111,11 +111,13 @@ export const diveFigure = figure(['loop'], (ctx, t) => {
   };
 
   // ---- Time ----
+  /** Either order counts: dive and then take the grazers away, or the other way round. */
+  const check = () => { if (t.goal === 'loop' && reached && gone === 'grazers' && share < 0.5) t.done(); };
   const pass = (span_: number) => {
     run(pore, { sugar: gone !== 'sugar', grazers: gone !== 'grazers' }, span_ * 24);
     share = pore.taken / usual.taken;
     green += (Math.min(1, share) - green) * Math.min(1, span_ / 2.2);
-    if (t.goal === 'loop' && reached && gone === 'grazers' && share < 0.5) t.done();
+    check();
   };
   const shine = () => { const s = Math.min(1, valueAt(pore.sugar, 5) / usual.sugar); return gone === 'sugar' ? s : 0.8 + 0.2 * s; };
   let told = 0;
@@ -136,7 +138,9 @@ export const diveFigure = figure(['loop'], (ctx, t) => {
   let sharpen: ReturnType<typeof setTimeout> | undefined;
   const look = () => {
     settledAt = performance.now();
-    if (viewAt(deep) <= 60) reached = true;
+    // From here a bacterium is a rod of its own on the picture.
+    if (viewAt(deep) <= 200) reached = true;
+    check();
     clearTimeout(sharpen);
     sharpen = setTimeout(() => { if (!ctx.closed.aborted) paint(); }, 170);
     going.wake();

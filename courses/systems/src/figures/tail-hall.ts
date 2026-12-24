@@ -189,7 +189,12 @@ export const FIGS = {
       } else if (many && !q) {
         const slow = sums.times.filter((v) => v >= SLOW).length / many;
         const who = sums.last.reduce((a, b) => a + (b ? 1 : 0), 0);
-        f.readout.textContent = hedge
+        const ill = [...sick].filter((i) => i < n);
+        const them = ill.length === 1 ? 'the machine' : 'the machines';
+        const took = `${pct(slow)} of queries took ${SLOW} ms or more`;
+        f.readout.textContent = ill.length && !hedge ? `${took}. Every query waits for ${them} you made slow, however fast the others are.`
+          : ill.length ? `${took}, for ${pct(sums.copies / sums.asked)} more requests. ${ill.some((i) => sick.has(twin(i))) ? 'You made both holders of one share slow, so a second copy is no help there.' : `A second copy covers for ${them} you made slow, unless the one holding it is slow as well.`}`
+          : hedge
           ? `${pct(slow)} of queries took ${SLOW} ms or more, for ${pct(sums.copies / sums.asked)} more requests.${slow > 0.005 ? ' In those, a machine was slow and the one holding its second copy was slow too, a chance of 1 in 10,000 for each machine.' : ' The second copy overtook nearly every slow answer.'}`
           : `${each} is slow 1 time in 100, yet ${pct(slow)} of queries took ${SLOW} ms or more.${who > 1 ? ` The lamps still lit came last in a query: ${big(who)} different machines.` : ''}`.replace('yet', slow > 0.05 ? 'yet' : 'and');
       } else if (q) {
@@ -283,7 +288,13 @@ export const FIGS = {
       owed = RUN;
       sentAs = [n, hedge, ...sick].join();
       if (before?.key === sentAs) before = null;
-      if (calm) { burst(RUN); finish(); return; }
+      if (calm) {
+        // A hundred at a time, so the page never stops answering; the picture changes once, at the end.
+        const mine = sums;
+        const some = () => { if (sums !== mine || ctx.closed.aborted) return; burst(100); if (owed) setTimeout(some, 0); else finish(); };
+        some();
+        return;
+      }
       say();
       run();
     });
@@ -328,7 +339,7 @@ export const FIGS = {
     });
 
     const asked = logSlider('Machines a query waits for', { value: n, min: 1, max: HALL, scale: 'log', show: (v) => big(tidy(v)), onInput: (v) => { n = tidy(v); reset(); }, color: COL.request });
-    const copies = toggles([`Second copy to another machine after ${HEDGE} ms`], [false], ([on]) => { hedge = on; reset(); });
+    const copies = toggles([`Second copy after ${HEDGE} ms`], [false], ([on]) => { hedge = on; reset(); });
     f.controls.append(el('div.fig-row', {}, send, thousand), asked.node, copies.node);
     ctx.closed.addEventListener('abort', () => { s = null; owed = 0; hall.close(); }, { once: true });
     write();

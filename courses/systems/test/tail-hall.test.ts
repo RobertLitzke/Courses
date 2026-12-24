@@ -75,13 +75,11 @@ describe('the hall: the figure', () => {
     expect(h.node.textContent).toContain('for the whole query');
     setSlider(h.node, 0, 1000);
     click(h.node, 'Send 1,000');
-    await Promise.resolve();
-    expect(h.node.textContent).toContain('100%');
+    await vi.waitFor(() => expect(h.node.textContent).toContain('100%'));
     expect(done).toBe(false);
-    click(h.node, 'Second copy to another machine after 12.5 ms');
+    click(h.node, 'Second copy after 12.5 ms');
     click(h.node, 'Send 1,000');
-    await Promise.resolve();
-    expect(done).toBe(true);
+    await vi.waitFor(() => expect(done).toBe(true));
     vi.unstubAllGlobals();
   });
 });

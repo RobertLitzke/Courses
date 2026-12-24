@@ -39,6 +39,14 @@ describe('the flood on the real land', () => {
     f.run(6 * 3600, 1e7);
     expect(((held(f) - before) * dx * dx) / (6 * 3600 * 1e7)).toBeCloseTo(1, 1);
   }, 30_000);
+  it('runs through all three spillways hours before it reaches Pasco', () => {
+    const f = makeFlood(relief, { step: 5 });
+    f.run(15 * 3600, 1e7);
+    expect(f.through().every((q) => q > 50_000)).toBe(true);
+    expect(f.atPasco()).toBeLessThan(5);
+    f.run(15 * 3600, 1e7);
+    expect(f.atPasco()).toBeGreaterThan(5);
+  }, 30_000);
   it('sends most of it down Grand Coulee once that is cut', () => {
     const f = makeFlood(relief, { step: 5, cut: true });
     f.run(86400, 1e7);

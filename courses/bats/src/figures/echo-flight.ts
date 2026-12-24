@@ -85,8 +85,9 @@ export const echoFlightFigure = figure(['through'], (ctx, t) => {
     }
     if (!f.over) {
       const k = f.touched.length;
-      if (bat !== 'as it is') return `${count} in ${k} of 4 rows. ${bat === 'mouth shut' ? 'With no call there is no echo, and no sign of the wires until one is struck.' : 'The echoes reach the bat and it hears none of them.'}`;
-      return `${count} in ${k} of 4 rows, ${often()}. ${rate < 14 ? 'Each look fades before the next call goes out, and the bat flies on blind.' : rate < 35 ? 'The room flickers: one look has not quite gone when the next arrives.' : 'The next echo is home before the last has faded, and the room holds still.'}`;
+      const where = k ? `${count} in ${k} of 4 rows` : 'The first row is still ahead';
+      if (bat !== 'as it is') return `${where}. ${bat === 'mouth shut' ? 'With no call there is no echo, and no sign of the wires until one is struck.' : 'The echoes reach the bat and it hears none of them.'}`;
+      return `${where}, ${often()}. ${rate < 14 ? 'Each look fades before the next call goes out, and the bat flies on blind.' : rate < 35 ? 'The room flickers: one look has not quite gone when the next arrives.' : 'The next echo is home before the last has faded, and the room holds still.'}`;
     }
     if (bat !== 'as it is') return `${count} in four rows, and the plan shows wires the bat never knew were there. ${bat === 'mouth shut' ? 'Its ears were open and told it nothing, because it made no sound to listen for.' : 'It called all the way down the room and heard nothing come back.'}`;
     if (n) return `${count} in four rows, ${often()}. ${used[1] < 30 ? 'A thin wire answers only from about 2 meters, less than half a second’s flight. Try more calls a second.' : 'A thin wire answers only from about 2 meters, so turn as soon as the row shows.'}`;
@@ -180,6 +181,7 @@ export const echoFlightFigure = figure(['through'], (ctx, t) => {
     back(f.t > 0);
   } });
   done.node.style.gridTemplateColumns = 'auto 1fr'; // its short name leaves room for all three on one line
+  for (const p of done.node.querySelectorAll<HTMLElement>('.fig-pill')) p.style.paddingInline = 'clamp(7px, 2.4vw, 13px)'; // one row on a phone 360 px wide too
   box.controls.append(el('div.fig-row', {}, go), calls.node, done.node);
   label();
   paint();

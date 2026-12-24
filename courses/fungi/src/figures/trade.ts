@@ -19,7 +19,7 @@ import { figure, toggles } from './kit';
 import { INK, LIT_FOOD, LOOK, spores } from './look';
 import { distances, H, LIT_BLUE, paintFine, paintNet, paintThings, ROOTS, STONES, TOP, W } from './trade-art';
 import { bake, lamp } from './trade-shader';
-import { CM, makeNet, type Net } from './trade-sim';
+import { CM, CORD, makeNet, type Net } from './trade-sim';
 
 /** Days to a second of play, and how fast the light moves along a cord. */
 const DAYS = 5;
@@ -37,8 +37,12 @@ export const tradeFigure = figure(['rerouted'], (ctx, t) => {
   let on = false;
   let until = 0;
   let ruler = false;
-  let cut: { day: number; served: number; before: number } | null = null;
+  let cut: { day: number; served: number; before: number; wide: readonly number[] } | null = null;
+  /** Why a tap or a cut did nothing, said for a few seconds of growing. */
   let note: string | null = null;
+  let noted = 0;
+  /** With reduced motion: finish at once the growing that is being worked out in the background. */
+  let hurry: (() => void) | null = null;
   const calm = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let soils = 0;
@@ -137,10 +141,11 @@ export const tradeFigure = figure(['rerouted'], (ctx, t) => {
     const [all, lost] = [net.crumbs.length, net.crumbs.filter((c) => c.found !== null && !c.served).length];
     const cords = net.cords();
     if (note) return note;
-    if (cut) {
-      const days = Math.floor(net.day - cut.day);
+    const days = cut ? Math.floor(net.day - cut.day) : 0;
+    if (cut && (days <= 30 || lost)) {
       if (lost && days > 3) return `The cut has left ${lost === 1 ? 'a crumb' : `${lost} crumbs`} with no way to the root, so the cord there thins. The slit closes in about ${Math.max(1, Math.ceil(26 - days))} days, and threads can grow across it.`;
       if (days < 5) return 'The cord is cut. What it carried now goes by the fine threads on either side, and each of them widens as it takes a share.';
+      if (!net.wide.some((w, i) => net.alive[i] && w > CORD && !(cut!.wide[i] > CORD))) return `${days} days after the cut, the trade goes by the cords that are left, and they widen with what they gained.`;
       return `${days} days after the cut, a fine thread beside it has swelled into a cord. Nothing chose it: it offered a slightly shorter way, so it carried a little more, and what carries more grows.`;
     }
     if (!all) return 'No crumbs. The threads fan out and find nothing to trade. Tap the soil to put down a crumb of rotting leaf.';
@@ -177,9 +182,20 @@ export const tradeFigure = figure(['rerouted'], (ctx, t) => {
     until = net.day + days;
     if (calm()) {
       // No motion wanted: go straight to where it comes to rest, or to a fortnight after a cut.
-      for (let d = 0; d < (cut ? 14 : days) && !(d > 20 && net.settled); d += 2) net.step(2);
-      far = distances(net);
-      check(); paint(); show();
+      // Worked out a little at a time, so the page never stalls.
+      hurry?.();
+      const to = cut ? 14 : days;
+      let d = 0;
+      const more = () => d < to && !(d > 20 && net.settled);
+      const end = () => { hurry = null; far = distances(net); check(); paint(); show(); };
+      const rest = (hurry = () => { for (; more(); d += 0.5) net.step(0.5); end(); });
+      const part = () => {
+        if (hurry !== rest || ctx.closed.aborted) return;
+        const from = performance.now();
+        for (; more() && performance.now() - from < 10; d += 0.5) net.step(0.5);
+        if (more()) setTimeout(part, 0); else end();
+      };
+      setTimeout(part, 0);
       return;
     }
     if (on || ctx.closed.aborted) return;
@@ -196,6 +212,7 @@ export const tradeFigure = figure(['rerouted'], (ctx, t) => {
         run += dt * LIGHT;
         if (net.day !== seen) { seen = net.day; far = distances(net); }
         art.paint();
+        if (note && net.day - noted > 18) note = null;
         if (now - told > 200) { told = now; write(); check(); }
         if (net.settled && net.day > until - 40) until = Math.min(until, net.day + 12);
         if (net.day >= until) { on = false; show(); write(); return; }
@@ -204,11 +221,13 @@ export const tradeFigure = figure(['rerouted'], (ctx, t) => {
     };
     requestAnimationFrame(step);
   };
-  go.addEventListener('click', () => { if (on) { on = false; show(); } else wake(); });
-  again.addEventListener('click', () => { on = false; fresh(); paint(); show(); });
+  go.addEventListener('click', () => { if (on) { on = false; show(); } else { note = null; wake(); } });
+  again.addEventListener('click', () => { on = false; hurry = null; fresh(); paint(); show(); });
 
   // ---- By hand: a tap puts down a crumb or takes one up, a drag cuts ----
   const tap = (x: number, y: number) => {
+    hurry?.();
+    noted = net.day;
     const i = net.crumbs.findIndex((c) => Math.hypot(c.x - x, c.y - y) < 18);
     note = null;
     if (i >= 0) net.take(i);
@@ -219,7 +238,9 @@ export const tradeFigure = figure(['rerouted'], (ctx, t) => {
     if (!note) wake();
   };
   const slit = (pts: readonly (readonly [number, number])[]) => {
-    const was = { day: net.day, served: served(), before: net.cords() };
+    hurry?.();
+    noted = net.day;
+    const was = { day: net.day, served: served(), before: net.cords(), wide: net.wide.slice() };
     let lost = 0;
     for (let i = 1; i < pts.length; i++) lost = Math.max(lost, net.cut(...pts[i - 1], ...pts[i]));
     note = lost ? null : 'That cut only fine threads, which carry next to nothing. Cut across a bright cord.';
@@ -267,7 +288,8 @@ export const tradeFigure = figure(['rerouted'], (ctx, t) => {
   });
 
   art.svg.append(g, marks, pad);
-  const lines = toggles(['Shortest lines'], [false], (v) => { ruler = v[0]; write(); });
+  const lines = toggles(['Shortest lines'], [false], (v) => { hurry?.(); ruler = v[0]; write(); });
+  for (const b of lines.node.querySelectorAll('button')) b.style.minHeight = '40px';
   f.controls.append(el('div.fig-row', {}, go, again, lines.node));
   ctx.closed.addEventListener('abort', () => { on = false; light?.close(); }, { once: true });
   show();

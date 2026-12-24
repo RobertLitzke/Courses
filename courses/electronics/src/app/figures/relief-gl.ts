@@ -188,8 +188,15 @@ export function plainly(c: Ctx, w: number, h: number, quads: Quads): void {
     const k = q * 4 * SIZE;
     const kind = d[k + 9];
     if (kind === KIND.spill || kind === KIND.mark && d[k + 6] < 0.3) continue;
+    if (kind === KIND.mark) {
+      // The head alone, a dot: four fifths of the way along the quad.
+      const at = (j: number) => ((d[k + j] + d[k + 2 * SIZE + j]) * 0.2 + (d[k + SIZE + j] + d[k + 3 * SIZE + j]) * 0.8) / 2;
+      c.fillStyle = '#ffe9a6';
+      c.beginPath(); c.arc(at(0) * w, at(1) * h, 2.2, 0, 7); c.fill();
+      continue;
+    }
     const own = `rgba(${[3, 4, 5].map((j) => Math.round(Math.min(1, d[k + j]) * 255)).join(',')},${d[k + 6].toFixed(2)})`;
-    c.fillStyle = kind === KIND.board ? mix('#124b38', '#0a2c22', 0.4) : kind === KIND.wall ? volt((d[k + 8] + d[k + 2 * SIZE + 8]) / 2, 9, true).replace(/[\d.]+\)$/, '0.4)') : kind === KIND.fall ? fade('#ffdf72', 0.6) : own;
+    c.fillStyle = kind === KIND.board ? mix('#124b38', '#0a2c22', 0.4) : kind === KIND.wall ? volt((d[k + 8] + d[k + 2 * SIZE + 8]) / 2, 9, true).replace(/[\d.]+\)$/, '0.4)') : kind === KIND.fall ? fade('#ffdf72', Math.min(0.5, 0.35 * d[k + 10])) : own;
     c.beginPath();
     for (const j of [0, 1, 3, 2]) c.lineTo(d[k + j * SIZE] * w, d[k + j * SIZE + 1] * h);
     c.fill();

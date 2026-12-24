@@ -81,6 +81,7 @@ export const pipesFigure = figure(['spread'], (ctx, t) => {
     const where = `At ${Math.round(height)} m the water is ${pulls(p)} below zero`;
     if (!now.empty) {
       if (p > 2.2) return `${where}, and still no column breaks by itself. Clean water holds together against far more than this. A break needs a bubble to start from. Tap a pipe to let one in.`;
+      if (height < 8.5) return `${where}. A pump could still lift water this high. Drag the marker up the tree.`;
       if (height < 11) return `${where}. A pump at the top of a pipe this tall would be close to its limit, one atmosphere. Drag the marker up the tree.`;
       return `${where}, ${Math.round(p / PUMP)} times the pull of a perfect pump. Every pipe holds one unbroken column. Tap a pipe to let air in.`;
     }
@@ -101,8 +102,8 @@ export const pipesFigure = figure(['spread'], (ctx, t) => {
       ...[0, 50, 100].map((m) => words(6, yAt(m) + 4, m ? `${m} m` : '0', { as: 'note' })),
       svg('path', { d: `M6,${yAt(10).toFixed(1)} H${PANEL - 6}`, stroke: '#ffd98a', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }),
       words(6, yAt(10) - 5, 'pump', { as: 'note', color: '#ffd98a' }),
-      ...(dead() ? [words(PANEL + 14, 21, 'no water', { as: 'title' })] : [words(PANEL + 13, 34, `−${p.toFixed(1)}`, { as: 'figure', color: '#f3fbff' }), words(PANEL + 84, 21, 'MPa in the water', { as: 'note' })]),
-      words(PANEL + (dead() ? 14 : 84), 36, `${Math.round(height)} m up`, { as: 'note' }),
+      ...(dead() ? [words(PANEL + 14, 21, 'no water', { as: 'title' })] : [words(PANEL + 13, 34, `−${p.toFixed(1)}`, { as: 'figure', color: '#f3fbff' }), words(PANEL + 87, 21, 'MPa in the water', { as: 'note' })]),
+      words(PANEL + (dead() ? 14 : 87), 36, `${Math.round(height)} m up`, { as: 'note' }),
       span(W - 14 - bar * unit, H - 14, W - 14, H - 14), words(W - 14, H - 21, `${bar / 1000} mm`, { as: 'note', anchor: 'end' }),
     ];
     if (!now.empty) parts.push(words(PANEL + 14, H - 14, across > 1300 ? 'every blue dot is a pipe' : 'tap a pipe', { color: DROP }));
@@ -233,7 +234,7 @@ export const pipesFigure = figure(['spread'], (ctx, t) => {
     if (d) { e.preventDefault(); climb(height + d); }
   });
   // Fresh wood, once there is something to clear.
-  const again = svg('g', { tabindex: '0', role: 'button', 'aria-label': 'Fresh wood', transform: `translate(${W - 98},10)` },
+  const again = svg('g', { tabindex: '0', role: 'button', 'aria-label': 'Fresh wood', transform: `translate(${W - 95},10)` },
     svg('rect', { x: -6, y: -10, width: 104, height: 48, fill: 'transparent' }),
     svg('rect', { width: 90, height: 27, rx: 13.5, fill: '#f3f6dc', stroke: '#10261d', 'stroke-width': 1.5 }),
     words(45, 18, 'Fresh wood', { anchor: 'middle', color: '#1c3324', edge: 'none' }));

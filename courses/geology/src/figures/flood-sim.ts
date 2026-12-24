@@ -22,9 +22,17 @@ export const ICE: readonly (readonly [number, number])[] = [
   [-120.6, 48.3], [-120.6, 47.86], [-120.1, 47.72], [-119.75, 47.62], [-119.42, 47.66], [-119.22, 47.8], [-119.06, 47.99], [-118.6, 48.06], [-118.2, 48.0], [-117.9, 48.02], [-117.0, 48.04], [-117.0, 48.3],
 ];
 
+/** The ice's edge in the cells of a relief, worked out once for each: the land asks for the ice at every point. */
+const edges = new WeakMap<Relief, [number, number][]>();
+const edge = (r: Relief) => {
+  let e = edges.get(r);
+  if (!e) edges.set(r, (e = ICE.map(([lon, lat]) => toCell(r, lon, lat) as [number, number])));
+  return e;
+};
+
 /** The top of the ice at a relief cell, meters, rising from its edge; null off the ice. */
 export function iceTop(r: Relief, col: number, row: number): number | null {
-  const poly = ICE.map(([lon, lat]) => toCell(r, lon, lat));
+  const poly = edge(r);
   if (!inside(col, row, poly)) return null;
   let near = Infinity;
   poly.forEach(([x1, y1], k) => {
@@ -63,6 +71,8 @@ export interface Flood {
   run: (seconds: number, flow: number, budget?: number) => void;
   /** Water through each of WAYS, cubic meters a second. */
   through: () => number[];
+  /** The deepest water near Pasco, meters. */
+  atPasco: () => number;
   /** Back to the lake behind the ice, with no flood yet. */
   reset: () => void;
 }
@@ -77,7 +87,7 @@ export function makeFlood(r: Relief, o: { step?: number; cut?: boolean } = {}): 
   const dx = cellSize(r) * step;
   const ground = new Float32Array(w * h);
   const ice = new Uint8Array(w * h);
-  const icePoly = ICE.map(([lon, lat]) => toCell(r, lon, lat));
+  const icePoly = edge(r);
   const couleePoly = COULEE.map(([lon, lat]) => toCell(r, lon, lat));
   const block: number[] = [];
   for (let y = 0; y < h; y++)
@@ -227,6 +237,12 @@ export function makeFlood(r: Relief, o: { step?: number; cut?: boolean } = {}): 
         for (let x = x0; x <= x1; x++) sum += Math.max(0, qy[y0 * w + x]) * dx;
         return sum;
       });
+    },
+    atPasco() {
+      const [cx, cy] = cell(-119.1, 46.24);
+      let most = 0;
+      for (let y = cy - 2; y <= cy + 2; y++) for (let x = cx - 2; x <= cx + 2; x++) most = Math.max(most, depth[y * w + x]);
+      return most;
     },
     reset() {
       depth.fill(0);

@@ -5,7 +5,7 @@
 // sets the pitches at which its air resonates, and one unchanging buzz comes
 // out as "ee", "ah" or "oo".
 // The peaks are worked out from the drawn widths (tract.ts, tract-sound.ts),
-// and the sound goes through filters set to those same peaks. No guess.
+// and each harmonic sounds as loud as that tube passes it. No guess.
 // Goal 'three-vowels': say ee, ah and oo. It opens on an even tube, "uh".
 
 import { svg } from 'didactics/dom';
@@ -33,21 +33,25 @@ const yOf = (gain: number) => BASE - (BASE - TOP) * Math.max(0, Math.min(1.12, (
 /** How many times slower than life the pressure is shown, and how far a peak pair may be from a vowel and still say it. */
 const SLOW = 440;
 const NEAR = 0.24;
+/** Harmonics in the sound, and the pitch above which they are left out (the waves are no longer flat across the mouth there). */
+const VOICES = 56;
+const TOP_HZ = 5000;
 const WANTED = ['ee', 'ah', 'oo'] as const;
 
 const ARROWS = [0, 1, 2, 3].map((k) => { const [x, y] = [[1, 0], [0, 1], [-1, 0], [0, -1]][k]; return `M${x * 16 - y * 3.5},${y * 16 - x * 3.5}L${x * 19.5},${y * 19.5}L${x * 16 + y * 3.5},${y * 16 + x * 3.5}`; }).join('');
 
 /** What the tongue and lips are doing, and what that does, in words. */
-export function say(p: Pose, t: Tract, f: readonly Peak[], word: { name: string }, pitch: number): string {
+export function say(p: Pose, t: Tract, f: readonly Peak[], word: { name: string; off: number }, pitch: number): string {
   const { area } = t.tube;
   let tight = 6;
   for (let i = 6; i < 34; i++) if (area[i] < area[tight]) tight = i;
   const lips = area[area.length - 1];
-  const where = area[tight] > 1.9 ? (p.open > 1.6 ? 'The mouth is wide open, with no narrow place behind it' : 'The tube is nearly one width all the way')
+  const even = Math.max(...area.slice(6, 34)) < 3 * area[tight];
+  const where = area[tight] > 1.9 ? (p.open > 1.6 ? 'The mouth is wide open, with no narrow place behind it' : even ? 'The tube is nearly one width all the way' : 'The tongue lies low, so the throat and mouth make one wide space')
     : tight < 15 ? 'The tongue is back in the throat: narrow behind, wide in front'
     : tight < 25 ? 'The tongue is up at the soft palate, with a space on each side of it'
     : 'The tongue is up at the front: wide behind, narrow in front';
-  return `${where}${lips < 1 ? ', and the lips nearly shut' : ''}. The lowest peaks move to ${hz(f[0].f)} and ${hz(f[1].f)}, and the same ${Math.round(pitch)} Hz buzz says “${word.name}”.`;
+  return `${where}${lips < 1 ? ', and the lips nearly shut' : ''}. The lowest peaks move to ${hz(f[0].f)} and ${hz(f[1].f)}, and the same ${Math.round(pitch)} Hz buzz ${word.off < NEAR ? 'says' : 'is nearest to'} “${word.name}”.`;
 }
 
 export const mouthFigure = figure(['three-vowels'], (ctx, t) => {
@@ -111,37 +115,42 @@ export const mouthFigure = figure(['three-vowels'], (ctx, t) => {
     c.strokeStyle = fade(TONE.pale, 0.7); c.lineWidth = 1; c.stroke();
   }
 
-  // ---- The sound: a saw through one ringing low-pass for each peak, in a row, which is how a tube with no side branch filters ----
+  // ---- The sound: the harmonics of a saw, one sine each, as loud as the drawn tube passes it. (A row of filters set to the peaks loses
+  // 10 to 30 dB above the second one, since a real tube has more resonances above those, and the picture would not be what is heard.) ----
   const sound = sounder(ctx, (ac, out) => {
-    const osc = ac.createOscillator();
-    osc.type = 'sawtooth';
-    osc.frequency.value = pitch;
     const sway = ac.createOscillator();
     const depth = ac.createGain();
     sway.frequency.value = 5.2;
     depth.gain.value = 0;
     depth.gain.setTargetAtTime(9, ac.currentTime + 0.5, 0.4); // cents: enough to sound sung, not enough to hear as another note
-    sway.connect(depth).connect(osc.detune);
-    const row = found.map(() => { const b = ac.createBiquadFilter(); b.type = 'lowpass'; return b; });
     const level = ac.createGain();
     level.gain.value = 0;
+    const row = Array.from({ length: VOICES }, (_, i) => {
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.frequency.value = pitch * (i + 1);
+      gain.gain.value = 0;
+      sway.connect(depth).connect(osc.detune);
+      osc.connect(gain).connect(level);
+      return { osc, gain };
+    });
     const set = () => {
       const now = ac.currentTime;
-      row.forEach((b, i) => {
-        const p = found[Math.min(i, found.length - 1)];
-        b.frequency.setTargetAtTime(p.f, now, 0.02);
-        b.Q.setTargetAtTime(20 * Math.log10(p.f / Math.max(50, p.width)), now, 0.02);
+      const loud = row.map((_, i) => { const hz = pitch * (i + 1); return hz > TOP_HZ ? 0 : passes(way.tube, hz) / (i + 1); });
+      row.forEach(({ osc, gain }, i) => {
+        gain.gain.setTargetAtTime(loud[i], now, 0.025);
+        osc.frequency.setTargetAtTime(pitch * (i + 1), now, 0.03);
       });
-      osc.frequency.setTargetAtTime(pitch, now, 0.03);
       // Vowels are evened out for loudness, most of the way.
-      const power = Math.sqrt(lines.reduce((s, l) => s + (l.gain / l.n) ** 2, 0));
-      level.gain.setTargetAtTime(0.85 / Math.max(0.6, power) ** 0.85, now, 0.03);
+      const power = Math.sqrt(loud.reduce((s, l) => s + l * l, 0));
+      level.gain.setTargetAtTime(0.7 / Math.max(0.6, power) ** 0.85, now, 0.03);
     };
     set();
-    row.reduce<AudioNode>((from, b) => from.connect(b), osc).connect(level).connect(out);
-    osc.start();
-    sway.start();
-    return { update: set, stop: () => { osc.stop(); sway.stop(); } };
+    level.connect(out);
+    const all = [sway, ...row.map((r) => r.osc)];
+    const at = ac.currentTime + 0.01;
+    for (const o of all) o.start(at);
+    return { update: set, stop: () => { for (const o of all) o.stop(); level.disconnect(); } };
   }, 'Sing');
 
   const flow = stir(art.node, ctx, (dt) => {

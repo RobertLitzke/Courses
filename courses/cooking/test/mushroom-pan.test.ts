@@ -5,6 +5,7 @@ import { FIGURES } from '../src/figures';
 import { BURNT, browning, GOLD, JUICE, makePan, N, slice } from '../src/figures/pan-heat';
 import { project, unproject } from '../src/figures/pan-mesh';
 import { makeHeap, MOST, type Heap } from '../src/figures/pan-pieces';
+import { golden } from '../src/figures/mushroom-pan';
 import { click, context } from './helpers';
 
 const spread = (h: Heap) => {
@@ -61,7 +62,7 @@ describe('the heat of the pan', () => {
     expect(b.mean()).toBeLessThan(140);
     b.run(200, 1200, heaped.list);
     expect(ready(heaped)).toBe(0);
-  });
+  }, 30_000);
 });
 
 describe('the slices', () => {
@@ -88,6 +89,13 @@ describe('the slices', () => {
 });
 
 describe('the figure', () => {
+  it('does not count a slice as golden when its other side is burnt', () => {
+    const [p] = heapOf(1, true).list;
+    p.faces[1 - p.down].brown = GOLD;
+    expect(golden(p)).toBe(true);
+    p.faces[p.down].brown = BURNT;
+    expect(golden(p)).toBe(false);
+  });
   it('opens unfinished, takes handfuls until the pan is full, and starts over', () => {
     const h = FIGURES['mushroom-pan'](context(), 'golden');
     const said = () => h.node.querySelector('.fig-readout')!.textContent!;

@@ -191,9 +191,10 @@ export const breathFigure = figure(['breath'], (ctx, t) => {
     }
     if (last === 'start') return 'The higher the glow stands, the more carbon dioxide the air there holds. The dotted circle is the world’s average. Tap a place to follow its air. Drag a chart to go to a year or hold a month.';
     if (last === 'fuel') return fuel ? 'Coal, oil and gas are burned as they were. Let the years run.' : 'From this moment on, no coal, oil or gas is burned. Let the years run and watch the shell.';
+    if (last === 'run' && !fuel) return 'No more coal, oil or gas is burned. Watch the shell through the summers and winters that follow.';
     if (last === 'run') return 'Each summer the northern forests thin the shell above them, and by spring it is full again. Each year it ends a little higher, over every part of the world.';
-    if (pin.lat < -30) return `${when}. ${place} the air holds ${Math.round(here)} ppm, ${gap}. ${yearAt(air, pin.lat, year()).swing.toFixed(1)} ppm is all it moves in a year: there is little land in the south to breathe.`;
-    if (pin.lat < 12) return `${when}. ${place} the air holds ${Math.round(here)} ppm, ${gap}. Leaves stay green all year here, and most of what moves this air is the breathing of the lands farther north.`;
+    if (pin.lat < -12) return `${when}. ${place} the air holds ${Math.round(here)} ppm, ${gap}. ${yearAt(air, pin.lat, year()).swing.toFixed(1)} ppm is all it moves in a year: there is little land in the south to breathe.`;
+    if (pin.lat < 12) return `${when}. ${place} the air holds ${Math.round(here)} ppm, ${gap}. Leaves stay green all year here. Most of the change comes from the lands farther north.`;
     const v = here - wave.mean;
     const doing = v > Math.max(...wave.v) - 0.4 ? 'A winter of rot and breathing has filled the shell to the brim.' : v < Math.min(...wave.v) + 0.4 ? 'A summer of growth has drawn the shell down as far as it goes this year.' : slope < 0 ? 'Northern plants take in more than the land gives off, so the shell above them is thinning.' : 'Rot and breathing give off more than the plants take in, so the shell is filling.';
     return `${when}. ${place} the air holds ${Math.round(here)} ppm, ${gap}. ${doing}`;
@@ -226,7 +227,7 @@ export const breathFigure = figure(['breath'], (ctx, t) => {
   const show = () => { play.textContent = playing ? 'Pause' : now >= TO - 0.01 ? 'Again from 1958' : 'Let the years run'; };
   function stop() { playing = false; show(); }
   const start = () => {
-    if (now >= TO - 0.01) { go(FROM); if (!fuel) { stopped = FROM; air.burn(FROM, false); } }
+    if (now >= TO - 0.01) { go(FROM); if (!fuel) { stopped = now; air.burn(now, false); } }
     playing = true;
     last = 'run';
     show();
@@ -309,9 +310,16 @@ export const breathFigure = figure(['breath'], (ctx, t) => {
 
   const fuels = pills('Coal, oil and gas', { options: ['fuel burned', 'no more fuel'], value: 0, color: EMBER, onInput: (i) => {
     fuel = i === 0;
-    stopped = now >= TO - 0.01 ? FROM : now;
-    if (now < TO - 0.01) air.burn(now, fuel);
+    // Fuel put back is put back from where it was stopped, so the record is the real one again.
+    if (fuel) air.burn(stopped, true);
+    else {
+      if (now >= TO - 0.01) go(FROM);
+      stopped = now;
+      air.burn(now, false);
+      sync();
+    }
     last = 'fuel';
+    if (!playing) show();
     measure();
     paint();
   } });

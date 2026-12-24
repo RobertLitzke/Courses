@@ -150,8 +150,8 @@ export function view(w: number, h: number) {
       c.beginPath(); c.moveTo((bx + tx) / 2 - 30, (by + ty) / 2); c.lineTo((bx + tx) / 2 + 30, (by + ty) / 2); c.lineTo(gx + 36, gy); c.lineTo(gx - 36, gy); c.fill();
       c.globalAlpha = body;
       const tall = Math.max(8, by - ty);
-      for (const [x, y, r] of lobes(0, 0, tall, 3 * unit, 6)) {
-        const px = bx + x + (tx - bx) * Math.min(1, -y / tall) ** 1.35;
+      for (const [x, y, r] of lobes(0, 0, tall, 4.4 * unit, 6)) {
+        const px = bx + x + (tx - bx) * Math.max(0, Math.min(1, -y / tall)) ** 1.35;
         c.fillStyle = ramp(c, px - r, by + y - r, px + r, by + y + r, [[0, TONES.lit], [0.5, TONES.mid], [1, TONES.shade]]);
         c.beginPath(); c.arc(px, by + y, r, 0, 7); c.fill();
       }

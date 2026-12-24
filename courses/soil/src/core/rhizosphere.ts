@@ -143,12 +143,26 @@ export function run(p: Pore, care: Care, hours: number): void {
   for (let left = hours; left > 1e-9; left -= 0.1) step(p, care, Math.min(0.1, left));
 }
 
+/** Where the line comes to rest after 90 days, cell by cell: what `grow` below ends at, kept here because working it out would hold up the page. A test checks it. */
+const REST = {
+  sugar: [5.569, 5.017, 4.522, 4.079, 3.682, 3.326, 3.007, 2.722, 2.467, 2.241, 2.039, 1.861, 1.704, 1.566, 1.445, 1.34, 1.25, 1.174, 1.11, 1.058, 1.017, 0.9868, 0.9668, 0.9569],
+  bacteria: [166.7, 148.7, 136.1, 126.8, 119.4, 113.3, 108, 103.3, 98.92, 94.89, 91.13, 87.62, 84.35, 81.32, 78.54, 76.01, 73.74, 71.73, 70, 68.55, 67.38, 66.5, 65.91, 65.61],
+  grazers: [205.9, 181.7, 164, 150.3, 138.9, 129.1, 120.2, 112.2, 104.7, 97.8, 91.38, 85.44, 79.98, 75.01, 70.51, 66.49, 62.94, 59.85, 57.23, 55.05, 53.32, 52.02, 51.16, 50.73],
+  nitrogen: [0.03621, 0.04587, 0.05456, 0.06241, 0.06953, 0.076, 0.08188, 0.08722, 0.09207, 0.09647, 0.1004, 0.104, 0.1072, 0.1101, 0.1127, 0.1149, 0.1169, 0.1186, 0.12, 0.1212, 0.1221, 0.1228, 0.1232, 0.1235],
+} as const;
+/** `days` from a thin, even start, with sugar leaking and grazers there. */
+export function grow(days: number): Pore {
+  const p: Pore = { sugar: cells(1), bacteria: cells(60), grazers: cells(15), nitrogen: cells(0.1), hours: 0, taken: 0, returned: 0 };
+  run(p, { sugar: true, grazers: true }, 24 * days);
+  return p;
+}
 let settled: Pore | null = null;
 /** The water round a root that has been leaking for months, grazers and all. */
 export function settle(): Pore {
   if (!settled) {
-    settled = { sugar: cells(1), bacteria: cells(60), grazers: cells(15), nitrogen: cells(0.1), hours: 0, taken: 0, returned: 0 };
-    run(settled, { sugar: true, grazers: true }, 24 * 90);
+    const [sugar, bacteria, grazers, nitrogen] = [REST.sugar, REST.bacteria, REST.grazers, REST.nitrogen].map((v) => Float64Array.from(v));
+    settled = { sugar, bacteria, grazers, nitrogen, hours: 0, taken: 0, returned: 0 };
+    step(settled, { sugar: true, grazers: true }, 0.1);
     settled.hours = 0;
   }
   return copy(settled);

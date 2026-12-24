@@ -44,6 +44,8 @@ export const bretzFloodFigure = figure(['braided'], (ctx, t) => {
   let turn = -14;
   let relief: Relief | null = null;
   let flood: Flood | null = null;
+  /** The land before and after Grand Coulee was cut, each made once. */
+  const floods: Flood[] = [];
   let ground: Land | null = null;
   let poured = 0;
   let clock = 0;
@@ -71,10 +73,10 @@ export const bretzFloodFigure = figure(['braided'], (ctx, t) => {
     const size = flow < RIVERS ? `${flowOf(flow)} is ${flow < 90_000 ? 'about the Mississippi’s greatest recorded flood' : 'less than all the world’s rivers together'}` : `${flowOf(flow)} is ${flow / RIVERS < 1.5 ? 'about as much as' : `${Math.round(flow / RIVERS)} times`} all the world’s rivers together`;
     if (!flood.time) return `${size}. Ice blocks the Columbia, and a lake stands behind it. Drag the land to turn it, and let the flood go.`;
     if (spent()) return 'The flood has run out and the water drains away. Where it ran fast it has stripped the soil to dark basalt, in long strips that split and rejoin around islands of soil: the scablands.';
-    if (running === 0) return `${size}. ${flow < 400_000 ? 'It stays in the valley behind the ice, and the plateau stays dry.' : 'The lake in the valley is rising toward the edge of the plateau.'}`;
+    if (running === 0) return `${size}. ${flow < 400_000 && !cut ? 'It stays in the valley behind the ice, and the plateau stays dry.' : 'The lake in the valley is rising toward the edge of the plateau.'}`;
     const list = WAYS.filter((_w, i) => q[i] > 50_000).map((w) => w.name);
     const said = list.length === 1 ? list[0] : `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`;
-    return `${size}. ${running === 3 ? `It crosses the ridges and runs through ${said} at once, then backs up in a lake at Pasco` : `Water is over the edge of the plateau and running through ${said}`}.`;
+    return `${size}. ${running === 3 ? `It crosses the ridges and runs through ${said} at once${flood.atPasco() > 5 ? ', then backs up in a lake at Pasco' : ''}` : `Water is over the edge of the plateau and running through ${said}`}.`;
   };
   /** Names set so far this time round, so that a later one steps clear of them as the land turns. */
   let taken: { x: number; y: number; half: number; tall: number }[] = [];
@@ -104,7 +106,7 @@ export const bretzFloodFigure = figure(['braided'], (ctx, t) => {
       ...label(-118.6, 47.36, 'Crab Creek', -4, 'middle', carries(1)),
       ...label(-117.85, 47.2, 'Cheney–Palouse', 4, 'middle', carries(2)),
       ...label(-119.1, 46.24, 'Pasco', 4),
-      words(W - 12, H - 10, 'heights stretched 12 times', { as: 'note', anchor: 'end' }),
+      words(W - 12, H - 10, `${flood?.time ? 'flows in m³/s, ' : ''}heights stretched 12 times`, { as: 'note', anchor: 'end' }),
     );
     f.readout.textContent = say();
   };
@@ -186,12 +188,23 @@ export const bretzFloodFigure = figure(['braided'], (ctx, t) => {
     grip = e.clientX;
     paint();
   });
+  // The same with the arrow keys.
+  art.node.tabIndex = 0;
+  art.node.setAttribute('role', 'group');
+  art.node.setAttribute('aria-label', 'The land. The left and right arrow keys turn it.');
+  art.node.addEventListener('keydown', (e) => {
+    const way = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+    if (!way) return;
+    e.preventDefault();
+    turn = Math.max(-75, Math.min(75, turn + way * 5));
+    paint();
+  });
   for (const end of ['pointerup', 'pointercancel']) art.node.addEventListener(end, () => { grip = null; });
 
   const qs = logSlider('Flow', { value: flow, min: 70_000, max: 20_000_000, scale: 'log', show: flowOf, onInput: (v) => { flow = v; write(); }, color: COL.water });
   const lands = pills('Grand Coulee', { options: ['not yet cut', 'cut'], value: 0, color: 'old', onInput: (v: number) => {
     cut = v === 1;
-    if (relief) flood = makeFlood(relief, { step: 5, cut });
+    if (relief) flood = floods[v] ??= makeFlood(relief, { step: 5, cut });
     back();
   } });
   f.controls.append(el('div.fig-row', {}, go, again), qs.node, lands.node);
@@ -201,7 +214,7 @@ export const bretzFloodFigure = figure(['braided'], (ctx, t) => {
 
   t.waitFor(reliefFor((p) => loadRelief(asset(p)), 'maps/scablands').then((r) => {
     relief = r;
-    flood = makeFlood(r, { step: 5, cut });
+    flood = floods[Number(cut)] = makeFlood(r, { step: 5, cut });
     ground = land(r, { colors: COLORS, tall: 12, base: -900, ice: (c, row) => iceTop(r, c, row), look: [0.02, -0.08], far: 2.5, pitch: 40 });
     if (!ground) {
       // No WebGL here: the same flood on a flat map.

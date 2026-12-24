@@ -177,14 +177,14 @@ export function makeGround(line: Line, year: number): Ground {
   return g;
 }
 
-/** The valley the figure opens on: a river that has crossed it for thousands of years and changed its course three times. `each` is asked after every few steps whether to go on. */
-export function* oldValley(): Generator<number, Ground> {
+/** The valley the figure opens on: a river that has crossed it for thousands of years and changed its course three times. Gives the ground as it stands every 40 years, so that the figure can show it being laid down. */
+export function* oldValley(): Generator<Ground, Ground> {
   const g = makeGround(course([[0, 110], [200, 80], [400, 130]]), DAWN);
   const moves: [number, [number, number][]][] = [[-2300, [[0, 260], [180, 300], [400, 250]]], [-1600, [[0, 90], [150, 200], [400, 110]]], [-800, [[0, 200], [200, 250], [400, 180]]]];
   for (let i = 0; g.year < 0; i++) {
     if (moves.length && g.year >= moves[0][0]) g.move(course(moves.shift()![1]));
     g.step(4, i % 2 === 0);
-    if (i % 10 === 0) yield g.year;
+    if (i % 10 === 0) yield g;
   }
   g.cuts = 0;
   return g;

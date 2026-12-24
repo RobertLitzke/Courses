@@ -37,6 +37,8 @@ export const rangeFigure = figure(['coast'], (ctx, t) => {
   let own = 1929 - RETIREES[0].start;
   let turn = -9;
   let clock = 0;
+  /** Nothing touched yet: the readout says how to read the land. */
+  let fresh = true;
   let paths = RETIREES.map((r) => balances(r.returns, rate));
   let row = lineUp(ORDERS[order]);
   let twin = 0;
@@ -220,6 +222,7 @@ export const rangeFigure = figure(['coast'], (ctx, t) => {
   const say = () => {
     const gone = RETIREES.filter((_r, i) => out(i)).length;
     const spend = `Spending ${pct(rate)}, ${k(rate * 1e6)} of each $1M`;
+    if (!gone && fresh) return `Each line from back to front is one retirement, and its height is the money left. The gold one, ${RETIREES[own].start}, is also in the chart. All ${N} lasted. Raise the spending.`;
     if (!gone) return `${spend}, every one of ${N} retirements lasted. Raise the spending and the land sinks toward the sea, which stands at zero dollars.`;
     if (order === 0) {
       const span = row.filter(out).map((i) => RETIREES[i].start);
@@ -229,7 +232,7 @@ export const rangeFigure = figure(['coast'], (ctx, t) => {
     const low = row.slice(0, third).filter(out).length;
     const rest = gone - low;
     if (order === 1) return `Lowest thirty-year average at the left. Of the ${third} lowest, ${low} ran out, and so did ${rest} of the rest: the sea comes in at ${inlets(row, out)} separate places. ${RETIREES[own].start} and ${RETIREES[twin].start} earned nearly the same average.`;
-    return `Lowest first ten years at the left. Of the ${third} lowest, ${low} ran out, and only ${rest} of the other ${N - third} did. The returns of the last twenty years played no part in this order.`;
+    return `Lowest first ten years at the left. Of the ${third} lowest, ${low} ran out, and ${rest ? `only ${rest}` : 'none'} of the other ${N - third} did. The returns of the last twenty years played no part in this order.`;
   };
 
   // ---- Change ----
@@ -247,6 +250,7 @@ export const rangeFigure = figure(['coast'], (ctx, t) => {
     paint();
   }, 0.7);
   const change = () => {
+    fresh = false;
     paths = RETIREES.map((r) => balances(r.returns, rate));
     row = lineUp(ORDERS[order]);
     twin = twinOf(own, paths.map((p) => p[SPAN]));
@@ -319,8 +323,8 @@ export const rangeFigure = figure(['coast'], (ctx, t) => {
   });
 
   const spending = slider('Spending', 0.03, 0.06, 0.001, rate, (v) => `${pct(v)} a year`, (v) => { rate = v; change(); }, 'spending');
-  const lines = pills('Order', { options: ['year', 'average', 'first ten'], value: 0, color: GOLD, onInput: (v: number) => { order = v; change(); } });
-  lines.node.style.gridTemplateColumns = '3.5em 1fr'; // three pills in one row on a phone
+  const lines = pills('Order', { options: ['year', 'all 30', 'first ten'], value: 0, color: GOLD, onInput: (v: number) => { order = v; change(); } });
+  lines.node.style.gridTemplateColumns = '3.1em 1fr'; // three pills in one row on a phone
   f.controls.append(spending.node, lines.node);
   twin = twinOf(own, paths.map((p) => p[SPAN]));
   other = row.indexOf(twin);

@@ -47,7 +47,7 @@ const AT_REST: Record<Cloth, Record<Cut, string>> = {
 /** What a pull has done, in words. */
 export function say(cloth: Cloth, g: Give): string {
   const more = Math.round(g.more * 100);
-  if (more < 1) return 'The cloth is still slack between your hand and the peg. Pull further, until it comes tight.';
+  if (more < 1) return 'The cloth is still slack between your hand and the peg. Pull away from the pegs until it comes tight.';
   const angle = Math.round(g.angle);
   if (cloth === 'knit') {
     return `${angle < 12 ? `Pulled along its ${g.weft ? 'rows' : 'columns of loops'}` : `Pulled at ${angle}° to its ${g.weft ? 'rows' : 'columns of loops'}`}, the jersey is ${more}% longer. ${g.weft && angle < 12 ? 'Each loop has widened, using yarn from its height.' : 'Each loop has changed shape, and the cloth narrows as the yarn moves into its length.'}`;

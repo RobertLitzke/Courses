@@ -61,6 +61,13 @@ describe('the play from the pocket', () => {
     for (const t of [1.4, 1.8, 2.2]) for (const to of RECEIVERS) expect(COVERAGES.filter((c) => { const r = run(c, { to, t }); return r.end === 'caught' && r.gain >= TO_GAIN; }).length, to).toBeLessThan(4);
   });
 
+  it('carries on from the snap without a throw just as if worked out from the start', () => {
+    for (const c of COVERAGES) for (const at of [1.5, 1.86, 2.4]) {
+      const [whole, rest] = [run(c, { to: 'Y', t: at }), run(c, { to: 'Y', t: at }, run(c))];
+      expect([rest.gap, rest.end, rest.gain, rest.duration]).toEqual([whole.gap, whole.end, whole.gain, whole.duration]);
+    }
+  });
+
   it('throws at NFL speed and drops the ball as gravity does', () => {
     expect(BALL * 2.045).toBeGreaterThan(45); // miles an hour
     expect(BALL * 2.045).toBeLessThan(56);
@@ -102,7 +109,7 @@ describe('the play from the pocket', () => {
     const node = pocketFigure(context('imperial'), 'chains').node;
     expect(node.textContent).toContain('Two safeties are deep');
     click(node, 'Snap');
-    expect(node.textContent).toContain('Tap a receiver');
+    expect(node.textContent).toContain('Watch the two safeties');
     expect(tell(run(cover('cover3'), { to: 'H', t: 1.8 }))).toMatch(/^Cover 3\..*H up the seam.*First down\.$/);
     expect(tell(run(cover('cover2')))).toMatch(/sacked/);
   });

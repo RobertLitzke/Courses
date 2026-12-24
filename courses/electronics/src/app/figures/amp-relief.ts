@@ -113,7 +113,9 @@ export const ampReliefFigure = figure(['ends'], (ctx, t) => {
     const word = (v: number) => voltWord(v, SUPPLY);
     tags.supply([2.6, SUPPLY, 0], 0, -11, '9 V supply', word(9));
     tags.ground([2.5, 0, 3], 0, 18, '0 V, ground', word(0));
-    tags.collector([1.5, now.c, 1.38], -10, 6 - 26 * (1 - view.lay), 'collector', word(now.c), v2(now.c));
+    // When the collector comes down near the base, its name stays above the hand.
+    const over = project(view, hold(now))[1] - 44 - project(view, [1.5, now.c, 1.38])[1];
+    tags.collector([1.5, now.c, 1.38], -10, Math.min(6, over) * view.lay - 20 * (1 - view.lay), 'collector', word(now.c), v2(now.c));
     tags.base([0.78, now.b, 1.5], -24, 34, 'base', word(now.b), v2(now.b));
     tags.emitter([1.9, now.e, 1.95], 16, 26, `emitter ${v2(now.e)}`, word(now.e));
     tags.r1([0, (SUPPLY + now.b) / 2, 0.8], -14, 0, 'R1');
@@ -129,7 +131,8 @@ export const ampReliefFigure = figure(['ends'], (ctx, t) => {
   const tell = () => {
     const wave = log.slice(0, Math.round(WAVE / STEP) + 1).map((l) => l.m);
     const [top, bottom] = [wave.some(atTop), wave.some(atBottom)];
-    if (since >= WAVE) {
+    // A wave has to do it: a base held down by hand flattens the record too.
+    if (since >= WAVE && waving && hand === null) {
       if (top && !bottom) got.top = true;
       if (bottom && !top) got.bottom = true;
       if (got.top && got.bottom) t.done();
@@ -140,7 +143,7 @@ export const ampReliefFigure = figure(['ends'], (ctx, t) => {
         ? 'Too low: the transistor is shut and no current flows. Rc has no slope, so the collector lies level with the supply, however much lower you take the base.'
         : atBottom(now)
           ? 'The collector has come down to the emitter, with no fall left between them. Lifting the base further cannot bring it any lower.'
-          : `The base and the emitter moved ${v2(Math.abs(x))} ${x < 0 ? 'down' : 'up'}, which makes the current ${mA(now.main)}. Rc has 4.7 times the resistance of Re, so the collector ${x < 0 ? 'rose' : 'fell'} ${v2(Math.abs(now.c - amp.rest().c))}.`;
+          : `The base moved ${v2(Math.abs(x))} ${x < 0 ? 'down' : 'up'} and the emitter ${v2(Math.abs(now.e - amp.rest().e))}, which makes the current ${mA(now.main)}. Rc has 4.7 times the resistance of Re, so the collector ${x < 0 ? 'rose' : 'fell'} ${v2(Math.abs(now.c - amp.rest().c))}.`;
       return;
     }
     const half = (of: 'c' | 'e') => (Math.max(...wave.map((m) => m[of])) - Math.min(...wave.map((m) => m[of]))) / 2;
@@ -150,7 +153,7 @@ export const ampReliefFigure = figure(['ends'], (ctx, t) => {
       : top ? `The tops are flat. A low base shuts the transistor, and with no current Rc has no slope: the collector lies level with the supply.${next}`
       : bottom ? `The bottoms are flat. A high base brings the collector down to the emitter, and with no fall left between them it can go no lower.${next}`
       : half('e') < 0.01 ? `At rest, ${mA(now.main)} runs down Rc, falls through the transistor and runs down Re to ground. Lift the base, or run a wave through it.`
-      : `The base moves ${v2(size)} each way and the emitter goes with it. The same current crosses Rc, ${RC / RE} times the resistance of Re, so the collector moves ${v2(half('c'))}, the other way.`;
+      : `The base moves ${v2(size)} each way, and the emitter with it. The same current crosses Rc, ${RC / RE} times as large as Re, so the collector moves ${v2(half('c'))}, the other way.`;
   };
 
   // ---- Time ----

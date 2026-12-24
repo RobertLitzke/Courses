@@ -50,7 +50,7 @@ export function paintFlat(c: Ctx, v: View, s: State): void {
       const q = onto(v, wall ? cast(p) : p);
       return [q[0], q[1], (r * far * (wall ? FIRE[2] / (FIRE[2] - p[2]) : 1) * v.lens) / Math.max(0.1, q[2]), q[2]];
     };
-    const runs = [...h.parts.map((k) => PART[k] as readonly number[]), ...(wall ? [] : h.poles.map((x) => [x, 0, 0.0125, x, -0.55, 0.0125])), ...(h === HORSE && !wall ? [[0, 0, 0.016, 0, -0.55, 0.016]] : [])];
+    const runs = [...h.parts.map((k) => PART[k] as readonly number[]), ...(h.props ?? []), ...(wall ? [] : h.poles.map((x) => [x, 0, 0.0125, x, -0.55, 0.0125])), ...(h === HORSE && !wall ? [[0, 0, 0.016, 0, -0.55, 0.016]] : [])];
     for (const k of runs) {
       const [a, b] = [one(k[0], k[1], k[2]), one(k[3], k[4], k[5])];
       if (a[3] > 0.1 && b[3] > 0.1) limb(c, a, b, a[2], b[2]);
@@ -115,6 +115,6 @@ export const NAMES: readonly { text: string; held: Held; side: number; at: V3; d
   { text: 'club and horn', held: ODDS[0], side: SIDES.odds, at: [-0.2, 0.55, 0], dy: -9 },
   { text: 'clay horse', held: HORSE, side: SIDES.horse, at: [-0.19, 0.56, 0], dy: -9 },
   { text: 'staff', held: ODDS[1], side: SIDES.odds, at: [0.18, 0.34, 0], dy: -9 },
-  { text: 'branch', held: ODDS[2], side: SIDES.odds, at: [0.12, 0.33, 0], dy: -7, dx: -17 },
+  { text: 'branch', held: ODDS[2], side: SIDES.odds, at: [0.13, 0.33, 0], dy: -7, dx: -17 },
   { text: 'jar', held: ODDS[3], side: SIDES.odds, at: [-0.02, 0.4, 0], dy: -10 },
 ];

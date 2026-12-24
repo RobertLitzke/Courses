@@ -30,6 +30,8 @@ const SLOW = 2.5;
 /** How far the head turns, radians: far enough to look along the line. */
 const NECK = 1.15;
 const GOAL = 3;
+/** The drop takes this long, seconds: no throw before it, so that the safeties' first steps come first. (Thrown at the snap, a pass finds everyone open and nothing has to be read.) */
+const SET = 1.5;
 const QB = who('QB');
 
 const yards = (n: number) => `${n.toFixed(1)} ${n.toFixed(1) === '1.0' ? 'yard' : 'yards'}`;
@@ -44,7 +46,7 @@ export function tell(r: Run): string {
   if (r.end !== 'caught') return `${read} ${to} with a defender ${yards(r.gap!)} away: ${r.end}. ${best[0].toUpperCase()}${best.slice(1)}.`;
   const got = Math.round(r.gain);
   const made = got >= TO_GAIN ? 'First down.' : c.answer.to === r.thrown.to ? `Short of the first down${c.id === 'quarters' ? ', which is the trade Quarters makes' : ''}.` : `Short: ${best}.`;
-  return `${read} ${to}, and the ball met him ${yards(r.gap!)} from the nearest defender. ${got > 0 ? `Gain of ${got}` : got < 0 ? `Loss of ${-got}` : 'No gain'}. ${made}`;
+  return `${read} ${to}, ${yards(r.gap!)} clear of the nearest defender. ${got > 0 ? `Gain of ${got}` : got < 0 ? `Loss of ${-got}` : 'No gain'}. ${made}`;
 }
 
 export const pocketFigure = figure(['chains'], (ctx, task) => {
@@ -161,10 +163,11 @@ export const pocketFigure = figure(['chains'], (ctx, task) => {
     if (k > 0.55 && t > 0.3) parts.push(words(W - 12, 28, 'yellow: open grass', { as: 'note', anchor: 'end' }));
     if (phase === 'set') {
       parts.push(words(14, 30, 'First and ten', { as: 'title' }));
-      if (k < 0.3) for (const id of ['SL', 'SR']) {
-        const s = v.see(now[who(id) * STRIDE], now[who(id) * STRIDE + 1], 2.3);
-        if (s && s[0] > 30 && s[0] < W - 30) parts.push(words(s[0], s[1] - 4, 'safety', { anchor: 'middle' }));
-      }
+    }
+    // The two men to watch are named until the reader may throw: the linemen hide them, and at the snap they start to look like everyone else.
+    if ((phase === 'set' || (phase === 'live' && t < SET)) && k < 0.3) for (const id of ['SL', 'SR']) {
+      const s = v.see(now[who(id) * STRIDE], now[who(id) * STRIDE + 1], 2.3);
+      if (s && s[0] > 30 && s[0] < W - 30) parts.push(words(s[0], s[1] - 4, 'safety', { anchor: 'middle' }));
     }
     if ((phase === 'set' || phase === 'over') && (k < 0.3 || k > 0.9)) {
       // The four coverages, and which have given up a first down.
@@ -186,10 +189,10 @@ export const pocketFigure = figure(['chains'], (ctx, task) => {
     }
     redraw(signs, ...parts.filter((p): p is SVGElement => Boolean(p)));
     f.readout.textContent = phase === 'set'
-      ? `First and ten, in the shotgun. Two safeties are deep. Snap it, watch which way they go, and tap the receiver who will be open. Drag to turn your head. Get a first down against ${GOAL} coverages.`
+      ? `First and ten, in the shotgun. Two safeties are deep. Snap it, watch which way they go as you drop back, then tap the receiver who will be open. Drag to turn your head. Get a first down against ${GOAL} coverages.`
       : phase === 'live'
-        ? play.thrown ? `Away to ${ROUTE[play.thrown.to].name}.` : `Tap a receiver to throw. ${k > 0.3 ? 'From up here you can see the open grass, so this one will not count.' : ''}`
-        : tell(play);
+        ? play.thrown ? `Away to ${ROUTE[play.thrown.to].name}.` : `${t < SET ? `You drop back for ${SET} s before you can throw. Watch the two safeties: which way did each one go?` : 'Your feet are set. Tap the receiver who will be open.'} ${k > 0.3 ? 'From up here you can see the open grass, so this one will not count.' : ''}`
+        : `${tell(play)}${lifted && play.end === 'caught' && play.gain >= TO_GAIN ? ' You saw this one from above, so it does not count.' : ''}`;
   }
   const paint = () => { art.paint(); write(); };
 
@@ -197,7 +200,7 @@ export const pocketFigure = figure(['chains'], (ctx, task) => {
   const snap = el('button.btn', { type: 'button' }, 'Snap') as HTMLButtonElement;
   const same = el('button.btn.btn-ghost', { type: 'button', disabled: true }, 'Same again') as HTMLButtonElement;
   const pace = el('button.chip.on', { type: 'button', 'aria-pressed': 'true' }, 'Slow') as HTMLButtonElement;
-  const eye = slider('Your eye', { value: 0, min: 0, max: 1000, show: (n) => `${Math.round(heightAt(n / 1000) * 3)} feet up`, color: 'offense', onInput: (n) => { if (moving) return; k = n / 1000; if (phase === 'lift') { phase = 'replay'; t = 0; } if (k > 0.3) lifted = true; paint(); } });
+  const eye = slider('Your eye', { value: 0, min: 0, max: 1000, show: (n) => `${Math.round(heightAt(n / 1000) * 3)} feet up`, color: 'offense', onInput: (n) => { if (moving) return; k = n / 1000; if (phase === 'lift') { phase = 'replay'; t = 0; } if (k > 0.3 && phase === 'live') lifted = true; paint(); } });
   const time = slider('Time', { value: 0, min: 0, max: 5, step: 0.02, show: (n) => `${n.toFixed(1)} s`, color: 'ball', onInput: (n) => { if (moving || !reviewing()) return; phase = 'over'; t = Math.min(n, play.duration); paint(); } });
   let lifted = false;
   /** Set while the figure moves its own sliders, so that they do not answer as if the reader had. */
@@ -207,7 +210,7 @@ export const pocketFigure = figure(['chains'], (ctx, task) => {
   let last = 0;
   const visible = () => { const b = art.node.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; };
   const seat = () => {
-    snap.textContent = phase === 'set' ? 'Snap' : 'Next snap';
+    snap.textContent = phase === 'set' ? 'Snap' : 'Next';
     snap.disabled = phase === 'live';
     same.disabled = phase === 'live' || phase === 'set';
     time.input.disabled = !reviewing();
@@ -276,8 +279,8 @@ export const pocketFigure = figure(['chains'], (ctx, task) => {
   pace.addEventListener('click', () => { slow = !slow; pace.classList.toggle('on', slow); pace.setAttribute('aria-pressed', String(slow)); });
 
   function throwTo(to: Receiver): void {
-    if (phase !== 'live' || play.thrown || t < 0.4) return;
-    play = run(cover, { to, t: Math.round(t / DT) * DT });
+    if (phase !== 'live' || play.thrown || t < SET) return;
+    play = run(cover, { to, t: Math.round(t / DT) * DT }, play);
     paint();
   }
 

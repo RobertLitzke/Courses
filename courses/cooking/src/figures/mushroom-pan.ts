@@ -17,7 +17,7 @@ import { pills } from 'didactics/figure';
 import { fade, glow, mix } from '../../../../models/diagram-art/src/paint';
 import { stage, type Ctx, type Stage } from '../../../../models/diagram-art/src/stage';
 import { COL, figure, frame, slider } from './kit';
-import { flame, gouache, heat, heatGradient, INK, LOOK } from './look';
+import { gasFlame, gouache, heat, heatGradient, INK, LOOK } from './look';
 import { BURNT, CELL, GOLD, makePan, N, type Pan } from './pan-heat';
 import { panPainter } from './pan-gl';
 import { project, unproject, VIEW } from './pan-mesh';
@@ -35,7 +35,8 @@ const READY = 205;
 const { cream, pale } = LOOK;
 let count = 0;
 
-export const golden = (p: Piece): boolean => { const b = p.faces[1 - p.down].brown; return b >= GOLD && b < BURNT; };
+/** Golden side up, and not burnt underneath either. */
+export const golden = (p: Piece): boolean => p.faces[1 - p.down].brown >= GOLD && p.faces.every((f) => f.brown < BURNT);
 
 /** The first handful, laid loosely by hand. */
 function first(heap: Heap): void {
@@ -65,18 +66,19 @@ export const mushroomPanFigure = figure(['golden'], (ctx, t) => {
   const art: Stage = stage(W, H, (c: Ctx) => {
     art.still(c, 'stove', stove);
     const strong = (watts - 300) / 2100;
-    // From above, a gas ring's flames show as tongues licking out from under the pan.
-    const n = 30;
+    // From above, a gas ring's flames show as soft tongues licking out from under the pan.
+    const n = 38;
     for (let i = 0; i < n; i++) {
       const a = Math.PI * (1.08 + (0.84 * (i + 0.5)) / n);
       const [x, y] = project(Math.cos(a) * 12.4, Math.sin(a) * 12.4, -1.6);
       c.save();
       c.translate(x, y);
       c.rotate(-a + Math.PI / 2);
-      flame(c, 0, 4, 8 + 15 * strong + 2.6 * Math.sin(i * 5.1) + 2 * Math.sin(clock * 13 + i * 2.4), 2 * Math.sin(clock * 9 + i));
+      c.translate(0, 5);
+      gasFlame(c, 15 + 17 * strong + 2 * Math.sin(i * 5.1) + 1.4 * Math.sin(clock * 11 + i * 2.4), 1.6 * Math.sin(clock * 7 + i));
       c.restore();
     }
-    glow(c, VIEW.x, H - 26, 210, '#e58a2e', 0.16 + 0.34 * strong, 0.3);
+    glow(c, VIEW.x, H - 26, 210, '#e58a2e', 0.1 + 0.24 * strong, 0.3);
     if (painter) {
       const k = c.getTransform().a;
       c.drawImage(painter.draw(Math.round(W * k), Math.round(H * k), pan, heap.list, { time: clock, heat: shown, glow: 0.35 + strong }), 0, 0, W, H);
@@ -188,8 +190,10 @@ export const mushroomPanFigure = figure(['golden'], (ctx, t) => {
   };
   let hand: { from: [number, number]; last: [number, number]; held: Piece | null; moved: boolean } | null = null;
   art.svg.style.cursor = 'grab';
-  // A finger in the pan stirs it; a finger beside it scrolls the page.
-  art.svg.addEventListener('touchstart', (e) => { const p = e.touches[0]; if (p && inPan(...spot(p))) e.preventDefault(); }, { passive: false });
+  // A finger on or right beside a slice moves it; up or down from bare metal scrolls the page.
+  const nearSlice = (s: [number, number]) => { const [x, y] = unproject(...s, THICK); return heap.list.some((p) => Math.hypot(p.x - x, p.y - y) < R + 0.8); };
+  art.svg.style.touchAction = 'pan-y';
+  art.svg.addEventListener('touchstart', (e) => { const p = e.touches[0]; if (p && nearSlice(spot(p))) e.preventDefault(); }, { passive: false });
   art.svg.addEventListener('pointerdown', (e) => {
     const s = spot(e);
     if (!inPan(...s)) return;
@@ -202,7 +206,12 @@ export const mushroomPanFigure = figure(['golden'], (ctx, t) => {
     if (!hand) return;
     const s = spot(e);
     if (!hand.moved && Math.hypot(s[0] - hand.from[0], s[1] - hand.from[1]) < 6) return;
-    if (!hand.moved) { hand.moved = true; act('push'); }
+    if (!hand.moved) {
+      // A stroke over bare metal is not a move, and does not start the clock.
+      if (!hand.held && !nearSlice(s)) { hand.last = unproject(...s, THICK); return; }
+      hand.moved = true;
+      act('push');
+    }
     const to = unproject(...s, THICK);
     const [dx, dy] = [to[0] - hand.last[0], to[1] - hand.last[1]];
     const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 0.8));
@@ -241,7 +250,7 @@ export const mushroomPanFigure = figure(['golden'], (ctx, t) => {
   // ---- The controls ----
   const button = (words: string, go: () => void, ghost = false) => {
     const b = el(ghost ? 'button.btn.btn-ghost' : 'button.btn', { type: 'button' }, words) as HTMLButtonElement;
-    b.style.cssText = 'flex:1 1 auto;padding-inline:8px;font-size:0.86rem;white-space:nowrap';
+    b.style.cssText = 'flex:1 1 auto;padding-inline:6px;font-size:min(0.86rem, 3.5vw);white-space:nowrap';
     b.addEventListener('click', go);
     return b;
   };
@@ -257,7 +266,7 @@ export const mushroomPanFigure = figure(['golden'], (ctx, t) => {
   }, true);
   const burner = slider('Burner', { min: 300, max: 2400, step: 50, value: watts, show: (v) => `${v < 700 ? 'low' : v < 1100 ? 'medium' : v < 1700 ? 'medium-high' : 'high'}, ${(v / 1000).toFixed(1)} kW`, onInput: (v) => { watts = v; write(); wake(); }, color: 'hot' });
   const view = pills('See it', { options: ['By eye', 'By heat'], value: 0, color: COL.warm, onInput: (i: number) => { byHeat = i === 1; legend(); wake(); } });
-  f.controls.append(el('div.fig-row', { style: 'flex-wrap:nowrap;gap:8px' }, more, button('Turn all over', turnAll), again), burner.node, view.node);
+  f.controls.append(el('div.fig-row', { style: 'flex-wrap:nowrap;gap:7px' }, more, button('Turn all over', turnAll), again), burner.node, view.node);
 
   const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { art.paint(); if (started && performance.now() - touched < LEFT_ALONE * 1000) wake(); } });
   io.observe(art.node);

@@ -20,7 +20,7 @@ import { DUSK, words } from './art';
 import { COL, figure, slider } from './kit';
 import { colorName, encode, lag, LAG_MAX, LAG_STEPS, lagTable } from './slice-optics';
 import { ROCKS } from './slice-plans';
-import { grow, MINERALS, type Key, type Slice } from './slice-rocks';
+import { growing, MINERALS, type Key, type Slice } from './slice-rocks';
 import { viewer, wholeAt } from './slice-view';
 
 const [W, H] = [400, 408];
@@ -87,7 +87,10 @@ export const sliceFigure = figure(['color'], (ctx, t) => {
     }
     c.beginPath(); c.arc(CX, CY, R + 2, 0, 7); c.fillStyle = '#0b0710'; c.fill();
     const view = show.draw(Math.round(2 * R * c.getTransform().a), { turn: rad(), thick, sheet: (edge - CX) / R, picked });
+    // While the next rock is grown, the last one stays, dimmed.
+    c.globalAlpha = slices[rock] ? 1 : 0.2;
     if (view) c.drawImage(view, CX - R, CY - R, 2 * R, 2 * R);
+    c.globalAlpha = 1;
     // Crosshairs, along the two polarizers.
     c.strokeStyle = fade('#b9a9c8', 0.35); c.lineWidth = 0.7;
     c.beginPath(); c.moveTo(CX - R, CY); c.lineTo(CX + R, CY); c.moveTo(CX, CY - R); c.lineTo(CX, CY + R); c.stroke();
@@ -145,13 +148,21 @@ export const sliceFigure = figure(['color'], (ctx, t) => {
       const s = slices[rock];
       const c = picked >= 0 && s ? s.crystals[picked] : null;
       const marks = c ? [[lag(c.split, thick), MINERALS[c.kind].name] as const] : MARKS[rock].map(([k, name]) => [lag(MINERALS[k].most, thick), `${name}`] as const);
-      for (const [nm, name] of marks) {
+      // Names from left to right, each clear of the last; at the right end they are pushed back.
+      const half = marks.map(([, name]) => name.length * 3.5);
+      const mid: number[] = [];
+      const order = marks.map((_, i) => i).sort((p, q) => marks[p][0] - marks[q][0]);
+      let free = 8;
+      for (const i of order) { mid[i] = Math.max(free + half[i], along(marks[i][0])); free = mid[i] + half[i] + 6; }
+      free = W - 8;
+      for (const i of [...order].reverse()) { mid[i] = Math.min(free - half[i], mid[i]); free = mid[i] - half[i] - 6; }
+      for (const [i, [nm, name]] of marks.entries()) {
         const x = along(nm);
-        const half = name.length * 3.4;
-        parts.push(svg('path', { d: `M${x},${STRIP.y + 3} l-5,-8 h10 Z`, fill: '#fbeedb', stroke: '#1d1526', 'stroke-width': 1.2 }), words(Math.max(half + 8, Math.min(W - half - 8, x)), STRIP.y - 9, name, { anchor: 'middle' }));
+        parts.push(svg('path', { d: `M${x},${STRIP.y + 3} l-5,-8 h10 Z`, fill: '#fbeedb', stroke: '#1d1526', 'stroke-width': 1.2 }), words(mid[i], STRIP.y - 9, name, { anchor: 'middle' }));
       }
       for (const nm of [0, 500, 1000, 1500, 2000]) parts.push(words(nm ? along(nm) : STRIP.x, 397, nm ? nm.toLocaleString('en-US') : '0 nm', { as: 'note', anchor: nm ? 'middle' : 'start' }));
     } else parts.push(words(CX, 372, 'Pull the blue tab to slide the top polarizer across', { as: 'note', anchor: 'middle' }));
+    if (!slices[rock]) parts.push(words(CX, CY - 12, 'Grinding the slice…', { anchor: 'middle' }));
     redraw(names, ...parts);
     grip.setAttribute('transform', `translate(${edge},${CY})`);
     f.readout.textContent = say();
@@ -172,24 +183,35 @@ export const sliceFigure = figure(['color'], (ctx, t) => {
     }
     if (!crossed()) return over() < 0.3 ? `${r.name} with one polarizer: ${r.plain}. Drag the round stage to turn it, or tap a grain to name it.` : 'Where the top polarizer covers the rock, only light whose vibration a crystal has changed gets through.';
     const gray = lag(MINERALS[r.gray].most, thick);
-    if (last === 'thick') {
+    if (last === 'turn') return 'Each grain goes dark four times a turn, when its own two directions line up with the polarizers. Turning changes how bright a grain is, not which color it shows.';
+    // Away from the standard thickness the list of colors no longer holds.
+    if (last === 'thick' || Math.abs(thick - STANDARD) > 1e-6) {
       const name = called(r.gray);
       const by = `At ${thick.toFixed(3)} mm the ${name} falls up to ${nanos(gray)} behind`;
       return gray >= COLORED ? `${by} and its brightest grains turn ${colorName(gray)}. The crystals are the same; only the light’s path through them is longer.` : `${by}, ${gray < 320 ? `so it shows only gray${gray > 200 ? ' and white' : ''}` : 'and its brightest grains turn yellow'}. The minerals that split light more strongly change color sooner.`;
     }
-    if (last === 'turn') return 'Each grain goes dark four times a turn, when its own two directions line up with the polarizers. Turning changes how bright a grain is, not which color it shows.';
-    return `${r.lit}. The strip has the color for each lag, and the marks show how far each mineral can fall behind.`;
+    return `${r.lit}. The strip gives the color of each lag, with a mark at each mineral’s most.`;
   };
   const paint = () => { art.paint(); write(); };
   const check = () => { if (crossed() && lag(MINERALS[ROCKS[rock].gray].most, thick) >= COLORED) t.done(); };
 
-  // ---- The rock, grown when first wanted, after the page has drawn ----
-  const ready = () => {
-    const s = (slices[rock] ??= grow(ROCKS[rock].plan(), 760, ROCKS[rock].seed));
-    show.load(s);
-    return s;
+  // ---- The rock, grown when first wanted, a few milliseconds of work to a frame so that nothing else waits for it ----
+  const lay = () => {
+    const mine = rock;
+    picked = -1;
+    last = 'start';
+    const put = (s: Slice) => { slices[mine] = s; if (rock !== mine) return; show.load(s); paint(); };
+    const kept = slices[mine];
+    if (kept) { put(kept); return; }
+    const work = growing(ROCKS[mine].plan(), 760, ROCKS[mine].seed);
+    const more = () => {
+      if (ctx.closed.aborted || !art.node.isConnected || rock !== mine) return;
+      const until = performance.now() + 10;
+      do { const k = work.next(); if (k.done) { put(k.value); return; } } while (performance.now() < until);
+      setTimeout(more, 0);
+    };
+    setTimeout(more, 30);
   };
-  const lay = () => { picked = -1; last = 'start'; setTimeout(() => { if (ctx.closed.aborted || !art.node.isConnected) return; ready(); paint(); }, 30); };
 
   // ---- Sliding the polarizer ----
   const go = el('button.btn', { type: 'button' }) as HTMLButtonElement;
@@ -218,15 +240,19 @@ export const sliceFigure = figure(['color'], (ctx, t) => {
     svg('rect', { x: 2, y: -28, width: 24, height: 56, rx: 12, fill: UP, stroke: '#141021', 'stroke-width': 2 }),
     svg('path', { d: 'M11,-6 l-5,6 l5,6 M17,-6 l5,6 l-5,6', fill: 'none', stroke: '#141021', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   field.style.cssText = 'touch-action:none;cursor:grab;outline-offset:2px';
+  // The middle of the stage turns by a sideways stroke, and a stroke up or down there scrolls the page past the figure.
+  const middle = svg('circle', { cx: CX, cy: CY, r: 100, fill: 'transparent' });
+  middle.style.cssText = 'touch-action:pan-y;cursor:grab';
   grip.style.cssText = 'touch-action:none;cursor:ew-resize';
   names.style.pointerEvents = 'none';
-  art.svg.append(names, field, grip);
+  art.svg.append(names, field, middle, grip);
 
   const face = () => field.setAttribute('aria-valuenow', String(turned()));
   const spin = (d: number) => { turn += d; last = 'turn'; face(); paint(); };
   let held: { a: number; moved: number; speed: number; when: number } | null = null;
   let coast = 0;
-  field.addEventListener('pointerdown', (e) => {
+  // Once down, the finger is the field's, wherever it landed.
+  for (const part of [field, middle]) part.addEventListener('pointerdown', (e) => {
     const [x, y] = at(e);
     coast++;
     held = { a: Math.atan2(y - CY, x - CX), moved: 0, speed: 0, when: performance.now() };
@@ -270,7 +296,8 @@ export const sliceFigure = figure(['color'], (ctx, t) => {
     if (d) { e.preventDefault(); spin(d); } else if ((e as KeyboardEvent).key === 'Enter') pick(CX, CY);
   });
   function pick(x: number, y: number): void {
-    const s = ready();
+    const s = slices[rock];
+    if (!s) return;
     const id = wholeAt(s, (x - CX) / R, (y - CY) / R, rad());
     picked = id === picked ? -1 : id;
     last = picked < 0 ? 'start' : 'pick';
@@ -282,7 +309,7 @@ export const sliceFigure = figure(['color'], (ctx, t) => {
   for (const end of ['pointerup', 'pointercancel']) grip.addEventListener(end, () => { grab = null; });
 
   const depth = slider('Thickness', { min: 0.02, max: 0.06, step: 0.001, value: thick, show: (v) => `${v.toFixed(3)} mm${Math.abs(v - STANDARD) < 1e-6 ? ', standard' : ''}`, onInput: (v) => { thick = v; last = 'thick'; paint(); check(); }, color: 'light' });
-  const which = pills('', { options: ROCKS.map((r) => r.name), value: 0, onInput: (v: number) => { rock = v; lay(); write(); }, color: COL.garnet });
+  const which = pills('', { options: ROCKS.map((r) => r.name), value: 0, onInput: (v: number) => { rock = v; lay(); paint(); }, color: COL.garnet });
   // Three names say what they are; without a label they fit one line of a phone.
   which.node.querySelector(':scope > span')?.remove();
   which.node.style.display = 'block';

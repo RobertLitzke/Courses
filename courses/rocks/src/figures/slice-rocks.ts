@@ -103,6 +103,11 @@ export interface Plan { seeds: Seed[]; laths: Lath[]; warp: number; spin?: numbe
 
 /** Grow a plan into a slice `size` points across; places in the plan run from -1 to 1. */
 export function grow(plan: Plan, size: number, seed: number): Slice {
+  const work = growing(plan, size, seed);
+  for (;;) { const k = work.next(); if (k.done) return k.value; }
+}
+/** The same a little at a time, so that a page can draw and answer a finger between the pieces. */
+export function* growing(plan: Plan, size: number, seed: number): Generator<void, Slice> {
   const rng = makeRng(seed);
   const crystals: Crystal[] = [];
   const add = (kind: Key, x: number, y: number, long: number, least = 0): number => {
@@ -143,6 +148,7 @@ export function grow(plan: Plan, size: number, seed: number): Slice {
   });
   const inside = (x: number, y: number) => x * x + y * y < 1.02;
   for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) {
+    if (!i && j % 8 === 0) yield;
     const x = (i + 0.5) * px - 1;
     const y = (j + 0.5) * px - 1;
     if (!inside(x, y)) continue;
@@ -170,6 +176,7 @@ export function grow(plan: Plan, size: number, seed: number): Slice {
 
   // Crystals with faces of their own, over the ground.
   for (const l of plan.laths) {
+    yield;
     const id = add(l.kind, l.x, l.y, l.long, l.show);
     const [co, si] = [Math.cos(l.long), Math.sin(l.long)];
     const r = Math.hypot(l.half, l.wide) + 0.02;
@@ -193,6 +200,7 @@ export function grow(plan: Plan, size: number, seed: number): Slice {
   }
 
   for (let p = 0; p < size * size; p++) {
+    if (p % (size * 8) === 0) yield;
     if (owner[p] < 0) continue;
     marks(crystals, owner[p], ((p % size) + 0.5) * px - 1, (Math.floor(p / size) + 0.5) * px - 1, edge[p], map, p * 4);
   }

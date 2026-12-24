@@ -14,8 +14,10 @@ type Tones = readonly [shade: string, mid: string, lit: string, rim: string];
 
 const near = (b: Box, x: number, y: number, r: number) => x > b[0] - r && x < b[2] + r && y > b[1] - r && y < b[3] + r;
 
-/** Paint the part `box` of the world on a canvas `wide` pixels across. */
-export function card(box: Box, wide: number, draw: (c: Ctx, box: Box, k: number) => void): Card {
+export type Painter = (c: Ctx, box: Box, k: number) => void;
+
+/** A picture of the part `box` of the world, `wide` pixels across; each call of `next` paints one more of its `parts`, and says whether any are left. */
+export function card(box: Box, wide: number, parts: readonly Painter[]): { card: Card; next: () => boolean } {
   const canvas = document.createElement('canvas');
   const k = wide / (box[2] - box[0]);
   canvas.width = wide;
@@ -25,9 +27,9 @@ export function card(box: Box, wide: number, draw: (c: Ctx, box: Box, k: number)
     c.setTransform(k, 0, 0, k, -box[0] * k, -box[1] * k);
     c.lineCap = 'round';
     c.lineJoin = 'round';
-    draw(c, box, k);
   }
-  return { canvas, box };
+  let i = 0;
+  return { card: { canvas, box }, next: () => { const part = parts[i++]; if (c && part) { c.save(); part(c, box, k); c.restore(); } return i < parts.length; } };
 }
 
 /** Sky, and hills in the morning haze: three thousand meters off. */
@@ -150,17 +152,16 @@ const NEAR_TREES: readonly Tree[] = [
   { x: -5.2, base: 2.6, tall: 6.4, seed: 3 }, { x: 5.4, base: 2.6, tall: 7, seed: 5 }, { x: -2.9, base: 2.5, tall: 5.4, seed: 8 }, { x: 3.2, base: 2.5, tall: 4.7, seed: 13 },
   { x: -0.72, base: 2.6, tall: 6.2, seed: 21, lean: 0.01 }, { x: 1.5, base: 2.4, tall: 3.9, seed: 34 }, { x: 0.62, base: 2.7, tall: 2.5, seed: 55 }, { x: -1.9, base: 2.8, tall: 2.9, seed: 56 }, { x: 4.3, base: 2.8, tall: 2.7, seed: 57 },
 ];
-export function pines(c: Ctx, b: Box, k: number): void {
-  for (const t of NEAR_TREES) pine(c, b, k, t, NEAR_PINE, NEAR_BARK);
+const stand = (trees: readonly Tree[], from: number, tones: Tones, bark: Tones): Painter => (c, b, k) => { for (const t of trees.slice(from, from + 12)) pine(c, b, k, t, tones, bark); };
+export const pines: readonly Painter[] = [stand(NEAR_TREES.slice(0, 5), 0, NEAR_PINE, NEAR_BARK), stand(NEAR_TREES, 5, NEAR_PINE, NEAR_BARK), (c, b, k) => {
   meadow(c, b, k, 2.1, 91, ['#3e4a2a', '#7d7a3c', '#c2a552', '#f0d488']);
-}
+}];
 const FAR_TREES: readonly Tree[] = (() => {
   const rng = makeRng(61);
   return Array.from({ length: 17 }, (_, i) => ({ x: -10.4 + i * 1.32 + (rng() - 0.5) * 0.7, base: 3.4, tall: 6.6 + rng() * 3.6, seed: 100 + i }))
     .concat(Array.from({ length: 19 }, (_, i) => ({ x: -10.2 + i * 1.14 + (rng() - 0.5) * 0.5, base: 3.4, tall: 3.3 + rng() * 1.7, seed: 200 + i })));
 })();
-export function farPines(c: Ctx, b: Box, k: number): void {
-  for (const t of FAR_TREES) pine(c, b, k, t, FAR_PINE, FAR_BARK);
+export const farPines: readonly Painter[] = [...[0, 12, 24].map((i) => stand(FAR_TREES, i, FAR_PINE, FAR_BARK)), (c, b) => {
   // Air between here and there, on the trees alone, and mist among the trunks.
   c.globalCompositeOperation = 'source-atop';
   c.fillStyle = 'rgba(150,166,140,0.24)';
@@ -170,7 +171,7 @@ export function farPines(c: Ctx, b: Box, k: number): void {
   g.addColorStop(0, 'rgba(244,208,136,0)'); g.addColorStop(1, 'rgba(214,176,108,0.5)');
   c.fillStyle = g;
   c.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]);
-}
+}];
 
 /** Dry meadow grass from `top` down. */
 function meadow(c: Ctx, b: Box, k: number, top: number, seed: number, tones: Tones): void {

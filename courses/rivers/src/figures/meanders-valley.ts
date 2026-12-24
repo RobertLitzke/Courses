@@ -10,7 +10,7 @@
 
 import { el, svg } from 'didactics/dom';
 import { redraw } from 'didactics/draw';
-import { stage, type Stage } from '../../../../models/diagram-art/src/stage';
+import { stage, type Ctx, type Stage } from '../../../../models/diagram-art/src/stage';
 import { words } from '../../../../models/diagram-art/src/type';
 import { figure, frame, pills } from './kit';
 import { INK, NIGHT } from './look';
@@ -26,6 +26,8 @@ const LEAST = 40;
 
 export const valleyFigure = figure(['loops'], (ctx, t) => {
   let ground: Ground | null = null;
+  /** The valley while its past is still being worked out. */
+  let young: Ground | null = null;
   let art: Stage;
   let view: Picture | null | undefined;
   let map = 0;
@@ -36,20 +38,27 @@ export const valleyFigure = figure(['loops'], (ctx, t) => {
   let on = false;
   let stale = true;
   let stroke: [number, number][] | null = null;
+  let strokes = 0;
   const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   art = stage(W, H, (c) => {
     c.fillStyle = '#0d2f33';
     c.fillRect(0, 0, W, H);
-    if (!ground) return;
-    if (view === undefined) view = picture();
-    if (view) {
-      if (stale) view.take(ground, map > 0 || wanted > 0);
-      stale = false;
-      const k = Math.min(c.getTransform().a * 0.85, 1000 / W);
-      c.imageSmoothingQuality = 'high';
-      c.drawImage(view.draw(Math.round(W * k), Math.round(H * k), map), 0, 0, W, H);
-    } else plain(c, ground, map > 0.5);
+    const land = ground ?? young;
+    if (!land) return;
+    const valley = (to: Ctx) => {
+      if (view === undefined) view = picture();
+      if (view) {
+        if (stale) view.take(land, map > 0 || wanted > 0);
+        stale = false;
+        const k = Math.min(c.getTransform().a * 0.85, 1000 / W);
+        to.imageSmoothingQuality = 'high';
+        to.drawImage(view.draw(Math.round(W * k), Math.round(H * k), map), 0, 0, W, H);
+      } else plain(to, land, map > 0.5);
+    };
+    // Under a stroke the valley stands still, so it is worked out once and only copied.
+    if (stroke) art.still(c, 'valley', valley, { key: strokes });
+    else valley(c);
     if (stroke && stroke.length > 1) {
       const l: Line = { x: stroke.map((p) => p[0]), y: stroke.map((p) => p[1]) };
       c.lineCap = c.lineJoin = 'round';
@@ -66,7 +75,7 @@ export const valleyFigure = figure(['loops'], (ctx, t) => {
 
   const since = () => (ground ? ground.year - (given?.year ?? 0) : 0);
   const say = (): string => {
-    if (!ground) return 'The river is laying down its valley…';
+    if (!ground) return 'The river is laying down its valley, 3,200 years of it. Sand and lakes lie where it has just been, and forest grows on whatever it leaves alone.';
     const { winding, spacing } = measure(ground.line);
     const [yrs, cuts] = [Math.round(since()), ground.cuts];
     const long = `${winding.toFixed(1)} times as long as the valley`;
@@ -77,7 +86,7 @@ export const valleyFigure = figure(['loops'], (ctx, t) => {
       : `The loops slide downstream as they grow, and ${cuts ? `${cuts} ${cuts === 1 ? 'has' : 'have'} been cut off` : 'leave sand on their insides'}. Straighten the river, or draw it a new course, and see what it makes of it.`;
     const yours = given.straight ? 'straight course' : 'course you drew';
     if (yrs < STEP) return given.straight ? 'The river now runs straight, and its old bends are left as standing water. Run the years and see how long it stays this way.' : 'The river takes the course you drew, and its old bends are left as standing water. Run the years and see what it keeps of your line.';
-    if (ground.year - lastCut < 50) return `A loop has closed on itself, and the river takes the short way. The old loop is an oxbow lake, which will fill with mud and plants over the next few hundred years.`;
+    if (cuts < 3 && ground.year - lastCut < 50) return `A loop has closed on itself, and the river takes the short way. The old loop is an oxbow lake, which will fill with mud and plants over the next few hundred years.`;
     if (winding < 1.04) return `After ${years} years the river is still almost straight. Here and there the banks are a little uneven and turn the water to one side, and that is enough to start a bend.`;
     if (!cuts && winding < 1.9 && given.straight && spacing) return `After ${years} years the small bends have grown into loops, about ${Math.round(spacing)} channel widths from one to the next. All of them are sliding downstream.`;
     if (!cuts) return `After ${years} years the river is ${long}. Each loop wears away its outer bank, leaves sand on the inside, and slides downstream as it grows.`;
@@ -85,6 +94,7 @@ export const valleyFigure = figure(['loops'], (ctx, t) => {
   };
   const write = () => {
     const parts: (SVGElement | null)[] = [];
+    if (!ground && young && young.year < 0) parts.push(words(13, 33, `${(Math.round(-young.year / 100) * 100).toLocaleString('en-US')} years ago`, { as: 'figure' }));
     if (ground) {
       parts.push(
         words(13, 33, !given && !since() ? 'Today' : `${Math.round(since()).toLocaleString('en-US')} years`, { as: 'figure' }),
@@ -172,6 +182,7 @@ export const valleyFigure = figure(['loops'], (ctx, t) => {
   art.node.addEventListener('pointerdown', (e) => {
     if (!ground) return;
     stroke = [at(e)];
+    strokes++;
     art.node.setPointerCapture?.(e.pointerId);
   });
   art.node.addEventListener('pointermove', (e) => {
@@ -229,21 +240,33 @@ export const valleyFigure = figure(['loops'], (ctx, t) => {
   write();
   ctx.closed.addEventListener('abort', () => { on = false; view?.close(); }, { once: true });
 
-  // The valley's own past is worked out a little at a time, so the page never stalls.
+  // The valley's own past is worked out a little at a time, so the page never
+  // stalls, and shown as it is laid down.
   const making = oldValley();
-  const make = (ms: number) => {
+  let shown = -1e9;
+  const chunk = () => {
+    if (ctx.closed.aborted) return;
     const from = performance.now();
-    for (;;) {
+    do {
       const r = making.next();
-      if (r.done) { ground = r.value; break; }
-      if (performance.now() - from > ms) return false;
+      if (r.done) {
+        ground = r.value;
+        stale = true;
+        go.disabled = level.disabled = false;
+        show();
+        paint();
+        return;
+      }
+      young = r.value;
+    } while (performance.now() - from < 9);
+    // With reduced motion the first picture stands until the last is ready.
+    if (performance.now() - shown > 160 && (!calm || shown < 0) && visible()) {
+      stale = true;
+      paint();
+      shown = performance.now();
     }
-    go.disabled = level.disabled = false;
-    show();
-    paint();
-    return true;
+    setTimeout(chunk, 0);
   };
-  const chunk = () => { if (!ctx.closed.aborted && !make(9)) setTimeout(chunk, 8); };
   setTimeout(chunk, 0);
   return f.node;
 });

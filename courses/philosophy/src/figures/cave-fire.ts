@@ -34,7 +34,7 @@ export const PART = {
   head: [-0.215, 0.497, 0.036, -0.318, 0.425, 0.018],
   ear: [-0.202, 0.515, 0.0145, -0.176, 0.556, 0.0035],
   fore: [-0.12, 0.26, 0.03, -0.165, 0, 0.0125],
-  fore2: [-0.105, 0.26, 0.032, -0.082, 0, 0.0125],
+  fore2: [-0.105, 0.26, 0.02, -0.082, 0, 0.0125],
   thigh: [0.14, 0.27, 0.05, 0.19, 0.135, 0.018],
   shank: [0.19, 0.135, 0.018, 0.168, 0, 0.0125],
   thigh2: [0.12, 0.27, 0.05, 0.118, 0.14, 0.019],
@@ -53,6 +53,8 @@ export interface Held {
   parts: readonly Part[];
   /** The poles it is held up by, straight down from these places. */
   poles: readonly number[];
+  /** Thin sticks that hold it up inside its own outline. */
+  props?: readonly Taper[];
 }
 
 /** The clay horse. */
@@ -61,8 +63,8 @@ export const HORSE: Held = { name: 'a horse of clay', far: 1, axis: 0, parts: Ob
 export const ODDS: readonly Held[] = [
   { name: 'a club and a drinking horn', far: 0.68, axis: -0.165, parts: ['neck', 'head', 'ear', 'fore'], poles: [-0.165] },
   { name: 'a crooked staff', far: 0.84, axis: 0.248, parts: ['dock', 'tail'], poles: [0.248] },
-  { name: 'a forked branch', far: 1.02, axis: 0.078, parts: ['thigh2', 'shank2'], poles: [0.078] },
-  { name: 'a jar on two poles', far: 1.24, axis: 0.01, parts: ['barrel', 'chest', 'lip', 'fore2', 'thigh', 'shank'], poles: [-0.082, 0.168] },
+  { name: 'a forked branch', far: 1.02, axis: 0.078, parts: ['thigh', 'shank', 'thigh2', 'shank2'], poles: [0.078] },
+  { name: 'a jar on two poles', far: 1.24, axis: 0.01, parts: ['barrel', 'chest', 'lip', 'fore2'], poles: [-0.082, 0.17], props: [[0.17, 0, 0.0125, 0.178, 0.27, 0.0125]] },
 ];
 
 /** The two things: the sign of the angle each is held at. */
@@ -120,6 +122,7 @@ export function distance(p: V3, which: Which, s: State): number {
   for (const h of which === 'horse' ? [HORSE] : ODDS) {
     const q = inside(p, SIDES[which], h, s);
     for (const k of h.parts) d = Math.min(d, taper(q, PART[k]) * h.far);
+    for (const k of h.props ?? []) d = Math.min(d, taper(q, k) * h.far);
     for (const x of h.poles) d = Math.min(d, taper(q, [x, 0, 0.0125, x, -0.4, 0.0125]) * h.far);
   }
   return d;

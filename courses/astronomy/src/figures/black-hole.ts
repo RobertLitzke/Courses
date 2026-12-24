@@ -43,18 +43,23 @@ export const blackHoleFigure = figure(['ring'], (ctx, t) => {
   const art = stage(W, H, (c) => look.paint(c, eye, scene()), 0.25);
   const f = frame({ drawing: art.node, lines: 4 });
   const g = svg('g');
-  art.svg.append(g);
+  // Antares itself: a finger on it moves the sky any way at once, where elsewhere a stroke up or down scrolls the page.
+  const star = svg('circle', { r: 26, fill: 'transparent' });
+  star.style.touchAction = 'none';
+  art.svg.append(g, star);
   art.svg.setAttribute('aria-label', 'The sky behind a black hole, seen from close by. Drag, or use the arrow keys, to move the sky round behind it.');
 
   const words = () => {
     const [cx, cy] = [W / 2, H / 2];
     const { near, round, angle } = look.images(eye, ANTARES);
     const ringed = what > 0 && angle < 0.5 * DEG;
+    star.style.display = near && !ringed ? '' : 'none';
+    if (near) { star.setAttribute('cx', near[0].toFixed(1)); star.setAttribute('cy', near[1].toFixed(1)); }
     const parts: SVGElement[] = [
       LOOK.cream(12, 26, ['Empty space', 'A neutron star', 'A black hole'][what], { as: 'title', edge: EDGE }),
       LOOK.pale(12, 43, what ? 'the mass of two Suns' : 'the sky as it is', { edge: EDGE }),
     ];
-    if (what === 2 && now.body <= RS) {
+    if (what === 2 && now.body <= RS && now.mass > 0.99) {
       const [r, dark] = [look.straight(away / RS), look.disc()];
       parts.push(svg('circle', { cx, cy, r: r.toFixed(1), fill: 'none', stroke: INKS.cream, 'stroke-width': 1.3, 'stroke-dasharray': '4 3.5', opacity: 0.85 }));
       if (dark > 44) parts.push(LOOK.cream(cx, cy + Math.min(r + 15, dark - 6), 'horizon', { anchor: 'middle' }));
@@ -169,6 +174,7 @@ export const blackHoleFigure = figure(['ring'], (ctx, t) => {
 
   // ---- How near, and what is there ----
   const near = anySlider('Your distance', { value: away, min: 25, max: 400, scale: 'log', show: km, color: COL.light, onInput: (v) => { away = v; last = 'near'; place(); } });
+  let swaps = 0;
   const swap = (i: number) => {
     const from = { ...now };
     const to = { mass: i ? 1 : 0, body: i === 1 ? STAR : 0 };
@@ -176,6 +182,8 @@ export const blackHoleFigure = figure(['ring'], (ctx, t) => {
     const [a, b] = [from.mass < 0.01 ? 0 : from.body || RS, to.mass ? to.body || (from.mass < 0.01 ? 0 : RS) : 0];
     [what, last] = [i, 'what'];
     let k = 0;
+    // On a count of its own: a finger that takes hold of the sky meanwhile must not leave it half changed.
+    const id = ++swaps;
     const step = (dt: number) => {
       k = Math.min(1, k + dt / 0.8);
       const e = k * k * (3 - 2 * k);
@@ -185,12 +193,21 @@ export const blackHoleFigure = figure(['ring'], (ctx, t) => {
       if (k === 1) check();
       return k < 1;
     };
-    if (reducedMotion() || !art.node.clientWidth) { run++; step(9); } else move(step);
+    if (reducedMotion() || !art.node.clientWidth) { step(9); return; }
+    let then = performance.now();
+    const tick = (at: number) => {
+      if (id !== swaps || ctx.closed.aborted) return;
+      const dt = Math.max(0, Math.min(0.05, (at - then) / 1000));
+      then = at;
+      if (step(dt)) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   };
   const things = pills('In the middle', { options: THINGS, value: what, color: COL.light, onInput: swap }).node;
   // The pills say it all, and without the label they fit one row.
   things.style.display = 'block';
   (things.firstElementChild as HTMLElement).style.display = 'none';
+  for (const p of things.querySelectorAll<HTMLElement>('.fig-pill')) p.style.paddingInline = 'clamp(7px, 2.4vw, 13px)'; // one row on a phone 360 px wide too
   f.controls.append(near.node, things);
   ctx.closed.addEventListener('abort', () => { run++; look.close(); }, { once: true });
   place();

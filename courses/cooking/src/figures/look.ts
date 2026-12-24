@@ -97,6 +97,29 @@ export function flame(c: Ctx, x: number, y: number, tall: number, lean = 0): voi
   }
 }
 
+/**
+ * A gas flame standing on (0, 0) and pointing up, `tall` high: clear blue with a
+ * bright cone at its foot, and a soft orange tip that grows with the gas. Light
+ * laid on light, with no edge anywhere.
+ */
+export function gasFlame(c: Ctx, tall: number, lean = 0): void {
+  c.save();
+  c.globalCompositeOperation = 'lighter';
+  for (const [at, wide, high, color, a] of [
+    [0.42, 7.4, 0.62, '#2b5fd8', 0.6], [0.72, 4.8, 0.42, '#f08a34', 0.5], [0.22, 3.4, 0.34, '#9fd0ff', 0.8],
+  ] as const) {
+    c.save();
+    c.translate(lean * at, -tall * at);
+    c.scale(wide / 10, (tall * high) / 10);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, 10);
+    for (const [k, b] of [[0, 1], [0.35, 0.72], [0.7, 0.22], [1, 0]]) g.addColorStop(k, fade(color, a * b));
+    c.fillStyle = g;
+    c.fillRect(-10, -10, 20, 20);
+    c.restore();
+  }
+  c.restore();
+}
+
 /** Steam rising from a line `x0` to `x1` at height `y`, up to `rise`. `amount` 0 to 1; `run` moves it on. */
 export function steam(c: Ctx, x0: number, x1: number, y: number, rise: number, amount: number, run: number): void {
   const n = Math.round(8 + 20 * amount);

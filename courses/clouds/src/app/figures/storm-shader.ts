@@ -65,15 +65,15 @@ float one(vec3 p, vec4 a, vec4 b, vec4 c, bool fine) {
   if (b.x <= 0.) return 99.;
   float up = clamp((p.z - BASE) / max(.5, a.w - BASE), 0., 1.);
   vec2 q = p.xy - vec2(a.x + a.z * pow(up, 1.35), a.y);
-  // The tower: broad at the foot, drawn in at the waist, domed on top. Dying, it thins from the foot up.
-  float r = b.x * (1.12 - .42 * up + .40 * up * up + .38 * pow(up, 6.)) * mix(.62 + .38 * up, 1., b.y);
+  // The tower: broad all the way, a little narrower toward its domed top. It has no waist, which would make a stalk of it.
+  float r = b.x * (1.34 - .2 * up) * mix(.88 + .12 * up, 1., b.y);
   float far = length(q);
   float tower = smax(far - r, p.z - a.w + far * far * .1, 1.6);
   // Lesser towers going up beside it, on the side the warm air comes from, each shorter than the last.
-  float s1 = smax(length(q - vec2(-2.7, -1.6)) - 2.2 - .15 * up, p.z - mix(BASE, a.w * .74, b.y * b.y), 1.6);
-  float s2 = smax(length(q - vec2(-6., -2.4)) - 1.55, p.z - mix(BASE, min(a.w, 5.4), min(1., b.y * 1.1)), 1.4);
+  float s1 = smax(length(q - vec2(-3.2, -1.6)) - 2.6 - .15 * up, p.z - mix(BASE, a.w * .78, b.y * b.y), 1.6);
+  float s2 = smax(length(q - vec2(-6., -2.4)) - 1.9, p.z - mix(BASE, min(a.w, 6.2), min(1., b.y * 1.1)), 1.4);
   float s3 = smax(length(q - vec2(-9., -2.9)) - 1., p.z - mix(BASE, min(a.w, 3.2), min(1., b.y * 1.1)), 1.);
-  float s4 = smax(length(q - vec2(2.3, 2.6)) - 2., p.z - mix(BASE, a.w * .55, b.y), 1.4);
+  float s4 = smax(length(q - vec2(3.1, 1.9)) - 2.3, p.z - mix(BASE, a.w * .62, b.y), 1.4);
   tower = smin(smin(tower, min(s1, s4), 1.), min(s2, s3), .6);
   // Dying, holes open in it and its foot rains away.
   if (b.y < 1.) tower = smax(tower + (1. - b.y) * .5, BASE + 9. * (1. - b.y) * (1. - b.y) - p.z, .1 + 2. * (1. - b.y));
@@ -81,15 +81,15 @@ float one(vec3 p, vec4 a, vec4 b, vec4 c, bool fine) {
   thin = b.y;
   wisp = 0.;
   if (c.x > .3) {
-    // The anvil: a sheet against its level, thick by the tower and thin at its rim, blown downwind.
+    // The anvil: a sheet with a flat top against its level, its underside sloping up from the tower to a thin rim, blown downwind.
     vec2 m = vec2(c.x + c.y * .5, c.x * mix(1., .8, clamp(c.y / 30., 0., 1.)));
     vec2 e = (p.xy - vec2(a.x + a.z + c.y * .5, a.y)) / m;
     float l = length(e);
-    float edge = 1. + .5 * (puff(vec3(normalize(e + 1e-4) * .17 + a.x * .05, .31)) - .5);
-    float thick = mix(1.35, .22, smoothstep(0., 1., l)) * (.35 + .65 * c.z);
-    float mid = b.w - .35 + .35 * l;
-    float sheet = smax((l - edge) * min(m.x, m.y), abs(p.z - mid) - thick, .5) + (1. - c.z) * .5;
-    float k = smin(d, sheet, 3.4);
+    // How ragged the rim is, looked up only near it.
+    float edge = l < .6 ? 1. : l > 1.5 ? 1.35 : 1. + .7 * (puff(vec3(normalize(e + 1e-4) * .23 + a.x * .05, .31)) - .5);
+    float thick = mix(1.3, .14, smoothstep(0., .95, l)) * (.35 + .65 * c.z);
+    float sheet = smax((l - edge) * min(m.x, m.y), abs(p.z - b.w - .25 + thick) - thick, .3) + (1. - c.z) * .5;
+    float k = smin(d, sheet, 2.2);
     wisp = smoothstep(0., 1., (d - sheet) * .42 + .42);
     d = k;
   }

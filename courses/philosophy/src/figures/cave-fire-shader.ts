@@ -9,10 +9,11 @@ const n = (v: number) => (Number.isInteger(v) ? `${v}.` : v.toFixed(5));
 const still = { walk: 0, turn: 0 };
 
 /** What each part is made of, by number: see `paint` below. */
-const STUFF: Partial<Record<Part, number>> = { neck: 2, fore: 2, head: 3, ear: 2, dock: 4, tail: 4, thigh2: 5, shank2: 5, barrel: 6, chest: 6, lip: 6 };
+const STUFF: Partial<Record<Part, number>> = { neck: 2, fore: 2, head: 3, ear: 2, dock: 4, tail: 4, thigh: 5, shank: 5, thigh2: 5, shank2: 5, barrel: 6, chest: 6, lip: 6 };
 
 const tapers = (h: Held, clay: boolean) => [
   ...h.parts.map((k) => `add(d, m, taper(q, vec3(${PART[k].slice(0, 3).map(n)}), vec3(${PART[k].slice(3).map(n)})), ${clay ? 1 : (STUFF[k] ?? 7)}.);`),
+  ...(h.props ?? []).map((k) => `add(d, m, taper(q, vec3(${k.slice(0, 3).map(n)}), vec3(${k.slice(3).map(n)})), 7.);`),
   ...h.poles.map((x) => `add(d, m, rod(q, ${n(x)}), 7.);`),
 ].join('\n    ');
 
@@ -35,7 +36,7 @@ const held = (h: Held, side: number, clay: boolean, more = '') => {
 
 /** Everyone who holds something up, standing under it. */
 const people = [[outside([0, 0, 0], SIDES.horse, HORSE, still), 0.12] as const, ...ODDS.map((h) => [outside([h.axis, 0, 0], SIDES.odds, h, still), 0.12] as const)]
-  .map(([p, off]) => `best = person(p - vec3(${n(p[0] - 0.02)} + walk, 0., ${n(p[2] + off)}), best);`).join('\n  ');
+  .map(([p, off], i) => `best = person(p - vec3(${n(p[0] - 0.02)} + walk, 0., ${n(p[2] + off)}), ${i}., best);`).join('\n  ');
 
 export const CAVE = `
 uniform vec3 eye;
@@ -50,6 +51,7 @@ uniform float clock;
 uniform sampler2D rock; // height, and its slope both ways
 
 vec3 at_;              // the last thing looked up, in its own coordinates
+float who_;            // and, of the carriers, which one
 const bool yes = true;
 
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -86,19 +88,29 @@ vec2 things(vec3 p, bool keep) {
   return best;
 }
 
-vec2 person(vec3 p, vec2 best) {
+float arm(vec3 p, vec3 a, vec3 b, float r) { p -= a; b -= a; return length(p - b * clamp(dot(p, b) / dot(b, b), 0., 1.)) - r; }
+
+/** Someone with a pole in both hands, back to the fire: a tunic, a cloak thrown over the left shoulder, short hair. */
+vec2 person(vec3 p, float who, vec2 best) {
   float b = length(vec2(length(p.xz), max(p.y - 1.45, 0.))) - .34;
   if (b > .1) return b < best.x ? vec2(b, 0.) : best;
-  float robe = taper(p, vec3(0., .2, .2), vec3(0., 1.12, .125));
-  robe += .012 * sin(atan(p.z, p.x) * 11.) * smoothstep(1.15, .5, p.y);
-  float head = length((p - vec3(.01, 1.37, 0.)) * vec3(1., .86, 1.)) - .085;
-  // Both hands on the pole, at chest height, on the wall's side.
-  vec3 a = vec3(abs(p.x) - .1, p.y - 1.13, p.z);
-  vec3 u = vec3(-.07, .08, -.13);
-  float arm = length(a - u * clamp(dot(a, u) / dot(u, u), 0., 1.)) - .033;
-  if (robe < best.x) best = vec2(robe, 8.);
-  if (head < best.x) best = vec2(head, 9.);
-  if (arm < best.x) best = vec2(arm, 9.);
+  vec3 s = vec3(abs(p.x), p.yz);
+  float ring = atan(p.z, p.x);
+  float robe = taper(p, vec3(0., .2, .2), vec3(0., 1.06, .125));
+  robe += (.012 * sin(ring * 11. + who * 2. + p.y * 2.) + .005 * sin(ring * 23. - p.y * 5.)) * smoothstep(1.15, .6, p.y);
+  robe = min(robe, taper(s, vec3(0., 1.16, .07), vec3(.135, 1.115, .066)));
+  robe = min(robe, arm(s, vec3(.15, 1.11, 0.), vec3(.205, .95, -.05), .05));
+  float head = length((p - vec3(0., 1.37, -.008)) * vec3(1.16, .87, 1.)) - .087;
+  head = min(head, arm(p, vec3(0., 1.18, .012), vec3(0., 1.31, .004), .043));
+  head = min(head, length((s - vec3(.08, 1.365, .004)) * vec3(1.6, 1., 1.)) - .021);
+  float hair = length((p - vec3(0., 1.392, .014)) * vec3(1.12, .98, 1.)) - .093 + .004 * sin(p.x * 90.) * sin(p.y * 80. + p.z * 70.);
+  hair = max(hair, 1.335 - p.y - smoothstep(-.02, -.09, p.z) * .2);
+  float fore = arm(s, vec3(.205, .95, -.05), vec3(.03, 1.17, -.125), .031);
+  float near_ = min(min(robe, head), min(hair, fore));
+  if (near_ < best.x) {
+    best = vec2(near_, near_ == robe ? 8. : near_ == hair ? 17. : 9.);
+    at_ = p; who_ = who;
+  }
   return best;
 }
 
@@ -242,7 +254,7 @@ vec3 paint(float m, vec3 p, vec3 q, inout vec3 nrm, inout float shine) {
     float band = step(abs(u.y), 1.5);
     float line = step(abs(abs(u.y) - 1.35), .12);
     float rays = step(.145, x) * step(abs(fract(a * 18.) - .5) * 2., (.2 - x) / .055);
-    float lip = step(x, -.185) * step(-.2, x);
+    float lip = step(x, -.172) * step(.026, length(vec2(q.y - .31, q.z))); // round its dark mouth
     float dark = max(step(x, -.115), step(.187, x));
     dark = max(dark, max(step(abs(x - .058), .006), step(abs(x + .082), .006)));
     dark = max(dark, max(band * max(key * step(abs(u.y), 1.), line), rays));
@@ -250,10 +262,16 @@ vec3 paint(float m, vec3 p, vec3 q, inout vec3 nrm, inout float shine) {
     return mix(clay * 1.12, glaze, clamp(dark * (1. - lip), 0., 1.));
   }
   if (m < 7.5) return vec3(.3, .18, .09);
-  if (m < 8.5) return p.y < .36 ? vec3(.4, .17, .09) : vec3(.075, .05, .05);
-  if (m < 9.5) return p.y > 1.385 ? vec3(.03, .02, .02) : vec3(.5, .21, .11);
+  if (m < 8.5) { // the tunic, and the cloak over it with its woven border
+    vec3 cloak = who_ < .5 ? vec3(.15, .042, .032) : who_ < 1.5 ? vec3(.2, .13, .07) : who_ < 2.5 ? vec3(.075, .085, .08) : who_ < 3.5 ? vec3(.23, .1, .045) : vec3(.12, .06, .06);
+    float over = q.y + q.x * 1.5 - 1.18 + .02 * sin(q.x * 21.);
+    float wool = .85 + .3 * texture(rock, vec2(atan(q.z, q.x) * 1.3, q.y * 1.5)).x;
+    return mix(cloak, vec3(.32, .24, .16), smoothstep(-.004, .004, over)) * mix(1., 2.4, step(abs(over + .028), .007)) * wool;
+  }
+  if (m < 9.5) return vec3(.42, .19, .1);
   if (m < 10.5) return vec3(.17, .1, .08);
   if (m < 11.5) return vec3(.05, .03, .025);
+  if (m > 16.5) return mix(vec3(.03, .018, .014), vec3(.08, .045, .028), texture(rock, vec2(atan(q.z, q.x) * 3., q.y * 6.)).x);
   if (m > 15.5) { shine = 1.; return vec3(.22, .2, .2); }
   if (m > 14.5) { return vec3(.05, .03, .025); }
   if (m > 13.5) return vec3(.35, .16, .08);
