@@ -34,6 +34,7 @@ These hold in every course. A course's look adds to them and never overrides one
 - `traffic.ts`: `traffic()`, a layer of marks that move: pass it every mark each frame with a `key`, and it moves each one's own element. `PACE` is the speed, `TRAIL` the longest trail.
 - `tone.ts`: `contrast`, `readable`, `blend` (a mix that is still #rrggbb).
 - `stage.ts`: `stage(w, h, draw, film?)` is the canvas of a marquee with a sheet of words over it, sized to the column. `still` keeps a part of the scene that does not change and copies it in, `paint` repaints, and `stir` gives motion that runs while the reader drags or plays and then rests.
+- `gl.ts`: `shade(body)`, a fragment shader over a whole canvas, for a showpiece whose picture is worked out for every pixel (bent light, focus, clouds). Null without WebGL 2.
 - `land.ts`: a block of real land (a Didactics relief) in perspective with a low sun, its sides cut to show the beds, and water a model moves over it. WebGL 2 with no library; `land()` gives null where there is none, and the figure falls back to a flat map. Geology's `bretz-flood.ts` is the example.
 - `sheet.ts`: the grained ground of an everyday SVG figure, and `glide` for a change that eases in.
 - `paint.ts`: for a canvas: colors mixed from a palette (`mix`, `fade`), gradients (`ramp`), soft light (`glow`), shapes (`shape`, `sweep` for smooth lines), uneven ground (`wander`, `land`), stars, and the film of grain.
