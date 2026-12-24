@@ -1,0 +1,24 @@
+{
+  "title": "Showpieces: Xs and Os",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "football",
+  "items": [
+    {
+      "course": "football",
+      "lesson": "chess",
+      "id": "pocket",
+      "title": "The play from the quarterback's eyes",
+      "marquee": true,
+      "purpose": "Work out from the safeties' first steps which coverage this is, and so which receiver will have grass around him when the ball arrives.",
+      "now": "New figure.",
+      "states": [
+        "const T=()=>parseFloat([...f.querySelectorAll('svg text')].find(x=>/^[\\d.]+ s$/.test(x.textContent))?.textContent??-1); const until=async(g)=>{for(let i=0;i<900&&!g();i++)await wait(20)}; const n=f.querySelector('[role=application]'); const key=(k)=>n.dispatchEvent(new KeyboardEvent('keydown',{key:k})); click('Snap'); await until(()=>T()>=1.4)",
+        "const T=()=>parseFloat([...f.querySelectorAll('svg text')].find(x=>/^[\\d.]+ s$/.test(x.textContent))?.textContent??-1); const until=async(g)=>{for(let i=0;i<900&&!g();i++)await wait(20)}; const n=f.querySelector('[role=application]'); const key=(k)=>n.dispatchEvent(new KeyboardEvent('keydown',{key:k})); const e=(t,x)=>n.dispatchEvent(new PointerEvent(t,{clientX:x,bubbles:true,pointerId:1})); e('pointerdown',100); for(let x=100;x<230;x+=20)e('pointermove',x); e('pointerup',230); click('Snap'); await until(()=>T()>=1.6); key('h'); await until(()=>T()>=2.2)",
+        "const T=()=>parseFloat([...f.querySelectorAll('svg text')].find(x=>/^[\\d.]+ s$/.test(x.textContent))?.textContent??-1); const until=async(g)=>{for(let i=0;i<900&&!g();i++)await wait(20)}; const n=f.querySelector('[role=application]'); const key=(k)=>n.dispatchEvent(new KeyboardEvent('keydown',{key:k})); const R=()=>f.querySelector('.fig-readout').textContent; const done=()=>until(()=>/^(Cover|Quarters)/.test(R())); click('Snap'); await until(()=>T()>=1.6); key('h'); await done(); set(1,1.6); set(0,600)",
+        "const T=()=>parseFloat([...f.querySelectorAll('svg text')].find(x=>/^[\\d.]+ s$/.test(x.textContent))?.textContent??-1); const until=async(g)=>{for(let i=0;i<900&&!g();i++)await wait(20)}; const n=f.querySelector('[role=application]'); const key=(k)=>n.dispatchEvent(new KeyboardEvent('keydown',{key:k})); const R=()=>f.querySelector('.fig-readout').textContent; const done=()=>until(()=>/^(Cover|Quarters)/.test(R())); click('Snap'); await until(()=>T()>=1.6); key('h'); await done(); set(1,2.6); set(0,1000)",
+        "const T=()=>parseFloat([...f.querySelectorAll('svg text')].find(x=>/^[\\d.]+ s$/.test(x.textContent))?.textContent??-1); const until=async(g)=>{for(let i=0;i<900&&!g();i++)await wait(20)}; const n=f.querySelector('[role=application]'); const key=(k)=>n.dispatchEvent(new KeyboardEvent('keydown',{key:k})); const R=()=>f.querySelector('.fig-readout').textContent; const done=()=>until(()=>/^(Cover|Quarters)/.test(R())); click('Snap'); await until(()=>T()>=1.6); key('h'); await done(); await until(()=>T()<=0.02); await until(()=>T()>=2.2)",
+        "const T=()=>parseFloat([...f.querySelectorAll('svg text')].find(x=>/^[\\d.]+ s$/.test(x.textContent))?.textContent??-1); const until=async(g)=>{for(let i=0;i<900&&!g();i++)await wait(20)}; const n=f.querySelector('[role=application]'); const key=(k)=>n.dispatchEvent(new KeyboardEvent('keydown',{key:k})); const R=()=>f.querySelector('.fig-readout').textContent; const done=()=>until(()=>/^(Cover|Quarters)/.test(R())); click('Snap'); await until(()=>T()>=1.6); key('h'); await done(); click('Next snap'); await until(()=>T()>=1.6); key('y'); await done(); click('Next snap'); await until(()=>T()>=1.4); key('x'); await done(); set(1,2.4); set(0,1000)"
+      ]
+    }
+  ]
+}

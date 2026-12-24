@@ -39,6 +39,7 @@ import { historyStill, supernovaFigure } from './speeding';
 import { convergeFigure } from './beginning';
 import { muonRainFigure } from './muon-rain';
 import { lightClockFigure, lightConeStill } from './muons';
+import { blackHoleFigure } from './black-hole';
 import { benchFigure, sunLinesFigure } from './spectra';
 import { fuelFigure } from './sunshine';
 import { thermostatFigure } from './thermostat';
@@ -109,6 +110,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   // Lesson 18
   squash: squashFigure,
   'same-orbit': sameOrbitStill,
+  'black-hole-sky': blackHoleFigure,
   'tipping-cones': tippingStill,
   // Lesson 19
   shapley: shapleyStill,

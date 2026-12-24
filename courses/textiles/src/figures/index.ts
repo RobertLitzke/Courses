@@ -15,6 +15,7 @@ import { fibresStill } from './fibres';
 import { spinHoursFigure } from './spin-hours';
 import { weaveFigure } from './weave';
 import { knitFigure } from './knit';
+import { pullClothFigure } from './pull-cloth';
 import { vatFigure, washFigure } from './dye';
 import { silkRoutesFigure } from './silk-routes';
 import { sericultureStill } from './sericulture';
@@ -67,6 +68,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   'spin-hours': spinHoursFigure,
   weave: weaveFigure,
   knit: knitFigure,
+  'pull-cloth': pullClothFigure,
   wash: washFigure,
   vat: vatFigure,
   'silk-routes': silkRoutesFigure,

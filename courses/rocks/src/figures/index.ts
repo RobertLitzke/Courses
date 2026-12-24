@@ -50,6 +50,7 @@ import { cutoffFigure, oxygenStill } from './ores';
 import { labelStill } from './collecting';
 import { caratStill, cutFigure, kimberliteStill } from './gems';
 import { braggFigure, polarFigure, thinSectionStill, tilesFigure } from './crystals';
+import { sliceFigure } from './slice';
 import { goreStill, karstStill, slateColourStill, springsStill, stromatoliteStill, vugStill } from './albany';
 import { duniteStill, flowStill, furnaceStill, sourcesStill, volcanoStill } from './pnw';
 
@@ -114,6 +115,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   bragg: braggFigure,
   thinsection: thinSectionStill,
   polar: polarFigure,
+  slice: sliceFigure,
   cut: cutFigure,
   kimberlite: kimberliteStill,
   carat: caratStill,

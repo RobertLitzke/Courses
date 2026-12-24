@@ -72,6 +72,18 @@
         },
         {
           "type": "text",
+          "text": "The lens opening is as wide as the real focal length divided by the f-number, so it widens as you zoom in even while the f-number rises: about 6 mm wide at 200 mm and f/5.6, and 55 mm at 2000 mm and f/6.5. The strip under the picture shows it at the scale of whatever is in focus, beside the disc that a light in the far pines makes."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "bokeh",
+          "caption": "A painted scene, each layer and light blurred as the P950 would blur it: bushes 14 m behind the bird, pines at 60 and 110 m. A real lens also brightens the rims of the discs and squeezes them near the corners.",
+          "task": "Focus on the bird, and swell the lights behind it wider than its head",
+          "goal": "head-wide",
+          "aspect_ratio": 1.08
+        },
+        {
+          "type": "text",
           "text": "Behind all three sits a property of the camera itself: the size of the sensor. A small sensor needs a short real focal length for the same view (the P950's 2000 mm view comes from a 357 mm lens), and short focal lengths give deep bands. In depth of field, the P950 at f/2.8 behaves like a full-frame camera at about f/16, and at f/6.5 at the long end like one at about f/36.[^equivalence] That is why the camera keeps nearly everything sharp unless you work to stop it, and why getting a recognisable background behind a bird is the easy half of this lesson."
         },
         {

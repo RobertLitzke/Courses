@@ -1,0 +1,23 @@
+{
+  "title": "Showpieces: Astronomy",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "astronomy",
+  "items": [
+    {
+      "course": "astronomy",
+      "lesson": "dark-stars",
+      "id": "black-hole-sky",
+      "title": "The sky behind a black hole",
+      "marquee": true,
+      "purpose": "Work out that a black hole bends the light of the whole sky round it, by its mass and not by its horizon, and that its dark disc is wider than the horizon.",
+      "now": "New figure.",
+      "states": [
+        "const n=f.querySelector('[tabindex=\"0\"]'); const e=(t,x,y)=>n.dispatchEvent(new PointerEvent(t,{clientX:x,clientY:y,bubbles:true,pointerId:1})); e('pointerdown',200,200); e('pointermove',168,252); await wait(200); e('pointerup',168,252); await wait(3000)",
+        "const n=f.querySelector('[tabindex=\"0\"]'); const e=(t,x,y)=>n.dispatchEvent(new PointerEvent(t,{clientX:x,clientY:y,bubbles:true,pointerId:1})); e('pointerdown',200,200); e('pointermove',140,283); await wait(200); e('pointerup',140,283); await wait(3000)",
+        "const n=f.querySelector('[tabindex=\"0\"]'); const e=(t,x,y)=>n.dispatchEvent(new PointerEvent(t,{clientX:x,clientY:y,bubbles:true,pointerId:1})); e('pointerdown',200,200); e('pointermove',140,283); await wait(200); e('pointerup',140,283); await wait(3000); set(0,120)",
+        "const n=f.querySelector('[tabindex=\"0\"]'); const e=(t,x,y)=>n.dispatchEvent(new PointerEvent(t,{clientX:x,clientY:y,bubbles:true,pointerId:1})); e('pointerdown',200,200); e('pointermove',220,140); await wait(200); e('pointerup',220,140); await wait(3000); set(0,200); click('neutron star'); await wait(6000)",
+        "click('empty'); await wait(6000)"
+      ]
+    }
+  ]
+}

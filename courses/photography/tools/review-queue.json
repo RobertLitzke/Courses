@@ -214,5 +214,14 @@
     "notes": [
       "With the deer at 40 m and the forest edge 60 m beyond, a 1 m step slides the edge 1.5 m past the deer, so 16 m slides it 24 m."
     ]
+  },
+  {
+    "lesson": "aperture",
+    "added": "2026-12-24",
+    "what": "New figure `bokeh` in the third part, with one paragraph before it, its caption and its task",
+    "notes": [
+      "The opening is the real focal length over the f-number: 35.7 mm at f/5.6 is 6.4 mm, and 357 mm at f/6.5 is 55 mm.",
+      "Do not let the paragraph say that the discs are images of the opening: the reader finds that in the figure."
+    ]
   }
 ]

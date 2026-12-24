@@ -10,6 +10,7 @@ import { makeRng } from 'didactics/rng';
 import { stage, type Stage } from '../../../../models/diagram-art/src/stage';
 import { span, words } from '../../../../models/diagram-art/src/type';
 import { COL, figure, frame, pills, player, slider, type FigureFactory } from './kit';
+import { echoFlightFigure } from './echo-flight';
 import { LOOK, NIGHT } from './look';
 import { batAbove, front, glowDot } from './parts';
 import { COLS, H, HALF, paintRecord, paintRoom, ROOM, W, WIRES, X0, X1 } from './wire-room-art';
@@ -202,4 +203,5 @@ export const darkEchoStill = () => {
 export const FIGS: Record<string, FigureFactory> = {
   'wire-room': wireRoomFigure,
   'dark-echo': darkEchoStill,
+  'echo-flight': echoFlightFigure,
 };

@@ -53,7 +53,9 @@
           "textLines": 3
         }},
         {"type": "text", "text": "Plugged bats still had their eyes, noses and the skin of their wings, so if touch or smell guided them they would have flown well; bats with tied mouths still heard the room, so its sounds are not enough. The surviving idea is **echolocation**: the bat [[calls|call]], the sound spreads out ahead of it, and a little of it bounces off anything in the way and comes back as an [[echo|echo]]. The bat hears the echo and knows something is there. A wire a millimetre thick returns only a faint echo, and a bat that can detect it is listening very hard."},
-        {"type": "diagram", "id": "dark-echo", "caption": "A bat's call spreads out ahead of it (violet) and a small part of it comes back off a wire as an echo (teal). Seen from above; not to scale.", "aspect_ratio": 2.35}
+        {"type": "diagram", "id": "dark-echo", "caption": "A bat's call spreads out ahead of it (violet) and a small part of it comes back off a wire as an echo (teal). Seen from above; not to scale.", "aspect_ratio": 2.35},
+        {"type": "text", "text": "A single call is only a single look. The echoes from a room are home within a few hundredths of a second, and the bat has flown on by the time it calls again. To see what that leaves it to steer by, fly the wires yourself with nothing to go on but echoes."},
+        {"type": "interactive_diagram", "id": "echo-flight", "caption": "A cellar hung with 1 mm wires, drawn only by the echoes a bat has heard. Delays and loudness are worked out for sound at 343 m/s. Simplified: stone scatters sound evenly, the wires are brightened, and the fading is a choice. Real bats call fastest only close in.", "task": "Fly all four rows without touching a wire", "goal": "through", "aspect_ratio": 1.005}
       ]
     },
     {

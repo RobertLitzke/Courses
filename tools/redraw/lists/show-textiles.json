@@ -1,0 +1,24 @@
+{
+  "title": "Showpieces: Fabric & Form",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "textiles",
+  "items": [
+    {
+      "course": "textiles",
+      "lesson": "structure",
+      "id": "pull-cloth",
+      "title": "A piece of cloth to pull",
+      "marquee": true,
+      "purpose": "Work out that a woven cloth hardly gives along its threads and stretches off them, while a knit gives every way.",
+      "now": "New figure.",
+      "states": [
+        "const s=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('tabindex')==='0'); const b=s.getBoundingClientRect(); const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/392,bubbles:true,pointerId:1})); const drag=async(x,y,u,v,ms)=>{ e('pointerdown',x,y); for(let i=1;i<=10;i++){ e('pointermove',x+(u-x)*i/10,y+(v-y)*i/10); await wait(60);} await wait(ms); }; await wait(2500); await drag(290,278,294,388,2000)",
+        "const s=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('tabindex')==='0'); const b=s.getBoundingClientRect(); const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/392,bubbles:true,pointerId:1})); const drag=async(x,y,u,v,ms)=>{ e('pointerdown',x,y); for(let i=1;i<=10;i++){ e('pointermove',x+(u-x)*i/10,y+(v-y)*i/10); await wait(60);} await wait(ms); }; await wait(2500); await drag(200,190,230,380,2000)",
+        "click('On the bias'); const s=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('tabindex')==='0'); const b=s.getBoundingClientRect(); const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/392,bubbles:true,pointerId:1})); const drag=async(x,y,u,v,ms)=>{ e('pointerdown',x,y); for(let i=1;i<=10;i++){ e('pointermove',x+(u-x)*i/10,y+(v-y)*i/10); await wait(60);} await wait(ms); }; await wait(2500); await drag(290,278,294,388,2000)",
+        "click('Denim'); const s=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('tabindex')==='0'); const b=s.getBoundingClientRect(); const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/392,bubbles:true,pointerId:1})); const drag=async(x,y,u,v,ms)=>{ e('pointerdown',x,y); for(let i=1;i<=10;i++){ e('pointermove',x+(u-x)*i/10,y+(v-y)*i/10); await wait(60);} await wait(ms); }; await wait(2500); await drag(105,290,165,150,1500)",
+        "click('Knit'); const s=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('tabindex')==='0'); const b=s.getBoundingClientRect(); const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/392,bubbles:true,pointerId:1})); const drag=async(x,y,u,v,ms)=>{ e('pointerdown',x,y); for(let i=1;i<=10;i++){ e('pointermove',x+(u-x)*i/10,y+(v-y)*i/10); await wait(60);} await wait(ms); }; await wait(2500); await drag(200,300,200,388,2000)",
+        "click('Denim'); click('On the bias'); const s=[...f.querySelectorAll('svg')].find((x)=>x.getAttribute('tabindex')==='0'); const b=s.getBoundingClientRect(); const e=(t,x,y)=>s.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.height/392,bubbles:true,pointerId:1})); const drag=async(x,y,u,v,ms)=>{ e('pointerdown',x,y); for(let i=1;i<=10;i++){ e('pointermove',x+(u-x)*i/10,y+(v-y)*i/10); await wait(60);} await wait(ms); }; await wait(2500); await drag(200,300,300,380,1500); e('pointerup',300,380); await wait(4500)"
+      ]
+    }
+  ]
+}

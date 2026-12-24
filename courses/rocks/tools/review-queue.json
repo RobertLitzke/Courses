@@ -203,5 +203,14 @@
     "notes": [
       "Uluburun ship: about 1320 BC, to agree with the lesson on tin."
     ]
+  },
+  {
+    "lesson": "polarised",
+    "added": "2026-12-24",
+    "what": "New figure (slice) with a short paragraph before it",
+    "notes": [
+      "In 'Where the colours come from', after the first paragraph, whose last sentence now says 'the figure above'.",
+      "Facts to check: refractive indices in src/figures/slice-rocks.ts (Deer, Howie and Zussman); green light about 550 nm; the wording of the readouts in src/figures/slice.ts."
+    ]
   }
 ]

@@ -1,0 +1,23 @@
+{
+  "title": "Showpieces: Rocks & Minerals",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "rocks",
+  "items": [
+    {
+      "course": "rocks",
+      "lesson": "polarised",
+      "id": "slice",
+      "title": "A thin slice of rock between polarizers",
+      "marquee": true,
+      "purpose": "Work out that a grain's color comes from the thickness of the slice and how strongly the mineral splits light, and that turning it changes only its brightness.",
+      "now": "New figure.",
+      "states": [
+        "await wait(1500); const g=[...f.querySelectorAll('svg g')].pop(); const b=g.ownerSVGElement.getBoundingClientRect(); const e=(t,x)=>g.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+172*b.width/400,bubbles:true,pointerId:1})); e('pointerdown',330); e('pointermove',208); e('pointerup',190); await wait(300)",
+        "await wait(1500); click('Cross the polarizers'); await wait(4000)",
+        "await wait(1500); click('Cross the polarizers'); await wait(4000); set(0,0.052); await wait(500)",
+        "await wait(1500); set(1,1); await wait(2500); click('Cross the polarizers'); await wait(4000); const c=f.querySelector('circle[role=slider]'); const b=c.ownerSVGElement.getBoundingClientRect(); const e=(t,x,y)=>c.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.width/400,bubbles:true,pointerId:1})); e('pointerdown',300,172); e('pointermove',290,220); e('pointermove',270,250); await wait(200); e('pointerup',270,250); await wait(400)",
+        "await wait(1500); set(1,2); await wait(2500); click('Cross the polarizers'); await wait(4000); const c=f.querySelector('circle[role=slider]'); const b=c.ownerSVGElement.getBoundingClientRect(); const e=(t,x,y)=>c.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.width/400,bubbles:true,pointerId:1})); e('pointerdown',190,205); e('pointerup',190,205); await wait(400)"
+      ]
+    }
+  ]
+}

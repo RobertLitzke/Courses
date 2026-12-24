@@ -1,0 +1,22 @@
+{
+  "title": "Showpieces: Bats",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "bats",
+  "items": [
+    {
+      "course": "bats",
+      "lesson": "dark",
+      "id": "echo-flight",
+      "title": "A dark room, by echo",
+      "marquee": true,
+      "purpose": "Work out that all a bat knows of a dark room is what its own calls bring back, for a moment each, so it needs voice and ears and must call often enough near the wires.",
+      "now": "New figure.",
+      "states": [
+        "click('Fly'); await wait(7000); click('Pause')",
+        "set(0,860); const n=f.querySelector('[tabindex=\"0\"][aria-label^=\"The bat\"]'); const e=(t,x)=>n.dispatchEvent(new PointerEvent(t,{clientX:x,bubbles:true,pointerId:1})); const g=[-0.61,0.12,0.64,0.08]; const u=n.clientWidth/400*107; const r=()=>Number((f.textContent.match(/in (\\d) of 4/)||[0,0])[1]); e('pointerdown',200); e('pointermove',200); click('Fly'); for(let i=0;i<600&&!(r()===1&&f.dataset.z);i++){ e('pointermove',200+g[r()]*u); await wait(50); if(r()===1&&!f.dataset.t){f.dataset.t=i} if(f.dataset.t&&i-f.dataset.t>45)break; } click('Pause')",
+        "set(0,860); const n=f.querySelector('[tabindex=\"0\"][aria-label^=\"The bat\"]'); const e=(t,x)=>n.dispatchEvent(new PointerEvent(t,{clientX:x,bubbles:true,pointerId:1})); const g=[-0.61,0.12,0.64,0.08]; const u=n.clientWidth/400*107; const r=()=>Number((f.textContent.match(/in (\\d) of 4/)||[0,0])[1]); e('pointerdown',200); e('pointermove',200); click('Fly'); for(let i=0;i<1600&&!/Clean through|Fly again/.test(f.textContent);i++){ e('pointermove',200+g[Math.min(3,r())]*u); await wait(50); }",
+        "click('ears'); click('Fly'); await wait(1500); click('Pause'); await wait(100)"
+      ]
+    }
+  ]
+}

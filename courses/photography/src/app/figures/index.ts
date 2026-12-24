@@ -3,6 +3,7 @@
 import type { FigureId } from '../../core/lessons';
 import { headroomFigure } from './after';
 import { afAreaFigure, trackingFigure } from './autofocus';
+import { bokehFigure } from './bokeh';
 import { challengeDiagram } from './challenge';
 import { checkFigure } from './check';
 import { kelvinDiagram, sunFigure, whiteBalanceFigure } from './colour';
@@ -24,6 +25,7 @@ import { angleDiagram, closeUpFigure, longEndDiagram, zoomFigure } from './zoom'
 
 export const FIGURES: Record<FigureId, FigureFactory> = {
   cone: coneFigure,
+  bokeh: bokehFigure,
   aperture: apertureFigure,
   closeUp: closeUpFigure,
   diffraction: diffractionFigure,

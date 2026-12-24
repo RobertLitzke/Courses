@@ -21,6 +21,7 @@ import { boxFigure, gapsStill } from './gaps';
 import { routeTreeStill } from './routes';
 import { frontsStill } from './fronts';
 import { coverageFigure } from './shells';
+import { pocketFigure } from './pocket';
 import { passRulesFigure, scoringFigure } from './rulebook';
 import { rulesYearsStill } from './rules-years';
 import { fourthFigure } from './fourth';
@@ -41,6 +42,7 @@ export const FIGURES: Readonly<Record<string, FigureFactory>> = {
   'route-tree': routeTreeStill,
   fronts: frontsStill,
   coverage: coverageFigure,
+  pocket: pocketFigure,
   scoring: scoringFigure,
   'pass-rules': passRulesFigure,
   fourth: fourthFigure,

@@ -88,6 +88,18 @@
         },
         {
           "type": "text",
+          "text": "Hang a square of cloth from two pegs and pull at a corner, a side or the hem, and each pull meets the threads at its own angle. The square below is cut from plain weave, denim or jersey, either straight or at 45 degrees to the threads."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "pull-cloth",
+          "caption": "A square of cloth on a line, worked out thread by thread. Drag any part of it. Threads are drawn thicker than real ones, the hand's strongest pull is the same for every cloth, and friction between the threads is left out.",
+          "task": "Find a pull that makes the plain weave or the denim 18% longer",
+          "goal": "gives",
+          "aspect_ratio": 1.02
+        },
+        {
+          "type": "text",
           "text": "True knitting is surprisingly young compared with weaving. Single-needle looping, known as nålebinding,[^nalbinding] dates back thousands of years, whereas two-needle knitting enters the archaeological record only around the 11th century in finely patterned blue-and-white cotton socks excavated in Egypt. By the 16th century, hand-knitted stockings supported a booming European trade, and in 1589, by tradition, the English clergyman William Lee built the first mechanical knitting frame.[^lee] Machine knitting is far faster than knitting by hand, and by the 20th century inexpensive machine-knitted cotton jersey had turned the T-shirt into one of the most common garments in the world."
         },
         {

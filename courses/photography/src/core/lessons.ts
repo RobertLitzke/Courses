@@ -32,7 +32,7 @@ import history from '../data/lessons/history.json';
 
 export const FIGURE_IDS = [
   // Focus and the aperture.
-  'cone', 'aperture', 'closeUp', 'diffraction', 'hyperfocal', 'afArea', 'tracking',
+  'cone', 'bokeh', 'aperture', 'closeUp', 'diffraction', 'hyperfocal', 'afArea', 'tracking',
   // Time and movement.
   'shutter', 'shake', 'silkWater', 'pan',
   // Light and the sensor.

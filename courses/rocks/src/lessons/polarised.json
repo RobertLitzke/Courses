@@ -56,7 +56,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The two beams in the crystal travel at different speeds, so by the time they leave the far side one has fallen behind the other. When the top polarizer recombines them, some colours of light come out in step and are strengthened and others out of step and cancelled, and the grain shows the colours that survive. How far one beam lags depends on the thickness of the slice and on how strongly the mineral splits light. In a standard 0.03 mm thin section, quartz, which splits light weakly, lags by only a fraction of a wavelength and shows greys and white; mica, which splits it more strongly, shows bright pinks, blues and greens; and calcite splits it so strongly that it shows pale, pearly pinks and greens, which in the figure are drawn as a pale pink."
+          "text": "The two beams in the crystal travel at different speeds, so by the time they leave the far side one has fallen behind the other. When the top polarizer recombines them, some colours of light come out in step and are strengthened and others out of step and cancelled, and the grain shows the colours that survive. How far one beam lags depends on the thickness of the slice and on how strongly the mineral splits light. In a standard 0.03 mm thin section, quartz, which splits light weakly, lags by only a fraction of a wavelength and shows greys and white; mica, which splits it more strongly, shows bright pinks, blues and greens; and calcite splits it so strongly that it shows pale, pearly pinks and greens, which in the figure above are drawn as a pale pink."
+        },
+        {
+          "type": "text",
+          "text": "Here a slice of rock lies on the stage with the lower polarizer in place and the top one beside it. The strip below the field sets out the colors in order of the lag, in nanometers (nm, millionths of a millimeter); green light has a wavelength of about 550 nm."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "slice",
+          "caption": "The shapes of the grains are invented. Their colors are worked out from each mineral's refractive indices, taken as the same for all colors of light.",
+          "task": "Cross the polarizers, then bring color out of a gray mineral",
+          "goal": "color",
+          "aspect_ratio": 0.98
         },
         {
           "type": "text",

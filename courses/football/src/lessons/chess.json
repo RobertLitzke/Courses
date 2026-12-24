@@ -153,6 +153,18 @@
         },
         {
           "type": "text",
+          "text": "The quarterback makes that read from behind five blockers and four rushers, with his eyes only about six feet off the grass. From overhead the open grass is plain. From the pocket he has the first steps of two safeties and about two and a half seconds."
+        },
+        {
+          "type": "interactive_diagram",
+          "id": "pocket",
+          "caption": "Four coverages from the same two-high shell. Runs, reactions and throws use typical NFL speeds, and a defender within a yard of the ball breaks up the pass. Tipped balls, drops and bad throws are left out.",
+          "task": "Throw for a first down against three of the four coverages",
+          "goal": "chains",
+          "aspect_ratio": 1.05
+        },
+        {
+          "type": "text",
           "text": "The rotation has a cost. While a safety is running to his new spot, the area he left is empty for a beat, and quarterbacks who read the spin early throw into it. Defenses that rotate drill the timing until the safety arrives as the receiver does, and they vary which safety spins and when."
         },
         {

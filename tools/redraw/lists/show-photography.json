@@ -1,0 +1,23 @@
+{
+  "title": "Showpieces: Photography",
+  "intro": "One showpiece figure for the lesson the course turns on.",
+  "course": "photography",
+  "items": [
+    {
+      "course": "photography",
+      "lesson": "aperture",
+      "id": "bokeh",
+      "title": "The discs are the lens",
+      "marquee": true,
+      "purpose": "Work out that each soft disc behind the bird is a picture of the lens's own opening, as wide beside the bird as the opening is, so it takes a long zoom to melt a background.",
+      "now": "New figure.",
+      "states": [
+        "const n=f.querySelector('[tabindex=\"0\"]'); const e=(t,x,y)=>{const b=n.getBoundingClientRect();n.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.width/400,bubbles:true,pointerId:1}))}; e('pointerdown',180,140); e('pointerup',180,140); await wait(1500)",
+        "const n=f.querySelector('[tabindex=\"0\"]'); const e=(t,x,y)=>{const b=n.getBoundingClientRect();n.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.width/400,bubbles:true,pointerId:1}))}; set(0,1000);set(1,0); await wait(1500); e('pointerdown',180,140); e('pointerup',180,140); await wait(3000)",
+        "const n=f.querySelector('[tabindex=\"0\"]'); const e=(t,x,y)=>{const b=n.getBoundingClientRect();n.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.width/400,bubbles:true,pointerId:1}))}; set(0,1000);set(1,0); await wait(1500); e('pointerdown',180,140); await wait(300); e('pointermove',330,60); e('pointerup',330,60); await wait(3000)",
+        "const n=f.querySelector('[tabindex=\"0\"]'); const e=(t,x,y)=>{const b=n.getBoundingClientRect();n.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.width/400,bubbles:true,pointerId:1}))}; set(0,780);set(1,10); await wait(1500); e('pointerdown',180,140); e('pointerup',180,140); await wait(3000)",
+        "const n=f.querySelector('[tabindex=\"0\"]'); const e=(t,x,y)=>{const b=n.getBoundingClientRect();n.dispatchEvent(new PointerEvent(t,{clientX:b.left+x*b.width/400,clientY:b.top+y*b.width/400,bubbles:true,pointerId:1}))}; set(0,1000);set(1,0); await wait(1500); e('pointerdown',60,280); e('pointerup',60,280); await wait(3000)"
+      ]
+    }
+  ]
+}
