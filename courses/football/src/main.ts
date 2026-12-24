@@ -29,8 +29,8 @@ defineCourse({
     el('p', {}, 'Spend Lessons 1 to 6 learning how to read a play: downs, formations, gaps, routes, fronts, and coverages. Then Lessons 7 to 35 trace football’s arms race from the college games of 1869 to today, pairing each offensive idea with the defense built to stop it, highlighting the great players of each era, and stopping for three lessons on special teams and one on fourth downs. Lesson 36 brings both sides together.'),
     el('p', {}, 'Every play runs on an interactive field you can step through snap by snap, and in many of them you make the read yourself as the quarterback or the linebacker.')),
   figures: FIGURES,
-  // The field guide's drawn plates, in pilot: shown only with ?plates in the address until Rob approves the look.
-  fieldGuide: { plates: new URLSearchParams(location.search).has('plates') ? PLATES : undefined },
+  // The field guide's drawn plates (src/plates.ts).
+  fieldGuide: { plates: PLATES },
   prose,
   // "Lesson 3 of 36": the trunk's whole plan.
   lesson: { of: () => TRUNK },
