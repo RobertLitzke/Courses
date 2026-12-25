@@ -26,7 +26,12 @@ export const homeView: View = (root, nav) => {
   const nextUp = nextLesson(TREE_LESSONS, save) as Exclude<Item, { coming: true }> | undefined;
   /** Started, left part way, and still there to pick up. */
   const started = (s: Item) => !('coming' in s) && lessonStatus(save, s) === 'started';
-  const names = (ls: readonly Item[]) => ls.map(lessonName).join(' and ');
+  // "Lesson 2", or "Lessons 2, 3 and 5".
+  const names = (ls: readonly Item[]) => {
+    if (ls.length === 1) return lessonName(ls[0]);
+    const codes = ls.map((l) => String(l.code ?? l.n));
+    return `Lessons ${codes.slice(0, -1).join(', ')} and ${codes[codes.length - 1]}`;
+  };
 
   // Bridges to other courses fork after the trunk lesson where they become approachable (Didactics bridges).
   const forks = bridgeForks({ site, course: 'clouds', trunk: TREE_LESSONS.filter((l) => !l.branch), passed: (id) => passed(save, id), remember: 'clouds.tree.bridges' });

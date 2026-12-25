@@ -27,7 +27,9 @@ import { finishDays, localDay, streak } from 'didactics/streak';
 import type { Bridge, CatalogEntry, CatalogMap, LessonInfo } from '../registry';
 import { installSlip } from './install';
 import { splitIcon } from './split';
-import { BETA_NOTE, dueEverywhere, progress } from './page';
+import { BETA_NOTE, countLine, doneLine, dueEverywhere, progress, shelvesToShow } from './page';
+
+export { shelvesToShow };
 
 type Read = (key: string) => string | null;
 
@@ -197,7 +199,7 @@ function reviewCard(n: number): HTMLElement {
     'article.desk-card.desk-review',
     {},
     el('span.cards-stack', { 'aria-hidden': 'true' }, el('i'), el('i'), el('i', {}, n ? String(n) : '✓')),
-    el('div.desk-text', {}, el('h3', {}, el('a', { href: '#review' }, 'Review')), el('p.desk-meta', {}, n ? `${n} ${n === 1 ? 'card' : 'cards'} waiting, from every course` : 'Nothing due today')),
+    el('div.desk-text', {}, el('h3', {}, el('a', { href: '#review' }, 'Review all courses')), el('p.desk-meta', {}, n ? `${n} ${n === 1 ? 'card' : 'cards'} due, from your checks in every course` : 'Nothing due today')),
     el('a.btn.ghost', { href: '#review' }, 'Go'),
   );
 }
@@ -271,8 +273,8 @@ function standingRow(s: Standing, read: Read): HTMLElement {
     el(
       'div.ov-text',
       {},
-      el('p.ov-title', {}, el('a', { href: `./${c.folder}/` }, c.title), el('span.ov-count', {}, `${s.done} of ${lessonsLine(s.total)}`)),
-      el('span.ov-bar', { role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(s.total), 'aria-valuenow': String(s.done), 'aria-label': `${c.title}: ${s.done} of ${lessonsLine(s.total)} done` }, lessonTicks(c, readSave(c, read), p?.part === null ? undefined : p?.lesson.id)),
+      el('p.ov-title', {}, el('a', { href: `./${c.folder}/` }, c.title), el('span.ov-count', {}, doneLine(c, read))),
+      el('span.ov-bar', { role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(s.total), 'aria-valuenow': String(s.done), 'aria-label': `${c.title}: ${doneLine(c, read)} done` }, lessonTicks(c, readSave(c, read), p?.part === null ? undefined : p?.lesson.id)),
       el(
         'p.ov-next',
         {},
@@ -422,8 +424,8 @@ function cover(c: CatalogEntry, read: Read, fav: boolean, onMark: (on: boolean) 
         all && done
           ? el('span', {}, '✓ Finished')
           : going
-            ? [el('span', {}, el('b.going', {}, 'Under way'), ` · ${done} of ${lessonsLine(c.lessonCount)}`), lessonTicks(c, readSave(c, read))]
-            : [first ? el('span.begins', {}, `Begins: “${first.title}”`) : null, el('span', {}, lessonsLine(c.lessonCount))],
+            ? [el('span', {}, el('b.going', {}, 'Under way'), ` · ${doneLine(c, read)}`), lessonTicks(c, readSave(c, read))]
+            : [first ? el('span.begins', {}, `Begins: “${first.title}”`) : null, el('span', {}, countLine(c))],
       ),
     ),
     hang,
@@ -462,34 +464,6 @@ function hangers(c: CatalogEntry, bridges: readonly Bridge[], byFolder: Readonly
   }));
 }
 
-/** The shelves to show: a run of shelves with one course each is put together as one, so no row holds a lone book. */
-export function shelvesToShow(shelves: readonly { title: string; note?: string; courses: string[] }[]): { title: string; note?: string; courses: string[] }[] {
-  const out: { title: string; note?: string; courses: string[] }[] = [];
-  let run: typeof out = [];
-  const flush = () => {
-    if (run.length === 1) out.push(run[0]);
-    if (run.length > 1) {
-      const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
-      const titles = run.map((s, i) => (i ? lower(s.title) : s.title));
-      const notes = run.flatMap((s) => (s.note ? [s.note] : []));
-      out.push({
-        title: `${titles.slice(0, -1).join(', ')} and ${titles[titles.length - 1]}`,
-        note: notes.length ? notes.map((n, i) => (i ? lower(n) : n)).join('; ') : undefined,
-        courses: run.flatMap((s) => s.courses),
-      });
-    }
-    run = [];
-  };
-  for (const s of shelves) {
-    if (s.courses.length === 1) run.push(s);
-    else {
-      flush();
-      out.push(s);
-    }
-  }
-  flush();
-  return out;
-}
 
 export interface HomeOptions {
   /** Now, in ms; for "yesterday". */
@@ -593,7 +567,7 @@ export function homePage(courses: readonly CatalogEntry[], read: Read, map: Cata
       {},
       el('h1', {}, 'Courses'),
       el('p.home-tag', {}, 'Self-paced workbooks'),
-      el('nav.home-tools', { 'aria-label': 'Other pages' }, el('a.btn.ghost', { href: '#map' }, 'Map'), el('a.btn.ghost', { href: '#review' }, due ? `Review · ${due}` : 'Review'), el('a.btn.ghost', { href: '#settings' }, 'Settings')),
+      el('nav.home-tools', { 'aria-label': 'Other pages' }, el('a.btn.ghost', { href: '#map' }, 'Map'), el('a.btn.ghost', { href: '#review', title: 'The cards from every course’s checks, in one sitting' }, due ? `Review all · ${due}` : 'Review all'), el('a.btn.ghost', { href: '#settings' }, 'Settings')),
     ),
     desk,
     el(
