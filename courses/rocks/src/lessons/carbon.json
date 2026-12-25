@@ -13,7 +13,7 @@
         },
         {
           "type": "text",
-          "text": "In 1772 Antoine Lavoisier repeated the experiment in Paris using the Academy of Sciences' large burning lens, sealing the diamond inside a glass bell jar to trap whatever escaped. Once the stone was gone, he poured limewater into the jar; it turned milky, the telltale reaction with carbon dioxide (then called \"fixed air\"), exactly as happened over burning charcoal. Lavoisier concluded that diamond was combustible and gave off fixed air like charcoal, though he had not yet shown whether it was pure carbon or a compound."
+          "text": "In 1772 Antoine Lavoisier repeated the experiment in Paris using the Academy of Sciences' large burning lens, sealing the diamond inside a glass bell jar to trap whatever escaped. Once the stone was gone, he poured limewater into the jar; it turned milky, the standard test for carbon dioxide (then called \"fixed air\"), just as happened over burning charcoal. Lavoisier concluded that diamond was combustible and gave off fixed air like charcoal, though he had not yet shown whether it was pure carbon or a compound."
         },
         {
           "type": "text",
@@ -21,7 +21,7 @@
         },
         {
           "type": "text",
-          "text": "That raised a striking contradiction. Diamond scratches every other natural material and sets the benchmark for hardness, while graphite is soft enough to smudge onto paper at the lightest touch. Since both consist of carbon atoms and nothing else, the atoms themselves cannot explain the gulf between them."
+          "text": "That left a puzzle. Diamond scratches every other natural material, while graphite smudges onto paper at the lightest touch. Since both consist of carbon atoms and nothing else, the atoms themselves cannot explain the difference."
         }
       ]
     },
@@ -30,11 +30,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Atoms in a solid are linked to their neighbours by **bonds**. The strongest bonds form when two atoms share a pair of electrons, acting like stiff springs that take intense force or heat to break. Where atoms share no electrons, much weaker electrical attractions still tug them together, and these give way easily. In both diamond and graphite, every carbon atom forms [[strong bonds|strong]] with its immediate neighbours. What sets the two apart is how many neighbours each atom holds and how they are arranged in space."
+          "text": "Atoms in a solid are linked to their neighbours by **bonds**. The strongest bonds form when two atoms share a pair of electrons, acting like stiff springs that take intense force or heat to break. Where atoms share no electrons, much weaker electrical attractions still tug them together, and these give way easily. In both diamond and graphite, every carbon atom forms [[strong bonds|strong]] with its immediate neighbours. The difference is how many neighbours each atom holds and how they are arranged in space."
         },
         {
           "type": "text",
-          "text": "In diamond, each carbon atom bonds tightly to four neighbours pointing toward the corners of a tetrahedron, linking into a rigid three-dimensional scaffold throughout the crystal. There is no plane of weakness anywhere in that network. In graphite, each carbon atom bonds to only three neighbours, all lying in a single flat plane to form hexagonal sheets like chicken wire. Those stacked sheets are held to one another only by [[weak bonds|weak]], roughly 2.4 times longer than the bonds inside a sheet.[^weak]"
+          "text": "In diamond, each carbon atom bonds tightly to four neighbours pointing toward the corners of a tetrahedron, linking into a rigid three-dimensional scaffold throughout the crystal. Every direction through that network is tied together by strong bonds. In graphite, each carbon atom bonds to only three neighbours, all lying in a single flat plane to form hexagonal sheets like chicken wire. Those stacked sheets are held to one another only by [[weak bonds|weak]], roughly 2.4 times longer than the bonds inside a sheet.[^weak]"
         },
         {
           "type": "text",
@@ -52,7 +52,7 @@
         },
         {
           "type": "text",
-          "text": "A light push snaps the weak bonds between graphite's layers, letting entire sheets slide past one another intact. Writing with a pencil relies on this exact motion: sheets of graphite shear off and cling to the paper fibres.[^graphene] The same easy slip explains why powdered graphite feels greasy and works well as a dry lubricant in locks. Diamond has no sliding layers to yield; scratching it means ripping apart its tight three-dimensional web of strong bonds, a job only another diamond can do.[^forever]"
+          "text": "A light push snaps the weak bonds between graphite's layers, letting entire sheets slide past one another intact. Writing with a pencil works the same way: sheets of graphite shear off and cling to the paper fibres.[^graphene] That easy slip also explains why powdered graphite feels greasy and works well as a dry lubricant in locks. Diamond has no sliding layers to give way; scratching it means breaking its tight three-dimensional web of strong bonds, a job only another diamond can do.[^forever]"
         }
       ]
     },
@@ -61,11 +61,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Diamond and graphite are distinct **minerals**. A mineral is a naturally occurring solid with a defined chemical composition and atoms arranged in a regular, repeating pattern. Mineralogists recognise more than 6,000 species, though a dozen or so account for almost all the rock you are likely to pick up. Diamond and graphite illustrate a rule that runs through this entire course: arrange the same atoms in a different pattern and you get a different mineral, with its own hardness, colour, density, and way of breaking.[^ice]"
+          "text": "Diamond and graphite are distinct **minerals**. A mineral is a naturally occurring solid with a defined chemical composition and atoms arranged in a regular, repeating pattern. Mineralogists recognise more than 6,000 species, though a dozen or so account for almost all the rock you are likely to pick up. Diamond and graphite show a rule that holds across mineralogy: arrange the same atoms in a different pattern and you get a different mineral, with its own hardness, colour, density, and way of breaking.[^polymorph][^ice]"
         },
         {
           "type": "text",
-          "text": "That repeating atomic layout is what mineralogists mean by a **crystal**. Even a dull grey grain of quartz in roadside gravel is a crystal, because its atoms repeat in lockstep from one edge to the other, whether or not it grew flat shiny faces. When molten rock cools too rapidly for atoms to settle into order, it freezes into **glass**, built from the same atoms and bonds jumbled together. Obsidian, the black volcanic glass, shares nearly the same chemistry as granite (mostly silicon and oxygen), yet it froze from thick, stiff lava at the surface rather than cooling slowly underground over millennia. Because its atoms lack a repeating pattern, obsidian is natural glass and falls outside the definition of a mineral."
+          "text": "That repeating atomic layout is what mineralogists mean by a **crystal**. Even a dull grey grain of quartz in roadside gravel is a crystal, because its atoms repeat in order from one edge to the other, whether or not it grew flat shiny faces. When molten rock cools too fast for atoms to settle into order, it freezes into **glass**, built from the same atoms and bonds jumbled together. Obsidian, the black volcanic glass, shares nearly the same chemistry as granite (mostly silicon and oxygen), yet it froze from thick, stiff lava at the surface rather than cooling slowly underground over millennia. Because its atoms lack a repeating pattern, obsidian is natural glass, not a mineral."
         },
         {
           "type": "diagram",
@@ -74,7 +74,7 @@
         },
         {
           "type": "text",
-          "text": "Every field test in the lessons ahead probes a different aspect of this atomic pattern. Scratching measures bond strength, breaking reveals where bonds are fewest, heft reflects how heavy the atoms are and how tightly they pack, and colour comes from which wavelengths of light those atoms absorb. Because a single atomic layout governs all of these traits together, a handful of simple pocket tests can pin down a mineral's identity."
+          "text": "Every field test in the lessons ahead checks a different consequence of this atomic pattern. Scratching tests bond strength, breaking shows where bonds are fewest, heft reflects how heavy the atoms are and how tightly they pack, and colour comes from which wavelengths of light those atoms absorb. Because one atomic layout governs all of these traits together, a handful of simple pocket tests can tell one mineral from another."
         }
       ]
     },
@@ -87,11 +87,11 @@
         },
         {
           "type": "text",
-          "text": "Granite makes an ideal starting point because its crystals are large enough to see with the naked eye. Most granite is a tight jigsaw of interlocking crystals that grew right up against one another as molten rock cooled underground. Look closely and you will spot smoky grey, glassy grains of quartz wedged into the spaces left behind by pale pink or creamy blocks of feldspar, whose flat faces catch the light. Scattered between them sit tiny black flecks, usually mica (which peels into thin flakes) or dark prisms of hornblende."
+          "text": "Granite is an easy place to start because its crystals are large enough to see with the naked eye. Most granite is a tight jigsaw of interlocking crystals that grew right up against one another as molten rock cooled underground. Look closely and you will spot smoky grey, glassy grains of quartz wedged into the spaces left behind by pale pink or creamy blocks of feldspar, whose flat faces catch the light. Scattered between them sit tiny black flecks, usually mica (which peels into thin flakes) or dark prisms of hornblende."
         },
         {
           "type": "text",
-          "text": "Outdoors, however, few stones look that clean. A cobble from a field or streambed accumulates a thin rind of weathered minerals, dust, and algae, and its roughened surface scatters light until every colour washes out to a chalky grey. Wetting the stone fills those tiny pits so light enters and bounces back with its true colour: splash a dull grey cobble and the pink feldspar, glassy quartz, and black mica jump straight out. Cracking a stone open (wearing safety glasses) reveals a fresh surface in the same way. Judging a stone by its dry, weathered crust is the quickest way to misidentify it."
+          "text": "Outdoors, few stones look that clean. A cobble from a field or streambed picks up a thin rind of weathered minerals, dust, and algae, and its roughened surface scatters light until every colour washes out to a chalky grey. Wetting the stone fills those tiny pits so light enters and bounces back with its true colour: splash a dull grey cobble and the pink feldspar, glassy quartz, and black mica jump straight out. Cracking a stone open (wearing safety glasses) reveals a fresh surface in the same way. Judging a stone by its dry, weathered crust is the quickest way to misidentify it."
         },
         {
           "type": "diagram",
@@ -213,9 +213,9 @@
     }
   ],
   "summary": [
-    "A mineral's hardness, breakage, and other physical traits stem from its **bonds**: diamond and graphite are both pure carbon, yet diamond's rigid three-dimensional network resists scratching while graphite's weakly stacked sheets slide apart.",
-    "A **mineral** is a natural solid with a defined chemistry and a repeating atomic pattern; volcanic glass such as obsidian has the same elements jumbled together and falls outside that definition.",
-    "Most rocks are mixtures of a few common minerals, with granite's interlocking quartz, feldspar, and dark mica offering an easy way to learn them.",
+    "A mineral's hardness, breakage, and other physical traits come from its **bonds**: diamond and graphite are both pure carbon, yet diamond's rigid three-dimensional network resists scratching while graphite's weakly stacked sheets slide apart.",
+    "A **mineral** is a natural solid with a defined chemistry and a repeating atomic pattern; volcanic glass such as obsidian has the same elements jumbled together and is not a mineral.",
+    "Most rocks are mixtures of a few common minerals, and granite's interlocking quartz, feldspar, and dark mica are a good place to learn them.",
     "Weathering fades almost every outdoor stone to a chalky grey, so wet the surface or inspect a fresh break (with safety glasses on) before identifying it."
   ],
   "footnotes": {
@@ -243,6 +243,11 @@
       "kind": "technical",
       "title": "Diamonds are not quite forever",
       "text": "Diamond forms more than about 150 km underground, where intense pressure favours its tight atomic packing. At Earth's surface graphite is actually the more stable form, yet converting diamond into graphite requires breaking its strong bonds, which happens imperceptibly slowly at room temperature. Heated to roughly 1,500 °C without oxygen, diamond does turn into graphite; in air it burns away long before reaching that temperature, just as the Florence diamond did."
+    },
+    "polymorph": {
+      "kind": "technical",
+      "title": "Same formula, different mineral",
+      "text": "Minerals that share the same chemical formula but arrange their atoms differently are called polymorphs (Greek for \"many forms\"). Diamond and graphite are the best-known pair, and calcium carbonate has its own pair: calcite and aragonite, the mineral that forms pearls and many shells."
     },
     "ice": {
       "kind": "digression",

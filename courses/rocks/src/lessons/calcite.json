@@ -10,7 +10,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the 1660s lumps of a glass-clear mineral reached Copenhagen from eastern Iceland, where it was called silfurberg, \"silver rock\". It broke into slanted boxes. In 1669 the Copenhagen physician and mathematician Rasmus Bartholin set a piece over a printed page and saw every letter doubled. Rotating the crystal kept one image still while the second orbited around it. Bartholin carefully measured the effect and published a short treatise on it, though its cause baffled him."
+          "text": "In the 1660s lumps of a glass-clear mineral reached Copenhagen from eastern Iceland, where it was called silfurberg, \"silver rock\". It broke into slanted boxes. In 1669 the Copenhagen physician and mathematician Rasmus Bartholin set a piece over a printed page and saw every letter doubled. When he turned the crystal, one image stayed still while the second circled around it. Bartholin measured the effect and published a short treatise on it, though he could not explain why it happened."
         },
         {
           "type": "diagram",
@@ -23,7 +23,7 @@
         },
         {
           "type": "text",
-          "text": "That clear variety, soon named Iceland spar, is pure **calcite**, or calcium carbonate (a compound of calcium, carbon, and oxygen), the same mineral behind limestone, marble, chalk, and oyster shells. It doubles whatever lies beneath it, and however often you break it, the pieces come out as the same slanted box. Both quirks stem directly from the layout of its atoms."
+          "text": "That clear variety, soon named Iceland spar, is pure **calcite**, or calcium carbonate (a compound of calcium, carbon, and oxygen), the same mineral that makes up limestone, marble, chalk, and oyster shells. It doubles whatever lies beneath it, and however often you break it, the pieces come out as the same slanted box. Both quirks come from the layout of its atoms."
         },
         {
           "type": "interactive_diagram",
@@ -39,15 +39,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "About a century later in Paris, the priest and naturalist René Just Haüy is said to have dropped a friend's cluster of calcite crystals.[^hauy] Whatever the exact mishap, Haüy noticed something striking in the wreckage: although the original crystals had been six-sided columns with pointed tips, every broken fragment was a slanted box with identical angles of about 75° and 105°.[^angles] He broke calcite of every shape he could find, and every piece came out as the same slanted box. In 1784 he proposed that crystals are built from vast stacks of tiny identical building blocks, whose outer shapes depend on how those rows step back along the faces."
+          "text": "About a century later in Paris, the priest and naturalist René Just Haüy is said to have dropped a friend's cluster of calcite crystals.[^hauy] Whatever the exact mishap, Haüy noticed something odd in the broken pieces: although the original crystals had been six-sided columns with pointed tips, every fragment was a slanted box with identical angles of about 75° and 105°.[^angles] He broke calcite of every shape he could find, and every piece came out as the same slanted box. In 1784 he proposed that crystals are built from stacks of tiny identical blocks, whose outer shapes depend on how those rows step back along the faces."
         },
         {
           "type": "text",
-          "text": "Haüy had no way to see those hidden units. In 1914 William Lawrence Bragg used X-rays scattered through calcite to map its atoms directly, confirming Haüy's intuition.[^bragg] Calcite's atoms repeat in a slanted three-dimensional grid containing three sets of parallel planes bridged by fewer chemical bonds than any other direction. Strike the crystal and the break runs along whichever weak planes it meets first, leaving every fragment bounded by the same three sets of faces at the same angles."
+          "text": "Haüy had no way to see those hidden units. In 1914 William Lawrence Bragg used X-rays scattered through calcite to map its atoms directly, showing that Haüy was right.[^bragg] Calcite's atoms repeat in a slanted three-dimensional grid containing three sets of parallel planes where fewer chemical bonds bridge the gap than in other directions. Strike the crystal and the break runs along whichever weak planes it meets first, leaving every fragment bounded by the same three sets of faces at the same angles."
         },
         {
           "type": "text",
-          "text": "Splitting cleanly along planes of weaker bonding is called **cleavage**. Minerals that lack weak planes simply break wherever stress drives the crack, a behaviour called **fracture**. Quartz is the standard example: its silicon-and-oxygen framework is strongly bonded all round, so a break curves smoothly through the stone and leaves a dish-shaped hollow ringed with ripples, like the inside of a mussel shell. Mineralogists call this **conchoidal fracture** (from the Greek word for mussel), and glass, obsidian, and flint all break the same way. Try striking each crystal in the diagram below."
+          "text": "Splitting cleanly along planes of weaker bonding is called **cleavage**. Minerals without weak planes break wherever stress drives the crack, a behaviour called **fracture**. Quartz is the standard example: its silicon-and-oxygen framework is strongly bonded in every direction, so a break curves smoothly through the stone and leaves a dish-shaped hollow ringed with ripples, like the inside of a mussel shell. Mineralogists call this **conchoidal fracture** (from the Greek word for mussel), and glass, obsidian, and flint all break the same way. Try striking each crystal in the diagram below."
         },
         {
           "type": "interactive_diagram",
@@ -63,11 +63,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Because minerals vary in both the number of cleavage directions and the angles between them, cleavage is one of the sharpest tools for telling them apart. Mica has just one cleavage direction, allowing it to peel into transparent sheets thinner than paper. Feldspar splits along two planes meeting at or near 90°, producing blocky chunks with staircase-like steps. Three cleavage directions at right angles make rock salt (halite) shatter into crisp little cubes, whereas calcite's three slanted directions yield tilted boxes called rhombs. Fluorite goes a step further with four cleavage directions, letting a careful tap split it into eight-sided octahedra shaped like two pyramids joined base to base."
+          "text": "Because minerals vary in both the number of cleavage directions and the angles between them, cleavage is one of the best ways to tell them apart. Mica has just one cleavage direction, so it peels into transparent sheets thinner than paper.[^mica] Feldspar splits along two planes meeting at or near 90°, leaving blocky pieces with stair-stepped edges. Three cleavage directions at right angles make rock salt (halite) break into neat cubes, whereas calcite's three slanted directions yield tilted boxes called rhombs. Fluorite has four cleavage directions, so a careful tap splits it into eight-sided octahedra shaped like two pyramids joined base to base."
         },
         {
           "type": "text",
-          "text": "Hardness and cleavage depend on the same chemical bonds, yet they act independently. Diamond sits at the top of the hardness scale and still cleaves cleanly in four directions, which is why Joseph Asscher could split the Cullinan along a single groove. By contrast, calcite is soft and cleaves effortlessly, while quartz is hard and shows no cleavage at all."
+          "text": "Hardness and cleavage depend on the same chemical bonds, yet they act independently. Diamond is the hardest natural mineral and still cleaves cleanly in four directions, which is why Joseph Asscher could split the Cullinan along a single groove. Calcite is soft and cleaves easily, while quartz is hard and does not cleave at all."
         }
       ]
     },
@@ -76,11 +76,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In most field stones, individual crystals are smaller than a fingernail, far too tiny to measure with a protractor. Instead, you test them with light. A cleavage surface is flat down to a few atoms, and a broken grain usually exposes several parallel cleavage steps arranged like tiny terraces. Roll the stone slowly beneath a lamp or the Sun: at one particular angle, all of those parallel faces catch the light together and the whole crystal flashes like a small mirror. Tilt it slightly further and the flash goes out all at once."
+          "text": "In most field stones, individual crystals are smaller than a fingernail, too small to measure with a protractor. Instead, you test them with light. A cleavage surface is flat down to a few atoms, and a broken grain usually exposes several parallel cleavage steps arranged like tiny terraces. Roll the stone slowly beneath a lamp or the Sun: at one angle, those parallel faces catch the light together and the whole crystal flashes like a small mirror. Tilt it slightly further and the flash goes out all at once."
         },
         {
           "type": "text",
-          "text": "That sudden flash is the fastest way to separate feldspar from quartz inside a granite. Turn the rock and an entire feldspar grain lights up at once, while neighbouring quartz grains have curved, greasy-looking breaks (like oiled glass) that catch stray glints here and there without ever flashing cleanly as one face. Calcite, mica, and many dark minerals show the same bright flash, whereas glass and flint never do."
+          "text": "That sudden flash is the fastest way to separate feldspar from quartz inside a granite. Turn the rock and an entire feldspar grain lights up at once, while neighbouring quartz grains have curved, greasy-looking breaks (like oiled glass) that catch stray glints here and there without flashing all at once. Calcite, mica, and many dark minerals show the same bright flash, whereas glass and flint never do."
         },
         {
           "type": "diagram",
@@ -94,7 +94,7 @@
         },
         {
           "type": "text",
-          "text": "Smooth outer **crystal faces** can sometimes mimic cleavage. When a crystal has room to grow into an open cavity, like quartz points lining a geode, it develops gleaming natural faces that catch the light too. Those surfaces mark where growth stopped rather than internal planes of weakness, a distinction lesson 10 explores in detail. Most pebbles on a beach or stones in a field have lost any outer crystal faces they ever had, either because the crystals grew cramped against their neighbours or because erosion wore the edges down. Cleavage survives, because every fresh break exposes a new set of parallel planes."
+          "text": "Smooth outer **crystal faces** can sometimes mimic cleavage. When a crystal has room to grow into an open cavity, like quartz points lining a geode, it develops flat natural faces that catch the light too. Those surfaces mark where growth stopped rather than internal planes of weakness, a difference lesson 10 covers in detail. Most pebbles on a beach or stones in a field have lost any outer crystal faces they ever had, either because the crystals grew cramped against their neighbours or because erosion wore the edges down. Cleavage survives, because every fresh break exposes a new set of parallel planes."
         }
       ]
     },
@@ -103,11 +103,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "As light enters a transparent crystal, the surrounding atoms slow it down. Inside calcite's tilted atomic grid, the speed of light depends on the direction in which its waves vibrate. Ordinary daylight vibrates in every plane perpendicular to its path, so upon entering calcite it splits into two separate rays travelling at different speeds. Because each ray bends by a different amount, they emerge side by side, creating two offset images of every letter underneath. Calcite displays this **double refraction** far more vividly than any other common transparent mineral.[^sunstone]"
+          "text": "As light enters a transparent crystal, the surrounding atoms slow it down. Inside calcite's tilted atomic grid, the speed of light depends on the direction in which its waves vibrate. Ordinary daylight vibrates in every plane perpendicular to its path, so on entering calcite it splits into two separate rays travelling at different speeds. Because each ray bends by a different amount, they emerge side by side, producing two offset images of every letter underneath. Calcite displays this **double refraction** far more strongly than any other common transparent mineral.[^sunstone]"
         },
         {
           "type": "text",
-          "text": "Each of those two emerging beams vibrates in only a single plane, at right angles to its partner. Christiaan Huygens worked out the geometry of the split beams in 1690, and in 1808 Étienne-Louis Malus happened to look through a piece of Iceland spar at sunlight glinting off the windows of the Luxembourg Palace in Paris, discovering that light reflected off glass vibrates in one plane as well. That property, polarization, powers the microscopes geologists use to identify minerals in thin rock slices, and the side branch on crystals picks up the story from there.[^glare]"
+          "text": "Each emerging beam vibrates in only a single plane, at right angles to its partner. Christiaan Huygens worked out the geometry of the split beams in 1690, and in 1808 Étienne-Louis Malus happened to look through a piece of Iceland spar at sunlight glinting off the windows of the Luxembourg Palace in Paris, discovering that light reflected off glass vibrates in one plane as well. That property, polarization, is what lets geologists identify minerals in thin rock slices under a microscope, and the side branch on crystals picks up the story from there.[^glare]"
         }
       ]
     },
@@ -176,7 +176,7 @@
                   "A grain of sand"
                 ],
                 "answer": 0,
-                "why": "Parallel cleavage faces catch the light simultaneously. Quartz has no cleavage, so it glints unevenly without flashing as one flat surface."
+                "why": "Parallel cleavage faces catch the light together. Quartz has no cleavage, so it glints unevenly without flashing as one flat surface."
               },
               {
                 "ask": "A black stone breaks with smooth curved surfaces ringed by ridges, like the inside of a shell. What does that show?",
@@ -220,7 +220,7 @@
   "summary": [
     "**Cleavage** is splitting along planes where a crystal's atomic bonds are fewest, which is why every broken fragment of calcite repeats the same angles, as Haüy discovered.",
     "Counting cleavage directions and checking their angles separates many common minerals: one direction in mica, two near right angles in feldspar, three at right angles in rock salt, and three slanted directions in calcite.",
-    "Turned in the light, parallel cleavage faces flash together like tiny mirrors, setting feldspar and calcite apart from quartz, glass, and flint with their curved **conchoidal fracture**.",
+    "Turned in the light, parallel cleavage faces flash together like small mirrors, setting feldspar and calcite apart from quartz, glass, and flint with their curved **conchoidal fracture**.",
     "Clear calcite shows strong **double refraction**, splitting incoming light into two polarized beams that travel at different speeds and double whatever sits beneath the crystal."
   ],
   "footnotes": {
@@ -238,6 +238,11 @@
       "kind": "digression",
       "title": "A Nobel Prize at twenty-five",
       "text": "William Lawrence Bragg worked out calcite's atomic layout at 24 while collaborating with his father, William Henry Bragg. The pair shared the 1915 Nobel Prize in Physics. At 25, Lawrence Bragg remains the youngest physics laureate in history; word of the prize reached him while he was serving in the army on the Western Front."
+    },
+    "mica": {
+      "kind": "digression",
+      "title": "Windows of mica",
+      "text": "Large sheets of clear pale mica were once mined in Russia and exported across Europe as \"Muscovy glass\", giving the mineral muscovite its name. Before glassmaking became cheap, split sheets of mica served as windowpanes, and because mica shrugs off high heat without cracking, it was long used for the viewing doors of coal and wood stoves."
     },
     "sunstone": {
       "kind": "digression",

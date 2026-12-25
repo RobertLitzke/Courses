@@ -10,7 +10,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "On 26 January 1905, Frederick Wells, surface manager of the Premier mine near Pretoria, spotted something glinting in the wall of the open pit about 5.5 m below ground. It proved to be a 3,106-carat (621 g) diamond roughly the size of a clenched fist, still the largest gem-quality rough diamond ever unearthed. Named the Cullinan after the mine's chairman, Thomas Cullinan, it was bought by the Transvaal government and presented to King Edward VII, who sent it to Joseph Asscher's workshop in Amsterdam to be cut.[^decoy]"
+          "text": "On 26 January 1905, Frederick Wells, surface manager of the Premier mine near Pretoria, spotted something glinting in the wall of the open pit about 5.5 m below ground. It proved to be a 3,106-carat (621 g) diamond roughly the size of a clenched fist, still the largest gem-quality rough diamond ever found. Named the Cullinan after the mine's chairman, Thomas Cullinan, it was bought by the Transvaal government and presented to King Edward VII, who sent it to Joseph Asscher's workshop in Amsterdam to be cut.[^decoy]"
         },
         {
           "type": "diagram",
@@ -27,7 +27,7 @@
         },
         {
           "type": "text",
-          "text": "At first glance, the episode seems paradoxical. Asscher spent four full days wearing down a narrow groove using diamond dust, because nothing softer can abrade a diamond. Yet a single blow delivered through ordinary steel, a far softer metal, split the fist-sized crystal straight through. Being the hardest material in nature did not stop a diamond from splitting under a hammer."
+          "text": "That looks like a contradiction. Asscher spent four full days wearing down a narrow groove using diamond dust, because nothing softer can scratch a diamond. Yet one blow delivered through ordinary steel, a far softer metal, split the fist-sized crystal straight through. Being the hardest natural material did not stop a diamond from splitting under a hammer."
         }
       ]
     },
@@ -36,15 +36,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In mineralogy, **hardness** has a narrow, specific meaning: how well a surface resists being scratched. A scratch is a tiny furrow ploughed by a sharper, harder point, which has to break atomic bonds as it travels. Minerals with strong, tightly packed bonds all round resist scratching best. Quartz, built from a sturdy framework of silicon and oxygen, is hard; talc, built from weakly held sheets much like graphite, is soft enough to rub off between your fingers; calcite sits between them, with bonds of middling strength."
+          "text": "In mineralogy, **hardness** has a specific meaning: how well a surface resists being scratched. A scratch is a tiny furrow ploughed by a sharper, harder point, which has to break atomic bonds as it travels. Minerals with strong, tightly packed bonds all round resist scratching best. Quartz, built from a sturdy framework of silicon and oxygen, is hard; talc, built from weakly held sheets much like graphite, is soft enough to rub off between your fingers; calcite sits between them, with bonds of middling strength."
         },
         {
           "type": "text",
-          "text": "In 1812 Friedrich Mohs, a mineralogist at the Joanneum museum in Graz, turned this scratch test into a practical field scale. He picked ten common minerals and ranked them so that each scratches all those below it: talc (1), gypsum (2), calcite (3), fluorite (4), apatite (5), orthoclase feldspar (6), quartz (7), topaz (8), corundum (9), and diamond (10). Any unknown specimen slots between two benchmarks by testing which ones it can scratch and which ones scratch it. Geologists still rely on Mohs's scale in the field today."
+          "text": "In 1812 Friedrich Mohs, a mineralogist at the Joanneum museum in Graz, turned this scratch test into a practical field scale. He picked ten common minerals and ranked them so that each scratches all those below it: talc (1), gypsum (2), calcite (3), fluorite (4), apatite (5), orthoclase feldspar (6), quartz (7), topaz (8), corundum (9), and diamond (10). You place an unknown stone between two benchmarks by checking which ones it scratches and which ones scratch it. Geologists still rely on Mohs's scale in the field today."
         },
         {
           "type": "text",
-          "text": "Mohs's numbers only give rank order, like finishing places in a race, so the gaps between steps are wildly uneven. Measured with a sclerometer, an instrument that drags a diamond point across a surface under a fixed load, corundum is roughly four times as hard as quartz, and diamond is nearly four times harder than corundum.[^direction]"
+          "text": "Mohs's numbers only give rank order, like finishing places in a race, so the gaps between steps are very uneven. Measured with a sclerometer, an instrument that drags a diamond point across a surface under a fixed load, corundum is roughly four times as hard as quartz, and diamond is nearly four times harder than corundum.[^direction]"
         },
         {
           "type": "diagram",
@@ -58,7 +58,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Field geologists rarely haul around ten reference minerals. A fingernail, a steel blade, and a scrap of glass divide the scale into practical bands that handle most identifications. A fingernail sits around 2.5, easily scratching talc and gypsum. A steel pocketknife blade sits near 5.5 (an ordinary wire nail is softer, closer to 4.5), scratching calcite, fluorite, and dark mica while leaving quartz and feldspar untouched. Ordinary bottle or window glass also sits around 5.5, so any stone that leaves a groove in glass belongs in the hardest band alongside quartz, feldspar, garnet, and the major gems."
+          "text": "Field geologists rarely haul around ten reference minerals. A fingernail, a steel blade, and a scrap of glass divide the scale into practical bands that handle most identifications. A fingernail is around 2.5, easily scratching talc and gypsum. A steel pocketknife blade is near 5.5 (an ordinary wire nail is softer, closer to 4.5), scratching calcite, fluorite, and dark mica while leaving quartz and feldspar untouched.[^copper] Bottle or window glass is also around 5.5, so any stone that leaves a groove in glass belongs in the hardest band alongside quartz, feldspar, garnet, and the major gems."
         },
         {
           "type": "text",
@@ -92,19 +92,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Scratch resistance tells only half the mechanical story. Asscher's hammer tested a completely different property called **toughness**, a material's ability to absorb blows without cracking or shattering."
+          "text": "Resisting a scratch is not the same as resisting a blow. Asscher's hammer tested a different property called **toughness**: how well a material takes an impact without cracking or shattering."
         },
         {
           "type": "text",
-          "text": "Jade shows the difference. Between about 5300 and 4000 BC, Neolithic people quarried a dense green stone high on Monte Viso in the Italian Alps, ground it into sleek polished axe heads, and traded them over 1,500 km across Europe to Scotland and Denmark. Many of those blades show no wear and appear to have been prized status objects. The rock was mostly jadeitite, made of the mineral jadeite, which scores around 6.5 to 7 on Mohs's scale, just shy of quartz. Despite being softer than quartz, a jade blade shrugs off impacts that would chip a diamond."
+          "text": "Jade shows the difference. Between about 5300 and 4000 BC, Neolithic people quarried a dense green stone high on Monte Viso in the Italian Alps, ground it into sleek polished axe heads, and traded them over 1,500 km across Europe to Scotland and Denmark. Many of those blades show no wear and appear to have been prized status objects. The rock was mostly jadeitite, made of the mineral jadeite, which scores around 6.5 to 7 on Mohs's scale, just shy of quartz. Despite being softer than quartz, a jade blade survives blows that would chip a diamond."
         },
         {
           "type": "text",
-          "text": "As the French mineralogist Alexis Damour demonstrated in 1863, two distinct minerals go by the name jade. **Nephrite** consists of densely matted amphibole fibres, while **jadeite** is packed with tiny interlocking pyroxene crystals. In both, the microscopic fibres or grains point every which way and tangle together like felt. Any crack that starts at the surface immediately runs into a grain angled across its path and has to deflect or die out. Because steel is softer than nephrite, traditional Chinese workshops could not carve it with metal blades; instead, they slowly abraded it with wet quartz sand or harder grit, much as Asscher ground his groove into the Cullinan with diamond dust.[^jade]"
+          "text": "As the French mineralogist Alexis Damour showed in 1863, two distinct minerals go by the name jade. **Nephrite** consists of densely matted amphibole fibres, while **jadeite** is packed with tiny interlocking pyroxene crystals. In both, the microscopic fibres or grains point every which way and tangle together like felt. Any crack that starts at the surface immediately runs into a grain angled across its path and has to deflect or die out. Because steel is softer than nephrite, traditional Chinese workshops could not carve it with metal blades; instead, they slowly abraded it with wet quartz sand or harder grit, much as Asscher ground his groove into the Cullinan with diamond dust.[^jade]"
         },
         {
           "type": "text",
-          "text": "A single diamond crystal behaves in just the opposite way. Its regular lattice runs unbroken from one side to the other, crossed by flat internal planes where fewer bonds bridge the gap. A sharp blow aimed along one of those planes sends a crack racing clean through with nothing in its path to arrest it. Asscher cut his groove precisely to seat the steel blade on such a plane, so his hammer only had to part the weaker bridges across that single slice. Those built-in splitting planes are the subject of the next lesson."
+          "text": "A single diamond crystal behaves in just the opposite way. Its regular lattice runs unbroken from one side to the other, crossed by flat internal planes where fewer bonds bridge the gap. A sharp blow aimed along one of those planes sends a crack running clean through with nothing in the way to stop it. Asscher cut his groove precisely to seat the steel blade on such a plane, so his hammer only had to part the weaker bridges across that single slice. Those built-in splitting planes are the subject of the next lesson."
         }
       ]
     },
@@ -234,6 +234,11 @@
       "kind": "technical",
       "title": "Hardness can depend on direction",
       "text": "Because atomic bonds vary along different axes of a crystal, some minerals are noticeably harder in one direction than another. Kyanite, a blue bladed mineral found in schist, can be scratched by a steel knife along the length of its blades (around 4.5) yet resists steel across them (around 6.5 to 7). In 1801 René Just Haüy even proposed naming it disthene, Greek for \"two strengths\". In most minerals, however, the directional difference is too small to notice in the field."
+    },
+    "copper": {
+      "kind": "technical",
+      "title": "The copper coin in between",
+      "text": "Many field kits add a piece of copper wire or an older copper coin, usually given as about 3.5, between calcite (3) and fluorite (4). Modern copper-plated coins, such as US pennies minted after 1982, have a softer zinc core and can wear through if you use them for scratching."
     },
     "jade": {
       "kind": "digression",

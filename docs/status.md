@@ -1,6 +1,6 @@
 # Course status
 
-Made by `npm run status` on 2026-12-24. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
+Made by `npm run status` on 2026-12-25. Don't edit this file: change the lessons, the review queues or `tools/lesson-status.json` and run it again. How to keep it current: [CLAUDE.md](../CLAUDE.md#keeping-the-status-table-current).
 
 A lesson's status is the first step it still waits for, in the order: student read-through, Gemini copy edit, fact check, photos. "Also waiting on" lists the later ones.
 
@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.2 beta | 5 | 0 | 0 | 2 | 0 | 1 | 3 |
 | [Plants into cloth](#plants-cloth) | 0.2 beta | 4 | 0 | 0 | 2 | 0 | 0 | 2 |
 | [Kitchen Theory](#cooking) | 0.5 beta | 47 | 0 | 0 | 15 | 0 | 0 | 32 |
-| [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 23 | 0 | 0 | 31 |
+| [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 20 | 0 | 0 | 34 |
 | [Xs and Os](#football) | 0.8 beta | 52 | 0 | 0 | 52 | 0 | 9 | 0 |
 | [Clocks in living things](#clocks) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Shores that move](#shores) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -59,7 +59,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.2 beta | 2026-12-24 | no: 2 to copy-edit, 1 awaiting photos |
 | Plants into cloth | 0.2 beta | 2026-12-24 | no: 2 to copy-edit |
 | Kitchen Theory | 0.5 beta | 2026-12-24 | no: 15 to copy-edit |
-| Rocks & Minerals | 0.5 beta | 2026-12-23 | no: 23 to copy-edit |
+| Rocks & Minerals | 0.5 beta | 2026-12-23 | no: 20 to copy-edit |
 | Xs and Os | 0.8 beta | 2026-12-23 | no: 52 to copy-edit, 9 awaiting photos |
 | Clocks in living things | 0.2 beta | 2026-12-24 | no: 4 to copy-edit, 1 awaiting photos |
 | Shores that move | 0.2 beta | 2026-12-24 | no: 4 to copy-edit |
@@ -760,9 +760,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Why is diamond hard and graphite soft? (`carbon`) |  | awaiting Gemini review (queued 2026-12-23) |  | How atoms and chemical bonds determine a mineral's properties, the difference between minerals and rocks, and why a wet or fresh surface matters. |
-| 2 | Why did the diamond cutter need a hammer? (`hard`) |  | awaiting Gemini review (queued 2026-12-23) |  | Hardness and the Mohs scale, pocket scratch bands, telling a true scratch from a powder trail, and toughness: why jade survives blows that chip diamond. |
-| 3 | Why does a calcite crystal show two of everything? (`calcite`) |  | awaiting Gemini review (queued 2026-12-23) |  | Cleavage and fracture, counting cleavage directions, the flash of cleavage faces, double refraction, and why most field stones lack crystal faces. |
+| 1 | Why is diamond hard and graphite soft? (`carbon`) |  | done |  | How atoms and chemical bonds determine a mineral's properties, the difference between minerals and rocks, and why a wet or fresh surface matters. |
+| 2 | Why did the diamond cutter need a hammer? (`hard`) |  | done |  | Hardness and the Mohs scale, pocket scratch bands, telling a true scratch from a powder trail, and toughness: why jade survives blows that chip diamond. |
+| 3 | Why does a calcite crystal show two of everything? (`calcite`) |  | done |  | Cleavage and fracture, counting cleavage directions, the flash of cleavage faces, double refraction, and why most field stones lack crystal faces. |
 | 4 | Why is the Black Prince's Ruby not a ruby? (`colour`) |  | done |  | Why colour misleads in the field yet prizes gems, how trace atoms colour ruby, sapphire, emerald, and amethyst, plus streak and lustre. |
 | 5 | Is it gold? (`gold`) |  | done |  | Heft and specific gravity, how streams and gold pans concentrate heavy minerals, telling gold from pyrite, chalcopyrite, and mica, and using a magnet. |
 | 6 | How did Meissen make porcelain? (`feldspar`) |  | done |  | Feldspar as the crust's commonest mineral group, telling it from quartz by its flash, potassium feldspar and plagioclase, the two micas, weathering to clay, and how kaolin, quartz, and feldspar make porcelain. |
