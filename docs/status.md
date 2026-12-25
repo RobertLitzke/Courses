@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.2 beta | 5 | 0 | 0 | 2 | 0 | 1 | 3 |
 | [Plants into cloth](#plants-cloth) | 0.2 beta | 4 | 0 | 0 | 2 | 0 | 0 | 2 |
 | [Kitchen Theory](#cooking) | 0.5 beta | 47 | 0 | 0 | 15 | 0 | 0 | 32 |
-| [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 0 | 0 | 0 | 54 |
+| [Rocks & Minerals](#rocks) | 0.6 beta | 54 | 0 | 0 | 0 | 0 | 0 | 54 |
 | [Xs and Os](#football) | 0.8 beta | 52 | 0 | 0 | 52 | 0 | 9 | 0 |
 | [Clocks in living things](#clocks) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Shores that move](#shores) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -59,7 +59,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.2 beta | 2026-12-24 | no: 2 to copy-edit, 1 awaiting photos |
 | Plants into cloth | 0.2 beta | 2026-12-24 | no: 2 to copy-edit |
 | Kitchen Theory | 0.5 beta | 2026-12-24 | no: 15 to copy-edit |
-| Rocks & Minerals | 0.5 beta | 2026-12-23 | yes, for Rob to release |
+| Rocks & Minerals | 0.6 beta | 2026-12-25 | yes, for Rob to release |
 | Xs and Os | 0.8 beta | 2026-12-23 | no: 52 to copy-edit, 9 awaiting photos |
 | Clocks in living things | 0.2 beta | 2026-12-24 | no: 4 to copy-edit, 1 awaiting photos |
 | Shores that move | 0.2 beta | 2026-12-24 | no: 4 to copy-edit |
@@ -756,7 +756,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 
 ## Rocks & Minerals <a id="rocks"></a>
 
-`courses/rocks`, version 0.5 (beta, 2026-12-23). Rocks & Minerals. Outline v3 (7 Dec 2026) in project files rocks/outline-v3.md: 21 trunk lessons and branches S, P, N, M, G, O and H. Specimens are drawn (models/specimens); Rob is not photographing, so photos come from Commons when picked. Its catalog description waits for Gemini (queued 2026-12-08).
+`courses/rocks`, version 0.6 (beta, 2026-12-25). Rocks & Minerals. Outline v3 (7 Dec 2026) in project files rocks/outline-v3.md: 21 trunk lessons and branches S, P, N, M, G, O and H. Specimens are drawn (models/specimens); Rob is not photographing, so photos come from Commons when picked. Its catalog description waits for Gemini (queued 2026-12-08).
 
 | Code | Lesson | Branch | Status | Also waiting on | What it covers |
 | --- | --- | --- | --- | --- | --- |
