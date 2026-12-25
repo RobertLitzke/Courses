@@ -10,11 +10,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "On October 13, 1945, Michigan played Army at Yankee Stadium before 62,878 people. Army was ranked first in the country and had the two best backs in college football, Doc Blanchard and Glenn Davis.[^inside] Michigan's coach, **Fritz Crisler**, had a roster thinned by the war and filled with freshmen, who were eligible only because of wartime rules. He later asked himself how his \"poor, spindly-legged freshmen\" were going to stand up against the West Pointers all afternoon."
+          "text": "On October 13, 1945, Michigan played Army at Yankee Stadium before 62,878 fans. Army was ranked first in the country and fielded the two best backs in college football, Doc Blanchard and Glenn Davis.[^inside] Michigan's coach, **Fritz Crisler**, had a roster thinned by the war and filled with freshmen, who were eligible only under wartime rules. He later recalled wondering how his \"poor, spindly-legged freshmen\" were going to hold up against the West Pointers all afternoon."
         },
         {
           "type": "text",
-          "text": "Crisler split his squad so that none of them had to. Eight players played only offense, eight played only defense, and three played both, and the two groups changed places whenever the ball changed hands. Michigan lost 28 to 7, and Crisler said afterward that the score should have been much worse. Army's coach, Earl Blaik, had watched it work and platooned his own team from then on."
+          "text": "Crisler split his squad so none of them had to. Eight starters handled only offense, eight handled only defense, and three went both ways, with the two units trading places whenever possession changed. Michigan lost 28 to 7, though Crisler said afterward that the margin should have been much worse. Army's coach, Earl Blaik, watched the system work and platooned his own team from then on."
         },
         {
           "type": "diagram",
@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Until then nearly every player had played the whole game. Substitution rules were strict: in college, through the 1930s, a player taken out could come back only once a quarter, and in the early years one taken out in the second half was gone for the day. A coach could rest a tired man, but he could not swap in a specialist for each down. The tackle who blocked on offense made tackles on defense, and the tailback who threw the passes covered them at safety and often punted as well."
+          "text": "Until then, nearly every starter stayed on the field for the whole game. Substitution rules were strict: in college football through the 1930s, a player pulled from the game could return only once per quarter, and in earlier decades anyone removed in the second half was done for the day. A coach could rest a tired player, but he could not shuttle in specialists by down. The lineman who blocked on offense made tackles on defense, and the tailback who threw passes also covered them at safety and often punted."
         },
         {
           "type": "text",
-          "text": "A coach therefore chose the eleven players who did the most things well, and a fine passer who could not tackle, or a huge lineman who could not run for sixty minutes, often sat on the bench. Plays were built for men who would be tired by the fourth quarter."
+          "text": "Coaches therefore started the eleven all-around athletes who did the most things well. A sharp passer who could not tackle, or a massive lineman who could not run for sixty minutes, often sat on the bench, and playbooks were kept simple enough for exhausted players in the fourth quarter."
         }
       ]
     },
@@ -45,11 +45,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "With hundreds of pros in the services, the NFL adopted free substitution on April 7, 1943, so a coach could send anyone in at any time.[^helmets] Colleges had loosened their limits too, which is what let Crisler platoon in 1945. When the soldiers came home, the NFL pulled back, allowing only three substitutes at a time from 1946, then brought free substitution back for 1949 and made it permanent in 1950."
+          "text": "With hundreds of pros serving in the military, the NFL adopted free substitution on April 7, 1943, allowing coaches to send players in and out at will.[^helmets] Colleges had loosened their limits too, which let Crisler platoon in 1945. Once the war ended, the NFL pulled back, limiting teams to three substitutes at a time starting in 1946, before restoring free substitution in 1949 and making it permanent in 1950."
         },
         {
           "type": "text",
-          "text": "The colleges went the other way. Two-platoon football needed twice the players, and about fifty small schools had dropped the sport, which the NCAA blamed on the cost. In January 1953 its rules committee ended free substitution, and the man who chaired the meeting was Crisler, by then Michigan's athletic director.[^rollback] College players went back to playing both ways until the rule was repealed after the 1964 season."
+          "text": "Colleges went the other way. Two-platoon football required twice as many scholarship players, and roughly fifty smaller schools dropped the sport, which the NCAA blamed on rising costs. In January 1953 its rules committee abolished free substitution, led by chairman Crisler, by then Michigan's athletic director.[^rollback] College players returned to two-way football until the NCAA repealed the limit after the 1964 season."
         },
         {
           "type": "diagram",
@@ -119,11 +119,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Free substitution let coaches build players for one job. Offensive linemen grew heavier because they no longer had to chase anyone, and defensive backs no longer needed to block or carry the ball. Quarterbacks stopped playing safety. Kickers could be chosen for their legs alone, though the best of the early ones still played other positions. Coaching staffs grew too, with assistants who worked only with the offense or only with the defense."
+          "text": "Free substitution let coaches train players for a single job. Offensive linemen grew heavier because they no longer had to chase ball carriers, and defensive backs no longer needed to block or run the ball. Quarterbacks stopped playing safety.[^bednarik] Kickers could be signed for their legs alone, though early specialists often still played another position. Coaching staffs expanded too, adding assistants who worked exclusively with the offense or the defense."
         },
         {
           "type": "text",
-          "text": "The same freedom lets a modern coach change players by situation, not just by possession. Offenses name their groups with two digits, the first counting running backs and the second tight ends, so **11 personnel** is one back and one tight end, with three wide receivers, and **21 personnel** is two backs and one tight end. When an offense sends in an extra receiver, the defense often answers with an extra defensive back, a fifth back, the nickel, and a sixth, the dime.[^nickel] Defensive coaches now watch which players run onto the field before they call their own."
+          "text": "The same freedom lets a modern coach swap players by situation, not just by possession. Offenses label their groupings with two digits, the first counting running backs and the second tight ends: **11 personnel** means one running back and one tight end (leaving three wide receivers), while **21 personnel** means two backs and one tight end. When an offense sends in extra receivers, the defense usually counters with extra defensive backs, adding a fifth back (the **nickel**) or a sixth (the **dime**).[^nickel] Defensive coaches now watch which offensive players jog onto the field before sending in their own match.[^matching]"
         },
         {
           "type": "interactive_diagram",
@@ -219,6 +219,16 @@
       "kind": "technical",
       "title": "Nickel and dime",
       "text": "By the 1960s a standard pro defense had four defensive backs. A fifth made five, so coaches called him the nickel back, after the five-cent coin, and a sixth back made the package a dime."
+    },
+    "bednarik": {
+      "kind": "digression",
+      "title": "The last sixty-minute man",
+      "text": "Chuck Bednarik of the Philadelphia Eagles is remembered as the NFL's last sixty-minute man. In 1960 he played both center and linebacker, and in the championship game against Green Bay he was on the field for 58 of the 60 minutes and made the game-saving tackle on the final play."
+    },
+    "matching": {
+      "kind": "technical",
+      "title": "Holding the snap for substitutions",
+      "text": "Under NFL and college rules today, whenever the offense sends in a substitute between plays, the umpire stands over the ball until the defense has had a chance to substitute as well. That prevents offenses from snapping the ball before the defense can match their personnel."
     }
   },
   "plate": {
