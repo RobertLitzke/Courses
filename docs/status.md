@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.2 beta | 5 | 0 | 0 | 2 | 0 | 1 | 3 |
 | [Plants into cloth](#plants-cloth) | 0.2 beta | 4 | 0 | 0 | 2 | 0 | 0 | 2 |
 | [Kitchen Theory](#cooking) | 0.5 beta | 47 | 0 | 0 | 15 | 0 | 0 | 32 |
-| [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 17 | 0 | 0 | 37 |
+| [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 14 | 0 | 0 | 40 |
 | [Xs and Os](#football) | 0.8 beta | 52 | 0 | 0 | 52 | 0 | 9 | 0 |
 | [Clocks in living things](#clocks) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Shores that move](#shores) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -59,7 +59,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.2 beta | 2026-12-24 | no: 2 to copy-edit, 1 awaiting photos |
 | Plants into cloth | 0.2 beta | 2026-12-24 | no: 2 to copy-edit |
 | Kitchen Theory | 0.5 beta | 2026-12-24 | no: 15 to copy-edit |
-| Rocks & Minerals | 0.5 beta | 2026-12-23 | no: 17 to copy-edit |
+| Rocks & Minerals | 0.5 beta | 2026-12-23 | no: 14 to copy-edit |
 | Xs and Os | 0.8 beta | 2026-12-23 | no: 52 to copy-edit, 9 awaiting photos |
 | Clocks in living things | 0.2 beta | 2026-12-24 | no: 4 to copy-edit, 1 awaiting photos |
 | Shores that move | 0.2 beta | 2026-12-24 | no: 4 to copy-edit |
@@ -797,9 +797,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 304 | Why is Albany built on clay and sand? (`lake-albany`) |  | done |  | Glacial Lake Albany and its annual varved clays; Mohawk delta sand blown into the dunes of the Albany Pine Bush; the Hudson Valley brickyards; and Adirondack erratics and iceberg dropstones across the Capital District. |
 | 305 | Why are Granville's roofs red, green and purple? (`slate-valley`) |  | done |  | The coloured roofing slates of the Slate Valley along the New York–Vermont border: how sea-floor oxygen controlled each colour, why some slates weather while others stay unfading, how Welsh and later immigrant quarrymen split them, and why older Taconic slates rest on younger rock. |
 | 306 | Why are Herkimer diamonds so clear? (`herkimer`) |  | done |  | The double-pointed quartz crystals of the Mohawk valley: how they grew loose and slowly in cavities of the Cambrian Little Falls dolostone long after the rock formed, what their specks of tar and moving bubbles record, how to tell them from diamond, glass and cubic zirconia, and how a fee dig works. |
-| 307 | How did a mountain of garnet become sandpaper? (`gore`) |  | awaiting Gemini review (queued 2026-12-08) |  | Henry Hudson Barton and the garnet mine on Gore Mountain; why its garnets grew so large, deep in an old mountain belt; the black hornblende rims and the parting that makes crushed garnet cut; and the anorthosite and labradorite of the High Peaks. |
-| 308 | Where may you collect rocks in New York? (`ny-collecting`) |  | awaiting Gemini review (queued 2026-12-08) |  | How New York's state survey of 1836 gathered the state's rocks into what became the State Museum; who manages the land in New York and what each allows, from state parks and the Forest Preserve to road cuts, streams and fee-dig mines; and how to collect without harm. |
-| 401 | Why do crystals come in so few shapes? (`symmetry`) |  | awaiting Gemini review (queued 2026-12-08) |  | Symmetry as the repeat of a crystal's pattern; why a repeating pattern can turn only by a half, third, quarter or sixth of a turn; the seven crystal systems with a mineral for each; how a crystal's symmetry helps name it; and the quasicrystals that broke the rule. |
+| 307 | How did a mountain of garnet become sandpaper? (`gore`) |  | done |  | Henry Hudson Barton and the garnet mine on Gore Mountain; why its garnets grew so large, deep in an old mountain belt; the black hornblende rims and the parting that makes crushed garnet cut; and the anorthosite and labradorite of the High Peaks. |
+| 308 | Where may you collect rocks in New York? (`ny-collecting`) |  | done |  | How New York's state survey of 1836 gathered the state's rocks into what became the State Museum; who manages the land in New York and what each allows, from state parks and the Forest Preserve to road cuts, streams and fee-dig mines; and how to collect without harm. |
+| 401 | Why do crystals come in so few shapes? (`symmetry`) |  | done |  | Symmetry as the repeat of a crystal's pattern; why a repeating pattern can turn only by a half, third, quarter or sixth of a turn; the seven crystal systems with a mineral for each; how a crystal's symmetry helps name it; and the quasicrystals that broke the rule. |
 | 402 | How did X-rays photograph a crystal's atoms? (`laue`) |  | awaiting Gemini review (queued 2026-12-08) |  | Von Laue's 1912 experiment that showed X-rays are waves and crystals are regular lattices; the Braggs' rule for reflection from layers of atoms and the first crystal structures, salt and diamond; and X-ray diffraction as the way minerals are identified today, even on Mars. |
 | 403 | What does a rock look like sliced thinner than paper? (`thin-sections`) |  | awaiting Gemini review (queued 2026-12-08) |  | How Henry Clifton Sorby ground rocks thin enough to see through and looked at them in polarized light; what a thin section shows of a granite, a sandstone and a schist; the fluid bubbles that record how hot a crystal grew; and Sorby's same method turned on steel. |
 | 404 | Why does polarized light make crystals glow? (`polarised`) |  | awaiting Gemini review (queued 2026-12-08) |  | Malus's discovery of polarization by reflection in 1808; what a polarizer does and why crossed polarizers go black; how a doubly refracting crystal between them lets light through except at four positions a turn; why cubic minerals and glass stay dark; and where the bright colours come from. |
