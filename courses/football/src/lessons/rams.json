@@ -10,11 +10,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "On September 28, 1951, the Los Angeles Rams opened their season against the New York Yanks at the Coliseum. Their regular quarterback, Bob Waterfield, was hurt, so Norm Van Brocklin, the man he had been fighting for the job, started instead.[^jane] Van Brocklin completed 27 of 41 passes for 554 yards and five touchdowns, four of them to Elroy Hirsch, and the Rams won 54 to 14. Nobody has thrown for more yards in an NFL game since."
+          "text": "On September 28, 1951, the Los Angeles Rams opened their season against the New York Yanks at the Coliseum. Regular quarterback Bob Waterfield was hurt, so Norm Van Brocklin, who had been competing with him for the starting job, started instead.[^jane] Van Brocklin completed 27 of 41 passes for 554 yards and five touchdowns, four of them to Elroy Hirsch, as the Rams won 54 to 14. Nobody has thrown for more yards in an NFL game since."
         },
         {
           "type": "text",
-          "text": "It was not a fluke of one afternoon. The Rams had scored 466 points in twelve games the season before, an average of 38.8 a game that no NFL team has matched, and they did it with a passing game built around two ends and a halfback who had been moved out to the sideline."
+          "text": "It was no one-game fluke. The Rams had scored 466 points in twelve games the season before, an average of 38.8 points per game that no NFL team has matched since, riding a passing attack built around two ends and a halfback shifted out to the sideline."
         }
       ]
     },
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Clark Shaughnessy, who had rebuilt the T with the Bears, coached the Rams in 1948 and 1949. In 1949 he took Hirsch, a halfback from the Chicago Rockets of the AAFC who had fractured his skull in 1948, and lined him up wide of the formation instead of in the backfield. With Tom Fears at one end, a second end on the line and Hirsch outside as a **flanker**, the Rams effectively had three ends and only two backs behind the quarterback.[^crazylegs]"
+          "text": "Clark Shaughnessy, who had rebuilt the T with the Bears, coached the Rams in 1948 and 1949. In 1949 he took Hirsch, a halfback from the AAFC's Chicago Rockets who had fractured his skull the year before, and lined him up wide of the formation instead of in the backfield. With Tom Fears at one end, another end on the line, and Hirsch outside as a **flanker**,[^flanker] the Rams effectively put three ends on the field and kept only two backs behind the quarterback.[^crazylegs]"
         },
         {
           "type": "diagram",
@@ -36,7 +36,7 @@
         },
         {
           "type": "text",
-          "text": "Three receivers who started near the sideline spread a defense across the whole field. Fears led the league with 84 catches in 1950, and on December 3 of that year he caught 18 passes against Green Bay, a single-game record for half a century.[^owens] The two-back, three-receiver shape the Rams used is the ancestor of the pro set that most NFL teams lined up in through the 1960s and 1970s."
+          "text": "Putting a third receiver out near the sideline stretched defenses across the entire width of the field. Fears led the league with 84 catches in 1950, and on December 3 of that year he caught 18 passes against Green Bay, a single-game record that stood for half a century.[^owens] The two-back, three-receiver layout the Rams used became the ancestor of the pro set that most NFL teams ran through the 1960s and 1970s."
         }
       ]
     },
@@ -45,7 +45,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "With receivers spread wide, a quarterback could send two of them into the area of a single defender, one deep and one underneath. The halfback covering that side could not guard both. If he stayed deep with the first receiver, the second was open in front of him; if he came up to stop the short throw, the deep man ran past him. Coaches call it a **high-low** read, and the quarterback makes it by watching that one defender instead of the receivers."
+          "text": "With receivers spread wide, a quarterback could send two of them into one defender's area, one deep and one underneath. The halfback covering that side could not guard both. If he stayed deep with the first receiver, the second came open in front of him; if he stepped up to stop the short throw, the deep man ran right past him. Coaches call this a **high-low** read, and the quarterback makes his decision by watching that single defender rather than the receivers."
         },
         {
           "type": "interactive_diagram",
@@ -59,7 +59,7 @@
         },
         {
           "type": "text",
-          "text": "In 1951 Hirsch caught 66 passes for 1,495 yards and 17 touchdowns, and the 17 touchdown catches tied the record Don Hutson had set in 1942. He averaged 22.7 yards a catch, many of them on long throws over a defender who had come up to take someone else."
+          "text": "In 1951 Hirsch caught 66 passes for 1,495 yards and 17 touchdowns, tying the touchdown record Don Hutson had set in 1942. He averaged 22.7 yards per catch, many of them on deep throws over a defender who had stepped up to cover someone else."
         }
       ]
     },
@@ -68,11 +68,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The Rams carried both of their quarterbacks all season, alternating them by game and sometimes by quarter. They met the Browns again for the championship on December 23, 1951, at the Coliseum before 59,475 people, a year after losing to Cleveland 30 to 28 in the title game. The Rams led 14 to 10 after three quarters and 17 to 10 after a Waterfield field goal, and then Cleveland tied it at 17 with a short touchdown run."
+          "text": "The Rams played both quarterbacks all season, alternating them by game and sometimes by quarter.[^twoqbs] They met the Browns again for the championship on December 23, 1951, at the Coliseum before 59,475 fans, a year after losing to Cleveland 30 to 28 in the title game. Los Angeles led 14 to 10 after three quarters and 17 to 10 after a Waterfield field goal, before Cleveland tied it at 17 with a short touchdown run."
         },
         {
           "type": "text",
-          "text": "Later in the fourth quarter, with Van Brocklin in the game, Fears ran past the Browns' defensive backs, Cliff Lewis and Tommy James, near midfield. Van Brocklin threw long, Fears caught it in stride, and he ran the rest of the way for a 73-yard touchdown. The Rams won 24 to 17. It was their last championship in Los Angeles until Super Bowl LVI, in February 2022.[^dutchman]"
+          "text": "Later in the fourth quarter, with Van Brocklin in at quarterback, Fears got past Cleveland defensive backs Cliff Lewis and Tommy James near midfield. Van Brocklin threw deep, Fears caught the ball in stride, and he raced the rest of the way for a 73-yard touchdown. The Rams won 24 to 17, their last championship in Los Angeles until Super Bowl LVI in February 2022.[^dutchman]"
         }
       ]
     },
@@ -162,6 +162,16 @@
       "kind": "digression",
       "title": "The Dutchman's last title",
       "text": "Van Brocklin, called the Dutchman, was traded to the Philadelphia Eagles in 1958. In his last season as a player he led them to the 1960 NFL title, a 17 to 13 win over Lombardi's Packers, the only playoff loss of Lombardi's career. A few weeks later he became the first coach of the Minnesota Vikings."
+    },
+    "flanker": {
+      "kind": "technical",
+      "title": "Why the flanker stands off the line",
+      "text": "Because only the two outermost players on the line of scrimmage are eligible receivers, a flanker has to line up a step behind the line so he does not cover up the tight end beside him. A split end, by contrast, lines up on the line itself."
+    },
+    "twoqbs": {
+      "kind": "digression",
+      "title": "Two Hall of Famers, one job",
+      "text": "Rams coach Joe Stydahar rotated Waterfield and Van Brocklin throughout 1950 and 1951, often giving each man alternating quarters. Both quarterbacks later entered the Pro Football Hall of Fame, Waterfield in 1965 and Van Brocklin in 1971."
     }
   },
   "plate": {

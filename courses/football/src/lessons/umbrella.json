@@ -10,7 +10,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Two weeks after the Browns beat the champion Eagles 35 to 10 in their first NFL game, the New York Giants came to Cleveland Stadium on October 1, 1950. Their coach, Steve Owen, had been running the Giants since 1931,[^owen] and he had spent the days before the game studying film of Cleveland's passing attack, the one the Eagles had not been able to stop."
+          "text": "Two weeks after the Browns beat the champion Eagles 35 to 10 in their first NFL game, the New York Giants came to Cleveland Stadium on October 1, 1950. Their coach, Steve Owen, had been running the Giants since 1931,[^owen] and he had spent the days before the game studying film of the Cleveland passing attack that had torn apart the Eagles."
         },
         {
           "type": "diagram",
@@ -23,7 +23,7 @@
         },
         {
           "type": "text",
-          "text": "Otto Graham did not complete a pass in the first half. He threw three interceptions, the Giants kicked two field goals, and New York won 6 to 0. It was the first time the Browns had been held scoreless in any league. Three weeks later the Giants beat them again at the Polo Grounds, 17 to 13, and the two teams finished the season tied for first in their conference."
+          "text": "Otto Graham went the entire first half without completing a pass. He threw three interceptions, the Giants kicked two field goals, and New York won 6 to 0, the first time the Browns had ever been held scoreless in any league. Three weeks later the Giants beat them again at the Polo Grounds, 17 to 13, and the two teams finished the season tied for first in their conference."
         }
       ]
     },
@@ -32,11 +32,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Owen's defense looked ordinary before the snap: six men on the line, one linebacker behind them and four backs, two halfbacks wide and two safeties deep. Against a six-man line a quarterback expected the two ends to rush along with the four linemen in the middle, which left only the linebacker underneath and gave Graham's backs and ends the short throws to the flats."
+          "text": "Owen's defense looked ordinary before the snap: six men on the line, one linebacker behind them, and four defensive backs (two halfbacks wide and two safeties deep). Against a six-man line, a quarterback expected the two ends to rush alongside the four interior linemen, leaving only the lone linebacker underneath and opening up short throws to the flats for Graham's backs and ends.[^flats]"
         },
         {
           "type": "text",
-          "text": "In Owen's **umbrella**, the ends lined up on the line and, at the snap, turned and ran back to the flats. The four men in the middle rushed, the linebacker watched Marion Motley, and the four backs opened out deep like the ribs of an umbrella. The defense became four rushers, three defenders underneath and four deep, and a throw to the flat that had been open against six rushers now had an end standing in its way."
+          "text": "In Owen's **umbrella**, the ends lined up on the scrimmage line and, at the snap, turned and dropped back into the flats. The four interior linemen rushed, the linebacker watched Marion Motley, and the four backs spread out deep like the ribs of an umbrella. The defense shifted into four rushers, three underneath defenders, and four deep backs, so a throw to the flat that had been wide open against six rushers now ran straight into a dropping end."
         },
         {
           "type": "interactive_diagram",
@@ -55,11 +55,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Behind the dropping ends, the umbrella's halfbacks retreated and its two safeties covered the deep middle, so four defenders split the deep field between them. The left halfback was Tom Landry, in his second pro season, and the safety beside him was Emlen Tunnell.[^tunnell]"
+          "text": "Behind the dropping ends, the umbrella's halfbacks retreated and its two safeties guarded the deep middle, splitting the deep field among four defenders. The left halfback was Tom Landry, in his second pro season, and the safety beside him was Emlen Tunnell.[^tunnell]"
         },
         {
           "type": "text",
-          "text": "Coaches today name a zone coverage by how many defenders divide the deep field. In **Cover 2** two safeties each take a deep half; in **Cover 3** three defenders take a deep third each; in **Cover 4**, or quarters, four take a quarter each, which is the shape the umbrella's backs made after the snap. **Cover 1** keeps a single deep safety behind man coverage, and **Cover 0** sends everyone else after the passer or a receiver and leaves no one deep at all."
+          "text": "Coaches today name zone coverages by how many defenders divide the deep field. In **Cover 2**, two safeties each take a deep half; in **Cover 3**, three defenders each take a deep third; in **Cover 4**, or quarters, four each take a quarter, matching the shape the umbrella's backs formed after the snap. **Cover 1** keeps a single deep safety behind man coverage, and **Cover 0** leaves no deep safety at all, assigning every defender to either rush the passer or cover a receiver man to man."
         }
       ]
     },
@@ -81,11 +81,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The tie sent the Browns and Giants to a playoff in Cleveland on December 17, 1950. The field was frozen, and both teams wore basketball shoes.[^shoes] Lou Groza kicked an 11-yard field goal in the first quarter, the Giants tied it at 3 in the fourth, and Groza kicked a 28-yarder after the Browns stalled near the goal line. With the Giants backed up late, Bill Willis tackled their quarterback, Charlie Conerly, in the end zone for a safety, and Cleveland won 8 to 3."
+          "text": "The tie sent the Browns and Giants to a playoff in Cleveland on December 17, 1950. The field was frozen solid, and both teams wore basketball shoes.[^shoes] Lou Groza[^groza] kicked an 11-yard field goal in the first quarter, the Giants tied it at 3 in the fourth, and Groza hit a 28-yarder after Cleveland stalled near the goal line. With the Giants backed up late, Bill Willis tackled quarterback Charlie Conerly in the end zone for a safety, and Cleveland won 8 to 3."
         },
         {
           "type": "text",
-          "text": "A week later the Browns won the championship against the Rams. The rivalry with New York was only beginning. Owen's umbrella had shown that a defense could take two men off the rush and still beat the best passing team in football, and his left halfback would spend the rest of the decade turning that shape into the defense nearly every team played."
+          "text": "A week later Cleveland beat the Rams for the championship, though its rivalry with New York was just getting started. Owen's umbrella had proved that a defense could pull two men off the pass rush and still beat the best passing team in football, and his left halfback would spend the rest of the decade turning that shape into the defense nearly every team played."
         }
       ]
     },
@@ -175,6 +175,16 @@
       "kind": "digression",
       "title": "A handshake coach",
       "text": "Steve Owen coached the Giants from 1931 to 1953 without a written contract, on year-by-year handshake agreements with the Mara family, and won NFL titles in 1934 and 1938. Before the umbrella he was known for the A formation, an unbalanced offense with the line shifted to one side and the backs to the other."
+    },
+    "flats": {
+      "kind": "technical",
+      "title": "The flats",
+      "text": "The flats are the short, wide areas near each sideline just past the line of scrimmage. Offenses attack them with quick throws to running backs or tight ends when linebackers drop deep or linemen rush upfield."
+    },
+    "groza": {
+      "kind": "digression",
+      "title": "Lou \"The Toe\" Groza",
+      "text": "Lou Groza played 21 seasons for Cleveland as both an All-Pro offensive tackle and the team's placekicker. Nicknamed \"The Toe,\" he retired in 1967 as pro football's all-time leading scorer and entered the Hall of Fame in 1974."
     }
   },
   "plate": {

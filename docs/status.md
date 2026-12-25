@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.2 beta | 4 | 0 | 0 | 2 | 0 | 0 | 2 |
 | [Kitchen Theory](#cooking) | 0.5 beta | 47 | 0 | 0 | 15 | 0 | 0 | 32 |
 | [Rocks & Minerals](#rocks) | 0.6 beta | 54 | 0 | 0 | 0 | 0 | 0 | 54 |
-| [Xs and Os](#football) | 0.8 beta | 52 | 0 | 0 | 40 | 0 | 9 | 12 |
+| [Xs and Os](#football) | 0.8 beta | 52 | 0 | 0 | 37 | 0 | 9 | 15 |
 | [Clocks in living things](#clocks) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Shores that move](#shores) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.2 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.2 beta | 2026-12-24 | no: 2 to copy-edit |
 | Kitchen Theory | 0.5 beta | 2026-12-24 | no: 15 to copy-edit |
 | Rocks & Minerals | 0.6 beta | 2026-12-25 | yes, for Rob to release |
-| Xs and Os | 0.8 beta | 2026-12-23 | no: 40 to copy-edit, 9 awaiting photos |
+| Xs and Os | 0.8 beta | 2026-12-23 | no: 37 to copy-edit, 9 awaiting photos |
 | Clocks in living things | 0.2 beta | 2026-12-24 | no: 4 to copy-edit, 1 awaiting photos |
 | Shores that move | 0.2 beta | 2026-12-24 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.2 beta | 2026-12-24 | yes, for Rob to release |
@@ -833,9 +833,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 10 | The war and the end of the sixty-minute man (`platoons`) |  | done |  | Why players once played both ways, Fritz Crisler's platoons against Army in 1945, the NFL's wartime free substitution, the college rollback of 1953, and the personnel groups that specialists made possible. |
 | 11 | Four players in 1946 (`pioneers`) |  | done |  | How a stadium lease ended the NFL's ban, Paul Brown's Cleveland Browns of the AAFC with Marion Motley and Bill Willis, the draw play, and the slower fight over the quarterback position. |
 | 12 | Leave him unblocked (`option`) |  | done |  | Don Faurot's split T at Missouri in 1941, why spreading the line and leaving one defender unblocked solves the running game's count, the pitch-or-keep read on the conflict defender, and how the split T reached Oklahoma. |
-| 13 | The Giants' umbrella (`umbrella`) |  | awaiting Gemini review (queued 2026-12-21) |  | How Steve Owen's Giants shut out the Browns in 1950, the umbrella defense that dropped its ends into the flats, four deep defenders and the coverage names that come from them, and the ballhawks of the 1950s. |
-| 14 | Landry, Huff and the 4-3 (`fourthree`) |  | awaiting Gemini review (queued 2026-12-21) |  | How Tom Landry turned the umbrella into the 4-3, gap letters and technique numbers, Sam Huff reading his keys as the first star middle linebacker, and the Giants' defense against Jim Brown in 1958. |
-| 15 | Two quarterbacks and three ends (`rams`) |  | awaiting Gemini review (queued 2026-12-21) |  | The Los Angeles Rams of 1950 and 1951: Van Brocklin's 554 yards, Elroy Hirsch moved out wide as the flanker, two receivers stretching one defender, and the 1951 title won on a 73-yard pass. |
+| 13 | The Giants' umbrella (`umbrella`) |  | done |  | How Steve Owen's Giants shut out the Browns in 1950, the umbrella defense that dropped its ends into the flats, four deep defenders and the coverage names that come from them, and the ballhawks of the 1950s. |
+| 14 | Landry, Huff and the 4-3 (`fourthree`) |  | done |  | How Tom Landry turned the umbrella into the 4-3, gap letters and technique numbers, Sam Huff reading his keys as the first star middle linebacker, and the Giants' defense against Jim Brown in 1958. |
+| 15 | Two quarterbacks and three ends (`rams`) |  | done |  | The Los Angeles Rams of 1950 and 1951: Van Brocklin's 554 yards, Elroy Hirsch moved out wide as the flanker, two receivers stretching one defender, and the 1951 title won on a 73-yard pass. |
 | 16 | The Greatest Game (`tv`) |  | awaiting Gemini review (queued 2026-12-21) |  | The 1958 championship in order: Marchetti's tackle on Gifford, Unitas and Berry and the timed throws of the tying drive, the first sudden-death overtime, and how television money changed the league. |
 | 17 | Jim Brown against eight in the box (`gaps`) |  | awaiting Gemini review (queued 2026-12-21) |  | Jim Brown's nine seasons, why defenses brought an eighth man near the ball, counting the box, down blocks, double teams and pulls, and the run fits that gang-tackled a great runner. |
 | 18 | Why could everyone see the Packers sweep coming? (`sweep`) |  | awaiting Gemini review (queued 2026-12-21) |  | Lombardi's power sweep and the eight-hour clinic, two pulling guards and the tight end's option block, running to daylight, and Gale Sayers. |
