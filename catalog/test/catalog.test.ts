@@ -9,7 +9,7 @@ import { bridgeProblems, type BridgeSite } from 'didactics/bridges';
 import { readEncyclopedia } from 'didactics/vite';
 import { infoProblems, mapProblems, readCatalog, readMap, type CatalogEntry, type CatalogMap } from '../registry';
 import { atlas, begun, daysInARow, finishCalendar, homePage, places, progressOverview, shelvesToShow, shortTitle, standings, underWay } from '../src/home';
-import { mapPage as catalogPage, regionBox, standing } from '../src/page';
+import { mapPage as catalogPage, countLine, doneLine, regionBox, standing } from '../src/page';
 
 const courses = resolve(__dirname, '../../courses');
 const BETA = { version: '0.1', stage: 'beta', date: '2026-11-04' } as const;
@@ -162,6 +162,35 @@ describe('the map', () => {
     page.querySelector('.map-course')!.dispatchEvent(new Event('mouseenter'));
     expect(page.querySelectorAll('line.lit').length).toBe(1);
   });
+
+  it('draws a written bridge solid, as a link to its own course', () => {
+    const map: CatalogMap = {
+      courses: { soil: [100, 100], electronics: [800, 400] },
+      bridges: [{ id: 'mud', title: 'Muddy circuits', promise: 'Soil sensors.', between: ['soil', 'electronics'], folder: 'mud' }],
+    };
+    const page = catalogPage([
+      entry(),
+      entry({ folder: 'electronics', title: 'Electronics', department: 'Engineering', save: 'e.save' }),
+      entry({ folder: 'mud', title: 'Muddy circuits', department: 'Bridges', save: 'm.save' }),
+    ], () => null, map);
+    const bridge = page.querySelector('.map-bridge')!;
+    expect(bridge.tagName).toBe('A');
+    expect(bridge.getAttribute('href')).toMatch(/mud/);
+    expect(bridge.classList.contains('coming')).toBe(false);
+    expect(page.querySelectorAll('.map .split.coming').length).toBe(0);
+    bridge.dispatchEvent(new Event('mouseenter'));
+    expect(page.querySelector('.map-panel .panel-kind')!.textContent).toBe('Bridge');
+  });
+});
+
+describe('lesson counts', () => {
+  it('counts the main line and the branches apart, as a lesson page numbers them', () => {
+    const c = entry();
+    expect(countLine(c)).toBe('3 lessons + 1 in branches');
+    expect(countLine(entry({ lessonCount: 2, lessonList: [{ id: 'a', n: 1, title: 'A', parts: 1 }, { id: 'b', n: 2, title: 'B', parts: 1 }] }))).toBe('2 lessons');
+    const read = (k: string) => (k === 'soil.save' ? JSON.stringify({ lessons: { grit: { done: true }, side: { done: true } } }) : null);
+    expect(doneLine(c, read)).toBe('1 of 3 lessons · 1 in branches');
+  });
 });
 
 describe('the shelves', () => {
@@ -256,7 +285,7 @@ describe('the shelves', () => {
     expect(page.querySelector('.welcome')).toBeNull();
     // Both books are under way, and say so in words.
     expect([...page.querySelectorAll('.book .going')].length).toBe(2);
-    expect(page.querySelector('.book[data-folder="soil"] .cover-foot')!.textContent).toMatch(/Under way · 1 of 4 lessons/);
+    expect(page.querySelector('.book[data-folder="soil"] .cover-foot')!.textContent).toMatch(/Under way · 1 of 3 lessons/);
   });
 
   it('keeps favourites, and filters the shelves to favourites or the courses under way', () => {
@@ -323,7 +352,7 @@ describe('the shelves', () => {
     expect(rows[0].querySelector('.ov-part')!.getAttribute('aria-label')).toBe('Part 2 of 6');
     expect(rows[0].querySelectorAll('.ov-part i.d').length).toBe(1);
     expect(rows[1].querySelector('.ov-part')!.getAttribute('aria-label')).toMatch(/^Not started/);
-    expect(rows[1].querySelector('.ov-count')!.textContent).toBe('2 of 4 lessons');
+    expect(rows[1].querySelector('.ov-count')!.textContent).toBe('2 of 3 lessons');
     expect(rows[1].querySelector('.ov-next a')!.getAttribute('href')).toBe('./soil/#/lesson/worms');
     expect(rows[1].querySelector('.ov-bar')!.getAttribute('aria-valuenow')).toBe('2');
     expect(rows[2].querySelector('.ov-next')!.textContent).toBe('✓ Finished');

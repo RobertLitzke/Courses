@@ -6,7 +6,7 @@
 // once opened; these pages stay plain paper and ink.
 
 import { el } from 'didactics/dom';
-import { dayCounts, migrateCollection } from 'didactics/srs';
+import { migrateCollection, waitingNow } from 'didactics/srs';
 import type { Bridge, CatalogEntry, CatalogMap } from '../registry';
 import { MAP_HEIGHT, MAP_WIDTH, REGION_PAD } from './map-size';
 import { splitIcon } from './split';
@@ -20,8 +20,8 @@ export function dueEverywhere(courses: readonly CatalogEntry[], read: Read): num
     try {
       const save = JSON.parse(read(c.save) ?? 'null') as { review?: unknown } | null;
       if (!save?.review) continue;
-      const d = dayCounts(migrateCollection(save.review));
-      n += d.new + d.learning + d.review;
+      // A check just answered is not yet waiting (learning steps of 1 and 10 minutes).
+      n += waitingNow(migrateCollection(save.review));
     } catch {
       // Not a save: nothing due.
     }
@@ -52,6 +52,48 @@ export function standing(entry: CatalogEntry, read: Read): string | null {
 }
 
 const lessonsLine = (n: number) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`;
+
+/** A branch lesson is numbered 101 and up (branch 1), 201 and up (branch 2), and so on. */
+const isBranch = (n: number) => n >= 100;
+
+/** A course's lessons split as its lesson pages count them: the main line, and those in branches. */
+export function lessonSplit(c: CatalogEntry): { trunk: number; branch: number } {
+  const branch = c.lessonList.filter((l) => isBranch(l.n)).length;
+  return { trunk: c.lessonCount - branch, branch };
+}
+
+/** "21 lessons + 12 in branches", or "16 lessons" for a course with no branches. */
+export function countLine(c: CatalogEntry): string {
+  const { trunk, branch } = lessonSplit(c);
+  return branch ? `${lessonsLine(trunk)} + ${branch} in branches` : lessonsLine(trunk);
+}
+
+/** Lessons finished on the main line and in branches, so a count agrees with the main line's ticks. */
+export function doneSplit(c: CatalogEntry, read: Read): { trunk: number; branch: number } {
+  let save: { lessons?: Record<string, { done?: boolean }> } | null = null;
+  try {
+    save = JSON.parse(read(c.save) ?? 'null');
+  } catch {
+    save = null;
+  }
+  const n = new Map(c.lessonList.map((l) => [l.id, l.n]));
+  let trunk = 0;
+  let branch = 0;
+  for (const [id, l] of Object.entries(save?.lessons ?? {})) {
+    if (!l?.done) continue;
+    if (isBranch(n.get(id) ?? 0)) branch++;
+    else trunk++;
+  }
+  const { trunk: of } = lessonSplit(c);
+  return { trunk: Math.min(trunk, of), branch };
+}
+
+/** "3 of 21 lessons", and " · 2 in branches" when any are done there. */
+export function doneLine(c: CatalogEntry, read: Read): string {
+  const d = doneSplit(c, read);
+  return `${d.trunk} of ${lessonsLine(lessonSplit(c).trunk)}${d.branch ? ` · ${d.branch} in branches` : ''}`;
+}
+
 const href = (folder: string) => `./${folder}/`;
 /** "Beta · version 0.3" or "Version 1.0". */
 export const versionLine = (c: CatalogEntry) => (c.release.stage === 'beta' ? `Beta · version ${c.release.version}` : `Version ${c.release.version}`);
@@ -78,7 +120,7 @@ function courseEntry(c: CatalogEntry, read: Read, bridges: readonly Bridge[], ti
       {},
       el('h3', {}, el('a', { href: href(c.folder) }, c.title), c.subtitle ? el('span.course-subtitle', {}, c.subtitle) : null),
       el('p.course-summary', {}, c.summary),
-      el('p.course-meta', {}, el('span', {}, lessonsLine(c.lessonCount)), el('span.course-version', {}, versionLine(c)), status ? el('span.course-standing', {}, status) : null),
+      el('p.course-meta', {}, el('span', {}, countLine(c)), el('span.course-version', {}, versionLine(c)), status ? el('span.course-standing', {}, status) : null),
       mine.length
         ? el(
             'p.course-bridges',
@@ -125,8 +167,9 @@ export function regionBox(places: readonly (readonly [number, number])[]): { x: 
 }
 
 /** The map: each shelf a region with its courses in it, bridges as split icons on the lines between, and beside it (on a wide screen) the entry of whichever is picked. */
-function mapSection(courses: readonly CatalogEntry[], map: CatalogMap, read: Read): HTMLElement | null {
-  const byFolder = new Map(courses.map((c) => [c.folder, c]));
+function mapSection(courses: readonly CatalogEntry[], map: CatalogMap, read: Read, everyone: readonly CatalogEntry[] = courses): HTMLElement | null {
+  // Every course, bridges' own included, so a written bridge finds its folder.
+  const byFolder = new Map(everyone.map((c) => [c.folder, c]));
   const placed = courses.filter((c) => map.courses[c.folder]);
   if (!placed.length) return null;
   const at = (f: string) => map.courses[f];
@@ -207,7 +250,7 @@ function mapSection(courses: readonly CatalogEntry[], map: CatalogMap, read: Rea
       el('h3', {}, el('a', { href: href(c.folder) }, c.title)),
       c.subtitle ? el('p.panel-sub', {}, c.subtitle) : null,
       el('p.panel-summary', {}, c.summary),
-      el('p.course-meta', {}, el('span', {}, lessonsLine(c.lessonCount)), el('span.course-version', {}, versionLine(c)), status ? el('span.course-standing', {}, status) : null),
+      el('p.course-meta', {}, el('span', {}, countLine(c)), el('span.course-version', {}, versionLine(c)), status ? el('span.course-standing', {}, status) : null),
       el('a.course-open', { href: href(c.folder) }, status ? 'Continue the course' : 'Open the course'),
       mine.length ? [el('h4', {}, 'Bridges'), el('ul.panel-bridges', {}, mine.map((b) => bridgeLine(b, c.folder)))] : null,
     ));
@@ -231,7 +274,7 @@ function mapSection(courses: readonly CatalogEntry[], map: CatalogMap, read: Rea
           ]
         : el('p.panel-note', {}, 'Not written yet.'),
       el('h4', {}, 'It joins'),
-      el('ul', {}, [a, z].map((c) => el('li', {}, el('a', { href: href(c.folder) }, c.title), el('small', {}, standing(c, read) ?? lessonsLine(c.lessonCount))))),
+      el('ul', {}, [a, z].map((c) => el('li', {}, el('a', { href: href(c.folder) }, c.title), el('small', {}, standing(c, read) ?? countLine(c))))),
     ));
   };
 
@@ -288,7 +331,7 @@ function mapSection(courses: readonly CatalogEntry[], map: CatalogMap, read: Rea
         {},
         mapBox,
         bridges.length
-          ? el('p.map-legend', {}, el('span.legend-icon', {}, splitIcon(placed[0], placed[Math.min(1, placed.length - 1)], true)), 'A bridge: a short course that needs the two courses either side of it. Dashed until it is written.')
+          ? el('p.map-legend', {}, el('span.legend-icon', {}, splitIcon(placed[0], placed[Math.min(1, placed.length - 1)])), 'A bridge: a short course that needs the two courses either side of it. Dashed while it is still being written.')
           : null,
       ),
       panel,
@@ -296,12 +339,47 @@ function mapSection(courses: readonly CatalogEntry[], map: CatalogMap, read: Rea
   );
 }
 
+/** The shelves to show: a run of shelves with one course each is put together as one, so no row holds a lone book. */
+export function shelvesToShow(shelves: readonly { title: string; note?: string; courses: string[] }[]): { title: string; note?: string; courses: string[] }[] {
+  const out: { title: string; note?: string; courses: string[] }[] = [];
+  let run: typeof out = [];
+  const flush = () => {
+    if (run.length === 1) out.push(run[0]);
+    if (run.length > 1) {
+      const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+      const titles = run.map((s, i) => (i ? lower(s.title) : s.title));
+      const notes = run.flatMap((s) => (s.note ? [s.note] : []));
+      out.push({
+        title: `${titles.slice(0, -1).join(', ')} and ${titles[titles.length - 1]}`,
+        note: notes.length ? notes.map((n, i) => (i ? lower(n) : n)).join('; ') : undefined,
+        courses: run.flatMap((s) => s.courses),
+      });
+    }
+    run = [];
+  };
+  for (const s of shelves) {
+    if (s.courses.length === 1) run.push(s);
+    else {
+      flush();
+      out.push(s);
+    }
+  }
+  flush();
+  return out;
+}
+
 export function mapPage(courses: readonly CatalogEntry[], read: Read, map: CatalogMap = EMPTY_MAP): HTMLElement {
   const bridgeFolders = new Set(map.bridges.flatMap((b) => (b.folder ? [b.folder] : [])));
   const main = courses.filter((c) => !bridgeFolders.has(c.folder));
   const byFolder = new Map(courses.map((c) => [c.folder, c]));
   const titles = new Map(courses.map((c) => [c.folder, c.title]));
-  const departments = [...new Set(main.map((c) => c.department))];
+  // The listing goes shelf by shelf, as on the front page and the map's
+  // regions; a course on no shelf (or a site with none) goes by department.
+  const shelved = new Set(map.shelves?.flatMap((s) => s.courses) ?? []);
+  const groups: { title: string; courses: CatalogEntry[] }[] = [
+    ...shelvesToShow(map.shelves ?? []).map((s) => ({ title: s.title, courses: s.courses.flatMap((f) => main.filter((c) => c.folder === f)) })),
+    ...[...new Set(main.filter((c) => !shelved.has(c.folder)).map((c) => c.department))].map((d) => ({ title: d, courses: main.filter((c) => !shelved.has(c.folder) && c.department === d) })),
+  ].filter((g) => g.courses.length);
   return el(
     'div.catalog',
     {},
@@ -314,23 +392,23 @@ export function mapPage(courses: readonly CatalogEntry[], read: Read, map: Catal
         'p.lede',
         {},
         'Every course on the site, grouped as on the shelves. ',
-        map.bridges.length ? 'The split icons between them are bridges, short courses that need both of their neighbours. ' : '',
+        map.bridges.length ? 'The split icons between them are bridges, short courses that need both of their neighbors. ' : '',
         'Start any course first; your place in each is kept on this device.',
       ),
     ),
     reviewLine(courses, read),
-    mapSection(main, map, read),
+    mapSection(main, map, read, courses),
     el(
       'nav.contents',
       { 'aria-label': 'Departments' },
       el('h2', {}, 'Contents'),
-      el('ol', {}, departments.map((d) => el('li', {}, el('a', { href: `#${slug(d)}` }, d))), map.bridges.length ? el('li', {}, el('a', { href: '#bridges' }, 'Bridges')) : null),
+      el('ol', {}, groups.map((g) => el('li', {}, el('a', { href: `#${slug(g.title)}` }, g.title))), map.bridges.length ? el('li', {}, el('a', { href: '#bridges' }, 'Bridges')) : null),
     ),
     el(
       'div.listing',
       {},
-      departments.map((d) =>
-        el('section.department', { id: slug(d) }, el('h2', {}, d), el('div.entries', {}, main.filter((c) => c.department === d).map((c) => courseEntry(c, read, map.bridges, titles)))),
+      groups.map((g) =>
+        el('section.department', { id: slug(g.title) }, el('h2', {}, g.title), el('div.entries', {}, g.courses.map((c) => courseEntry(c, read, map.bridges, titles)))),
       ),
       map.bridges.length
         ? el('section.department.bridges', { id: 'bridges' }, el('h2', {}, 'Bridges'), el('div.entries', {}, map.bridges.map((b) => bridgeEntry(b, byFolder, read))))

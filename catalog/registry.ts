@@ -137,7 +137,7 @@ export function readCatalog(coursesDir: string): CatalogEntry[] {
 
 /** The catalog's map (catalog/map.json): where each course sits, and the bridges between them. */
 export interface CatalogMap {
-  /** Each course's place, by folder: x across 0-1000, y down 0-700. */
+  /** Each course's place, by folder: x across 0-1000, y down 0-1120. */
   courses: Record<string, [number, number]>;
   bridges: Bridge[];
   /** The front page's shelves, top to bottom: every course but a bridge's own sits on one. */
