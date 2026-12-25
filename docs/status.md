@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.2 beta | 5 | 0 | 0 | 2 | 0 | 1 | 3 |
 | [Plants into cloth](#plants-cloth) | 0.2 beta | 4 | 0 | 0 | 2 | 0 | 0 | 2 |
 | [Kitchen Theory](#cooking) | 0.5 beta | 47 | 0 | 0 | 15 | 0 | 0 | 32 |
-| [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 20 | 0 | 0 | 34 |
+| [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 17 | 0 | 0 | 37 |
 | [Xs and Os](#football) | 0.8 beta | 52 | 0 | 0 | 52 | 0 | 9 | 0 |
 | [Clocks in living things](#clocks) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Shores that move](#shores) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -59,7 +59,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.2 beta | 2026-12-24 | no: 2 to copy-edit, 1 awaiting photos |
 | Plants into cloth | 0.2 beta | 2026-12-24 | no: 2 to copy-edit |
 | Kitchen Theory | 0.5 beta | 2026-12-24 | no: 15 to copy-edit |
-| Rocks & Minerals | 0.5 beta | 2026-12-23 | no: 20 to copy-edit |
+| Rocks & Minerals | 0.5 beta | 2026-12-23 | no: 17 to copy-edit |
 | Xs and Os | 0.8 beta | 2026-12-23 | no: 52 to copy-edit, 9 awaiting photos |
 | Clocks in living things | 0.2 beta | 2026-12-24 | no: 4 to copy-edit, 1 awaiting photos |
 | Shores that move | 0.2 beta | 2026-12-24 | no: 4 to copy-edit |
@@ -769,8 +769,8 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 7 | Why does labradorite flash blue? (`labradorite`) |  | done |  | Colour from structure rather than from atoms: labradorite's thin layers, moonstone's sheen and opal's stacked spheres; and anorthosite, the rock of plagioclase, on Earth and on the Moon. |
 | 8 | How can a rock be woven into cloth? (`fibre`) |  | done |  | The silica tetrahedron and the structures it builds, why each breaks as it does, the dark minerals by shape, garnet and tourmaline, and asbestos with its dust warning. |
 | 9 | Why did Stone Age toolmakers want flint? (`flint`) |  | done |  | Quartz too fine to see: flint, chert, chalcedony, agate and jasper, their waxy lustre, shell fracture and glowing edges, why they knap well, where they form, and petrified wood. |
-| 10 | How does a hollow rock fill with crystals? (`geode`) |  | awaiting Gemini review (queued 2026-12-23) |  | Crystals growing into open space, why slow growth makes large crystals, Steno's constant angles, why one mineral grows as cubes or octahedra, geodes, and amethyst heated into citrine. |
-| 11 | Why is copper named after an island? (`copper`) |  | awaiting Gemini review (queued 2026-12-24) |  | Old ocean floor on land, copper ore from sea-floor hot springs, the green rocks and minerals of altered ocean crust, serpentine against jade, and malachite and azurite. |
+| 10 | How does a hollow rock fill with crystals? (`geode`) |  | done |  | Crystals growing into open space, why slow growth makes large crystals, Steno's constant angles, why one mineral grows as cubes or octahedra, geodes, and amethyst heated into citrine. |
+| 11 | Why is copper named after an island? (`copper`) |  | done |  | Old ocean floor on land, copper ore from sea-floor hot springs, the green rocks and minerals of altered ocean crust, serpentine against jade, and malachite and azurite. |
 | 12 | Where did Stonehenge's stones come from? (`texture`) |  | done |  | Texture before composition: three questions (interlocking crystals, cemented grains, or aligned flakes and bands) that place most rocks in one of three families, and how a rock is matched to the place it came from. |
 | 13 | How did Egypt quarry granite with stone tools? (`granite`) |  | done |  | Coarse igneous rocks: crystal size from cooling, color from the share of dark minerals, granite to gabbro, porphyry, pegmatite and its gems, kitchen granites, and why dolerite beats granite under a hammer. |
 | 14 | Why did pumice float across an ocean? (`lava`) |  | done |  | Fine-grained and glassy volcanic rocks named honestly at group level, gas bubbles and why pumice floats, scoria, amygdules, tuff, obsidian traced to its volcano, and the magnet on basalt. |
@@ -796,7 +796,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 303 | What is the Helderberg escarpment made of? (`helderbergs`) |  | done |  | The Devonian limestones of the Helderberg escarpment at Thacher Park and their marine fossils; how slightly acidic groundwater carves limestone into caves, sinkholes and disappearing streams, from Hailes Cave to Howe Caverns; and reading a fossil limestone in the hand. |
 | 304 | Why is Albany built on clay and sand? (`lake-albany`) |  | done |  | Glacial Lake Albany and its annual varved clays; Mohawk delta sand blown into the dunes of the Albany Pine Bush; the Hudson Valley brickyards; and Adirondack erratics and iceberg dropstones across the Capital District. |
 | 305 | Why are Granville's roofs red, green and purple? (`slate-valley`) |  | done |  | The coloured roofing slates of the Slate Valley along the New York–Vermont border: how sea-floor oxygen controlled each colour, why some slates weather while others stay unfading, how Welsh and later immigrant quarrymen split them, and why older Taconic slates rest on younger rock. |
-| 306 | Why are Herkimer diamonds so clear? (`herkimer`) |  | awaiting Gemini review (queued 2026-12-08) |  | The double-pointed quartz crystals of the Mohawk valley: how they grew loose and slowly in cavities of the Cambrian Little Falls dolostone long after the rock formed, what their specks of tar and moving bubbles record, how to tell them from diamond, glass and cubic zirconia, and how a fee dig works. |
+| 306 | Why are Herkimer diamonds so clear? (`herkimer`) |  | done |  | The double-pointed quartz crystals of the Mohawk valley: how they grew loose and slowly in cavities of the Cambrian Little Falls dolostone long after the rock formed, what their specks of tar and moving bubbles record, how to tell them from diamond, glass and cubic zirconia, and how a fee dig works. |
 | 307 | How did a mountain of garnet become sandpaper? (`gore`) |  | awaiting Gemini review (queued 2026-12-08) |  | Henry Hudson Barton and the garnet mine on Gore Mountain; why its garnets grew so large, deep in an old mountain belt; the black hornblende rims and the parting that makes crushed garnet cut; and the anorthosite and labradorite of the High Peaks. |
 | 308 | Where may you collect rocks in New York? (`ny-collecting`) |  | awaiting Gemini review (queued 2026-12-08) |  | How New York's state survey of 1836 gathered the state's rocks into what became the State Museum; who manages the land in New York and what each allows, from state parks and the Forest Preserve to road cuts, streams and fee-dig mines; and how to collect without harm. |
 | 401 | Why do crystals come in so few shapes? (`symmetry`) |  | awaiting Gemini review (queued 2026-12-08) |  | Symmetry as the repeat of a crystal's pattern; why a repeating pattern can turn only by a half, third, quarter or sixth of a turn; the seven crystal systems with a mineral for each; how a crystal's symmetry helps name it; and the quasicrystals that broke the rule. |
