@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.2 beta | 5 | 0 | 0 | 2 | 0 | 1 | 3 |
 | [Plants into cloth](#plants-cloth) | 0.2 beta | 4 | 0 | 0 | 2 | 0 | 0 | 2 |
 | [Kitchen Theory](#cooking) | 0.5 beta | 47 | 0 | 0 | 15 | 0 | 0 | 32 |
-| [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 2 | 0 | 0 | 52 |
+| [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 0 | 0 | 0 | 54 |
 | [Xs and Os](#football) | 0.8 beta | 52 | 0 | 0 | 52 | 0 | 9 | 0 |
 | [Clocks in living things](#clocks) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Shores that move](#shores) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -59,7 +59,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.2 beta | 2026-12-24 | no: 2 to copy-edit, 1 awaiting photos |
 | Plants into cloth | 0.2 beta | 2026-12-24 | no: 2 to copy-edit |
 | Kitchen Theory | 0.5 beta | 2026-12-24 | no: 15 to copy-edit |
-| Rocks & Minerals | 0.5 beta | 2026-12-23 | no: 2 to copy-edit |
+| Rocks & Minerals | 0.5 beta | 2026-12-23 | yes, for Rob to release |
 | Xs and Os | 0.8 beta | 2026-12-23 | no: 52 to copy-edit, 9 awaiting photos |
 | Clocks in living things | 0.2 beta | 2026-12-24 | no: 4 to copy-edit, 1 awaiting photos |
 | Shores that move | 0.2 beta | 2026-12-24 | no: 4 to copy-edit |
@@ -812,8 +812,8 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 603 | Why did the Bronze Age need tin? (`tin`) |  | done |  | The Uluburun shipwreck and its ten tonnes of copper and one of tin; why bronze is copper with about a tenth tin; cassiterite, the heavy black ore of tin, and why it gathers in stream gravels below granite; tin streaming in Cornwall; and how the chemistry of ingots traces a Bronze Age trade across thousands of kilometres. |
 | 604 | Where does iron ore come from? (`banded-iron`) |  | done |  | Lang Hancock's flight down a red gorge in 1952 and the ban on exporting iron ore; banded iron formations, laid down on the sea floor between about 2.8 and 1.8 billion years ago; how oxygen from early life rusted the iron out of the sea; the Great Oxidation; rich hematite ore and Minnesota's taconite; and tiger iron in the rock shop. |
 | 605 | Where will lithium come from? (`lithium`) |  | done |  | Arfwedson's analysis of petalite in 1817 and the naming of lithium; pegmatites, the last watery melt of a granite, and the rare elements they gather; spodumene and lepidolite; lithium from hard rock, desert brines and clay; the rare earths, named from a Swedish quarry at Ytterby, and the magnets made from them; and why both are mined in so few places. |
-| 701 | How do you start a collection? (`collection`) |  | awaiting Gemini review (queued 2026-12-08) |  | James Smithson, the chemist whose fortune founded the Smithsonian, and the fire that destroyed his minerals and notes; why a collection is the stones and their records together; numbering each stone and keeping a catalogue, with a copy kept elsewhere; choosing what to keep and how big; and trays, boxes and ways to arrange a collection. |
-| 702 | How do you clean a specimen? (`cleaning`) |  | awaiting Gemini review (queued 2026-12-08) |  | Byne's disease, the white bloom on shells and calcite in old oak cabinets, blamed on bacteria in 1899 and traced to acid fumes from the wood; cleaning with water, soap and soft brushes; which stones water, heat, vinegar or vibration will harm; using vinegar to free quartz from calcite; and storing specimens away from damp, sunlight and acid fumes, with pyrite decay as a warning. |
+| 701 | How do you start a collection? (`collection`) |  | done |  | James Smithson, the chemist whose fortune founded the Smithsonian, and the fire that destroyed his minerals and notes; why a collection is the stones and their records together; numbering each stone and keeping a catalogue, with a copy kept elsewhere; choosing what to keep and how big; and trays, boxes and ways to arrange a collection. |
+| 702 | How do you clean a specimen? (`cleaning`) |  | done |  | Byne's disease, the white bloom on shells and calcite in old oak cabinets, blamed on bacteria in 1899 and traced to acid fumes from the wood; cleaning with water, soap and soft brushes; which stones water, heat, vinegar or vibration will harm; using vinegar to free quartz from calcite; and storing specimens away from damp, sunlight and acid fumes, with pyrite decay as a warning. |
 
 ## Xs and Os <a id="football"></a>
 
