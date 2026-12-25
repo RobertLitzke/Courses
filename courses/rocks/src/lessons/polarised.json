@@ -10,11 +10,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "One evening in 1808, the French engineer Étienne-Louis Malus was standing at the window of his house in Paris, looking through a crystal of Iceland spar, the clear calcite of the lesson on calcite, at the setting sun reflected in the windows of the Luxembourg Palace across the street. The crystal showed him two images of the reflection, as it always did. Then he turned the crystal, and one of the two images grew dim and disappeared, then the other, as he kept turning. Light coming straight from the sun never did that. Something about reflection off glass had changed the light itself."
+          "text": "One evening in 1808, the French engineer Étienne-Louis Malus stood at the window of his house in Paris, looking through a crystal of Iceland spar, the clear calcite from the calcite lesson, at the setting sun reflected in the windows of the Luxembourg Palace across the street. The crystal showed two images of the reflection, as it always did. When he turned the crystal, one image grew dim and disappeared, and as he kept turning, the other faded in turn. Light coming straight from the sun never behaved that way. Reflecting off glass had changed the light itself."
         },
         {
           "type": "text",
-          "text": "Malus called the effect **polarization**. Light is a wave of electric and magnetic fields whose vibration is across its direction of travel, like a wave sent along a rope. In ordinary light the vibration goes in every direction across the beam at once. Light reflected at a slant from glass or water vibrates mostly in one direction, parallel to the surface, and at one particular angle almost entirely so, and a calcite crystal sorts light by its direction of vibration into its two beams. Turn the crystal so that one beam needs a vibration the reflected light lacks, and that image goes dark."
+          "text": "Malus called the effect **polarization**. Light is a wave of electric and magnetic fields vibrating across its direction of travel, like a wave sent down a rope. In ordinary light the vibration runs in every direction across the beam at once. Light reflected at a slant from glass or water vibrates mostly in one direction, parallel to the surface, and at one specific angle almost entirely so.[^brewster] A calcite crystal sorts light by its vibration direction into two separate beams. Turn the crystal so that one beam requires a vibration the reflected light lacks, and that image goes dark."
         }
       ]
     },
@@ -23,11 +23,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A **polarizer** passes only light vibrating in one direction. The calcite prism of William Nicol, from the last lesson, did it in the nineteenth century; since the 1930s, cheap plastic sheets do it, invented by Edwin Land and sold as Polaroid. Polarized sunglasses are a pair of such sheets set to block horizontal vibrations, the direction of the glare reflected from water and roads, the same light Malus saw from the palace windows."
+          "text": "A **polarizer** passes only light vibrating in one direction. William Nicol's calcite prism, from the last lesson, did this in the nineteenth century; since the 1930s, cheap plastic sheets have done the same job, invented by Edwin Land and sold as Polaroid. Polarized sunglasses use a pair of these sheets set to block horizontal vibrations, the direction of glare reflected from water and wet roads, the same light Malus saw from the palace windows."
         },
         {
           "type": "text",
-          "text": "Put one polarizer on top of another and turn it. Where both pass the same direction, light gets through; turned a quarter turn, at right angles, they are **crossed**, and almost nothing does, since the first passes only the vibration the second blocks. A clear sheet of ordinary glass slid between crossed polarizers changes nothing, and the field stays black. A slice of most minerals, though not all, lights up."
+          "text": "Place one polarizer over another and turn it. When both pass the same direction, light gets through; turned a quarter turn, at right angles, they are **crossed**, and almost nothing passes, because the first lets through only the vibration the second blocks. A clear sheet of ordinary glass slid between crossed polarizers changes nothing, and the field stays black. A thin slice of most minerals, though not all, lights up."
         }
       ]
     },
@@ -36,7 +36,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A doubly refracting crystal, as the lesson on calcite showed, splits light into two beams that vibrate at right angles to each other and travel at different speeds. Between crossed polarizers, the light from the first polarizer enters the crystal and is split into those two vibrations; each of them is partly in the direction the top polarizer passes, so some light gets through and the grain shines on the black field. There are four positions in each turn, though, where the crystal's two directions line up exactly with the two polarizers. There the light passes through the crystal unchanged, and the top polarizer stops it. The grain goes dark, which mineralogists call **extinction**."
+          "text": "A doubly refracting crystal, as the calcite lesson showed, splits light into two beams vibrating at right angles to each other and travelling at different speeds. Between crossed polarizers, light from the lower polarizer enters the crystal and splits into those two vibrations; each has a component in the direction the top polarizer passes, so some light gets through and the grain shines against the black field. At four positions in each full turn, however, the crystal's two directions line up with the two polarizers. There the light passes through the crystal unchanged, and the top polarizer stops it. The grain goes dark, which mineralogists call **extinction**."
         },
         {
           "type": "interactive_diagram",
@@ -47,7 +47,7 @@
         },
         {
           "type": "text",
-          "text": "Minerals of the cubic system, such as garnet, fluorite, halite and spinel, are built the same way along all three of their directions, so light travels through them at one speed in every direction and is not split. Between crossed polarizers they stay black however they are turned, and so does glass, which has no regular structure at all. That gives a quick test for a clear gem under a polarising viewer, which gem dealers carry: a stone that stays dark as it turns, checked in more than one direction, is cubic or glass, such as spinel, garnet or a glass imitation, and one that blinks light and dark is not."
+          "text": "Minerals of the cubic system, such as garnet, fluorite, halite, and spinel, are built the same way along all three directions, so light travels through them at one speed in every direction without splitting. Between crossed polarizers they stay black however they are turned, and so does glass, which has no regular lattice at all. That gives gem dealers a quick test with a pocket polarizing viewer: a clear stone that stays dark as it turns, checked in more than one direction, is cubic or glass, such as spinel, garnet, or a glass imitation, while one that blinks light and dark is not.[^optic-axis]"
         }
       ]
     },
@@ -56,11 +56,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The two beams in the crystal travel at different speeds, so by the time they leave the far side one has fallen behind the other. When the top polarizer recombines them, some colours of light come out in step and are strengthened and others out of step and cancelled, and the grain shows the colours that survive. How far one beam lags depends on the thickness of the slice and on how strongly the mineral splits light. In a standard 0.03 mm thin section, quartz, which splits light weakly, lags by only a fraction of a wavelength and shows greys and white; mica, which splits it more strongly, shows bright pinks, blues and greens; and calcite splits it so strongly that it shows pale, pearly pinks and greens, which in the figure above are drawn as a pale pink."
+          "text": "Because the two beams travel through the crystal at different speeds, one lags behind the other by the time they emerge. When the top polarizer recombines them, some colours of light arrive in step and reinforce each other while others arrive out of step and cancel, leaving the grain glowing in the colours that survive. How far one beam lags depends on the slice's thickness and on how strongly the mineral splits light. In a standard 0.03 mm thin section, quartz, which splits light weakly, lags by only a fraction of a wavelength and shows greys and white; mica, which splits it more strongly, shows bright pinks, blues, and greens; and calcite splits it so strongly that it shows pale, pearly pinks and greens, drawn as a pale pink in the figure above."
         },
         {
           "type": "text",
-          "text": "Here a slice of rock lies on the stage with the lower polarizer in place and the top one beside it. The strip below the field sets out the colors in order of the lag, in nanometers (nm, millionths of a millimeter); green light has a wavelength of about 550 nm."
+          "text": "Below, a slice of rock lies on the stage with the lower polarizer in place and the top one beside it. The strip beneath the field arranges the colors in order of the lag, in nanometers (nm, millionths of a millimeter); green light has a wavelength of about 550 nm."
         },
         {
           "type": "interactive_diagram",
@@ -72,7 +72,7 @@
         },
         {
           "type": "text",
-          "text": "The same effect can be seen without a microscope. Clear sticky tape, cellophane and stretched plastic are doubly refracting too. A few layers of tape on a glass slide, held between two polarized sunglass lenses at right angles, or in front of a phone or laptop screen, whose light is already polarized, with one lens in front of the eye, show bright colours that change as the lens turns. Where the tape overlaps itself, and the light has passed through more of it, the colour changes, just as a thicker mineral grain would."
+          "text": "You can see the same effect without a microscope. Clear sticky tape, cellophane, and stretched plastic are doubly refracting too. Hold a few strips of tape on a glass slide between two polarized sunglass lenses turned at right angles, or in front of a phone or laptop screen (whose light is already polarized) with one lens at your eye, and bright colours appear and shift as you turn the lens. Where the tape overlaps itself and the light travels through more plastic, the colour changes, just as it does in a thicker mineral grain."
         }
       ]
     },
@@ -192,11 +192,22 @@
   ],
   "summary": [
     "Light vibrates across its direction of travel, and a **polarizer** passes only one direction of vibration, so two polarizers crossed at right angles let almost nothing through.",
-    "A doubly refracting grain between crossed polarizers splits the light into two vibrations, part of which gets through, so it shines, except at four positions a turn where it goes dark.",
-    "Cubic minerals such as garnet, spinel and fluorite, and glass, do not split light and stay dark at every angle, a quick test for clear gems.",
+    "A doubly refracting grain between crossed polarizers splits the light into two vibrations, part of which gets through, so it shines except at four positions a turn where it goes dark.",
+    "Cubic minerals such as garnet, spinel, and fluorite, along with glass, do not split light and stay dark at every angle, giving a quick test for clear gems.",
     "The colours come from one beam lagging behind the other, which depends on the mineral and its thickness, so in a thin section quartz shows greys and mica bright colours."
   ],
-  "footnotes": {},
+  "footnotes": {
+    "brewster": {
+      "kind": "technical",
+      "title": "Brewster's angle",
+      "text": "In 1815 the Scottish physicist David Brewster worked out the exact angle at which reflected light is completely polarized: about 56° from the vertical for ordinary glass and 53° for water. At that angle the reflected ray and the ray entering the glass or water meet at right angles."
+    },
+    "optic-axis": {
+      "kind": "technical",
+      "title": "Why gem dealers turn the stone over",
+      "text": "Even a doubly refracting crystal such as quartz or ruby has one special direction, its optic axis, along which light travels without splitting. Viewed straight down that axis, the gem stays dark between crossed polarizers, so a dealer tilts the stone and checks a second direction before calling it cubic or glass."
+    }
+  },
   "plate": {
     "draw": "stones",
     "options": {

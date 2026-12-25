@@ -10,15 +10,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In early 1912, in Munich, nobody knew for certain what X-rays were. Röntgen had found them sixteen years before; they passed through flesh and blackened photographic plates, but no one had made them bend or spread like light, so some physicists thought they were a stream of particles. Nor had anyone proved that crystals were made of atoms in regular rows. Both ideas were reasonable, and neither had been seen."
+          "text": "In early 1912, physicists in Munich still argued over coffee about what X-rays were. Röntgen had discovered them sixteen years earlier; they passed through flesh and blackened photographic plates, yet no one had made them bend or spread like light, so some physicists thought they were a stream of particles. Nor had anyone proved that crystals were built from atoms in regular rows. Both ideas were plausible, and neither had been seen directly."
         },
         {
           "type": "text",
-          "text": "A young physicist at the university, Max von Laue, saw that the two questions might answer each other. If X-rays were waves much shorter than light, and if a crystal really were a regular lattice of atoms with gaps about as small as those waves, then a crystal should split a beam of X-rays into a pattern of separate beams, an effect of waves called **diffraction**, as the fine grooves of a CD split white light into colours. Two younger colleagues, Walter Friedrich and Paul Knipping, set up the experiment. They sent a narrow beam of X-rays through a crystal of copper sulfate onto a photographic plate. Around the dark central spot where the straight beam hit, the developed plate showed a pattern of smaller spots; a crystal of zinc blende soon gave a cleaner one, its spots arranged with the four-fold symmetry of the crystal."
+          "text": "A young physicist at the university, Max von Laue, saw that the two questions might answer each other. If X-rays were waves much shorter than light, and if a crystal really were a regular lattice of atoms spaced about as closely as those waves, then a crystal should split a beam of X-rays into separate beams, a wave effect called **diffraction**, much as the fine grooves of a CD split white light into colours. Two younger colleagues, Walter Friedrich and Paul Knipping, ran the experiment. They sent a narrow beam of X-rays through a crystal of copper sulfate onto a photographic plate. Around the dark central spot where the straight beam struck, the developed plate showed a pattern of smaller spots; a crystal of zinc blende soon gave a sharper one, its spots arranged with the four-fold symmetry of the crystal."
         },
         {
           "type": "text",
-          "text": "A few photographs answered both questions: X-rays were waves, and crystals were lattices of atoms. Laue received the Nobel Prize in Physics in 1914."
+          "text": "A few photographs settled both questions: X-rays were waves, and crystals were lattices of atoms. Laue received the Nobel Prize in Physics in 1914."
         }
       ]
     },
@@ -27,7 +27,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In England, William Henry Bragg and his son William Lawrence, a 22-year-old student at Cambridge, read Laue's paper in the summer of 1912. The son found a simpler way to see what was going on. Think of the crystal not as a grid of points but as a stack of flat, evenly spaced layers of atoms, each a very weak mirror. A beam of X-rays striking the stack reflects a little from each layer. The reflection from a deeper layer has further to travel, and at most angles the many reflections are out of step and cancel. Only at certain angles does the extra distance come to exactly one wavelength, or two, or three, so that all the reflections arrive in step and add up into a strong beam."
+          "text": "In England, William Henry Bragg and his son William Lawrence, a 22-year-old student at Cambridge, read Laue's paper in the summer of 1912. The son found a simpler way to picture what was happening. Think of the crystal not as a grid of points, but as a stack of flat, evenly spaced layers of atoms, each acting like a very weak mirror. A beam of X-rays striking the stack reflects a little from each layer. The reflection from a deeper layer has further to travel, so at most angles the many reflections arrive out of step and cancel. Only at specific angles does the extra distance equal exactly one wavelength, or two, or three, so that all the reflections arrive in step and add up into a bright beam."
         },
         {
           "type": "interactive_diagram",
@@ -38,7 +38,7 @@
         },
         {
           "type": "text",
-          "text": "The extra path for the lower ray is twice the layer spacing times the sine of the angle, so measuring the angles of the bright reflections, with a known wavelength, gives the spacing of the layers. This is **Bragg's law**. The father built an instrument that measured the reflections from a crystal turned slowly in the beam, and the son worked out what they meant."
+          "text": "The extra path for the lower ray is twice the layer spacing times the sine of the angle, so measuring the angles of the bright reflections with a known wavelength gives the spacing between the layers. This is **Bragg's law**. The father built an instrument that measured the reflections as a crystal turned slowly in the beam, and the son worked out what the numbers meant."
         }
       ]
     },
@@ -47,11 +47,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Their first structure, in 1913, was rock salt, and it surprised the chemists. Salt is sodium chloride, and chemists had pictured a crystal of it as built of molecules, each a sodium atom paired with a chlorine. The reflections showed nothing of the kind: sodium and chlorine alternate in a simple cubic grid, each sodium surrounded equally by six chlorines and each chlorine by six sodiums, with no pairs at all. The crystal is one continuous structure, held together by the attraction between sodium atoms that have each given up an electron, and so carry a positive charge, and chlorine atoms that have each taken one and carry a negative charge."
+          "text": "Their first crystal structure, in 1913, was rock salt, and it surprised the chemists. Salt is sodium chloride, and chemists had pictured it as a stack of molecules, each one a sodium atom paired with a chlorine. The X-ray reflections showed nothing of the kind: sodium and chlorine alternate in a simple cubic grid, each sodium surrounded equally by six chlorines and each chlorine by six sodiums, with no pairs at all. The crystal is one continuous grid, held together by the attraction between positively charged sodium atoms that have each given up an electron and negatively charged chlorine atoms that have each taken one."
         },
         {
           "type": "text",
-          "text": "The same year they solved diamond: every carbon atom joined to four others in a three-dimensional framework of equal, strong bonds, the structure that explains much of its hardness. Father and son shared the Nobel Prize in Physics in 1915, and William Lawrence Bragg, at 25, is still the youngest person ever to win a Nobel Prize in a science.[^war]"
+          "text": "The same year they solved diamond: every carbon atom bonded to four others in a three-dimensional framework of equal, strong bonds, the layout behind its hardness. Father and son shared the Nobel Prize in Physics in 1915, and William Lawrence Bragg, at 25, remains the youngest person ever to win a Nobel Prize in a science.[^war][^dna]"
         }
       ]
     },
@@ -60,11 +60,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Every mineral has its own set of layer spacings, fixed by its pattern of atoms, so its X-ray reflections are a fingerprint. Grind a mineral to powder, so that tiny crystals lie at every angle, and an X-ray beam gives a set of bright reflections at angles that identify the mineral even when it is too fine-grained to see, such as the clay in a mud or the iron oxides in a rust. Laboratories compare the pattern against a library of hundreds of thousands of known substances. This is **X-ray powder diffraction**, and it is the main way minerals are identified when the eye, the lens and the scratch tests run out."
+          "text": "Every mineral has its own set of layer spacings, fixed by its atomic pattern, so its X-ray reflections act as a fingerprint. Grind a mineral to powder so that tiny crystals lie at every angle, and an X-ray beam produces bright reflections at angles that identify the mineral even when its grains are far too small to see, such as the clay in mud or the iron oxides in rust. Laboratories match the pattern against a library of hundreds of thousands of known substances. This is **X-ray powder diffraction**, the main way minerals are identified once the eye, hand lens, and scratch tests reach their limit."
         },
         {
           "type": "text",
-          "text": "In 2012 the Curiosity rover scooped a little Martian soil at a spot called Rocknest and fed it to a shoebox-sized X-ray instrument inside its body. The pattern that came back showed feldspar, pyroxene and olivine, the minerals of basalt, in a soil much like the volcanic soils of Hawaii. It was the first time X-ray diffraction had been used on another planet."
+          "text": "In 2012 the Curiosity rover scooped a pinch of Martian soil at a site called Rocknest and fed it to a shoebox-sized X-ray instrument inside its body.[^chemin] The pattern that came back showed feldspar, pyroxene, and olivine, the minerals of basalt, in a soil much like the volcanic soils of Hawaii. It was the first time X-ray diffraction had been run on another planet."
         }
       ]
     },
@@ -73,7 +73,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "No home test shows X-ray reflections, but cleavage shows the same layers in another way. A crystal cleaves along layers of atoms where the bonds across them are weak, the flat planes that make a cleavage face flash in the light. Galena and halite cleave into cubes because their atoms lie in a cubic grid; calcite into rhombs; mica into sheets. Each cleavage plane is one of the sets of layers that X-rays reflect from."
+          "text": "No home test shows X-ray reflections, but cleavage reveals the same atomic layers in another way. A crystal cleaves along layers of atoms where the bonds across them are weak, leaving the flat planes that flash in the light. Galena and halite cleave into cubes because their atoms lie in a cubic grid; calcite splits into rhombs; mica peels into sheets. Each cleavage plane is one of the sets of layers that X-rays reflect from."
         }
       ]
     },
@@ -82,7 +82,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "This tray holds salt and diamond, among the first structures solved by X-rays, with other minerals whose layers show as cleavage. Watch for cleavage, the visible sign of their layers."
+          "text": "This tray holds salt and diamond, among the first structures solved by X-rays, alongside other minerals whose layers show as cleavage. Watch for cleavage, the visible sign of their layers."
         },
         {
           "type": "diagram",
@@ -212,6 +212,16 @@
       "kind": "digression",
       "title": "Sound ranging",
       "text": "Lawrence Bragg learned of his Nobel Prize in 1915 while serving as an artillery officer on the Western Front, where he was working on a way to locate German guns by the sound of their firing, recorded by microphones spread along the front. The method, sound ranging, was widely used by both sides by the end of the war."
+    },
+    "dna": {
+      "kind": "digression",
+      "title": "From salt to DNA",
+      "text": "The same method that solved rock salt later unlocked biology. In 1952 Rosalind Franklin and Raymond Gosling took X-ray diffraction photographs of DNA fibers, including the famous Photo 51, whose X-shaped pattern gave James Watson and Francis Crick (working in Lawrence Bragg's own Cambridge laboratory) the key clue to the double helix."
+    },
+    "chemin": {
+      "kind": "technical",
+      "title": "Shaking the Martian dust",
+      "text": "Curiosity's instrument, CheMin, uses a tiny vibrating cell to keep a pinch of powdered Martian rock jiggling like liquid in the X-ray beam. That constant motion turns every grain through every angle so the detector records a clean powder pattern without any heavy rotating machinery."
     }
   },
   "plate": {

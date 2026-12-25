@@ -1,29 +1,5 @@
 [
   {
-    "lesson": "laue",
-    "added": "2026-12-08",
-    "what": "New lesson; one student read-through",
-    "notes": [
-      "Branch M2. Fact claims to check: Laue, Friedrich and Knipping 1912 with copper sulfate then zinc blende; Laue Nobel 1914; W. L. Bragg aged 22, Bragg's law 1912; NaCl and diamond structures 1913; Braggs' Nobel 1915 and youngest science laureate; sound ranging; Curiosity CheMin at Rocknest 2012 (feldspar, pyroxene, olivine; Hawaii comparison)."
-    ]
-  },
-  {
-    "lesson": "thin-sections",
-    "added": "2026-12-08",
-    "what": "New lesson; one student read-through",
-    "notes": [
-      "Branch M3. Fact claims to check: Sorby's father's death and income, method learned from W. C. Williamson, 1851 sandstone paper, 1858 memoir on fluid inclusions, Tyndall debate and the 'mountains' phrase, Nicol prism 1828; 0.03 mm standard; steel etching 1863 and the twenty-year neglect."
-    ]
-  },
-  {
-    "lesson": "polarised",
-    "added": "2026-12-08",
-    "what": "New lesson; one student read-through",
-    "notes": [
-      "Branch M4. Fact claims to check: Malus 1808 and the Luxembourg Palace windows; Land's Polaroid sheet (1930s); sunglasses block horizontal glare; extinction four times a turn; isotropic cubic minerals and glass dark; interference colours (quartz grey, calcite high-order pearly) at 30 µm; LCD screens give polarised light."
-    ]
-  },
-  {
     "lesson": "cut-stone",
     "added": "2026-12-08",
     "what": "New lesson; one student read-through",
@@ -115,30 +91,5 @@
     "description": true,
     "added": "2026-12-08",
     "what": "catalog description: branches now include crystals under the microscope"
-  },
-  {
-    "lesson": "polarised",
-    "added": "2026-12-23",
-    "what": "spelling only: polarize, polarizer",
-    "notes": [
-      "Changed to match the redrawn figures; the rest of the lesson is as reviewed."
-    ]
-  },
-  {
-    "lesson": "thin-sections",
-    "added": "2026-12-23",
-    "what": "spelling only: polarize, polarizer",
-    "notes": [
-      "Changed to match the redrawn figures; the rest of the lesson is as reviewed."
-    ]
-  },
-  {
-    "lesson": "polarised",
-    "added": "2026-12-24",
-    "what": "New figure (slice) with a short paragraph before it",
-    "notes": [
-      "In 'Where the colours come from', after the first paragraph, whose last sentence now says 'the figure above'.",
-      "Facts to check: refractive indices in src/figures/slice-rocks.ts (Deer, Howie and Zussman); green light about 550 nm; the wording of the readouts in src/figures/slice.ts."
-    ]
   }
 ]

@@ -10,11 +10,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Henry Clifton Sorby never needed a job. His father, a Sheffield toolmaker, died when he was 21 and left him a comfortable income, and he spent the rest of a long life doing science in a laboratory in his own house. In the late 1840s he learned a trick from a naturalist friend, William Crawford Williamson, who used it on fossil plants: glue a chip of stone to a glass slide, grind it flat, turn it over and grind it again, thinner and thinner, until light comes through it. Sorby turned the trick on ordinary rocks. In 1851 he published a description of a sandstone seen this way, one of the first studies of a rock in thin section."
+          "text": "Henry Clifton Sorby never needed a job. His father, a Sheffield toolmaker, died when he was 21 and left him a comfortable income, so he spent the rest of a long life doing science in a laboratory at home. In the late 1840s he learned a trick from a naturalist friend, William Crawford Williamson, who used it on fossil plants: glue a chip of stone to a glass slide, grind it flat, flip it over, and grind it thinner and thinner until light passes through it. Sorby tried the method on ordinary rocks. In 1851 he published a description of a sandstone seen this way, one of the first studies of a rock in thin section."
         },
         {
           "type": "text",
-          "text": "Many geologists of the day found the idea faintly ridiculous. Rocks were studied by walking over them, hammer in hand, mapping where one kind gave way to another, and a microscope was for insects and pond water. Sorby answered, in a debate with the physicist John Tyndall, that mountains must indeed be examined with the microscope. Within a few decades, the polarising microscope was a standard tool of geology."
+          "text": "Many geologists of the day found the idea faintly ridiculous. Rocks were studied by walking over them, hammer in hand, mapping where one kind gave way to another, and microscopes were for insects and pond water. Sorby answered, in a debate with the physicist John Tyndall, that mountains must indeed be examined with the microscope. Within a few decades, the polarizing microscope became a standard tool of geology."
         }
       ]
     },
@@ -23,11 +23,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A **thin section** is a slice of rock 0.03 mm thick, about a third of the thickness of a sheet of printer paper, glued to a glass slide under a thin cover glass. At that thickness most minerals are transparent; only metal ores such as pyrite and magnetite stay black. Under the microscope the grains appear in their true shapes and in place, so the three texture questions, whether the grains interlock, are cemented, or are lined up, can be answered at a glance, even for a rock far too fine for the hand lens."
+          "text": "A **thin section** is a slice of rock 0.03 mm thick, about a third the thickness of printer paper, glued to a glass slide under a thin cover glass. At that thickness most minerals are transparent; only metal ores such as pyrite and magnetite stay black. Under the microscope the grains appear in their true shapes and positions, so the three texture questions (whether the grains interlock, are cemented, or are lined up) can be answered at a glance, even in a rock far too fine for a hand lens."
         },
         {
           "type": "text",
-          "text": "Sorby's microscope had something more. Below the slide was a polarizer, a **Nicol prism**, made of clear calcite, which the Edinburgh physicist William Nicol had designed in 1828 to let through only light vibrating in one direction, and above it a second one, which could be turned. With one polarizer, each mineral shows its own colour and shape: quartz clear, feldspar slightly cloudy where weathering has begun to turn it into clay, biotite brown. With both, turned at right angles to each other, the field goes black, and the mineral grains light up in greys and bright colours, each according to how it bends light. The next lesson explains why."
+          "text": "Sorby's microscope had something more. Below the slide sat a polarizer, a **Nicol prism** made of clear calcite that the Edinburgh physicist William Nicol had designed in 1828 to pass only light vibrating in one direction, and above the slide sat a second prism that could be turned.[^nicol] With one polarizer, each mineral shows its own colour and shape: quartz clear, feldspar slightly cloudy where weathering has started to turn it into clay, biotite brown. With both polarizers turned at right angles, the field goes black and the mineral grains light up in greys and bright colours according to how each bends light. The next lesson explains why."
         },
         {
           "type": "diagram",
@@ -50,11 +50,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Between crossed polarizers, minerals that look alike in the hand become easy to tell apart. Quartz shines in clean greys and whites. Plagioclase shows fine parallel stripes of light and dark, like a barcode: each stripe is a thin layer of crystal turned the other way, called **twinning**, and it marks plagioclase as surely as any test. White mica blazes in pinks, greens and blues; brown biotite shows muddier browns and greens. Garnet, a cubic mineral, stays black at every angle."
+          "text": "Between crossed polarizers, minerals that look alike in the hand are easy to separate. Quartz shines in clean greys and whites. Plagioclase shows fine parallel stripes of light and dark like a barcode: each stripe is a thin layer of crystal turned the opposite way, called **twinning**, and it identifies plagioclase as reliably as any test. White mica glows in pinks, greens, and blues; brown biotite shows muddier browns and greens. Garnet, a cubic mineral, stays black at every angle."
         },
         {
           "type": "text",
-          "text": "Texture shows just as clearly. A granite is a mosaic of interlocking grains that grew against one another. A sandstone shows rounded grains, often with a thin rim of clay or iron oxide, held together by a cement of calcite or of quartz grown over the grains. A schist shows its micas lined up, wrapping around grains of garnet that grew while the rock was squeezed, and the specks trapped inside a garnet as it grew record how the rock moved round it as it was squeezed. Geologists use these textures to read a rock's history: what it crystallised from, how it was buried, which way it was pushed."
+          "text": "Texture shows just as clearly. A granite is a mosaic of interlocking grains that grew against one another. A sandstone shows rounded grains, often with a thin rim of clay or iron oxide, held together by a cement of calcite or of quartz grown around the grains. A schist shows its micas lined up and wrapping around garnet crystals that grew while the rock was squeezed, and the tiny specks trapped inside a garnet as it grew record how the rock moved around it. Geologists use these textures to read a rock's history: what it crystallised from, how it was buried, and which way it was pushed."
         }
       ]
     },
@@ -63,7 +63,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Sorby noticed something smaller still. Many crystals in his sections held tiny pockets of liquid, each with a bubble, like those in Herkimer diamonds. In 1858 he proposed that each pocket had been full of hot liquid when the crystal grew, and that the bubble had opened as the liquid cooled and shrank more than the crystal around it. By measuring how big the bubble was, he estimated the temperature at which the crystal grew. Modern geologists do the same thing more precisely, by heating a section on a microscope stage until the bubble vanishes; these **fluid inclusions** are one of the main ways of finding how hot the water was that laid down a vein of ore."
+          "text": "Sorby noticed something smaller still. Many crystals in his sections held tiny pockets of liquid, each with a bubble like those in Herkimer diamonds. In 1858 he proposed that each pocket had been full of hot liquid when the crystal grew, and that the bubble opened as the liquid cooled and shrank more than the crystal around it. By measuring the bubble's size, he estimated the temperature at which the crystal formed. Modern geologists do the same thing more precisely by heating a thin section on a microscope stage until the bubble vanishes; these **fluid inclusions** are one of the main ways to find how hot the water was that laid down a vein of ore."
         }
       ]
     },
@@ -72,7 +72,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Sheffield made steel, and in 1863 Sorby turned his methods on it. Steel is opaque, so he polished a surface instead of slicing it, etched it lightly with acid, and looked at it by reflected light. The polished iron showed grains and patterns, some like the pearly layers of a shell, and he showed that the strength of steel depended on how a small amount of carbon was arranged among the iron crystals. Metallurgists paid little attention for twenty years, then took up his methods, which are still in use. The same reasoning applies to a rock and a sword: the properties of the whole come from the grains and how they fit together."
+          "text": "Sheffield made steel, and in 1863 Sorby turned his methods on it. Steel is opaque, so he polished a surface instead of slicing it, etched it lightly with acid, and examined it in reflected light. The polished iron revealed grains and patterns, some like the pearly layers of a shell,[^pearlite] and he showed that the strength of steel depended on how a small amount of carbon was arranged among the iron crystals. Metallurgists paid little attention for twenty years, then adopted his methods, which are still in use. The same reasoning applies to a rock and a sword: the properties of the whole come from the grains and how they fit together."
         }
       ]
     },
@@ -81,7 +81,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Without a polarising microscope, the hand lens is the field version of Sorby's method. Wet each stone, then look closely at how its grains fit."
+          "text": "Without a polarizing microscope, the hand lens is the field version of Sorby's method. Wet each stone, then look closely at how its grains fit."
         },
         {
           "type": "diagram",
@@ -200,12 +200,23 @@
     }
   ],
   "summary": [
-    "A thin section is a slice of rock 0.03 mm thick, at which most minerals are transparent, so grains can be seen in their true shapes and in place; Sorby first studied rocks this way around 1850.",
+    "A thin section is a slice of rock 0.03 mm thick, at which most minerals are transparent, so grains can be seen in their true shapes and positions; Sorby first studied rocks this way around 1850.",
     "Between crossed polarizers, minerals light up in their own ways: quartz in greys, plagioclase in barcode stripes, mica in bright colours, and garnet stays black.",
     "Thin sections show texture at once, interlocking, cemented or aligned grains, and tiny fluid inclusions in crystals record how hot they grew.",
     "Sorby turned the same approach on polished steel, showing that its strength depends on how carbon is arranged among its grains."
   ],
-  "footnotes": {},
+  "footnotes": {
+    "nicol": {
+      "kind": "technical",
+      "title": "How a Nicol prism works",
+      "text": "Nicol sliced a clear calcite rhomb diagonally and cemented the two halves back together with Canada balsam, a transparent tree resin. When light enters the prism and splits into calcite's two beams, one beam hits the resin layer at a steep angle and bounces off to the blackened side, leaving only a single polarized beam to pass straight through."
+    },
+    "pearlite": {
+      "kind": "digression",
+      "title": "Pearly steel",
+      "text": "Sorby called the iridescent pattern he saw in etched steel the \"pearly constituent\", and metallurgists later named it pearlite. It consists of microscopic alternating sheets of soft iron and hard iron carbide, packed so closely that light reflecting off the etched grooves shimmers like mother-of-pearl."
+    }
+  },
   "plate": {
     "draw": "still",
     "options": {
@@ -213,7 +224,7 @@
     },
     "title": "A granite thin section",
     "keep": [
-      "**A thin section is rock sliced to 0.03 mm**, where most minerals are transparent, so grains show in their true shapes and in place.",
+      "**A thin section is rock sliced to 0.03 mm**, where most minerals are transparent, so grains show in their true shapes and positions.",
       "**Between crossed polarizers each mineral shows its own way**: quartz in grays, plagioclase in barcode stripes of twinning, mica in bright colors, and garnet stays black.",
       "**Tiny fluid inclusions record how hot a crystal grew.**",
       "**The hand lens is the field version**: wet the stone and look again."
