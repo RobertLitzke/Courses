@@ -3,18 +3,18 @@
   "n": 501,
   "title": "Why does a well-cut diamond sparkle?",
   "teaches": "Marcel Tolkowsky's 1919 calculation of the round brilliant; refraction, the critical angle and total internal reflection; why diamond's high refractive index makes it forgiving to cut and glass is not; dispersion and fire; and how a stone's brightness, fire and sparkle are told apart",
-  "tease": "Diamond cutters had come close to the best angles by trial and error. In 1919 an engineer of nineteen, born into a family of cutters, traced what happens to a ray of light once it is inside the stone.",
+  "tease": "Diamond cutters had come close to the best angles by trial and error. In 1919 a nineteen-year-old engineer, born into a family of cutters, traced what happens to a ray of light once it is inside the stone.",
   "parts": [
     {
       "title": "An engineer's diamond",
       "blocks": [
         {
           "type": "text",
-          "text": "Marcel Tolkowsky was born in Antwerp in 1899 into a family that had cut diamonds for generations, and he trained not as a cutter but as an engineer, in London. In 1919, at nineteen, he published a short book called *Diamond Design*. In it he did something the cutters had never done: he traced rays of light through a diamond with geometry and the laws of optics, facet by facet, and worked out the angles that would send the most light back out of the top of the stone to the eye. His answer was a round stone with 57 or 58 facets: a low, faceted top called the **crown**, and a pointed back called the **pavilion**, whose facets slope at about 40¾°, with the crown's at about 34½°."
+          "text": "Marcel Tolkowsky was born in Antwerp in 1899 into a family that had cut diamonds for generations, and he trained in London as an engineer rather than a cutter. In 1919, at nineteen, he published a short book called *Diamond Design*. In it he did something the cutters had never done: he traced rays of light through a diamond using geometry and the laws of optics, facet by facet, to find the angles that would send the most light back out of the top of the stone to the eye. His answer was a round stone with 57 or 58 facets:[^culet] a low, faceted top called the **crown**, and a pointed back called the **pavilion**, whose facets slope at about 40¾°, with the crown's at about 34½°."
         },
         {
           "type": "text",
-          "text": "Cutters had been close to these proportions already, by long trial and error, but Tolkowsky's calculation gave them a reason and a standard, and his proportions are still the starting point of the round brilliant, the cut of most diamonds in engagement rings. Why there is a best angle at all comes from what happens to light when it tries to leave a stone."
+          "text": "Cutters had already come close to these proportions through long trial and error, yet Tolkowsky's calculation gave them a reason and a standard, and his angles remain the starting point of the round brilliant, the cut of most diamonds in engagement rings. Why a best angle exists at all comes down to what happens to light when it tries to leave a stone."
         },
         {
           "type": "diagram",
@@ -36,7 +36,7 @@
         },
         {
           "type": "text",
-          "text": "Going the other way, from inside a stone out into air, light bends away from the perpendicular to the facet, and beyond a certain slant from that perpendicular it cannot get out at all. Light meeting a facet at more than that **critical angle** is reflected back inside entirely, as if from a perfect mirror; this is **total internal reflection**. The higher the refractive index, the smaller the critical angle: about 41° for glass and only 24° for diamond. That is the whole secret of a brilliant. Its pavilion facets, the back facets, are sloped so that light entering the top meets them at more than the critical angle, is reflected from one back facet to the other, and comes back up through the top."
+          "text": "Going the other way, from inside a stone out into air, light bends away from the perpendicular to the facet, and beyond a certain slant from that perpendicular it cannot escape at all. Light meeting a facet at more than that **critical angle** reflects back inside entirely, as if from a perfect mirror; this is **total internal reflection**.[^fibres] The higher the refractive index, the smaller the critical angle: about 41° for glass and only 24° for diamond. That is how a brilliant cut works. Its pavilion facets, the back facets, slope so that light entering the top meets them at more than the critical angle, bounces from one back facet to the other, and comes back up through the top."
         },
         {
           "type": "interactive_diagram",
@@ -47,7 +47,7 @@
         },
         {
           "type": "text",
-          "text": "Cut the back too shallow and the light meets the first back facet at too small a slant and passes straight through, or comes round to the top at too great a slant to get out; looking into such a stone, jewellers see a dull patch called a window, where you can read print through it. Cut it too steep and the light leaks out through the far side, leaving a dark centre. The figure's simple stone has no crown facets, so its best angles come out a few degrees steeper than Tolkowsky's, but the pattern is the same. Because diamond's critical angle is so small, it returns light over a wide range of angles, and a stone cut a few degrees off still looks bright. Glass forgives very little, which is one reason a glass imitation looks lifeless beside a diamond even when it is cut the same way."
+          "text": "Cut the back too shallow and the light meets the first back facet at too small a slant and passes straight through, or reaches the top at too great a slant to get out; looking into such a stone, jewellers see a dull patch called a window, so clear you can read print through it. Cut it too steep and the light leaks out through the far side, leaving a dark centre. The figure's simple stone has no crown facets, so its best angles come out a few degrees steeper than Tolkowsky's, though the pattern is the same. Because diamond's critical angle is so small, it returns light over a wide range of angles, and a stone cut a few degrees off still looks bright. Glass forgives very little, which is one reason a glass imitation looks lifeless beside a diamond even when cut the same way."
         }
       ]
     },
@@ -56,11 +56,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The refractive index is slightly different for each colour: violet light slows and bends more than red. This spreading of white light into colours is **dispersion**, and in a cut stone it sends separate flashes of colour out of the top, which jewellers call **fire**. Diamond has strong dispersion for a natural stone, but not the strongest. Cubic zirconia has more, and moissanite more than twice as much as diamond, so both flash with more colour than a diamond; to a trained eye the extra fire is itself a clue that a stone is not diamond."
+          "text": "The refractive index is slightly different for each colour: violet light slows and bends more than red. This spreading of white light into colours is **dispersion**, and in a cut stone it sends separate flashes of colour out of the top, which jewellers call **fire**. Diamond has strong dispersion for a natural stone, though not the strongest. Cubic zirconia has more, and moissanite more than twice as much as diamond, so both flash with more colour than a diamond; to a trained eye that extra fire is itself a clue that a stone is not diamond."
         },
         {
           "type": "text",
-          "text": "Jewellers describe a cut stone's appearance in three words. **Brightness** is the white light it returns, which is the cut's work with total internal reflection. **Fire** is the coloured flashes of dispersion. **Scintillation** is the sparkle, the pattern of light and dark facets that flickers as the stone or the viewer moves. A well-cut diamond balances all three."
+          "text": "Jewellers describe a cut stone's appearance in three words. **Brightness** is the white light it returns, the work of total internal reflection. **Fire** is the coloured flashes of dispersion. **Scintillation** is the sparkle, the pattern of light and dark facets that flickers as the stone or the viewer moves. A well-cut diamond balances all three."
         }
       ]
     },
@@ -69,7 +69,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Most coloured stones, sapphire and emerald and garnet, are cut with deeper backs than a diamond, because their refractive indices, from about 1.55 to 1.8, give larger critical angles. Cutters of coloured stones also juggle colour against brightness, since a deeper stone shows a richer colour, and weight against both, since the uncut crystal, the rough, is valuable and every bit ground away is lost. Many sapphires and rubies are cut deep or lopsided to keep weight, and leak light through their backs."
+          "text": "Most coloured stones, such as sapphire, emerald, and garnet, are cut with deeper backs than a diamond, because their refractive indices, from about 1.55 to 1.8, give larger critical angles. Cutters of coloured stones also balance colour against brightness, since a deeper stone shows a richer colour, and weight against both, since the uncut rough is valuable and every bit ground away is lost. Many sapphires and rubies are cut deep or lopsided to keep weight, and leak light through their backs."
         }
       ]
     },
@@ -188,7 +188,18 @@
     "Tolkowsky's 1919 calculation set the round brilliant's proportions, with back facets at about 40¾°.",
     "**Dispersion** splits white light into the coloured flashes called fire; cubic zirconia and moissanite show more of it than diamond."
   ],
-  "footnotes": {},
+  "footnotes": {
+    "culet": {
+      "kind": "technical",
+      "title": "Why 57 or 58 facets?",
+      "text": "The 58th facet is the culet, a tiny flat face ground across the bottom point of the pavilion to keep the tip from chipping. Older hand-cut diamonds often had a noticeable culet that showed as a tiny circle when viewed from above; modern cutters usually leave the tip pointed for 57 facets."
+    },
+    "fibres": {
+      "kind": "digression",
+      "title": "Trapping light in glass threads",
+      "text": "Total internal reflection also carries internet traffic across oceans. Hair-thin glass optical fibres guide pulses of laser light for kilometres because the light strikes the inside walls of the glass at angles well past the critical angle, bouncing along inside instead of leaking out."
+    }
+  },
   "plate": {
     "draw": "stones",
     "options": {

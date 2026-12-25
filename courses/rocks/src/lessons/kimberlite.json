@@ -10,11 +10,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1867 a fifteen-year-old boy, Erasmus Jacobs, picked up a shiny pebble near the Orange River on his father's farm in South Africa. It passed from hand to hand, from a neighbour to a trader to a mineralogist in Grahamstown, who identified it as a diamond of 21¼ carats. Diamonds until then had come from river gravels in India and Brazil. Within four years prospectors were finding them not only in gravels but in a low hill on a farm called Vooruitzigt, and in 1871 they began to dig the hill away. The town that grew round the diggings was named Kimberley."
+          "text": "In 1867 a fifteen-year-old boy, Erasmus Jacobs, picked up a shiny pebble near the Orange River on his father's farm in South Africa. It passed from hand to hand, from a neighbour to a trader to a mineralogist in Grahamstown, who identified it as a diamond of 21¼ carats. Until then, diamonds had come from river gravels in India and Brazil. Within four years prospectors were finding them in a low hill on a farm called Vooruitzigt as well as in river gravels, and in 1871 they began to dig the hill away. The town that grew round the diggings was named Kimberley."
         },
         {
           "type": "text",
-          "text": "The hill turned out to be the top of something strange: a roughly round column of soft, yellowish ground, the 'yellow ground', which became hard, blue-grey rock below, the 'blue ground', going straight down, with ordinary rock all round it. Thousands of diggers, each with a claim a few metres square, followed the diamonds down with picks and shovels. By 1914, when digging stopped, the **Big Hole** was 240 m deep and had produced about 2,700 kg of diamonds. The blue rock was named **kimberlite**, and the column a **pipe**."
+          "text": "The hill turned out to be the top of a roughly round column of soft yellowish earth, the \"yellow ground\", which gave way to hard blue-grey rock below, the \"blue ground\", going straight down with ordinary rock all round it.[^yellow-ground] Thousands of diggers, each with a claim a few metres square, followed the diamonds down with picks and shovels. By 1914, when mining stopped, the open pit of the **Big Hole** reached 240 m deep (with underground shafts going far deeper) and the mine had produced about 2,700 kg of diamonds. The blue rock was named **kimberlite**, and the column a **pipe**."
         },
         {
           "type": "diagram",
@@ -41,7 +41,7 @@
         },
         {
           "type": "text",
-          "text": "Kimberlite is a magma that starts deeper than 150 km, rich in carbon dioxide and water, that rises through the mantle, tearing off chunks of the rock it passes through, diamonds included. Its gas makes it rise fast, in hours to days, by some estimates tens of kilometres an hour near the top, and it ends in an explosive eruption that leaves a carrot-shaped pipe of broken rock below a crater. The speed matters. A diamond carried slowly upward through hot rock would be dissolved by the magma or turn to graphite; only a fast ride brings it up intact, then cools it before it can change. Kimberlite eruptions are rare, and almost all known pipes are tens of millions of years old or more."
+          "text": "Kimberlite is a magma rich in carbon dioxide and water that starts deeper than 150 km and rises through the mantle, tearing off chunks of the rock it passes through, diamonds included. Its gas drives it upward fast, in hours to days, by some estimates tens of kilometres an hour near the top, ending in an explosive eruption that leaves a carrot-shaped pipe of broken rock below a crater. The speed matters. A diamond carried slowly upward through hot rock would dissolve in the magma or turn to graphite; only a fast ride brings it up intact and cools it before it can change. Kimberlite eruptions are rare, and almost all known pipes are tens of millions of years old or more."
         }
       ]
     },
@@ -50,7 +50,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Most kimberlite pipes are barren or too poor to mine, and they are small targets, often a few hundred metres across. Prospectors look for the other minerals that kimberlite carries up in far greater numbers than diamonds, the **indicator minerals**: purple-red pyrope garnet, bright green chrome diopside and black ilmenite, all heavy and tough enough to survive in stream gravels and glacial till. Following those grains back to their source, as the lesson on the boulder trails told, led to the great finds in Canada's Northwest Territories in 1991."
+          "text": "Most kimberlite pipes are barren or too poor to mine, and they are small targets, often a few hundred metres across. Prospectors look for the other minerals that kimberlite carries up in far greater numbers than diamonds, the **indicator minerals**: purple-red pyrope garnet, bright green chrome diopside, and black ilmenite, all heavy and tough enough to survive in stream gravels and glacial till. Following those grains back to their source, as the boulder-trails lesson showed, led to the major finds in Canada's Northwest Territories in 1991."
         }
       ]
     },
@@ -59,11 +59,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Because they formed so deep and survive almost anything, diamonds are the deepest samples of the Earth that reach us, and the least changed, and the minerals trapped inside them are sealed time capsules. In 1905 the Premier mine near Pretoria produced the largest gem diamond ever found, the **Cullinan**, of 3,106 carats, about 620 g, which was cut into the two largest stones in the British Crown Jewels. Studies of other large, clear diamonds of the same type show that some formed far deeper than most, at 360 to 750 km, with tiny droplets of liquid metal trapped inside."
+          "text": "Because they formed so deep and resist chemical change, diamonds are the deepest and least altered samples of the Earth that reach the surface, and the tiny minerals trapped inside them stay sealed off from everything that happened along the way. In 1905 the Premier mine near Pretoria produced the largest gem diamond ever found, the **Cullinan**, of 3,106 carats (about 620 g), which yielded nine major gems, including the two largest in the British Crown Jewels. Studies of other large, clear diamonds of the same type show that some formed far deeper than most, at 360 to 750 km, trapping tiny metallic droplets of iron and nickel inside."
         },
         {
           "type": "text",
-          "text": "In 2014 geologists studying a small, ugly diamond from Brazil found inside it a speck of **ringwoodite**, a mineral that forms only between 525 and 660 km down, and the ringwoodite held water in its structure. It was the first ringwoodite ever found that came from inside the Earth rather than from a meteorite, and evidence that parts of the deep mantle hold a great deal of water locked in their minerals."
+          "text": "In 2014 geologists studying a small, rough diamond from Brazil found inside it a speck of **ringwoodite**, a mineral that forms only between 525 and 660 km down, and the ringwoodite held water in its crystal structure. It was the first ringwoodite ever found from inside the Earth rather than from a meteorite, and evidence that parts of the deep mantle hold a great deal of water locked in their minerals.[^mantle-water]"
         }
       ]
     },
@@ -177,12 +177,12 @@
                 "ask": "From an earlier tray: a clear stone beeps on a heat tester and its back edges look single, not doubled, through the top. What is it?",
                 "choices": [
                   "Diamond",
-                  "Glass",
+                  "Moissanite",
                   "Cubic zirconia",
-                  "Quartz"
+                  "Glass"
                 ],
                 "answer": 0,
-                "why": "Diamond and moissanite both beep, but moissanite doubles its back edges."
+                "why": "Diamond and moissanite both beep on a heat tester, but moissanite doubles its back edges; cubic zirconia and glass stay silent."
               }
             ]
           }
@@ -196,7 +196,18 @@
     "Prospectors find pipes by tracing indicator minerals such as purple pyrope garnet and green chrome diopside back to their source.",
     "Diamonds are sealed samples of the deep Earth, and the specks trapped inside them suggest that parts of the deep mantle hold water."
   ],
-  "footnotes": {},
+  "footnotes": {
+    "yellow-ground": {
+      "kind": "technical",
+      "title": "Why yellow on top and blue below?",
+      "text": "The top few tens of metres of the Kimberley pipe had been weathered by rainwater and air, rusting the iron in the kimberlite and turning the rock into soft yellow clay. Diggers at first thought the diamonds stopped where the hard blue-grey rock began, until they broke through and found the fresh kimberlite below just as rich."
+    },
+    "mantle-water": {
+      "kind": "technical",
+      "title": "Water locked in rock",
+      "text": "Water in the deep mantle is not an underground ocean of liquid water. It sits as hydroxide ions bound inside the crystal lattice of high-pressure minerals such as ringwoodite. Even one percent water by weight across that deep transition zone adds up to roughly as much water as all of Earth's surface oceans."
+    }
+  },
   "plate": {
     "draw": "still",
     "options": {
