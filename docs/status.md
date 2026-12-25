@@ -26,7 +26,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Plants into cloth](#plants-cloth) | 0.2 beta | 4 | 0 | 0 | 2 | 0 | 0 | 2 |
 | [Kitchen Theory](#cooking) | 0.5 beta | 47 | 0 | 0 | 15 | 0 | 0 | 32 |
 | [Rocks & Minerals](#rocks) | 0.6 beta | 54 | 0 | 0 | 0 | 0 | 0 | 54 |
-| [Xs and Os](#football) | 0.8 beta | 52 | 0 | 0 | 46 | 0 | 9 | 6 |
+| [Xs and Os](#football) | 0.8 beta | 52 | 0 | 0 | 43 | 0 | 9 | 9 |
 | [Clocks in living things](#clocks) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Shores that move](#shores) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | [The sky at 2000 mm](#big-zoom) | 0.2 beta | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
@@ -60,7 +60,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Plants into cloth | 0.2 beta | 2026-12-24 | no: 2 to copy-edit |
 | Kitchen Theory | 0.5 beta | 2026-12-24 | no: 15 to copy-edit |
 | Rocks & Minerals | 0.6 beta | 2026-12-25 | yes, for Rob to release |
-| Xs and Os | 0.8 beta | 2026-12-23 | no: 46 to copy-edit, 9 awaiting photos |
+| Xs and Os | 0.8 beta | 2026-12-23 | no: 43 to copy-edit, 9 awaiting photos |
 | Clocks in living things | 0.2 beta | 2026-12-24 | no: 4 to copy-edit, 1 awaiting photos |
 | Shores that move | 0.2 beta | 2026-12-24 | no: 4 to copy-edit |
 | The sky at 2000 mm | 0.2 beta | 2026-12-24 | yes, for Rob to release |
@@ -827,9 +827,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 4 | The ball under the jersey (`wing`) |  | done |  | Carlisle and Pop Warner, the single wing's direct snap and unbalanced line, counting blockers against defenders at the hole, deception in the backfield, and Jim Thorpe's afternoon at Harvard in 1911. |
 | 5 | Seven Blocks of Granite (`seven`) |  | done |  | Fordham and Pittsburgh's scoreless ties, the 7-diamond, the 6-2 and the 5-3, and how each front answered the single wing and opened a new weakness. |
 | 6 | Football on a circus floor (`pros`) |  | done |  | Pudge Heffelfinger and the first paid players, the Ohio town teams and the 1920 meeting in Canton, Red Grange's tour, the indoor playoff of 1932, and the NFL's own rules of 1933. |
-| 7 | Don Hutson and the sharp cut (`routes`) |  | awaiting Gemini review (queued 2026-12-23) |  | Don Hutson's change of pace and sharp cuts, the stem and the break, the route tree that later coaches numbered, and how one receiver bent defenses around him. |
-| 8 | Sammy Baugh and the deep field (`baugh`) |  | awaiting Gemini review (queued 2026-12-23) |  | Washington's 1937 championship, why a tailback who could throw long pushed defenses deeper, man and zone coverage and how a passer tells them apart, and Baugh's season as the league's best passer, punter and interceptor. |
-| 9 | 73 to 0 (`motion`) |  | awaiting Gemini review (queued 2026-12-23) |  | The Bears' 73 to 0 win in 1940, the modern T formation, motion before the snap and the counter, and how the quarterback became the center of the offense. |
+| 7 | Don Hutson and the sharp cut (`routes`) |  | done |  | Don Hutson's change of pace and sharp cuts, the stem and the break, the route tree that later coaches numbered, and how one receiver bent defenses around him. |
+| 8 | Sammy Baugh and the deep field (`baugh`) |  | done |  | Washington's 1937 championship, why a tailback who could throw long pushed defenses deeper, man and zone coverage and how a passer tells them apart, and Baugh's season as the league's best passer, punter and interceptor. |
+| 9 | 73 to 0 (`motion`) |  | done |  | The Bears' 73 to 0 win in 1940, the modern T formation, motion before the snap and the counter, and how the quarterback became the center of the offense. |
 | 10 | The war and the end of the sixty-minute man (`platoons`) |  | awaiting Gemini review (queued 2026-12-21) |  | Why players once played both ways, Fritz Crisler's platoons against Army in 1945, the NFL's wartime free substitution, the college rollback of 1953, and the personnel groups that specialists made possible. |
 | 11 | Four players in 1946 (`pioneers`) |  | awaiting Gemini review (queued 2026-12-21) |  | How a stadium lease ended the NFL's ban, Paul Brown's Cleveland Browns of the AAFC with Marion Motley and Bill Willis, the draw play, and the slower fight over the quarterback position. |
 | 12 | Leave him unblocked (`option`) |  | awaiting Gemini review (queued 2026-12-21) |  | Don Faurot's split T at Missouri in 1941, why spreading the line and leaving one defender unblocked solves the running game's count, the pitch-or-keep read on the conflict defender, and how the split T reached Oklahoma. |

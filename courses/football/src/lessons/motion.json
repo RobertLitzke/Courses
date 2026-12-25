@@ -14,7 +14,7 @@
         },
         {
           "type": "text",
-          "text": "On the Bears' second play from scrimmage, fullback Bill Osmanski ran 68 yards for a touchdown. They led 28 to 0 at halftime and kept scoring, and ten different players crossed the goal line. By one often-told account, so many balls had gone into the stands that late in the game the officials asked them to run or pass for the extra point instead. The final score was 73 to 0, still the most lopsided game in NFL history.[^baugh]"
+          "text": "On the Bears' second play from scrimmage, fullback Bill Osmanski ran 68 yards for a touchdown. Chicago led 28 to 0 at halftime and never let up; ten different Bears scored touchdowns.[^osmanski] By one often-told account, so many kicked balls had sailed into the stands that late in the game the officials asked Chicago to run or pass for the extra points instead. The final score was 73 to 0, still the most lopsided game in NFL history.[^baugh]"
         },
         {
           "type": "text",
@@ -27,15 +27,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The T formation was older than the forward pass: a quarterback behind the center with three backs in a row behind him, making the shape of a T. Most teams had abandoned it for the single wing, because a back standing right behind the center seemed wasted as a blocker. Halas kept it at Chicago, and with Clark Shaughnessy, who was then turning Stanford's losing team into an unbeaten one with the same ideas, he rebuilt it.[^shaughnessy]"
+          "text": "The T formation was older than the forward pass: a quarterback behind the center with three backs lined up in a row behind him, forming the shape of a T. Most teams had abandoned it for the single wing because a back standing right behind the center seemed wasted as a blocker. Halas kept it in Chicago and rebuilt it alongside Clark Shaughnessy, who was using the same ideas to turn a struggling Stanford team into an unbeaten powerhouse.[^shaughnessy]"
         },
         {
           "type": "text",
-          "text": "In the **modern T** the quarterback stands right behind the center and takes the ball from his hands, so the snap is instant and certain. He turns, and in the same motion hands the ball to a back, fakes it to one and hands it to another, or keeps it and drops back to throw. The backs start moving at the snap, so a handoff reaches a runner at full speed one second after the snap, through a gap the line has only to hold open for a moment."
+          "text": "In the **modern T**, the quarterback stands right behind the center and takes the ball directly from his hands, making the snap instant and certain. He turns and in one smooth motion hands the ball to a back, fakes to one and hands to another, or keeps it and drops back to throw. The backs start moving at the snap, so a handoff hits a runner at full speed a second later, sending him through a gap the line only needs to hold open for a moment."
         },
         {
           "type": "text",
-          "text": "The line split wider, the ends split out to give receivers room, and the speed of the backfield action made the fakes believable. A linebacker reading a single-wing backfield had seen the backs and pulling guards all going one way; against the T he saw a quarterback turning his back and two backs crossing, and he had a fraction of a second to guess who had the ball."
+          "text": "The linemen widened their gaps, the ends split out to give receivers room, and the speed of the backfield action made every fake believable. A linebacker reading a single-wing backfield had seen the backs and pulling guards all heading one way; against the T, he saw a quarterback turning his back and two runners crossing, leaving him a fraction of a second to guess who had the ball."
         }
       ]
     },
@@ -62,7 +62,7 @@
         },
         {
           "type": "text",
-          "text": "Every part of the play pulls defenders away from the hole: the motion widens one, the fake draws two more, and the blocks seal the rest. In the story usually told, Shaughnessy studied film of the November game, saw how Washington's linebackers shifted when a Bears back went in motion, and built the title-game plan around that shift, so that wherever they went, a counter was ready to go the other way."
+          "text": "Every piece of the play pulls defenders away from the hole: the motion widens one, the fake draws two more, and the blocks seal the rest. In the story usually told, Shaughnessy studied film of the November loss, noticed how Washington's linebackers shifted whenever a Bears back went in motion, and built the title-game plan around that habit so a counter was always ready to hit the other way."
         }
       ]
     },
@@ -89,7 +89,7 @@
         },
         {
           "type": "text",
-          "text": "Defenses learned to disguise their answer by swapping assignments as motion crossed the formation, so that no one defender ran all the way across, and offenses answered with more motion, an exchange that still shapes NFL play calling."
+          "text": "Defenses eventually learned to disguise their response by passing off assignments as the motion man crossed the formation, so no single defender had to chase him all the way across. Offenses answered with more motion, a back-and-forth that still shapes NFL play calling."
         }
       ]
     },
@@ -98,11 +98,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The T also reshaped the quarterback's job. In the single wing the tailback ran, passed and kicked, while the quarterback was mainly a blocker. In the T the quarterback touched the ball on every play: he handed off, faked, and threw. A good T quarterback had to be quick with his hands and his feet, read the defense, and pass well, and from the 1940s the position became the center of every offense."
+          "text": "The T also reshaped the quarterback's job. In the single wing, the tailback ran, passed, and kicked while the quarterback was mainly a blocker. In the T, the quarterback touched the ball on every play: he handed off, faked, and threw. A good T quarterback needed quick hands and feet, sharp eyes for the defense, and a reliable arm. From the 1940s on, the position became the centerpiece of every offense."
         },
         {
           "type": "text",
-          "text": "Sid Luckman, a single-wing tailback at Columbia whom Halas converted, was the first great one. He ran the Bears' T in four championship seasons in the 1940s, and in 1943 threw seven touchdown passes in one game.[^luckman] Within a dozen years of 1940 almost every college and pro team had switched to the T. The Pittsburgh Steelers, the last NFL team to run the single wing, gave it up after the 1952 season."
+          "text": "Sid Luckman, a single-wing tailback at Columbia whom Halas converted to the T, was the first great quarterback of the new era. He led the Bears to four championships in the 1940s, and in 1943 threw seven touchdown passes in one game.[^luckman] Within a dozen years of 1940, almost every college and pro team had adopted the T or one of its offshoots.[^splitt] The Pittsburgh Steelers, the last NFL team to run the single wing, finally dropped it after the 1952 season."
         },
         {
           "type": "diagram",
@@ -190,7 +190,7 @@
               {
                 "ask": "Why did the modern T make backfield fakes more convincing than the single wing's?",
                 "choices": [
-                  "He took the snap and turned his back, so a fake and a handoff looked alike",
+                  "The quarterback took the snap and turned his back, so a fake and a handoff looked alike",
                   "The T put more backs in the backfield than the single wing",
                   "The T's linemen held their blocks much longer",
                   "Its quarterbacks stood deeper, where linebackers could not see them"
@@ -262,6 +262,16 @@
       "kind": "digression",
       "title": "Sid Luckman Day",
       "text": "Luckman threw his seven touchdown passes on November 14, 1943, at the Polo Grounds, on a day New York fans had organized to honor him, a Brooklyn native. Seven in a game is still the NFL record, tied several times since and never beaten."
+    },
+    "osmanski": {
+      "kind": "digression",
+      "title": "Defense piled on too",
+      "text": "The Bears' 73 points did not come from the T offense alone. Chicago's defense intercepted eight Washington passes that afternoon and returned three of them for touchdowns."
+    },
+    "splitt": {
+      "kind": "technical",
+      "title": "Faurot's Split T",
+      "text": "In 1941, Missouri coach Don Faurot widened the line splits even further and added the option play, in which the quarterback ran along the line and decided on the fly whether to keep the ball or pitch it to a trailing halfback. The Split T became the foundation of college option football."
     }
   },
   "plate": {
