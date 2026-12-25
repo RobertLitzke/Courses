@@ -10,15 +10,15 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The 1932 NFL season ended in a tie at the top. The Chicago Bears and the Portsmouth Spartans, from a small Ohio River town, finished with six wins and one loss each (ties did not count in the standings), so the league scheduled one extra game in Chicago to settle the title. A blizzard and bitter cold buried Wrigley Field, so on December 18 the game moved indoors to Chicago Stadium, where a circus had played the week before. Its tanbark still covered the concrete floor, and the smell of the elephants lingered. There was room for a field only 80 yards long, end zones included, and 45 yards wide, with the walls and the first row of seats close against the sidelines.[^circus]"
+          "text": "The 1932 NFL season ended in a tie at the top. The Chicago Bears and the Portsmouth Spartans, from a small Ohio River town,[^spartans] finished with six wins and one loss each (ties did not count in the standings), so the league scheduled one extra game in Chicago to settle the title. A blizzard and bitter cold buried Wrigley Field, so on December 18 the game moved indoors to Chicago Stadium, where a circus had played the week before. Tanbark from the circus still covered the concrete floor, and the smell of elephants lingered. There was room for a field only 80 yards long, end zones included, and 45 yards wide, with the walls and first row of seats pressed right against the sidelines.[^circus]"
         },
         {
           "type": "text",
-          "text": "The two teams agreed on rules to fit. Every play would start at least ten yards in from the wall, and the goalposts stood on the goal lines rather than at the back of the end zones. In the fourth quarter, with no score, the Bears' fullback Bronko Nagurski took a handoff near the goal line, pulled up short of the line and lobbed the ball to Red Grange in the end zone. The rules of the time required a passer to be at least five yards behind the line of scrimmage, and Portsmouth swore Nagurski had been closer. The touchdown stood, the kick after it was good, a Portsmouth safety later added two points, and the Bears won 9 to 0."
+          "text": "The two teams agreed on improvised rules to fit the space. Every play would start at least ten yards in from the wall, and the goalposts stood on the goal lines instead of at the back of the end zones. In the fourth quarter, with no score, Bears fullback Bronko Nagurski took a handoff near the goal line, pulled up short of the scrimmage line, and lobbed the ball to Red Grange in the end zone. The rules at the time required a passer to be at least five yards behind the line of scrimmage, and Portsmouth swore Nagurski had been closer. The touchdown stood, the extra point was good, a Portsmouth safety later added two points, and the Bears won 9 to 0."
         },
         {
           "type": "text",
-          "text": "About eleven thousand people came to watch, and the newspapers loved it. That winter the league's owners took the improvised arrangements home and wrote some of them into a rule book of their own, the first time the professional game stopped borrowing its rules from the colleges."
+          "text": "About eleven thousand people came to watch, and the newspapers loved it. That winter the league's owners took those improvised rules home and wrote several of them into a rule book of their own, the first time the professional game stopped borrowing its rules from the colleges."
         }
       ]
     },
@@ -27,11 +27,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Professional football had begun forty years earlier. On November 12, 1892, the Allegheny Athletic Association played its rival, the Pittsburgh Athletic Club, before a big crowd and heavy betting. Allegheny hired William \"Pudge\" Heffelfinger, Yale's three-time All-America guard, for $500, roughly what a factory worker earned in a year. Heffelfinger picked up a fumble and ran it in for the only touchdown, and Allegheny won 4 to 0. Because the payment broke the amateur rules, the club hid the deal, but its expense ledger survives at the Pro Football Hall of Fame and makes Heffelfinger the first player known to have been paid.[^latrobe]"
+          "text": "Professional football had begun forty years earlier. On November 12, 1892, the Allegheny Athletic Association played its rival, the Pittsburgh Athletic Club, before a big crowd with heavy betting on the outcome. Allegheny hired William \"Pudge\" Heffelfinger, Yale's three-time All-America guard, for $500, roughly what a factory worker earned in a year. Heffelfinger scooped up a fumble and ran it in for the only touchdown, giving Allegheny a 4 to 0 win. Because the payment broke amateur rules, the club hid the deal, but its expense ledger survives at the Pro Football Hall of Fame and makes Heffelfinger the first player known to have been paid.[^latrobe]"
         },
         {
           "type": "text",
-          "text": "For three decades professional football belonged to industrial towns in western Pennsylvania and Ohio. The Canton Bulldogs, the Massillon Tigers and the Akron Pros paid former college players and local mill hands by the game, and players jumped to whichever town offered more the following Sunday. College players turned up under false names to protect their Saturday eligibility. Beside the college game, with its big stadiums, loyal alumni and front-page coverage, the pros were a sideshow until Jim Thorpe, who joined Canton in 1915, gave owners a first look at what a famous name could draw."
+          "text": "For three decades professional football belonged to industrial towns in western Pennsylvania and Ohio. The Canton Bulldogs, the Massillon Tigers, and the Akron Pros paid former college players and local mill hands by the game, and players jumped to whichever town offered more the following Sunday. College players turned up under false names to protect their Saturday eligibility. Next to college football, with its big stadiums, loyal alumni, and front-page coverage, the pros looked like a sideshow until Jim Thorpe joined Canton in 1915 and showed owners what a famous name could draw."
         }
       ]
     },
@@ -40,7 +40,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "On September 17, 1920, men from a dozen or so clubs met in Canton in the Hupmobile showroom of Ralph Hay, the Bulldogs' manager. They formed the **American Professional Football Association**, agreed to stop raiding one another's rosters,[^draft] set a franchise fee and made Thorpe, still playing for Canton, the league's president for the sake of his name.[^fee] In 1922 the association renamed itself the **National Football League**."
+          "text": "On September 17, 1920, representatives from roughly a dozen clubs met in Canton at the Hupmobile showroom owned by Ralph Hay, the Bulldogs' manager. They formed the **American Professional Football Association**, agreed to stop raiding one another's rosters,[^draft] set a franchise fee, and named Thorpe, still playing for Canton, the league's president to lend it his name.[^fee] In 1922 the association renamed itself the **National Football League**."
         },
         {
           "type": "diagram",
@@ -74,12 +74,13 @@
           "caption": "Red Grange takes the opening kickoff against Michigan on October 18, 1924, the start of a run the length of the field. It was the first of his four touchdowns in the first twelve minutes.",
           "options": {
             "photo": "red-grange",
-            "aspect": 1.14, "position": "top"
+            "aspect": 1.14,
+            "position": "top"
           }
         },
         {
           "type": "text",
-          "text": "Grange played his first professional game on Thanksgiving Day before about 36,000 at the Bears' ballpark, then set off on two barnstorming tours, playing anyone who would split a gate, that took the Bears to Philadelphia, New York, Florida and California, sometimes for games on consecutive days. About 70,000 people filled the Polo Grounds to see him play the Giants, bringing in enough money to rescue that franchise, while college coaches and columnists attacked the pros for luring young men out of school."
+          "text": "Grange played his first professional game on Thanksgiving Day before about 36,000 fans at the Bears' ballpark, then set off on two barnstorming tours that took the Bears to Philadelphia, New York, Florida, and California, playing anyone willing to split the gate and sometimes lining up on consecutive days. About 70,000 people filled the Polo Grounds to see him play the Giants, bringing in enough money to rescue that franchise, while college coaches and columnists attacked the pros for luring young men out of school."
         }
       ]
     },
@@ -88,11 +89,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In 1933 the owners, led by Halas and George Preston Marshall of the Boston Redskins, wrote rules aimed at more scoring and a better show, and three of them came out of the night on the circus floor. Until then the ball was snapped where the last play ended, even a yard from the sideline, with half the field out of reach. Now **hash marks** went in ten yards from each sideline, and every play started on or between them. The goalposts moved up from the back of the end zone to the goal line, which made every field goal ten yards shorter. A passer could now throw from anywhere behind the line of scrimmage, so the five-yard rule that Portsmouth had complained about was gone, and a fake run that ended in a pass became far harder to defend."
+          "text": "In 1933 the owners, led by Halas and George Preston Marshall of the Boston Redskins, wrote rules aimed at more scoring and a livelier show, and three of them came directly from the night on the circus floor. Until then, the ball was snapped where the last play ended, even a yard from the sideline, leaving half the field out of reach. Now **hash marks** went in ten yards from each sideline, and every play started on or between them. The goalposts moved up from the back of the end zone to the goal line, making every field goal ten yards shorter. A passer could now throw from anywhere behind the line of scrimmage, dropping the five-yard rule Portsmouth had protested and making a fake run that turned into a pass far harder to defend."
         },
         {
           "type": "text",
-          "text": "The league also split into two divisions and scheduled its first championship game between the winners. On December 17, 1933, the Bears beat the New York Giants 23 to 21 at Wrigley Field in a game whose lead changed six times. Nagurski threw two short jump passes for touchdowns under the new rule; on the second, end Bill Hewitt caught the ball and pitched it sideways to Bill Karr, who ran in the winning score."
+          "text": "The league also split into two divisions and scheduled its first championship game between the winners. On December 17, 1933, the Bears beat the New York Giants 23 to 21 at Wrigley Field in a game with six lead changes. Nagurski threw two short jump passes for touchdowns under the new rule; on the second, end Bill Hewitt caught the ball and pitched it sideways to Bill Karr, who ran in the winning score."
         },
         {
           "type": "text",
@@ -139,7 +140,8 @@
               {
                 "at": 1934,
                 "to": 1945,
-                "label": "No Black players in the league", "color": "bad"
+                "label": "No Black players in the league",
+                "color": "bad"
               },
               {
                 "at": 1946,
@@ -150,7 +152,7 @@
         },
         {
           "type": "text",
-          "text": "That same year the league quietly closed its doors to Black players. No rule was written and the owners denied a ban existed, yet from 1934 through 1945 not one Black player appeared on an NFL roster. Marshall, who moved his team to Washington in 1937, kept his own roster all white longest of all.[^marshall]"
+          "text": "That same year the league quietly closed its doors to Black players. No rule was written and the owners denied a ban existed, yet from 1934 through 1945 not a single Black player appeared on an NFL roster.[^reintegration] Marshall, who moved his team to Washington in 1937, kept his own roster all white longest of all.[^marshall]"
         }
       ]
     },
@@ -256,6 +258,16 @@
       "kind": "technical",
       "title": "Washington, last to integrate",
       "text": "Marshall gave in only under federal pressure. Washington's new stadium stood on federal land, and in 1961 Interior Secretary Stewart Udall warned that the team could not use it with an all-white roster. In 1962 Washington traded for Bobby Mitchell, who became a Hall of Fame receiver."
+    },
+    "spartans": {
+      "kind": "digression",
+      "title": "From Portsmouth to Detroit",
+      "text": "Small-town Portsmouth struggled to survive the Depression even with a strong team. After the 1933 season, Detroit radio executive George A. Richards bought the Spartans, moved them north, and renamed them the Detroit Lions."
+    },
+    "reintegration": {
+      "kind": "technical",
+      "title": "Breaking the ban in 1946",
+      "text": "The unofficial ban ended in 1946 after the Los Angeles Rams moved west and needed a lease on the publicly owned Los Angeles Memorial Coliseum, where local Black journalists pressed the issue. The Rams signed Kenny Washington and Woody Strode, and the same year the rival All-America Football Conference's Cleveland Browns signed Marion Motley and Bill Willis."
     }
   },
   "plate": {
