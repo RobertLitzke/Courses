@@ -10,11 +10,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "At the end of the nineteenth century, the mining men of Utah all knew about the copper at Bingham Canyon, in the Oquirrh Mountains south-west of Salt Lake City, and most of them thought it worthless. The rock held copper, but only about 2 percent, a few specks of brassy chalcopyrite scattered through a whole mountain of altered granite. Copper mines then followed veins of rich ore, several percent copper or more, through tunnels. Two percent did not pay."
+          "text": "At the end of the nineteenth century, the mining men of Utah all knew about the copper at Bingham Canyon, in the Oquirrh Mountains south-west of Salt Lake City, and most of them thought it worthless. The rock held copper, yet only about 2 percent, a few specks of brassy chalcopyrite scattered through a whole mountain of altered granite. Copper mines then followed veins of rich ore, several percent copper or more, through underground tunnels. Two percent did not pay."
         },
         {
           "type": "text",
-          "text": "Daniel Jackling, a young metallurgical engineer, argued in 1899 that it would pay, if the rock were mined like a quarry instead of a mine: blasted and dug by steam shovels in an open pit, loaded straight into railway wagons, and crushed and concentrated in a mill so large that each tonne cost almost nothing to handle. Investors were sceptical, but in 1903 he and Enos Wall formed the Utah Copper Company, and from 1906 the shovels went to work. The bet paid. Bingham Canyon is thought to have produced more copper than any other mine in history, and its pit is now more than 1.2 km deep and 4 km across. The grade it mines today is around half a percent, a quarter of what was once thought worthless."
+          "text": "Daniel Jackling, a young metallurgical engineer, argued in 1899 that it would pay if the rock were mined like a quarry instead of an underground mine: blasted and dug by steam shovels in an open pit, loaded straight into railway wagons, and crushed and concentrated in a mill so large that each tonne cost very little to handle. Investors were sceptical, yet in 1903 he and Enos Wall formed the Utah Copper Company, and from 1906 the shovels went to work. The bet paid off. Bingham Canyon has produced more copper than any other mine in history, and its pit is now more than 1.2 km deep and 4 km across. The grade it mines today is around half a percent, a quarter of what was once thought worthless.[^byproducts]"
         },
         {
           "type": "diagram",
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "The **grade** of a rock is how much of the useful metal or mineral it holds. Copper ore at half a percent gives 5 kg of copper from each tonne of rock; gold ore at a few grams a tonne is worth mining, because gold is so valuable. Whether a rock is worth mining depends on three things: its grade, what the metal sells for, and what it costs to dig the rock, crush it, and separate the metal. The grade at which a tonne of rock just pays for itself is the **cut-off grade**. Rock at or above it is **ore**; rock below it, though it may hold the same minerals, is **waste**."
+          "text": "The **grade** of a rock is how much of the useful metal or mineral it holds. Copper ore at half a percent gives 5 kg of copper from each tonne of rock; gold ore at a few grams a tonne is worth mining because gold is so valuable. Whether a rock is worth mining depends on three things: its grade, what the metal sells for, and what it costs to dig the rock, crush it, and separate the metal. The grade at which a tonne of rock just pays for itself is the **cut-off grade**. Rock at or above it is **ore**; rock below it, though it may hold the same minerals, is **waste**."
         },
         {
           "type": "interactive_diagram",
@@ -43,7 +43,7 @@
         },
         {
           "type": "text",
-          "text": "So ore is an economic word, not a kind of rock. The same block can be waste one year and ore the next, when the price rises or a new machine or chemical makes processing cheaper, and back to waste if the price falls. Jackling did not find new copper at Bingham; he lowered the cost per tonne until a mountain of poor rock became ore. Most of the world's copper now comes from such deposits, called **porphyry copper**, where a granite-like intrusion and the hot water around it spread a little copper through a huge volume of rock."
+          "text": "So ore is an economic word, not a kind of rock. The same block can be waste one year and ore the next when the price rises or a new machine or chemical makes processing cheaper, and back to waste if the price falls. Jackling did not find new copper at Bingham; he lowered the cost per tonne until a mountain of poor rock became ore. Most of the world's copper now comes from such deposits, called **porphyry copper**, where a granite-like intrusion and the hot water around it spread a little copper through a huge volume of rock."
         }
       ]
     },
@@ -52,7 +52,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Mining low-grade ore means moving enormous amounts of rock. For each tonne of copper metal, a mine like Bingham moves a few hundred tonnes of ore and waste, and the ore, once the copper minerals are floated off, leaves fine ground rock called **tailings**, stored behind dams. The waste rock and tailings often hold pyrite, which weathers to sulfuric acid, as the rusty stains on old mine dumps show, and that acid can carry metals into streams for centuries, a problem called **acid drainage**. In many countries a modern mine must plan and pay for cleaning up before it opens, but many old ones were simply abandoned."
+          "text": "Mining low-grade ore means moving enormous amounts of rock. For each tonne of copper metal, a mine like Bingham moves a few hundred tonnes of ore and waste, and the ore, once the copper minerals are floated off,[^flotation] leaves fine ground rock called **tailings**, stored behind dams. The waste rock and tailings often hold pyrite, which weathers to sulfuric acid, as the rusty stains on old mine dumps show, and that acid can carry metals into streams for centuries, a problem called **acid drainage**. In many countries a modern mine must plan and pay for cleaning up before it opens, whereas many old ones were simply abandoned."
         },
         {
           "type": "text",
@@ -65,7 +65,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A piece of porphyry copper ore looks like a pale, altered granite with tiny brassy specks, and most people would walk past it. The specks are chalcopyrite, softer than pyrite and more golden, with a greenish-black streak, and a weathered surface may show green malachite or blue azurite stains, the signs prospectors look for. Without an assay, a chemical analysis of the rock, no one can tell by eye whether a rock holds 0.3 percent copper or 0.8 percent, the difference between waste and ore."
+          "text": "A piece of porphyry copper ore looks like a pale, altered granite with tiny brassy specks, and most people would walk right past it. The specks are chalcopyrite, softer than pyrite and more golden, with a greenish-black streak, and a weathered surface may show green malachite or blue azurite stains, the signs prospectors look for. Without an assay, a chemical analysis of the rock, no one can tell by eye whether a rock holds 0.3 percent copper or 0.8 percent, the difference between waste and ore."
         }
       ]
     },
@@ -198,7 +198,18 @@
     "Jackling's open pit at Bingham Canyon showed that rock with 2 percent copper, once thought worthless, could pay if mined cheaply on a huge scale; most copper now comes from such low-grade porphyry deposits.",
     "Mining low-grade ore moves vast amounts of rock, and the pyrite in its waste can make acid drainage for centuries."
   ],
-  "footnotes": {},
+  "footnotes": {
+    "byproducts": {
+      "kind": "digression",
+      "title": "More than copper",
+      "text": "Porphyry copper mines rarely live on copper alone. Bingham Canyon also recovers significant amounts of gold, silver, and molybdenum from the same crushed rock, and those by-products can keep a mine profitable when copper prices dip."
+    },
+    "flotation": {
+      "kind": "technical",
+      "title": "Floating metal on bubbles",
+      "text": "Modern copper mills separate chalcopyrite from waste rock by froth flotation. The ore is ground to flour, mixed with water and tiny amounts of chemicals that cling only to metal sulfides, and bubbled with air: the copper minerals ride the bubbles to the surface as a metallic froth while the quartz and feldspar sink."
+    }
+  },
   "plate": {
     "draw": "stones",
     "options": {

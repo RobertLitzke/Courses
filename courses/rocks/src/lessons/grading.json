@@ -10,11 +10,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Until the middle of the twentieth century, buying a diamond meant trusting the jeweller's words. One shop's 'blue-white' or 'AAA' was another shop's 'commercial white', and no two systems agreed. In 1931 Robert Shipley, a former jeweller, founded the Gemological Institute of America to train jewellers in the science of gems, and he reduced the qualities that matter to four words beginning with C: colour, clarity, cut and carat."
+          "text": "Until the middle of the twentieth century, buying a diamond meant trusting the jeweller's words. One shop's \"blue-white\" or \"AAA\" was another shop's \"commercial white\", and no two systems agreed. In 1931 Robert Shipley, a former jeweller, founded the Gemological Institute of America to train jewellers in the science of gems, and he summed up the qualities that matter in four words beginning with C: colour, clarity, cut, and carat."
         },
         {
           "type": "text",
-          "text": "In 1953 his colleague Richard Liddicoat published a colour scale for diamonds that the trade still uses. It runs from D, colourless, through E, F and on down to Z, a clear yellow or brown. It starts at D, by the usual account, because A, B and C, with grades such as A, AA and AAA, were already used loosely in the old systems, and Liddicoat wanted a fresh start that no one could confuse with them. Graders judge colour by setting the stone face down on white card beside master stones of known grade."
+          "text": "In 1953 his colleague Richard Liddicoat published a colour scale for diamonds that the trade still uses. It runs from D, colourless, through E and F down to Z, a noticeable yellow or brown. By the usual account, it starts at D because A, B, and C (along with grades such as A, AA, and AAA) were already used loosely in the old systems, and Liddicoat wanted a fresh start that no one could confuse with them. Graders judge colour by setting the stone face down on white card beside master stones of known grade."
         }
       ]
     },
@@ -33,7 +33,7 @@
         },
         {
           "type": "text",
-          "text": "The carat began as the seed of the carob tree, once used by gem traders to balance their scales, and was agreed internationally as exactly 0.2 g from 1907. A diamond's price rises much faster than its weight, because large stones are so much rarer than small ones: a two-carat stone costs far more than two one-carat stones of the same quality. Prices also jump at round weights, so a stone of 0.99 carats sells for noticeably less than one of 1.00, although no one could tell them apart by eye. Weight is not width either, since a stone's width grows only as the cube root of its weight."
+          "text": "The carat began as the seed of the carob tree, once used by gem traders to balance their scales, and was fixed internationally at exactly 0.2 g in 1907.[^carob] A diamond's price rises much faster than its weight because large stones are far rarer than small ones: a two-carat stone costs much more than two one-carat stones of the same quality. Prices also jump at round weights, so a stone of 0.99 carats sells for noticeably less than one of 1.00, even though no one could tell them apart by eye. Weight is not width either, since a stone's width grows only as the cube root of its weight."
         },
         {
           "type": "diagram",
@@ -47,7 +47,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Rubies, sapphires and emeralds are judged mainly by colour, and there is no single scale. Graders describe the hue, how dark or light the stone is, which they call tone, and how strong the colour is, its saturation, and the best stones have a pure, intense colour that is neither too dark nor too pale. Clarity counts for less: almost every emerald has inclusions, which the trade calls its garden, and an inclusion-free one is suspicious. Where a stone came from can matter as much as how it looks. Rubies from Myanmar and sapphires from Kashmir carry large premiums, so laboratories issue reports on origin, read from the inclusions and the trace elements inside the stone."
+          "text": "Rubies, sapphires, and emeralds are judged mainly by colour, and there is no single scale. Graders describe three things: the hue, the tone (how dark or light the stone is), and the saturation (how strong the colour is). The best stones have a pure, intense colour that is neither too dark nor too pale. Clarity counts for less: almost every emerald has inclusions, which the trade calls its garden, and an inclusion-free one raises suspicion. Where a stone came from can matter as much as how it looks. Rubies from Myanmar and sapphires from Kashmir carry large premiums, so laboratories issue reports on origin, read from the inclusions and trace elements inside the stone."
         }
       ]
     },
@@ -56,11 +56,11 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Since the 2010s, diamonds grown in laboratories have become cheap and common. They are real diamond, the same carbon in the same structure, harder than anything else and indistinguishable by almost any home test, a diamond tester included. The difference shows only in a laboratory, from the pattern in which the crystal grew, traces of nitrogen or other elements, and the way it glows under strong ultraviolet light. Grading laboratories now say on every report whether a diamond is natural or laboratory-grown, and often inscribe the girdle, the narrow edge round the stone, with a report number written by laser, too small to see without a loupe."
+          "text": "Since the 2010s, diamonds grown in laboratories have become cheap and common.[^lab-growth] They are real diamond, the same carbon in the same structure, harder than anything else and indistinguishable by almost any home test, a diamond tester included. The difference shows only in a laboratory, from the pattern in which the crystal grew, traces of nitrogen or other elements, and the way it glows under strong ultraviolet light. Grading laboratories now state on every report whether a diamond is natural or laboratory-grown, and often inscribe the girdle, the narrow edge round the stone, with a report number written by laser, too small to see without a loupe."
         },
         {
           "type": "text",
-          "text": "Treatments must be disclosed too. Most sapphires and rubies are heated to improve their colour, which the trade accepts. Emeralds are usually soaked in oil or resin to hide cracks. Diamonds can be laser-drilled to remove a dark inclusion, or have their cracks filled with glass. A report from a well-known laboratory, naming the stone, its grades and any treatment, is what makes an expensive stone saleable, and for the costliest it is worth more than any jeweller's word."
+          "text": "Treatments must be disclosed too. Most sapphires and rubies are heated to improve their colour, which the trade accepts. Emeralds are usually soaked in oil or resin to hide cracks. Diamonds can be laser-drilled to remove a dark inclusion, or have their cracks filled with glass. A report from a respected laboratory, naming the stone, its grades, and any treatment, is what makes an expensive stone saleable, and for the costliest it carries more weight than any jeweller's word."
         }
       ]
     },
@@ -152,7 +152,7 @@
                 "choices": [
                   "Only in a laboratory, from its growth pattern, trace elements and how it glows under strong ultraviolet light",
                   "A diamond tester stays silent on it",
-                  "It conducts heat less well, so a diamond tester stays silent",
+                  "It is softer than natural diamond and scratches easily",
                   "It shows doubled back edges through the top"
                 ],
                 "answer": 0,
@@ -181,7 +181,18 @@
     "Coloured stones are judged mainly by hue, tone and saturation, and origin can matter as much as appearance.",
     "Laboratory-grown diamonds are real diamond and pass every home test; only a gem laboratory can tell them from natural ones, and the same goes for most treatments."
   ],
-  "footnotes": {},
+  "footnotes": {
+    "carob": {
+      "kind": "digression",
+      "title": "Carob seeds and karats",
+      "text": "Carob seeds are not actually as uniform in weight as legend claims, though they average close enough to 0.2 g that ancient traders used them for small weights. In American English, carat (with a c) measures gem weight, while karat (with a k) measures the purity of gold out of 24 parts."
+    },
+    "lab-growth": {
+      "kind": "technical",
+      "title": "Two ways to grow a diamond",
+      "text": "Most laboratory-grown diamonds are made by one of two methods. High-pressure, high-temperature (HPHT) presses mimic the deep mantle, squeezing carbon dissolved in molten metal. Chemical vapour deposition (CVD) grows a diamond slice layer by layer from hot, carbon-rich gas in a vacuum chamber."
+    }
+  },
   "plate": {
     "draw": "still",
     "options": {

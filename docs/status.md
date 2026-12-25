@@ -25,7 +25,7 @@ A lesson's status is the first step it still waits for, in the order: student re
 | [Light in the sky](#sky-light) | 0.2 beta | 5 | 0 | 0 | 2 | 0 | 1 | 3 |
 | [Plants into cloth](#plants-cloth) | 0.2 beta | 4 | 0 | 0 | 2 | 0 | 0 | 2 |
 | [Kitchen Theory](#cooking) | 0.5 beta | 47 | 0 | 0 | 15 | 0 | 0 | 32 |
-| [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 8 | 0 | 0 | 46 |
+| [Rocks & Minerals](#rocks) | 0.5 beta | 54 | 0 | 0 | 5 | 0 | 0 | 49 |
 | [Xs and Os](#football) | 0.8 beta | 52 | 0 | 0 | 52 | 0 | 9 | 0 |
 | [Clocks in living things](#clocks) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | [Shores that move](#shores) | 0.2 beta | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
@@ -59,7 +59,7 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | Light in the sky | 0.2 beta | 2026-12-24 | no: 2 to copy-edit, 1 awaiting photos |
 | Plants into cloth | 0.2 beta | 2026-12-24 | no: 2 to copy-edit |
 | Kitchen Theory | 0.5 beta | 2026-12-24 | no: 15 to copy-edit |
-| Rocks & Minerals | 0.5 beta | 2026-12-23 | no: 8 to copy-edit |
+| Rocks & Minerals | 0.5 beta | 2026-12-23 | no: 5 to copy-edit |
 | Xs and Os | 0.8 beta | 2026-12-23 | no: 52 to copy-edit, 9 awaiting photos |
 | Clocks in living things | 0.2 beta | 2026-12-24 | no: 4 to copy-edit, 1 awaiting photos |
 | Shores that move | 0.2 beta | 2026-12-24 | no: 4 to copy-edit |
@@ -806,9 +806,9 @@ A course is in beta (version 0.x) until Rob releases it (1.0). The bar for askin
 | 501 | Why does a well-cut diamond sparkle? (`cut-stone`) |  | done |  | Marcel Tolkowsky's 1919 calculation of the round brilliant; refraction, the critical angle and total internal reflection; why diamond's high refractive index makes it forgiving to cut and glass is not; dispersion and fire; and how a stone's brightness, fire and sparkle are told apart. |
 | 502 | How do diamonds reach the surface? (`kimberlite`) |  | done |  | The Eureka diamond and the Kimberley rush; diamonds forming more than 150 km down under the old cores of continents; kimberlite, the fast, gassy magma that carries them up in pipes; why speed matters; and diamonds as samples of the deep Earth, from the Cullinan to a speck of water-bearing ringwoodite. |
 | 503 | Can a gem be grown by an animal? (`organic-gems`) |  | done |  | Pearls from natural to cultured, and the necklace that bought a Fifth Avenue mansion; why nacre shimmers; amber as fossil resin; jet and Victorian mourning; precious coral; and how each is told from its plastic and glass imitations without harming it. |
-| 504 | How are gems graded? (`grading`) |  | awaiting Gemini review (queued 2026-12-08) |  | How the 4Cs and the D-to-Z colour scale gave diamonds a common language; colour, clarity, cut and carat weight, and why price climbs faster than size; how coloured stones are judged differently; and how grading labs tell natural, laboratory-grown and treated stones apart. |
-| 601 | When is a rock an ore? (`cut-off`) |  | awaiting Gemini review (queued 2026-12-08) |  | Daniel Jackling's bet that low-grade copper could be mined at a profit, and the pit at Bingham Canyon; grade, cost and price, and the cut-off grade that divides ore from waste; why ore is an economic word, not a kind of rock; and what a mine leaves behind. |
-| 602 | What did a Renaissance mine look like? (`agricola`) |  | awaiting Gemini review (queued 2026-12-08) |  | Georgius Agricola, a town doctor in the silver boom town of Joachimsthal, and his De re metallica of 1556; how sixteenth-century miners found veins, drained and aired their shafts and smelted their ore; the coin that named the dollar; and the miners' lung disease that turned out to be lung cancer from radon. |
+| 504 | How are gems graded? (`grading`) |  | done |  | How the 4Cs and the D-to-Z colour scale gave diamonds a common language; colour, clarity, cut and carat weight, and why price climbs faster than size; how coloured stones are judged differently; and how grading labs tell natural, laboratory-grown and treated stones apart. |
+| 601 | When is a rock an ore? (`cut-off`) |  | done |  | Daniel Jackling's bet that low-grade copper could be mined at a profit, and the pit at Bingham Canyon; grade, cost and price, and the cut-off grade that divides ore from waste; why ore is an economic word, not a kind of rock; and what a mine leaves behind. |
+| 602 | What did a Renaissance mine look like? (`agricola`) |  | done |  | Georgius Agricola, a town doctor in the silver boom town of Joachimsthal, and his De re metallica of 1556; how sixteenth-century miners found veins, drained and aired their shafts and smelted their ore; the coin that named the dollar; and the miners' lung disease that turned out to be lung cancer from radon. |
 | 603 | Why did the Bronze Age need tin? (`tin`) |  | awaiting Gemini review (queued 2026-12-08) |  | The Uluburun shipwreck and its ten tonnes of copper and one of tin; why bronze is copper with about a tenth tin; cassiterite, the heavy black ore of tin, and why it gathers in stream gravels below granite; tin streaming in Cornwall; and how the chemistry of ingots traces a Bronze Age trade across thousands of kilometres. |
 | 604 | Where does iron ore come from? (`banded-iron`) |  | awaiting Gemini review (queued 2026-12-08) |  | Lang Hancock's flight down a red gorge in 1952 and the ban on exporting iron ore; banded iron formations, laid down on the sea floor between about 2.8 and 1.8 billion years ago; how oxygen from early life rusted the iron out of the sea; the Great Oxidation; rich hematite ore and Minnesota's taconite; and tiger iron in the rock shop. |
 | 605 | Where will lithium come from? (`lithium`) |  | awaiting Gemini review (queued 2026-12-08) |  | Arfwedson's analysis of petalite in 1817 and the naming of lithium; pegmatites, the last watery melt of a granite, and the rare elements they gather; spodumene and lepidolite; lithium from hard rock, desert brines and clay; the rare earths, named from a Swedish quarry at Ytterby, and the magnets made from them; and why both are mined in so few places. |
